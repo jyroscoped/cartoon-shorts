@@ -1,7 +1,20 @@
-node_modules
-dist
+node_modules/
+dist/
 .DS_Store
 .env
 
-# Ignore the output video from Git but not videos you import into src/.
-out
+# render outputs and Remotion temp/bundle folders
+out/
+build/
+backup/
+remotion-tmp/
+remotion-webpack-bundle-*/
+puppeteer_dev_chrome_profile-*/
+.remotion/
+
+# private style-study material from someone else's channel: never commit
+references/
+**/references/
+
+# .mp4 files over 100 MB: scripts/ignore_big_mp4.sh appends them below (run before each commit)
+# --- big mp4 (auto) ---
