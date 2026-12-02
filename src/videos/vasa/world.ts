@@ -192,7 +192,7 @@ export class World {
     // the warship, the canoe (shot 14), the king's tent (shots 11-12)
     R.add(this.ship.group);
     this.ship.group.traverse((o) => { o.frustumCulled = false; });
-    this.canoe = kitClone(kit, "canoe", 0.75);
+    this.canoe = kitClone(kit, "canoe", 0.34);
     if (this.canoe) { this.canoe.rotation.order = "YXZ"; R.add(this.canoe); }
     const tent = kitClone(kit, "stall-red", 3.4);
     if (tent) { tent.position.set(...TENT_AT); tent.rotation.y = -0.5; R.add(tent); }

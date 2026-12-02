@@ -175,33 +175,33 @@ const sp = (id: number, f: number) => shipPose(id, f)!;
 const add = (a: V3, b: V3): V3 => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
 
 // shot 1: hook. Low over the water, the ship sails toward the lens; on "sank" a cut to the same ship going over
-const S1a = (f: number) => { const p = sp(1, f); return dolly([p.x + 34, 2.2, p.z - 30], [p.x + 2, 11, p.z], pushK(f, 0, 0.0025), { fov: 46 }); };
-const S1b = (f: number) => { const p = sp(1, Math.min(f, W.sank - 1)); return dolly([p.x + 22, 1.6, p.z - 26], [p.x + 4, 4, p.z], pushK(f, W.sank, 0.004), { fov: 44, roll: 0.07 }); };
+const S1a = (f: number) => { const p = sp(1, f); return dolly([p.x + 50, 3.0, p.z - 54], [p.x, 12, p.z], pushK(f, 0, 0.0025), { fov: 46 }); };
+const S1b = (f: number) => { const p = sp(1, Math.min(f, W.sank - 1)); return dolly([p.x + 38, 2.0, p.z - 42], [p.x + 2, 7, p.z], pushK(f, W.sank, 0.004), { fov: 46, roll: 0.07 }); };
 // shot 2: aerial of the harbour town with the ship at the quay ("1628"), then the king on the quay
-const S2a = (f: number) => zoom([-46, 30, -78], [4, 6, -18], 46, pushK(f, 125, 0.0018));
+const S2a = (f: number) => zoom([-44, 24, 14], [4, 7, -24], 48, pushK(f, 125, 0.0018));
 const S2b = (f: number) => dolly([KING_AT[0] - 2.6, D0 + 1.65, KING_AT[2] - 4.2], [KING_AT[0], D0 + 1.7, KING_AT[2]], pushK(f, W.king, 0.0022, 0.006, 32), { fov: 40, roll: -0.02 });
 // shot 3: from the water, the hull side as the guns run out, then a crane up the tall stern ("high above the water")
 const S3a = (f: number) => dolly([6, 2.6, -8.5], [-2, 3.6, -19.6], pushK(f, 243, 0.002), { fov: 46 });
 const S3b = (f: number) => dolly([-4, 5, -6], [-12, 9.5, -20], pushK(f, W.high, 0.002), { fov: 48, roll: 0.03 });
 // shot 4: the admiral on deck (MS), then high over the waist as 30 sailors run across
 const S4a = (f: number) => { const e = onShip(sp(4, 360), 2, 0); return dolly(add(e, [6.5, 0.9, -1.8]), add(e, [0, 1.55, 0]), pushK(f, 351, 0.0025), { fov: 38 }); };
-const S4b = (f: number) => { const e = onShip(sp(4, 400), 0, 0); return dolly(add(e, [-14, 11, 7]), add(e, [1, 0.6, 0]), pushK(f, W.thirty, 0.0018), { fov: 44 }); };
+const S4b = (f: number) => { const e = onShip(sp(4, 400), 0, 0); return dolly(add(e, [-3, 13, 15]), add(e, [1, 0.4, 0]), pushK(f, W.thirty, 0.0018), { fov: 46 }); };
 // shot 5: from the water, the whole ship rolling harder; closer on "tips over"
 const S5a = (f: number) => dolly([4, 3.2, 14], [0, 9, -24], pushK(f, 459, 0.0016), { fov: 50 });
 const S5b = (f: number) => dolly([2, 4.5, 4], [0, 8.5, -24], pushK(f, W.stops - 10, 0.0025, 0.006, 30), { fov: 50, roll: 0.05 });
 // shot 6: admiral + builders MS on deck ("probably fine")
-const S6a = (f: number) => { const e = onShip(sp(6, 600), -4, 0); return dolly(add(e, [7.2, 1.1, 1.6]), add(e, [0, 1.6, 0]), pushK(f, 589, 0.003), { fov: 40, roll: 0.03 }); };
+const S6a = (f: number) => { const e = onShip(sp(6, 600), -4, -0.6); return dolly(add(e, [2.2, 2.0, -7.0]), add(e, [0, 1.5, 0]), pushK(f, 589, 0.003), { fov: 42, roll: 0.03 }); };
 // shot 7: behind the cheering crowd on the quay, the ship pulls out; the salute; the sails fill
 const S7a = (f: number) => dolly([-10, D0 + 3.4, -46], [6, D0 + 6, -14], pushK(f, 647, 0.0018), { fov: 46 });
 const S7b = (f: number) => dolly([-4, D0 + 2.4, -40], [12, D0 + 9, -4], pushK(f, W.salute - 12, 0.0025, 0.005, 26), { fov: 46, roll: -0.03 });
 // shot 8: water-level side view out in the harbour: lean and recover
-const S8a = (f: number) => { const p = sp(8, f); return dolly([p.x + 3, 1.6, p.z - 30], [p.x, 9, p.z], pushK(f, 756, 0.0018), { fov: 52 }); };
+const S8a = (f: number) => { const p = sp(8, f); return dolly([p.x + 10, 2.2, p.z + 26], [p.x, 11, p.z], pushK(f, 756, 0.0018), { fov: 56 }); };
 // shot 9: close on the lower gunports as the water reaches them
-const S9a = (f: number) => { const p = sp(9, 840); return dolly([p.x + 9, 2.4, p.z - 15], [p.x - 1, 4, p.z - 3], pushK(f, 837, 0.0022), { fov: 46, roll: -0.05 }); };
-const S9b = (f: number) => { const p = sp(9, 870); return dolly([p.x + 5, 1.0, p.z - 9.5], [p.x - 1, 0.9, p.z - 3.5], pushK(f, W.water - 2, 0.0025, 0.006, 30), { fov: 44, roll: 0.06 }); };
+const S9a = (f: number) => { const p = sp(9, 840); return dolly([p.x + 26, 3.0, p.z - 14], [p.x + 4, 2.5, p.z - 4], pushK(f, 837, 0.0022), { fov: 44, roll: -0.05 }); };
+const S9b = (f: number) => { const p = sp(9, 870); return dolly([p.x - 40, 2.6, p.z - 24], [p.x + 2, 2.2, p.z - 4.5], pushK(f, W.water - 2, 0.0025, 0.006, 30), { fov: 50, roll: 0.06 }); };
 // shot 10: from the quay above the crowd: the ship goes down; push on the mast tops ("bottom of the harbour")
-const S10a = (f: number) => dolly([14, D0 + 4.5, -44], [40, 6, 0], pushK(f, 932, 0.0016), { fov: 46 });
-const S10b = (f: number) => dolly([30, D0 + 2.2, -36], [46, 3, 1.5], pushK(f, W.bottom - 8, 0.002, 0.005, 30), { fov: 42, roll: -0.04 });
+const S10a = (f: number) => dolly([2, D0 + 6.0, -31.5], [34, 8, 0], pushK(f, 932, 0.0016), { fov: 56 });
+const S10b = (f: number) => dolly([30, D0 + 1.6, -31.2], [46, 3, 1.5], pushK(f, W.bottom - 8, 0.002, 0.005, 30), { fov: 42, roll: -0.04 });
 // shots 11-12: the king at war (golden), MS then closer as he realises
 const S11a = (f: number) => dolly([CAMP.x - 3.4, D0 + 1.7, CAMP.z - 6], [CAMP.x, D0 + 1.55, CAMP.z], pushK(f, 1048, 0.002), { fov: 40 });
 const S12a = (f: number) => dolly([CAMP.x - 1.6, D0 + 1.75, CAMP.z - 3.9], [CAMP.x + 0.2, D0 + 1.6, CAMP.z], pushK(f, W.unluckily, 0.0022, 0.006, 30), { fov: 38, roll: 0.03 });
@@ -223,7 +223,7 @@ const S18a = (f: number) => dolly([-24, D0 + 3.2, -40], [0, 5, 1.5], pushK(f, 16
 const S18b = (f: number) => dolly([-14, D0 + 1.8, -34], [0, 7, 1.5], pushK(f, W.pulled - 10, 0.0022, 0.005, 30), { fov: 48, roll: 0.03 });
 // shot 19: tourists on the quay at the docked ship; crane out to end on "sail"
 const S19a = (f: number) => dolly([14, D0 + 2.0, -42], [0, D0 + 3, -28], pushK(f, 1811, 0.002), { fov: 44 });
-const CRANE: V3[] = [[24, 24, -64], [40, 30, -86], [-2, 8, -22]];
+const CRANE: V3[] = [[16, 64, -26], [18, 20, 10], [-2, 6, -26]];
 const S19c = (f: number): Shot => {
   const a = S19a(1856), s = glide((f - 1856) / 80), r = 1 - s, [C, B, L] = CRANE;
   return { pos: [0, 1, 2].map((i) => r * r * a.pos[i] + 2 * s * r * C[i] + s * s * B[i]) as V3,

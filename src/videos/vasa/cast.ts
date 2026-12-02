@@ -230,6 +230,7 @@ const deckRoll = (cam: CamInfo, p: ShipPose) => {
   return -p.heel * (ax * fx + az * fz);
 };
 const add = (out: Stage, cam: CamInfo, who: Who, at: V3, fo: FrontOpts, opts: { scale?: number; roll?: number; side?: { dx: number; dz: number; so: SideOpts }; noBlob?: boolean } = {}) => {
+  if (cam.pos.distanceTo(tmp.set(at[0], at[1] + 1.1, at[2])) < 2.6) return; // nobody pressed against the lens
   const view = opts.side ? viewOf(cam, at[0], at[2], opts.side.dx, opts.side.dz) : { side: false, mirror: false };
   const pl = person(cam, who, at[0], at[1], at[2], view, fo, opts.side?.so ?? {}, opts.scale ?? 1);
   if (opts.roll) pl.roll = opts.roll;
@@ -321,7 +322,7 @@ const kingCamp = (id: number, cam: CamInfo, t: number, out: Stage) => {
   add(out, cam, { i: 500, o: KING, okey: "king" }, [CAMP.x, D0, CAMP.z], { mode: "stand", expr, blink: lidAt(t, 500), facing: 1 });
   if (id === 12) {
     const tick = clamp01((f - (W.approved - 4)) / 6);
-    out.fx.push({ key: `plan${q(tick, 10)}`, cw: 500, ch: 400, draw: (p) => fxPlan(p, q(tick, 10)), x: CAMP.x + 0.75, y: D0 + 1.35, z: CAMP.z - 0.35, w: 0.95, h: 0.76, rot: -0.12 });
+    out.fx.push({ key: `plan${q(tick, 10)}`, cw: 500, ch: 400, draw: (p) => fxPlan(p, q(tick, 10)), x: CAMP.x - 1.0, y: D0 + 1.3, z: CAMP.z - 0.35, w: 0.95, h: 0.76, rot: 0.12 });
   }
 };
 
@@ -370,7 +371,7 @@ const inquiry = (id: number, cam: CamInfo, t: number, out: Stage) => {
   });
   if (id === 16 && f >= W.kingApproved - 4 && f < W.only - 6) {
     const pop = q(easeO((f - (W.kingApproved - 4)) / 8), 20);
-    out.fx.push({ key: `thought${pop}`, cw: 600, ch: 600, draw: (p) => fxThought(p, pop), x: BENCH_AT[0] - 0.6, y: D0 + 3.1, z: BENCH_AT[2] + 2.3, w: 1.5, h: 1.5 });
+    out.fx.push({ key: `thought${pop}`, cw: 600, ch: 600, draw: (p) => fxThought(p, pop), x: BENCH_AT[0] - 0.1, y: D0 + 2.65, z: BENCH_AT[2] + 2.3, w: 1.3, h: 1.3 });
   }
   if (id === 16 && f >= W.only - 8) out.fx.push({ key: `rays${q(t % 1, 15)}`, cw: 800, ch: 800, draw: (p) => fxRays(p, q(t % 1, 15)), x: BENCH_AT[0] - 0.5, y: D0 + 20, z: BENCH_AT[2] - 12, w: 22, h: 22, soft: true });
   if (promoted && f < W.promoted + 12) {
@@ -427,7 +428,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
   if (id === 9 && p && f >= W.water - 2) {
     for (let k = 0; k < 4; k++) {
       const u = ((t * 2 + k * 0.3) % 1), at = onShip(p, 4 - k * 2.0 * 2.5, -4.75, 2.0);
-      out.fx.push({ key: `pour${q(u, 15)}`, cw: 400, ch: 400, draw: (pp) => fxPour(pp, q(u, 15)), x: at[0], y: at[1] + 0.2, z: at[2] - 0.2, w: 1.5, h: 1.5 });
+      out.fx.push({ key: `pour${q(u, 15)}`, cw: 400, ch: 400, draw: (pp) => fxPour(pp, q(u, 15)), x: at[0], y: 0.9, z: at[2] - 0.5, w: 3.2, h: 3.2 });
     }
   }
   if (id === 10 && p) {
