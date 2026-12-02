@@ -83,13 +83,13 @@ export const FOUNT = { x: -28, z: -50, r: 3.0, water: D0 + 0.45 };
 export const PEN = { x: 32, z: -56, r: 4.2 };
 export const CARD_AT: V3 = [-2, 4.2, -8];
 export const BRO_AT: [V3, V3] = [[-0.75, DECK, -61.3], [0.75, DECK, -61.5]];
-export const LINE_AT: [V3, V3, V3] = [[0, DECK, -60.5], [-0.9, DECK, -60.7], [0.9, DECK, -60.7]]; // sheep, duck, rooster
+export const LINE_AT: [V3, V3, V3] = [[0, DECK, -60.5], [1.2, DECK, -60.8], [-1.2, DECK, -60.8]]; // sheep, duck, rooster
 
 // ---------------- the balloon's story ----------------
 /** smoke filling: the cloth rounds out over shots 2-6 */
 const fillAt = (f: number) => lin([[96, 0.04], [264, 0.08], [300, 0.12], [443, 0.5], [594, 0.62], [696, 0.98], [820, 1]], f);
 /** height gained after the ropes go (m) */
-export const rise = (f: number) => { const t = Math.max(0, T(f - W.go)); return t < 2.5 ? 0.8 * t * t : 5 + 4 * (t - 2.5); };
+export const rise = (f: number) => { const t = Math.max(0, T(f - W.go)); return t < 2 ? 1.5 * t * t : 6 + 8 * (t - 2); };
 const LAND = W.down;
 /** the balloon at frame f in shot id; null = not in this shot */
 export const balloonPose = (id: number, f: number): BalloonPose | null => {
@@ -171,13 +171,13 @@ const S2b = (f: number) => dolly([1.6, DECK + 1.75, -53.6], [0, DECK + 1.35, -61
 const S2c = (f: number) => dolly([3.5, DECK + 1.2, -50], [0, DECK + 10, -66], pushK(f, W.balloon - 16, 0.002), { fov: 52, roll: -0.03 });
 // 3: smoke pours up through the deck into the balloon; closer on the brothers feeding the fire
 const S3a = (f: number) => dolly([-16, 10, -46], [0, 13, -66], pushK(f, 264, 0.0018), { fov: 50 });
-const S3b = (f: number) => dolly([4.5, DECK + 1.9, -58.5], [0, DECK + 0.9, -65.5], pushK(f, W.smokiest - 2, 0.0025), { fov: 44, roll: 0.03 });
+const S3b = (f: number) => dolly([2.6, DECK + 2.2, -56.6], [0, DECK + 1.0, -65.0], pushK(f, W.smokiest - 2, 0.002), { fov: 50, roll: 0.03 });
 // 4: the king on his dais (palace behind); the convicts bubble on "criminals"
 const S4a = (f: number) => dolly([KING_AT[0] + 2.4, D0 + 2.6, KING_AT[2] + 5.6], [KING_AT[0] - 0.1, D0 + 2.4, KING_AT[2]], pushK(f, 443, 0.0022), { fov: 40 });
 const S4b = (f: number) => dolly([KING_AT[0] + 3.4, D0 + 2.9, KING_AT[2] + 6.8], [KING_AT[0] + 0.4, D0 + 2.8, KING_AT[2]], pushK(f, W.criminals - 2, 0.002, 0.006, 30), { fov: 42, roll: -0.03 });
 // 5: the brothers, polite; then the three animals in a row on the deck
 const S5a = (f: number) => dolly([0.9, DECK + 1.6, -55.8], [0, DECK + 1.45, -61.4], pushK(f, 594, 0.003), { fov: 40, roll: -0.02 });
-const S5b = (f: number) => dolly([0.4, DECK + 1.1, -55.4], [0, DECK + 0.6, -60.6], pushK(f, W.sheep2 - 2, 0.0025), { fov: 40 });
+const S5b = (f: number) => dolly([0.3, DECK + 1.25, -54.2], [0, DECK + 0.65, -60.6], pushK(f, W.sheep2 - 2, 0.0022), { fov: 46 });
 // 6: launch day: over the crowd to the full balloon; the king and queen; the neck, leaking smoke
 const S6a = (f: number) => dolly([-7, 9.6, -35], [0, 17, -66], pushK(f, 696, 0.0018), { fov: 52 });
 const S6b = (f: number) => dolly([DAIS.x + 2.0, D0 + 2.6, DAIS.z + 6.4], [DAIS.x, D0 + 2.3, DAIS.z], pushK(f, W.king2 - 2, 0.0025), { fov: 42, roll: 0.02 });
@@ -188,11 +188,11 @@ const S7b = (f: number) => { const p = bp(7, f); return dolly([-34, 16 + 0.5 * r
 // 8-10: the meadow: it comes down; the basket (CU); the rooster and the sheep
 const S8a = (f: number) => dolly([MEADOW.x + 22, D0 + 2.4, MEADOW.z + 22], [MEADOW.x, D0 + 10, MEADOW.z], pushK(f, 911, 0.0018), { fov: 52 });
 const S9a = (f: number) => dolly([MEADOW.x + 2.4, D0 + 1.55, MEADOW.z + 2.9], [MEADOW.x, D0 + 1.2, MEADOW.z], pushK(f, 1004, 0.0025), { fov: 42 });
-const S9b = (f: number) => dolly([MEADOW.x + 1.2, D0 + 1.5, MEADOW.z + 3.0], [MEADOW.x - 0.25, D0 + 1.3, MEADOW.z], pushK(f, W.rooster2 - 4, 0.003), { fov: 38, roll: 0.03 });
+const S9b = (f: number) => dolly([MEADOW.x + 1.2, D0 + 1.5, MEADOW.z + 3.0], [MEADOW.x - 0.6, D0 + 1.35, MEADOW.z], pushK(f, W.rooster2 - 4, 0.003), { fov: 38, roll: 0.03 });
 const S10a = (f: number) => dolly([MEADOW.x - 0.4, D0 + 1.5, MEADOW.z + 3.4], [MEADOW.x + 0.05, D0 + 1.2, MEADOW.z], pushK(f, 1072, 0.0025), { fov: 40, roll: -0.03 });
 // 11: before takeoff (flashback): the sheep kicks the rooster; witnesses gasp
-const S11a = (f: number) => dolly([0.2, DECK + 1.1, -55.2], [-0.4, DECK + 0.75, -60.6], pushK(f, 1126, 0.0022), { fov: 42 });
-const S11b = (f: number) => dolly([0.6, DECK + 1.2, -54.4], [-0.6, DECK + 0.9, -60.6], pushK(f, W.kick - 4, 0.002, 0.006, 28), { fov: 46, roll: 0.05 });
+const S11a = (f: number) => dolly([0.2, DECK + 1.1, -55.2], [-0.15, DECK + 0.75, -60.6], pushK(f, 1126, 0.0022), { fov: 48 });
+const S11b = (f: number) => dolly([0.6, DECK + 1.2, -54.4], [-0.35, DECK + 0.85, -60.6], pushK(f, W.kick - 4, 0.002, 0.006, 28), { fov: 52, roll: 0.05 });
 // 12: the diagram over the golden canal
 const S12a = (f: number) => dolly([-9.5, 3.6, -9.5], CARD_AT, pushK(f, 1229, 0.0016), { fov: 40 });
 const S12b = (f: number) => dolly([-8.4, 4.0, -9.0], CARD_AT, pushK(f, W.hot - 2, 0.0016), { fov: 40 });
@@ -207,9 +207,9 @@ const S15a = (f: number) => dolly([PEN.x - 2.5, D0 + 2.1, PEN.z + 8.8], [PEN.x, 
 const S16a = (f: number) => { const p = bp(16, f); return dolly([p.x - 22, 34, p.z + 22], [p.x, p.y - 1, p.z], pushK(f, 1783, 0.002), { fov: 46 }); };
 const S16b = (f: number) => { const p = bp(16, f), y = basketFloor(p); return dolly([p.x - 3.4, y + 1.6, p.z + 3.4], [p.x, y + 1.4, p.z], pushK(f, W.humans - 2, 0.0025), { fov: 44, roll: -0.03 }); };
 // 17: the king realises (golden); the sheep retired on a cushion; pull back over the zoo and the palace
-const S17a = (f: number) => dolly([KING_AT[0] + 1.8, D0 + 2.6, KING_AT[2] + 4.4], [KING_AT[0], D0 + 2.45, KING_AT[2]], pushK(f, 1893, 0.0025, 0.006, 30), { fov: 40 });
-const S17b = (f: number) => dolly([PEN.x - 1.0, D0 + 1.1, PEN.z + 3.6], [PEN.x, D0 + 0.55, PEN.z], pushK(f, W.retire - 2, 0.003), { fov: 40 });
-const S17c = (f: number): Shot => dolly([PEN.x - 5, D0 + 4.5, PEN.z + 14], [PEN.x - 2, D0 + 1.5, PEN.z - 6], 1.0 / pushK(f, W.palace3 - 4, 0.006), { fov: 46 });
+const S17a = (f: number) => dolly([KING_AT[0] + 1.8, D0 + 3.0, KING_AT[2] + 4.4], [KING_AT[0] + 0.2, D0 + 2.9, KING_AT[2]], pushK(f, 1893, 0.0025, 0.004, 30), { fov: 46 });
+const S17b = (f: number) => dolly([PEN.x - 1.0, D0 + 1.15, PEN.z + 3.9], [PEN.x + 0.2, D0 + 0.6, PEN.z], pushK(f, W.retire - 2, 0.003), { fov: 40 });
+const S17c = (f: number): Shot => dolly([PEN.x - 5, D0 + 4.5, PEN.z + 14], [PEN.x, D0 + 1.0, PEN.z], 1.0 / pushK(f, W.palace3 - 4, 0.006), { fov: 46 });
 
 const CAMS: Record<number, Key[]> = {
   1: [{ f: 0, s: S1a }, { f: W.sheep - 2, cut: true, s: S1b }],

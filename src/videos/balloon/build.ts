@@ -749,7 +749,7 @@ export const buildPalace = (root: THREE.Object3D, kit: Kit, rays: Ray[] = [], zb
   b.add(new THREE.SphereGeometry(1.0, 14, 10), gold, pm.clone().multiply(new THREE.Matrix4().makeTranslation(0, H + 3.0, 0.4)));
   for (const x of [-6.5, -2.5, 2.5, 6.5]) b.add(new THREE.CylinderGeometry(0.45, 0.5, H - 1, 12).translate(x, (H - 1) / 2 + 0.6, 0.9), tm, pm);
   // wings: inner faces at x = +-xw, from the main block toward the canal
-  const wn = Math.round((zw - zb) / -seg) || 3;
+  const wn = Math.max(1, Math.round((zw - zb) / seg));
   for (const s of [-1, 1]) {
     const len = wn * seg, cz = zb + len / 2 + 0.5;
     block(new THREE.Matrix4().makeRotationY(s < 0 ? Math.PI / 2 : -Math.PI / 2).setPosition(s * xw, D0, cz), wn);
@@ -759,8 +759,6 @@ export const buildPalace = (root: THREE.Object3D, kit: Kit, rays: Ray[] = [], zb
   for (const s of [-1, 1]) {
     for (let x = 14; x < xw; x += 0.5) b.add(boxGeo(V(s * x - 0.04, D0, -40.04), V(s * x + 0.04, D0 + 2.2, -39.96)), iron);
     b.add(boxGeo(V(s * xw, D0 + 2.0, -40.08) .min(V(s * 14, D0 + 2.0, -40.08)), V(s * xw, D0 + 2.12, -39.92).max(V(s * 14, D0 + 2.12, -39.92))), gold);
-    b.add(boxGeo(V(s * 12.8 - 0.8, D0, -40.8), V(s * 12.8 + 0.8, D0 + 4.2, -39.2), 2), plinthM());
-    b.add(new THREE.SphereGeometry(0.6, 10, 8), gold, new THREE.Matrix4().makeTranslation(s * 12.8, D0 + 4.8, -40));
   }
   // formal trees: rows of cones outside the wings and along the canal; hedges along the quay
   for (const s of [-1, 1]) for (let z = -110; z < -42; z += 9) prop(b, kit, "tree_cone", s * (xw + 22 + r() * 2), D0, z, 9 + r() * 2, r() * 6);

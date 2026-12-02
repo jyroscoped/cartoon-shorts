@@ -166,7 +166,7 @@ export const fxHotAir = (p: Pen, stage: number, u: number, t: number) => {
     if (Math.hypot(x - 450, y - 450) < 410) p.dot(x, y, 13, "#3f7fd2");
   }
   for (let i = 0; i < 14; i++) {
-    const a = i * 2.399 + t * 0.6, r = (40 + (i % 5) * 32) * (0.6 + 0.6 * u), x = 450 + r * Math.cos(a), y = 380 + r * Math.sin(a) * 1.1;
+    const a = i * 2.399 + t * 0.6, r = (40 + (i % 5) * 32) * (0.6 + 0.6 * (stage === 2 ? 1 : u)), x = 450 + r * Math.cos(a), y = 380 + r * Math.sin(a) * 1.1;
     p.dot(x, y, 15, "#e8483a");
   }
   // flame under the neck, lift arrow
@@ -203,6 +203,22 @@ export const fxCushion = (p: Pen) => {
 };
 /** a grey smoke puff on a 256 x 256 canvas, opacity a */
 export const fxSmoke = (p: Pen, a: number) => {
-  for (const [x, y, r, c] of [[95, 150, 60, "143,141,150"], [150, 118, 68, "163,161,170"], [172, 165, 54, "143,141,150"], [122, 98, 48, "180,178,186"]] as const)
+  for (const [x, y, r, c] of [[95, 150, 60, "96,90,102"], [150, 118, 68, "118,112,124"], [172, 165, 54, "96,90,102"], [122, 98, 48, "138,132,144"]] as const)
     p.ell(x, y, r, r * 0.85, `rgba(${c},${a.toFixed(2)})`, 0);
+};
+/** thought bubble with the sheep in convict stripes and a ball and chain, on a 600 x 600 canvas */
+export const fxConvictSheep = (p: Pen, pop: number) => {
+  const s = pop, g = p.g;
+  p.ell(300, 260, 250 * s, 205 * s, "#ffffff", 10);
+  p.ell(140, 510, 34 * s, 28 * s, "#ffffff", 8); p.ell(85, 565, 18 * s, 15 * s, "#ffffff", 6);
+  if (s < 0.6) return;
+  g.save(); g.translate(130, 40); g.scale(0.48, 0.48);
+  drawSheep(p, { expr: "smug" });
+  // stripes over the wool
+  g.beginPath(); g.ellipse(300, 700, 175, 110, 0, 0, Math.PI * 2); g.clip();
+  g.fillStyle = "rgba(43,39,48,0.85)";
+  for (let k = 0; k < 5; k++) g.fillRect(100, 610 + k * 44, 420, 20);
+  g.restore();
+  p.stroke([[215, 470], [180, 500]], 5);
+  p.ell(165, 512, 24, 22, "#3a3a44", 7);
 };

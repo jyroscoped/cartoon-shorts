@@ -8,7 +8,7 @@ import {
   Pen, bodyFront, bodySide, fxBurst, fxStars, fxShadow, fxContact, fxPuff, fxSplash,
   LOUIS, QUEEN, BROTHER, folk1783, ropeman, AERONAUT, Outfit, Expr, FrontOpts, SideOpts,
 } from "./toon";
-import { drawAnimal, AnimalKind, AExpr, AnimalOpts, fxConvicts, fxFuel, fxHotAir, fxFire, fxBall, fxSmoke } from "./animals";
+import { drawAnimal, AnimalKind, AExpr, AnimalOpts, fxConvicts, fxFuel, fxHotAir, fxFire, fxBall, fxSmoke, fxConvictSheep } from "./animals";
 import {
   FPS, D0, SHOTS, V3, clamp01, W, balloonPose, basketFloor, KING_AT, QUEEN_AT, CARD_AT, STAGE, DECK, NECK0, MEADOW,
   FOUNT, PEN, BRO_AT, LINE_AT, ETIENNE_AT, ballAt,
@@ -310,12 +310,12 @@ const brothers = (out: Stage, cam: CamInfo, t: number, ej: Expr, ee: Expr, at: [
 };
 
 /** shot 3: feeding the fire; fuel arcs from a brother's hand down through the hole */
-const FIRE_BRO: [V3, V3] = [[-1.75, DECK, -64.3], [1.75, DECK, -64.5]];
+const FIRE_BRO: [V3, V3] = [[-1.3, DECK, -63.9], [1.3, DECK, -64.1]];
 const fuel = (out: Stage, f: number, f0: number, kind: number, from: V3) => {
-  const u = (f - f0) / 14;
+  const u = (f - f0) / 22;
   if (u < 0 || u >= 1) return;
   const x = from[0] + (STAGE.x - from[0]) * u, z = from[2] + (STAGE.z - from[2]) * u, y = from[1] + 1.2 + (D0 + 0.8 - from[1] - 1.2) * u + 1.0 * Math.sin(Math.PI * u);
-  fxAt(out, `fuel${kind}`, 300, 300, (p) => fxFuel(p, kind), [x, y, z], 0.55, 0.55, { rot: u * 4 });
+  fxAt(out, `fuel${kind}`, 300, 300, (p) => fxFuel(p, kind), [x, y, z], 0.9, 0.9, { rot: u * 3 });
 };
 
 /** everything with a face (and the flat effects) in shot `id` at time t */
@@ -364,7 +364,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
       ([["sheep", W.sheep2], ["duck", W.duck], ["rooster", W.rooster]] as [AnimalKind, number][]).forEach(([kind, w0], i) => {
         if (f < w0 - 3) return;
         const pop = easeO((f - w0 + 3) / 6), at = LINE_AT[i];
-        animal(out, cam, kind, at, { expr: kind === "sheep" ? "smug" : "happy", blink: lidAt(t, 40 + i) }, { scale: 0.3 + 0.7 * pop, mirror: kind === "rooster" });
+        animal(out, cam, kind, at, { expr: kind === "sheep" ? "smug" : "happy", blink: lidAt(t, 40 + i) }, { scale: 0.3 + 0.7 * pop, mirror: kind === "duck" });
         const u = (f - w0 + 3) / 10;
         if (u < 1) fxAt(out, `burst${q(u, 30)}`, 500, 500, (pp) => fxBurst(pp, q(u, 30), "#fff3b0"), [at[0], at[1] + 0.5, at[2] + 0.1], 1.1);
       });
@@ -406,7 +406,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
       const sheepAt: V3 = [0.15, DECK, -60.6];
       animal(out, cam, "sheep", sheepAt, { expr: f >= k0 + 10 ? "smug" : f >= k0 ? "angry" : "neutral", kick: q(kick, 20), blink: lidAt(t, 41) });
       const u = clamp01((f - k0 - 1) / 12);
-      const rAt: V3 = [-0.75 - 2.2 * u, DECK + 1.3 * Math.sin(Math.PI * u), -60.6 - 0.4 * u];
+      const rAt: V3 = [-0.75 - 0.8 * u, DECK + 0.8 * Math.sin(Math.PI * u), -60.6 - 0.2 * u];
       animal(out, cam, "rooster", rAt, { expr: u > 0 ? (u >= 1 ? "dazed" : "shock") : "neutral", blink: lidAt(t, 42), flap: u > 0 && u < 1 ? q(Math.sin(t * 40), 10) : 0 },
         { roll: u > 0 && u < 1 ? -u * 5 : 0, noBlob: u > 0 && u < 1 });
       if (f >= k0 && f < k0 + 8) { const b = q((f - k0) / 8, 30); fxAt(out, `burst${b}`, 500, 500, (pp) => fxBurst(pp, b, "#fff3b0"), [-0.5, DECK + 0.55, -60.5], 1.0); }
@@ -423,7 +423,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
       const st = f < W.hot - 2 ? 0 : f < W.pushes - 2 ? 1 : 2;
       const u = st === 0 ? clamp01((f - 1245) / 40) : st === 1 ? clamp01((f - W.spreads + 4) / 50) : clamp01((f - W.pushes + 2) / 20);
       const pop = q(easeO((f - 1229) / 10), 20), tt = q(t, 15);
-      fxAt(out, `hotair${st}|${q(u, 30)}|${tt}`, 900, 900, (pp) => fxHotAir(pp, st, q(u, 30), tt), CARD_AT, 2.35 * pop + 0.01);
+      fxAt(out, `hotair${st}|${q(u, 30)}|${tt}`, 900, 900, (pp) => fxHotAir(pp, st, q(u, 30), tt), CARD_AT, 2.0 * pop + 0.01);
       break;
     }
     case "fountain": {
@@ -439,8 +439,9 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
       break;
     }
     case "shoe": {
-      fire(out, t, [STAGE.x + 0.05, D0 + 1.2, STAGE.z - 0.3], 1.3);
-      fxAt(out, "shoe", 300, 300, (pp) => fxFuel(pp, 2), [STAGE.x, D0 + 0.95, STAGE.z + 0.45], 1.05, 1.05, { rot: 0.15 });
+      fire(out, t, [STAGE.x + 0.05, D0 + 1.2, STAGE.z - 0.2], 1.3);
+      fxAt(out, "shoe", 300, 300, (pp) => fxFuel(pp, 2), [STAGE.x, D0 + 0.95, STAGE.z + 0.3], 1.05, 1.05, { rot: 0.15 });
+      fire(out, t + 0.37, [STAGE.x - 0.05, D0 + 0.95, STAGE.z + 0.55], 0.85);
       smokeColumn(out, t, 0.9);
       break;
     }
@@ -449,6 +450,11 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
         const ek: Expr = after(t, W.criminal) ? "shock" : "smile_closed";
         add(out, cam, KINGW, KING_AT, { mode: "stand", expr: ek, blink: lidAt(t, 500, [W.criminal / FPS]), facing: 1, look: 1 });
         add(out, cam, QUEENW, QUEEN_AT, { mode: "stand", expr: after(t, W.criminal) ? "laugh" : "smile", blink: lidAt(t, 501), facing: -1, look: -1 });
+        if (f >= W.criminal - 4) {
+          // callback to the convicts bubble: the criminal on the first flight was the sheep
+          const pop = q(easeO((f - (W.criminal - 4)) / 8), 20);
+          fxAt(out, `convictSheep${pop}`, 600, 600, (pp) => fxConvictSheep(pp, pop), [KING_AT[0] + 0.45, KING_AT[1] + 2.45, KING_AT[2] + 0.4], 1.0);
+        }
         break;
       }
       const medal = s.crowd === "end" || after(t, W.heroes);
