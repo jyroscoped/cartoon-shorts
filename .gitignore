@@ -23,3 +23,5 @@ references/
 audio/_cache/
 audio/stem_*.wav
 audio/__pycache__/
+audio/*/_cache/
+audio/*/stem_*.wav
