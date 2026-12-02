@@ -8,7 +8,7 @@ import {
   Pen, bodyFront, bodySide, fxShadow, fxContact, fxPuff, fxNote, fxBurst,
   DESIGNER, MAKER, MEMBER, TREASURER, ENGINEER, townsfolk, tourist, ropeman, Outfit, Expr, FrontOpts, SideOpts,
 } from "./toon";
-import { fxSound, fxGloom, fxMoneyBag, fxNoBell, fxGlass, fxSpoon, fxMolten, fxHat, fxIdea, fxBronzeCard, fxHammerCard } from "./fx";
+import { fxSound, fxGloom, fxMoneyBag, fxNoBell, fxGlass, fxSpoon, fxMolten, fxIdea, fxBronzeCard, fxHammerCard } from "./fx";
 import {
   FPS, D0, SHOTS, V3, clamp01, W, bellPose, BELL_AT, BF, TW, TEST, FOUNDRY, CARD_AT, GLASS_AT, HAMMER_ANG, TURN, QUARTER,
 } from "./story";
@@ -347,15 +347,11 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
       ring(out, cam, f, W.booms - 1, 30, [TW.x, BF + 3, TW.z], 46, 0, 10);
       ring(out, cam, f, W.across, 26, [TW.x, BF + 3, TW.z], 46, 0, 10);
       bankCrowd(out, cam, t, 16, false, after(t, W.booms) ? "cheer" : "calm", -34, -4);
-      for (const [k, x] of [[0, -26], [1, -17], [2, -9]]) {
-        const u = (f - W.booms - k * 2) / 30;
-        if (u >= 0 && u < 1) fxAt(out, "hat", 300, 300, fxHat, [x, D0 + 2.0 + 4 * u - 2 * u * u, 32.2 - 2 * u], 0.8, 0.8, { rot: u * 6 });
-      }
       break;
     }
     case "denison": {
       const big = after(t, W.hammer), shocked = after(t, W.twice);
-      add(out, cam, DES, [-1.3, BF, -47.0], { mode: "stand", expr: big ? "laugh" : "grin", blink: lidAt(t, 300, [W.hammer / FPS]), look: 1, facing: 1, wave: big && f < W.weight ? q(0.8 + 0.1 * Math.sin(t * 6), 30) : undefined });
+      add(out, cam, DES, [-0.9, BF, -47.4], { mode: "stand", expr: big ? "laugh" : "grin", blink: lidAt(t, 300, [W.hammer / FPS]), look: 1, facing: 1, wave: big && f < W.weight ? q(0.8 + 0.1 * Math.sin(t * 6), 30) : undefined });
       add(out, cam, MK[0], [-0.15, BF, -46.3], { mode: "stand", expr: shocked ? "shock" : "smile", blink: lidAt(t, 301, [W.twice / FPS]), look: 1 });
       add(out, cam, MK[1], [1.2, BF, -46.8], { mode: "stand", expr: shocked ? "shock" : "nervous", blink: lidAt(t, 302, [W.twice / FPS]), look: 1, facing: 1 });
       if (bp) burst(out, f, W.hammer - 2, 10, toCam(cam, lipAt(HAMMER_ANG, 1.6 + 0.21 * bp.hammer), 0.4), 1.6);
@@ -383,7 +379,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
       const phew = after(t, W.nobody);
       add(out, cam, TRES, [-15.9, D0, -44.0], { mode: "stand", expr: phew ? (after(t, W.third) ? "relief_open" : "relief") : "nervous", blink: lidAt(t, 500, [W.nobody / FPS]), facing: 0 });
       fxAt(out, "moneybag", 300, 300, fxMoneyBag, [-15.9, D0 + 1.12, -43.72], 0.56, 0.56, { rot: 0.12 });
-      if (f >= W.third - 6) { const pop = q(easeO((f - W.third + 6) / 8), 20); fxAt(out, `nobell${pop}`, 600, 600, (p) => fxNoBell(p, pop), [-15.05, D0 + 2.55, -43.9], 1.1); }
+      if (f >= W.third - 6) { const pop = q(easeO((f - W.third + 6) / 8), 20); fxAt(out, `nobell${pop}`, 600, 600, (p) => fxNoBell(p, pop), [-15.6, D0 + 2.35, -44.1], 0.62); }
       add(out, cam, MPS[3], [-18.6, D0, -47.8], { mode: "stand", expr: phew ? "grin" : "neutral", blink: lidAt(t, 813) });
       add(out, cam, MPS[4], [-12.9, D0, -48.2], { mode: "stand", expr: phew ? "smile" : "neutral", blink: lidAt(t, 814) });
       break;
@@ -391,8 +387,8 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
     case "plaster": {
       const on = after(t, W.keep);
       add(out, cam, DES, [-1.2, BF, -47.2], { mode: "stand", expr: on ? "grin" : "nervous", blink: lidAt(t, 300, [W.keep / FPS]), look: 1, facing: 1 });
-      add(out, cam, WORK[1], [1.9, BF, -47.2], { mode: "stand", expr: on ? "grin" : "smile_closed", blink: lidAt(t, 701), look: 1, facing: 1, wave: f >= W.keep - 8 && f < W.keep + 14 ? 0.7 : undefined });
-      burst(out, f, W.keep - 1, 10, toCam(cam, crackAt(0), 0.25), 0.9, "#ffe0c8");
+      add(out, cam, WORK[1], [1.5, BF, -46.6], { mode: "stand", expr: on ? "grin" : "smile_closed", blink: lidAt(t, 701), look: 1, facing: 1, wave: f >= W.keep - 8 && f < W.keep + 14 ? 0.7 : undefined });
+      burst(out, f, W.keep - 1, 10, toCam(cam, crackAt(-0.6), 0.25), 0.9, "#ffe0c8");
       break;
     }
     case "card1": {
@@ -447,9 +443,11 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
     case "works": {
       ring(out, cam, f, W.works, 20, [BX, BY - 1.5, BZ], 4.0, 0, 1.6);
       const cheer = after(t, W.works);
-      add(out, cam, ENG, [-1.3, BF, -47.2], { mode: "stand", expr: cheer ? "laugh" : "nervous", blink: lidAt(t, 510), look: 1, wave: cheer ? q(Math.sin(t * 7), 30) : undefined });
-      add(out, cam, WORK[0], [-0.1, BF, -46.5], { mode: "stand", expr: cheer ? "grin" : "nervous", blink: lidAt(t, 700), look: 1, wave: cheer ? q(Math.sin(t * 7 + 1), 30) : undefined });
-      add(out, cam, DES, [1.3, BF, -46.9], { mode: "stand", expr: cheer ? "grin" : "stern", blink: lidAt(t, 300), look: 1, facing: 1 });
+      if (f < W.crack3 - 2) {
+        add(out, cam, ENG, [-1.3, BF, -47.2], { mode: "stand", expr: cheer ? "laugh" : "nervous", blink: lidAt(t, 510), look: 1, wave: cheer ? q(Math.sin(t * 7), 30) : undefined });
+        add(out, cam, WORK[0], [-0.1, BF, -46.5], { mode: "stand", expr: cheer ? "grin" : "nervous", blink: lidAt(t, 700), look: 1, wave: cheer ? q(Math.sin(t * 7 + 1), 30) : undefined });
+        add(out, cam, DES, [1.3, BF, -46.9], { mode: "stand", expr: cheer ? "grin" : "stern", blink: lidAt(t, 300), look: 1, facing: 1 });
+      }
       break;
     }
     case "tourists": {

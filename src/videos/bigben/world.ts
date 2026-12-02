@@ -44,7 +44,9 @@ const haloTex = () => ctex("sunHalo", 256, 256, (g) => {
   g.putImageData(im, 0, 0);
 });
 /** per-shot sun override (lighting.md 9.1 notes: front-light the town wide); story.ts ShotDef sunAz/sunEl win if present */
-const SUN_SHOT: Record<number, { az?: number; el?: number }> = {};
+const SUN_SHOT: Record<number, { az?: number; el?: number }> = { 1: { az: 125 }, 6: { az: 125 }, 18: { az: 125 }, 19: { az: 125 } };
+/** per-shot fog start (m): the wide tower shots lose the tower to haze at the default */
+const FOG_NEAR: Record<number, number> = { 1: 130, 6: 130, 18: 130, 19: 130 };
 const smokeTex = () => ctex("smoke", 256, 256, (g) => {
   const p = new Pen(g);
   for (const [x, y, r, c] of [[90, 150, 60, "#8f8d96"], [150, 120, 70, "#a3a1aa"], [170, 165, 55, "#8f8d96"], [120, 100, 50, "#b4b2ba"]] as const) p.ell(x, y, r, r * 0.85, c, 0);
@@ -249,7 +251,7 @@ export class World {
     const e = K.sky.e.map((deg) => THREE.MathUtils.degToRad(deg));
     su.e.value.set(e[1], e[2], e[3], e[4]);
     this.sky.position.copy(cam.position);
-    untone(L.fog, this.fog.color); this.fog.near = L.fogNear; this.fog.far = L.fogFar;
+    untone(L.fog, this.fog.color); this.fog.near = Math.max(L.fogNear, FOG_NEAR[id] ?? 0); this.fog.far = L.fogFar;
     scene.fog = this.fog; scene.background = null;
     const showSun = s.light === "golden";
     this.sunDisc.visible = this.sunHalo.visible = showSun;

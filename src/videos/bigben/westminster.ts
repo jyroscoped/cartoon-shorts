@@ -73,6 +73,11 @@ export const buildWestminster = (root: THREE.Object3D, kit: Kit, rays: Ray[]) =>
   while (x < -70) { const w = pick([7, 9]), h = pick([8.4, 9.8, 11.2]); house(b, x + w / 2, -40.5, 0, w, 8, h, Math.floor(r() * 8)); x += w + 0.25; }
   let z = -82;
   while (z < -48) { const w = pick([7, 9]), h = pick([9.8, 11.2]); house(b, -70, z + w / 2, Math.PI / 2, w, 8, h, Math.floor(r() * 8)); z += w + 0.25; }
+  // the city behind the palace (north): terraces receding to z -220 so wide shots end in roofs, not a haze line
+  for (const zr of [-104, -128, -156, -188, -218]) {
+    x = -230 + r() * 8;
+    while (x < 330) { const w = pick([7, 9]), h = pick([9.8, 11.2, 12.6, 14]); if (r() > 0.25) house(b, x + w / 2, zr + r() * 3, 0, w, 8, h, Math.floor(r() * 8)); x += w + 1.5 + r() * 5; }
+  }
   // trees and lamps along the south embankment and in the yard corners
   for (let k = -9; k <= 9; k++) { prop(b, kit, "tree_oak", k * 16 + 4, D0, 37.6, 9.5, k); prop(b, kit, "lantern", k * 16 - 4, D0, 30.9, 3.2); }
   for (const [px, pz] of [[-58, -42], [-58, -60], [-44, -78]]) prop(b, kit, "tree_oak", px, D0, pz, 10, px);

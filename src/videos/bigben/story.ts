@@ -122,12 +122,13 @@ export const bellPose = (id: number, f: number): BellPose | null => {
   switch (id) {
     case 1: case 19: return { ...base, crack: 1, plaster: 1, yaw: TURN, hammer: 0.8 };
     case 2: return null;
-    case 3: return { ...base, x: TEST.x, y: D0 + 3.6, z: TEST.z, crack: f >= W.cracks ? 1 : 0, hammer: 1 };
+    case 3: return { ...base, x: TEST.x, y: D0 + 3.6, z: TEST.z, crack: f >= W.cracks ? 1 : 0, hammer: 1, yaw: f >= W.before - 2 ? -0.9 : 0 };
     case 4: return f < W.shiny - 2 ? null : { ...base, x: FOUNDRY.x, y: D0 + 2.35 + 0.6 * (1 - easeOut((f - W.shiny + 2) / 10)), z: FOUNDRY.z, frame: false, hammer: 0, yaw: 0.6 };
     case 5: return { ...base, x: TW.x - TW.half - 1.7, y: haulY(f), z: TW.z + 1.5, frame: false, hammer: 0, rope: true, yaw: 0.6, shake: 0.4 * Math.sin(f * 0.21) };
     case 6: case 8: case 10: case 12: case 13: case 14: case 18: return { ...base, crack: id >= 10 ? 1 : 0, plaster: id >= 12 ? 1 : 0, yaw: id === 18 ? TURN : 0, hammer: id === 18 ? 0.8 : id >= 8 ? 1.65 : 1 };
-    case 9: return { ...base, crack: f >= W.crack - 1 ? 1 : 0 };
-    case 11: return { ...base, crack: 1, plaster: f >= W.keep - 1 ? 1 : 0 };
+    case 7: return base;
+    case 9: return { ...base, crack: f >= W.crack - 1 ? 1 : 0, yaw: f >= W.broken2 - 4 ? -0.6 : 0 };
+    case 11: return { ...base, crack: 1, plaster: f >= W.keep - 1 ? 1 : 0, yaw: -0.6 };
     default: return { ...base, crack: 1, plaster: 1 };
   }
 };
@@ -185,7 +186,7 @@ const S4b = (f: number) => dolly([FOUNDRY.x + 2.2, D0 + 2.0, FOUNDRY.z + 8.6], [
 // 5: hauled up the tower's west face, the camera tilting up with it
 const S5a = (f: number) => dolly([-24, D0 + 1.8 + 0.35 * (haulY(f) - D0), -36], [TW.x - TW.half - 1.7, haulY(f) - 0.5, TW.z + 1.5], 1, { fov: 50, roll: 0.03 });
 // 6: across the river: the first BONG rolls over the city
-const S6a = (f: number) => dolly([-30, D0 + 12, 66], [0, BF - 2, -50], pushK(f, 568, 0.004, 0.009, 30), { fov: 46 });
+const S6a = (f: number) => dolly([-28, D0 + 4, 50], [-4, D0 + 40, -50], pushK(f, 568, 0.0015), { fov: 54 });
 // 7: the belfry: the designer arrives; the giant hammer pops in; the bell makers' faces
 const S7a = (f: number) => dolly([0.4, BF + 2.0, -40.8], [0.2, BF + 1.7, -49.5], pushK(f, 616, 0.0022), { fov: 52 });
 const S7b = (f: number) => dolly([0.6, BF + 2.1, -41.2], [1.4, BF + 1.85, -49.2], pushK(f, W.twice - 2, 0.0025), { fov: 40, roll: 0.03 });
@@ -266,14 +267,14 @@ export type Dof = { f: number; dur?: number; cInf: number; focus?: (f: number) =
 export const DOF: Dof[] = [
   { f: 0, cInf: 0 }, // hook wide
   { f: W.bell - 3, cInf: 10 }, // bell CU
-  { f: 126, cInf: 0 }, // yard aerial
+  { f: 130, cInf: 0 }, // yard aerial
   { f: W.parliament - 2, cInf: 12 }, // Members MS
   { f: W.tower - 16, cInf: 0 },
-  { f: 266, cInf: 10 }, // test frame
+  { f: 270, cInf: 10 }, // test frame
   { f: 364, cInf: 9 }, // foundry
   { f: 482, cInf: 0 }, // haul
   { f: 616, cInf: 11 }, // belfry
-  { f: 748, cInf: 6 }, // applause
+  { f: 752, cInf: 6 }, // applause
   { f: 804, cInf: 10 }, // crack CU
   { f: 901, cInf: 12 }, // treasurer
   { f: 971, cInf: 10 }, // plaster
