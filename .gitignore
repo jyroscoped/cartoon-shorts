@@ -18,3 +18,8 @@ references/
 
 # .mp4 files over 100 MB: scripts/ignore_big_mp4.sh appends them below (run before each commit)
 # --- big mp4 (auto) ---
+
+# audio render cache + stems (regenerate with python audio/mix.py)
+audio/_cache/
+audio/stem_*.wav
+audio/__pycache__/
