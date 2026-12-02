@@ -191,8 +191,8 @@ def cues():
 
     BIG = 165.0    # the great bell's strike note (E)
     # ------------------------------------------------ 1: hook, the cracked bong today
-    add(Cue(fr(W["sound"]), "bong_cracked", "the great bell today: a cracked BONG", lambda: (bell(rng(32), BIG, 7.0, 0.8), 0.0), -3, send=0.35))
-    add(Cue(fr(W["bell"]), "bong_cracked", "a second cracked BONG", lambda: (bell(rng(60), BIG, 6.0, 0.8), 0.0), -4, send=0.35))
+    add(Cue(fr(W["sound"]), "bong_cracked", "the great bell today: a cracked BONG", lambda: (bell(rng(32), BIG, 7.0, 0.8), 0.0), -4.5, send=0.35))
+    add(Cue(fr(W["bell"]), "bong_cracked", "a second cracked BONG", lambda: (bell(rng(60), BIG, 6.0, 0.8), 0.0), -5.5, send=0.35))
     add(Cue(fr(W["broken"]), "pigeons", "pigeons burst off the belfry ledge", lambda: (st(G.flag_flutter(1.0, rng(82))) * 0.8, 0.0), -15, send=0.1))
     # ------------------------------------------------ 2: parliament
     add(Cue(fr(W["parliament"]), "murmur", "members of parliament murmur", lambda: (B._murmur(2.6, rng(180), 8), 0.0), -15, lpf=3000, send=0.25))
@@ -244,7 +244,7 @@ def cues():
     add(Cue(fr(W["bong2"]), "bong", "a bigger bong", lambda: (bell(rng(1315), BIG, 4.0, 0.0, 1.0), 0.0), -6, send=0.35))
     add(Cue(fr(W["crack2"]), "crack", "a bigger crack", lambda: (crack_metal(rng(1352), 1.2), 0.0), -6, send=0.25))
     # ------------------------------------------------ 15: three years of quarter bells only
-    for w, f in [("hours", 415.3), ("rung", 370.0), ("bell4", 329.6)]:
+    for w, f in [("hours", 392.0), ("rung", 329.6), ("bell4", 261.6)]:
         add(Cue(fr(W[w]), "quarter", "a quarter bell rings", (lambda r=rr(), f=f: (quarter(r, f), 0.0)), -9, send=0.35, group="quarter"))
     add(Cue(fr(W["disgrace"]), "tut", "the public tut-tuts", lambda: (B._murmur(1.6, rng(1495), 5), 0.0), -15, lpf=3000, send=0.2))
     # ------------------------------------------------ 16: turn it, swap the hammer
@@ -259,7 +259,7 @@ def cues():
     add(Cue(fr(1795), "shutter", "another camera", lambda: (shutter(rng(1795)), 0.0), -16, p=-0.4, send=0.05))
     add(Cue(fr(W["bell6"]), "bong_cracked", "the bell rings over the tourists", lambda: (bell(rng(1801), BIG, 6.0, 0.6, 1.1, 0.7), 0.0), -9, send=0.45))
     # ------------------------------------------------ 19: so that bong is the sound of a broken bell
-    add(Cue(fr(W["bong3"]), "bong_cracked", "THE bong", lambda: (bell(rng(1899), BIG, 7.0, 0.7, 1.2), 0.0), -3, send=0.45))
+    add(Cue(fr(W["bong3"]), "bong_cracked", "THE bong", lambda: (bell(rng(1899), BIG, 7.0, 0.7, 1.2), 0.0), -5, send=0.45))
     add(Cue(fr(W["bell7"] - 2), "bong_cracked", "the final bong", lambda: (bell(rng(1996), BIG, 7.0, 0.7, 1.2), 0.0), -3, send=0.45))
     return C
 
