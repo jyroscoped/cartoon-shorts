@@ -198,6 +198,10 @@ export class World {
     if (tent) { tent.position.set(...TENT_AT); tent.rotation.y = -1.6; R.add(tent); }
     const tent2 = kitClone(kit, "stall-green", 3.0);
     if (tent2) { tent2.position.set(TENT_AT[0] + 4.5, D0, TENT_AT[2] - 9); tent2.rotation.y = -1.2; R.add(tent2); }
+    for (const [dx, dz, ry, k] of [[11, 2.5, -1.9, "stall-red"], [14, -5, -1.4, "stall-green"]] as const) {
+      const t3 = kitClone(kit, k, 3.0);
+      if (t3) { t3.position.set(TENT_AT[0] + dx, D0, TENT_AT[2] + dz); t3.rotation.y = ry; R.add(t3); }
+    }
     // the CAM agent's near framing objects: built once, never passed through the sight-line filter, toggled per frame
     for (const fg of FOREGROUND) {
       const o = kitClone(kit, fg.kit, fg.s ?? 1);

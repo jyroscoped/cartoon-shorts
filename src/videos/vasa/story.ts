@@ -203,19 +203,19 @@ const S9b = (f: number) => { const p = sp(9, 870); return dolly([p.x - 40, 2.6, 
 const S10a = (f: number) => dolly([2, D0 + 6.0, -31.5], [34, 8, 0], pushK(f, 932, 0.0016), { fov: 56 });
 const S10b = (f: number) => dolly([30, D0 + 1.6, -31.2], [46, 3, 1.5], pushK(f, W.bottom - 8, 0.002, 0.005, 30), { fov: 42, roll: -0.04 });
 // shots 11-12: the king at war (golden), MS then closer as he realises
-const S11a = (f: number) => dolly([CAMP.x - 7.4, D0 + 1.45, CAMP.z - 1.8], [CAMP.x + 0.2, D0 + 1.35, CAMP.z + 0.3], pushK(f, 1048, 0.002), { fov: 40 });
-const S12a = (f: number) => dolly([CAMP.x - 5.8, D0 + 1.4, CAMP.z - 1.1], [CAMP.x + 0.2, D0 + 1.3, CAMP.z + 0.5], pushK(f, W.unluckily, 0.0022, 0.006, 30), { fov: 40, roll: 0.03 });
+const S11a = (f: number) => dolly([CAMP.x - 7.4, D0 + 0.75, CAMP.z - 1.8], [CAMP.x + 0.2, D0 + 1.55, CAMP.z + 0.3], pushK(f, 1048, 0.002), { fov: 40 });
+const S12a = (f: number) => dolly([CAMP.x - 5.8, D0 + 0.8, CAMP.z - 1.1], [CAMP.x + 0.2, D0 + 1.5, CAMP.z + 0.5], pushK(f, W.unluckily, 0.0022, 0.006, 30), { fov: 40, roll: 0.03 });
 // shot 13: the explanation card over the golden harbour
 export const CARD_AT: V3 = [-2, 4.2, -8];
 const S13a = (f: number) => dolly([-9.5, 3.6, -9.5], CARD_AT, pushK(f, 1162, 0.0018), { fov: 40 });
 // shot 14: the canoe (golden): 3/4 at the sitter, wider for the flip
 const S14a = (f: number) => dolly([CANOE.x - 5.6, 1.6, CANOE.z - 3.0], [CANOE.x, 1.0, CANOE.z], pushK(f, 1248, 0.002), { fov: 40 });
-const S14b = (f: number) => dolly([CANOE.x - 7.2, 1.9, CANOE.z - 3.8], [CANOE.x, 1.0, CANOE.z + 0.4], pushK(f, W.wobble - 6, 0.0025), { fov: 44, roll: -0.04 });
+const S14b = (f: number) => dolly([CANOE.x - 5.0, 0.9, CANOE.z - 1.6], [CANOE.x, 0.7, CANOE.z + 0.8], pushK(f, W.wobble - 6, 0.0025), { fov: 44, roll: -0.12 });
 // shot 15: low from the water up at the docked ship: tall as a house standing on its toes
 const S15a = (f: number) => dolly([10, 0.9, -11], [-1, 12, -24], pushK(f, 1399, 0.004, 0.006, 30), { fov: 50, roll: 0.06 });
 // shots 16-17: the inquiry at a table on the quay; up to the sky on "Only God knows"; back for the promotions
 const S16a = (f: number) => dolly([BENCH_AT[0] + 1.0, D0 + 2.2, BENCH_AT[2] + 8.0], [BENCH_AT[0] - 0.2, D0 + 1.4, BENCH_AT[2] + 0.8], pushK(f, 1436, 0.0018), { fov: 46 });
-const S16b = (f: number) => dolly([BENCH_AT[0] + 0.3, D0 + 1.8, BENCH_AT[2] + 7.4], [BENCH_AT[0] - 1.0, D0 + 1.55, BENCH_AT[2] + 2.2], pushK(f, W.kingApproved - 8, 0.002), { fov: 42, roll: 0.03 });
+const S16b = (f: number) => dolly([BENCH_AT[0] + 0.3, D0 + 1.8, BENCH_AT[2] + 7.4], [BENCH_AT[0] - 0.7, D0 + 1.55, BENCH_AT[2] + 2.2], pushK(f, W.kingApproved - 8, 0.002), { fov: 42, roll: 0.03 });
 const S16c = (f: number) => dolly([BENCH_AT[0] + 1.0, D0 + 0.9, BENCH_AT[2] + 7.2], [BENCH_AT[0] - 0.5, D0 + 9, BENCH_AT[2] - 4], pushK(f, W.only - 6, 0.0025), { fov: 46, roll: -0.04 });
 const S17a = (f: number) => dolly([BENCH_AT[0] + 2.6, D0 + 1.9, BENCH_AT[2] + 6.8], [BENCH_AT[0], D0 + 1.4, BENCH_AT[2] + 1.6], pushK(f, 1583, 0.002, 0.005, 30), { fov: 42 });
 // shot 18: 1961 — the ship comes back up in the harbour (from the quay)

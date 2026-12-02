@@ -55,7 +55,7 @@ export const LOOK: Record<"day" | "golden", WorldLook> = {
     // sunset, not dusk: #ffd08a horizon, peach/orange through ~10 deg, warm rose at 20, muted warm mauve only near the top
     // (the golden grade adds ~+11/255 blue to shadows/mids, so these lean warm)
     sky: { c: ["#ffc47c", "#f7ae78", "#e8967c", "#c4848e", "#8a6f8a"], e: [0, 4, 10, 20, 40] },
-    water: { near: "#3d4ea0", mid: "#5a64a8", far: "#f0b98a", crest: "#e8b090", trough: "#2c3a7c", glint: "#ffe2b0", shade: [0.5, 0.52, 0.78] },
+    water: { near: "#5560b8", mid: "#7a78c0", far: "#f0b98a", crest: "#e8b090", trough: "#2c3a7c", glint: "#ffe2b0", shade: [0.5, 0.52, 0.78] },
     cloud: { lit: "#ffd2a8", mid: "#f2a08f", shade: "#a98fc4" },
     bounce: [0.04, 0.02, 0.0],
     sat: 1.1,

@@ -351,7 +351,7 @@ const canoe = (cam: CamInfo, t: number, out: Stage) => {
       out.fx.push({ key: `stars${q(s, 30)}`, cw: 420, ch: 210, draw: (p) => fxStars(p, q(s, 30)), x: CANOE.x + 0.3, y: 0.75, z: CANOE.z + 1.3, w: 0.75, h: 0.375 });
     }
     const su = (f - W.flips - 9) / 26;
-    if (su >= 0 && su < 1) out.fx.push({ key: `splash${q(su, 30)}`, cw: 800, ch: 800, draw: (p) => fxSplash(p, q(su, 30)), x: CANOE.x, y: 1.2, z: CANOE.z + 0.9, w: 3.6, h: 3.6 });
+    if (su >= 0 && su < 1) out.fx.push({ key: `splash${q(su, 30)}`, cw: 800, ch: 800, draw: (p) => fxSplash(p, q(su, 30)), x: CANOE.x, y: 0.8, z: CANOE.z + 0.6, w: 2.2, h: 2.2 });
     const ru = ((t * 0.5) % 1);
     out.fx.push({ key: `ring${q(ru, 30)}`, cw: 600, ch: 600, draw: (p) => fxRing(p, q(ru, 30)), x: CANOE.x + 0.3, y: 0.03, z: CANOE.z + 1.3, w: 2.4, h: 2.4, flat: true });
   }
