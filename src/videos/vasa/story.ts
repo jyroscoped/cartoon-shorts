@@ -223,12 +223,8 @@ const S18a = (f: number) => dolly([-24, D0 + 3.2, -40], [0, 5, 1.5], pushK(f, 16
 const S18b = (f: number) => dolly([-14, D0 + 1.8, -34], [0, 7, 1.5], pushK(f, W.pulled - 10, 0.0022, 0.005, 30), { fov: 48, roll: 0.03 });
 // shot 19: tourists on the quay at the docked ship; crane out to end on "sail"
 const S19a = (f: number) => dolly([14, D0 + 2.0, -42], [0, D0 + 3, -28], pushK(f, 1811, 0.002), { fov: 44 });
-const CRANE: V3[] = [[16, 64, -26], [18, 20, 10], [-2, 6, -26]];
-const S19c = (f: number): Shot => {
-  const a = S19a(1856), s = glide((f - 1856) / 80), r = 1 - s, [C, B, L] = CRANE;
-  return { pos: [0, 1, 2].map((i) => r * r * a.pos[i] + 2 * s * r * C[i] + s * s * B[i]) as V3,
-    look: [0, 1, 2].map((i) => a.look[i] + (L[i] - a.look[i]) * s) as V3, fov: 44 + 4 * s, roll: 0 };
-};
+// final: cut to a wide from the water and pull back slowly (1/pushK) until "sail": ship, quay and crowd in one frame
+const S19c = (f: number): Shot => dolly([40, 13, 4], [-4, 8, -27], 0.88 / pushK(f, 1856, 0.003), { fov: 46, roll: 0 });
 
 const CAMS: Record<number, Key[]> = {
   1: [{ f: 0, s: S1a }, { f: W.sank, cut: true, s: S1b }],
