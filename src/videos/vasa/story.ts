@@ -137,8 +137,8 @@ export const canoeRoll = (f: number) => {
 
 // ---------------- places ----------------
 export const KING_AT: V3 = [5.2, D0, -33.4];
-export const CAMP = { x: 70, z: -76 }; // the king at war (park area of the town)
-export const TENT_AT: V3 = [73.5, D0, -80];
+export const CAMP = { x: 172, z: -70 }; // the king at war: open fields east of the town, low sun over the hills
+export const TENT_AT: V3 = [178.5, D0, -66.5];
 export const BENCH_AT: V3 = [-22, D0, -36.2]; // inquiry table on the quay
 
 // ---------------- camera ----------------
@@ -193,7 +193,7 @@ const S5b = (f: number) => dolly([2, 4.5, 4], [0, 8.5, -24], pushK(f, W.stops - 
 const S6a = (f: number) => { const e = onShip(sp(6, 600), -4, -0.6); return dolly(add(e, [2.2, 2.0, -7.0]), add(e, [0, 1.5, 0]), pushK(f, 589, 0.003), { fov: 42, roll: 0.03 }); };
 // shot 7: behind the cheering crowd on the quay, the ship pulls out; the salute; the sails fill
 const S7a = (f: number) => dolly([-10, D0 + 3.4, -46], [6, D0 + 6, -14], pushK(f, 647, 0.0018), { fov: 46 });
-const S7b = (f: number) => dolly([-4, D0 + 2.4, -40], [12, D0 + 9, -4], pushK(f, W.salute - 12, 0.0025, 0.005, 26), { fov: 46, roll: -0.03 });
+const S7b = (f: number) => dolly([-4, D0 + 2.4, -40], [12, D0 + 9, -4], pushK(f, W.salute - 12, 0.0025, 0.005, 26), { fov: 54, roll: -0.03 });
 // shot 8: water-level side view out in the harbour: lean and recover
 const S8a = (f: number) => { const p = sp(8, f); return dolly([p.x + 10, 2.2, p.z + 26], [p.x, 11, p.z], pushK(f, 756, 0.0018), { fov: 56 }); };
 // shot 9: close on the lower gunports as the water reaches them
@@ -203,14 +203,14 @@ const S9b = (f: number) => { const p = sp(9, 870); return dolly([p.x - 40, 2.6, 
 const S10a = (f: number) => dolly([2, D0 + 6.0, -31.5], [34, 8, 0], pushK(f, 932, 0.0016), { fov: 56 });
 const S10b = (f: number) => dolly([30, D0 + 1.6, -31.2], [46, 3, 1.5], pushK(f, W.bottom - 8, 0.002, 0.005, 30), { fov: 42, roll: -0.04 });
 // shots 11-12: the king at war (golden), MS then closer as he realises
-const S11a = (f: number) => dolly([CAMP.x - 4.0, D0 + 1.5, CAMP.z - 7.2], [CAMP.x - 0.3, D0 + 1.3, CAMP.z], pushK(f, 1048, 0.002), { fov: 40 });
-const S12a = (f: number) => dolly([CAMP.x - 2.5, D0 + 1.45, CAMP.z - 5.6], [CAMP.x - 0.5, D0 + 1.25, CAMP.z], pushK(f, W.unluckily, 0.0022, 0.006, 30), { fov: 40, roll: 0.03 });
+const S11a = (f: number) => dolly([CAMP.x - 7.4, D0 + 1.45, CAMP.z - 1.8], [CAMP.x + 0.2, D0 + 1.35, CAMP.z + 0.3], pushK(f, 1048, 0.002), { fov: 40 });
+const S12a = (f: number) => dolly([CAMP.x - 5.8, D0 + 1.4, CAMP.z - 1.1], [CAMP.x + 0.2, D0 + 1.3, CAMP.z + 0.5], pushK(f, W.unluckily, 0.0022, 0.006, 30), { fov: 40, roll: 0.03 });
 // shot 13: the explanation card over the golden harbour
 export const CARD_AT: V3 = [-2, 4.2, -8];
-const S13a = (f: number) => dolly([-2, 4.2, -14.5], CARD_AT, pushK(f, 1162, 0.0018), { fov: 40 });
+const S13a = (f: number) => dolly([-9.5, 3.6, -9.5], CARD_AT, pushK(f, 1162, 0.0018), { fov: 40 });
 // shot 14: the canoe (golden): 3/4 at the sitter, wider for the flip
-const S14a = (f: number) => dolly([CANOE.x + 4.2, 1.8, CANOE.z - 5.5], [CANOE.x, 0.9, CANOE.z], pushK(f, 1248, 0.002), { fov: 40 });
-const S14b = (f: number) => dolly([CANOE.x + 5.5, 2.2, CANOE.z - 7.5], [CANOE.x, 1.0, CANOE.z], pushK(f, W.wobble - 6, 0.0025), { fov: 44, roll: -0.04 });
+const S14a = (f: number) => dolly([CANOE.x - 5.6, 1.6, CANOE.z - 3.0], [CANOE.x, 1.0, CANOE.z], pushK(f, 1248, 0.002), { fov: 40 });
+const S14b = (f: number) => dolly([CANOE.x - 7.2, 1.9, CANOE.z - 3.8], [CANOE.x, 1.0, CANOE.z + 0.4], pushK(f, W.wobble - 6, 0.0025), { fov: 44, roll: -0.04 });
 // shot 15: low from the water up at the docked ship: tall as a house standing on its toes
 const S15a = (f: number) => dolly([10, 0.9, -11], [-1, 12, -24], pushK(f, 1399, 0.004, 0.006, 30), { fov: 50, roll: 0.06 });
 // shots 16-17: the inquiry at a table on the quay; up to the sky on "Only God knows"; back for the promotions
@@ -309,5 +309,4 @@ export const focusAt = (id: number, f: number): V3 => {
 export type Fg = { a: number; b: number; kit: string; pos: V3; s?: number; yaw?: number };
 export const FOREGROUND: Fg[] = [
   { a: W.king - 2, b: 243, kit: "plant_bushDetailed", pos: [KING_AT[0] - 1.9, D0, KING_AT[2] - 2.4], s: 0.9, yaw: 0.4 },
-  { a: 1052, b: 1166, kit: "plant_bushLarge", pos: [CAMP.x - 1.9, D0, CAMP.z - 3.0], s: 1.0, yaw: 1.1 },
 ];

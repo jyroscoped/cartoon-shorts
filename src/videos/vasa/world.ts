@@ -195,9 +195,9 @@ export class World {
     this.canoe = kitClone(kit, "canoe", 0.34);
     if (this.canoe) { this.canoe.rotation.order = "YXZ"; R.add(this.canoe); }
     const tent = kitClone(kit, "stall-red", 3.4);
-    if (tent) { tent.position.set(...TENT_AT); tent.rotation.y = -0.5; R.add(tent); }
+    if (tent) { tent.position.set(...TENT_AT); tent.rotation.y = -1.6; R.add(tent); }
     const tent2 = kitClone(kit, "stall-green", 3.0);
-    if (tent2) { tent2.position.set(TENT_AT[0] - 7.5, D0, TENT_AT[2] - 2.5); tent2.rotation.y = 0.4; R.add(tent2); }
+    if (tent2) { tent2.position.set(TENT_AT[0] + 4.5, D0, TENT_AT[2] - 9); tent2.rotation.y = -1.2; R.add(tent2); }
     // the CAM agent's near framing objects: built once, never passed through the sight-line filter, toggled per frame
     for (const fg of FOREGROUND) {
       const o = kitClone(kit, fg.kit, fg.s ?? 1);
@@ -285,7 +285,7 @@ export class World {
     if (sp) this.ship.update(sp, t);
     if (this.canoe) {
       this.canoe.visible = id === 14 || id === 13;
-      this.canoe.position.set(CANOE.x, 0.0, CANOE.z); this.canoe.rotation.set(id === 14 ? canoeRoll(f) : 0, 1.45, 0, "YXZ");
+      this.canoe.position.set(CANOE.x, 0.0, CANOE.z); this.canoe.rotation.set(id === 14 ? canoeRoll(f) : 0, -0.12, 0, "YXZ");
     }
     for (const sm of this.smoke) {
       const u = (t * 0.11 + sm.k) % 1, sz = 3 + u * 9;

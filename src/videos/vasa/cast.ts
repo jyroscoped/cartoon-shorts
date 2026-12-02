@@ -322,7 +322,7 @@ const kingCamp = (id: number, cam: CamInfo, t: number, out: Stage) => {
   add(out, cam, { i: 500, o: KING, okey: "king" }, [CAMP.x, D0, CAMP.z], { mode: "stand", expr, blink: lidAt(t, 500), facing: 1 });
   if (id === 12) {
     const tick = clamp01((f - (W.approved - 4)) / 6);
-    out.fx.push({ key: `plan${q(tick, 10)}`, cw: 500, ch: 400, draw: (p) => fxPlan(p, q(tick, 10)), x: CAMP.x - 1.0, y: D0 + 1.3, z: CAMP.z - 0.35, w: 0.95, h: 0.76, rot: 0.12 });
+    out.fx.push({ key: `plan${q(tick, 10)}`, cw: 500, ch: 400, draw: (p) => fxPlan(p, q(tick, 10)), x: CAMP.x - 0.3, y: D0 + 1.3, z: CAMP.z + 0.95, w: 0.95, h: 0.76, rot: 0.12 });
   }
 };
 
@@ -330,7 +330,7 @@ const kingCamp = (id: number, cam: CamInfo, t: number, out: Stage) => {
 const card = (t: number, out: Stage) => {
   const f = F_(t), ang = q(-0.55 * (1 - smooth((f - (W.heaviest - 6)) / 30)) + 0.04 * Math.sin(t * 3) * smooth((f - W.low) / 10), 60), arrow = q(smooth((f - (W.heaviest - 6)) / 30), 30);
   const pop = q(smooth((f - 1170) / 8), 20);
-  out.fx.push({ key: `ballast${ang}|${arrow}`, cw: 900, ch: 900, draw: (p) => fxBallast(p, ang, false, arrow), x: CARD_AT[0], y: CARD_AT[1], z: CARD_AT[2], w: 4.6 * pop + 0.01, h: 4.6 * pop + 0.01 });
+  out.fx.push({ key: `ballast${ang}|${arrow}`, cw: 900, ch: 900, draw: (p) => fxBallast(p, ang, false, arrow), x: CARD_AT[0], y: CARD_AT[1], z: CARD_AT[2], w: 3.5 * pop + 0.01, h: 3.5 * pop + 0.01 });
 };
 
 /** the canoe (shot 14): sits, stands, wobbles, flips */
@@ -340,20 +340,20 @@ const canoe = (cam: CamInfo, t: number, out: Stage) => {
     const standing = f >= W.stand - 2, y = standing ? 0.22 : 0.05;
     const expr: Expr = f >= W.wobble ? "shock" : standing ? "grin" : "smile";
     const lean = r * (cam.right.x > 0 ? 1 : -1);
-    add(out, cam, who, [CANOE.x - Math.sin(r) * 0.9, y + 0.1 - (1 - Math.cos(r)) * 0.5, CANOE.z], { mode: standing ? "stand" : "sit", expr, blink: lidAt(t, 900), wave: f >= W.wobble ? q(0.8 + 0.2 * Math.sin(t * 25), 30) : undefined },
+    add(out, cam, who, [CANOE.x, y + 0.1 - (1 - Math.cos(r)) * 0.5, CANOE.z - Math.sin(r) * 0.9], { mode: standing ? "stand" : "sit", expr, blink: lidAt(t, 900), wave: f >= W.wobble ? q(0.8 + 0.2 * Math.sin(t * 25), 30) : undefined },
       { roll: lean, noBlob: true });
   } else {
     const u = clamp01((f - W.flips - 3) / 8);
-    if (u < 1) add(out, cam, who, [CANOE.x - 1.2 * u, 0.4 - 1.4 * u, CANOE.z], { mode: "fall", expr: "shock", tilt: 40 * u, blink: 0 }, { roll: -1.2 * u, noBlob: true });
+    if (u < 1) add(out, cam, who, [CANOE.x, 0.4 - 1.4 * u, CANOE.z + 1.2 * u], { mode: "fall", expr: "shock", tilt: 40 * u, blink: 0 }, { roll: -1.2 * u, noBlob: true });
     else {
-      add(out, cam, who, [CANOE.x - 1.3, -0.62 + 0.03 * Math.sin(t * 2.2), CANOE.z - 0.4], { mode: "sit", expr: "dazed", blink: lidAt(t, 900) }, { noBlob: true });
+      add(out, cam, who, [CANOE.x + 0.3, -0.62 + 0.03 * Math.sin(t * 2.2), CANOE.z + 1.3], { mode: "sit", expr: "dazed", blink: lidAt(t, 900) }, { noBlob: true });
       const s = (t * 0.9) % 1;
-      out.fx.push({ key: `stars${q(s, 30)}`, cw: 420, ch: 210, draw: (p) => fxStars(p, q(s, 30)), x: CANOE.x - 1.3, y: 0.75, z: CANOE.z - 0.4, w: 0.75, h: 0.375 });
+      out.fx.push({ key: `stars${q(s, 30)}`, cw: 420, ch: 210, draw: (p) => fxStars(p, q(s, 30)), x: CANOE.x + 0.3, y: 0.75, z: CANOE.z + 1.3, w: 0.75, h: 0.375 });
     }
     const su = (f - W.flips - 9) / 26;
-    if (su >= 0 && su < 1) out.fx.push({ key: `splash${q(su, 30)}`, cw: 800, ch: 800, draw: (p) => fxSplash(p, q(su, 30)), x: CANOE.x - 0.8, y: 1.2, z: CANOE.z, w: 3.6, h: 3.6 });
+    if (su >= 0 && su < 1) out.fx.push({ key: `splash${q(su, 30)}`, cw: 800, ch: 800, draw: (p) => fxSplash(p, q(su, 30)), x: CANOE.x, y: 1.2, z: CANOE.z + 0.9, w: 3.6, h: 3.6 });
     const ru = ((t * 0.5) % 1);
-    out.fx.push({ key: `ring${q(ru, 30)}`, cw: 600, ch: 600, draw: (p) => fxRing(p, q(ru, 30)), x: CANOE.x - 1.3, y: 0.03, z: CANOE.z - 0.4, w: 2.4, h: 2.4, flat: true });
+    out.fx.push({ key: `ring${q(ru, 30)}`, cw: 600, ch: 600, draw: (p) => fxRing(p, q(ru, 30)), x: CANOE.x + 0.3, y: 0.03, z: CANOE.z + 1.3, w: 2.4, h: 2.4, flat: true });
   }
 };
 
