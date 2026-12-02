@@ -77,7 +77,7 @@ export const DOCK = { x: 0, z: -24.2 };
 /** test roll (shots 4-6): 30 sailors cross the deck every 1.2 s, each crossing pushes the roll a little further */
 const ROLL_T = 2.4;
 const testHeel = (f: number) => {
-  const a = lin([[W.run, 0], [W.after, 0.06], [W.rolls, 0.16], [W.stops, 0.27], [W.tips, 0.33], [W.then, 0.12], [647, 0.04]], f);
+  const a = lin([[W.run, 0], [W.after, 0.12], [W.rolls, 0.22], [W.stops, 0.34], [W.tips, 0.4], [W.then, 0.14], [647, 0.05]], f);
   return -a * Math.sin((2 * Math.PI * (T(f) - T(W.run))) / ROLL_T);
 };
 /** gusts (shots 8-9): lean, recover, then the big one */
@@ -179,7 +179,7 @@ const S1a = (f: number) => { const p = sp(1, f); return dolly([p.x + 50, 3.0, p.
 const S1b = (f: number) => { const p = sp(1, Math.min(f, W.sank - 1)); return dolly([p.x + 38, 2.0, p.z - 42], [p.x + 2, 7, p.z], pushK(f, W.sank, 0.004), { fov: 46, roll: 0.07 }); };
 // shot 2: aerial of the harbour town with the ship at the quay ("1628"), then the king on the quay
 const S2a = (f: number) => zoom([-44, 24, 14], [4, 7, -24], 48, pushK(f, 125, 0.0018));
-const S2b = (f: number) => dolly([KING_AT[0] - 2.6, D0 + 1.65, KING_AT[2] - 4.2], [KING_AT[0], D0 + 1.7, KING_AT[2]], pushK(f, W.king, 0.0022, 0.006, 32), { fov: 40, roll: -0.02 });
+const S2b = (f: number) => dolly([KING_AT[0] - 1.4, D0 + 1.45, KING_AT[2] - 5.6], [KING_AT[0] - 0.3, D0 + 1.35, KING_AT[2]], pushK(f, W.king, 0.0022, 0.006, 32), { fov: 40, roll: -0.02 });
 // shot 3: from the water, the hull side as the guns run out, then a crane up the tall stern ("high above the water")
 const S3a = (f: number) => dolly([6, 2.6, -8.5], [-2, 3.6, -19.6], pushK(f, 243, 0.002), { fov: 46 });
 const S3b = (f: number) => dolly([-4, 5, -6], [-12, 9.5, -20], pushK(f, W.high, 0.002), { fov: 48, roll: 0.03 });
@@ -187,7 +187,7 @@ const S3b = (f: number) => dolly([-4, 5, -6], [-12, 9.5, -20], pushK(f, W.high, 
 const S4a = (f: number) => { const e = onShip(sp(4, 360), 2, 0); return dolly(add(e, [6.5, 0.9, -1.8]), add(e, [0, 1.55, 0]), pushK(f, 351, 0.0025), { fov: 38 }); };
 const S4b = (f: number) => { const e = onShip(sp(4, 400), 0, 0); return dolly(add(e, [-3, 13, 15]), add(e, [1, 0.4, 0]), pushK(f, W.thirty, 0.0018), { fov: 46 }); };
 // shot 5: from the water, the whole ship rolling harder; closer on "tips over"
-const S5a = (f: number) => dolly([4, 3.2, 14], [0, 9, -24], pushK(f, 459, 0.0016), { fov: 50 });
+const S5a = (f: number) => dolly([4, 3.2, 14], [0, 9, -24], pushK(f, 459, 0.0016), { fov: 50, roll: -0.1 });
 const S5b = (f: number) => dolly([2, 4.5, 4], [0, 8.5, -24], pushK(f, W.stops - 10, 0.0025, 0.006, 30), { fov: 50, roll: 0.05 });
 // shot 6: admiral + builders MS on deck ("probably fine")
 const S6a = (f: number) => { const e = onShip(sp(6, 600), -4, -0.6); return dolly(add(e, [2.2, 2.0, -7.0]), add(e, [0, 1.5, 0]), pushK(f, 589, 0.003), { fov: 42, roll: 0.03 }); };
@@ -203,8 +203,8 @@ const S9b = (f: number) => { const p = sp(9, 870); return dolly([p.x - 40, 2.6, 
 const S10a = (f: number) => dolly([2, D0 + 6.0, -31.5], [34, 8, 0], pushK(f, 932, 0.0016), { fov: 56 });
 const S10b = (f: number) => dolly([30, D0 + 1.6, -31.2], [46, 3, 1.5], pushK(f, W.bottom - 8, 0.002, 0.005, 30), { fov: 42, roll: -0.04 });
 // shots 11-12: the king at war (golden), MS then closer as he realises
-const S11a = (f: number) => dolly([CAMP.x - 3.4, D0 + 1.7, CAMP.z - 6], [CAMP.x, D0 + 1.55, CAMP.z], pushK(f, 1048, 0.002), { fov: 40 });
-const S12a = (f: number) => dolly([CAMP.x - 1.6, D0 + 1.75, CAMP.z - 3.9], [CAMP.x + 0.2, D0 + 1.6, CAMP.z], pushK(f, W.unluckily, 0.0022, 0.006, 30), { fov: 38, roll: 0.03 });
+const S11a = (f: number) => dolly([CAMP.x - 4.0, D0 + 1.5, CAMP.z - 7.2], [CAMP.x - 0.3, D0 + 1.3, CAMP.z], pushK(f, 1048, 0.002), { fov: 40 });
+const S12a = (f: number) => dolly([CAMP.x - 2.5, D0 + 1.45, CAMP.z - 5.6], [CAMP.x - 0.5, D0 + 1.25, CAMP.z], pushK(f, W.unluckily, 0.0022, 0.006, 30), { fov: 40, roll: 0.03 });
 // shot 13: the explanation card over the golden harbour
 export const CARD_AT: V3 = [-2, 4.2, -8];
 const S13a = (f: number) => dolly([-2, 4.2, -14.5], CARD_AT, pushK(f, 1162, 0.0018), { fov: 40 });
@@ -214,8 +214,8 @@ const S14b = (f: number) => dolly([CANOE.x + 5.5, 2.2, CANOE.z - 7.5], [CANOE.x,
 // shot 15: low from the water up at the docked ship: tall as a house standing on its toes
 const S15a = (f: number) => dolly([10, 0.9, -11], [-1, 12, -24], pushK(f, 1399, 0.004, 0.006, 30), { fov: 50, roll: 0.06 });
 // shots 16-17: the inquiry at a table on the quay; up to the sky on "Only God knows"; back for the promotions
-const S16a = (f: number) => dolly([BENCH_AT[0] + 3.5, D0 + 2.0, BENCH_AT[2] + 5.5], [BENCH_AT[0], D0 + 1.4, BENCH_AT[2] + 0.5], pushK(f, 1436, 0.0018), { fov: 44 });
-const S16b = (f: number) => dolly([BENCH_AT[0] + 1.2, D0 + 1.7, BENCH_AT[2] + 6.2], [BENCH_AT[0] + 0.2, D0 + 1.6, BENCH_AT[2] + 2.6], pushK(f, W.kingApproved - 8, 0.002), { fov: 40, roll: 0.03 });
+const S16a = (f: number) => dolly([BENCH_AT[0] + 1.0, D0 + 2.2, BENCH_AT[2] + 8.0], [BENCH_AT[0] - 0.2, D0 + 1.4, BENCH_AT[2] + 0.8], pushK(f, 1436, 0.0018), { fov: 46 });
+const S16b = (f: number) => dolly([BENCH_AT[0] + 0.3, D0 + 1.8, BENCH_AT[2] + 7.4], [BENCH_AT[0] - 0.6, D0 + 1.55, BENCH_AT[2] + 2.2], pushK(f, W.kingApproved - 8, 0.002), { fov: 42, roll: 0.03 });
 const S16c = (f: number) => dolly([BENCH_AT[0] + 1.0, D0 + 0.9, BENCH_AT[2] + 7.2], [BENCH_AT[0] - 0.5, D0 + 9, BENCH_AT[2] - 4], pushK(f, W.only - 6, 0.0025), { fov: 46, roll: -0.04 });
 const S17a = (f: number) => dolly([BENCH_AT[0] + 2.6, D0 + 1.9, BENCH_AT[2] + 6.8], [BENCH_AT[0], D0 + 1.4, BENCH_AT[2] + 1.6], pushK(f, 1583, 0.002, 0.005, 30), { fov: 42 });
 // shot 18: 1961 — the ship comes back up in the harbour (from the quay)

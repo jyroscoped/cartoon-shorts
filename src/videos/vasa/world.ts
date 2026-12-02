@@ -44,7 +44,7 @@ const haloTex = () => ctex("sunHalo", 256, 256, (g) => {
 });
 /** per-shot sun override (lighting.md 9.1 notes: front-light the town wide); story.ts ShotDef sunAz/sunEl win if present */
 // shot 12: the park is ringed by trees and houses, so a low sun ahead-right puts the whole lawn in their shadow
-const SUN_SHOT: Record<number, { az?: number; el?: number }> = { 2: { az: 120 } };
+const SUN_SHOT: Record<number, { az?: number; el?: number }> = { 2: { az: 120 }, 3: { az: 145, el: 40 }, 5: { az: 140, el: 40 }, 15: { az: 140 } };
 const smokeTex = () => ctex("smoke", 256, 256, (g) => {
   const p = new Pen(g);
   for (const [x, y, r, c] of [[90, 150, 60, "#8f8d96"], [150, 120, 70, "#a3a1aa"], [170, 165, 55, "#8f8d96"], [120, 100, 50, "#b4b2ba"]] as const) p.ell(x, y, r, r * 0.85, c, 0);
@@ -150,7 +150,7 @@ export class World {
     b.add(quadUp(-900, 900, -30, 30, 225, 7.5, -0.6 - D0), M.bed);
     // inquiry table on the quay (shots 16-17)
     b.add(boxGeo(V(BENCH_AT[0] - 2.2, D0 + 0.95, BENCH_AT[2] - 0.45), V(BENCH_AT[0] + 2.2, D0 + 1.05, BENCH_AT[2] + 0.45), 2), M.wood);
-    b.add(boxGeo(V(BENCH_AT[0] - 2.1, D0, BENCH_AT[2] - 0.4), V(BENCH_AT[0] + 2.1, D0 + 0.95, BENCH_AT[2] + 0.4), 2), lam("cloth", () => ({ color: "#2a5aa8" })));
+    b.add(boxGeo(V(BENCH_AT[0] - 2.1, D0, BENCH_AT[2] - 0.4), V(BENCH_AT[0] + 2.1, D0 + 0.95, BENCH_AT[2] + 0.4), 2), lam("deskwood", () => ({ color: "#6b3f2a" })));
     b.build(R);
     buildTown(R, kit, sightLines());
 
@@ -182,7 +182,7 @@ export class World {
 
     // chimney smoke
     const smokeT = smokeTex();
-    for (const [top, n] of [[[-22, D0 + 30.6, -77], 7], [[-80, D0 + 24.6, 93], 6]] as const)
+    for (const [top, n] of [] as [number[], number][])
       for (let k = 0; k < n; k++) {
         const mat = new THREE.MeshLambertMaterial({ map: smokeT, transparent: true, depthWrite: false });
         const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), mat);
@@ -196,6 +196,8 @@ export class World {
     if (this.canoe) { this.canoe.rotation.order = "YXZ"; R.add(this.canoe); }
     const tent = kitClone(kit, "stall-red", 3.4);
     if (tent) { tent.position.set(...TENT_AT); tent.rotation.y = -0.5; R.add(tent); }
+    const tent2 = kitClone(kit, "stall-green", 3.0);
+    if (tent2) { tent2.position.set(TENT_AT[0] - 7.5, D0, TENT_AT[2] - 2.5); tent2.rotation.y = 0.4; R.add(tent2); }
     // the CAM agent's near framing objects: built once, never passed through the sight-line filter, toggled per frame
     for (const fg of FOREGROUND) {
       const o = kitClone(kit, fg.kit, fg.s ?? 1);

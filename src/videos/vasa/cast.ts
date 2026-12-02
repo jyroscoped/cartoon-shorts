@@ -365,13 +365,13 @@ const inquiry = (id: number, cam: CamInfo, t: number, out: Stage) => {
   const accused: [Outfit, string, V3][] = [[builder(0, promoted), promoted ? "bp0" : "b0", [BENCH_AT[0] - 1.9, D0, BENCH_AT[2] + 1.9]],
     [builder(1, promoted), promoted ? "bp1" : "b1", [BENCH_AT[0] - 0.6, D0, BENCH_AT[2] + 2.3]], [ADMIRAL, "adm", [BENCH_AT[0] + 1.5, D0, BENCH_AT[2] + 2.1]]];
   accused.forEach(([o, key, at], k) => {
-    const expr: Expr = promoted ? (k % 2 ? "laugh" : "grin") : id === 17 ? (f >= W.punished ? "relief" : "nervous") : f >= W.only - 2 ? "nervous" : f >= W.kingApproved - 2 ? "smile_closed" : "nervous";
+    const expr: Expr = promoted ? (k % 2 ? "laugh" : "grin") : id === 17 ? (f >= W.punished ? "relief" : "nervous") : f >= W.only - 2 ? "nervous" : f >= W.kingApproved - 2 ? (["smile_closed", "nervous", "stern"] as Expr[])[k] : (["nervous", "smile", "stern"] as Expr[])[k];
     add(out, cam, { i: 960 + k, o, okey: key }, at, { mode: "stand", expr, blink: lidAt(t, 960 + k), wave: promoted && k !== 2 ? q(Math.sin(t * 8 + k), 30) : undefined });
     if (promoted) out.fx.push({ key: "medal", cw: 200, ch: 300, draw: fxMedal, x: at[0] + 0.02, y: D0 + 1.12, z: at[2] + 0.12, w: 0.2, h: 0.3 });
   });
   if (id === 16 && f >= W.kingApproved - 4 && f < W.only - 6) {
     const pop = q(easeO((f - (W.kingApproved - 4)) / 8), 20);
-    out.fx.push({ key: `thought${pop}`, cw: 600, ch: 600, draw: (p) => fxThought(p, pop), x: BENCH_AT[0] - 0.1, y: D0 + 2.65, z: BENCH_AT[2] + 2.3, w: 1.3, h: 1.3 });
+    out.fx.push({ key: `thought${pop}`, cw: 600, ch: 600, draw: (p) => fxThought(p, pop), x: BENCH_AT[0] - 0.1, y: D0 + 2.4, z: BENCH_AT[2] + 2.3, w: 1.2, h: 1.2 });
   }
   if (id === 16 && f >= W.only - 8) out.fx.push({ key: `rays${q(t % 1, 15)}`, cw: 800, ch: 800, draw: (p) => fxRays(p, q(t % 1, 15)), x: BENCH_AT[0] - 0.5, y: D0 + 20, z: BENCH_AT[2] - 12, w: 22, h: 22, soft: true });
   if (promoted && f < W.promoted + 12) {

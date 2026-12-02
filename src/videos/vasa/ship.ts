@@ -7,6 +7,7 @@ import * as THREE from "three";
 import { Batch, V, lam, boxGeo } from "./build";
 import { ctex, beamHD } from "./paint";
 import { twoTone } from "./shade";
+import { NOINK } from "./ink";
 
 export type ShipPose = { x: number; z: number; yaw: number; heel: number; pitch: number; sink: number; sails: number; guns: number; lids: number; flagT: number };
 export const L0 = -20, L1 = 20; // stern .. bow (m)
@@ -38,7 +39,7 @@ const hullTex = () => ctex("vasaHull", 1024, 1024, (g, r) => {
   // dark oiled oak strakes with near-black seams, a paler wale band at each gun deck
   const S = 1024, n = 32, h = S / n;
   for (let k = 0; k < n; k++) {
-    const c = ["#5b3a24", "#62402a", "#563620", "#6a452c"][Math.floor(r() * 4)];
+    const c = ["#8a5a3a", "#94643f", "#7e5234", "#9a6a45"][Math.floor(r() * 4)];
     g.fillStyle = c; g.fillRect(0, k * h, S, h);
     g.fillStyle = "rgba(20,10,6,.85)"; g.fillRect(0, k * h, S, 2.5);
     for (let j = 0; j < 4; j++) { const x = r() * S; g.fillStyle = "rgba(20,10,6,.6)"; g.fillRect(x, k * h, 2, h); }
@@ -170,10 +171,10 @@ export class Ship {
     ens.position.set(L0 - 0.8, tY + 4.0, 0); ens.castShadow = true;
     G.add(ens); this.flags.push({ mesh: ens, w: -6, base: Float32Array.from(eg.attributes.position.array as Float32Array) });
     // shrouds: lines from the rail to below each fighting top
-    const rope = lam("rope", () => ({ color: "#3b2a1e" }));
+    const rope = lam("rope", () => ({ color: "#2a1e2a" }));
     for (const [mx, , yards] of MASTS) for (const side of [-1, 1]) for (let k = -2; k <= 2; k++) {
       const a = V(mx + k * 0.9, DECK + 1, side * (halfBeam(0.5) * 0.9 + 0.3)), c = V(mx, yards[0] - 1.1, side * 0.9);
-      const g = new THREE.CylinderGeometry(0.035, 0.035, a.distanceTo(c), 4);
+      const g = new THREE.CylinderGeometry(0.028, 0.028, a.distanceTo(c), 4);
       b.add(g, rope, new THREE.Matrix4().compose(a.clone().add(c).multiplyScalar(0.5), new THREE.Quaternion().setFromUnitVectors(V(0, 1, 0), c.clone().sub(a).normalize()), V(1, 1, 1)));
     }
     // stays between the mastheads and to the bowsprit
@@ -182,6 +183,8 @@ export class Ship {
       b.add(g, rope, new THREE.Matrix4().compose(a.clone().add(c).multiplyScalar(0.5), new THREE.Quaternion().setFromUnitVectors(V(0, 1, 0), c.clone().sub(a).normalize()), V(1, 1, 1)));
     }
     b.build(G);
+    // rigging draws its own thin dark line: keep it out of the world ink pass (it doubled every rope to 6-14 px)
+    G.traverse((o) => { if ((o as THREE.Mesh).material === rope) o.layers.set(NOINK); });
     // ---- gunports: dark opening (static), red lid + bronze gun (posed) ----
     const holeM = lam("vasaHole", () => ({ color: "#140d0b" }));
     const gunM = twoTone(new THREE.MeshPhongMaterial({ color: "#6a5426", specular: "#d8c27a", shininess: 40 }), 0.15);
