@@ -184,7 +184,7 @@ const S17b = (f: number) => dolly([CAR[0] + 1.6, DUNE + 2.1, CAR[2] + 6.4], [CAR
 const S18a = (f: number) => dolly([PARK[0] + 5.4, DUNE + 2.2, PARK[2] + 16.6], [PARK[0] + 1.0, DUNE + 1.4, PARK[2] + 7.6], pushK(f, 1867, 0.002), { fov: 48 });
 // 19: the sign; pull back over the park, the beach and the sea at sunset
 const S19a = (f: number) => dolly([PARK[0] + 1.2, DUNE + 1.6, PARK[2] + 9.4], [PARK[0], DUNE + 1.3, PARK[2]], pushK(f, 1960, 0.0024), { fov: 40 });
-const S19b = (f: number) => dolly([PARK[0] + 2.4, DUNE + 3.4, PARK[2] + 9.5], [PARK[0] + 0.6, DUNE + 0.4, PARK[2] - 30], 1 / pushK(f, W.whale5 - 3, 0.0015), { fov: 46 });
+const S19b = (f: number) => dolly([PARK[0] + 0.3, DUNE + 3.4, PARK[2] + 9.5], [PARK[0] + 0.6, DUNE + 0.4, PARK[2] - 30], 1 / pushK(f, W.whale5 - 3, 0.0015), { fov: 46 });
 
 const CAMS: Record<number, Key[]> = {
   1: [{ f: 0, s: S1a }, { f: W.plan - 2, cut: true, s: S1b }],

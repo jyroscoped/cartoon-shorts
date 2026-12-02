@@ -191,6 +191,7 @@ export const fxPacket = (p: Pen, burst: number) => {
   p.stroke([[60, 100 - 60 * sq], [240, 100 - 60 * sq]], 6, "#f4f1ea");
   p.ell(150, 100, 34, 26 * sq, "#f4f1ea", 5);
   p.ell(150, 100, 20, 14 * sq, KET, 0);
+  if (sq > 0.75) { const g = p.g; g.fillStyle = "#f4f1ea"; g.font = "900 34px Arial Black, Arial, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("KETCHUP", 150, 150, 200); }
 };
 /** a ketchup splat on the ground (600 x 600, laid flat), u grows it */
 export const fxSplat = (p: Pen, u: number) => {

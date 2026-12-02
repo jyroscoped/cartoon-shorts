@@ -70,7 +70,9 @@ const crateTex = () => ctex("crate", 256, 256, (g, r) => {
   for (let y = 0; y < 256; y += 64) { g.fillStyle = "rgba(90,58,30,0.6)"; g.fillRect(0, y, 256, 4); }
   for (let i = 0; i < 60; i++) { g.fillStyle = `rgba(${r() < 0.5 ? "120,80,40" : "220,180,120"},0.3)`; g.fillRect(0, r() * 256, 256, 1 + r() * 2); }
   g.fillStyle = "#c0353a"; g.fillRect(0, 96, 256, 64);
-  // three dynamite sticks with fuses (no words)
+  // a stencilled DYNAMITE above the band, three dynamite sticks with fuses on it
+  g.fillStyle = "#2a1a12"; g.font = "900 40px Arial Black, Arial, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("DYNAMITE", 128, 58, 220);
+  g.fillText("DANGER", 128, 200, 200);
   for (const x of [88, 128, 168]) { g.fillStyle = "#e2453c"; g.fillRect(x - 13, 104, 26, 48); g.strokeStyle = "#241726"; g.lineWidth = 4; g.strokeRect(x - 13, 104, 26, 48); g.beginPath(); g.moveTo(x, 104); g.quadraticCurveTo(x + 8, 92, x + 4, 84); g.stroke(); }
   g.strokeStyle = "#5a3a20"; g.lineWidth = 8; g.strokeRect(4, 4, 248, 248);
 });
@@ -161,6 +163,7 @@ export class BeachProps {
   private roof = new THREE.Group();
   private chunk: THREE.Mesh;
   private parkSign: THREE.Mesh;
+  private hwy = new THREE.Group();
   private chunkTop: number;
   constructor() {
     // ---- the whale: a lathe body along x (snout at -x), flattened a little, tail flukes and a flipper ----
@@ -207,6 +210,7 @@ export class BeachProps {
     const sm = new THREE.Matrix4().makeRotationY(-0.35).setPosition(...SIGN_AT);
     for (const x of [-1.1, 1.1]) tb.add(boxGeo(V(x - 0.07, 0, -0.07), V(x + 0.07, 2.5, 0.07)), post, sm);
     tb.add(new THREE.PlaneGeometry(2.6, 0.98).translate(0, 1.95, 0.08), lam("signHwy", () => ({ map: signTex("signHwy", ["STATE HIGHWAY", "DIVISION"], "#2f6a43", "#f4f1ea", "road") })), sm);
+    tb.build(this.hwy); this.group.add(this.hwy); // the 1970 truck + highway sign: hidden in the 50-years-later shots
     // the park sign (fifty years later), facing +z
     const pm = new THREE.Matrix4().setPosition(...PARK);
     for (const x of [-1.62, 1.62]) tb.add(boxGeo(V(x - 0.1, 0, -0.1), V(x + 0.1, 2.0, 0.1)), post, pm);
@@ -237,6 +241,7 @@ export class BeachProps {
   }
   update(p: BeachPose, f: number, id: number) {
     this.parkSign.visible = id !== 18;
+    this.hwy.visible = id < 18;
     this.whale.material = this.wMats[p.scorch ? 1 : 0];
     this.whale.visible = p.mound < 0.98;
     this.crates.forEach((c, i) => { c.visible = i < p.crates; });

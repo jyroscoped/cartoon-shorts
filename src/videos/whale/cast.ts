@@ -366,7 +366,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
     case "boom": {
       const u = q(clamp01((f - W.boom + 1) / 58), 30);
       if (f >= W.boom - 1) fxAt(out, `boom${u}`, 800, 800, (p) => fxBoom(p, u), [WX, D0 + 8.5, WZ], 31, 31);
-      chunks(out, f, W.boom + 2, 16, [WX, D0 + 3, WZ], 9, 1.5);
+      chunks(out, f, W.boom + 2, 40, [WX, D0 + 3, WZ], 11, 1.5);
       beachCrowd(out, cam, t, 10, 19, 31, 9, 6, (i) => (after(t, W.blubber) ? (i % 2 ? "shock" : "dazed") : "shock"));
       break;
     }
@@ -402,7 +402,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
       const expr: Expr = covered ? "dazed" : f >= W.vanish - 2 ? "nervous" : f >= W.stomped - 2 ? "laugh" : "grin";
       add(out, cam, KID, [KID_AT[0], DUNE + 0.12 + hop, KID_AT[2]], { mode: "stand", expr, blink: lidAt(t, 420, [W.stomped / FPS, W.vanish / FPS]), look: 1 });
       const burstK = f >= W.stomped ? 1 : 0;
-      if (!covered) fxAt(out, `packet${burstK}`, 300, 200, (p) => fxPacket(p, burstK), PACKET, 0.34, 0.23, { flat: true, rot: 0.3 });
+      if (!covered) fxAt(out, `packet${burstK}`, 300, 200, (p) => fxPacket(p, burstK), [PACKET[0], PACKET[1] + 0.12, PACKET[2]], 0.85, 0.57, { rot: 0.15 });
       const su = q(clamp01((f - W.stomped) / 10), 30);
       if (f >= W.stomped) fxAt(out, `splat${su}`, 600, 600, (p) => fxSplat(p, su), [PACKET[0], PACKET[1] + 0.005, PACKET[2]], 0.9, 0.9, { flat: true });
       const du = q(clamp01((f - W.stomped) / 22), 30);
