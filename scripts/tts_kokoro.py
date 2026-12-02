@@ -16,7 +16,7 @@ M = os.path.join(os.environ.get("KOKORO_DIR", os.path.join(os.path.expanduser("~
 k = Kokoro(M + "kokoro-v1.0.onnx", M + "voices-v1.0.bin")
 text = open(script, encoding="utf-8").read().split("## Script", 1)[1]
 lines = [re.sub(r"^\d+\.\s*", "", l).strip() for l in text.splitlines() if re.match(r"^\d+\.", l.strip())]
-SAY = {"1628": "sixteen twenty-eight", "Vasa": "Vahsa"}
+SAY = {"1628": "sixteen twenty-eight", "Vasa": "Vahsa", "1783": "seventeen eighty-three", "1856": "eighteen fifty-six", "1859": "eighteen fifty-nine", "1970": "nineteen seventy", "1173": "eleven seventy-three", "1990": "nineteen ninety", "1983": "nineteen eighty-three"}
 def trim(a, sr, db=-45):
     e = np.abs(a) > 10 ** (db / 20)
     i = np.flatnonzero(e)

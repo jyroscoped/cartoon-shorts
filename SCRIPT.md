@@ -1,59 +1,50 @@
-# "The Warship That Stood Up" - script v2 (2026-12-02)
+# "The Sheep Who Flew First" - script v1 (2026-12-01)
 Format: vertical cartoon 3D short, 55-70 s at ~3.7 words/s, one steady narrator, no captions, English only.
-Story, characters and wording are our own.
+Story, characters and wording are our own. Composition `BalloonShort`, folder `src/videos/balloon/`.
 
 ## Facts (with sources)
 | # | Fact | Source |
 |---|---|---|
-| 1 | Vasa, Swedish warship built 1626-1628 for King Gustav II Adolf, carried 64 cannons on two gun decks. | [Vasa (ship), Wikipedia](https://www.wikipedia.org/wiki/Vasa_(ship)); [Britannica](https://www.britannica.com/topic/Vasa-warship) |
-| 2 | Too much weight high in the hull and too little ballast (about 120 t) made her top-heavy. | [Wikipedia](https://www.wikipedia.org/wiki/Vasa_(ship)); [Vasa Museum: disaster](https://www.vasamuseet.se/en/vasa-history/disaster) |
-| 3 | Before sailing, a stability test at the quay: 30 men ran from side to side; after about 3 runs she rolled so much it was stopped for fear she would capsize. The voyage went ahead anyway. | [Wikipedia](https://www.wikipedia.org/wiki/Vasa_(ship)); [Discover Magazine](https://www.discovermagazine.com/the-vasa-warship-sank-after-only-25-minutes-of-sailing-taking-30-lives-with-47131) |
-| 4 | 10 August 1628: crowds watched her leave; she fired a salute. A first gust heeled her and she righted; a stronger gust off Tegelviken pushed her over, water poured in through the open gunports and she sank after about 1,300 m, in about 32 m of water. About 30 people died. | [Vasa Museum: disaster](https://www.vasamuseet.se/en/vasa-history/disaster); [Wikipedia](https://www.wikipedia.org/wiki/Vasa_(ship)) |
-| 5 | The king was away at war (in Prussia) and was not on board; the builders said the king had approved the main dimensions. | [Vasa Museum: inquest](https://www.vasamuseet.se/en/vasa-history/inquest); [Library of Congress blog](https://blogs.loc.gov/law/2024/08/visiting-the-vasa-pic-of-the-week/) |
-| 6 | At the inquiry, shipbuilder Arendt de Groote's answer to why she sank was "Only God knows". Nobody was officially blamed or punished, and all those questioned were later promoted. | [Vasa Museum: inquest](https://www.vasamuseet.se/en/vasa-history/inquest) |
-| 7 | Cold, brackish Baltic water has no shipworm, so the hull survived (about 95-98 % original). Raised in 1961 (333 years later). | [Wikipedia](https://www.wikipedia.org/wiki/Vasa_(ship)); [Vasa Museum timeline](https://www.vasamuseet.se/en/explore/vasa-history/timeline) |
-| 8 | The Vasa Museum gets well over a million visitors a year (figures quoted 0.85-1.5 M depending on year; 45 M+ since 1961). | [Vasa Museum timeline](https://www.vasamuseet.se/en/explore/vasa-history/timeline); [USNI museum report](https://www.usni.org/magazines/naval-history-magazine/2010/april/museum-report) |
+| 1 | Joseph-Michel and Jacques-Etienne Montgolfier were paper manufacturers from Annonay, France. | [Montgolfier brothers, Wikipedia](https://en.wikipedia.org/wiki/Montgolfier_brothers); [Linda Hall Library](https://www.lindahall.org/joseph-etienne-montgolfier) |
+| 2 | They believed the smoke lifted the balloon (a special "Montgolfier gas") and burned damp straw, wool and old shoes to make the densest smoke. | [APS News](https://www.aps.org/apsnews/2006/11/this-month-in-physics-history); [Science History Institute](https://www.sciencehistory.org/stories/magazine/artificial-clouds-and-inflammable-air-science-and-spectacle-first-balloon); [Guinness World Records](https://www.guinnessworldrecords.com/news/2026/7/how-did-burning-shoes-and-flying-sheep-lead-to-the-first-hot-air-balloon) |
+| 3 | 19 September 1783, Versailles: in front of Louis XVI, Marie Antoinette and a huge crowd, a balloon carried a sheep, a duck and a rooster in a basket; the flight lasted about 8 minutes and all three survived. | [Chateau de Versailles](https://en.chateauversailles.fr/discover/history/key-dates/first-hot-air-balloon-flight); [Guinness World Records](https://www.guinnessworldrecords.com/world-records/first-living-creatures-to-take-flight-in-a-man-made-craft); [Space.com](https://www.space.com/16595-montgolfiers-first-balloon-flight.html) |
+| 4 | The king had suggested sending up a couple of convicts (criminals) instead. | [Space.com](https://www.space.com/16595-montgolfiers-first-balloon-flight.html); [Smithsonian NASM](https://www.airandspace.si.edu/stories/editorial/sending-humans-aloft) |
+| 5 | The rooster came back with an injured wing; witnesses said the sheep had kicked it while the balloon was being filled. | [Guinness World Records](https://www.guinnessworldrecords.com/world-records/first-living-creatures-to-take-flight-in-a-man-made-craft); [Atlas Obscura](https://atlasobscura.com/articles/hot-air-balloon-rooster-sheep-duck-first) |
+| 6 | The animals were hailed as heroes and given a place in the royal menagerie at Versailles. | [Guinness World Records](https://www.guinnessworldrecords.com/world-records/first-living-creatures-to-take-flight-in-a-man-made-craft) |
+| 7 | The lift comes from hot (expanded, less dense) air, not the smoke. | [APS News](https://www.aps.org/apsnews/2006/11/this-month-in-physics-history); [Bristol School of Chemistry](https://www.chm.bris.ac.uk/webprojects2003/hetherington/final/montgolfier_bros.html) |
+| 8 | First humans flew on 21 November 1783 (Pilatre de Rozier and the Marquis d'Arlandes), two months later. | [History.com](https://www.history.com/this-day-in-history/november-21/men-fly-over-paris); [Montgolfier brothers, Wikipedia](https://en.wikipedia.org/wiki/Montgolfier_brothers) |
 
-Kept out on purpose (sources conflict): exact ballast tonnage, who ran the test, the shipbuilder Hybertsson's death year, death toll beyond "about 30".
-Tone rule: the jokes land on the king, the builders and the inquiry, never on the people who drowned (deaths are not mentioned as a gag).
+Kept out on purpose (sources conflict): crowd size (100,000-130,000), distance (about 3 km) and height (520-600 m) of the flight, the sheep's name.
+Tone rule: no animal is harmed by the flight; the joke lands on the king's idea and the sheep's temper.
 
 ## Beats
 | Beat | Lines |
 |---|---|
 | Hook | 1 |
 | Setting | 2-3 |
-| Action (escalation x4) | 4-9 |
-| Snap | 10 |
-| Deadpan double line | 11-12 |
-| Explanation (canoe analogy) | 13-15 |
+| Escalation | 4-7 |
+| Snap | 8-9 |
+| Deadpan double line | 10-11 |
+| Explanation (beach-ball analogy) | 12-15 |
 | Consequence | 16-17 |
-| Callback twist | 18-19 |
+| Callback twist | 18 |
 
 ## Script
-1. Sweden built the most powerful warship in the world, and it sank before it left the harbour.
-2. It's 1628, and the king wants a ship that scares every navy in Europe.
-3. So the builders stack sixty-four cannons on two decks, high above the water.
-4. Before launch, the admiral has thirty sailors run across the deck as a test.
-5. After three runs, the ship rolls so hard he stops them before it tips over at the dock.
-6. Then everyone agrees it's probably fine.
-7. Launch day: crowds cheer, the cannons fire a salute, and the sails fill.
-8. A small gust, and the ship leans. It stands back up.
-9. A second gust, and water pours in through the open gun hatches.
-10. Thirteen hundred metres later, Europe's mightiest ship is on the bottom of the harbour.
-11. Luckily, the king wasn't on board.
-12. Unluckily, he's the one who approved the design.
-13. You see, a boat stays upright when its heaviest weight sits low.
-14. Ever stood up in a canoe? Sitting down you're fine, but stand up and the smallest wobble flips you over.
-15. This ship was standing up.
-16. At the inquiry, the builders said the king approved it, and the official answer was, "Only God knows."
-17. Nobody was punished, and everyone they questioned got promoted.
-18. Three hundred and thirty-three years later, they pulled it back up, almost perfectly preserved.
-19. Today, over a million people a year come to see it, way more than ever saw it sail.
-
-## Voice (Phase 4)
-- Kokoro-82M (Apache-2.0, offline ONNX, model from the kokoro-onnx GitHub release), voice `am_michael`, speed 1.33,
-  each line rendered on its own and joined with 0.12 s gaps: `python scripts/tts_kokoro.py SCRIPT.md voice am_michael 1.33 0.12`.
-- 64.54 s, 242 words, 3.75 words/s. Exact line spans in `voice/lines.json`.
-- Word timings: `python scripts/align_words.py voice/voice.wav SCRIPT.md voice/words.json voice/lines.json`
-  (pocketsphinx forced alignment per line: 19/19 lines aligned, 0 fallback; hand-check: all 242 words in order and
-  inside their line; only flags were 9 reduced "a" words of 30-50 ms, which is normal at this pace).
+1. The first passenger ever to fly in a flying machine was a sheep.
+2. It's 1783, and two French brothers who make paper have built a giant sky-blue balloon.
+3. They think smoke makes it fly, so they burn the smokiest stuff they can find: damp straw, wool and old shoes.
+4. The king wants a show at his palace, and he has a suggestion for the first passengers: criminals.
+5. The brothers politely pick a sheep, a duck and a rooster instead.
+6. Launch day: a huge crowd, the king, the queen, and a balloon full of shoe smoke.
+7. The ropes let go, and the animals float up over the palace.
+8. Eight minutes later, they drift back down, alive and well.
+9. Well, mostly. The rooster has a hurt wing.
+10. Luckily, it wasn't the flight that hurt him.
+11. Unluckily, it was the sheep. Witnesses saw it kick him before takeoff.
+12. You see, the smoke was never doing anything. The heat was.
+13. Hot air spreads out, so a balloon full of it is lighter than the cool air it pushes aside.
+14. It's like a beach ball in a pool: push it under, and the water shoves it straight back up.
+15. So all those old shoes were just shoes on fire.
+16. The animals come home as heroes, and get to live in the king's private zoo.
+17. Two months later, the first humans fly, and none of them are criminals.
+18. So the king did get a criminal on the first flight, and he let it retire at the palace.
