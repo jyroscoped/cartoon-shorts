@@ -257,14 +257,16 @@ const FOLK = [0, 1, 2, 3, 4, 5].map((v) => folk1783(v)), ROPE = [0, 1, 2].map((v
 /** the three passengers in the basket: duck (left), sheep (centre, nearest), rooster (right, facing in) */
 type Moods = { sheep: AExpr; duck: AExpr; rooster: AExpr };
 const basketCrew = (out: Stage, cam: CamInfo, t: number, p: BalloonPose, m: Moods, x: { bandage?: boolean; dazed?: boolean } = {}) => {
-  const c: V3 = [p.x, basketFloor(p) + 0.6, p.z];
-  (["duck", "sheep", "rooster"] as AnimalKind[]).forEach((kind, i) => {
-    const at = along(cam, c, (i - 1) * 0.4, i === 1 ? 0.12 : -0.05);
-    animal(out, cam, kind, at, { expr: m[kind], blink: lidAt(t, 40 + i), bandage: kind === "rooster" && x.bandage, bob: q(6 * Math.sin(t * 3 + i * 2), 2) }, { noBlob: true, mirror: kind === "rooster" });
+  // sheep front and centre (the hero), rooster back-left facing in, duck back-right facing in, both raised to peek over
+  const fl = basketFloor(p);
+  const spots: [AnimalKind, number, number, number, boolean][] = [["rooster", -0.42, -0.3, 0.72, false], ["duck", 0.45, -0.3, 0.7, true], ["sheep", -0.05, 0.22, 0.42, false]];
+  spots.forEach(([kind, k, toward, dy, mirror], i) => {
+    const at = along(cam, [p.x, fl + dy, p.z], k, toward);
+    animal(out, cam, kind, at, { expr: m[kind], blink: lidAt(t, 40 + i), bandage: kind === "rooster" && x.bandage, bob: q(6 * Math.sin(t * 3 + i * 2), 2) }, { noBlob: true, mirror, scale: 0.85 });
   });
   if (x.dazed) {
-    const s = (t * 0.9) % 1, at = along(cam, c, 0.4);
-    fxAt(out, `stars${q(s, 30)}`, 420, 210, (pp) => fxStars(pp, q(s, 30)), [at[0], c[1] + 1.25, at[2]], 0.6, 0.3);
+    const s = (t * 0.9) % 1, at = along(cam, [p.x, fl, p.z], -0.42, -0.3);
+    fxAt(out, `stars${q(s, 30)}`, 420, 210, (pp) => fxStars(pp, q(s, 30)), [at[0], fl + 1.85, at[2]], 0.55, 0.28);
   }
 };
 
@@ -421,7 +423,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
       const st = f < W.hot - 2 ? 0 : f < W.pushes - 2 ? 1 : 2;
       const u = st === 0 ? clamp01((f - 1245) / 40) : st === 1 ? clamp01((f - W.spreads + 4) / 50) : clamp01((f - W.pushes + 2) / 20);
       const pop = q(easeO((f - 1229) / 10), 20), tt = q(t, 15);
-      fxAt(out, `hotair${st}|${q(u, 30)}|${tt}`, 900, 900, (pp) => fxHotAir(pp, st, q(u, 30), tt), CARD_AT, 2.6 * pop + 0.01);
+      fxAt(out, `hotair${st}|${q(u, 30)}|${tt}`, 900, 900, (pp) => fxHotAir(pp, st, q(u, 30), tt), CARD_AT, 2.35 * pop + 0.01);
       break;
     }
     case "fountain": {
@@ -437,8 +439,8 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
       break;
     }
     case "shoe": {
-      fxAt(out, "shoe", 300, 300, (pp) => fxFuel(pp, 2), [STAGE.x, D0 + 0.85, STAGE.z], 0.75, 0.75, { rot: 0.15 });
-      fire(out, t, [STAGE.x + 0.05, D0 + 1.15, STAGE.z + 0.35], 1.5);
+      fire(out, t, [STAGE.x + 0.05, D0 + 1.2, STAGE.z - 0.3], 1.3);
+      fxAt(out, "shoe", 300, 300, (pp) => fxFuel(pp, 2), [STAGE.x, D0 + 0.95, STAGE.z + 0.45], 1.05, 1.05, { rot: 0.15 });
       smokeColumn(out, t, 0.9);
       break;
     }

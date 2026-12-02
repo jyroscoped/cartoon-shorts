@@ -93,7 +93,7 @@ def crackle(dur, r, roar=1.0, pops=14.0):
         c = G.clink(r, r.uniform(1500, 5000), r.uniform(0.01, 0.04), 1.4) * r.uniform(0.2, 1.0)
         i = int(r.uniform(0, n - len(c) - 1))
         y[i:i + len(c)] += c
-    return widen(mx(x, pan(y, r.uniform(-0.3, 0.3))), r, 10, 0.6)
+    return mx(widen(x, r, 10, 0.6), pan(y, r.uniform(-0.3, 0.3)))
 
 
 def fwoomp(r):

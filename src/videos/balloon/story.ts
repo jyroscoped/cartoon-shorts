@@ -188,7 +188,7 @@ const S7b = (f: number) => { const p = bp(7, f); return dolly([-34, 16 + 0.5 * r
 // 8-10: the meadow: it comes down; the basket (CU); the rooster and the sheep
 const S8a = (f: number) => dolly([MEADOW.x + 22, D0 + 2.4, MEADOW.z + 22], [MEADOW.x, D0 + 10, MEADOW.z], pushK(f, 911, 0.0018), { fov: 52 });
 const S9a = (f: number) => dolly([MEADOW.x + 2.4, D0 + 1.55, MEADOW.z + 2.9], [MEADOW.x, D0 + 1.2, MEADOW.z], pushK(f, 1004, 0.0025), { fov: 42 });
-const S9b = (f: number) => dolly([MEADOW.x + 1.6, D0 + 1.45, MEADOW.z + 3.0], [MEADOW.x + 0.25, D0 + 1.25, MEADOW.z], pushK(f, W.rooster2 - 4, 0.003), { fov: 38, roll: 0.03 });
+const S9b = (f: number) => dolly([MEADOW.x + 1.2, D0 + 1.5, MEADOW.z + 3.0], [MEADOW.x - 0.25, D0 + 1.3, MEADOW.z], pushK(f, W.rooster2 - 4, 0.003), { fov: 38, roll: 0.03 });
 const S10a = (f: number) => dolly([MEADOW.x - 0.4, D0 + 1.5, MEADOW.z + 3.4], [MEADOW.x + 0.05, D0 + 1.2, MEADOW.z], pushK(f, 1072, 0.0025), { fov: 40, roll: -0.03 });
 // 11: before takeoff (flashback): the sheep kicks the rooster; witnesses gasp
 const S11a = (f: number) => dolly([0.2, DECK + 1.1, -55.2], [-0.4, DECK + 0.75, -60.6], pushK(f, 1126, 0.0022), { fov: 42 });

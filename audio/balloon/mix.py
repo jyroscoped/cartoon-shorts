@@ -100,8 +100,7 @@ def section_db(m_ducked, v):
         seg = slice(ns(a), ns(b))
         Lm, Lv = integrated(m_ducked[:, seg]), integrated(v[:, seg])
         gains[name] = (Lv + MUSIC_TARGET[name] - Lm) if np.isfinite(Lm) else 0.0
-    gains["dropout"] = gains["sink"]
-    gains["dropout2"] = gains["explain"]
+    gains = {k: float(np.clip(g, -12.0, 8.0)) for k, g in gains.items()}  # sparse sections (single plucks) never get pushed up hard
     # switch points: music is silent at the flash cut and at the end of the dropout, so those switch instantly
     pts = []
     for i, (name, a, b) in enumerate(secs):
