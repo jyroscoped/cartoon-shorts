@@ -3,7 +3,8 @@
 # syllable counts), 3. force-align each line with pocketsphinx, 4. if a line fails, spread its words over the line's
 # voiced span by syllable count (flagged "fallback": true, hand-check those).
 # Writes [{"word", "start", "end", "line"}] in seconds, one entry per script word, in script order.
-# Usage: python scripts/align_words.py voice/voice.wav SCRIPT.md voice/words.json
+# Usage: python scripts/align_words.py voice/voice.wav SCRIPT.md voice/words.json [voice/lines.json]
+#   lines.json (from tts_kokoro.py) gives exact line spans and skips the pause DP.
 import json, re, subprocess, sys
 import numpy as np
 from pocketsphinx import Decoder
@@ -77,7 +78,9 @@ for k in range(N - 1, 0, -1):
     b = back[k, b]; bounds.append(b)
 bounds = [0] + bounds[::-1]
 spans = []
-for k in range(N):
+if len(sys.argv) > 4:
+    spans = [(round(m["start"] * 100), round(m["end"] * 100)) for m in json.load(open(sys.argv[4]))]
+for k in range(N if not spans else 0):
     a, b = bounds[k], bounds[k + 1]
     s = v0 if a == 0 else gaps[a - 1][1]
     e = v1 if b == G + 1 else gaps[b - 1][0]

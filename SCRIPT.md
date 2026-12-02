@@ -49,3 +49,11 @@ Tone rule: the jokes land on the king, the builders and the inquiry, never on th
 17. Nobody was punished, and everyone they questioned got promoted.
 18. Three hundred and thirty-three years later, they pulled it back up, almost perfectly preserved.
 19. Today, over a million people a year come to see it, way more than ever saw it sail.
+
+## Voice (Phase 4)
+- Kokoro-82M (Apache-2.0, offline ONNX, model from the kokoro-onnx GitHub release), voice `am_michael`, speed 1.33,
+  each line rendered on its own and joined with 0.12 s gaps: `python scripts/tts_kokoro.py SCRIPT.md voice am_michael 1.33 0.12`.
+- 64.54 s, 242 words, 3.75 words/s. Exact line spans in `voice/lines.json`.
+- Word timings: `python scripts/align_words.py voice/voice.wav SCRIPT.md voice/words.json voice/lines.json`
+  (pocketsphinx forced alignment per line: 19/19 lines aligned, 0 fallback; hand-check: all 242 words in order and
+  inside their line; only flags were 9 reduced "a" words of 30-50 ms, which is normal at this pace).

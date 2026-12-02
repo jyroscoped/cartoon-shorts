@@ -1,0 +1,41 @@
+# Narration with Kokoro-82M (Apache-2.0, offline ONNX). Renders each script line separately, joins them with
+# fixed gaps, writes voice/voice.wav (48 kHz mono) and voice/lines.json (exact start/end of every line).
+# Usage: python scripts/tts_kokoro.py SCRIPT.md voice/ [voice=bm_george] [speed=1.0] [gap=0.18] [only_line]
+import json, re, sys
+import numpy as np, soundfile as sf
+from kokoro_onnx import Kokoro
+
+script, outdir = sys.argv[1], sys.argv[2]
+voice = sys.argv[3] if len(sys.argv) > 3 else "bm_george"
+speed = float(sys.argv[4]) if len(sys.argv) > 4 else 1.0
+gap = float(sys.argv[5]) if len(sys.argv) > 5 else 0.18
+only = int(sys.argv[6]) if len(sys.argv) > 6 else 0
+M = "/root/models/kokoro/"
+k = Kokoro(M + "kokoro-v1.0.onnx", M + "voices-v1.0.bin")
+text = open(script, encoding="utf-8").read().split("## Script", 1)[1]
+lines = [re.sub(r"^\d+\.\s*", "", l).strip() for l in text.splitlines() if re.match(r"^\d+\.", l.strip())]
+SAY = {"1628": "sixteen twenty-eight", "Vasa": "Vahsa"}
+def trim(a, sr, db=-45):
+    e = np.abs(a) > 10 ** (db / 20)
+    i = np.flatnonzero(e)
+    return a[max(0, i[0] - int(0.02 * sr)): i[-1] + int(0.05 * sr)] if len(i) else a
+parts, meta, t, SR = [], [], 0.0, None
+for n, line in enumerate(lines, 1):
+    if only and n != only:
+        continue
+    say = line
+    for a, b in SAY.items():
+        say = say.replace(a, b)
+    a, SR = k.create(say, voice=voice, speed=speed, lang="en-gb" if voice.startswith("b") else "en-us")
+    a = trim(a, SR)
+    meta.append({"line": n, "text": line, "start": round(t, 3), "end": round(t + len(a) / SR, 3)})
+    parts += [a, np.zeros(int(gap * SR), np.float32)]
+    t += len(a) / SR + gap
+y = np.concatenate(parts[:-1]) if len(parts) > 1 else parts[0]
+import os; os.makedirs(outdir, exist_ok=True)
+sf.write(os.path.join(outdir, "voice_24k.wav"), y, SR)
+os.system(f"ffmpeg -v error -y -i {os.path.join(outdir, 'voice_24k.wav')} -ar 48000 -ac 1 {os.path.join(outdir, 'voice.wav')}")
+os.remove(os.path.join(outdir, "voice_24k.wav"))
+json.dump(meta, open(os.path.join(outdir, "lines.json"), "w"), indent=1)
+w = sum(len(re.findall(r"[A-Za-z0-9'-]+", m["text"])) for m in meta)
+print(f"{voice} speed {speed}: {t - gap:.2f} s, {w} words, {w / (t - gap):.2f} words/s")
