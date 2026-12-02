@@ -1,4 +1,4 @@
-# "The Warship That Stood Up" - script v1 (2026-12-02)
+# "The Warship That Stood Up" - script v2 (2026-12-02)
 Format: vertical cartoon 3D short, 55-70 s at ~3.7 words/s, one steady narrator, no captions, English only.
 Story, characters and wording are our own.
 
@@ -30,22 +30,22 @@ Tone rule: the jokes land on the king, the builders and the inquiry, never on th
 | Callback twist | 18-19 |
 
 ## Script
-1. Sweden built the most powerful warship in the world, and it sank before it even left the harbour.
-2. It's 1628, and the king wants a ship so big it will scare every navy in Europe.
-3. So the builders give it sixty-four cannons, stacked on two decks, high above the water.
-4. Before launch, the admiral orders a test: thirty sailors run from one side of the deck to the other.
-5. After three runs, the ship is rolling so hard he stops them before it tips over right there at the dock.
+1. Sweden built the most powerful warship in the world, and it sank before it left the harbour.
+2. It's 1628, and the king wants a ship that scares every navy in Europe.
+3. So the builders stack sixty-four cannons on two decks, high above the water.
+4. Before launch, the admiral has thirty sailors run across the deck as a test.
+5. After three runs, the ship rolls so hard he stops them before it tips over at the dock.
 6. Then everyone agrees it's probably fine.
-7. On launch day, crowds line the shore, the cannons fire a salute, and the sails fill.
+7. Launch day: crowds cheer, the cannons fire a salute, and the sails fill.
 8. A small gust, and the ship leans. It stands back up.
-9. A second gust, and it leans further, and water pours in through the open gun hatches.
-10. Thirteen hundred metres later, the mightiest ship in Europe is sitting on the bottom of the harbour.
+9. A second gust, and water pours in through the open gun hatches.
+10. Thirteen hundred metres later, Europe's mightiest ship is on the bottom of the harbour.
 11. Luckily, the king wasn't on board.
 12. Unluckily, he's the one who approved the design.
-13. You see, a boat stays upright when its heaviest weight sits low, down in the bottom of the hull.
+13. You see, a boat stays upright when its heaviest weight sits low.
 14. Ever stood up in a canoe? Sitting down you're fine, but stand up and the smallest wobble flips you over.
 15. This ship was standing up.
-16. At the inquiry, the builders said the king approved it, the king was away at war, and the official answer was, "Only God knows."
+16. At the inquiry, the builders said the king approved it, and the official answer was, "Only God knows."
 17. Nobody was punished, and everyone they questioned got promoted.
 18. Three hundred and thirty-three years later, they pulled it back up, almost perfectly preserved.
-19. Today, over a million people a year come to see it, which is a lot more than ever saw it sail.
+19. Today, over a million people a year come to see it, way more than ever saw it sail.
