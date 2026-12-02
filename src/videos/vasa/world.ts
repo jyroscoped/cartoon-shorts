@@ -131,7 +131,7 @@ export class World {
     // ---- ground, river, quays (static batch) ----
     const b = new Batch();
     // HD painted textures (textures.md 5.1/5.2); every material is two-tone via lam() (shade.ts)
-    M.grass = lam("grassHD", () => ({ map: grassHD() }));
+    M.grass = lam("grassHD", () => ({ map: grassHD(), color: "#d6dccb" }));
     M.cobble = lam("cobbleHD", () => ({ map: cobbleHD() }));
     M.wall = lam("wallHD", () => ({ map: stoneHD("wallHD", ["#c9bcaa", "#bfb19f", "#d1c5b4", "#b8aa97"], "#958776") }));
     M.cope = lam("copeHD", () => ({ map: stoneHD("copeHD", ["#e6dccd", "#ddd3c3", "#ece4d6", "#d6cbba"], "#aea293") }));

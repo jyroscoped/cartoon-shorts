@@ -371,7 +371,7 @@ const inquiry = (id: number, cam: CamInfo, t: number, out: Stage) => {
   });
   if (id === 16 && f >= W.kingApproved - 4 && f < W.only - 6) {
     const pop = q(easeO((f - (W.kingApproved - 4)) / 8), 20);
-    out.fx.push({ key: `thought${pop}`, cw: 600, ch: 600, draw: (p) => fxThought(p, pop), x: BENCH_AT[0] - 0.1, y: D0 + 2.4, z: BENCH_AT[2] + 2.3, w: 1.2, h: 1.2 });
+    out.fx.push({ key: `thought${pop}`, cw: 600, ch: 600, draw: (p) => fxThought(p, pop), x: BENCH_AT[0] - 1.05, y: D0 + 2.4, z: BENCH_AT[2] + 2.3, w: 1.2, h: 1.2 });
   }
   if (id === 16 && f >= W.only - 8) out.fx.push({ key: `rays${q(t % 1, 15)}`, cw: 800, ch: 800, draw: (p) => fxRays(p, q(t % 1, 15)), x: BENCH_AT[0] - 0.5, y: D0 + 20, z: BENCH_AT[2] - 12, w: 22, h: 22, soft: true });
   if (promoted && f < W.promoted + 12) {
