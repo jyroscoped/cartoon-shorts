@@ -12,12 +12,15 @@ const [prefix, frames, scale = "0.5"] = process.argv.slice(2);
 const LOCAL_SHELL = "/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell";
 const browserExecutable = process.env.CHROME_BIN || (fs.existsSync(LOCAL_SHELL) ? LOCAL_SHELL : null);
 const chromiumOptions = { gl: process.env.REMOTION_GL || "swangle" };
+// STILL_DPR=0.5 renders a half-size WebGL buffer (fast previews; pixel params still scale with the output size)
+const inputProps = process.env.STILL_DPR ? { post: { dpr: Number(process.env.STILL_DPR) } } : {};
+const COMP = process.env.COMP || "BridgeShort";
 const serveUrl = await bundle({ entryPoint: path.resolve(process.env.BRIDGE_ENTRY || "src/index.ts"), publicDir: path.resolve("public") });
-const composition = await selectComposition({ serveUrl, id: "BridgeShort", browserExecutable, chromiumOptions });
+const composition = await selectComposition({ serveUrl, id: COMP, browserExecutable, chromiumOptions, inputProps });
 const onBrowserLog = (l) => { if (l.type === "error" || l.type === "warning") console.log(`[${l.type}]`, l.text.slice(0, 300)); };
 for (const f of frames.split(",").map(Number)) {
   const t0 = Date.now();
   await renderStill({ composition, serveUrl, frame: f, output: `${prefix}${f}.jpg`, imageFormat: "jpeg", jpegQuality: 88, scale: Number(scale),
-    browserExecutable, chromiumOptions, timeoutInMilliseconds: 180000, onBrowserLog });
+    browserExecutable, chromiumOptions, inputProps, timeoutInMilliseconds: 180000, onBrowserLog });
   console.log("still", f, ((Date.now() - t0) / 1000).toFixed(1) + "s");
 }
