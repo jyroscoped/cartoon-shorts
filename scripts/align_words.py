@@ -11,6 +11,7 @@ from pocketsphinx import Decoder
 wav, script, out = sys.argv[1:4]
 SR, HOP = 16000, 160  # 10 ms frames
 NUM = {"1628": "sixteen twenty eight"}
+VOWELS = {"AA", "AE", "AH", "AO", "AW", "AY", "EH", "ER", "EY", "IH", "IY", "OW", "OY", "UH", "UW"}
 EXTRA = {"vasa": "V AA S AH", "unluckily": "AH N L AH K AH L IY"}  # pronunciations missing from cmudict
 
 text = open(script, encoding="utf-8").read().split("## Script", 1)[1]
@@ -27,7 +28,7 @@ for line in lines:
         miss = [t for t in toks if dec.lookup_word(t) is None]
         if miss:
             sys.exit(f"missing pronunciations, add to EXTRA: {miss}")
-        syl = sum(sum(ch.isdigit() for ch in dec.lookup_word(t)) or 1 for t in toks)
+        syl = sum(sum(ph.rstrip("012") in VOWELS for ph in dec.lookup_word(t).split()) or 1 for t in toks)
         ws.append((w, toks, syl))
     L.append(ws)
 
