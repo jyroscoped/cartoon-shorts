@@ -965,8 +965,8 @@ export const tourist = (v = 0): Outfit => {
  *  or high on deck (cannons) shows where the weight sits; a curved arrow when it rights itself */
 export const fxBallast = (p: Pen, ang: number, high: boolean, arrow: number) => {
   const c: P2 = [450, 470], R = (q: P2[]) => rotPts(q, ang, c[0], c[1]);
-  p.poly([[40, 520], [860, 520], [860, 900], [40, 900]], "#4f9bd6", 0);
-  p.stroke([[40, 520], [860, 520]], 8, "#2c6aa8");
+  p.poly([[40, 520], [860, 520], [860, 900], [40, 900]], "#5a62b8", 0);
+  p.stroke([[40, 520], [860, 520]], 8, "#3a3f8c");
   const hull = R([[230, 300], [670, 300], [640, 520], [560, 640], [340, 640], [260, 520]]);
   p.poly(hull, "#8a5a35", 12);
   p.poly(R([[250, 300], [650, 300], [650, 330], [250, 330]]), "#d9b98a", 8);
