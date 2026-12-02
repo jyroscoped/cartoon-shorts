@@ -39,7 +39,7 @@ mechanisms are not repeated.
 | # | name | title | composition | branch | status |
 |---|---|---|---|---|---|
 | 1 | balloon | The Sheep Who Flew First | BalloonShort | short/balloon | done |
-| 2 | bigben | The Bong Is Broken | BigBenShort | short/bigben | todo |
+| 2 | bigben | The Bong Is Broken | BigBenShort | short/bigben | building |
 | 3 | whale | Get a Whale of a Deal | WhaleShort | short/whale | todo |
 | 4 | pisa | Saved by a War | PisaShort | short/pisa | todo |
 | 5 | gimli | The Jet That Finished the Race | GimliShort | short/gimli | todo |

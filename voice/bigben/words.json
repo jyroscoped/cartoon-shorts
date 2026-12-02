@@ -1,0 +1,1478 @@
+[
+ {
+  "word": "London's",
+  "start": 0.0,
+  "end": 0.39,
+  "line": 1
+ },
+ {
+  "word": "most",
+  "start": 0.39,
+  "end": 0.63,
+  "line": 1
+ },
+ {
+  "word": "famous",
+  "start": 0.63,
+  "end": 1.05,
+  "line": 1
+ },
+ {
+  "word": "sound",
+  "start": 1.05,
+  "end": 1.48,
+  "line": 1
+ },
+ {
+  "word": "comes",
+  "start": 1.58,
+  "end": 1.82,
+  "line": 1
+ },
+ {
+  "word": "from",
+  "start": 1.82,
+  "end": 1.95,
+  "line": 1
+ },
+ {
+  "word": "a",
+  "start": 1.95,
+  "end": 2.0,
+  "line": 1
+ },
+ {
+  "word": "bell",
+  "start": 2.0,
+  "end": 2.3,
+  "line": 1
+ },
+ {
+  "word": "that's",
+  "start": 2.3,
+  "end": 2.52,
+  "line": 1
+ },
+ {
+  "word": "been",
+  "start": 2.52,
+  "end": 2.74,
+  "line": 1
+ },
+ {
+  "word": "broken",
+  "start": 2.74,
+  "end": 3.14,
+  "line": 1
+ },
+ {
+  "word": "since",
+  "start": 3.14,
+  "end": 3.41,
+  "line": 1
+ },
+ {
+  "word": "1859",
+  "start": 3.41,
+  "end": 4.23,
+  "line": 1
+ },
+ {
+  "word": "It's",
+  "start": 4.4,
+  "end": 4.54,
+  "line": 2
+ },
+ {
+  "word": "1856",
+  "start": 4.54,
+  "end": 5.6,
+  "line": 2
+ },
+ {
+  "word": "and",
+  "start": 5.85,
+  "end": 6.0,
+  "line": 2
+ },
+ {
+  "word": "Parliament",
+  "start": 6.0,
+  "end": 6.49,
+  "line": 2
+ },
+ {
+  "word": "wants",
+  "start": 6.49,
+  "end": 6.68,
+  "line": 2
+ },
+ {
+  "word": "a",
+  "start": 6.68,
+  "end": 6.73,
+  "line": 2
+ },
+ {
+  "word": "giant",
+  "start": 6.73,
+  "end": 7.15,
+  "line": 2
+ },
+ {
+  "word": "bell",
+  "start": 7.15,
+  "end": 7.38,
+  "line": 2
+ },
+ {
+  "word": "for",
+  "start": 7.38,
+  "end": 7.56,
+  "line": 2
+ },
+ {
+  "word": "its",
+  "start": 7.56,
+  "end": 7.66,
+  "line": 2
+ },
+ {
+  "word": "brand-new",
+  "start": 7.66,
+  "end": 8.25,
+  "line": 2
+ },
+ {
+  "word": "clock",
+  "start": 8.25,
+  "end": 8.54,
+  "line": 2
+ },
+ {
+  "word": "tower",
+  "start": 8.54,
+  "end": 8.89,
+  "line": 2
+ },
+ {
+  "word": "The",
+  "start": 9.06,
+  "end": 9.12,
+  "line": 3
+ },
+ {
+  "word": "first",
+  "start": 9.12,
+  "end": 9.44,
+  "line": 3
+ },
+ {
+  "word": "one",
+  "start": 9.44,
+  "end": 9.61,
+  "line": 3
+ },
+ {
+  "word": "cracks",
+  "start": 9.61,
+  "end": 10.0,
+  "line": 3
+ },
+ {
+  "word": "while",
+  "start": 10.0,
+  "end": 10.16,
+  "line": 3
+ },
+ {
+  "word": "they're",
+  "start": 10.16,
+  "end": 10.31,
+  "line": 3
+ },
+ {
+  "word": "testing",
+  "start": 10.31,
+  "end": 10.75,
+  "line": 3
+ },
+ {
+  "word": "it",
+  "start": 10.75,
+  "end": 10.88,
+  "line": 3
+ },
+ {
+  "word": "before",
+  "start": 11.09,
+  "end": 11.43,
+  "line": 3
+ },
+ {
+  "word": "it",
+  "start": 11.43,
+  "end": 11.52,
+  "line": 3
+ },
+ {
+  "word": "ever",
+  "start": 11.52,
+  "end": 11.71,
+  "line": 3
+ },
+ {
+  "word": "goes",
+  "start": 11.71,
+  "end": 12.0,
+  "line": 3
+ },
+ {
+  "word": "up",
+  "start": 12.0,
+  "end": 12.12,
+  "line": 3
+ },
+ {
+  "word": "So",
+  "start": 12.32,
+  "end": 12.42,
+  "line": 4
+ },
+ {
+  "word": "they",
+  "start": 12.42,
+  "end": 12.51,
+  "line": 4
+ },
+ {
+  "word": "melt",
+  "start": 12.51,
+  "end": 12.79,
+  "line": 4
+ },
+ {
+  "word": "it",
+  "start": 12.79,
+  "end": 12.86,
+  "line": 4
+ },
+ {
+  "word": "down",
+  "start": 12.86,
+  "end": 13.15,
+  "line": 4
+ },
+ {
+  "word": "and",
+  "start": 13.15,
+  "end": 13.26,
+  "line": 4
+ },
+ {
+  "word": "cast",
+  "start": 13.26,
+  "end": 13.56,
+  "line": 4
+ },
+ {
+  "word": "another",
+  "start": 13.56,
+  "end": 13.91,
+  "line": 4
+ },
+ {
+  "word": "thirteen",
+  "start": 14.23,
+  "end": 14.68,
+  "line": 4
+ },
+ {
+  "word": "tonnes",
+  "start": 14.68,
+  "end": 15.02,
+  "line": 4
+ },
+ {
+  "word": "of",
+  "start": 15.02,
+  "end": 15.09,
+  "line": 4
+ },
+ {
+  "word": "shiny",
+  "start": 15.09,
+  "end": 15.48,
+  "line": 4
+ },
+ {
+  "word": "bronze",
+  "start": 15.48,
+  "end": 16.03,
+  "line": 4
+ },
+ {
+  "word": "They",
+  "start": 16.19,
+  "end": 16.27,
+  "line": 5
+ },
+ {
+  "word": "haul",
+  "start": 16.27,
+  "end": 16.53,
+  "line": 5
+ },
+ {
+  "word": "it",
+  "start": 16.53,
+  "end": 16.59,
+  "line": 5
+ },
+ {
+  "word": "up",
+  "start": 16.59,
+  "end": 16.68,
+  "line": 5
+ },
+ {
+  "word": "the",
+  "start": 16.68,
+  "end": 16.75,
+  "line": 5
+ },
+ {
+  "word": "tower",
+  "start": 16.75,
+  "end": 17.2,
+  "line": 5
+ },
+ {
+  "word": "and",
+  "start": 17.52,
+  "end": 17.61,
+  "line": 5
+ },
+ {
+  "word": "in",
+  "start": 17.61,
+  "end": 17.7,
+  "line": 5
+ },
+ {
+  "word": "July",
+  "start": 17.7,
+  "end": 18.05,
+  "line": 5
+ },
+ {
+  "word": "1859",
+  "start": 18.05,
+  "end": 19.02,
+  "line": 5
+ },
+ {
+  "word": "it",
+  "start": 19.02,
+  "end": 19.19,
+  "line": 5
+ },
+ {
+  "word": "booms",
+  "start": 19.19,
+  "end": 19.57,
+  "line": 5
+ },
+ {
+  "word": "out",
+  "start": 19.57,
+  "end": 19.71,
+  "line": 5
+ },
+ {
+  "word": "across",
+  "start": 19.71,
+  "end": 20.05,
+  "line": 5
+ },
+ {
+  "word": "the",
+  "start": 20.05,
+  "end": 20.12,
+  "line": 5
+ },
+ {
+  "word": "city",
+  "start": 20.12,
+  "end": 20.51,
+  "line": 5
+ },
+ {
+  "word": "Then",
+  "start": 20.65,
+  "end": 20.75,
+  "line": 6
+ },
+ {
+  "word": "the",
+  "start": 20.75,
+  "end": 20.82,
+  "line": 6
+ },
+ {
+  "word": "clock's",
+  "start": 20.82,
+  "end": 21.17,
+  "line": 6
+ },
+ {
+  "word": "designer",
+  "start": 21.17,
+  "end": 21.54,
+  "line": 6
+ },
+ {
+  "word": "fits",
+  "start": 21.54,
+  "end": 21.79,
+  "line": 6
+ },
+ {
+  "word": "a",
+  "start": 21.79,
+  "end": 21.82,
+  "line": 6
+ },
+ {
+  "word": "hammer",
+  "start": 21.82,
+  "end": 22.12,
+  "line": 6
+ },
+ {
+  "word": "more",
+  "start": 22.12,
+  "end": 22.33,
+  "line": 6
+ },
+ {
+  "word": "than",
+  "start": 22.33,
+  "end": 22.45,
+  "line": 6
+ },
+ {
+  "word": "twice",
+  "start": 22.45,
+  "end": 22.89,
+  "line": 6
+ },
+ {
+  "word": "the",
+  "start": 23.07,
+  "end": 23.19,
+  "line": 6
+ },
+ {
+  "word": "weight",
+  "start": 23.19,
+  "end": 23.48,
+  "line": 6
+ },
+ {
+  "word": "the",
+  "start": 23.73,
+  "end": 23.83,
+  "line": 6
+ },
+ {
+  "word": "bell",
+  "start": 23.83,
+  "end": 24.06,
+  "line": 6
+ },
+ {
+  "word": "makers",
+  "start": 24.06,
+  "end": 24.46,
+  "line": 6
+ },
+ {
+  "word": "allowed",
+  "start": 24.46,
+  "end": 24.9,
+  "line": 6
+ },
+ {
+  "word": "Everyone",
+  "start": 25.06,
+  "end": 25.43,
+  "line": 7
+ },
+ {
+  "word": "agrees",
+  "start": 25.43,
+  "end": 25.78,
+  "line": 7
+ },
+ {
+  "word": "it",
+  "start": 25.78,
+  "end": 25.85,
+  "line": 7
+ },
+ {
+  "word": "sounds",
+  "start": 25.85,
+  "end": 26.19,
+  "line": 7
+ },
+ {
+  "word": "magnificent",
+  "start": 26.19,
+  "end": 26.78,
+  "line": 7
+ },
+ {
+  "word": "Two",
+  "start": 26.96,
+  "end": 27.07,
+  "line": 8
+ },
+ {
+  "word": "months",
+  "start": 27.07,
+  "end": 27.34,
+  "line": 8
+ },
+ {
+  "word": "later",
+  "start": 27.34,
+  "end": 27.67,
+  "line": 8
+ },
+ {
+  "word": "bong",
+  "start": 27.67,
+  "end": 28.03,
+  "line": 8
+ },
+ {
+  "word": "Crack",
+  "start": 28.03,
+  "end": 28.44,
+  "line": 8
+ },
+ {
+  "word": "The",
+  "start": 28.57,
+  "end": 28.63,
+  "line": 9
+ },
+ {
+  "word": "second",
+  "start": 28.63,
+  "end": 28.97,
+  "line": 9
+ },
+ {
+  "word": "bell",
+  "start": 28.97,
+  "end": 29.23,
+  "line": 9
+ },
+ {
+  "word": "is",
+  "start": 29.23,
+  "end": 29.33,
+  "line": 9
+ },
+ {
+  "word": "broken",
+  "start": 29.33,
+  "end": 29.72,
+  "line": 9
+ },
+ {
+  "word": "too",
+  "start": 29.72,
+  "end": 30.03,
+  "line": 9
+ },
+ {
+  "word": "Luckily",
+  "start": 30.2,
+  "end": 30.67,
+  "line": 10
+ },
+ {
+  "word": "nobody",
+  "start": 30.67,
+  "end": 31.08,
+  "line": 10
+ },
+ {
+  "word": "has",
+  "start": 31.08,
+  "end": 31.26,
+  "line": 10
+ },
+ {
+  "word": "to",
+  "start": 31.26,
+  "end": 31.35,
+  "line": 10
+ },
+ {
+  "word": "pay",
+  "start": 31.35,
+  "end": 31.57,
+  "line": 10
+ },
+ {
+  "word": "for",
+  "start": 31.57,
+  "end": 31.71,
+  "line": 10
+ },
+ {
+  "word": "a",
+  "start": 31.71,
+  "end": 31.74,
+  "line": 10
+ },
+ {
+  "word": "third",
+  "start": 31.74,
+  "end": 32.07,
+  "line": 10
+ },
+ {
+  "word": "bell",
+  "start": 32.07,
+  "end": 32.37,
+  "line": 10
+ },
+ {
+  "word": "Unluckily",
+  "start": 32.53,
+  "end": 33.09,
+  "line": 11
+ },
+ {
+  "word": "that's",
+  "start": 33.09,
+  "end": 33.5,
+  "line": 11
+ },
+ {
+  "word": "because",
+  "start": 33.5,
+  "end": 33.8,
+  "line": 11
+ },
+ {
+  "word": "they",
+  "start": 33.8,
+  "end": 33.9,
+  "line": 11
+ },
+ {
+  "word": "just",
+  "start": 33.9,
+  "end": 34.09,
+  "line": 11
+ },
+ {
+  "word": "keep",
+  "start": 34.09,
+  "end": 34.26,
+  "line": 11
+ },
+ {
+  "word": "the",
+  "start": 34.26,
+  "end": 34.32,
+  "line": 11
+ },
+ {
+  "word": "broken",
+  "start": 34.32,
+  "end": 34.72,
+  "line": 11
+ },
+ {
+  "word": "one",
+  "start": 34.72,
+  "end": 34.97,
+  "line": 11
+ },
+ {
+  "word": "You",
+  "start": 35.13,
+  "end": 35.19,
+  "line": 12
+ },
+ {
+  "word": "see",
+  "start": 35.19,
+  "end": 35.42,
+  "line": 12
+ },
+ {
+  "word": "bronze",
+  "start": 35.42,
+  "end": 35.83,
+  "line": 12
+ },
+ {
+  "word": "is",
+  "start": 35.83,
+  "end": 35.93,
+  "line": 12
+ },
+ {
+  "word": "hard",
+  "start": 35.93,
+  "end": 36.57,
+  "line": 12
+ },
+ {
+  "word": "and",
+  "start": 36.57,
+  "end": 36.69,
+  "line": 12
+ },
+ {
+  "word": "hard",
+  "start": 36.69,
+  "end": 36.99,
+  "line": 12
+ },
+ {
+  "word": "things",
+  "start": 36.99,
+  "end": 37.26,
+  "line": 12
+ },
+ {
+  "word": "are",
+  "start": 37.26,
+  "end": 37.32,
+  "line": 12
+ },
+ {
+  "word": "brittle",
+  "start": 37.32,
+  "end": 37.68,
+  "line": 12
+ },
+ {
+  "word": "Ever",
+  "start": 37.85,
+  "end": 38.02,
+  "line": 13
+ },
+ {
+  "word": "tapped",
+  "start": 38.02,
+  "end": 38.33,
+  "line": 13
+ },
+ {
+  "word": "a",
+  "start": 38.33,
+  "end": 38.37,
+  "line": 13
+ },
+ {
+  "word": "glass",
+  "start": 38.37,
+  "end": 38.73,
+  "line": 13
+ },
+ {
+  "word": "with",
+  "start": 38.73,
+  "end": 38.84,
+  "line": 13
+ },
+ {
+  "word": "a",
+  "start": 38.84,
+  "end": 38.87,
+  "line": 13
+ },
+ {
+  "word": "spoon",
+  "start": 38.87,
+  "end": 39.38,
+  "line": 13
+ },
+ {
+  "word": "Tap",
+  "start": 39.72,
+  "end": 39.91,
+  "line": 13
+ },
+ {
+  "word": "it",
+  "start": 39.91,
+  "end": 39.98,
+  "line": 13
+ },
+ {
+  "word": "gently",
+  "start": 39.98,
+  "end": 40.42,
+  "line": 13
+ },
+ {
+  "word": "and",
+  "start": 40.42,
+  "end": 40.51,
+  "line": 13
+ },
+ {
+  "word": "it",
+  "start": 40.51,
+  "end": 40.59,
+  "line": 13
+ },
+ {
+  "word": "sings",
+  "start": 40.59,
+  "end": 40.99,
+  "line": 13
+ },
+ {
+  "word": "but",
+  "start": 40.99,
+  "end": 41.11,
+  "line": 13
+ },
+ {
+  "word": "whack",
+  "start": 41.11,
+  "end": 41.45,
+  "line": 13
+ },
+ {
+  "word": "it",
+  "start": 41.45,
+  "end": 41.54,
+  "line": 13
+ },
+ {
+  "word": "and",
+  "start": 41.54,
+  "end": 41.63,
+  "line": 13
+ },
+ {
+  "word": "it",
+  "start": 41.63,
+  "end": 41.71,
+  "line": 13
+ },
+ {
+  "word": "cracks",
+  "start": 41.71,
+  "end": 42.19,
+  "line": 13
+ },
+ {
+  "word": "A",
+  "start": 42.36,
+  "end": 42.41,
+  "line": 14
+ },
+ {
+  "word": "heavier",
+  "start": 42.41,
+  "end": 42.73,
+  "line": 14
+ },
+ {
+  "word": "hammer",
+  "start": 42.73,
+  "end": 43.06,
+  "line": 14
+ },
+ {
+  "word": "doesn't",
+  "start": 43.06,
+  "end": 43.35,
+  "line": 14
+ },
+ {
+  "word": "make",
+  "start": 43.35,
+  "end": 43.55,
+  "line": 14
+ },
+ {
+  "word": "a",
+  "start": 43.55,
+  "end": 43.58,
+  "line": 14
+ },
+ {
+  "word": "bigger",
+  "start": 43.58,
+  "end": 43.83,
+  "line": 14
+ },
+ {
+  "word": "bong",
+  "start": 43.83,
+  "end": 44.22,
+  "line": 14
+ },
+ {
+  "word": "It",
+  "start": 44.52,
+  "end": 44.6,
+  "line": 14
+ },
+ {
+  "word": "makes",
+  "start": 44.6,
+  "end": 44.8,
+  "line": 14
+ },
+ {
+  "word": "a",
+  "start": 44.8,
+  "end": 44.84,
+  "line": 14
+ },
+ {
+  "word": "bigger",
+  "start": 44.84,
+  "end": 45.07,
+  "line": 14
+ },
+ {
+  "word": "crack",
+  "start": 45.07,
+  "end": 45.5,
+  "line": 14
+ },
+ {
+  "word": "So",
+  "start": 45.65,
+  "end": 45.75,
+  "line": 15
+ },
+ {
+  "word": "for",
+  "start": 45.75,
+  "end": 45.88,
+  "line": 15
+ },
+ {
+  "word": "years",
+  "start": 45.88,
+  "end": 46.44,
+  "line": 15
+ },
+ {
+  "word": "the",
+  "start": 46.62,
+  "end": 46.79,
+  "line": 15
+ },
+ {
+  "word": "hours",
+  "start": 46.79,
+  "end": 47.14,
+  "line": 15
+ },
+ {
+  "word": "are",
+  "start": 47.14,
+  "end": 47.21,
+  "line": 15
+ },
+ {
+  "word": "rung",
+  "start": 47.21,
+  "end": 47.49,
+  "line": 15
+ },
+ {
+  "word": "on",
+  "start": 47.49,
+  "end": 47.58,
+  "line": 15
+ },
+ {
+  "word": "a",
+  "start": 47.58,
+  "end": 47.61,
+  "line": 15
+ },
+ {
+  "word": "smaller",
+  "start": 47.61,
+  "end": 48.01,
+  "line": 15
+ },
+ {
+  "word": "bell",
+  "start": 48.01,
+  "end": 48.36,
+  "line": 15
+ },
+ {
+  "word": "while",
+  "start": 48.41,
+  "end": 48.78,
+  "line": 15
+ },
+ {
+  "word": "the",
+  "start": 48.78,
+  "end": 48.85,
+  "line": 15
+ },
+ {
+  "word": "big",
+  "start": 48.85,
+  "end": 49.08,
+  "line": 15
+ },
+ {
+  "word": "one",
+  "start": 49.08,
+  "end": 49.21,
+  "line": 15
+ },
+ {
+  "word": "hangs",
+  "start": 49.21,
+  "end": 49.57,
+  "line": 15
+ },
+ {
+  "word": "there",
+  "start": 49.57,
+  "end": 49.76,
+  "line": 15
+ },
+ {
+  "word": "in",
+  "start": 49.76,
+  "end": 49.83,
+  "line": 15
+ },
+ {
+  "word": "disgrace",
+  "start": 49.83,
+  "end": 50.42,
+  "line": 15
+ },
+ {
+  "word": "Then",
+  "start": 50.58,
+  "end": 50.69,
+  "line": 16
+ },
+ {
+  "word": "someone",
+  "start": 50.69,
+  "end": 50.96,
+  "line": 16
+ },
+ {
+  "word": "has",
+  "start": 50.96,
+  "end": 51.12,
+  "line": 16
+ },
+ {
+  "word": "a",
+  "start": 51.12,
+  "end": 51.17,
+  "line": 16
+ },
+ {
+  "word": "bright",
+  "start": 51.17,
+  "end": 51.47,
+  "line": 16
+ },
+ {
+  "word": "idea",
+  "start": 51.47,
+  "end": 51.94,
+  "line": 16
+ },
+ {
+  "word": "turn",
+  "start": 52.26,
+  "end": 52.53,
+  "line": 16
+ },
+ {
+  "word": "the",
+  "start": 52.53,
+  "end": 52.59,
+  "line": 16
+ },
+ {
+  "word": "bell",
+  "start": 52.59,
+  "end": 52.95,
+  "line": 16
+ },
+ {
+  "word": "so",
+  "start": 53.02,
+  "end": 53.17,
+  "line": 16
+ },
+ {
+  "word": "the",
+  "start": 53.17,
+  "end": 53.24,
+  "line": 16
+ },
+ {
+  "word": "hammer",
+  "start": 53.24,
+  "end": 53.55,
+  "line": 16
+ },
+ {
+  "word": "hits",
+  "start": 53.55,
+  "end": 53.77,
+  "line": 16
+ },
+ {
+  "word": "a",
+  "start": 53.77,
+  "end": 53.8,
+  "line": 16
+ },
+ {
+  "word": "different",
+  "start": 53.8,
+  "end": 54.13,
+  "line": 16
+ },
+ {
+  "word": "spot",
+  "start": 54.13,
+  "end": 54.52,
+  "line": 16
+ },
+ {
+  "word": "and",
+  "start": 54.52,
+  "end": 54.65,
+  "line": 16
+ },
+ {
+  "word": "swap",
+  "start": 54.65,
+  "end": 55.04,
+  "line": 16
+ },
+ {
+  "word": "in",
+  "start": 55.04,
+  "end": 55.12,
+  "line": 16
+ },
+ {
+  "word": "a",
+  "start": 55.12,
+  "end": 55.15,
+  "line": 16
+ },
+ {
+  "word": "lighter",
+  "start": 55.15,
+  "end": 55.51,
+  "line": 16
+ },
+ {
+  "word": "hammer",
+  "start": 55.51,
+  "end": 55.81,
+  "line": 16
+ },
+ {
+  "word": "It",
+  "start": 56.02,
+  "end": 56.08,
+  "line": 17
+ },
+ {
+  "word": "works",
+  "start": 56.08,
+  "end": 56.5,
+  "line": 17
+ },
+ {
+  "word": "The",
+  "start": 56.5,
+  "end": 56.83,
+  "line": 17
+ },
+ {
+  "word": "crack",
+  "start": 56.83,
+  "end": 57.12,
+  "line": 17
+ },
+ {
+  "word": "is",
+  "start": 57.12,
+  "end": 57.25,
+  "line": 17
+ },
+ {
+  "word": "never",
+  "start": 57.25,
+  "end": 57.47,
+  "line": 17
+ },
+ {
+  "word": "fixed",
+  "start": 57.47,
+  "end": 57.89,
+  "line": 17
+ },
+ {
+  "word": "and",
+  "start": 57.89,
+  "end": 57.99,
+  "line": 17
+ },
+ {
+  "word": "it's",
+  "start": 57.99,
+  "end": 58.11,
+  "line": 17
+ },
+ {
+  "word": "still",
+  "start": 58.11,
+  "end": 58.38,
+  "line": 17
+ },
+ {
+  "word": "in",
+  "start": 58.38,
+  "end": 58.46,
+  "line": 17
+ },
+ {
+  "word": "there",
+  "start": 58.46,
+  "end": 58.6,
+  "line": 17
+ },
+ {
+  "word": "today",
+  "start": 58.6,
+  "end": 59.04,
+  "line": 17
+ },
+ {
+  "word": "Ever",
+  "start": 59.19,
+  "end": 59.36,
+  "line": 18
+ },
+ {
+  "word": "since",
+  "start": 59.36,
+  "end": 59.75,
+  "line": 18
+ },
+ {
+  "word": "the",
+  "start": 59.75,
+  "end": 60.02,
+  "line": 18
+ },
+ {
+  "word": "bell",
+  "start": 60.02,
+  "end": 60.26,
+  "line": 18
+ },
+ {
+  "word": "has",
+  "start": 60.26,
+  "end": 60.41,
+  "line": 18
+ },
+ {
+  "word": "rung",
+  "start": 60.41,
+  "end": 60.71,
+  "line": 18
+ },
+ {
+  "word": "with",
+  "start": 60.71,
+  "end": 60.82,
+  "line": 18
+ },
+ {
+  "word": "a",
+  "start": 60.82,
+  "end": 60.86,
+  "line": 18
+ },
+ {
+  "word": "slightly",
+  "start": 60.86,
+  "end": 61.31,
+  "line": 18
+ },
+ {
+  "word": "different",
+  "start": 61.31,
+  "end": 61.64,
+  "line": 18
+ },
+ {
+  "word": "tone",
+  "start": 61.64,
+  "end": 62.03,
+  "line": 18
+ },
+ {
+  "word": "than",
+  "start": 62.13,
+  "end": 62.25,
+  "line": 18
+ },
+ {
+  "word": "it",
+  "start": 62.25,
+  "end": 62.31,
+  "line": 18
+ },
+ {
+  "word": "was",
+  "start": 62.31,
+  "end": 62.47,
+  "line": 18
+ },
+ {
+  "word": "made",
+  "start": 62.47,
+  "end": 62.75,
+  "line": 18
+ },
+ {
+  "word": "to",
+  "start": 62.75,
+  "end": 62.94,
+  "line": 18
+ },
+ {
+  "word": "So",
+  "start": 63.12,
+  "end": 63.23,
+  "line": 19
+ },
+ {
+  "word": "the",
+  "start": 63.23,
+  "end": 63.3,
+  "line": 19
+ },
+ {
+  "word": "bong",
+  "start": 63.3,
+  "end": 63.66,
+  "line": 19
+ },
+ {
+  "word": "the",
+  "start": 63.66,
+  "end": 63.72,
+  "line": 19
+ },
+ {
+  "word": "whole",
+  "start": 63.72,
+  "end": 63.98,
+  "line": 19
+ },
+ {
+  "word": "world",
+  "start": 63.98,
+  "end": 64.31,
+  "line": 19
+ },
+ {
+  "word": "knows",
+  "start": 64.31,
+  "end": 64.63,
+  "line": 19
+ },
+ {
+  "word": "as",
+  "start": 64.63,
+  "end": 64.76,
+  "line": 19
+ },
+ {
+  "word": "London",
+  "start": 64.76,
+  "end": 65.18,
+  "line": 19
+ },
+ {
+  "word": "is",
+  "start": 65.43,
+  "end": 65.56,
+  "line": 19
+ },
+ {
+  "word": "the",
+  "start": 65.56,
+  "end": 65.62,
+  "line": 19
+ },
+ {
+  "word": "sound",
+  "start": 65.62,
+  "end": 66.01,
+  "line": 19
+ },
+ {
+  "word": "of",
+  "start": 66.01,
+  "end": 66.09,
+  "line": 19
+ },
+ {
+  "word": "a",
+  "start": 66.09,
+  "end": 66.13,
+  "line": 19
+ },
+ {
+  "word": "broken",
+  "start": 66.13,
+  "end": 66.6,
+  "line": 19
+ },
+ {
+  "word": "bell",
+  "start": 66.6,
+  "end": 66.89,
+  "line": 19
+ }
+]
