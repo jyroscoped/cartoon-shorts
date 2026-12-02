@@ -1,0 +1,127 @@
+# Word timings for a narration whose text is known (offline; pocketsphinx's English model ships in the pip wheel).
+# 1. Find pauses in the audio, 2. pick the line boundaries with a DP (long pauses, line lengths that match their
+# syllable counts), 3. force-align each line with pocketsphinx, 4. if a line fails, spread its words over the line's
+# voiced span by syllable count (flagged "fallback": true, hand-check those).
+# Writes [{"word", "start", "end", "line"}] in seconds, one entry per script word, in script order.
+# Usage: python scripts/align_words.py voice/voice.wav SCRIPT.md voice/words.json
+import json, re, subprocess, sys
+import numpy as np
+from pocketsphinx import Decoder
+
+wav, script, out = sys.argv[1:4]
+SR, HOP = 16000, 160  # 10 ms frames
+NUM = {"1628": "sixteen twenty eight"}
+EXTRA = {"vasa": "V AA S AH", "unluckily": "AH N L AH K AH L IY"}  # pronunciations missing from cmudict
+
+text = open(script, encoding="utf-8").read().split("## Script", 1)[1]
+lines = [re.sub(r"^\d+\.\s*", "", l).strip() for l in text.splitlines() if re.match(r"^\d+\.", l.strip())]
+dec = Decoder(samprate=SR, bestpath=False)
+for w, p in EXTRA.items():
+    if dec.lookup_word(w) is None:
+        dec.add_word(w, p, True)
+L = []  # per line: list of (display word, [tokens], syllables)
+for line in lines:
+    ws = []
+    for w in re.findall(r"[A-Za-z0-9'-]+", line.replace("’", "'")):
+        toks = NUM.get(w, w).lower().replace("-", " ").split()
+        miss = [t for t in toks if dec.lookup_word(t) is None]
+        if miss:
+            sys.exit(f"missing pronunciations, add to EXTRA: {miss}")
+        syl = sum(sum(ch.isdigit() for ch in dec.lookup_word(t)) or 1 for t in toks)
+        ws.append((w, toks, syl))
+    L.append(ws)
+
+pcm = subprocess.run(["ffmpeg", "-v", "error", "-i", wav, "-ac", "1", "-ar", str(SR), "-f", "s16le", "-"], capture_output=True, check=True).stdout
+x = np.frombuffer(pcm, np.int16).astype(np.float32) / 32768
+n = len(x) // HOP
+db = 20 * np.log10(np.sqrt((x[: n * HOP].reshape(n, HOP) ** 2).mean(1)) + 1e-9)
+voiced = db > max(db.max() - 40, np.percentile(db, 20) + 6)
+idx = np.flatnonzero(voiced)
+v0, v1 = idx[0], idx[-1] + 1
+# pauses: unvoiced runs inside the speech, as (start, end) frames
+gaps, i = [], v0
+while i < v1:
+    if not voiced[i]:
+        j = i
+        while j < v1 and not voiced[j]:
+            j += 1
+        if j - i >= 4:
+            gaps.append((i, j))
+        i = j
+    else:
+        i += 1
+
+# DP: choose len(L)-1 gaps as line boundaries
+syl = np.array([sum(s for *_, s in ws) for ws in L], float)
+rate = (v1 - v0) / syl.sum()  # frames per syllable
+G, N = len(gaps), len(L)
+if G < N - 1:
+    sys.exit(f"only {G} pauses found for {N} lines")
+cuts = [v0] + [(a + b) / 2 for a, b in gaps] + [v1]
+INF = 1e18
+cost = np.full((N, G + 2), INF); back = np.zeros((N, G + 2), int)
+def lc(k, a, b):  # line k spans cut a..b
+    d, e = cuts[b] - cuts[a], syl[k] * rate
+    return ((d - e) / e) ** 2 - (0 if b == G + 1 else 0.02 * (gaps[b - 1][1] - gaps[b - 1][0]))
+for b in range(1, G + 2):
+    cost[0, b] = lc(0, 0, b)
+for k in range(1, N):
+    for b in range(k + 1, G + 2):
+        for a in range(k, b):
+            c = cost[k - 1, a] + lc(k, a, b)
+            if c < cost[k, b]:
+                cost[k, b], back[k, b] = c, a
+bounds, b = [G + 1], G + 1
+for k in range(N - 1, 0, -1):
+    b = back[k, b]; bounds.append(b)
+bounds = [0] + bounds[::-1]
+spans = []
+for k in range(N):
+    a, b = bounds[k], bounds[k + 1]
+    s = v0 if a == 0 else gaps[a - 1][1]
+    e = v1 if b == G + 1 else gaps[b - 1][0]
+    spans.append((s, e))
+
+def align(ws, s, e):
+    pad = 15
+    lo, hi = max(0, s - pad), min(n, e + pad)
+    d = Decoder(samprate=SR, bestpath=False)
+    for w, p in EXTRA.items():
+        if d.lookup_word(w) is None:
+            d.add_word(w, p, True)
+    flat = [t for _, ts, _ in ws for t in ts]
+    d.set_align_text(" ".join(flat))
+    d.start_utt(); d.process_raw(pcm[lo * HOP * 2: hi * HOP * 2], full_utt=True); d.end_utt()
+    seg = d.seg()
+    if seg is None:
+        return None
+    segs = [q for q in seg if q.word not in ("<s>", "</s>", "<sil>", "[NOISE]") and not q.word.startswith("+")]
+    if len(segs) != len(flat):
+        return None
+    res, k = [], 0
+    for w, ts, _ in ws:
+        res.append((w, (lo + segs[k].start_frame) / 100, (lo + segs[k + len(ts) - 1].end_frame + 1) / 100))
+        k += len(ts)
+    return res
+
+out_words, fb = [], 0
+for li, (ws, (s, e)) in enumerate(zip(L, spans), 1):
+    r = align(ws, s, e)
+    used_fb = r is None
+    if used_fb:
+        fb += 1
+        tot, t = sum(q for *_, q in ws), s / 100
+        r = []
+        for w, _, q in ws:
+            d = (e - s) / 100 * q / tot
+            r.append((w, t, t + d)); t += d
+    for w, a, b in r:
+        o = {"word": w, "start": round(a, 3), "end": round(b, 3), "line": li}
+        if used_fb:
+            o["fallback"] = True
+        out_words.append(o)
+json.dump(out_words, open(out, "w", encoding="utf-8"), indent=1)
+print(f"{len(out_words)} words in {N} lines, {out_words[0]['start']:.2f}-{out_words[-1]['end']:.2f} s, "
+      f"{N - fb} lines aligned, {fb} fallback -> {out}")
+for li, (s, e) in enumerate(spans, 1):
+    print(f"  line {li:2d} {s / 100:6.2f}-{e / 100:6.2f}")
