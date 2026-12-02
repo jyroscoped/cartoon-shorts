@@ -101,3 +101,34 @@ lens blur, gliding cameras, narration, synthesized SFX and an original score), r
    and re-render only if needed. Known glitch pattern: animations keyed on `t % 1` jump when they wrap.
 5. Commit, push, and finish with a table: duration, words/s, LUFS, true peak, QA counts, verifier scores per round,
    and the path of `final.mp4`.
+
+---
+
+## Batch mode: several shorts back to back
+One short uses a whole session's context, so a batch runs as a queue file plus one fresh session per short.
+
+**Session A (planning, once):**
+> Follow AUTOMATE.md in BATCH PLAN mode. COUNT: 5. MODE: two-stops.
+
+1. Phase 0 once. Then Phase 1 with `suggest <COUNT + 3>`: pick COUNT topics that differ in era, place and physics
+   (no two shorts on the same mechanism), and show the table.
+2. Phase 2 for every chosen topic: write `shorts/<name>/SCRIPT.md` for each (facts + sources + script, word count).
+   STOP once for all scripts together in `two-stops` mode (approve, edit, or swap a topic).
+3. Write `BATCH.md`: one row per short with name, title, composition id, branch `short/<name>`, status `todo`.
+   Commit and push.
+
+**Sessions B1..B5 (one per short, a fresh session each time):**
+> Follow AUTOMATE.md in BATCH BUILD mode.
+
+1. Read `BATCH.md`, take the first row with status `todo`, set it to `building`, commit + push (so two sessions never
+   take the same short).
+2. Create branch `short/<name>` from `claude/cartoon-short` (it has every shared fix), copy the approved
+   `shorts/<name>/SCRIPT.md` to `SCRIPT.md`, then run Phases 3-6 with no stops (the script is already approved).
+3. Start from the most recent finished short's folder (`src/videos/<previous>/`), not always from vasa, so each
+   short inherits the latest look fixes; give every short its own `voice/`, `audio/` output names
+   (`voice/<name>/`, `audio/<name>/mix.wav`) so they never overwrite each other.
+4. Finish: QA table in `shorts/<name>/RESULT.md`, `final.mp4` path, status `done` in `BATCH.md`, commit + push,
+   merge any shared-script fixes back into `claude/cartoon-short`.
+
+Expected cost per short: several hours of Claude work plus a ~10 min GPU render; the batch can run unattended
+between sessions only if each session is started by you (or by a scheduled task that sends the BATCH BUILD line).
