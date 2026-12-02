@@ -18,7 +18,7 @@ ROOT = os.path.dirname(HERE)
 CACHE = os.path.join(HERE, "_cache")
 N = ns(T.DUR)                    # 3,112,000 samples = 64.833 s
 TARGET_LUFS = -15.0
-CEIL_DBTP = -1.2                 # limiter ceiling (spec: true peak <= -1 dBTP)
+CEIL_DBTP = -1.5                 # limiter ceiling (spec: true peak <= -1 dBTP)
 DUCK_DB = -3.0                   # music dip while the voice speaks (key = words.json, not the audio)
 
 # music level per section, LU relative to the voice in that section (after ducking); "+3 dB music" standard
