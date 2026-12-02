@@ -117,9 +117,17 @@ One short uses a whole session's context, so a batch runs as a queue file plus o
 3. Write `BATCH.md`: one row per short with name, title, composition id, branch `short/<name>`, status `todo`.
    Commit and push.
 
+**One message for everything overnight (plan + all builds, no stops):**
+> Follow AUTOMATE.md in BATCH ALL mode. COUNT: 5.
+
+BATCH ALL = BATCH PLAN in `auto` mode, then BATCH BUILD repeated until no `todo` rows are left (push after each
+short), then a summary table of all shorts in `BATCH.md`. Never ask questions in this mode.
+
 **Sessions B1..B5 (one per short, a fresh session each time):**
 > Follow AUTOMATE.md in BATCH BUILD mode.
 
+0. If `BATCH.md` does not exist (or has no `todo` rows and no `building` rows), run BATCH PLAN first with COUNT 5
+   and MODE `auto` (you pick the topics and approve the scripts; stop only if a fact cannot be sourced), then continue.
 1. Read `BATCH.md`, take the first row with status `todo`, set it to `building`, commit + push (so two sessions never
    take the same short).
 2. Create branch `short/<name>` from `claude/cartoon-short` (it has every shared fix), copy the approved
