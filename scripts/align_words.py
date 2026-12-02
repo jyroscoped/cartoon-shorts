@@ -13,7 +13,7 @@ wav, script, out = sys.argv[1:4]
 SR, HOP = 16000, 160  # 10 ms frames
 NUM = {"1628": "sixteen twenty eight", "1783": "seventeen eighty three", "1856": "eighteen fifty six", "1859": "eighteen fifty nine", "1970": "nineteen seventy", "1173": "eleven seventy three", "1990": "nineteen ninety", "1983": "nineteen eighty three"}
 VOWELS = {"AA", "AE", "AH", "AO", "AW", "AY", "EH", "ER", "EY", "IH", "IY", "OW", "OY", "UH", "UW"}
-EXTRA = {"vasa": "V AA S AH", "unluckily": "AH N L AH K AH L IY", "smokiest": "S M OW K IY AH S T"}  # pronunciations missing from cmudict
+EXTRA = {"vasa": "V AA S AH", "unluckily": "AH N L AH K AH L IY", "smokiest": "S M OW K IY AH S T", "maths": "M AE TH S", "pedalling": "P EH D AH L IH NG"}  # pronunciations missing from cmudict
 
 text = open(script, encoding="utf-8").read().split("## Script", 1)[1]
 lines = [re.sub(r"^\d+\.\s*", "", l).strip() for l in text.splitlines() if re.match(r"^\d+\.", l.strip())]

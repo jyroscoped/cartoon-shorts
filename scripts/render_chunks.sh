@@ -1,0 +1,27 @@
+#!/bin/bash
+# usage: bash scripts/render_chunks.sh <Comp> <name> <frames> [chunk=400]
+# Renders out/<name>/video.mp4 (1440x2560, h264 crf 16) in chunks of <chunk> frames, one Remotion process per chunk
+# with a 120 s frame timeout, so one slow frame never kills a whole 2,000-frame render (seen on bigben: "Timeout
+# (30000ms) exceeded" at frame 805). Finished chunks (out/<name>/parts/p_XXXXX.mp4) are skipped on a re-run; a failed
+# chunk is retried twice. The concat list is rebuilt from the finished parts at the end, so a stopped and restarted
+# run can never list a part twice.
+COMP=$1; NAME=$2; TOTAL=$3; CH=${4:-400}
+cd "$(dirname "$0")/.."
+export REMOTION_TMP=${REMOTION_TMP:-C:/Users/$USERNAME/remotion-tmp} REMOTION_GL=${REMOTION_GL:-angle}
+export TEMP=$REMOTION_TMP TMP=$REMOTION_TMP
+D=out/$NAME/parts; mkdir -p "$D"
+for ((a=0; a<TOTAL; a+=CH)); do
+  b=$((a+CH-1)); [ $b -ge $TOTAL ] && b=$((TOTAL-1))
+  P=$D/p_$(printf %05d $a).mp4
+  for try in 1 2 3; do
+    [ -s "$P" ] && break
+    echo "[$(date +%H:%M:%S)] chunk $a-$b try $try"
+    npx remotion render src/index.ts "$COMP" "$P.tmp.mp4" --codec h264 --crf 16 --scale 1.3333 --gl=angle --concurrency=50% \
+      --timeout=120000 --frames=$a-$b > "$D/log_$a.txt" 2>&1 && mv "$P.tmp.mp4" "$P"
+  done
+  [ -s "$P" ] || { echo "FAILED chunk $a-$b"; exit 1; }
+done
+: > "$D/list.txt"
+for ((a=0; a<TOTAL; a+=CH)); do echo "file 'p_$(printf %05d $a).mp4'" >> "$D/list.txt"; done
+ffmpeg -y -loglevel error -f concat -safe 0 -i "$D/list.txt" -c copy "out/$NAME/video.mp4" &&
+  echo "DONE $(ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=nb_read_frames -of csv=p=0 "out/$NAME/video.mp4") frames"
