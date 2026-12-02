@@ -10,7 +10,9 @@ voice = sys.argv[3] if len(sys.argv) > 3 else "bm_george"
 speed = float(sys.argv[4]) if len(sys.argv) > 4 else 1.0
 gap = float(sys.argv[5]) if len(sys.argv) > 5 else 0.18
 only = int(sys.argv[6]) if len(sys.argv) > 6 else 0
-M = "/root/models/kokoro/"
+import os
+# model folder: KOKORO_DIR, else ~/models/kokoro (kokoro-v1.0.onnx + voices-v1.0.bin from the kokoro-onnx GitHub release "model-files-v1.0")
+M = os.path.join(os.environ.get("KOKORO_DIR", os.path.join(os.path.expanduser("~"), "models", "kokoro")), "")
 k = Kokoro(M + "kokoro-v1.0.onnx", M + "voices-v1.0.bin")
 text = open(script, encoding="utf-8").read().split("## Script", 1)[1]
 lines = [re.sub(r"^\d+\.\s*", "", l).strip() for l in text.splitlines() if re.match(r"^\d+\.", l.strip())]
@@ -34,7 +36,8 @@ for n, line in enumerate(lines, 1):
 y = np.concatenate(parts[:-1]) if len(parts) > 1 else parts[0]
 import os; os.makedirs(outdir, exist_ok=True)
 sf.write(os.path.join(outdir, "voice_24k.wav"), y, SR)
-os.system(f"ffmpeg -v error -y -i {os.path.join(outdir, 'voice_24k.wav')} -ar 48000 -ac 1 {os.path.join(outdir, 'voice.wav')}")
+import subprocess
+subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", os.path.join(outdir, "voice_24k.wav"), "-ar", "48000", "-ac", "1", os.path.join(outdir, "voice.wav")], check=True)
 os.remove(os.path.join(outdir, "voice_24k.wav"))
 json.dump(meta, open(os.path.join(outdir, "lines.json"), "w"), indent=1)
 w = sum(len(re.findall(r"[A-Za-z0-9'-]+", m["text"])) for m in meta)
