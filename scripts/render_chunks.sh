@@ -23,6 +23,10 @@ for ((a=0; a<TOTAL; a+=CH)); do
   [ -s "$P" ] || { echo "FAILED chunk $a-$b"; exit 1; }
 done
 : > "$D/list.txt"
-for ((a=0; a<TOTAL; a+=CH)); do echo "file 'p_$(printf %05d $a).mp4'" >> "$D/list.txt"; done
+# video only: each part carries a silent AAC track a few ms longer than its video, which shifted every later chunk
+for ((a=0; a<TOTAL; a+=CH)); do
+  n=$(printf %05d $a); ffmpeg -y -loglevel error -i "$D/p_$n.mp4" -map 0:v:0 -c copy "$D/v_$n.mp4" || exit 1
+  echo "file 'v_$n.mp4'" >> "$D/list.txt"
+done
 ffmpeg -y -loglevel error -f concat -safe 0 -i "$D/list.txt" -c copy "out/$NAME/video.mp4" &&
   echo "DONE $(ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=nb_read_frames -of csv=p=0 "out/$NAME/video.mp4") frames"
