@@ -52,8 +52,9 @@ const glow = (key: string, col: string, k: number) => {
   const c = new THREE.Color(col).multiplyScalar(k);
   return lam("glow" + key, () => ({ color: "#000000", emissive: c }));
 };
-const wood = () => lam("deskWood", () => ({ color: "#8a5a36" }));
-const woodD = () => lam("deskWoodD", () => ({ color: "#5a3a22" }));
+const wood = () => lam("deskWood", () => ({ map: rep(planksHD(), 0.9, 0.9), color: "#c08a66" }));
+const woodD = () => lam("deskWoodD", () => ({ map: rep(planksHD(), 0.7, 0.7), color: "#80583c" }));
+const lightPool = () => ctex("lightPool", 256, 256, (g) => { const gr = g.createRadialGradient(128, 128, 0, 128, 128, 128); gr.addColorStop(0, "rgba(255,190,100,0.85)"); gr.addColorStop(0.5, "rgba(255,150,70,0.3)"); gr.addColorStop(1, "rgba(255,130,50,0)"); g.fillStyle = gr; g.fillRect(0, 0, 256, 256); });
 const brass = () => lam("brass", () => ({ color: "#d9a441" }));
 const quadUp = (x0: number, x1: number, z0: number, z1: number, u: number, v: number, y: number) => quad(V(x0, y, z1), V(x1, y, z1), V(x1, y, z0), V(x0, y, z0), u, v);
 const at = (o: V3) => new THREE.Matrix4().setPosition(o[0], o[1], o[2]);
@@ -169,13 +170,14 @@ const waterMat = (U: WaterU, key: string, o: { amp: number; k: number; farBank: 
         float lod = 1.0 - smoothstep(40.0 / k, 130.0 / k, wd);
         chop = mix(chop, wTrough, smoothstep(-0.45, -0.95, s) * 0.75 * lod * min(wAmp, 1.2));
         chop = mix(chop, wCrest, smoothstep(0.78, 0.93, s) * patchy * lod * min(wAmp, 1.2));
-        chop = mix(chop, wCrest, smoothstep(0.7, 0.86, wn(p * 0.35 * k + wTime * 0.25)) * 0.3);
+        chop = mix(chop, wCrest, smoothstep(0.77, 0.8, wn(p * 0.35 * k + wTime * 0.25)) * 0.22);
         // calm: a mirror of the sky, soft long streaks
         float el = asin(clamp(-wV.y / wd, 0.0, 1.0));
         vec3 mir = mix(mFar, mNear, smoothstep(0.0, 0.24, el));
         float az = atan(wV.x, wV.z);
-        mir = mix(mir, vec3(1.0), smoothstep(0.64, 0.72, wn(vec2(az * 6.0, el * 30.0))) * 0.55 * smoothstep(0.04, 0.1, el));
-        mir = mix(mir, vec3(1.0), smoothstep(0.7, 0.84, wn(vec2(p.x * 0.12, p.y * 1.4))) * 0.22);
+        vec3 hi = mix(mFar, vec3(1.0), 0.5);
+        mir = mix(mir, hi, smoothstep(0.64, 0.72, wn(vec2(az * 6.0, el * 30.0))) * 0.55 * smoothstep(0.04, 0.1, el));
+        mir = mix(mir, hi, smoothstep(0.7, 0.84, wn(vec2(p.x * 0.12, p.y * 1.4))) * 0.22);
         ${o.farBank ? `// the far bank's trees upside down in the flat part
         if (wV.z > 0.15 * wd) {
           float ex = clamp((p.x - ${(PARK[0] + POND.x).toFixed(2)}) / ${POND.rx.toFixed(2)}, -1.0, 1.0);
@@ -222,14 +224,19 @@ export const buildSets = (root: THREE.Object3D, kit: Kit, rays: Ray[]) => {
   buildStudyGear(root);
   buildDeck(root);
   office(root, LAB, 0);
+  for (const [x, y, z, w, h, flat, k] of [[-0.95, 1.35, 2.36, 3.0, 2.6, 0, 0.5], [-0.7, DESK_Y + 0.004, 0.55, 1.5, 0.8, 1, 0.55]] as const) {
+    const g = new THREE.PlaneGeometry(w, h); if (flat) g.rotateX(-Math.PI / 2); else g.rotateY(Math.PI);
+    const glowM = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: lightPool(), transparent: true, opacity: k, blending: THREE.AdditiveBlending, depthWrite: false }));
+    glowM.position.set(LAB[0] + x, LAB[1] + y, LAB[2] + z); glowM.layers.set(NOINK); root.add(glowM);
+  }
   buildBench(root);
 };
 const box = (b: Batch, m: THREE.Matrix4, x0: number, y0: number, z0: number, x1: number, y1: number, z1: number, mat: THREE.Material, tile = 0) =>
   b.add(boxGeo(V(x0, y0, z0), V(x1, y1, z1), tile), mat, m);
 
 /** an elliptical earth bank round the pond: inner edge at the water, a low lip, down to the grass */
-const bankGeo = () => {
-  const rows: [number, number][] = [[-0.35, 0.02], [-0.05, 0.15], [0.35, 0.14], [0.95, -0.02]]; // (m outward, height)
+const bankGeo = (prof: [number, number][]) => {
+  const rows = prof; // (m outward, height)
   const n = 160, pos: number[] = [];
   const at3 = (k: number, i: number) => { const a = (i / n) * TAU, [o, y] = rows[k]; return V(POND.x + (POND.rx + o) * Math.cos(a), y, POND.z + (POND.rz + o) * Math.sin(a)); };
   for (let k = 0; k < rows.length - 1; k++) for (let i = 0; i < n; i++) {
@@ -238,20 +245,30 @@ const bankGeo = () => {
   }
   const g = new THREE.BufferGeometry();
   g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
-  g.computeVertexNormals();
+  const uv: number[] = [], nor: number[] = [];
+  for (let i = 0; i < pos.length; i += 3) { uv.push(pos[i] * 0.35, pos[i + 2] * 0.35); nor.push(0, 1, 0); }
+  g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
+  g.setAttribute("normal", new THREE.Float32BufferAttribute(nor, 3));
   return g;
 };
+const sandTex = () => ctex("sandBank", 512, 512, (g, r) => {
+  g.fillStyle = "#b08a5c"; g.fillRect(0, 0, 512, 512);
+  for (let i = 0; i < 1400; i++) { g.fillStyle = ["#9a744a", "#c4a070", "#8a6a48", "#d4b484"][i % 4]; g.beginPath(); g.ellipse(r() * 512, r() * 512, 1.5 + r() * 4, 1 + r() * 2.5, r() * 3, 0, TAU); g.fill(); }
+  for (let i = 0; i < 60; i++) { const x = r() * 512, y = r() * 512; g.fillStyle = "#d8cbb0"; g.strokeStyle = "#5a4632"; g.lineWidth = 2; g.beginPath(); g.ellipse(x, y, 5 + r() * 7, 4 + r() * 4, r(), 0, TAU); g.fill(); g.stroke(); }
+});
 const buildPark = (root: THREE.Object3D, kit: Kit) => {
   const b = new Batch(), m = at(PARK), r = rng(1773);
   b.add(quadUp(PARK[0] - 320, PARK[0] + 320, PARK[2] - 320, PARK[2] + 320, 130, 130, D0 - 0.03), lam("lawnP", () => ({ map: grassHD() })));
-  b.add(bankGeo(), lam("bank", () => ({ color: "#b08a5c", side: THREE.DoubleSide })), m);
+  const bankT = () => rep(sandTex(), 1, 1);
+  b.add(bankGeo([[-0.12, 0.13], [0.35, 0.14], [0.95, -0.02]]), lam("bank", () => ({ map: bankT(), side: THREE.DoubleSide })), m);
+  b.add(bankGeo([[-0.35, 0.02], [-0.12, 0.13]]), lam("bankWet", () => ({ map: bankT(), color: "#8c7460", side: THREE.DoubleSide })), m);
   // a gravel path outside the bank on the near side
   b.add(quadUp(PARK[0] - 60, PARK[0] + 60, PARK[2] - 8.6, PARK[2] - 7.4, 40, 1, D0 - 0.012), lam("pathP", () => ({ color: "#d3bd92" })));
   // stones and reeds on the bank (not where people stand)
   const stone = lam("pstone", () => ({ color: "#b8b2a6" })), reed = lam("reed", () => ({ color: "#6e9a3a" })), cat = lam("cattail", () => ({ color: "#7a4a2a" }));
   for (let i = 0; i < 90; i++) {
     const a = r() * TAU, o = 0.1 + r() * 0.4, x = POND.x + (POND.rx + o) * Math.cos(a), z = POND.z + (POND.rz + o) * Math.sin(a);
-    if (Math.abs(x) < 4 && (z < 0 || z > 27)) continue;
+    if ((Math.abs(x) < 4 && (z < 0 || z > 27)) || (x > 5 && z < 2)) continue;
     if (i % 3) b.add(new THREE.SphereGeometry(0.16 + r() * 0.18, 8, 6).scale(1, 0.55, 1).translate(x, 0.12, z), stone, m);
     else for (let k = 0; k < 6; k++) { const dx = (r() - 0.5) * 0.7, dz = (r() - 0.5) * 0.7, h = 0.4 + r() * 0.5;
       b.add(new THREE.ConeGeometry(0.03, h, 5).translate(x + dx, 0.1 + h / 2, z + dz), reed, m);
@@ -266,7 +283,7 @@ const buildPark = (root: THREE.Object3D, kit: Kit) => {
   const kinds = ["tree_oak", "tree_default", "tree_detailed", "tree_fat"];
   for (let i = 0; i < 46; i++) { const x = -52 + (i % 23) * 4.7 + (r() - 0.5) * 3, z = 38 + Math.floor(i / 23) * 9 + (r() - 0.5) * 5; prop(tb, kit, kinds[i % 4], PARK[0] + x, D0, PARK[2] + z, 4.2 + r() * 3, i); }
   for (let i = 0; i < 40; i++) { const sx = i % 2 ? 1 : -1, x = sx * (28 + r() * 24), z = -16 + r() * 56; prop(tb, kit, kinds[(i + 1) % 4], PARK[0] + x, D0, PARK[2] + z, 4 + r() * 3.5, i); }
-  for (let i = 0; i < 80; i++) { const x = (r() - 0.5) * 60, z = r() < 0.6 ? -9.5 - r() * 16 : 32 + r() * 5; if (Math.abs(x) < 3.2) continue; prop(tb, kit, ["grass", "grass_large", "flower_yellowA", "flower_redA", "flower_purpleA"][i % 5], PARK[0] + x, D0, PARK[2] + z, 0.22 + r() * 0.16, i); }
+  for (let i = 0; i < 80; i++) { const x = (r() - 0.5) * 60, z = r() < 0.6 ? -9.5 - r() * 16 : 32 + r() * 5; if (Math.abs(x) < 3.2 || (x > 5 && z < 0)) continue; prop(tb, kit, ["grass", "grass_large", "flower_yellowA", "flower_redA", "flower_purpleA"][i % 5], PARK[0] + x, D0, PARK[2] + z, 0.22 + r() * 0.16, i); }
   // houses round the common
   for (let i = 0; i < 11; i++) house(tb, PARK[0] - 60 + i * 12, PARK[2] + 68 + (i % 3) * 3, Math.PI, 8.5, 7, 6 + (i % 3) * 1.2, i);
   for (let i = 0; i < 6; i++) { house(tb, PARK[0] - 64, PARK[2] - 20 + i * 14, Math.PI / 2, 9, 7, 7, i + 2); house(tb, PARK[0] + 64, PARK[2] - 20 + i * 14, -Math.PI / 2, 9, 7, 7, i + 5); }
@@ -275,6 +292,12 @@ const buildPark = (root: THREE.Object3D, kit: Kit) => {
   box(c, m, 17, 0, 56, 29, 8, 64, stoneC); box(c, m, 14, 0, 57, 18, 14, 63, stoneC);
   c.add(new THREE.ConeGeometry(2.9, 10, 4).rotateY(Math.PI / 4).translate(16, 19, 60), slate, m);
   c.add(new THREE.ConeGeometry(4.8, 3.4, 4).rotateY(Math.PI / 4).scale(1.8, 1, 1.15).translate(23, 9.7, 60), slate, m);
+  const pane = lam("churchPane", () => ({ color: "#3d4a6a" })), door = lam("churchDoor", () => ({ color: "#6b4428" }));
+  for (const x of [19.4, 21.6, 24.4, 26.6]) { box(c, m, x - 0.45, 2.6, 55.9, x + 0.45, 5.4, 56.02, pane); c.add(new THREE.CylinderGeometry(0.45, 0.45, 0.12, 16).rotateX(Math.PI / 2).translate(x, 5.4, 55.96), pane, m); }
+  box(c, m, 22.3, 0, 55.9, 23.7, 2.3, 56.02, door);
+  for (const y of [4.5, 9.5]) box(c, m, 15.4, y, 56.9, 16.6, y + 2.2, 57.02, pane);
+  c.add(new THREE.CylinderGeometry(0.8, 0.8, 0.12, 20).rotateX(Math.PI / 2).translate(16, 12.8, 56.96), lam("clockFace", () => ({ color: "#f4ecd8" })), m);
+  for (const y of [8, 13.9]) box(c, m, y > 9 ? 13.8 : 16.8, y - 0.2, y > 9 ? 56.8 : 55.8, y > 9 ? 18.2 : 29.2, y + 0.15, y > 9 ? 63.2 : 64.2, lam("churchTrim", () => ({ color: "#a89a80" })));
   c.build(root);
 };
 
@@ -416,7 +439,8 @@ export class ShortProps {
         float d = length(p) - uR * 0.62 - 0.008 * sin(atan(p.y, p.x) * 7.0 + uT * 2.0);
         vec3 water = mix(vec3(0.05, 0.19, 0.27), vec3(0.16, 0.4, 0.5), smoothstep(-0.3, 0.3, p.y));
         water += 0.12 * smoothstep(0.8, 1.0, sin(p.x * 60.0 + p.y * 90.0 + uT * 5.0)) * step(0.0, d);
-        vec3 film = mix(vec3(0.86, 0.7, 0.3), 0.55 + 0.4 * cos(6.2831 * (length(p) * 7.0 - uT * 0.3 + vec3(0.0, 0.33, 0.67))), 0.45);
+        vec3 film = mix(vec3(0.86, 0.7, 0.3), 0.55 + 0.4 * cos(6.2831 * (length(p) * 5.0 + 0.22 * sin(p.x * 23.0 + uT) * sin(p.y * 31.0) - uT * 0.3 + vec3(0.0, 0.33, 0.67))), 0.35);
+        film = mix(water, film, 0.7);
         vec3 c = uR > 0.005 ? mix(film, water, smoothstep(-0.004, 0.004, d)) : water;
         c = mix(c, vec3(1.0, 0.95, 0.8), uR > 0.005 ? exp(-pow(d / 0.006, 2.0)) : 0.0);
         gl_FragColor = vec4(c, 1.0); }` });

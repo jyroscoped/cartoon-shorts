@@ -17,7 +17,7 @@ export type Build = "adult" | "stout" | "kid";
 export type Outfit = {
   jacket: string; pants: string; boots: string; hat?: string | null; belt?: string | null; buttons?: string; rifle?: boolean;
   sash?: string; sword?: boolean; moustache?: string; skin?: string; head?: number; cap?: string; hair?: string; dress?: string;
-  build?: Build; hatCol?: string; plume?: string; beard?: string; cane?: boolean; specs?: boolean;
+  build?: Build; hatCol?: string; plume?: string; beard?: string; cane?: boolean; specs?: boolean; fringe?: number;
 };
 type P2 = [number, number];
 
@@ -396,7 +396,7 @@ const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, lig
     void deg;
   } else if (o.hat === "cap" || o.hat === "hair" || o.hat === "guan" || o.hat === "topknot" || o.hat === "mian") {
     const han = o.hat === "guan" || o.hat === "topknot" || o.hat === "mian";
-    const cut = crown + (o.hat === "cap" ? 0.3 : han ? 0.34 : 0.42) * HH;
+    const cut = crown + (o.hat === "cap" ? 0.3 : han ? 0.34 : o.fringe ?? 0.42) * HH;
     const keep = (x: number, y: number) => y < cut || (side && o.hat === "hair" && x < cx - 6 * u && y < hc + 0.42 * H.b);
     // start the arc at the first kept point after a dropped one, so the kept run is contiguous and the cut closes it
     const n = hp.length, startIdx = Math.max(0, hp.findIndex(([x, y], i) => keep(x, y) && !keep(hp[(i + n - 1) % n][0], hp[(i + n - 1) % n][1])));
@@ -1237,4 +1237,4 @@ export const COOK: Outfit = { jacket: "#e9e0c9", pants: "#5a4a3a", boots: "#3a2a
 /** deck hands */
 export const TAR = (v = 0): Outfit => ({ jacket: ["#3f6fb5", "#5f8a3a", "#b5653f"][v % 3], pants: "#d8cfb8", boots: "#3a2a20", hat: "cap", cap: ["#b5453f", "#2b3a5a"][v % 2], skin: SKINS[(v + 1) % 4] });
 /** Lord Rayleigh: dark frock coat, dark hair, beard */
-export const RAYLEIGH: Outfit = { jacket: "#39435a", pants: "#6b6458", boots: "#2b2730", hat: "hair", hair: "#5a3b2a", moustache: "#5a3b2a", beard: "#5a3b2a", buttons: "#d9dde0", skin: SKINS[0] };
+export const RAYLEIGH: Outfit = { fringe: 0.21, jacket: "#39435a", pants: "#6b6458", boots: "#2b2730", hat: "hair", hair: "#5a3b2a", moustache: "#5a3b2a", beard: "#5a3b2a", buttons: "#d9dde0", skin: SKINS[0] };

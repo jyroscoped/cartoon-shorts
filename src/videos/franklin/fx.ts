@@ -81,14 +81,13 @@ const molecule = (p: Pen, x: number, y: number, r: number, a: number, hot = 0) =
 // ---------------- small world props and effects ----------------
 /** a silver teaspoon holding golden oil (600 x 300), handle to the left; tip = 0 level .. 1 poured out */
 export const fxSpoon = (p: Pen, tip: number) => {
-  const g = p.g; g.save(); g.translate(440, 150); g.rotate(0.55 * tip); g.translate(-320, -4);
-  p.line([[-70, 0], [230, 6]], "#c9ced6", 26);
-  p.ell(-80, 0, 30, 24, "#c9ced6", 7);
-  p.ell(320, 10, 110, 74, "#dfe4ec", 9);
-  if (tip < 0.85) p.ell(322, 8, 82 * (1 - tip * 0.8), 50 * (1 - tip * 0.8), "#f2c230", 5);
-  p.arc(300, -8, 50, 28, 200, 300, 8, "#ffffff");
+  const g = p.g; g.save(); g.translate(60, 150); g.rotate(0.42 * tip);
+  p.line([[0, 0], [300, 4]], "#c9ced6", 28);
+  p.ell(400, 6, 110, 74, "#dfe4ec", 9);
+  if (tip < 0.85) p.ell(402, 4, 82 * (1 - tip * 0.8), 50 * (1 - tip * 0.8), "#f2c230", 5);
+  p.arc(380, -12, 50, 28, 200, 300, 8, "#ffffff");
   g.restore();
-  if (tip > 0.2) sparkle(p, 470, 90, 30 * tip, "#ffffff");
+  if (tip > 0.2) sparkle(p, 520, 150, 30 * tip, "#ffffff");
 };
 /** a stream of golden oil falling (200 x 600), u 0..1 how far it has run, t for the wobble */
 export const fxStream = (p: Pen, u: number, t: number, col = "#f2c230") => {

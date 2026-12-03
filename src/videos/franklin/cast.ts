@@ -284,11 +284,11 @@ const walker = (out: Stage, cam: CamInfo, who: Who, at: V3, t: number, dx: numbe
 /** the teaspoon in Franklin's raised hand; tip 0..1 pours its stream down */
 const spoon = (out: Stage, cam: CamInfo, at: V3, t: number, tip: number, to?: V3 | "none") => {
   const tq = q(tip, 10);
-  fxAt(out, `spoon${tq}`, 600, 300, (p) => fxSpoon(p, tq), off(cam, at, 0.66, 1.42, 0.18), 0.6, 0.3);
+  fxAt(out, `spoon${tq}`, 600, 420, (p) => fxSpoon(p, tq), off(cam, at, 0.6, 1.355, 0.04), 0.55, 0.385);
   if (tip <= 0.3 || to === "none") return;
-  if (!to) { const u = q((tip - 0.3) / 0.7, 10), ph = q(t % 1, 15); fxAt(out, `stream${u}|${ph}`, 200, 600, (p) => fxStream(p, u, ph * 4), off(cam, at, 0.82, 0.82, 0.18), 0.4, 1.25); return; }
+  if (!to) { const u = q((tip - 0.3) / 0.7, 10), ph = q(t % 1, 15); fxAt(out, `stream${u}|${ph}`, 200, 600, (p) => fxStream(p, u, ph * 4), off(cam, at, 0.77, 0.64, 0.06), 0.4, 1.2); return; }
   // pouring onto the water: a chain of drops arcing from the spoon's lip
-  const lip = off(cam, at, 0.82, 1.34, 0.18);
+  const lip = off(cam, at, 0.77, 1.22, 0.06);
   for (let k = 0; k < 8; k++) {
     const u = (t * 1.5 + k / 8) % 1;
     fxAt(out, "drop", 120, 120, (p) => fxDrop(p), [lip[0] + (to[0] - lip[0]) * u, lip[1] + (to[1] - lip[1]) * u + 0.45 * Math.sin(Math.PI * u), lip[2] + (to[2] - lip[2]) * u], 0.13);
@@ -300,7 +300,7 @@ const duck = (out: Stage, cam: CamInfo, at: V3, t: number, i: number, size = 0.7
 const windy = (out: Stage, cam: CamInfo, t: number, c: V3, n = 4) => {
   for (let k = 0; k < n; k++) {
     const ph = q((t * 0.9 + k * 0.27) % 1, 15);
-    fxAt(out, `wl${ph}`, 600, 300, (p) => fxWindLines(p, ph), [c[0] - 3 + k * 2.1, c[1] + 0.9 + (k % 3) * 0.75, c[2] + 1.2 + (k % 2) * 1.6], 1.9, 0.95, { soft: true });
+    fxAt(out, `wl${ph}`, 600, 300, (p) => fxWindLines(p, ph), [c[0] - 3 + k * 2.1, c[1] + 0.9 + (k % 3) * 0.75, c[2] + 1.2 + (k % 2) * 1.6], 1.5, 0.75);
   }
   for (let k = 0; k < 6; k++) {
     const u = (t * 0.55 + k / 6) % 1, a = q((t * 1.5 + k * 0.3) % 1, 8);
@@ -320,7 +320,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
       man(out, cam, FR, at, t, f >= W.teaspoon - 2 ? "grin" : calm ? "smile" : "neutral", { wave: 0.2, look: 1 }, [W.flattened, W.teaspoon]);
       spoon(out, cam, at, t, smooth01((f - (W.teaspoon - 3)) / 12) * 0.85, P_([-2.6, 0.12, -3.6]));
       duck(out, cam, P_([2.6, 0, -0.8]), t, 1, 0.75, f < W.pond);
-      duck(out, cam, P_([-3.9, 0, 4]), t, 2, 0.75);
+      duck(out, cam, P_([-7.5, 0, 3]), t, 2, 0.75);
       if (f < W.flattened) windy(out, cam, t, P_([0, 0, -3]), 3);
       break;
     }
@@ -392,12 +392,16 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
       const tip = hit ? 0 : smooth01((f - (W.pours - 3)) / 12);
       if (!hit) spoon(out, cam, at, t, tip * 0.8, "none");
       // drops fly out to the water, then the wind brings them back at him
-      const hand = off(cam, at, 0.8, 1.35), water = P_([0.2, 0.2, -3.0]), chest: V3 = off(cam, at, 0.02, 1.2, 0.15);
-      for (let k = 0; k < 5; k++) {
-        const o = (f - (W.pours + 2 + k * 3)) / 16;
+      const hand = off(cam, at, 0.75, 1.27), water = P_([0.2, 0.2, -3.0]), chest: V3 = off(cam, at, 0.02, 1.2, 0.15);
+      for (let k = 0; k < 9; k++) {
+        const o = (f - (W.pours + 2 + k * 2)) / 16;
         if (o >= 0 && o < 1) fxAt(out, "drop", 120, 120, (p) => fxDrop(p), [hand[0] + (water[0] - hand[0]) * o, hand[1] + (water[1] - hand[1]) * o + 0.8 * Math.sin(Math.PI * o), hand[2] + (water[2] - hand[2]) * o], 0.15);
-        const b = (f - (W.blows - 3 + k * 2)) / (W.back - W.blows + 4);
-        if (b >= 0 && b < 1) fxAt(out, "drop", 120, 120, (p) => fxDrop(p), [water[0] + (chest[0] - water[0]) * b + (hh(k, 7) - 0.5) * 0.5, water[1] + (chest[1] - water[1]) * b + 0.7 * Math.sin(Math.PI * b) + (hh(k, 9) - 0.5) * 0.4, water[2] + (chest[2] - water[2]) * b], 0.18);
+        const b = (f - (W.blows - 6 + k * 1.5)) / (W.back - W.blows + 5);
+        if (b >= 0 && b < 1) fxAt(out, "drop", 120, 120, (p) => fxDrop(p), [water[0] + (chest[0] - water[0]) * b + (hh(k, 7) - 0.5) * 0.5, water[1] + (chest[1] - water[1]) * b + 0.7 * Math.sin(Math.PI * b) + (hh(k, 9) - 0.5) * 0.4, water[2] + (chest[2] - water[2]) * b], 0.24);
+      }
+      if (f >= W.blows - 6 && f < W.back + 12) for (let k = 0; k < 3; k++) {
+        const ph = q((t * 2.4 + k / 3) % 1, 15);
+        fxAt(out, `wl${ph}`, 600, 300, (p) => fxWindLines(p, ph), off(cam, at, -0.55 + 0.2 * k, 0.95 + 0.42 * k, 0.4), 0.9, 0.45);
       }
       if (hit) {
         const u = q(clamp01((f - W.back + 1) / 10), 10);
@@ -446,12 +450,12 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
       if (f < W.oil4 - 3) {
         const un = f >= W.everyone - 2;
         man(out, cam, MOM, P_([12.75, 0, -9.3]), t, un ? "nervous" : "smile", { look: -1 }, [W.everyone]);
-        man(out, cam, KIDW, P_([13.45, 0, -9.9]), t, un ? "shock" : "neutral", { look: -1 }, [W.nearby]);
-        man(out, cam, FOLK[3], P_([13.8, 0, -8.2]), t, un ? "pained" : "neutral", { look: -1 }, [W.everyone]);
+        man(out, cam, KIDW, P_([13.4, 0, -10.2]), t, un ? "shock" : "neutral", { look: -1 }, [W.nearby]);
+        man(out, cam, FOLK[3], P_([14.15, 0, -8.5]), t, un ? "pained" : "neutral", { look: -1 }, [W.everyone]);
         const u = clamp01((f - 1139) / 70), at = P_([9.4 + 2.2 * u, 0, -9.7]);
         if (u < 1) walker(out, cam, FRC, at, t, 1, 0, "grin", 2.4);
         else man(out, cam, FRC, at, t, "grin", { look: 1 });
-        bang(out, f, W.nearby - 3, P_([13.1, 2.35, -9.4]), 0.45);
+        bang(out, f, W.nearby - 3, P_([13.4, 1.9, -10.2]), 0.45);
       } else if (f < W.ready - 3) {
         const fill = q(smooth01((f - (W.oil4 - 3)) / 30), 20), ph = q(t % 2, 12);
         card(out, `cane${fill}|${ph}`, (p) => fxCaneCard(p, fill, ph), f, W.oil4 - 3);
@@ -497,7 +501,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
     case "finale": {
       const at = P_(NEAR_AT), deep = f >= W.deep - 2;
       man(out, cam, FRC, at, t, deep ? "grin" : f >= W.calmed - 2 ? "smile" : "smile_closed", { look: 1 }, [W.calmed, W.deep]);
-      duck(out, cam, P_([1.4, 0, -1.6]), t, 8, 0.75);
+      duck(out, cam, P_([0.35, 0, -1.4]), t, 8, 0.75);
       duck(out, cam, P_([-3.6, 0, 2.5]), t, 9, 0.75);
       if (f >= W.layer - 3) {
         const pop = q(easeO((f - (W.layer - 3)) / 10) * (1 + 0.14 * Math.max(0, 1 - Math.abs(f - W.deep - 3) / 6)), 40), ph = q((t % 4) / 4, 80);

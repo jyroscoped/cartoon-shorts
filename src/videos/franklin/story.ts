@@ -180,7 +180,7 @@ const LB = (d: V3): V3 => add3(LAB, d);
 const SC = (f0: number) => (f: number) => dolly(CARD_CAM, CARD_AT, pushK(f, f0, 0.0016), { fov: 40 });
 
 // 1: hook: Franklin on the bank, the pond going flat; cut to the teaspoon
-const S1a = (f: number) => dolly(P([0.8, 2.8, -13.0]), P([-0.65, 0.8, -2.0]), pushK(f, 0, 0.0022, 0.005), { fov: 52, roll: -0.03 });
+const S1a = (f: number) => dolly(P([0.8, 2.8, -13.0]), P([-1.05, 0.8, -2.0]), pushK(f, 0, 0.0022, 0.005), { fov: 52, roll: -0.03 });
 const S1b = (f: number) => dolly(P([-0.1, 1.75, -10.2]), P([-1.42, 1.35, -6.0]), pushK(f, W.with - 3, 0.0026, 0.006), { fov: 42, roll: 0.04 });
 // 2: London street, cut to the study
 const S2a = (f: number) => dolly(ST([0.6, 1.9, -11]), ST([-0.3, 2.6, 6]), pushK(f, 119, 0.0026, 0.005), { fov: 54, roll: 0.02 });
@@ -212,7 +212,7 @@ const S11c = (f: number) => dolly(P([-10.2, 2.4, -17.5]), P([-11.6, 0.8, -11.0])
 const S15a = (f: number) => dolly(LB([-0.5, 1.7, -2.7]), LB([0.0, 1.25, 1.0]), pushK(f, 1665, 0.0024, 0.005), { fov: 48, roll: 0.02 });
 const S15b = (f: number) => dolly(LB([0.55, 2.45, -1.4]), LB([0.05, 1.18, 0.75]), pushK(f, W.measured - 3, 0.0022, 0.005), { fov: 46, roll: -0.03 });
 // 17: golden evening on the common: the half acre calm, then one molecule deep
-const S17a = (f: number) => dolly(P([1.8, 4.6, -18]), P([-0.4, 1.0, -1]), pushK(f, 1891, 0.0018, 0.004), { fov: 52, roll: -0.03 });
+const S17a = (f: number) => dolly(P([5.6, 4.6, -17.2]), P([-1.9, 1.0, -1]), pushK(f, 1891, 0.0018, 0.004), { fov: 52, roll: -0.03 });
 const S17b = (f: number) => dolly(P([0.5, 2.1, -11.8]), P([-0.4, 1.5, -5.4]), pushK(f, W.with2 - 3, 0.0024, 0.005), { fov: 48, roll: 0.03 });
 
 const CAMS: Record<number, Key[]> = {
@@ -296,7 +296,7 @@ export const FOREGROUND: Fg[] = [
   { a: 0, b: W.with - 3, kit: "plant_bushLarge", pos: add3(PARK, [2.9, 0, -9.2]), s: 1.2 },
   { a: 0, b: W.with - 3, kit: "grass_large", pos: add3(PARK, [-2.6, 0, -8.6]), s: 0.7 },
   { a: 600, b: W.choppy - 3, kit: "plant_bush", pos: add3(PARK, [-3.3, 0, -9.5]), s: 1.0 },
-  { a: 1895, b: W.with2 - 3, kit: "grass_large", pos: add3(PARK, [3.4, 0, -10.5]), s: 0.8 },
+  { a: 1895, b: W.with2 - 3, kit: "plant_bush", pos: add3(PARK, [2.4, 0, -11.6]), s: 0.75 },
 ];
 /** per-shot fog (near, far) override */
 export const FOG_SHOT: Record<number, [number, number]> = { 3: [60, 420], 8: [60, 400], 9: [60, 400] };

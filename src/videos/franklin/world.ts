@@ -238,7 +238,7 @@ export class World {
     }
     // ---- water colours (on-screen targets, tone-map-inverted): a green-blue pond, a deeper sea, a gold evening ----
     const W = this.props.WU, golden = s.light === "golden", sea = id === 3 || id === 4;
-    const wc = golden ? ["#47599c", "#b98a9c", "#f2c9a8", "#2c3a76", "#ffd9a0", "#e8a090", "#4a3a56"]
+    const wc = golden ? ["#47599c", "#b98a9c", "#f2c9a8", "#2c3a76", "#6f6a9e", "#dc9a78", "#3c3150"]
       : sea ? ["#1b7fa8", "#2a64a8", "#cdeef4", "#10507e", "#9fe0e4", "#bfe0f6", "#2a5a5a"]
       : ["#2f7f80", "#4f8fae", "#dcf2ee", "#1c5560", "#4f94c4", "#bcdcf2", "#3f7a48"];
     [W.wNearC, W.wFarC, W.wCrest, W.wTrough, W.mNear, W.mFar, W.mTree].forEach((u, i) => untone(wc[i], u.value));
