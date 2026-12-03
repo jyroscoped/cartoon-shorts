@@ -169,7 +169,7 @@ const S9a = (f: number) => dolly([-24, D0 + 3.5, 52], [0, D0 + 8, 12], pushK(f, 
 const S10a = (f: number) => dolly([49.0, D0 + 1.7, 32.4], [62.0, D0 + 1.4, 29.6], pushK(f, 1035, 0.0025), { fov: 50, roll: -0.02 });
 // 11: the brand-new car up in the dune parking lot; the whale a quarter of a mile beyond
 const S11a = (f: number) => dolly([CAR[0] - 6.4 * toWh[0] - 1.2, DUNE + 1.6, CAR[2] - 6.4 * toWh[1]], [CAR[0] + 1.0 * toWh[0], DUNE + 0.9, CAR[2] + 1.0 * toWh[1]], pushK(f, 1093, 0.0025), { fov: 40 });
-const S11b = (f: number) => dolly([CAR[0] - 5.5 * toWh[0] + 0.8, DUNE + 2.3, CAR[2] - 5.5 * toWh[1]], [WX, D0 + 2.0, WZ], 1, { fov: 40 });
+const S11b = (f: number) => dolly([CAR[0] - 5.5 * toWh[0] + 0.8, DUNE + 2.3, CAR[2] - 5.5 * toWh[1]], [WX, D0 + 2.0, WZ], pushK(f, W.quarter - 4, 0.0025), { fov: 40 });
 // 13: the ketchup kid on the boardwalk (golden)
 const S13a = (f: number) => dolly([KID_AT[0] - 0.7, DUNE + 1.05, KID_AT[2] + 4.6], [KID_AT[0], DUNE + 0.85, KID_AT[2]], pushK(f, 1296, 0.0022), { fov: 42 });
 const S13b = (f: number) => dolly([KID_AT[0] - 0.4, DUNE + 1.2, KID_AT[2] + 3.4], [KID_AT[0], DUNE + 1.0, KID_AT[2]], pushK(f, W.mostly - 3, 0.003), { fov: 40, roll: 0.03 });
