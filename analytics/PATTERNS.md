@@ -1,0 +1,61 @@
+# What makes our shorts work: evidence log
+
+Updated at every Phase R review (AUTOMATE.md), before a new batch is planned. Raw numbers are in `metrics.csv`, one
+note per review in `reviews/`. What each short *is* (hook, title, era, mechanism...) is in `shorts/<name>/features.json`.
+
+**Rule: observe first, change later.** Nothing here changes the scripts or AUTOMATE.md until a pattern reaches
+`confirmed`. Until then it is only written down.
+
+## What counts
+- Only shorts made by this pipeline (they have `shorts/<name>/UPLOAD.json`). Not counted: "Top 5 Richest Rappers"
+  (2024, made another way).
+- Only **public** shorts. A short counts as **mature** once it is 7 days past publishing. Its **day-7 snapshot** is
+  the first review row with `age_h` between 168 and 336. Younger rows are recorded but never used as evidence.
+- Primary metric: **stayed to watch %** (Studio "How viewers engaged": stayed vs swiped away). This is the Shorts feed's
+  own signal.
+- Secondary metrics: views at day 7, average % viewed, likes per 100 views, subscribers gained.
+
+## Feature labels (fixed vocabulary for `features.json` "labels")
+| label | values |
+|---|---|
+| hook_type | year-opener ("In 1983, ..."), surprising-claim ("The first passenger ... was a sheep"), famous-thing-flaw ("London's most famous sound ... broken"), question, number |
+| title_style | pun, paradox, character, statement, question |
+| ending_type | callback-twist, absurd-fact, number-fact |
+| year / place / mechanism | the story's year (start), country, physics mechanism (one or two words) |
+| danger_or_death | true if the story involves danger, war, explosions or deaths |
+| animal_character | true if an animal is a main character |
+
+Automatic fields (from `scripts/short_features.py`): title words, hook words and seconds, script words, duration, words/s,
+verifier overall per round. A new label may be added when a review suspects it matters. Backfill it for every short.
+
+## Evidence ladder
+| status | meaning | allowed effect |
+|---|---|---|
+| noted | seen once, in any data | none |
+| watching | same direction in 2 or more reviews of mature data | none: keep the next batch varied on this feature so it can be tested |
+| candidate | meets the size bar below in one batch's mature data | none: needs a second batch |
+| confirmed | meets every point of the clear-pattern bar | implement it (see below) |
+| implemented | changed in scripts/AUTOMATE.md (commit hash) | check the next batch's mature data |
+| kept / reverted | the next batch did (not) do better on the primary metric | revert if worse |
+
+**Clear-pattern bar (all must hold):**
+1. At least 8 mature shorts in total, and each side of the comparison has at least 3.
+2. The medians of the two sides differ by at least 10 percentage points on stayed % (or 2x on day-7 views, with stayed %
+   pointing the same way).
+3. The same direction holds in 2 consecutive reviews and in shorts from at least 2 different batches.
+4. It survives dropping the single best and the single worst short.
+5. A simpler cause doesn't explain it: publish day or hour, a bigger external push, or one viral outlier.
+
+**Implementing a confirmed pattern.** Change one thing per batch, so the next batch shows whether it worked. Write the
+rule into the right place (Phase 1 topic scoring, Phase 2 beat formula, title rules in `youtube_upload.py`, look
+rules...), record the commit here, and set the status to `implemented`.
+
+## Patterns
+| # | pattern | feature | status | evidence (review: data) |
+|---|---|---|---|---|
+| (none yet) | | | | |
+
+## Reviews
+| date | mature shorts | summary |
+|---|---|---|
+| 2026-12-03 | 0 of 5 | Baseline only. All five went public about 10 minutes before the review (2026-12-02 21:38-21:45 PST). See `reviews/2026-12-03.md`. |

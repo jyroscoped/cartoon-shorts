@@ -1,0 +1,27 @@
+{
+  "name": "gimli",
+  "title": "The Jet That Finished the Race",
+  "title_words": 6,
+  "hook": "In 1983, a brand-new passenger jet ran out of fuel at forty-one thousand feet, and landed in the middle of a car race.",
+  "hook_words": 23,
+  "ending": "And the most famous finish that racetrack ever saw wasn't a car. It was a jet.",
+  "lines": 19,
+  "script_words": 251,
+  "duration_s": 66.5,
+  "wps": 3.77,
+  "verifier_r1": 5.0,
+  "verifier_r2": 6.0,
+  "hook_seconds": 6.1,
+  "video_id": "fSqfkH5KwgE",
+  "uploaded_at": "2026-12-03T05:32:20+00:00",
+  "labels": {
+    "hook_type": "year-opener",
+    "title_style": "paradox",
+    "ending_type": "callback-twist",
+    "year": 1983,
+    "place": "Canada",
+    "mechanism": "gliding",
+    "danger_or_death": true,
+    "animal_character": false
+  }
+}

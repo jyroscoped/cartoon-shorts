@@ -1,0 +1,27 @@
+{
+  "name": "bigben",
+  "title": "The Bong Is Broken",
+  "title_words": 4,
+  "hook": "London's most famous sound comes from a bell that's been broken since 1859.",
+  "hook_words": 13,
+  "ending": "So the bong the whole world knows as London is the sound of a broken bell.",
+  "lines": 19,
+  "script_words": 246,
+  "duration_s": 68.0,
+  "wps": 3.62,
+  "verifier_r1": 6.0,
+  "verifier_r2": 8.0,
+  "hook_seconds": 3.6,
+  "video_id": "G3BcqwVfzxw",
+  "uploaded_at": "2026-12-03T05:34:47+00:00",
+  "labels": {
+    "hook_type": "famous-thing-flaw",
+    "title_style": "statement",
+    "ending_type": "callback-twist",
+    "year": 1859,
+    "place": "England",
+    "mechanism": "brittle-impact",
+    "danger_or_death": false,
+    "animal_character": false
+  }
+}

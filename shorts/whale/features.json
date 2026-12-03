@@ -1,0 +1,27 @@
+{
+  "name": "whale",
+  "title": "Get a Whale of a Deal",
+  "title_words": 6,
+  "hook": "In 1970, Oregon had a dead whale on its beach, and a plan involving half a ton of dynamite.",
+  "hook_words": 19,
+  "ending": "It's officially called Exploding Whale Memorial Park.",
+  "lines": 19,
+  "script_words": 254,
+  "duration_s": 69.0,
+  "wps": 3.68,
+  "verifier_r1": 6.0,
+  "verifier_r2": 6.5,
+  "hook_seconds": 5.2,
+  "video_id": "cwRhTVjAJnA",
+  "uploaded_at": "2026-12-03T05:35:03+00:00",
+  "labels": {
+    "hook_type": "year-opener",
+    "title_style": "pun",
+    "ending_type": "absurd-fact",
+    "year": 1970,
+    "place": "USA",
+    "mechanism": "explosion",
+    "danger_or_death": true,
+    "animal_character": true
+  }
+}

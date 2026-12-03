@@ -1,0 +1,27 @@
+{
+  "name": "balloon",
+  "title": "The Sheep Who Flew First",
+  "title_words": 5,
+  "hook": "The first passenger ever to fly in a flying machine was a sheep.",
+  "hook_words": 13,
+  "ending": "So the king did get a criminal on the first flight, and he let it retire at the palace.",
+  "lines": 18,
+  "script_words": 251,
+  "duration_s": 68.0,
+  "wps": 3.72,
+  "verifier_r1": 6.0,
+  "verifier_r2": 7.5,
+  "hook_seconds": 3.5,
+  "video_id": "xRzUv8Q72HA",
+  "uploaded_at": "2026-12-03T05:34:28+00:00",
+  "labels": {
+    "hook_type": "surprising-claim",
+    "title_style": "character",
+    "ending_type": "callback-twist",
+    "year": 1783,
+    "place": "France",
+    "mechanism": "buoyancy",
+    "danger_or_death": false,
+    "animal_character": true
+  }
+}

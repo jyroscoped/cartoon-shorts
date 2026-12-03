@@ -1,0 +1,27 @@
+{
+  "name": "pisa",
+  "title": "Saved by a War",
+  "title_words": 4,
+  "hook": "Italy's most famous tower started falling over before it was finished, and a war saved it.",
+  "hook_words": 16,
+  "ending": "At that speed, the Leaning Tower of Pisa will stand up straight in about four thousand years.",
+  "lines": 19,
+  "script_words": 252,
+  "duration_s": 69.0,
+  "wps": 3.65,
+  "verifier_r1": 5.0,
+  "verifier_r2": 6.0,
+  "hook_seconds": 4.4,
+  "video_id": "bBMfRfOtFe8",
+  "uploaded_at": "2026-12-03T05:35:20+00:00",
+  "labels": {
+    "hook_type": "famous-thing-flaw",
+    "title_style": "paradox",
+    "ending_type": "number-fact",
+    "year": 1173,
+    "place": "Italy",
+    "mechanism": "soil-settlement",
+    "danger_or_death": true,
+    "animal_character": false
+  }
+}
