@@ -1,0 +1,1538 @@
+[
+ {
+  "word": "Seven",
+  "start": 0.0,
+  "end": 0.2,
+  "line": 1
+ },
+ {
+  "word": "hundred",
+  "start": 0.2,
+  "end": 0.47,
+  "line": 1
+ },
+ {
+  "word": "and",
+  "start": 0.47,
+  "end": 0.58,
+  "line": 1
+ },
+ {
+  "word": "fifty",
+  "start": 0.58,
+  "end": 0.84,
+  "line": 1
+ },
+ {
+  "word": "pounds",
+  "start": 0.84,
+  "end": 1.38,
+  "line": 1
+ },
+ {
+  "word": "That's",
+  "start": 1.7,
+  "end": 1.88,
+  "line": 1
+ },
+ {
+  "word": "what",
+  "start": 1.88,
+  "end": 1.97,
+  "line": 1
+ },
+ {
+  "word": "the",
+  "start": 1.97,
+  "end": 2.04,
+  "line": 1
+ },
+ {
+  "word": "first",
+  "start": 2.04,
+  "end": 2.37,
+  "line": 1
+ },
+ {
+  "word": "microwave",
+  "start": 2.37,
+  "end": 2.85,
+  "line": 1
+ },
+ {
+  "word": "oven",
+  "start": 2.85,
+  "end": 3.02,
+  "line": 1
+ },
+ {
+  "word": "weighed",
+  "start": 3.02,
+  "end": 3.54,
+  "line": 1
+ },
+ {
+  "word": "and",
+  "start": 3.54,
+  "end": 3.71,
+  "line": 1
+ },
+ {
+  "word": "it",
+  "start": 3.71,
+  "end": 3.77,
+  "line": 1
+ },
+ {
+  "word": "began",
+  "start": 3.77,
+  "end": 4.11,
+  "line": 1
+ },
+ {
+  "word": "with",
+  "start": 4.11,
+  "end": 4.21,
+  "line": 1
+ },
+ {
+  "word": "a",
+  "start": 4.21,
+  "end": 4.25,
+  "line": 1
+ },
+ {
+  "word": "melted",
+  "start": 4.25,
+  "end": 4.6,
+  "line": 1
+ },
+ {
+  "word": "candy",
+  "start": 4.6,
+  "end": 4.88,
+  "line": 1
+ },
+ {
+  "word": "bar",
+  "start": 4.88,
+  "end": 5.19,
+  "line": 1
+ },
+ {
+  "word": "It's",
+  "start": 5.37,
+  "end": 5.567,
+  "line": 2,
+  "fallback": true
+ },
+ {
+  "word": "1945",
+  "start": 5.567,
+  "end": 6.551,
+  "line": 2,
+  "fallback": true
+ },
+ {
+  "word": "in",
+  "start": 6.551,
+  "end": 6.748,
+  "line": 2,
+  "fallback": true
+ },
+ {
+  "word": "Massachusetts",
+  "start": 6.748,
+  "end": 7.535,
+  "line": 2,
+  "fallback": true
+ },
+ {
+  "word": "Percy",
+  "start": 7.535,
+  "end": 7.929,
+  "line": 2,
+  "fallback": true
+ },
+ {
+  "word": "Spencer",
+  "start": 7.929,
+  "end": 8.322,
+  "line": 2,
+  "fallback": true
+ },
+ {
+  "word": "builds",
+  "start": 8.322,
+  "end": 8.519,
+  "line": 2,
+  "fallback": true
+ },
+ {
+  "word": "radar",
+  "start": 8.519,
+  "end": 8.913,
+  "line": 2,
+  "fallback": true
+ },
+ {
+  "word": "parts",
+  "start": 8.913,
+  "end": 9.11,
+  "line": 2,
+  "fallback": true
+ },
+ {
+  "word": "for",
+  "start": 9.11,
+  "end": 9.306,
+  "line": 2,
+  "fallback": true
+ },
+ {
+  "word": "the",
+  "start": 9.306,
+  "end": 9.503,
+  "line": 2,
+  "fallback": true
+ },
+ {
+  "word": "war",
+  "start": 9.503,
+  "end": 9.7,
+  "line": 2,
+  "fallback": true
+ },
+ {
+  "word": "He",
+  "start": 9.82,
+  "end": 9.88,
+  "line": 3
+ },
+ {
+  "word": "never",
+  "start": 9.88,
+  "end": 10.05,
+  "line": 3
+ },
+ {
+  "word": "finished",
+  "start": 10.05,
+  "end": 10.3,
+  "line": 3
+ },
+ {
+  "word": "school",
+  "start": 10.3,
+  "end": 10.72,
+  "line": 3
+ },
+ {
+  "word": "He",
+  "start": 10.86,
+  "end": 10.96,
+  "line": 3
+ },
+ {
+  "word": "taught",
+  "start": 10.96,
+  "end": 11.12,
+  "line": 3
+ },
+ {
+  "word": "himself",
+  "start": 11.12,
+  "end": 11.4,
+  "line": 3
+ },
+ {
+  "word": "physics",
+  "start": 11.4,
+  "end": 11.64,
+  "line": 3
+ },
+ {
+  "word": "from",
+  "start": 11.64,
+  "end": 11.78,
+  "line": 3
+ },
+ {
+  "word": "books",
+  "start": 11.78,
+  "end": 12.09,
+  "line": 3
+ },
+ {
+  "word": "His",
+  "start": 12.25,
+  "end": 12.34,
+  "line": 4
+ },
+ {
+  "word": "speciality",
+  "start": 12.34,
+  "end": 12.98,
+  "line": 4
+ },
+ {
+  "word": "magnetrons",
+  "start": 13.26,
+  "end": 14.0,
+  "line": 4
+ },
+ {
+  "word": "the",
+  "start": 14.15,
+  "end": 14.23,
+  "line": 4
+ },
+ {
+  "word": "glowing",
+  "start": 14.23,
+  "end": 14.58,
+  "line": 4
+ },
+ {
+  "word": "tubes",
+  "start": 14.58,
+  "end": 14.92,
+  "line": 4
+ },
+ {
+  "word": "that",
+  "start": 14.92,
+  "end": 15.02,
+  "line": 4
+ },
+ {
+  "word": "make",
+  "start": 15.02,
+  "end": 15.22,
+  "line": 4
+ },
+ {
+  "word": "radar's",
+  "start": 15.22,
+  "end": 15.69,
+  "line": 4
+ },
+ {
+  "word": "invisible",
+  "start": 15.69,
+  "end": 16.05,
+  "line": 4
+ },
+ {
+  "word": "waves",
+  "start": 16.05,
+  "end": 16.55,
+  "line": 4
+ },
+ {
+  "word": "He",
+  "start": 16.89,
+  "end": 16.97,
+  "line": 4
+ },
+ {
+  "word": "got",
+  "start": 16.97,
+  "end": 17.13,
+  "line": 4
+ },
+ {
+  "word": "his",
+  "start": 17.13,
+  "end": 17.27,
+  "line": 4
+ },
+ {
+  "word": "factory",
+  "start": 17.27,
+  "end": 17.6,
+  "line": 4
+ },
+ {
+  "word": "from",
+  "start": 17.6,
+  "end": 17.76,
+  "line": 4
+ },
+ {
+  "word": "a",
+  "start": 17.76,
+  "end": 17.79,
+  "line": 4
+ },
+ {
+  "word": "hundred",
+  "start": 17.79,
+  "end": 18.06,
+  "line": 4
+ },
+ {
+  "word": "a",
+  "start": 18.06,
+  "end": 18.09,
+  "line": 4
+ },
+ {
+  "word": "day",
+  "start": 18.09,
+  "end": 18.33,
+  "line": 4
+ },
+ {
+  "word": "to",
+  "start": 18.33,
+  "end": 18.45,
+  "line": 4
+ },
+ {
+  "word": "two",
+  "start": 18.45,
+  "end": 18.59,
+  "line": 4
+ },
+ {
+  "word": "thousand",
+  "start": 18.59,
+  "end": 18.85,
+  "line": 4
+ },
+ {
+  "word": "six",
+  "start": 18.85,
+  "end": 19.04,
+  "line": 4
+ },
+ {
+  "word": "hundred",
+  "start": 19.04,
+  "end": 19.32,
+  "line": 4
+ },
+ {
+  "word": "One",
+  "start": 19.47,
+  "end": 19.6,
+  "line": 5
+ },
+ {
+  "word": "day",
+  "start": 19.6,
+  "end": 19.79,
+  "line": 5
+ },
+ {
+  "word": "standing",
+  "start": 19.79,
+  "end": 20.09,
+  "line": 5
+ },
+ {
+  "word": "next",
+  "start": 20.09,
+  "end": 20.25,
+  "line": 5
+ },
+ {
+  "word": "to",
+  "start": 20.25,
+  "end": 20.34,
+  "line": 5
+ },
+ {
+  "word": "a",
+  "start": 20.34,
+  "end": 20.37,
+  "line": 5
+ },
+ {
+  "word": "running",
+  "start": 20.37,
+  "end": 20.62,
+  "line": 5
+ },
+ {
+  "word": "magnetron",
+  "start": 20.62,
+  "end": 21.22,
+  "line": 5
+ },
+ {
+  "word": "he",
+  "start": 21.47,
+  "end": 21.54,
+  "line": 5
+ },
+ {
+  "word": "feels",
+  "start": 21.54,
+  "end": 21.75,
+  "line": 5
+ },
+ {
+  "word": "something",
+  "start": 21.75,
+  "end": 22.0,
+  "line": 5
+ },
+ {
+  "word": "warm",
+  "start": 22.0,
+  "end": 22.37,
+  "line": 5
+ },
+ {
+  "word": "and",
+  "start": 22.37,
+  "end": 22.47,
+  "line": 5
+ },
+ {
+  "word": "sticky",
+  "start": 22.47,
+  "end": 22.8,
+  "line": 5
+ },
+ {
+  "word": "in",
+  "start": 22.8,
+  "end": 22.86,
+  "line": 5
+ },
+ {
+  "word": "his",
+  "start": 22.86,
+  "end": 22.97,
+  "line": 5
+ },
+ {
+  "word": "pocket",
+  "start": 22.97,
+  "end": 23.33,
+  "line": 5
+ },
+ {
+  "word": "His",
+  "start": 23.45,
+  "end": 23.55,
+  "line": 6
+ },
+ {
+  "word": "candy",
+  "start": 23.55,
+  "end": 23.84,
+  "line": 6
+ },
+ {
+  "word": "bar",
+  "start": 23.84,
+  "end": 24.11,
+  "line": 6
+ },
+ {
+  "word": "has",
+  "start": 24.11,
+  "end": 24.23,
+  "line": 6
+ },
+ {
+  "word": "melted",
+  "start": 24.23,
+  "end": 24.56,
+  "line": 6
+ },
+ {
+  "word": "So",
+  "start": 24.73,
+  "end": 24.85,
+  "line": 7
+ },
+ {
+  "word": "he",
+  "start": 24.85,
+  "end": 24.91,
+  "line": 7
+ },
+ {
+  "word": "does",
+  "start": 24.91,
+  "end": 25.09,
+  "line": 7
+ },
+ {
+  "word": "what",
+  "start": 25.09,
+  "end": 25.2,
+  "line": 7
+ },
+ {
+  "word": "any",
+  "start": 25.2,
+  "end": 25.33,
+  "line": 7
+ },
+ {
+  "word": "good",
+  "start": 25.33,
+  "end": 25.51,
+  "line": 7
+ },
+ {
+  "word": "scientist",
+  "start": 25.51,
+  "end": 26.04,
+  "line": 7
+ },
+ {
+  "word": "would",
+  "start": 26.04,
+  "end": 26.15,
+  "line": 7
+ },
+ {
+  "word": "do",
+  "start": 26.15,
+  "end": 26.43,
+  "line": 7
+ },
+ {
+  "word": "He",
+  "start": 26.69,
+  "end": 26.78,
+  "line": 7
+ },
+ {
+  "word": "gets",
+  "start": 26.78,
+  "end": 26.93,
+  "line": 7
+ },
+ {
+  "word": "more",
+  "start": 26.93,
+  "end": 27.09,
+  "line": 7
+ },
+ {
+  "word": "snacks",
+  "start": 27.09,
+  "end": 27.57,
+  "line": 7
+ },
+ {
+  "word": "He",
+  "start": 27.74,
+  "end": 27.8,
+  "line": 8
+ },
+ {
+  "word": "holds",
+  "start": 27.8,
+  "end": 28.03,
+  "line": 8
+ },
+ {
+  "word": "a",
+  "start": 28.03,
+  "end": 28.08,
+  "line": 8
+ },
+ {
+  "word": "bag",
+  "start": 28.08,
+  "end": 28.33,
+  "line": 8
+ },
+ {
+  "word": "of",
+  "start": 28.33,
+  "end": 28.4,
+  "line": 8
+ },
+ {
+  "word": "popcorn",
+  "start": 28.4,
+  "end": 28.81,
+  "line": 8
+ },
+ {
+  "word": "kernels",
+  "start": 28.81,
+  "end": 29.12,
+  "line": 8
+ },
+ {
+  "word": "up",
+  "start": 29.12,
+  "end": 29.19,
+  "line": 8
+ },
+ {
+  "word": "to",
+  "start": 29.19,
+  "end": 29.27,
+  "line": 8
+ },
+ {
+  "word": "the",
+  "start": 29.27,
+  "end": 29.34,
+  "line": 8
+ },
+ {
+  "word": "tube",
+  "start": 29.34,
+  "end": 29.74,
+  "line": 8
+ },
+ {
+  "word": "and",
+  "start": 30.0,
+  "end": 30.13,
+  "line": 8
+ },
+ {
+  "word": "they",
+  "start": 30.13,
+  "end": 30.22,
+  "line": 8
+ },
+ {
+  "word": "pop",
+  "start": 30.22,
+  "end": 30.51,
+  "line": 8
+ },
+ {
+  "word": "all",
+  "start": 30.51,
+  "end": 30.79,
+  "line": 8
+ },
+ {
+  "word": "over",
+  "start": 30.79,
+  "end": 30.91,
+  "line": 8
+ },
+ {
+  "word": "the",
+  "start": 30.91,
+  "end": 30.98,
+  "line": 8
+ },
+ {
+  "word": "lab",
+  "start": 30.98,
+  "end": 31.37,
+  "line": 8
+ },
+ {
+  "word": "That",
+  "start": 31.52,
+  "end": 31.63,
+  "line": 9
+ },
+ {
+  "word": "same",
+  "start": 31.63,
+  "end": 31.85,
+  "line": 9
+ },
+ {
+  "word": "year",
+  "start": 31.85,
+  "end": 32.07,
+  "line": 9
+ },
+ {
+  "word": "his",
+  "start": 32.26,
+  "end": 32.36,
+  "line": 9
+ },
+ {
+  "word": "company",
+  "start": 32.36,
+  "end": 32.62,
+  "line": 9
+ },
+ {
+  "word": "patents",
+  "start": 32.62,
+  "end": 32.97,
+  "line": 9
+ },
+ {
+  "word": "a",
+  "start": 32.97,
+  "end": 33.02,
+  "line": 9
+ },
+ {
+  "word": "brand-new",
+  "start": 33.02,
+  "end": 33.4,
+  "line": 9
+ },
+ {
+  "word": "way",
+  "start": 33.4,
+  "end": 33.58,
+  "line": 9
+ },
+ {
+  "word": "to",
+  "start": 33.58,
+  "end": 33.64,
+  "line": 9
+ },
+ {
+  "word": "cook",
+  "start": 33.64,
+  "end": 33.98,
+  "line": 9
+ },
+ {
+  "word": "Luckily",
+  "start": 34.13,
+  "end": 34.5,
+  "line": 10
+ },
+ {
+  "word": "it",
+  "start": 34.5,
+  "end": 34.58,
+  "line": 10
+ },
+ {
+  "word": "could",
+  "start": 34.58,
+  "end": 34.7,
+  "line": 10
+ },
+ {
+  "word": "cook",
+  "start": 34.7,
+  "end": 34.84,
+  "line": 10
+ },
+ {
+  "word": "food",
+  "start": 34.84,
+  "end": 35.08,
+  "line": 10
+ },
+ {
+  "word": "in",
+  "start": 35.08,
+  "end": 35.15,
+  "line": 10
+ },
+ {
+  "word": "minutes",
+  "start": 35.15,
+  "end": 35.51,
+  "line": 10
+ },
+ {
+  "word": "Unluckily",
+  "start": 35.68,
+  "end": 36.31,
+  "line": 11
+ },
+ {
+  "word": "it",
+  "start": 36.31,
+  "end": 36.37,
+  "line": 11
+ },
+ {
+  "word": "weighed",
+  "start": 36.37,
+  "end": 36.6,
+  "line": 11
+ },
+ {
+  "word": "as",
+  "start": 36.6,
+  "end": 36.71,
+  "line": 11
+ },
+ {
+  "word": "much",
+  "start": 36.71,
+  "end": 36.87,
+  "line": 11
+ },
+ {
+  "word": "as",
+  "start": 36.87,
+  "end": 36.98,
+  "line": 11
+ },
+ {
+  "word": "five",
+  "start": 36.98,
+  "end": 37.29,
+  "line": 11
+ },
+ {
+  "word": "grown",
+  "start": 37.29,
+  "end": 37.52,
+  "line": 11
+ },
+ {
+  "word": "men",
+  "start": 37.52,
+  "end": 37.82,
+  "line": 11
+ },
+ {
+  "word": "and",
+  "start": 38.09,
+  "end": 38.22,
+  "line": 11
+ },
+ {
+  "word": "needed",
+  "start": 38.22,
+  "end": 38.41,
+  "line": 11
+ },
+ {
+  "word": "its",
+  "start": 38.41,
+  "end": 38.54,
+  "line": 11
+ },
+ {
+  "word": "own",
+  "start": 38.54,
+  "end": 38.74,
+  "line": 11
+ },
+ {
+  "word": "water",
+  "start": 38.74,
+  "end": 39.0,
+  "line": 11
+ },
+ {
+  "word": "pipes",
+  "start": 39.0,
+  "end": 39.24,
+  "line": 11
+ },
+ {
+  "word": "to",
+  "start": 39.24,
+  "end": 39.3,
+  "line": 11
+ },
+ {
+  "word": "keep",
+  "start": 39.3,
+  "end": 39.47,
+  "line": 11
+ },
+ {
+  "word": "it",
+  "start": 39.47,
+  "end": 39.53,
+  "line": 11
+ },
+ {
+  "word": "cool",
+  "start": 39.53,
+  "end": 39.89,
+  "line": 11
+ },
+ {
+  "word": "You",
+  "start": 40.03,
+  "end": 40.09,
+  "line": 12
+ },
+ {
+  "word": "see",
+  "start": 40.09,
+  "end": 40.39,
+  "line": 12
+ },
+ {
+  "word": "those",
+  "start": 40.39,
+  "end": 40.64,
+  "line": 12
+ },
+ {
+  "word": "invisible",
+  "start": 40.64,
+  "end": 40.99,
+  "line": 12
+ },
+ {
+  "word": "waves",
+  "start": 40.99,
+  "end": 41.3,
+  "line": 12
+ },
+ {
+  "word": "grab",
+  "start": 41.3,
+  "end": 41.59,
+  "line": 12
+ },
+ {
+  "word": "the",
+  "start": 41.59,
+  "end": 41.65,
+  "line": 12
+ },
+ {
+  "word": "water",
+  "start": 41.65,
+  "end": 41.93,
+  "line": 12
+ },
+ {
+  "word": "inside",
+  "start": 41.93,
+  "end": 42.28,
+  "line": 12
+ },
+ {
+  "word": "food",
+  "start": 42.28,
+  "end": 42.59,
+  "line": 12
+ },
+ {
+  "word": "and",
+  "start": 42.59,
+  "end": 42.73,
+  "line": 12
+ },
+ {
+  "word": "twist",
+  "start": 42.73,
+  "end": 42.98,
+  "line": 12
+ },
+ {
+  "word": "it",
+  "start": 42.98,
+  "end": 43.04,
+  "line": 12
+ },
+ {
+  "word": "back",
+  "start": 43.04,
+  "end": 43.25,
+  "line": 12
+ },
+ {
+  "word": "and",
+  "start": 43.25,
+  "end": 43.34,
+  "line": 12
+ },
+ {
+  "word": "forth",
+  "start": 43.34,
+  "end": 43.78,
+  "line": 12
+ },
+ {
+  "word": "billions",
+  "start": 44.01,
+  "end": 44.39,
+  "line": 12
+ },
+ {
+  "word": "of",
+  "start": 44.39,
+  "end": 44.46,
+  "line": 12
+ },
+ {
+  "word": "times",
+  "start": 44.46,
+  "end": 44.76,
+  "line": 12
+ },
+ {
+  "word": "a",
+  "start": 44.76,
+  "end": 44.8,
+  "line": 12
+ },
+ {
+  "word": "second",
+  "start": 44.8,
+  "end": 45.13,
+  "line": 12
+ },
+ {
+  "word": "All",
+  "start": 45.27,
+  "end": 45.41,
+  "line": 13
+ },
+ {
+  "word": "that",
+  "start": 45.41,
+  "end": 45.55,
+  "line": 13
+ },
+ {
+  "word": "twisting",
+  "start": 45.55,
+  "end": 45.92,
+  "line": 13
+ },
+ {
+  "word": "makes",
+  "start": 45.92,
+  "end": 46.1,
+  "line": 13
+ },
+ {
+  "word": "the",
+  "start": 46.1,
+  "end": 46.16,
+  "line": 13
+ },
+ {
+  "word": "water",
+  "start": 46.16,
+  "end": 46.43,
+  "line": 13
+ },
+ {
+  "word": "bump",
+  "start": 46.43,
+  "end": 46.67,
+  "line": 13
+ },
+ {
+  "word": "and",
+  "start": 46.67,
+  "end": 46.76,
+  "line": 13
+ },
+ {
+  "word": "rub",
+  "start": 46.76,
+  "end": 47.01,
+  "line": 13
+ },
+ {
+  "word": "against",
+  "start": 47.01,
+  "end": 47.26,
+  "line": 13
+ },
+ {
+  "word": "everything",
+  "start": 47.26,
+  "end": 47.55,
+  "line": 13
+ },
+ {
+  "word": "around",
+  "start": 47.55,
+  "end": 47.86,
+  "line": 13
+ },
+ {
+  "word": "it",
+  "start": 47.86,
+  "end": 47.95,
+  "line": 13
+ },
+ {
+  "word": "and",
+  "start": 48.23,
+  "end": 48.36,
+  "line": 13
+ },
+ {
+  "word": "rubbing",
+  "start": 48.36,
+  "end": 48.57,
+  "line": 13
+ },
+ {
+  "word": "makes",
+  "start": 48.57,
+  "end": 48.76,
+  "line": 13
+ },
+ {
+  "word": "heat",
+  "start": 48.76,
+  "end": 48.98,
+  "line": 13
+ },
+ {
+  "word": "It's",
+  "start": 49.1,
+  "end": 49.19,
+  "line": 14
+ },
+ {
+  "word": "like",
+  "start": 49.19,
+  "end": 49.35,
+  "line": 14
+ },
+ {
+  "word": "rubbing",
+  "start": 49.35,
+  "end": 49.55,
+  "line": 14
+ },
+ {
+  "word": "your",
+  "start": 49.55,
+  "end": 49.65,
+  "line": 14
+ },
+ {
+  "word": "hands",
+  "start": 49.65,
+  "end": 49.95,
+  "line": 14
+ },
+ {
+  "word": "together",
+  "start": 49.95,
+  "end": 50.21,
+  "line": 14
+ },
+ {
+  "word": "on",
+  "start": 50.21,
+  "end": 50.3,
+  "line": 14
+ },
+ {
+  "word": "a",
+  "start": 50.3,
+  "end": 50.35,
+  "line": 14
+ },
+ {
+  "word": "cold",
+  "start": 50.35,
+  "end": 50.57,
+  "line": 14
+ },
+ {
+  "word": "morning",
+  "start": 50.57,
+  "end": 50.9,
+  "line": 14
+ },
+ {
+  "word": "only",
+  "start": 51.19,
+  "end": 51.37,
+  "line": 14
+ },
+ {
+  "word": "very",
+  "start": 51.37,
+  "end": 51.8,
+  "line": 14
+ },
+ {
+  "word": "very",
+  "start": 51.84,
+  "end": 52.02,
+  "line": 14
+ },
+ {
+  "word": "fast",
+  "start": 52.02,
+  "end": 52.51,
+  "line": 14
+ },
+ {
+  "word": "Twenty",
+  "start": 52.67,
+  "end": 52.88,
+  "line": 15
+ },
+ {
+  "word": "years",
+  "start": 52.88,
+  "end": 53.11,
+  "line": 15
+ },
+ {
+  "word": "later",
+  "start": 53.11,
+  "end": 53.36,
+  "line": 15
+ },
+ {
+  "word": "a",
+  "start": 53.59,
+  "end": 53.65,
+  "line": 15
+ },
+ {
+  "word": "microwave",
+  "start": 53.65,
+  "end": 54.09,
+  "line": 15
+ },
+ {
+  "word": "finally",
+  "start": 54.09,
+  "end": 54.43,
+  "line": 15
+ },
+ {
+  "word": "fit",
+  "start": 54.43,
+  "end": 54.66,
+  "line": 15
+ },
+ {
+  "word": "on",
+  "start": 54.66,
+  "end": 54.75,
+  "line": 15
+ },
+ {
+  "word": "a",
+  "start": 54.75,
+  "end": 54.78,
+  "line": 15
+ },
+ {
+  "word": "kitchen",
+  "start": 54.78,
+  "end": 55.05,
+  "line": 15
+ },
+ {
+  "word": "counter",
+  "start": 55.05,
+  "end": 55.43,
+  "line": 15
+ },
+ {
+  "word": "And",
+  "start": 55.59,
+  "end": 55.68,
+  "line": 16
+ },
+ {
+  "word": "it",
+  "start": 55.68,
+  "end": 55.74,
+  "line": 16
+ },
+ {
+  "word": "still",
+  "start": 55.74,
+  "end": 55.89,
+  "line": 16
+ },
+ {
+  "word": "cooks",
+  "start": 55.89,
+  "end": 56.22,
+  "line": 16
+ },
+ {
+  "word": "exactly",
+  "start": 56.22,
+  "end": 56.67,
+  "line": 16
+ },
+ {
+  "word": "the",
+  "start": 56.67,
+  "end": 56.73,
+  "line": 16
+ },
+ {
+  "word": "way",
+  "start": 56.73,
+  "end": 56.93,
+  "line": 16
+ },
+ {
+  "word": "that",
+  "start": 56.93,
+  "end": 57.03,
+  "line": 16
+ },
+ {
+  "word": "candy",
+  "start": 57.03,
+  "end": 57.33,
+  "line": 16
+ },
+ {
+  "word": "bar",
+  "start": 57.33,
+  "end": 57.54,
+  "line": 16
+ },
+ {
+  "word": "melted",
+  "start": 57.54,
+  "end": 57.91,
+  "line": 16
+ },
+ {
+  "word": "And",
+  "start": 58.05,
+  "end": 58.15,
+  "line": 17
+ },
+ {
+  "word": "Percy",
+  "start": 58.15,
+  "end": 58.58,
+  "line": 17
+ },
+ {
+  "word": "His",
+  "start": 58.85,
+  "end": 58.97,
+  "line": 17
+ },
+ {
+  "word": "company",
+  "start": 58.97,
+  "end": 59.22,
+  "line": 17
+ },
+ {
+  "word": "paid",
+  "start": 59.22,
+  "end": 59.44,
+  "line": 17
+ },
+ {
+  "word": "him",
+  "start": 59.44,
+  "end": 59.56,
+  "line": 17
+ },
+ {
+  "word": "the",
+  "start": 59.56,
+  "end": 59.62,
+  "line": 17
+ },
+ {
+  "word": "usual",
+  "start": 59.62,
+  "end": 59.94,
+  "line": 17
+ },
+ {
+  "word": "reward",
+  "start": 59.94,
+  "end": 60.28,
+  "line": 17
+ },
+ {
+  "word": "for",
+  "start": 60.28,
+  "end": 60.39,
+  "line": 17
+ },
+ {
+  "word": "a",
+  "start": 60.39,
+  "end": 60.42,
+  "line": 17
+ },
+ {
+  "word": "patent",
+  "start": 60.42,
+  "end": 60.71,
+  "line": 17
+ },
+ {
+  "word": "Two",
+  "start": 60.91,
+  "end": 61.02,
+  "line": 18
+ },
+ {
+  "word": "dollars",
+  "start": 61.02,
+  "end": 61.48,
+  "line": 18
+ },
+ {
+  "word": "Not",
+  "start": 61.71,
+  "end": 61.88,
+  "line": 18
+ },
+ {
+  "word": "even",
+  "start": 61.88,
+  "end": 62.05,
+  "line": 18
+ },
+ {
+  "word": "enough",
+  "start": 62.05,
+  "end": 62.23,
+  "line": 18
+ },
+ {
+  "word": "for",
+  "start": 62.23,
+  "end": 62.34,
+  "line": 18
+ },
+ {
+  "word": "a",
+  "start": 62.34,
+  "end": 62.37,
+  "line": 18
+ },
+ {
+  "word": "lifetime",
+  "start": 62.37,
+  "end": 62.8,
+  "line": 18
+ },
+ {
+  "word": "of",
+  "start": 62.8,
+  "end": 62.88,
+  "line": 18
+ },
+ {
+  "word": "candy",
+  "start": 62.88,
+  "end": 63.12,
+  "line": 18
+ },
+ {
+  "word": "bars",
+  "start": 63.12,
+  "end": 63.57,
+  "line": 18
+ }
+]
