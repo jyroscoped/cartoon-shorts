@@ -37,4 +37,14 @@ Status: approved by the user on 2026-12-02 (two-stops). Ready for BATCH BUILD.
 |---|---|---|---|---|---|
 | 1 | dragons | The Dragon That Felt It First | DragonsShort | short/dragons | done |
 | 2 | aurora | Powered by the Sky | AuroraShort | short/aurora | done |
-| 3 | microwave | A Pocketful of Radar | MicrowaveShort | short/microwave | building |
+| 3 | microwave | A Pocketful of Radar | MicrowaveShort | short/microwave | done |
+
+## Summary (FULL AUTO run, 2026-12-03)
+| short | title | length | words/s | loudness / true peak | verifier overall R1 -> R2 | QA | video (private) | branch |
+|---|---|---|---|---|---|---|---|---|
+| dragons | The Dragon That Felt It First | 66.0 s | 3.92 | -15.0 LUFS / -1.4 dBTP | 5.3 -> 5.5 | clean: 0 black, 0 unplanned white, 0 frozen, 18 pops all planned | https://youtube.com/shorts/VqzqJMdqi1Y | short/dragons |
+| aurora | Powered by the Sky | 68.0 s | 3.74 | -15.0 LUFS / -1.4 dBTP | 5.1 -> 6.1 | clean: 0 black, 0 unplanned white, 0 frozen, 27 pops all planned | https://youtube.com/shorts/5tATDdEpYe4 | short/aurora |
+| microwave | A Pocketful of Radar | 64.0 s | 3.97 | -15.0 LUFS / -1.4 dBTP | 5.7 -> 5.9 | clean: 0 black, 0 unplanned white, 0 frozen, 28 pops all planned | https://youtube.com/shorts/Tyi1ITtuRM4 | short/microwave |
+
+Verifier overall = mean of the area scores per round (see each `shorts/<name>/RESULT.md`). Weakest area in all three: lighting (5).
+

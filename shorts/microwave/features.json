@@ -1,0 +1,27 @@
+{
+  "name": "microwave",
+  "title": "A Pocketful of Radar",
+  "title_words": 4,
+  "hook": "Seven hundred and fifty pounds. That's what the first microwave oven weighed, and it began with a melted candy bar.",
+  "hook_words": 20,
+  "ending": "Two dollars. Not even enough for a lifetime of candy bars.",
+  "lines": 18,
+  "script_words": 254,
+  "duration_s": 64.0,
+  "wps": 3.97,
+  "verifier_r1": null,
+  "verifier_r2": null,
+  "hook_seconds": 5.0,
+  "video_id": "Tyi1ITtuRM4",
+  "uploaded_at": "2026-12-03T12:00:34+00:00",
+  "labels": {
+    "hook_type": "number",
+    "title_style": "pun",
+    "ending_type": "callback-twist",
+    "year": 1945,
+    "place": "USA",
+    "mechanism": "dielectric heating",
+    "danger_or_death": false,
+    "animal_character": false
+  }
+}
