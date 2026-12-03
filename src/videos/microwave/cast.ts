@@ -279,7 +279,7 @@ const card = (out: Stage, key: string, draw: (p: Pen) => void, f: number, f0: nu
 const running = (out: Stage, cam: CamInfo, t: number, k = 1, size = 1.1) => {
   fxAt(out, "tubeglow", 256, 256, (p) => { p.g.globalAlpha = 0.55; fxGlow(p); }, toCam(cam, TUBE, 0.05), 0.55, 0.55, { soft: true });
   const ph = q((t * 0.9) % 1, 24);
-  fxAt(out, `waves${ph}|${k}`, 500, 500, (p) => fxWaves(p, ph, k), toCam(cam, above(MAGW, 0.14), 0.35), size, size, { soft: true });
+  fxAt(out, `waves${ph}|${k}`, 500, 500, (p) => fxWaves(p, ph, k), toCam(cam, [MAGW[0], MAGW[1] + 0.12, MAGW[2] - 0.68], 0.05), size * 0.6, size * 0.6, { soft: true });
 };
 const percy = (out: Stage, cam: CamInfo, at: V3, t: number, expr: Expr, more: Partial<FrontOpts> = {}, swaps: number[] = [], near = 1.6) =>
   add(out, cam, PERCY, at, { mode: "stand", expr, blink: lidAt(t, PERCY.i, swaps), look: 1, ...more }, { near });
@@ -318,7 +318,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
     }
     case "study": {
       const self = f >= W.taught - 2;
-      add(out, cam, PERCY, S_([OP_AT[0], 0, 1.15]), { mode: "stand", expr: f >= W.never - 2 && !self ? "nervous" : self ? "smile_closed" : "neutral", blink: lidAt(t, PERCY.i, [W.taught / FPS]), look: 0, headTilt: self ? 0.15 : 0 }, { near: 1.4, noBlob: true });
+      add(out, cam, PERCY, S_([OP_AT[0], 0, 1.15]), { mode: "stand", expr: f >= W.never - 2 && !self ? "nervous" : self ? "smile" : "neutral", blink: lidAt(t, PERCY.i, [W.taught / FPS]), look: 0, headTilt: 0.22 }, { near: 1.4, noBlob: true });
       if (f >= W.physics - 3) bang(out, f, W.physics - 3, S_([OP_AT[0] + 0.35, 1.95, 1.0]), 0.4);
       break;
     }
@@ -336,9 +336,12 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
     }
     case "pocket": {
       const warm = f >= W.feels - 2, sticky = f >= W.sticky - 2;
-      percy(out, cam, L_(PERCY_AT), t, sticky ? "shock" : warm ? "nervous" : "neutral", { look: 1, headTilt: warm ? -0.2 : 0 }, [W.feels / FPS, W.sticky / FPS]);
+      const PA: V3 = [PERCY_AT[0] + 0.3, 0, PERCY_AT[2]];
+      percy(out, cam, L_(PA), t, sticky ? "shock" : warm ? "nervous" : "neutral", { look: 1, headTilt: warm ? -0.2 : 0 }, [W.feels / FPS, W.sticky / FPS]);
+      const pk = toCam(cam, L_([PA[0] - 0.1, 0.7, PA[2]]), 0.12), ml = q(smooth01((f - W.warm) / 30), 10);
+      fxAt(out, `pocket${ml}`, 300, 300, (p) => { p.poly([[40, 120], [260, 112], [255, 280], [50, 288]], "#9a6a40", 7); p.g.save(); p.g.translate(150, 90); p.g.rotate(-1.3); fxCandy(p, ml); p.g.restore(); p.poly([[34, 104], [266, 96], [268, 140], [36, 148]], "#7a4e30", 7); if (ml > 0.2) { p.line([[120, 280], [120, 280 + 60 * ml]], "#6b3a22", 18); p.dot(120, 280 + 60 * ml, 14, "#6b3a22"); } }, pk, 0.22, 0.22);
       running(out, cam, t, 1, 1.0);
-      if (f >= W.warm - 3) fxAt(out, `heat${q((t * 0.9) % 1, 12)}`, 300, 400, (p) => fxHeat(p, t), toCam(cam, L_([PERCY_AT[0] + 0.12, 1.0, PERCY_AT[2]]), 0.25), 0.3, 0.4);
+      if (f >= W.warm - 3) fxAt(out, `heat${q((t * 0.9) % 1, 12)}`, 300, 400, (p) => fxHeat(p, t), toCam(cam, L_([PERCY_AT[0] + 0.2, 0.95, PERCY_AT[2]]), 0.2), 0.26, 0.36);
       break;
     }
     case "melted": {
@@ -355,17 +358,17 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
     }
     case "popcorn": {
       const popped = f >= W.pop - 2;
-      percy(out, cam, L_([-0.55, 0, 1.4]), t, popped ? "laugh" : "smile", { look: 1, wave: 0.6 }, [W.pop / FPS]);
+      percy(out, cam, L_([-0.62, 0, 1.4]), t, popped ? "laugh" : "smile", { look: 1, wave: 0.6 }, [W.pop / FPS]);
       add(out, cam, SCI[0], L_([1.15, 0, 1.3]), { mode: "stand", expr: popped ? "shock" : "neutral", blink: lidAt(t, SCI[0].i, [W.pop / FPS]), look: -1 });
       running(out, cam, t, 1, 0.9);
       // the bag held up near the tube
-      const bagAt = L_([-0.3, 1.22, 1.75]);
+      const bagAt = L_([0.08, 1.12, 1.75]);
       const puff = popped ? q(clamp01((f - W.pop + 2) / 10), 10) : 0;
       fxAt(out, `bag${puff}`, 300, 400, (p) => fxBag(p, puff), bagAt, 0.22, 0.29);
       if (popped) {
         for (const [d0, sd] of [[0, 1], [9, 2], [18, 3]] as const) {
           const u = (f - (W.pop - 2) - d0) / 26;
-          if (u >= 0 && u < 1) { const uu = q(u, 26); fxAt(out, `pop${uu}|${sd}`, 600, 600, (p) => fxPopcorn(p, uu, sd), toCam(cam, above(bagAt, 0.15), 0.1), 1.4 + 0.6 * sd, 1.4 + 0.6 * sd); }
+          if (u >= 0 && u < 1) { const uu = q(u, 26); fxAt(out, `pop${uu}|${sd}`, 600, 600, (p) => fxPopcorn(p, uu, sd), toCam(cam, above(bagAt, 0.15 + 0.1 * sd), 0.1 + 0.3 * sd), 0.7 + 0.35 * sd, 0.7 + 0.35 * sd); }
         }
         // kernels settled all over the bench
         const n = Math.min(8, Math.floor((f - W.pop) / 4));
@@ -438,11 +441,11 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
       const deflate = f >= W.not - 2;
       percy(out, cam, L_([-0.9, 0, 1.3]), t, deflate ? (f >= W.lifetime - 2 ? "pained" : "nervous") : "smile", { look: 0, wave: 0.9 }, [W.not / FPS, W.lifetime / FPS]);
       const pop = q(easeO((f - (W.dollars - 2)) / 8), 20);
-      if (f >= W.dollars - 2) fxAt(out, `bills${pop}`, 500, 400, (p) => fxBills(p, pop), toCam(cam, L_([-1.28, 1.7, 1.25]), 0.1), 0.3, 0.24);
+      if (f >= W.dollars - 2) fxAt(out, `bills${pop}`, 500, 400, (p) => fxBills(p, pop), toCam(cam, L_([-1.36, 1.44, 1.25]), 0.1), 0.3, 0.24);
       // a lifetime of candy bars: a tall stack appears beside him
       if (f >= W.lifetime - 3) {
-        const n = Math.min(9, Math.floor((f - (W.lifetime - 3)) / 2) + 1);
-        for (let k = 0; k < n; k++) fxAt(out, `cbar`, 300, 150, (p) => fxCandy(p), L_([-0.55, 0.96 + k * 0.17, 1.8]), 0.34, 0.17);
+        const n = Math.min(18, Math.floor((f - (W.lifetime - 3)) / 1.2) + 1);
+        for (let k = 0; k < n; k++) fxAt(out, `cbar${k % 2}`, 300, 150, (p) => { p.g.save(); p.g.translate(150, 75); p.g.rotate(k % 2 ? 0.12 : -0.12); p.g.translate(-150, -75); fxCandy(p); p.g.restore(); }, L_([-0.68 + 0.03 * (k % 2), 0.06 + k * 0.115, 1.75]), 0.3, 0.15);
       }
       break;
     }

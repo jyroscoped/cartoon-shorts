@@ -141,11 +141,12 @@ const box = (b: Batch, m: THREE.Matrix4, x0: number, y0: number, z0: number, x1:
 /** the lab: brick walls, factory windows on the back wall, the test bench, test gear, shelves, the giant oven */
 const buildLab = (root: THREE.Object3D) => {
   const b = new Batch(), m = at(LAB);
-  const brk = lam("labBrick", () => ({ map: rep(brick(), 3, 1.5) }));
+  const brk = lam("labBrick", () => ({ map: rep(brick(), 3, 1.5), color: "#e6b48e" }));
   const floor = lam("labFloor", () => ({ map: rep(planksHD(), 3, 3) }));
   const paint = lam("labPaint", () => ({ color: "#d8cdb0" }));
-  box(b, m, -6.2, -0.1, -5, 6.2, 0, 6.2, floor);
-  box(b, m, -6.2, 4.2, -5, 6.2, 4.4, 6.2, paint);
+  box(b, m, -6.2, -0.1, -9.5, 6.2, 0, 6.2, floor);
+  b.add(boxGeo(V(-6.2, 4.2, -9.5), V(6.2, 4.4, 6.2), 0, true), paint, m);
+  for (let z = -9; z < 6; z += 1.5) box(b, m, -6.2, 4.0, z, 6.2, 4.2, z + 0.18, lam("beamL", () => ({ color: "#6b6458" })));
   // back wall round three tall windows (x -4.6..-2.2, -1.2..1.2, 2.2..4.6; y 1.3..3.6)
   const wins: [number, number][] = [[-4.6, -2.2], [-1.2, 1.2], [2.2, 4.6]];
   const wb = (x0: number, x1: number, y0: number, y1: number) => b.add(quad(V(x1, y0, 6), V(x0, y0, 6), V(x0, y1, 6), V(x1, y1, 6), (x1 - x0) / 3, (y1 - y0) / 3), brk, m);
@@ -158,7 +159,7 @@ const buildLab = (root: THREE.Object3D) => {
     for (let k = 0; k <= 5; k++) box(b, m, a0, 1.3 + 2.3 * k / 5 - 0.03, 5.95, a1, 1.3 + 2.3 * k / 5 + 0.03, 6.05, frame);
     box(b, m, a0 - 0.1, 1.2, 5.75, a1 + 0.1, 1.3, 6.0, paint);
   }
-  for (const s of [-1, 1]) b.add(s < 0 ? quad(V(-6.2, 0, -5), V(-6.2, 0, 6), V(-6.2, 4.2, 6), V(-6.2, 4.2, -5), 3.6, 1.4) : quad(V(6.2, 0, 6), V(6.2, 0, -5), V(6.2, 4.2, -5), V(6.2, 4.2, 6), 3.6, 1.4), brk, m);
+  for (const s of [-1, 1]) b.add(s < 0 ? quad(V(-6.2, 0, -9.5), V(-6.2, 0, 6), V(-6.2, 4.2, 6), V(-6.2, 4.2, -9.5), 5, 1.4) : quad(V(6.2, 0, 6), V(6.2, 0, -9.5), V(6.2, 4.2, -9.5), V(6.2, 4.2, 6), 5, 1.4), brk, m);
   // hanging lamps
   const shade = lam("lampShade", () => ({ color: "#2f5a3a" }));
   for (const lx of [-3, 0, 3]) for (const lz of [-1, 3]) {
@@ -170,13 +171,13 @@ const buildLab = (root: THREE.Object3D) => {
   const steel = lam("benchSteel", () => ({ color: "#5a6a7a" })), top = lam("benchTop", () => ({ color: "#3a3f4a" }));
   box(b, m, -1.1, BENCH_Y - 0.06, 1.6, 1.1, BENCH_Y, 2.4, top);
   for (const [bx, bz] of [[-1.05, 1.65], [1.05, 1.65], [-1.05, 2.35], [1.05, 2.35]]) box(b, m, bx - 0.03, 0, bz - 0.03, bx + 0.03, BENCH_Y - 0.06, bz + 0.03, steel);
-  const cu = lam("copper", () => ({ color: "#c8743a" })), red = lam("magRed", () => ({ color: "#c0353a" }));
+  const cu = lam("copper", () => ({ color: "#c8743a" })), red = lam("magRed", () => ({ color: "#a8283a" }));
   b.add(new THREE.CylinderGeometry(0.12, 0.12, 0.12, 20).translate(MAG[0], MAG[1] + 0.12, MAG[2]), cu, m);
   for (let k = 0; k < 6; k++) box(b, m, MAG[0] - 0.17, MAG[1] + 0.07 + k * 0.022, MAG[2] - 0.17, MAG[0] + 0.17, MAG[1] + 0.077 + k * 0.022, MAG[2] + 0.17, cu);
-  for (const s of [-1, 1]) box(b, m, MAG[0] + s * 0.22 - 0.05, MAG[1], MAG[2] - 0.09, MAG[0] + s * 0.22 + 0.05, MAG[1] + 0.3, MAG[2] + 0.09, red);
-  box(b, m, MAG[0] - 0.27, MAG[1], MAG[2] + 0.09, MAG[0] + 0.27, MAG[1] + 0.3, MAG[2] + 0.2, red);
+  for (const s of [-1, 1]) box(b, m, MAG[0] + s * 0.22 - 0.04, MAG[1], MAG[2] - 0.07, MAG[0] + s * 0.22 + 0.04, MAG[1] + 0.24, MAG[2] + 0.07, red);
+  box(b, m, MAG[0] - 0.26, MAG[1], MAG[2] + 0.07, MAG[0] + 0.26, MAG[1] + 0.24, MAG[2] + 0.16, red);
   box(b, m, MAG[0] - 0.05, MAG[1] + 0.08, MAG[2] - 0.45, MAG[0] + 0.05, MAG[1] + 0.16, MAG[2] - 0.12, cu);
-  b.add(new THREE.CylinderGeometry(0.03, 0.12, 0.2, 4, 1, true).rotateX(-Math.PI / 2).rotateZ(Math.PI / 4).translate(MAG[0], MAG[1] + 0.12, MAG[2] - 0.55), lam("horn", () => ({ color: "#c8743a", side: THREE.DoubleSide })), m);
+  b.add(new THREE.CylinderGeometry(0.05, 0.13, 0.22, 4, 1, false).rotateY(Math.PI / 4).rotateX(-Math.PI / 2).translate(MAG[0], MAG[1] + 0.12, MAG[2] - 0.56), cu, m);
   // test gear on the side benches: boxes with oscilloscope faces and dials, cables
   const gear = lam("gear", () => ({ color: "#4a5a4a" })), scr = lam("scope", () => ({ color: "#000000", emissive: new THREE.Color(1, 1, 1), emissiveMap: scope() })), dl = lam("dial", () => ({ map: dial() }));
   for (const sx of [-1, 1]) {
@@ -284,9 +285,6 @@ const buildKitchen = (root: THREE.Object3D, kit: Kit) => {
   box(b, m, W0[0] - 0.33, COUNTER_Y, W0[2] - 0.22, W0[0] + 0.33, COUNTER_Y + 0.36, W0[2] + 0.22, lam("mwBox", () => ({ color: "#6b4428" })));
   box(b, m, W0[0] + 0.14, COUNTER_Y + 0.04, W0[2] + 0.22, W0[0] + 0.3, COUNTER_Y + 0.32, W0[2] + 0.23, lam("chrome", () => ({ color: "#c9ced6" })));
   for (const y of [0.24, 0.13]) b.add(new THREE.CylinderGeometry(0.03, 0.03, 0.02, 14).rotateX(Math.PI / 2).translate(W0[0] + 0.22, COUNTER_Y + y, W0[2] + 0.24), lam("knob", () => ({ color: "#2b2730" })), m);
-  // a table and two chairs
-  box(b, m, -1.2, 0.72, 1.0, 0.4, 0.76, 2.0, lam("formica", () => ({ color: "#e86a5a" })));
-  for (const [x, z] of [[-1.1, 1.1], [0.3, 1.1], [-1.1, 1.9], [0.3, 1.9]]) box(b, m, x - 0.02, 0, z - 0.02, x + 0.02, 0.72, z + 0.02, lam("chromeLeg", () => ({ color: "#c9ced6" })));
   b.build(root, false);
   void kit;
 };

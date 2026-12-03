@@ -104,17 +104,20 @@ export const fxBag = (p: Pen, puff = 0) => {
 };
 /** one popped kernel */
 const kernel = (p: Pen, x: number, y: number, r: number, rot: number) => {
-  for (let k = 0; k < 4; k++) { const a = rot + k * 1.6; p.ell(x + r * 0.5 * Math.cos(a), y + r * 0.5 * Math.sin(a), r * 0.62, r * 0.55, "#fbf3dc", 4); }
-  p.dot(x + r * 0.2, y + r * 0.1, r * 0.22, "#f2c230");
+  const pts: P2[] = [];
+  for (let k = 0; k < 14; k++) { const a = rot + (k / 14) * TAU, rr = r * (0.75 + 0.3 * Math.sin(k * 2.7 + rot * 3)); pts.push([x + rr * Math.cos(a), y + rr * 0.85 * Math.sin(a)]); }
+  p.poly(pts, "#fbf0d2", 4);
+  p.arc(x - r * 0.2, y - r * 0.1, r * 0.35, r * 0.25, 200, 320, 3, "#e6c98a");
+  p.dot(x + r * 0.35, y + r * 0.45, r * 0.12, "#c98a3a");
 };
 /** popcorn bursting out of the bag in all directions (600 x 600), u 0..1 */
 export const fxPopcorn = (p: Pen, u: number, seed = 1) => {
-  for (let i = 0; i < 26; i++) {
-    const a = (i / 26) * TAU + Math.sin(i * 7.3 + seed) * 0.4, sp = 0.45 + 0.55 * Math.abs(Math.sin(i * 3.7 + seed));
+  for (let i = 0; i < 34; i++) {
+    const a = (i / 34) * TAU + Math.sin(i * 7.3 + seed) * 0.4, sp = 0.45 + 0.55 * Math.abs(Math.sin(i * 3.7 + seed));
     const r = 30 + 260 * sp * u, x = 300 + r * Math.cos(a), y = 300 + r * Math.sin(a) + 160 * u * u * sp;
     kernel(p, x, y, 16 + 8 * Math.abs(Math.sin(i * 1.9)), i + u * 6);
   }
-  if (u < 0.35) sparkle(p, 300, 300, 120 * (1 - u / 0.35) + 20, "#ffffff");
+  if (u < 0.25) sparkle(p, 300, 300, 50 * (1 - u / 0.25) + 10, "#ffffff");
 };
 /** the pile of snacks on the bench (600 x 400): a paper bag, an egg, a candy bar, a sandwich */
 export const fxSnacks = (p: Pen, pop: number) => {

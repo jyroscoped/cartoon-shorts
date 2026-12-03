@@ -76,7 +76,7 @@ export const MAG: V3 = [0, BENCH_Y, 2.0];               // the magnetron on the 
 export const RANGE: V3 = [3.4, 0, 3.6];                // the giant oven (1.44 w x 1.04 d x 2.25 h)
 export const PERCY_AT: V3 = [-0.9, 0, 1.3];
 export const SCI_AT: V3 = [1.3, 0, 1.2];
-export const MEN: V3[] = [[-0.9, 0, 1.0], [-0.15, 0, 0.8], [0.6, 0, 1.0], [1.35, 0, 0.8], [2.1, 0, 1.0]];
+export const MEN: V3[] = [[-0.35, 0, 1.0], [0.25, 0, 0.8], [0.85, 0, 1.0], [1.45, 0, 0.8], [2.05, 0, 1.0]];
 // kitchen (local): the counter along z -2.5..-1.9, the oven on it
 export const COUNTER_Y = 0.92;
 export const KIT_MW: V3 = [0.6, COUNTER_Y, -2.2];
@@ -145,7 +145,7 @@ const K = (d: V3): V3 => add3(KITCHEN, d);
 const SC = (f0: number) => (f: number) => dolly(CARD_CAM, CARD_AT, pushK(f, f0, 0.0016), { fov: 40 });
 
 // 1: hook: the giant oven in the lab with five men lined up beside it; cut to the melted candy bar card
-const S1a = (f: number) => dolly(L([0.2, 1.75, -4.7]), L([1.5, 1.35, 3.0]), pushK(f, 0, 0.0022, 0.006), { fov: 58, roll: -0.03 });
+const S1a = (f: number) => dolly(L([1.3, 1.65, -7.4]), L([1.8, 1.35, 2.6]), pushK(f, 0, 0.0022, 0.006), { fov: 54, roll: -0.03 });
 // 2: the factory from outside (glide in), cut to Percy at his bench with radar parts
 const S2a = (f: number) => dolly(X([-16, 2.0, 30]), X([0, 7, 0]), pushK(f, 157, 0.0016), { fov: 50 });
 const S2b = (f: number) => dolly(X([-10, 1.7, 20]), X([0, 6, 0]), pushK(f, 190, 0.0016), { fov: 50, roll: 0.02 });
@@ -153,7 +153,7 @@ const S2c = (f: number) => dolly(L([-2.2, 1.55, -1.6]), L([-0.4, 1.2, 1.8]), pus
 // 3: the study at night: he teaches himself from books
 const S3a = (f: number) => dolly(ST([0.8, 1.45, -1.8]), ST([0.0, 1.2, 1.2]), pushK(f, 291, 0.0026, 0.005), { fov: 44, roll: -0.02 });
 // 4: the magnetron close up, its waves; cut to the factory hall filling with tubes
-const S4a = (f: number) => dolly(L([0.75, 1.5, 0.15]), L([MAG[0], MAG[1] + 0.12, MAG[2]]), pushK(f, 364, 0.0022, 0.006), { fov: 42, roll: 0.03 });
+const S4a = (f: number) => dolly(L([1.45, 1.4, 0.75]), L([MAG[0], MAG[1] + 0.14, MAG[2] - 0.15]), pushK(f, 364, 0.0022, 0.006), { fov: 42, roll: 0.03 });
 const S4b = (f: number) => dolly(FA([-3.2, 2.8, -6.5]), FA([0.2, 0.9, 5]), pushK(f, W.he3 - 2, 0.0018, 0.004), { fov: 50, roll: -0.03 });
 // 5: Percy beside the running magnetron feels something warm in his pocket
 const S5a = (f: number) => dolly(L([-1.6, 1.5, -1.4]), L([-0.45, 1.25, 1.7]), pushK(f, 580, 0.0024, 0.007), { fov: 44, roll: 0.02 });
@@ -164,10 +164,10 @@ const S7a = (f: number) => dolly(L([-1.0, 1.6, -1.7]), L([-0.4, 1.3, 1.6]), push
 const S8a = (f: number) => dolly(L([0.5, 1.7, -2.9]), L([0.0, 1.15, 2.0]), pushK(f, 828, 0.0022, 0.006), { fov: 48 });
 // 9: card: the patent; 10: luckily: food in minutes; 11: unluckily: five grown men and water pipes
 const S10a = (f: number) => dolly(L([1.2, 1.6, -1.0]), L([2.9, 1.35, 3.3]), pushK(f, 1020, 0.0028, 0.006), { fov: 48, roll: 0.03 });
-const S11a = (f: number) => dolly(L([0.0, 1.75, -4.7]), L([1.3, 1.35, 3.0]), pushK(f, 1066, 0.0018, 0.004), { fov: 58, roll: -0.02 });
+const S11a = (f: number) => dolly(L([-3.9, 1.3, -3.4]), L([2.0, 1.3, 1.9]), pushK(f, 1066, 0.0018, 0.004), { fov: 50, roll: -0.04 });
 const S11b = (f: number) => dolly(L([4.4, 1.7, 0.2]), L([3.4, 3.0, 4.0]), pushK(f, W.water - 3, 0.0024, 0.005), { fov: 48, roll: 0.03 });
 // 15: a kitchen twenty years later: the oven on the counter
-const S15a = (f: number) => dolly(K([0.5, 1.5, 3.6]), K([0.45, 1.1, -2.0]), pushK(f, 1575, 0.0022, 0.005), { fov: 50 });
+const S15a = (f: number) => dolly(K([0.45, 1.5, 4.2]), K([0.4, 1.1, -2.0]), pushK(f, 1575, 0.0022, 0.005), { fov: 50 });
 // 17: the company pays Percy; 18: two dollars
 const S17a = (f: number) => dolly(L([-1.15, 1.55, -2.3]), L([-1.1, 1.25, 1.5]), pushK(f, 1737, 0.0022), { fov: 48, roll: 0.02 });
 const S18a = (f: number) => dolly(L([-1.05, 1.6, -1.4]), L([-1.05, 1.4, 1.3]), pushK(f, 1823, 0.0022, 0.005), { fov: 44, roll: -0.03 });
@@ -215,7 +215,7 @@ export const camAt = (id: number, f: number): Cam => {
 // ---------------- lens ----------------
 export type Dof = { f: number; dur?: number; cInf: number; focus?: (f: number) => V3 };
 export const DOF: Dof[] = [
-  { f: 0, cInf: 6 },      // hook: the oven and the men
+  { f: 0, cInf: 3 },      // hook: the oven and the men (wide)
   { f: W.melted - 2, cInf: 10 },
   { f: 157, cInf: 0 },    // factory exterior
   { f: W.percy - 2, cInf: 10 },
@@ -228,7 +228,7 @@ export const DOF: Dof[] = [
   { f: 828, cInf: 7 },
   { f: 942, cInf: 10 },
   { f: 1020, cInf: 10 },
-  { f: 1066, cInf: 5 },
+  { f: 1066, cInf: 3 },
   { f: W.water - 3, cInf: 10 },
   { f: 1197, cInf: 10 },  // cards
   { f: 1575, cInf: 8 },   // kitchen
