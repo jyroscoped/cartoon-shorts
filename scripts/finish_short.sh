@@ -19,7 +19,7 @@ TOTAL=$($PY -c "import sys; sys.path.insert(0, 'scripts'); from storyparse impor
 echo "[$(date +%H:%M:%S)] $NAME: ${CAP}Short, $TOTAL frames"
 bash scripts/render_chunks.sh "${CAP}Short" "$NAME" "$TOTAL" "$CH"
 ffmpeg -y -loglevel error -i "$O/video.mp4" -i "$MIX" -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 320k "$O/final.mp4"
-N=$(ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=nb_read_frames -of csv=p=0 "$O/final.mp4")
+N=$(ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=nb_read_frames -of csv=p=0 "$O/final.mp4" | tr -dc 0-9)
 [ "$N" = "$TOTAL" ] || { echo "FAILED final.mp4 has $N frames, story.ts TOTAL is $TOTAL"; exit 1; }
 $PY scripts/bridge_shots.py "$STORY" "$O/shots.json"
 mkdir -p "$O/qa"

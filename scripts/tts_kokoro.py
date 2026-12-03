@@ -1,6 +1,6 @@
 # Narration with Kokoro-82M (Apache-2.0, offline ONNX). Renders each script line separately, joins them with
-# fixed gaps, writes voice/voice.wav (48 kHz mono) and voice/lines.json (exact start/end of every line).
-# Usage: python scripts/tts_kokoro.py SCRIPT.md voice/ [voice=bm_george] [speed=1.0] [gap=0.18] [only_line]
+# fixed gaps, writes <outdir>/voice.wav (48 kHz mono) and <outdir>/lines.json (exact start/end of every line).
+# Usage: python scripts/tts_kokoro.py shorts/<name>/SCRIPT.md voice/<name> [voice=bm_george] [speed=1.0] [gap=0.18] [only_line]
 import json, re, sys
 import numpy as np, soundfile as sf
 from kokoro_onnx import Kokoro

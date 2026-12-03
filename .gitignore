@@ -25,3 +25,7 @@ audio/stem_*.wav
 audio/__pycache__/
 audio/*/_cache/
 audio/*/stem_*.wav
+
+# final mixes (~20 MB each): rebuilt by `cd audio/<name> && python mix.py` from its cache; muxed into out/<name>/final.mp4
+audio/mix.wav
+audio/*/mix.wav

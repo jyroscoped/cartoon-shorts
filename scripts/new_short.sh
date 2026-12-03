@@ -5,7 +5,6 @@
 #                       (makeShort from src/engine/Short.tsx: the renderer is shared, never copied)
 #   audio/<name>/       music.py, sfx.py, mix.py from <prev>; timeline.py generated from story.ts (never hand-copied)
 #   src/Root.tsx        <Name>Short registered (1080x1920, 30 fps)
-#   SCRIPT.md           from shorts/<name>/SCRIPT.md when it exists
 # <prev> is read from this checkout if src/videos/<prev> is here, else from branch short/<prev> (local or origin).
 # A <prev> made before src/engine/ existed has its own copies of the engine files: they are dropped and its
 # imports pointed at ../../engine/. Ends with npx tsc --noEmit. Deletes nothing outside the new folders.
@@ -49,6 +48,5 @@ grep -q "${CAP}Short" src/Root.tsx || {
   sed -i "/^import { Composition } from \"remotion\";/a import { ${CAP}Short, ${UP}_FRAMES } from \"./videos/$NAME/$CAP\";" src/Root.tsx
   sed -i "0,/      <Composition /s##      <Composition id=\"${CAP}Short\" component={${CAP}Short} durationInFrames={${UP}_FRAMES} fps={30} width={1080} height={1920} />\n      <Composition #" src/Root.tsx
 }
-[ -f "shorts/$NAME/SCRIPT.md" ] && cp "shorts/$NAME/SCRIPT.md" SCRIPT.md
 echo "scaffolded $D ($(ls "$D" | wc -l) files, $(cat "$D"/* | wc -l) lines) and $A from $PREV; composition ${CAP}Short"
 npx tsc --noEmit && echo "tsc ok"

@@ -3,7 +3,7 @@
 # syllable counts), 3. force-align each line with pocketsphinx, 4. if a line fails, spread its words over the line's
 # voiced span by syllable count (flagged "fallback": true, hand-check those).
 # Writes [{"word", "start", "end", "line"}] in seconds, one entry per script word, in script order.
-# Usage: python scripts/align_words.py voice/voice.wav SCRIPT.md voice/words.json [voice/lines.json]
+# Usage: python scripts/align_words.py voice/<name>/voice.wav shorts/<name>/SCRIPT.md voice/<name>/words.json [voice/<name>/lines.json]
 #   lines.json (from tts_kokoro.py) gives exact line spans and skips the pause DP.
 import json, re, subprocess, sys
 import numpy as np
