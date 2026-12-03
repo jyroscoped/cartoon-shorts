@@ -32,7 +32,7 @@ const earthTex = () => ctex("campEarth", 1024, 1024, (g, r) => {
 const sunBoard = () => ctex("sunBoard", 512, 512, (g) => {
   g.fillStyle = "#f7f2e6"; g.fillRect(0, 0, 512, 512);
   const grd = g.createRadialGradient(256, 256, 40, 256, 256, 210);
-  grd.addColorStop(0, "#ffd060"); grd.addColorStop(0.75, "#f6982a"); grd.addColorStop(1, "#d8641e");
+  grd.addColorStop(0, "#ffe27a"); grd.addColorStop(0.75, "#f6982a"); grd.addColorStop(1, "#d8641e");
   g.fillStyle = grd; g.beginPath(); g.arc(256, 256, 210, 0, TAU); g.fill();
   g.strokeStyle = "#5a3a22"; g.lineWidth = 6; g.stroke();
   // the spot group: dark cores with lighter rims

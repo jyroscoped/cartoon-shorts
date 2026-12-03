@@ -84,9 +84,9 @@ export const fxBang = (p: Pen, pop: number) => {
   g.restore();
 };
 /** a soft glowing ball of current travelling along the wire (256 x 256) */
-export const fxGlow = (p: Pen, col = "#bff8d8") => {
+export const fxGlow = (p: Pen, col = "#bff8d8", edge = "rgba(120,255,190,0)") => {
   const g = p.g, grd = g.createRadialGradient(128, 128, 4, 128, 128, 124);
-  grd.addColorStop(0, "rgba(255,255,255,1)"); grd.addColorStop(0.25, col); grd.addColorStop(1, "rgba(120,255,190,0)");
+  grd.addColorStop(0, "rgba(255,255,255,1)"); grd.addColorStop(0.25, col); grd.addColorStop(1, edge);
   g.fillStyle = grd; g.beginPath(); g.arc(128, 128, 124, 0, TAU); g.fill();
 };
 /** the two white flare patches over the spot group on the board (512 x 512 in board texture pixels), u = brightness 0..1 */
@@ -95,7 +95,7 @@ export const fxFlarePatches = (p: Pen, u: number) => {
   const g = p.g;
   for (const [x, y, r] of [[300, 236, 70], [344, 254, 52]] as const) {
     const rr = 0.5 * r * (0.55 + 0.45 * u), grd = g.createRadialGradient(x, y, rr * 0.2, x, y, rr * 1.6);
-    grd.addColorStop(0, `rgba(255,255,255,${u})`); grd.addColorStop(0.55, `rgba(255,252,230,${0.85 * u})`); grd.addColorStop(1, "rgba(255,240,200,0)");
+    grd.addColorStop(0, `rgba(255,255,240,${u})`); grd.addColorStop(0.55, `rgba(255,236,150,${0.85 * u})`); grd.addColorStop(1, "rgba(255,240,200,0)");
     g.fillStyle = grd; g.beginPath(); g.arc(x, y, rr * 1.6, 0, TAU); g.fill();
     p.ell(x, y, rr * 0.75, rr * 0.55, `rgba(255,255,255,${u})`, 0, 0, 360, 0.4);
   }

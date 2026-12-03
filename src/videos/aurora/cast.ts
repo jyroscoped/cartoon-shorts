@@ -333,7 +333,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
         break;
       }
       // townsfolk out in the street, heads up, pointing at the sky
-      const spots: V3[] = [[-4.0, 0, 11.6], [-1.6, 0, 12.4], [-1.9, 0, 9.9], [0.6, 0, 10.8], [-2.6, 0, 7.9], [0.4, 0, 8.4], [2.8, 0, 8.6], [0.0, 0, 5.9]];
+      const spots: V3[] = [[-1.6, 0, 12.4], [-1.9, 0, 9.9], [0.6, 0, 10.8], [-2.6, 0, 7.9], [0.4, 0, 8.4], [0.0, 0, 5.9]];
       spots.forEach((d, k) => {
         const wow = f >= W.wild - 2;
         add(out, cam, TOWN[k], B_(d), { mode: "stand", expr: wow ? (k % 2 === 0 ? "shock" : "relief_open") : "relief_open", blink: 0, look: d[0] < 0 ? 1 : -1, headTilt: -0.25, wave: (k % 2 === 0 && f >= W.wild - 4) ? 0.95 : undefined });
@@ -342,7 +342,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
     }
     case "miners": {
       const awake = f >= W.wake - 2, cook = f >= W.cooking - 2;
-      const at: V3[] = [[-1.6, 0, 1.0], [1.0, 0, -0.9], [-0.9, 0, -2.1]];
+      const at: V3[] = [[-1.6, 0, 1.0], [1.0, 0, -0.9], [-2.0, 0, -1.5]];
       at.forEach((d, k) => {
         if (!awake) add(out, cam, MIN[k], C_([d[0], 0.12, d[2]]), { mode: "sit", expr: "smile_closed", blink: 1, look: d[0] < 0 ? 1 : -1 }, { noBlob: true });
         else add(out, cam, MIN[k], C_(d), { mode: "stand", expr: f < W.start ? "dazed" : f >= W.think - 2 ? (k === 1 ? "smile" : "grin") : "smile", blink: lidAt(t, 510 + k, [W.wake / FPS]), look: d[0] < 0 ? 1 : -1, wave: k === 0 && f < W.cooking ? 0.95 : k === 2 && f >= W.think ? 0.8 : undefined });
@@ -350,6 +350,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
       if (!awake) fxAt(out, `zzz${q(t, 10)}`, 400, 400, (p) => fxZzz(p, t), C_([-1.1, 1.3, 1.0]), 0.8);
       // the campfire, and once they cook, the pan on the fire stones
       const fl = q((t * 6) % 1, 12);
+      fxAt(out, `fireglow`, 256, 256, (p) => { p.g.globalAlpha = 0.7; fxGlow(p, "#ffb060", "rgba(255,170,90,0)"); }, C_([FIRE[0], 0.03, FIRE[2]]), 3.2, 3.2, { flat: true, soft: true });
       fxAt(out, `flame${fl}|1`, 300, 500, (p) => fxFlame(p, fl * 2.2, 1), C_([FIRE[0], 0.42, FIRE[2]]), 0.62, 1.03);
       if (cook) fxAt(out, `pan${q((t * 1.3) % 1, 10)}`, 400, 300, (p) => fxPan(p, t), C_([0.35, 0.22, 0.2]), 0.62, 0.46, { flat: true, rot: 0.4 });
       break;
