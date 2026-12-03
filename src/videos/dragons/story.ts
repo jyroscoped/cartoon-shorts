@@ -215,7 +215,7 @@ const S20a = (f: number) => dolly(L([3.6, 1.75, 6.6]), L([0, 1.3, 0.4]), pushK(f
 const S20b = (f: number) => { const m = mouthAt(LAB_JAR, 0); return dolly(add3(m, [1.2, -0.3, 1.9]), add3(m, [0, -0.6, 0]), pushK(f, 1762, 0.0024), { fov: 52 }); };
 // 21: somewhere out there: a hillside at sunset, a farmer walks past; cut to the dragon head in the grass
 const S21a = (f: number) => dolly(H([6.5, 1.8, 10.5]), H([0, 0.6, 0.6]), pushK(f, 1803, 0.0018), { fov: 44 });
-const S21b = (f: number) => { const m = buriedMouth(); return dolly(add3(m, [0.9, 0.05, 1.7]), add3(m, [0, -0.25, 0]), pushK(f, W.the20 - 2, 0.0022, 0.005), { fov: 44, roll: 0.04 }); };
+const S21b = (f: number) => { const m = buriedMouth(); return dolly(add3(m, [-0.75, 0.18, 2.25]), add3(m, [-0.04, -0.36, 0.06]), pushK(f, W.the20 - 2, 0.0018, 0.004), { fov: 44, roll: 0.04 }); };
 
 const CAMS: Record<number, Key[]> = {
   1: [{ f: 0, s: S1a }],

@@ -1,8 +1,8 @@
-# Final mix of "The Jet That Finished the Race" (gimli): the voice (gain only) + original prairie fair-band score (ducked under speech,
+# Final mix of "The Dragon That Felt It First" (dragons): the voice (gain only) + original pentatonic pluck-and-flute score (ducked under speech,
 # per-section level automation relative to the voice) + synthesized SFX stem. Master gain to -15 LUFS integrated,
 # own 4x-oversampled look-ahead limiter for <= -1 dBTP, exactly T.DUR s / 48 kHz / stereo / 24-bit.
 # Writes mix.wav + stem_voice/music/sfx.wav (at mix gain, pre-limiter), cues.md (every SFX event, music map,
-# loudness report). Rendered stems are cached in _cache/ so a crash never costs a full re-render.
+# loudness report). Rendered stems are cached in out/<name>/audio_cache/ so a crash never costs a full re-render.
 import os
 import sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -19,7 +19,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 NAME = os.path.basename(HERE)
 VOICE = os.path.join(ROOT, "voice", NAME)
-CACHE = os.path.join(HERE, "_cache")
+CACHE = os.path.join(ROOT, "out", NAME, "audio_cache")
 N = ns(T.DUR)                    # T.DUR seconds at 48 kHz
 TARGET_LUFS = -15.0
 CEIL_DBTP = -1.5                 # limiter ceiling (spec: true peak <= -1 dBTP)
@@ -27,14 +27,14 @@ DUCK_DB = -3.0                   # music dip while the voice speaks (key = words
 
 # music level per section, LU relative to the voice in that section (after ducking); "+3 dB music" standard
 # (user standard: bed -10; the science cards sit softer so the explanations stay clear)
-MUSIC_TARGET = {"hook": -11.0, "setup": -10.0, "cruise": -11.0, "race": -9.5, "science": -12.0, "landing": -10.5, "after": -10.5,
+MUSIC_TARGET = {"hook": -11.0, "palace": -10.0, "demo": -10.0, "quiet": -11.5, "rivals": -10.0, "science": -12.0, "lost": -11.0,
                 "finale": -9.5}
 DIPS = []
 _s = lambda i: T.shot_t(i)
-REPORT = [("hook (1)", 0.0, _s(1)[1]), ("apron+gauge (2-3)", _s(2)[0], _s(3)[1]), ("dipstick (4)", *_s(4)), ("maths card (5)", *_s(5)),
-          ("cruise (6)", *_s(6)), ("zero card+cockpit (7-8)", _s(7)[0], _s(8)[1]), ("base+race (9-10)", _s(9)[0], _s(10)[1]),
-          ("glide card (11)", *_s(11)), ("bike card (12)", *_s(12)), ("slip (13)", *_s(13)), ("landing (14)", *_s(14)),
-          ("safe+officer (15-16)", _s(15)[0], _s(16)[1]), ("repaired (17)", *_s(17)), ("nickname+finale (18-19)", _s(18)[0], T.DUR)]
+REPORT = [("hook (1)", 0.0, _s(1)[1]), ("palace+zhang (2-3)", _s(2)[0], _s(3)[1]), ("jar (4-6)", _s(4)[0], _s(6)[1]),
+          ("demo+court (7-8)", _s(7)[0], _s(8)[1]), ("years+quiet (9-10)", _s(9)[0], _s(10)[1]), ("stops+rivals (11-12)", _s(11)[0], _s(12)[1]),
+          ("gate+news (13-14)", _s(13)[0], _s(14)[1]), ("cards 1-2 (15-16)", _s(15)[0], _s(16)[1]), ("cards 3-4 (17-18)", _s(17)[0], _s(18)[1]),
+          ("lost (19)", *_s(19)), ("lab (20)", *_s(20)), ("finale (21)", *_s(21))]
 
 
 def log(*a):

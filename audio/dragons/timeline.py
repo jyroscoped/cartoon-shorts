@@ -1,43 +1,48 @@
-# Picture timeline mirrored (read-only) from src/videos/gimli/story.ts so every sound lands on the frame.
+# Picture timeline mirrored (read-only) from src/videos/dragons/story.ts so every sound lands on the frame.
 import json
 
 FPS = 30
-TOTAL = 1995
-DUR = TOTAL / FPS            # 66.50 s
+TOTAL = 1980
+DUR = TOTAL / FPS            # 66.00 s
 fr = lambda f: f / FPS
 
 # key word frames (story.ts W)
 W = {
-    "in": 0, "y1983": 2, "a": 37, "brandnew": 39, "passenger": 50, "jet": 64, "ran": 70, "out": 78, "of": 80, "fuel": 82, "at": 95,
-    "fortyone": 97, "thousand": 112, "feet": 122, "and": 141, "landed": 145, "in2": 156, "the": 158, "middle": 160, "of2": 166, "a2": 168, "car": 169,
-    "race": 176, "canada": 192, "is": 201, "switching": 203, "from": 213, "pounds": 217, "to": 229, "kilograms": 230, "and2": 259, "air": 263, "canadas": 268,
-    "newest": 281, "jet2": 292, "has": 301, "a3": 305, "broken": 307, "fuel2": 317, "gauge": 326, "so": 344, "the2": 347, "crew": 350, "measure": 357,
-    "the3": 364, "fuel3": 366, "by": 374, "hand": 379, "with": 396, "a4": 401, "stick": 402, "dipped": 411, "into": 418, "the4": 423, "tanks": 425,
-    "then": 444, "they": 447, "do": 450, "the5": 454, "maths": 456, "using": 477, "a5": 484, "number": 485, "in3": 493, "pounds2": 495, "as": 508,
-    "if": 511, "it": 514, "were": 516, "kilograms2": 518, "everyone": 543, "agrees": 551, "theres": 562, "plenty": 566, "of3": 575, "fuel4": 577, "theres2": 592,
-    "less": 596, "than": 604, "half": 608, "of4": 616, "what": 619, "they2": 621, "need": 624, "halfway": 639, "across": 647, "canada2": 655, "at2": 666,
-    "fortyone2": 669, "thousand2": 682, "feet2": 691, "one": 700, "engine": 709, "stops": 718, "then2": 733, "the6": 747, "other": 750, "sixtynine": 763, "people": 776,
-    "zero": 792, "engines": 802, "luckily": 823, "the7": 834, "captain": 836, "flies": 846, "gliders": 854, "for": 865, "fun": 868, "unluckily": 884, "the8": 898,
-    "closest": 901, "runway": 912, "is2": 924, "an": 927, "old": 929, "air2": 938, "force": 942, "base": 951, "thats": 960, "now": 966, "a6": 971,
-    "racetrack": 972, "with2": 996, "a7": 1000, "race2": 1001, "on": 1009, "you": 1021, "see": 1022, "a8": 1029, "plane": 1030, "with3": 1041, "no": 1044,
-    "engines2": 1050, "doesnt": 1060, "drop": 1067, "like": 1075, "a9": 1079, "rock": 1080, "it2": 1100, "glides": 1103, "trading": 1125, "height": 1132, "for2": 1138,
-    "distance": 1142, "its": 1160, "like2": 1163, "coasting": 1167, "on2": 1178, "a10": 1180, "bike": 1181, "without": 1189, "pedalling": 1196, "you2": 1220, "can": 1222,
-    "go": 1226, "a11": 1229, "long": 1230, "way": 1240, "but": 1248, "only": 1253, "downhill": 1259, "and3": 1278, "only2": 1282, "once": 1289, "coming": 1306,
-    "in4": 1312, "too": 1314, "high": 1318, "the9": 1334, "captain2": 1336, "tips": 1346, "the10": 1352, "jet3": 1354, "sideways": 1361, "a12": 1386, "glider": 1388,
-    "trick": 1397, "to2": 1404, "drop2": 1406, "height2": 1412, "without2": 1419, "speeding": 1425, "up": 1435, "the11": 1443, "wheels": 1445, "hit": 1455, "the12": 1468,
-    "nose": 1471, "wheel": 1480, "collapses": 1488, "and4": 1511, "the13": 1515, "jet4": 1517, "scrapes": 1524, "to3": 1532, "a13": 1534, "stop": 1535, "just": 1545,
-    "short": 1551, "of5": 1557, "the14": 1558, "crowd": 1560, "nobody": 1578, "is3": 1588, "seriously": 1591, "hurt": 1604, "and5": 1618, "the15": 1621, "first": 1623,
-    "officer": 1632, "he": 1656, "used": 1659, "to4": 1665, "be": 1667, "stationed": 1670, "at3": 1682, "that": 1684, "exact": 1688, "base2": 1698, "the16": 1714,
-    "jet5": 1715, "is4": 1722, "repaired": 1726, "and6": 1748, "flies2": 1753, "passengers": 1762, "for3": 1778, "another": 1781, "twentyfive": 1787, "years": 1802, "its2": 1818,
-    "nickname": 1822, "the17": 1834, "gimli": 1838, "glider2": 1847, "and7": 1863, "the18": 1866, "most": 1868, "famous": 1873, "finish": 1885, "that2": 1893, "racetrack2": 1896,
-    "ever": 1910, "saw": 1915, "wasnt": 1923, "a14": 1930, "car2": 1931, "it3": 1952, "was": 1954, "a15": 1958, "jet6": 1959,
+    "how": 0, "do": 3, "you": 5, "catch": 10, "an": 18, "earthquake": 21, "that": 33, "nobody": 36, "can": 46, "feel": 49,
+    "its": 64, "the": 67, "year": 69, "n132": 74, "in": 96, "china": 99, "and": 119, "the2": 123, "emperors": 126, "chief": 135,
+    "astronomer": 142, "zhang": 157, "heng": 164, "has": 181, "built": 184, "something": 189, "new": 198, "a": 209, "huge": 210, "bronze": 221,
+    "jar": 232, "with": 249, "eight": 254, "dragons": 259, "around": 271, "the3": 277, "top": 279, "each": 297, "holding": 303, "a2": 310,
+    "bronze2": 311, "ball": 320, "in2": 329, "its2": 331, "mouth": 334, "under": 350, "every": 356, "dragon": 360, "sits": 370, "a3": 376,
+    "bronze3": 377, "toad": 386, "with2": 403, "its3": 408, "mouth2": 411, "wide": 421, "open": 430, "when": 444, "the4": 446, "earth": 450,
+    "shakes": 454, "one": 475, "dragon2": 479, "drops": 489, "its4": 497, "ball2": 499, "into": 508, "a4": 513, "toad2": 514, "clang": 528,
+    "and2": 547, "points": 551, "to": 558, "where": 560, "the5": 564, "quake": 566, "came": 573, "from": 577, "the6": 588, "court": 590,
+    "is": 598, "very": 600, "impressed": 606, "then": 626, "for": 631, "years": 634, "nothing": 645, "happens": 652, "until": 669, "one2": 674,
+    "quiet": 679, "day": 686, "a5": 695, "dragon3": 698, "on": 709, "the7": 711, "west": 712, "side": 719, "lets": 725, "go": 729,
+    "clang2": 747, "everybody": 764, "stops": 774, "nobody2": 794, "in3": 805, "the8": 807, "whole": 809, "capital": 814, "felt": 824, "a6": 830,
+    "thing": 831, "zhangs": 844, "rivals": 855, "are": 866, "delighted": 868, "the9": 883, "great": 891, "machine": 897, "is2": 907, "broken": 909,
+    "luckily": 925, "for2": 933, "zhang2": 938, "a7": 958, "messenger": 960, "rides": 971, "in4": 982, "a8": 984, "few": 985, "days": 991,
+    "later": 998, "unluckily": 1010, "for3": 1022, "his": 1026, "rivals2": 1029, "the10": 1051, "messenger2": 1053, "brings": 1064, "news": 1072, "of": 1082,
+    "an2": 1084, "earthquake2": 1086, "far": 1104, "away": 1111, "in5": 1120, "the11": 1123, "west2": 1125, "you2": 1141, "see": 1142, "the12": 1148,
+    "ground": 1150, "didnt": 1157, "shake": 1162, "hard": 1168, "it": 1182, "shook": 1185, "far2": 1189, "inside": 1204, "the13": 1214, "jar2": 1216,
+    "most": 1228, "historians": 1235, "think": 1249, "hung": 1265, "a9": 1269, "heavy": 1270, "weight": 1276, "on2": 1284, "a10": 1286, "rope": 1287,
+    "its5": 1299, "like": 1301, "standing": 1305, "on3": 1314, "a11": 1317, "bus": 1318, "when2": 1339, "the14": 1342, "bus2": 1344, "jerks": 1351,
+    "forward": 1358, "your": 1372, "body": 1375, "wants": 1382, "to2": 1390, "stay": 1391, "put": 1396, "so": 1403, "you3": 1407, "sway": 1411,
+    "the15": 1426, "jar3": 1427, "moves": 1435, "with3": 1444, "the16": 1446, "ground2": 1448, "the17": 1468, "heavy2": 1470, "weight2": 1476, "stays": 1482,
+    "behind": 1488, "and3": 1510, "that2": 1514, "tiny": 1518, "sway2": 1527, "nudges": 1537, "one3": 1547, "ball3": 1553, "out": 1561, "nobody3": 1569,
+    "knows": 1579, "exactly": 1588, "what": 1600, "was": 1604, "inside2": 1608, "because": 1631, "the18": 1638, "original": 1642, "jar4": 1651, "was2": 1659,
+    "lost": 1663, "but": 1679, "in6": 1682, "n2005": 1684, "scientists": 1722, "built2": 1738, "a12": 1744, "new2": 1745, "one4": 1750, "from2": 1754,
+    "the19": 1758, "old": 1760, "description": 1767, "and4": 1786, "it2": 1790, "worked": 1792, "so2": 1807, "somewhere": 1810, "out2": 1820, "there": 1822,
+    "the20": 1837, "worlds": 1839, "first": 1849, "earthquake3": 1857, "detector": 1866, "is3": 1876, "still": 1879, "missing": 1885, "and5": 1904, "nobody4": 1909,
+    "felt2": 1917, "that3": 1923, "either": 1927,
 }
 
-SHOTS = {1: (0, 188, "golden"), 2: (188, 304, "day"), 3: (304, 342, "day"), 4: (342, 442, "day"), 5: (442, 637, "day"), 6: (637, 761, "day"), 7: (761, 821, "day"), 8: (821, 882, "day"), 9: (882, 969, "golden"), 10: (969, 1019, "golden"), 11: (1019, 1158, "day"), 12: (1158, 1304, "day"), 13: (1304, 1441, "golden"), 14: (1441, 1576, "golden"), 15: (1576, 1616, "golden"), 16: (1616, 1712, "golden"), 17: (1712, 1816, "day"), 18: (1816, 1861, "golden"), 19: (1861, TOTAL, "golden")}
-XFADE = {4: 8, 5: 8, 6: 8, 7: 8, 8: 8, 9: 10, 11: 8, 12: 8, 13: 8, 16: 8, 17: 10, 18: 10}
-FLASH = fr(188)
+SHOTS = {1: (0, 64, "golden"), 2: (64, 155, "day"), 3: (155, 209, "day"), 4: (209, 297, "day"), 5: (297, 350, "day"), 6: (350, 444, "day"), 7: (444, 588, "day"), 8: (588, 626, "day"), 9: (626, 669, "golden"), 10: (669, 764, "day"), 11: (764, 844, "day"), 12: (844, 925, "day"), 13: (925, 1010, "day"), 14: (1010, 1141, "day"), 15: (1141, 1204, "day"), 16: (1204, 1299, "day"), 17: (1299, 1426, "day"), 18: (1426, 1569, "day"), 19: (1569, 1679, "golden"), 20: (1679, 1807, "day"), 21: (1807, TOTAL, "golden")}
+XFADE = { 9: 8, 10: 8, 13: 8, 15: 8, 16: 8, 17: 8, 18: 8, 19: 10, 20: 10, 21: 10 }
+FLASH = fr(64)
 # hard cuts inside shots (story.ts CAMS cut: true)
-CUTS = [W["one"] - 3, W["tips"] - 4, W["and4"] - 2, W["it3"] - 3]
+CUTS = [W["drops"] - 8, W["points"] - 3, W["a5"] - 2, W["nobody2"] - 2, W["far"] - 4, 1762, W["the20"] - 2]
+# a bronze ball drops into a toad (story.ts DROPS: release -> clang frame)
+CLANGS = [56, 524, 745, 1790]
 
 
 def shot_t(i):
