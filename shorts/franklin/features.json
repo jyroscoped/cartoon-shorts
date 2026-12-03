@@ -1,0 +1,27 @@
+{
+  "name": "franklin",
+  "title": "Can Oil Stop a Storm?",
+  "title_words": 5,
+  "hook": "Benjamin Franklin once flattened the waves on a whole pond with one teaspoon of oil.",
+  "hook_words": 15,
+  "ending": "So Franklin calmed half an acre of pond with a layer one molecule deep.",
+  "lines": 17,
+  "script_words": 252,
+  "duration_s": 68.0,
+  "wps": 3.77,
+  "verifier_r1": 6.7,
+  "verifier_r2": 7.8,
+  "hook_seconds": 4.0,
+  "video_id": "KJFAjJ4aZps",
+  "uploaded_at": "2026-12-03T18:25:49+00:00",
+  "labels": {
+    "hook_type": "surprising-claim",
+    "title_style": "question",
+    "ending_type": "number-fact",
+    "year": 1773,
+    "place": "England",
+    "mechanism": "surface film",
+    "danger_or_death": false,
+    "animal_character": false
+  }
+}
