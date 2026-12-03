@@ -1,0 +1,27 @@
+{
+  "name": "aurora",
+  "title": "Powered by the Sky",
+  "title_words": 4,
+  "hook": "Two telegraph operators once unplugged their batteries and kept on chatting, powered by the northern lights.",
+  "hook_words": 16,
+  "ending": "They sent messages on solar power, ninety-five years before the first practical solar cell.",
+  "lines": 18,
+  "script_words": 253,
+  "duration_s": 68.0,
+  "wps": 3.74,
+  "verifier_r1": null,
+  "verifier_r2": null,
+  "hook_seconds": 4.3,
+  "video_id": "5tATDdEpYe4",
+  "uploaded_at": "2026-12-03T10:49:14+00:00",
+  "labels": {
+    "hook_type": "surprising-claim",
+    "title_style": "statement",
+    "ending_type": "number-fact",
+    "year": 1859,
+    "place": "England/USA",
+    "mechanism": "induced current",
+    "danger_or_death": false,
+    "animal_character": false
+  }
+}
