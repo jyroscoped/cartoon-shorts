@@ -18,7 +18,7 @@ See "FULL AUTO mode" at the end. A scheduled task with the line
 ---
 
 ## Role and ground rules
-You are producing a 55-70 s vertical (1440x2560, 30 fps) cartoon short in the style of `src/videos/vasa/`
+You are producing a 55-70 s vertical (1080x1920, 30 fps) cartoon short in the style of `src/videos/vasa/`
 (flat 2D bean-head characters as lit billboards in a colourful three.js world with ink lines, painted textures,
 lens blur, gliding cameras, narration, synthesized SFX and an original score), rendered with Remotion.
 - The pipeline is `~/kit/SKILL.md` (clone https://github.com/mromidev/claude-animated-shorts to `~/kit` at commit
@@ -38,6 +38,10 @@ lens blur, gliding cameras, narration, synthesized SFX and an original score), r
 - Commands may be cut off after ~10 min: run long jobs in chunks (e.g. `--frames=a-b`) and keep caches.
 
 ## Phase 0: environment (once per machine, skip what exists)
+**Skip Phase 0 entirely** (no hardware report, no installs, no speed test) when the newest `BATCH.md` or
+`batches/*.md` already has Phase 0 notes for this machine (same CPU and GPU) and `bash scripts/pipeline.sh preflight`
+passes; just copy the line "Unchanged since <that file>" into the new BATCH.md. Run only the steps a failing
+preflight check points to.
 1. Report CPU, RAM, free disk, GPU, and versions of node, npm, python3, ffmpeg, git.
 2. `npm install`; `pip install numpy scipy pillow kokoro-onnx soundfile pocketsphinx`.
 3. Kokoro voice model: download `kokoro-v1.0.onnx` and `voices-v1.0.bin` from
@@ -47,7 +51,7 @@ lens blur, gliding cameras, narration, synthesized SFX and an original score), r
    and clear only its `remotion-webpack-bundle-*` folders between render batches.
 5. `npx tsc --noEmit` must pass.
 6. Speed test: two stills (`COMP=VasaShort node scripts/bridge-stills.mjs out/speed/x_ 100,400 0.5`) and
-   `npx remotion render src/index.ts VasaShort out/speed/t.mp4 --frames=0-29 --scale 1.3333 --gl=angle`; report s/frame.
+   `npx remotion render src/index.ts VasaShort out/speed/t.mp4 --frames=0-29 --scale 1 --gl=angle`; report s/frame.
 
 ## Phase 1: topic (STOP in two-stops mode)
 - If TOPIC is `suggest 5`: research 5 true stories with a visible physical cause and effect, a simple everyday
@@ -94,12 +98,13 @@ lens blur, gliding cameras, narration, synthesized SFX and an original score), r
    - `cd audio && python mix.py`: report integrated LUFS, true peak, LRA and the per-section speech margin
      (voice must sit at least 6 LU over music+SFX in every section).
 
-## Phase 5: look checks (max 2 verifier rounds)
+## Phase 5: look checks (1 verifier round, a 2nd only if a score is below 6)
 - Render 8 full-quality stills (day CU, day wide, crowd, golden CU, golden wide, action, inquiry-type MS, ending)
   and side-by-side sheets against `~/kit/references/frames/*.jpg` (in `out/`, never committed).
 - Verifier: a fresh agent (Opus, max effort) reads the sheets and returns, in <=200 words, scores out of 10 for
   colour day / colour golden / lighting / ink / textures / characters / depth / composition plus a numbered fix list.
-- Apply the fixes, re-render, run round 2. Show a scores table per round.
+- Apply the fixes. Run round 2 (re-render the stills, fresh verifier) only if any round-1 score is below 6;
+  otherwise go straight to Phase 6. Show a scores table per round that ran.
 
 ## Phase 6: final render, mux, QA, deliver
 1. `bash scripts/render_chunks.sh <Comp> <name> <TOTAL frames> 400` (writes `out/<name>/video.mp4` in 400-frame chunks
@@ -109,7 +114,7 @@ lens blur, gliding cameras, narration, synthesized SFX and an original score), r
    equals TOTAL.
 3. `python scripts/bridge_shots.py src/videos/<name>/story.ts out/<name>/shots.json` then
    `python scripts/short_qa.py out/<name>/final.mp4 out/<name>/qa out/<name>/shots.json`.
-4. Targets: 1440x2560, 30 fps, frames = TOTAL, -15 LUFS +-0.5, peak <= -1 dBTP, no black / unplanned white /
+4. Targets: 1080x1920, 30 fps, frames = TOTAL, -15 LUFS +-0.5, peak <= -1 dBTP, no black / unplanned white /
    frozen spans. For every POPS frame, say whether it is planned (pose swap, card pop, blink) or a glitch; fix glitches
    and re-render only if needed. Known glitch pattern: animations keyed on `t % 1` jump when they wrap.
 5. Commit, push, and finish with a table: duration, words/s, LUFS, true peak, QA counts, verifier scores per round,
@@ -190,8 +195,8 @@ UPLOAD.json) live on `claude/cartoon-short`, so any fresh session sees the true 
    (vocabulary in `analytics/PATTERNS.md`). Set the row to `done`, commit + push. Merge any shared-script fixes into
    `claude/cartoon-short` in the same commit.
 
-Expected cost per short: several hours of Claude work plus a ~30-60 min chunked render on this laptop
-(AMD Ryzen 5 4500U, integrated GPU: about 0.8 s/frame).
+Expected cost per short: several hours of Claude work plus a ~20-40 min chunked render at 1080x1920 on this laptop
+(AMD Ryzen 5 4500U, integrated GPU: about 0.95 s/frame at 1440x2560 before the switch; 1080x1920 is ~44 % fewer pixels).
 
 ---
 
