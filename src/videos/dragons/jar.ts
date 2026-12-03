@@ -142,7 +142,7 @@ export class Jar {
       const s = new THREE.Mesh(new THREE.SphereGeometry(0.08, 18, 12), ballM);
       s.castShadow = true; this.balls.push(s); this.body.add(s);
     }
-    this.outBall = new THREE.Mesh(new THREE.SphereGeometry(0.075, 18, 12), ballM);
+    this.outBall = new THREE.Mesh(new THREE.SphereGeometry(0.085, 18, 12), lam("ballOut", () => ({ color: "#ffe9a0" })));
     this.outBall.castShadow = true; this.outBall.visible = false; // added to the world by the owner
     // octagonal plinth (two steps)
     const pm = lam("plinthStone", () => ({ map: plinthTex() }));

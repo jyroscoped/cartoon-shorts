@@ -144,7 +144,7 @@ export const fxPendCard = (p: Pen, u: number) => {
   if (L > 4) p.stroke([[cx, 360], [cx, 360 + L]], 10, "#4a2e1c");
   if (u > 0.55) { const k = clamp01((u - 0.55) / 0.2); p.ell(cx, 360 + 520 + 40, 95 * k, 95 * k, "#3d4450", 10); sparkle(p, cx + 40, 860, 18 * k, "#ffffff"); }
   // little levers from the bob to each side (sketchy)
-  if (u > 0.85) for (const s of [-1, 1]) p.stroke([[cx + s * 90, 920], [cx + s * 260, 720]], 5, "#c9a46a");
+  if (u > 0.85) for (const s of [-1, 1]) p.stroke([[cx + s * 90, 920], [cx + s * 260, 720]], 8, "#6a4a2a");
 };
 
 /** card 3: standing on a bus. st 0 standing upright; st 1 the bus jerks forward (right), the passenger stays put and
@@ -189,19 +189,19 @@ export const fxNudgeCard = (p: Pen, u: number, nudge: number, drop: number) => {
   if (u > 0.05 && u < 1) arrow(p, 200, 1280, 200 + 200 * u, 1280, 30, "#3f6fb5", 5);
   const body: P2[] = [[cx - 200, 1200], [cx - 270, 1000], [cx - 300, 780], [cx - 250, 560], [cx - 200, 440], [cx + 200, 440], [cx + 250, 560], [cx + 300, 780], [cx + 270, 1000], [cx + 200, 1200]];
   p.poly(body, "#f3e7cc", 10);
-  p.poly(body.map(([x, y]) => [cx + (x - cx) * 0.88, y] as P2), "#3a2416", 0);
+  p.poly(body.map(([x, y]) => [cx + (x - cx) * 0.88, y] as P2), "#e2cfa6", 0);
   p.poly([[cx - 200, 440], [cx - 110, top], [cx + 110, top], [cx + 200, 440]], BRONZE, 9);
   // the weight stays where it was (x 420): hangs from the lid's pivot, so the rope leans
   const bobX = 420, bobY = 880;
-  p.stroke([[cx, 420], [bobX, bobY]], 8, "#e9dcc0");
-  p.ell(bobX, bobY + 30, 70, 70, "#7a7f88", 9);
+  p.stroke([[cx, 420], [bobX, bobY]], 10, "#4a2e1c");
+  p.ell(bobX, bobY + 30, 80, 80, "#3d4450", 10);
   // the lever on the left pushed by the bob, and the dragon + ball on the left side
   const lx = cx - 270;
-  p.stroke([[bobX - 60, bobY + 20], [lx + 40, 660 - 30 * nudge]], 7, "#c9a46a");
+  p.stroke([[bobX - 60, bobY + 20], [lx + 40, 660 - 30 * nudge]], 9, "#6a4a2a");
   p.poly([[cx - 300, 560], [cx - 390, 620], [cx - 380, 680], [cx - 330, 650]], BRONZE, 8);
   const by = 700 + (1150 - 700) * drop * drop, bxx = cx - 385 - 30 * nudge * (1 - drop);
   p.ell(cx - 385, 1180, 70, 40, BRONZE, 8); p.ell(cx - 385, 1150, 30, 14, "#2a1a14", 5);
-  p.ell(bxx, by, 22, 22, "#c9934a", 6);
+  p.ell(bxx, by, 26, 26, "#f2c24e", 7);
   if (drop >= 1) { p.g.save(); p.g.translate(bxx - 250, by - 250); fxBurst(p, 0.4, "#fff3b0", 10, 30, 90); p.g.restore(); }
   void BRONZE_D; void fxPuff;
 };
