@@ -96,7 +96,7 @@ def build_meta(name):
     hook = re.search(r"^1\.\s+(.+)$", text.split("## Script", 1)[-1], re.M)
     facts = text.split("## Facts", 1)[-1].split("\n## ", 1)[0]
     sources, seen = [], set()
-    for label, url in re.findall(r"\[([^\]]+)\]\((https?://[^)]+)\)", facts):
+    for label, url in re.findall(r"\[([^\]]+)\]\((https?://(?:[^()\s]|\([^()\s]*\))+)\)", facts):  # a URL may hold one (...)
         if url not in seen:
             seen.add(url)
             sources.append(f"- {label}: {url}")

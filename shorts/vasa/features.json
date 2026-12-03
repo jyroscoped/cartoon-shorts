@@ -1,0 +1,27 @@
+{
+  "name": "vasa",
+  "title": "The Warship That Stood Up",
+  "title_words": 5,
+  "hook": "Sweden built the most powerful warship in the world, and it sank before it left the harbour.",
+  "hook_words": 17,
+  "ending": "Today, over a million people a year come to see it, way more than ever saw it sail.",
+  "lines": 19,
+  "script_words": 242,
+  "duration_s": 64.833,
+  "wps": 3.75,
+  "verifier_r1": null,
+  "verifier_r2": null,
+  "hook_seconds": 4.5,
+  "video_id": "fNX2nLijkOQ",
+  "uploaded_at": "2026-12-03T17:14:50+00:00",
+  "labels": {
+    "hook_type": "famous-thing-flaw",
+    "title_style": "pun",
+    "ending_type": "callback-twist",
+    "year": 1628,
+    "place": "Sweden",
+    "mechanism": "centre of gravity",
+    "danger_or_death": true,
+    "animal_character": false
+  }
+}
