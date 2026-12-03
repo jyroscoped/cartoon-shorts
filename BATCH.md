@@ -24,14 +24,14 @@ Scores out of 10: visual / analogy / jokes / kit fit / freshness.
 The three picked differ in era (c. 1900 BC, 1770s, 1847), place (Egypt, England, the Alps) and mechanism (wet-sand
 friction, surface film, mechanical heat), and repeat no topic or mechanism in `shorts/` or `batches/`.
 
-## Phase 2: scripts (each in `shorts/<name>/SCRIPT.md` with sourced facts)
+## Phase 2: scripts (approved; each in `shorts/<name>/SCRIPT.md` with sourced facts)
 | Short | Title | Hook type | Title style | Ending | Words | Est. at 3.7 w/s |
 |---|---|---|---|---|---|---|
 | franklin | Can Oil Stop a Storm? | surprising-claim | question | number-fact | 252 | 68.1 s |
 | honeymoon | A Thermometer for Two | year-opener | pun | absurd-fact | 245 | 66.2 s |
 | sledge | The Water Boy Was Right | famous-thing-flaw | character | callback-twist | 251 | 67.8 s |
 
-Status: waiting for approval (two-stops).
+Status: approved by the user on 2026-12-03 (two-stops). Ready for BATCH BUILD.
 
 ## Queue
 | # | name | title | composition | branch | status |
