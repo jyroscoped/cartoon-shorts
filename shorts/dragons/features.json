@@ -1,0 +1,27 @@
+{
+  "name": "dragons",
+  "title": "The Dragon That Felt It First",
+  "title_words": 6,
+  "hook": "How do you catch an earthquake that nobody can feel?",
+  "hook_words": 10,
+  "ending": "So somewhere out there, the world's first earthquake detector is still missing, and nobody felt that either.",
+  "lines": 18,
+  "script_words": 253,
+  "duration_s": 66.0,
+  "wps": 3.92,
+  "verifier_r1": null,
+  "verifier_r2": null,
+  "hook_seconds": 2.6,
+  "video_id": "VqzqJMdqi1Y",
+  "uploaded_at": "2026-12-03T08:12:11+00:00",
+  "labels": {
+    "hook_type": "question",
+    "title_style": "character",
+    "ending_type": "absurd-fact",
+    "year": 132,
+    "place": "China",
+    "mechanism": "inertia (pendulum)",
+    "danger_or_death": false,
+    "animal_character": false
+  }
+}
