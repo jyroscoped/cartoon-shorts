@@ -42,4 +42,4 @@ mechanisms are not repeated.
 | 2 | bigben | The Bong Is Broken | BigBenShort | short/bigben | done |
 | 3 | whale | Get a Whale of a Deal | WhaleShort | short/whale | done |
 | 4 | pisa | Saved by a War | PisaShort | short/pisa | done |
-| 5 | gimli | The Jet That Finished the Race | GimliShort | short/gimli | todo |
+| 5 | gimli | The Jet That Finished the Race | GimliShort | short/gimli | done |
