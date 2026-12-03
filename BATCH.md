@@ -35,6 +35,6 @@ Status: approved by the user on 2026-12-02 (two-stops). Ready for BATCH BUILD.
 ## Queue
 | # | name | title | composition | branch | status |
 |---|---|---|---|---|---|
-| 1 | dragons | The Dragon That Felt It First | DragonsShort | short/dragons | todo |
+| 1 | dragons | The Dragon That Felt It First | DragonsShort | short/dragons | building |
 | 2 | aurora | Powered by the Sky | AuroraShort | short/aurora | todo |
 | 3 | microwave | A Pocketful of Radar | MicrowaveShort | short/microwave | todo |
