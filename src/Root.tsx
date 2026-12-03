@@ -6,6 +6,7 @@ import { BalloonShort, BALLOON_FRAMES } from "./videos/balloon/Balloon";
 import { BigBenShort, BIGBEN_FRAMES } from "./videos/bigben/BigBen";
 import { WhaleShort, WHALE_FRAMES } from "./videos/whale/Whale";
 import { PisaShort, PISA_FRAMES } from "./videos/pisa/Pisa";
+import { GimliShort, GIMLI_FRAMES } from "./videos/gimli/Gimli";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -15,6 +16,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="BigBenShort" component={BigBenShort} durationInFrames={BIGBEN_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="WhaleShort" component={WhaleShort} durationInFrames={WHALE_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="PisaShort" component={PisaShort} durationInFrames={PISA_FRAMES} fps={30} width={1080} height={1920} />
+      <Composition id="GimliShort" component={GimliShort} durationInFrames={GIMLI_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="BridgeShort" component={BridgeShort} durationInFrames={BRIDGE_FRAMES} fps={30} width={1080} height={1920} />
     </>
   );
