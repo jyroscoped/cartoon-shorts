@@ -23,14 +23,14 @@ Scores out of 10: visual / analogy / jokes / kit fit / freshness.
 The three picked differ in era (132, 1859, 1945), place (China, England/USA, USA) and mechanism (inertia, induction,
 microwave heating), and repeat none of bridge, vasa, balloon, bigben, whale, pisa or gimli.
 
-## Phase 2: scripts (each in `shorts/<name>/SCRIPT.md` with sourced facts)
+## Phase 2: scripts (approved; each in `shorts/<name>/SCRIPT.md` with sourced facts)
 | Short | Title | Hook type | Title style | Ending | Words | Est. at 3.7 w/s |
 |---|---|---|---|---|---|---|
 | dragons | The Dragon That Felt It First | question | character | absurd-fact | 253 | 68.4 s |
 | aurora | Powered by the Sky | surprising-claim | statement | number-fact | 253 | 68.4 s |
 | microwave | A Pocketful of Radar | number | pun | callback-twist | 254 | 68.6 s |
 
-Status: waiting for approval (two-stops).
+Status: approved by the user on 2026-12-02 (two-stops). Ready for BATCH BUILD.
 
 ## Queue
 | # | name | title | composition | branch | status |
