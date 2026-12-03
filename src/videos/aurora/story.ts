@@ -201,7 +201,7 @@ const S9c = (f: number) => dolly(B([0.05, 1.25, -0.55]), B([-0.05, 0.85, 0.55]),
 const S10a = (f: number) => dolly(B([-0.6, 1.55, -2.2]), B([0.0, 1.25, 1.3]), pushK(f, 1050, 0.0028, 0.006), { fov: 44 });
 // 11: unluckily: the office from the street under a huge aurora; the operator outside, looking up
 const S11a = (f: number) => dolly(B([6.5, 1.0, 15.5]), B([0.5, 4.5, 2.6]), pushK(f, 1105, 0.0016), { fov: 54, roll: -0.03 });
-const S11b = (f: number) => dolly(B([3.6, 1.2, 7.6]), B([1.8, 2.2, 3.6]), pushK(f, W.nobody - 2, 0.0024, 0.005), { fov: 50, roll: 0.04 });
+const S11b = (f: number) => dolly(B([4.4, 1.2, 9.6]), B([1.9, 2.6, 3.6]), pushK(f, W.nobody - 2, 0.0024, 0.005), { fov: 50, roll: 0.04 });
 // 16: today: a space-weather room; cut to power lines and a lineman getting the warning
 const S16a = (f: number) => dolly(R([2.4, 2.3, 5.2]), R([-0.4, 1.5, -2.0]), pushK(f, 1708, 0.0018), { fov: 46 });
 const S16b = (f: number) => dolly(Y([3.2, 1.3, 7.2]), Y([-1.0, 3.2, 0]), pushK(f, W.so - 2, 0.0018, 0.004), { fov: 50, roll: 0.03 });

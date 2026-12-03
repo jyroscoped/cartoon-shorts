@@ -32,7 +32,7 @@ const earthTex = () => ctex("campEarth", 1024, 1024, (g, r) => {
 const sunBoard = () => ctex("sunBoard", 512, 512, (g) => {
   g.fillStyle = "#f7f2e6"; g.fillRect(0, 0, 512, 512);
   const grd = g.createRadialGradient(256, 256, 40, 256, 256, 210);
-  grd.addColorStop(0, "#ffd890"); grd.addColorStop(0.85, "#f4b25a"); grd.addColorStop(1, "#e08a3a");
+  grd.addColorStop(0, "#ffd060"); grd.addColorStop(0.75, "#f6982a"); grd.addColorStop(1, "#d8641e");
   g.fillStyle = grd; g.beginPath(); g.arc(256, 256, 210, 0, TAU); g.fill();
   g.strokeStyle = "#5a3a22"; g.lineWidth = 6; g.stroke();
   // the spot group: dark cores with lighter rims
@@ -147,8 +147,8 @@ const office = (root: THREE.Object3D, o: V3, v: number) => {
   b.add(boxGeo(V(...K(SOUNDER, [-0.13, 0, -0.08])), V(...K(SOUNDER, [0.13, 0.03, 0.08]))), woodD(), m);
   for (const s of [-1, 1]) b.add(new THREE.CylinderGeometry(0.03, 0.03, 0.1, 12).translate(SOUNDER[0] + s * 0.04, DESK_Y + 0.08, SOUNDER[2]), brass(), m);
   b.add(new THREE.CylinderGeometry(0.012, 0.012, 0.14, 8).translate(SOUNDER[0] - 0.1, DESK_Y + 0.1, SOUNDER[2]), brass(), m);
-  b.add(boxGeo(V(...K(REGISTER, [-0.14, 0, -0.1])), V(...K(REGISTER, [0.14, 0.2, 0.1]))), lam("register", () => ({ color: "#2b2f3a" })), m);
-  b.add(new THREE.CylinderGeometry(0.07, 0.07, 0.06, 16).rotateX(Math.PI / 2).translate(REGISTER[0], DESK_Y + 0.3, REGISTER[2] + 0.02), brass(), m);
+  b.add(boxGeo(V(...K(REGISTER, [-0.14, 0, -0.1])), V(...K(REGISTER, [0.14, 0.2, 0.1]))), lam("register", () => ({ color: "#4a3426" })), m);
+  b.add(new THREE.CylinderGeometry(0.045, 0.045, 0.04, 16).rotateX(Math.PI / 2).translate(REGISTER[0], DESK_Y + 0.26, REGISTER[2] + 0.02), brass(), m);
   b.add(boxGeo(V(REGISTER[0] - 0.03, DESK_Y + 0.2, REGISTER[2] - 0.01), V(REGISTER[0] + 0.03, DESK_Y + 0.26, REGISTER[2] + 0.05)), brass(), m);
   // paper tape out of the register, across the desk toward the camera
   b.add(quad(V(REGISTER[0] - 0.015, DESK_Y + 0.003, REGISTER[2] - 0.1), V(REGISTER[0] + 0.015, DESK_Y + 0.003, REGISTER[2] - 0.1), V(REGISTER[0] + 0.03, DESK_Y + 0.003, REGISTER[2] - 0.36), V(REGISTER[0] - 0.03, DESK_Y + 0.003, REGISTER[2] - 0.36)), lam("tape", () => ({ color: "#f4ecd8" })), m);
@@ -170,7 +170,6 @@ const office = (root: THREE.Object3D, o: V3, v: number) => {
   run([KEY[0] + 0.1, DESK_Y + 0.02, KEY[2]], [SOUNDER[0] - 0.13, DESK_Y + 0.02, SOUNDER[2]]);
   run([SOUNDER[0] + 0.13, DESK_Y + 0.02, SOUNDER[2]], [REGISTER[0] - 0.14, DESK_Y + 0.02, REGISTER[2]]);
   run([REGISTER[0], DESK_Y + 0.02, REGISTER[2] + 0.1], [REGISTER[0], DESK_Y + 0.02, 1.0]);
-  run([REGISTER[0], DESK_Y + 0.02, 1.0], [1.5, 2.55, 2.38]);
   // oil lamp on the desk (glowing chimney), a wall clock, a shelf with ledgers
   const lampAt: V3 = [0.92, DESK_Y, 0.4];
   b.add(new THREE.CylinderGeometry(0.07, 0.09, 0.12, 14).translate(lampAt[0], DESK_Y + 0.06, lampAt[2]), brass(), m);
@@ -268,8 +267,8 @@ const buildGarden = (root: THREE.Object3D, kit: Kit) => {
   // telescope on a three-legged stand: the tube points up and back, its eyepiece throws the Sun onto the board
   const legM = lam("stand", () => ({ color: "#5a3a22" }));
   for (let k = 0; k < 3; k++) { const a = (k / 3) * TAU + 0.4; b.add(new THREE.CylinderGeometry(0.025, 0.03, 1.35, 8).rotateZ(0.25 * Math.cos(a)).rotateX(0.25 * Math.sin(a)).translate(0.3 * Math.cos(a), 0.62, 0.3 * Math.sin(a)), legM, m); }
-  const tube = new THREE.CylinderGeometry(0.075, 0.09, 1.7, 18);
-  const dir = V(-0.55, 0.7, -0.45).normalize(), q = new THREE.Quaternion().setFromUnitVectors(V(0, 1, 0), dir);
+  const tube = new THREE.CylinderGeometry(0.07, 0.085, 1.3, 18);
+  const dir = V(-0.35, 0.85, -0.4).normalize(), q = new THREE.Quaternion().setFromUnitVectors(V(0, 1, 0), dir);
   b.add(tube, brass(), m.clone().multiply(new THREE.Matrix4().compose(V(0.05, 1.45, 0.05), q, V(1, 1, 1))));
   b.add(new THREE.CylinderGeometry(0.03, 0.03, 0.25, 10).rotateZ(Math.PI / 2 - 0.5).translate(0.62, 1.12, 0.48), brass(), m);
   // the easel and the board with the Sun's image
@@ -315,9 +314,10 @@ const buildCamp = (root: THREE.Object3D, kit: Kit) => {
   const logM = lam("log", () => ({ color: "#5a3a22" }));
   for (let k = 0; k < 4; k++) { const a = (k / 4) * TAU + 0.3; b.add(new THREE.CylinderGeometry(0.06, 0.07, 0.9, 8).rotateZ(Math.PI / 2).rotateY(a).translate(0, 0.1, 0), logM, m); }
   b.add(boxGeo(V(-0.06, 0, -0.06), V(0.06, 0.1, 0.06)), glow("embers", "#ff7a2a", 2.0), m);
+  const fireL = new THREE.PointLight("#ff9a40", 9.0, 14, 1.4); fireL.position.set(CAMP[0], D0 + 0.7, CAMP[2]); root.add(fireL);
   // bedrolls and a pick by the tents
   for (const [x, z, a] of [[-1.6, -0.9, 0.4], [1.4, -1.2, -0.5], [-1.9, 0.9, 1.2]] as const)
-    b.add(new THREE.CylinderGeometry(0.22, 0.22, 1.7, 12).rotateZ(Math.PI / 2).rotateY(a).translate(x, 0.2, z), lam("bedroll", () => ({ color: "#8a2e26" })), m);
+    b.add(new THREE.CylinderGeometry(0.22, 0.22, 1.7, 12).rotateZ(Math.PI / 2).rotateY(a).translate(x, 0.2, z), lam("bedroll", () => ({ color: "#6b5a44" })), m);
   b.add(new THREE.CylinderGeometry(0.025, 0.025, 0.9, 6).rotateZ(0.5).translate(2.2, 0.4, 0.6), logM, m);
   b.add(boxGeo(V(2.0, 0.78, 0.5), V(2.6, 0.84, 0.7)), iron(), m);
   b.build(root);
@@ -418,6 +418,8 @@ class Desk {
     this.lead = mk(new THREE.CylinderGeometry(0.009, 0.009, 1, 6).translate(0, 0.5, 0), lam("copperWire", () => ({ color: "#b8643a" })));
     // window glass glowing warm from inside (street shots only)
     this.glass = mk(new THREE.PlaneGeometry(2.6, 1.55).translate(0, 1.725, 2.5), lam("windowGlow", () => ({ color: "#000000", emissive: new THREE.Color(1.6, 1.15, 0.6) })));
+    // the oil lamp's warm pool of light on the desk, the operator's corner and the walls
+    const lamp = new THREE.PointLight("#ffb860", 5.0, 7, 1.6); lamp.position.set(0.92, DESK_Y + 0.35, 0.4); this.group.add(lamp);
   }
   pose(plug: number, tap: number, click: number, glass: boolean) {
     (this.lever as unknown as { pivot: THREE.Group }).pivot.rotation.x = -0.12 * tap;

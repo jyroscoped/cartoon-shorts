@@ -247,7 +247,7 @@ const burst = (out: Stage, f: number, f0: number, dur: number, at: V3, size: num
 const smooth01 = (x: number) => { const u = clamp01(x); return u * u * (3 - 2 * u); };
 
 // ---------------- the aurora cast ----------------
-const OPB_O: Outfit = { jacket: "#f4f1ea", pants: "#3b3f52", boots: "#2b2730", hat: "cap", cap: "#2f8a5a", moustache: "#5a3a22", buttons: "#c9ced6", belt: "#5a3a22", skin: SKINS[0] };
+const OPB_O: Outfit = { jacket: "#eedcae", pants: "#3b3f52", boots: "#2b2730", hat: "cap", cap: "#2f8a5a", moustache: "#5a3a22", buttons: "#c9ced6", belt: "#5a3a22", skin: SKINS[0] };
 const OPP_O: Outfit = { jacket: "#b5653f", pants: "#4a3f35", boots: "#2b2730", hat: "hair", hair: "#3a2a20", beard: "#3a2a20", moustache: "#3a2a20", skin: SKINS[1], build: "stout" };
 const CARR_O: Outfit = { jacket: "#2f5a3a", pants: "#5a5a62", boots: "#2b2730", hat: "tophat", beard: "#b5652a", skin: SKINS[0], buttons: "#e8c45a" };
 const MINER_O = (v: number): Outfit => ({ jacket: ["#a8443a", "#3f6fb5", "#8a6a3a"][v % 3], pants: ["#3b4a5a", "#5a4a3a", "#3b3f52"][v % 3], boots: "#3a2a20",
@@ -333,16 +333,16 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
         break;
       }
       // townsfolk out in the street, heads up, pointing at the sky
-      const spots: V3[] = [[-2.6, 0, 9.8], [-1.2, 0, 11.0], [0.4, 0, 9.4], [1.8, 0, 10.6], [3.0, 0, 9.0], [-0.4, 0, 12.6], [2.4, 0, 12.4], [-3.4, 0, 11.8]];
+      const spots: V3[] = [[-4.0, 0, 11.6], [-1.6, 0, 12.4], [-1.9, 0, 9.9], [0.6, 0, 10.8], [-2.6, 0, 7.9], [0.4, 0, 8.4], [2.8, 0, 8.6], [0.0, 0, 5.9]];
       spots.forEach((d, k) => {
         const wow = f >= W.wild - 2;
-        add(out, cam, TOWN[k], B_(d), { mode: "stand", expr: wow ? (k % 3 === 0 ? "shock" : k % 3 === 1 ? "grin" : "relief_open") : "neutral", blink: lidAt(t, 520 + k), look: d[0] < 0 ? 1 : -1, headTilt: -0.15, wave: (k % 2 === 0 && f >= W.wild - 4) ? 0.95 : undefined });
+        add(out, cam, TOWN[k], B_(d), { mode: "stand", expr: wow ? (k % 2 === 0 ? "shock" : "relief_open") : "relief_open", blink: 0, look: d[0] < 0 ? 1 : -1, headTilt: -0.25, wave: (k % 2 === 0 && f >= W.wild - 4) ? 0.95 : undefined });
       });
       break;
     }
     case "miners": {
       const awake = f >= W.wake - 2, cook = f >= W.cooking - 2;
-      const at: V3[] = [[-1.5, 0, 1.0], [1.4, 0, 0.8], [-0.3, 0, -1.4]];
+      const at: V3[] = [[-1.6, 0, 1.0], [1.0, 0, -0.9], [-0.9, 0, -2.1]];
       at.forEach((d, k) => {
         if (!awake) add(out, cam, MIN[k], C_([d[0], 0.12, d[2]]), { mode: "sit", expr: "smile_closed", blink: 1, look: d[0] < 0 ? 1 : -1 }, { noBlob: true });
         else add(out, cam, MIN[k], C_(d), { mode: "stand", expr: f < W.start ? "dazed" : f >= W.think - 2 ? (k === 1 ? "smile" : "grin") : "smile", blink: lidAt(t, 510 + k, [W.wake / FPS]), look: d[0] < 0 ? 1 : -1, wave: k === 0 && f < W.cooking ? 0.95 : k === 2 && f >= W.think ? 0.8 : undefined });
@@ -358,7 +358,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
       const zap = f >= W.zapped - 2 && f < W.zapped + 22;
       const wob = zap ? 0.08 * Math.sin((f - W.zapped) * 2.3) : 0;
       op(out, cam, OPB, B_, t, f >= W.zapped - 2 ? "shock" : f >= W.sparks - 2 ? "nervous" : "neutral", { blink: f >= W.sparks - 2 ? 0 : lidAt(t, 500) }, wob);
-      for (const w0 of [W.sparks - 2, W.sparks + 9, W.fly - 1]) sparks(out, f, w0, 12, B_([SOUNDER[0], DESK_Y + 0.2, SOUNDER[2]]), 0.6);
+      for (let w0 = W.sparks - 2; w0 < W.zapped + 6; w0 += 7) sparks(out, f, w0, 12, B_([SOUNDER[0] + 0.03 * Math.sin(w0), DESK_Y + 0.22, SOUNDER[2] - 0.05]), 0.85, (w0 / 7) % 2 < 1 ? "#fff6c0" : "#bfe8ff");
       if (zap) { const ph = q(((f - W.zapped) / 4) % 1, 4); fxAt(out, `zap${ph}`, 500, 700, (p) => fxZap(p, ph), B_([DESK_OP[0], 1.45, DESK_OP[2] - 0.05]), 1.1, 1.54); }
       break;
     }
@@ -376,7 +376,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
     case "idea": {
       if (f < W.portland - 2) {
         op(out, cam, OPB, B_, t, f >= W.idea - 2 ? "grin" : "pained", { wave: f >= W.idea - 2 && f < W.asks ? 0.9 : undefined });
-        bang(out, f, W.idea - 3, B_([DESK_OP[0] + 0.42, 1.95, DESK_OP[2] - 0.1]), 0.45);
+        bang(out, f, W.idea - 3, B_([DESK_OP[0] + 0.3, 1.85, DESK_OP[2] - 0.15]), 0.4);
       } else {
         // the question races up the wire toward Portland as a glowing pulse
         const x = 100 + (f - (W.portland - 2)) * 1.5;
