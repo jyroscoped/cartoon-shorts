@@ -68,7 +68,7 @@ export const horseRider = (p: Pen, ph: number, rider: Outfit, light: number, see
   const COAT = "#a0603a", MANE = "#3a2620", HOOF = "#2b2328";
   // rider first (legs hidden by the horse's barrel)
   g.save(); g.translate(255, 790 + bob); g.scale(0.42, 0.42); g.translate(-300, -975);
-  bodySide(new Pen(g), rider, { mode: "march", phase: 0.25, expr: still ? "smile" : "grin", light, seed, blink: 0 });
+  bodySide(new Pen(g), rider, { mode: "march", phase: 0.25, expr: still ? "smile" : "nervous", light, seed, blink: 0 });
   g.restore();
   // legs: front pair and hind pair swing in a gallop
   const leg = (hx: number, hy: number, sw: number, fr: boolean) => {
@@ -128,9 +128,9 @@ export const fxPendCard = (p: Pen, u: number) => {
   const prof: [number, number][] = [[200, 1180], [260, 1140], [300, 940], [330, 760], [300, 560], [240, 440], [250, 410]];
   for (const [r, y] of prof) body.push([cx - r, y]);
   for (const [r, y] of [...prof].reverse()) body.push([cx + r, y]);
-  p.poly(body, "#5a3a22", 10);
+  p.poly(body, "#f3e7cc", 10);
   const inner = body.map(([x, y]) => [cx + (x - cx) * 0.9, y + (y < 700 ? 8 : -8)] as P2);
-  p.poly(inner, "#3a2416", 0);
+  p.poly(inner, "#e2cfa6", 0);
   p.poly([[cx - 250, 410], [cx - 120, 330], [cx + 120, 330], [cx + 250, 410]], BRONZE, 9); // lid
   p.ell(cx, 312, 40, 30, BRONZE, 8);
   // dragons on the outside with their balls, toads below
@@ -141,8 +141,8 @@ export const fxPendCard = (p: Pen, u: number) => {
   }
   // the weight: rope from the lid down, a heavy bob (appears with u)
   const L = 520 * clamp01(u * 1.3);
-  if (L > 4) p.stroke([[cx, 360], [cx, 360 + L]], 8, "#e9dcc0");
-  if (u > 0.55) { const k = clamp01((u - 0.55) / 0.2); p.ell(cx, 360 + 520 + 40, 80 * k, 80 * k, "#7a7f88", 9); sparkle(p, cx + 40, 860, 18 * k, "#ffffff"); }
+  if (L > 4) p.stroke([[cx, 360], [cx, 360 + L]], 10, "#4a2e1c");
+  if (u > 0.55) { const k = clamp01((u - 0.55) / 0.2); p.ell(cx, 360 + 520 + 40, 95 * k, 95 * k, "#3d4450", 10); sparkle(p, cx + 40, 860, 18 * k, "#ffffff"); }
   // little levers from the bob to each side (sketchy)
   if (u > 0.85) for (const s of [-1, 1]) p.stroke([[cx + s * 90, 920], [cx + s * 260, 720]], 5, "#c9a46a");
 };
@@ -188,7 +188,7 @@ export const fxNudgeCard = (p: Pen, u: number, nudge: number, drop: number) => {
   for (let k = 0; k < 3; k++) p.stroke([[300 + dx - k * 30, 1260], [480 + dx - k * 30, 1260]], 6, "#8a6a4a");
   if (u > 0.05 && u < 1) arrow(p, 200, 1280, 200 + 200 * u, 1280, 30, "#3f6fb5", 5);
   const body: P2[] = [[cx - 200, 1200], [cx - 270, 1000], [cx - 300, 780], [cx - 250, 560], [cx - 200, 440], [cx + 200, 440], [cx + 250, 560], [cx + 300, 780], [cx + 270, 1000], [cx + 200, 1200]];
-  p.poly(body, "#5a3a22", 10);
+  p.poly(body, "#f3e7cc", 10);
   p.poly(body.map(([x, y]) => [cx + (x - cx) * 0.88, y] as P2), "#3a2416", 0);
   p.poly([[cx - 200, 440], [cx - 110, top], [cx + 110, top], [cx + 200, 440]], BRONZE, 9);
   // the weight stays where it was (x 420): hangs from the lid's pivot, so the rope leans

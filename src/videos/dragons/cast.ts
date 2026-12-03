@@ -290,7 +290,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
   switch (s.crowd) {
     case "hook": {
       // two courtiers stroll past in the evening; the ball drops and nobody notices
-      ([[0, -4.0, 3.2, 1], [3, -2.6, 4.4, 1]] as const).forEach(([i, x0, z, dx], k) => {
+      ([[3, -2.6, 4.4, 1]] as const).forEach(([i, x0, z, dx], k) => {
         const x = x0 + 0.9 * t * dx;
         add(out, cam, CRT[i], J([x, 0, z]), { mode: "stroll", phase: q(t * 1.6 + k * 0.5, 12), expr: k ? "smile" : "neutral", blink: lidAt(t, 600 + i), look: 1 }, { side: { dx, dz: 0, so: { mode: "march", phase: q(t * 1.6 + k * 0.5, 12), expr: k ? "smile" : "neutral", blink: lidAt(t, 600 + i) } } });
       });

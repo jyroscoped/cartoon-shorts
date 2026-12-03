@@ -86,13 +86,14 @@ export class Jar {
   outBall: THREE.Mesh;
   constructor(replica = false) {
     const tag = replica ? "R" : "O";
-    const base = replica ? "#d39a4e" : "#a8743c", dark = replica ? "#8a5a26" : "#5e3d1f", patina = replica ? "#d9a860" : "#5f9e8a";
+    const base = replica ? "#d9a452" : "#bb8a3c", dark = replica ? "#8a5a26" : "#5a3a16", patina = replica ? "#d9a860" : "#5f9e8a";
     const skin = lam("jarSkin" + tag, () => ({ map: skinTex("jarSkin" + tag, base, dark, patina) }));
     const scales = lam("dragonScale" + tag, () => ({ map: scaleTex("dragonScale" + tag, base, dark) }));
     const bronze = lam("bronze" + tag, () => ({ color: base }));
     const bronzeD = lam("bronzeD" + tag, () => ({ color: dark }));
     const mouth = lam("toadMouth", () => ({ color: "#2a1a14" }));
-    const ballM = lam("ball" + tag, () => ({ color: replica ? "#e8b860" : "#c9934a" }));
+    const ballM = lam("ball" + tag, () => ({ color: replica ? "#ffe07a" : "#f2c24e" }));
+    const dragonM = lam("dragon" + tag, () => ({ color: replica ? "#e6b866" : "#cf9e48" }));
     const b = new Batch();
     // vessel (lathe) + knob
     const lathe = new THREE.LatheGeometry(PROFILE.map(([r, y]) => new THREE.Vector2(r, y)), 64);
@@ -110,13 +111,13 @@ export class Jar {
       const tube = new THREE.TubeGeometry(curve, 24, 0.075, 10, false);
       b.add(tube, scales, m);
       // tail curl on the lid
-      b.add(new THREE.TorusGeometry(0.09, 0.035, 8, 16, Math.PI * 1.4).rotateY(Math.PI / 2).translate(0, 2.36, 0.36), bronze, m);
+      b.add(new THREE.TorusGeometry(0.09, 0.035, 8, 16, Math.PI * 1.4).rotateY(Math.PI / 2).translate(0, 2.36, 0.36), dragonM, m);
       // head: skull, long upper snout reaching over the ball, a lower jaw under it, horns, eyes, whiskers
-      b.add(new THREE.SphereGeometry(0.15, 18, 12).scale(0.95, 0.85, 1.05).translate(0, 1.86, 1.16), bronze, m);
-      b.add(rod(V(0, 1.95, 1.2), V(0, 1.86, 1.47), 0.1, 0.055), bronze, m);
-      b.add(new THREE.SphereGeometry(0.056, 12, 8).translate(0, 1.86, 1.47), bronze, m);
-      b.add(rod(V(0, 1.74, 1.18), V(0, 1.585, 1.43), 0.06, 0.035), bronze, m);
-      b.add(new THREE.SphereGeometry(0.036, 10, 8).translate(0, 1.585, 1.43), bronze, m);
+      b.add(new THREE.SphereGeometry(0.15, 18, 12).scale(0.95, 0.85, 1.05).translate(0, 1.86, 1.16), dragonM, m);
+      b.add(rod(V(0, 1.95, 1.2), V(0, 1.86, 1.47), 0.1, 0.055), dragonM, m);
+      b.add(new THREE.SphereGeometry(0.056, 12, 8).translate(0, 1.86, 1.47), dragonM, m);
+      b.add(rod(V(0, 1.74, 1.18), V(0, 1.585, 1.43), 0.06, 0.035), dragonM, m);
+      b.add(new THREE.SphereGeometry(0.036, 10, 8).translate(0, 1.585, 1.43), dragonM, m);
       for (const s of [-1, 1]) {
         b.add(new THREE.ConeGeometry(0.035, 0.22, 8).rotateX(-0.7).rotateZ(s * 0.45).translate(s * 0.08, 2.02, 1.08), bronzeD, m); // horns
         b.add(new THREE.SphereGeometry(0.042, 10, 8).translate(s * 0.095, 1.92, 1.25), bronzeD, m);                                  // eyes

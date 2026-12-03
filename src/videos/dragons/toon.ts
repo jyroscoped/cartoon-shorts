@@ -1188,7 +1188,7 @@ export const COURTIER = (v = 0): Outfit => {
 /** palace guard: red-brown tunic, dark trousers, topknot */
 export const GUARD: Outfit = { jacket: "#9a3a2a", pants: "#3a2f2a", boots: "#2b2328", hat: "topknot", hair: "#2b2328", belt: "#2b2328", skin: SKINS[1], build: "stout" };
 /** the messenger: dusty ochre tunic, topknot */
-export const RIDER: Outfit = { jacket: "#c9933a", pants: "#5a4a3a", boots: "#3a2a20", hat: "topknot", hair: "#2b2328", belt: "#7a4a30", skin: SKINS[3] };
+export const RIDER: Outfit = { jacket: "#3b6fb0", pants: "#5a4a3a", boots: "#3a2a20", hat: "topknot", hair: "#2b2328", belt: "#7a4a30", skin: SKINS[3] };
 /** 2005 scientists in lab coats */
 export const SCIENTIST = (v = 0): Outfit => ({ jacket: "#f4f6f8", pants: ["#3b5b9a", "#5a5a62", "#6b5a44"][v % 3], boots: "#2b2328", hat: "hair", hair: ["#1d1b22", "#3a2a20", "#5a5a5a", "#1d1b22"][v % 4],
   skin: SKINS[(v + 1) % 4], buttons: "#c9ced6", dress: v % 3 === 2 ? "#f4f6f8" : undefined });
