@@ -141,7 +141,7 @@ const box = (b: Batch, m: THREE.Matrix4, x0: number, y0: number, z0: number, x1:
 /** the lab: brick walls, factory windows on the back wall, the test bench, test gear, shelves, the giant oven */
 const buildLab = (root: THREE.Object3D) => {
   const b = new Batch(), m = at(LAB);
-  const brk = lam("labBrick", () => ({ map: rep(brick(), 3, 1.5), color: "#e6b48e" }));
+  const brk = lam("labBrick", () => ({ map: rep(brick(), 3, 1.5), color: "#e6b48e", side: THREE.DoubleSide }));
   const floor = lam("labFloor", () => ({ map: rep(planksHD(), 3, 3) }));
   const paint = lam("labPaint", () => ({ color: "#d8cdb0" }));
   box(b, m, -6.2, -0.1, -9.5, 6.2, 0, 6.2, floor);
@@ -161,7 +161,7 @@ const buildLab = (root: THREE.Object3D) => {
   }
   for (const s of [-1, 1]) b.add(s < 0 ? quad(V(-6.2, 0, -9.5), V(-6.2, 0, 6), V(-6.2, 4.2, 6), V(-6.2, 4.2, -9.5), 5, 1.4) : quad(V(6.2, 0, 6), V(6.2, 0, -9.5), V(6.2, 4.2, -9.5), V(6.2, 4.2, 6), 5, 1.4), brk, m);
   // hanging lamps
-  const shade = lam("lampShade", () => ({ color: "#2f5a3a" }));
+  const shade = lam("lampShade", () => ({ color: "#2f5a3a", side: THREE.DoubleSide }));
   for (const lx of [-3, 0, 3]) for (const lz of [-1, 3]) {
     b.add(new THREE.CylinderGeometry(0.008, 0.008, 0.9, 6).translate(lx, 3.75, lz), shade, m);
     b.add(new THREE.ConeGeometry(0.3, 0.22, 16, 1, true).translate(lx, 3.2, lz), shade, m);

@@ -324,8 +324,8 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
     }
     case "magnetron": {
       if (f < W.he3 - 2) {
-        const k = f >= W.invisible - 3 ? 1 : 0.35;
-        running(out, cam, t, k, 0.7 + 0.5 * k);
+        const k = f >= W.invisible - 3 ? 1 : 0.5;
+        running(out, cam, t, k, 1.2 + 0.8 * k);
         break;
       }
       // the hall: workers at the tables, Percy proud in front
@@ -439,9 +439,9 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
     }
     case "dollars": {
       const deflate = f >= W.not - 2;
-      percy(out, cam, L_([-0.9, 0, 1.3]), t, deflate ? (f >= W.lifetime - 2 ? "pained" : "nervous") : "smile", { look: 0, wave: 0.9 }, [W.not / FPS, W.lifetime / FPS]);
+      percy(out, cam, L_([-1.15, 0, 1.3]), t, deflate ? (f >= W.lifetime - 2 ? "pained" : "nervous") : "smile", { look: 0, wave: 0.9 }, [W.not / FPS, W.lifetime / FPS]);
       const pop = q(easeO((f - (W.dollars - 2)) / 8), 20);
-      if (f >= W.dollars - 2) fxAt(out, `bills${pop}`, 500, 400, (p) => fxBills(p, pop), toCam(cam, L_([-1.36, 1.44, 1.25]), 0.1), 0.3, 0.24);
+      if (f >= W.dollars - 2) fxAt(out, `bills${pop}`, 500, 400, (p) => fxBills(p, pop), toCam(cam, L_([-1.43, 1.44, 1.25]), 0.1), 0.3, 0.24);
       // a lifetime of candy bars: a tall stack appears beside him
       if (f >= W.lifetime - 3) {
         const n = Math.min(18, Math.floor((f - (W.lifetime - 3)) / 1.2) + 1);

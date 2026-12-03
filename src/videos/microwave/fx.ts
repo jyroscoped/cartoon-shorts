@@ -112,13 +112,12 @@ const kernel = (p: Pen, x: number, y: number, r: number, rot: number) => {
 };
 /** popcorn bursting out of the bag in all directions (600 x 600), u 0..1 */
 export const fxPopcorn = (p: Pen, u: number, seed = 1) => {
-  for (let i = 0; i < 34; i++) {
-    const a = (i / 34) * TAU + Math.sin(i * 7.3 + seed) * 0.4, sp = 0.45 + 0.55 * Math.abs(Math.sin(i * 3.7 + seed));
+  for (let i = 0; i < 20; i++) {
+    const a = (i / 20) * TAU + Math.sin(i * 7.3 + seed) * 0.4, sp = 0.45 + 0.55 * Math.abs(Math.sin(i * 3.7 + seed));
     const r = 30 + 260 * sp * u, x = 300 + r * Math.cos(a), y = 300 + r * Math.sin(a) + 160 * u * u * sp;
-    kernel(p, x, y, 16 + 8 * Math.abs(Math.sin(i * 1.9)), i + u * 6);
+    kernel(p, x, y, 24 + 10 * Math.abs(Math.sin(i * 1.9)), i + u * 6);
   }
-  if (u < 0.25) sparkle(p, 300, 300, 50 * (1 - u / 0.25) + 10, "#ffffff");
-};
+  };
 /** the pile of snacks on the bench (600 x 400): a paper bag, an egg, a candy bar, a sandwich */
 export const fxSnacks = (p: Pen, pop: number) => {
   if (pop < 0.02) return;
