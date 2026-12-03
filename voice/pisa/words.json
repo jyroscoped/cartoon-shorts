@@ -1,0 +1,1514 @@
+[
+ {
+  "word": "Italy's",
+  "start": 0.0,
+  "end": 0.31,
+  "line": 1
+ },
+ {
+  "word": "most",
+  "start": 0.31,
+  "end": 0.56,
+  "line": 1
+ },
+ {
+  "word": "famous",
+  "start": 0.56,
+  "end": 0.97,
+  "line": 1
+ },
+ {
+  "word": "tower",
+  "start": 0.97,
+  "end": 1.3,
+  "line": 1
+ },
+ {
+  "word": "started",
+  "start": 1.3,
+  "end": 1.67,
+  "line": 1
+ },
+ {
+  "word": "falling",
+  "start": 1.67,
+  "end": 2.03,
+  "line": 1
+ },
+ {
+  "word": "over",
+  "start": 2.03,
+  "end": 2.32,
+  "line": 1
+ },
+ {
+  "word": "before",
+  "start": 2.32,
+  "end": 2.62,
+  "line": 1
+ },
+ {
+  "word": "it",
+  "start": 2.62,
+  "end": 2.68,
+  "line": 1
+ },
+ {
+  "word": "was",
+  "start": 2.68,
+  "end": 2.82,
+  "line": 1
+ },
+ {
+  "word": "finished",
+  "start": 2.82,
+  "end": 3.27,
+  "line": 1
+ },
+ {
+  "word": "and",
+  "start": 3.53,
+  "end": 3.66,
+  "line": 1
+ },
+ {
+  "word": "a",
+  "start": 3.66,
+  "end": 3.69,
+  "line": 1
+ },
+ {
+  "word": "war",
+  "start": 3.69,
+  "end": 4.04,
+  "line": 1
+ },
+ {
+  "word": "saved",
+  "start": 4.04,
+  "end": 4.45,
+  "line": 1
+ },
+ {
+  "word": "it",
+  "start": 4.45,
+  "end": 4.53,
+  "line": 1
+ },
+ {
+  "word": "It's",
+  "start": 4.69,
+  "end": 4.81,
+  "line": 2
+ },
+ {
+  "word": "1173",
+  "start": 4.81,
+  "end": 5.95,
+  "line": 2
+ },
+ {
+  "word": "and",
+  "start": 6.27,
+  "end": 6.39,
+  "line": 2
+ },
+ {
+  "word": "the",
+  "start": 6.39,
+  "end": 6.45,
+  "line": 2
+ },
+ {
+  "word": "city",
+  "start": 6.45,
+  "end": 6.68,
+  "line": 2
+ },
+ {
+  "word": "of",
+  "start": 6.68,
+  "end": 6.76,
+  "line": 2
+ },
+ {
+  "word": "Pisa",
+  "start": 6.76,
+  "end": 7.07,
+  "line": 2
+ },
+ {
+  "word": "starts",
+  "start": 7.07,
+  "end": 7.4,
+  "line": 2
+ },
+ {
+  "word": "building",
+  "start": 7.4,
+  "end": 7.79,
+  "line": 2
+ },
+ {
+  "word": "a",
+  "start": 7.79,
+  "end": 7.86,
+  "line": 2
+ },
+ {
+  "word": "gleaming",
+  "start": 7.86,
+  "end": 8.29,
+  "line": 2
+ },
+ {
+  "word": "marble",
+  "start": 8.29,
+  "end": 8.73,
+  "line": 2
+ },
+ {
+  "word": "bell",
+  "start": 8.73,
+  "end": 8.95,
+  "line": 2
+ },
+ {
+  "word": "tower",
+  "start": 8.95,
+  "end": 9.32,
+  "line": 2
+ },
+ {
+  "word": "A",
+  "start": 9.51,
+  "end": 9.55,
+  "line": 3
+ },
+ {
+  "word": "few",
+  "start": 9.55,
+  "end": 9.75,
+  "line": 3
+ },
+ {
+  "word": "floors",
+  "start": 9.75,
+  "end": 10.12,
+  "line": 3
+ },
+ {
+  "word": "up",
+  "start": 10.12,
+  "end": 10.31,
+  "line": 3
+ },
+ {
+  "word": "it",
+  "start": 10.31,
+  "end": 10.4,
+  "line": 3
+ },
+ {
+  "word": "starts",
+  "start": 10.4,
+  "end": 10.67,
+  "line": 3
+ },
+ {
+  "word": "to",
+  "start": 10.67,
+  "end": 10.76,
+  "line": 3
+ },
+ {
+  "word": "lean",
+  "start": 10.76,
+  "end": 11.16,
+  "line": 3
+ },
+ {
+  "word": "The",
+  "start": 11.28,
+  "end": 11.34,
+  "line": 4
+ },
+ {
+  "word": "ground",
+  "start": 11.34,
+  "end": 11.7,
+  "line": 4
+ },
+ {
+  "word": "underneath",
+  "start": 11.7,
+  "end": 12.17,
+  "line": 4
+ },
+ {
+  "word": "is",
+  "start": 12.17,
+  "end": 12.32,
+  "line": 4
+ },
+ {
+  "word": "soft",
+  "start": 12.32,
+  "end": 12.74,
+  "line": 4
+ },
+ {
+  "word": "clay",
+  "start": 12.74,
+  "end": 13.03,
+  "line": 4
+ },
+ {
+  "word": "and",
+  "start": 13.03,
+  "end": 13.14,
+  "line": 4
+ },
+ {
+  "word": "sand",
+  "start": 13.14,
+  "end": 13.57,
+  "line": 4
+ },
+ {
+  "word": "and",
+  "start": 13.89,
+  "end": 14.01,
+  "line": 4
+ },
+ {
+  "word": "the",
+  "start": 14.01,
+  "end": 14.07,
+  "line": 4
+ },
+ {
+  "word": "foundation",
+  "start": 14.07,
+  "end": 14.71,
+  "line": 4
+ },
+ {
+  "word": "is",
+  "start": 14.71,
+  "end": 14.83,
+  "line": 4
+ },
+ {
+  "word": "only",
+  "start": 14.83,
+  "end": 15.12,
+  "line": 4
+ },
+ {
+  "word": "three",
+  "start": 15.12,
+  "end": 15.39,
+  "line": 4
+ },
+ {
+  "word": "metres",
+  "start": 15.39,
+  "end": 15.74,
+  "line": 4
+ },
+ {
+  "word": "deep",
+  "start": 15.74,
+  "end": 15.95,
+  "line": 4
+ },
+ {
+  "word": "Then",
+  "start": 16.09,
+  "end": 16.24,
+  "line": 5
+ },
+ {
+  "word": "Pisa",
+  "start": 16.24,
+  "end": 16.55,
+  "line": 5
+ },
+ {
+  "word": "goes",
+  "start": 16.55,
+  "end": 16.81,
+  "line": 5
+ },
+ {
+  "word": "to",
+  "start": 16.81,
+  "end": 16.9,
+  "line": 5
+ },
+ {
+  "word": "war",
+  "start": 16.9,
+  "end": 17.34,
+  "line": 5
+ },
+ {
+  "word": "and",
+  "start": 17.61,
+  "end": 17.74,
+  "line": 5
+ },
+ {
+  "word": "the",
+  "start": 17.74,
+  "end": 17.8,
+  "line": 5
+ },
+ {
+  "word": "builders",
+  "start": 17.8,
+  "end": 18.19,
+  "line": 5
+ },
+ {
+  "word": "down",
+  "start": 18.19,
+  "end": 18.48,
+  "line": 5
+ },
+ {
+  "word": "tools",
+  "start": 18.48,
+  "end": 18.89,
+  "line": 5
+ },
+ {
+  "word": "for",
+  "start": 18.89,
+  "end": 19.05,
+  "line": 5
+ },
+ {
+  "word": "almost",
+  "start": 19.05,
+  "end": 19.43,
+  "line": 5
+ },
+ {
+  "word": "a",
+  "start": 19.43,
+  "end": 19.47,
+  "line": 5
+ },
+ {
+  "word": "hundred",
+  "start": 19.47,
+  "end": 19.94,
+  "line": 5
+ },
+ {
+  "word": "years",
+  "start": 19.94,
+  "end": 20.32,
+  "line": 5
+ },
+ {
+  "word": "While",
+  "start": 20.49,
+  "end": 20.58,
+  "line": 6
+ },
+ {
+  "word": "they're",
+  "start": 20.58,
+  "end": 20.73,
+  "line": 6
+ },
+ {
+  "word": "gone",
+  "start": 20.73,
+  "end": 21.2,
+  "line": 6
+ },
+ {
+  "word": "the",
+  "start": 21.33,
+  "end": 21.4,
+  "line": 6
+ },
+ {
+  "word": "soft",
+  "start": 21.4,
+  "end": 21.75,
+  "line": 6
+ },
+ {
+  "word": "ground",
+  "start": 21.75,
+  "end": 22.08,
+  "line": 6
+ },
+ {
+  "word": "squeezes",
+  "start": 22.08,
+  "end": 22.52,
+  "line": 6
+ },
+ {
+  "word": "down",
+  "start": 22.52,
+  "end": 22.8,
+  "line": 6
+ },
+ {
+  "word": "and",
+  "start": 22.8,
+  "end": 22.9,
+  "line": 6
+ },
+ {
+  "word": "firms",
+  "start": 22.9,
+  "end": 23.25,
+  "line": 6
+ },
+ {
+  "word": "up",
+  "start": 23.25,
+  "end": 23.41,
+  "line": 6
+ },
+ {
+  "word": "When",
+  "start": 23.54,
+  "end": 23.63,
+  "line": 7
+ },
+ {
+  "word": "they",
+  "start": 23.63,
+  "end": 23.72,
+  "line": 7
+ },
+ {
+  "word": "come",
+  "start": 23.72,
+  "end": 23.99,
+  "line": 7
+ },
+ {
+  "word": "back",
+  "start": 23.99,
+  "end": 24.47,
+  "line": 7
+ },
+ {
+  "word": "the",
+  "start": 24.47,
+  "end": 24.55,
+  "line": 7
+ },
+ {
+  "word": "tower's",
+  "start": 24.55,
+  "end": 24.9,
+  "line": 7
+ },
+ {
+  "word": "still",
+  "start": 24.9,
+  "end": 25.1,
+  "line": 7
+ },
+ {
+  "word": "standing",
+  "start": 25.1,
+  "end": 25.59,
+  "line": 7
+ },
+ {
+  "word": "so",
+  "start": 25.59,
+  "end": 25.72,
+  "line": 7
+ },
+ {
+  "word": "they",
+  "start": 25.72,
+  "end": 25.83,
+  "line": 7
+ },
+ {
+  "word": "carry",
+  "start": 25.83,
+  "end": 26.16,
+  "line": 7
+ },
+ {
+  "word": "on",
+  "start": 26.16,
+  "end": 26.4,
+  "line": 7
+ },
+ {
+  "word": "To",
+  "start": 26.55,
+  "end": 26.62,
+  "line": 8
+ },
+ {
+  "word": "fix",
+  "start": 26.62,
+  "end": 26.89,
+  "line": 8
+ },
+ {
+  "word": "the",
+  "start": 26.89,
+  "end": 26.97,
+  "line": 8
+ },
+ {
+  "word": "lean",
+  "start": 26.97,
+  "end": 27.38,
+  "line": 8
+ },
+ {
+  "word": "they",
+  "start": 27.38,
+  "end": 27.74,
+  "line": 8
+ },
+ {
+  "word": "build",
+  "start": 27.74,
+  "end": 27.99,
+  "line": 8
+ },
+ {
+  "word": "the",
+  "start": 27.99,
+  "end": 28.06,
+  "line": 8
+ },
+ {
+  "word": "new",
+  "start": 28.06,
+  "end": 28.23,
+  "line": 8
+ },
+ {
+  "word": "floors",
+  "start": 28.23,
+  "end": 28.58,
+  "line": 8
+ },
+ {
+  "word": "taller",
+  "start": 28.58,
+  "end": 29.01,
+  "line": 8
+ },
+ {
+  "word": "on",
+  "start": 29.01,
+  "end": 29.07,
+  "line": 8
+ },
+ {
+  "word": "the",
+  "start": 29.07,
+  "end": 29.13,
+  "line": 8
+ },
+ {
+  "word": "short",
+  "start": 29.13,
+  "end": 29.43,
+  "line": 8
+ },
+ {
+  "word": "side",
+  "start": 29.43,
+  "end": 29.78,
+  "line": 8
+ },
+ {
+  "word": "So",
+  "start": 29.95,
+  "end": 30.07,
+  "line": 9
+ },
+ {
+  "word": "now",
+  "start": 30.07,
+  "end": 30.29,
+  "line": 9
+ },
+ {
+  "word": "it's",
+  "start": 30.29,
+  "end": 30.43,
+  "line": 9
+ },
+ {
+  "word": "not",
+  "start": 30.43,
+  "end": 30.62,
+  "line": 9
+ },
+ {
+  "word": "just",
+  "start": 30.62,
+  "end": 30.82,
+  "line": 9
+ },
+ {
+  "word": "leaning",
+  "start": 30.82,
+  "end": 31.18,
+  "line": 9
+ },
+ {
+  "word": "It's",
+  "start": 31.45,
+  "end": 31.61,
+  "line": 9
+ },
+ {
+  "word": "curved",
+  "start": 31.61,
+  "end": 32.06,
+  "line": 9
+ },
+ {
+  "word": "like",
+  "start": 32.06,
+  "end": 32.23,
+  "line": 9
+ },
+ {
+  "word": "a",
+  "start": 32.23,
+  "end": 32.28,
+  "line": 9
+ },
+ {
+  "word": "banana",
+  "start": 32.28,
+  "end": 32.73,
+  "line": 9
+ },
+ {
+  "word": "Luckily",
+  "start": 32.93,
+  "end": 33.37,
+  "line": 10
+ },
+ {
+  "word": "it",
+  "start": 33.37,
+  "end": 33.46,
+  "line": 10
+ },
+ {
+  "word": "never",
+  "start": 33.46,
+  "end": 33.68,
+  "line": 10
+ },
+ {
+  "word": "falls",
+  "start": 33.68,
+  "end": 34.02,
+  "line": 10
+ },
+ {
+  "word": "down",
+  "start": 34.02,
+  "end": 34.39,
+  "line": 10
+ },
+ {
+  "word": "Unluckily",
+  "start": 34.55,
+  "end": 35.11,
+  "line": 11
+ },
+ {
+  "word": "it",
+  "start": 35.15,
+  "end": 35.25,
+  "line": 11
+ },
+ {
+  "word": "never",
+  "start": 35.25,
+  "end": 35.48,
+  "line": 11
+ },
+ {
+  "word": "stops",
+  "start": 35.48,
+  "end": 35.85,
+  "line": 11
+ },
+ {
+  "word": "leaning",
+  "start": 35.85,
+  "end": 36.18,
+  "line": 11
+ },
+ {
+  "word": "either",
+  "start": 36.18,
+  "end": 36.54,
+  "line": 11
+ },
+ {
+  "word": "By",
+  "start": 36.86,
+  "end": 36.99,
+  "line": 11
+ },
+ {
+  "word": "1990",
+  "start": 36.99,
+  "end": 37.69,
+  "line": 11
+ },
+ {
+  "word": "it's",
+  "start": 37.69,
+  "end": 37.87,
+  "line": 11
+ },
+ {
+  "word": "tipping",
+  "start": 37.87,
+  "end": 38.21,
+  "line": 11
+ },
+ {
+  "word": "so",
+  "start": 38.21,
+  "end": 38.37,
+  "line": 11
+ },
+ {
+  "word": "far",
+  "start": 38.37,
+  "end": 38.55,
+  "line": 11
+ },
+ {
+  "word": "they",
+  "start": 38.55,
+  "end": 38.67,
+  "line": 11
+ },
+ {
+  "word": "close",
+  "start": 38.67,
+  "end": 39.02,
+  "line": 11
+ },
+ {
+  "word": "it",
+  "start": 39.02,
+  "end": 39.1,
+  "line": 11
+ },
+ {
+  "word": "You",
+  "start": 39.29,
+  "end": 39.35,
+  "line": 12
+ },
+ {
+  "word": "see",
+  "start": 39.35,
+  "end": 39.68,
+  "line": 12
+ },
+ {
+  "word": "a",
+  "start": 39.71,
+  "end": 39.8,
+  "line": 12
+ },
+ {
+  "word": "tower",
+  "start": 39.8,
+  "end": 40.14,
+  "line": 12
+ },
+ {
+  "word": "stays",
+  "start": 40.14,
+  "end": 40.48,
+  "line": 12
+ },
+ {
+  "word": "up",
+  "start": 40.48,
+  "end": 40.62,
+  "line": 12
+ },
+ {
+  "word": "as",
+  "start": 40.62,
+  "end": 40.74,
+  "line": 12
+ },
+ {
+  "word": "long",
+  "start": 40.74,
+  "end": 40.95,
+  "line": 12
+ },
+ {
+  "word": "as",
+  "start": 40.95,
+  "end": 41.02,
+  "line": 12
+ },
+ {
+  "word": "its",
+  "start": 41.02,
+  "end": 41.13,
+  "line": 12
+ },
+ {
+  "word": "weight",
+  "start": 41.13,
+  "end": 41.42,
+  "line": 12
+ },
+ {
+  "word": "sits",
+  "start": 41.42,
+  "end": 41.71,
+  "line": 12
+ },
+ {
+  "word": "over",
+  "start": 41.71,
+  "end": 41.88,
+  "line": 12
+ },
+ {
+  "word": "its",
+  "start": 41.88,
+  "end": 41.98,
+  "line": 12
+ },
+ {
+  "word": "base",
+  "start": 41.98,
+  "end": 42.37,
+  "line": 12
+ },
+ {
+  "word": "Ever",
+  "start": 42.56,
+  "end": 42.73,
+  "line": 13
+ },
+ {
+  "word": "stood",
+  "start": 42.73,
+  "end": 42.97,
+  "line": 13
+ },
+ {
+  "word": "on",
+  "start": 42.97,
+  "end": 43.16,
+  "line": 13
+ },
+ {
+  "word": "one",
+  "start": 43.16,
+  "end": 43.37,
+  "line": 13
+ },
+ {
+  "word": "leg",
+  "start": 43.37,
+  "end": 43.61,
+  "line": 13
+ },
+ {
+  "word": "on",
+  "start": 43.61,
+  "end": 43.7,
+  "line": 13
+ },
+ {
+  "word": "a",
+  "start": 43.7,
+  "end": 43.73,
+  "line": 13
+ },
+ {
+  "word": "mattress",
+  "start": 43.73,
+  "end": 44.29,
+  "line": 13
+ },
+ {
+  "word": "Your",
+  "start": 44.57,
+  "end": 44.67,
+  "line": 13
+ },
+ {
+  "word": "foot",
+  "start": 44.67,
+  "end": 44.93,
+  "line": 13
+ },
+ {
+  "word": "sinks",
+  "start": 44.93,
+  "end": 45.35,
+  "line": 13
+ },
+ {
+  "word": "you",
+  "start": 45.35,
+  "end": 45.5,
+  "line": 13
+ },
+ {
+  "word": "tip",
+  "start": 45.5,
+  "end": 45.82,
+  "line": 13
+ },
+ {
+  "word": "and",
+  "start": 46.02,
+  "end": 46.17,
+  "line": 13
+ },
+ {
+  "word": "more",
+  "start": 46.17,
+  "end": 46.37,
+  "line": 13
+ },
+ {
+  "word": "of",
+  "start": 46.37,
+  "end": 46.44,
+  "line": 13
+ },
+ {
+  "word": "your",
+  "start": 46.44,
+  "end": 46.53,
+  "line": 13
+ },
+ {
+  "word": "weight",
+  "start": 46.53,
+  "end": 46.8,
+  "line": 13
+ },
+ {
+  "word": "lands",
+  "start": 46.8,
+  "end": 47.16,
+  "line": 13
+ },
+ {
+  "word": "on",
+  "start": 47.16,
+  "end": 47.25,
+  "line": 13
+ },
+ {
+  "word": "that",
+  "start": 47.25,
+  "end": 47.4,
+  "line": 13
+ },
+ {
+  "word": "side",
+  "start": 47.4,
+  "end": 47.78,
+  "line": 13
+ },
+ {
+  "word": "The",
+  "start": 47.91,
+  "end": 47.97,
+  "line": 14
+ },
+ {
+  "word": "more",
+  "start": 47.97,
+  "end": 48.18,
+  "line": 14
+ },
+ {
+  "word": "it",
+  "start": 48.18,
+  "end": 48.24,
+  "line": 14
+ },
+ {
+  "word": "leans",
+  "start": 48.24,
+  "end": 48.72,
+  "line": 14
+ },
+ {
+  "word": "the",
+  "start": 48.72,
+  "end": 48.86,
+  "line": 14
+ },
+ {
+  "word": "more",
+  "start": 48.86,
+  "end": 49.07,
+  "line": 14
+ },
+ {
+  "word": "it",
+  "start": 49.07,
+  "end": 49.16,
+  "line": 14
+ },
+ {
+  "word": "sinks",
+  "start": 49.16,
+  "end": 49.57,
+  "line": 14
+ },
+ {
+  "word": "and",
+  "start": 49.57,
+  "end": 49.67,
+  "line": 14
+ },
+ {
+  "word": "the",
+  "start": 49.67,
+  "end": 49.73,
+  "line": 14
+ },
+ {
+  "word": "more",
+  "start": 49.73,
+  "end": 49.97,
+  "line": 14
+ },
+ {
+  "word": "it",
+  "start": 49.97,
+  "end": 50.04,
+  "line": 14
+ },
+ {
+  "word": "leans",
+  "start": 50.04,
+  "end": 50.46,
+  "line": 14
+ },
+ {
+  "word": "So",
+  "start": 50.64,
+  "end": 50.79,
+  "line": 15
+ },
+ {
+  "word": "engineers",
+  "start": 50.79,
+  "end": 51.35,
+  "line": 15
+ },
+ {
+  "word": "drill",
+  "start": 51.35,
+  "end": 51.63,
+  "line": 15
+ },
+ {
+  "word": "under",
+  "start": 51.63,
+  "end": 51.81,
+  "line": 15
+ },
+ {
+  "word": "the",
+  "start": 51.81,
+  "end": 51.87,
+  "line": 15
+ },
+ {
+  "word": "high",
+  "start": 51.87,
+  "end": 52.07,
+  "line": 15
+ },
+ {
+  "word": "side",
+  "start": 52.07,
+  "end": 52.45,
+  "line": 15
+ },
+ {
+  "word": "and",
+  "start": 52.45,
+  "end": 52.57,
+  "line": 15
+ },
+ {
+  "word": "pull",
+  "start": 52.57,
+  "end": 52.77,
+  "line": 15
+ },
+ {
+  "word": "the",
+  "start": 52.77,
+  "end": 52.84,
+  "line": 15
+ },
+ {
+  "word": "soil",
+  "start": 52.84,
+  "end": 53.19,
+  "line": 15
+ },
+ {
+  "word": "out",
+  "start": 53.19,
+  "end": 53.41,
+  "line": 15
+ },
+ {
+  "word": "a",
+  "start": 53.7,
+  "end": 53.75,
+  "line": 15
+ },
+ {
+  "word": "little",
+  "start": 53.75,
+  "end": 54.03,
+  "line": 15
+ },
+ {
+  "word": "at",
+  "start": 54.03,
+  "end": 54.1,
+  "line": 15
+ },
+ {
+  "word": "a",
+  "start": 54.1,
+  "end": 54.15,
+  "line": 15
+ },
+ {
+  "word": "time",
+  "start": 54.15,
+  "end": 54.45,
+  "line": 15
+ },
+ {
+  "word": "The",
+  "start": 54.62,
+  "end": 54.68,
+  "line": 16
+ },
+ {
+  "word": "high",
+  "start": 54.68,
+  "end": 54.92,
+  "line": 16
+ },
+ {
+  "word": "side",
+  "start": 54.92,
+  "end": 55.29,
+  "line": 16
+ },
+ {
+  "word": "settles",
+  "start": 55.29,
+  "end": 55.76,
+  "line": 16
+ },
+ {
+  "word": "and",
+  "start": 56.01,
+  "end": 56.14,
+  "line": 16
+ },
+ {
+  "word": "the",
+  "start": 56.14,
+  "end": 56.21,
+  "line": 16
+ },
+ {
+  "word": "tower",
+  "start": 56.21,
+  "end": 56.53,
+  "line": 16
+ },
+ {
+  "word": "comes",
+  "start": 56.53,
+  "end": 56.81,
+  "line": 16
+ },
+ {
+  "word": "back",
+  "start": 56.81,
+  "end": 57.06,
+  "line": 16
+ },
+ {
+  "word": "by",
+  "start": 57.06,
+  "end": 57.23,
+  "line": 16
+ },
+ {
+  "word": "about",
+  "start": 57.23,
+  "end": 57.44,
+  "line": 16
+ },
+ {
+  "word": "forty",
+  "start": 57.44,
+  "end": 57.75,
+  "line": 16
+ },
+ {
+  "word": "centimetres",
+  "start": 57.75,
+  "end": 58.39,
+  "line": 16
+ },
+ {
+  "word": "That's",
+  "start": 58.56,
+  "end": 58.72,
+  "line": 17
+ },
+ {
+  "word": "how",
+  "start": 58.72,
+  "end": 58.92,
+  "line": 17
+ },
+ {
+  "word": "it",
+  "start": 58.92,
+  "end": 58.98,
+  "line": 17
+ },
+ {
+  "word": "leaned",
+  "start": 58.98,
+  "end": 59.3,
+  "line": 17
+ },
+ {
+  "word": "two",
+  "start": 59.3,
+  "end": 59.54,
+  "line": 17
+ },
+ {
+  "word": "hundred",
+  "start": 59.54,
+  "end": 59.83,
+  "line": 17
+ },
+ {
+  "word": "years",
+  "start": 59.83,
+  "end": 60.09,
+  "line": 17
+ },
+ {
+  "word": "earlier",
+  "start": 60.09,
+  "end": 60.43,
+  "line": 17
+ },
+ {
+  "word": "And",
+  "start": 60.6,
+  "end": 60.69,
+  "line": 18
+ },
+ {
+  "word": "since",
+  "start": 60.69,
+  "end": 60.9,
+  "line": 18
+ },
+ {
+  "word": "then",
+  "start": 60.9,
+  "end": 61.11,
+  "line": 18
+ },
+ {
+  "word": "it's",
+  "start": 61.11,
+  "end": 61.22,
+  "line": 18
+ },
+ {
+  "word": "been",
+  "start": 61.22,
+  "end": 61.36,
+  "line": 18
+ },
+ {
+  "word": "straightening",
+  "start": 61.36,
+  "end": 61.82,
+  "line": 18
+ },
+ {
+  "word": "itself",
+  "start": 61.82,
+  "end": 62.2,
+  "line": 18
+ },
+ {
+  "word": "very",
+  "start": 62.45,
+  "end": 62.8,
+  "line": 18
+ },
+ {
+  "word": "very",
+  "start": 62.8,
+  "end": 63.11,
+  "line": 18
+ },
+ {
+  "word": "slowly",
+  "start": 63.11,
+  "end": 63.63,
+  "line": 18
+ },
+ {
+  "word": "At",
+  "start": 63.78,
+  "end": 63.85,
+  "line": 19
+ },
+ {
+  "word": "that",
+  "start": 63.85,
+  "end": 64.01,
+  "line": 19
+ },
+ {
+  "word": "speed",
+  "start": 64.01,
+  "end": 64.44,
+  "line": 19
+ },
+ {
+  "word": "the",
+  "start": 64.44,
+  "end": 64.73,
+  "line": 19
+ },
+ {
+  "word": "Leaning",
+  "start": 64.73,
+  "end": 65.05,
+  "line": 19
+ },
+ {
+  "word": "Tower",
+  "start": 65.05,
+  "end": 65.4,
+  "line": 19
+ },
+ {
+  "word": "of",
+  "start": 65.4,
+  "end": 65.47,
+  "line": 19
+ },
+ {
+  "word": "Pisa",
+  "start": 65.47,
+  "end": 65.78,
+  "line": 19
+ },
+ {
+  "word": "will",
+  "start": 65.78,
+  "end": 65.92,
+  "line": 19
+ },
+ {
+  "word": "stand",
+  "start": 65.92,
+  "end": 66.26,
+  "line": 19
+ },
+ {
+  "word": "up",
+  "start": 66.26,
+  "end": 66.4,
+  "line": 19
+ },
+ {
+  "word": "straight",
+  "start": 66.4,
+  "end": 66.74,
+  "line": 19
+ },
+ {
+  "word": "in",
+  "start": 66.74,
+  "end": 66.82,
+  "line": 19
+ },
+ {
+  "word": "about",
+  "start": 66.82,
+  "end": 67.04,
+  "line": 19
+ },
+ {
+  "word": "four",
+  "start": 67.04,
+  "end": 67.3,
+  "line": 19
+ },
+ {
+  "word": "thousand",
+  "start": 67.3,
+  "end": 67.74,
+  "line": 19
+ },
+ {
+  "word": "years",
+  "start": 67.74,
+  "end": 68.16,
+  "line": 19
+ }
+]
