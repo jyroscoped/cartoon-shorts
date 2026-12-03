@@ -37,4 +37,4 @@ Status: approved by the user on 2026-12-02 (two-stops). Ready for BATCH BUILD.
 |---|---|---|---|---|---|
 | 1 | dragons | The Dragon That Felt It First | DragonsShort | short/dragons | done |
 | 2 | aurora | Powered by the Sky | AuroraShort | short/aurora | done |
-| 3 | microwave | A Pocketful of Radar | MicrowaveShort | short/microwave | todo |
+| 3 | microwave | A Pocketful of Radar | MicrowaveShort | short/microwave | building |
