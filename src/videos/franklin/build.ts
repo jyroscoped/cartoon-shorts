@@ -108,7 +108,7 @@ export class Batch {
   build(parent: THREE.Object3D, cast = true) {
     for (const [mat, list] of this.g) {
       const mesh = new THREE.Mesh(mergeGeometries(list, false), mat);
-      mesh.castShadow = cast; mesh.receiveShadow = true; mesh.matrixAutoUpdate = false;
+      mesh.castShadow = cast; mesh.receiveShadow = !/leaf|tree/i.test(mat.name); mesh.matrixAutoUpdate = false;
       parent.add(mesh);
     }
     this.g.clear();
@@ -280,7 +280,7 @@ const leafTex = (i: number) => ctex("leafHD" + i, 256, 128, (g, r) => {
     }
   }
 });
-const leafMat = (i: number) => lam("leafHD" + i, () => ({ map: leafTex(i) }));
+const leafMat = (i: number) => { const m = lam("leafHD" + i, () => ({ map: leafTex(i) })); m.name = "leafHD"; return m; };
 const barkMat = () => lam("barkHD", () => ({ color: "#8f5d3b" }));
 const vegGeo = new Map<string, THREE.BufferGeometry>();
 const lobeGeo = (q: number) => {

@@ -170,7 +170,6 @@ const waterMat = (U: WaterU, key: string, o: { amp: number; k: number; farBank: 
         float lod = 1.0 - smoothstep(40.0 / k, 130.0 / k, wd);
         chop = mix(chop, wTrough, smoothstep(-0.45, -0.95, s) * 0.75 * lod * min(wAmp, 1.2));
         chop = mix(chop, wCrest, smoothstep(0.78, 0.93, s) * patchy * lod * min(wAmp, 1.2));
-        chop = mix(chop, wCrest, smoothstep(0.77, 0.8, wn(p * 0.35 * k + wTime * 0.25)) * 0.22);
         // calm: a mirror of the sky, soft long streaks
         float el = asin(clamp(-wV.y / wd, 0.0, 1.0));
         vec3 mir = mix(mFar, mNear, smoothstep(0.0, 0.24, el));
@@ -224,7 +223,7 @@ export const buildSets = (root: THREE.Object3D, kit: Kit, rays: Ray[]) => {
   buildStudyGear(root);
   buildDeck(root);
   office(root, LAB, 0);
-  for (const [x, y, z, w, h, flat, k] of [[-0.95, 1.35, 2.36, 3.0, 2.6, 0, 0.5], [-0.7, DESK_Y + 0.004, 0.55, 1.5, 0.8, 1, 0.55]] as const) {
+  for (const [x, y, z, w, h, flat, k] of [[-0.95, 1.02, 2.36, 1.8, 1.1, 0, 0.4], [-0.7, DESK_Y + 0.004, 0.55, 1.5, 0.8, 1, 0.55]] as const) {
     const g = new THREE.PlaneGeometry(w, h); if (flat) g.rotateX(-Math.PI / 2); else g.rotateY(Math.PI);
     const glowM = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: lightPool(), transparent: true, opacity: k, blending: THREE.AdditiveBlending, depthWrite: false }));
     glowM.position.set(LAB[0] + x, LAB[1] + y, LAB[2] + z); glowM.layers.set(NOINK); root.add(glowM);
@@ -362,6 +361,7 @@ const buildBench = (root: THREE.Object3D) => {
     b.add(new THREE.CylinderGeometry(0.022, 0.03, 0.09, 10).translate(bx, DESK_Y + 0.265, 0.62), br, m);
   }
   b.add(new THREE.CylinderGeometry(0.012, 0.03, 0.42, 8).translate(-0.62, DESK_Y + 0.21, 0.78), br, m);
+  for (const s of [-1, 1]) for (const d of [-0.075, 0.075]) b.add(new THREE.CylinderGeometry(0.004, 0.004, 0.205, 5).rotateZ(Math.atan(d / 0.18)).translate(-0.62 + s * 0.24 + d / 2, DESK_Y + 0.32, 0.78), br, m);
   box(b, m, -0.88, DESK_Y + 0.4, 0.77, -0.36, DESK_Y + 0.42, 0.79, br);
   for (const s of [-1, 1]) b.add(new THREE.CylinderGeometry(0.1, 0.08, 0.02, 16).translate(-0.62 + s * 0.24, DESK_Y + 0.22, 0.78), br, m);
   b.build(root, false);

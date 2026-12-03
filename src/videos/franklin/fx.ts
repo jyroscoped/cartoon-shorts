@@ -328,5 +328,6 @@ export const fxInset = (p: Pen, pop: number, t: number) => {
   });
   p.ell(310, 290, 262, 262, null, 34); p.ell(310, 290, 262, 262, null, 16);
   p.stroke(ring.concat([ring[0]]), 18, "#e8c45a");
+  p.arc(310, 290, 212, 212, 200, 255, 22, "rgba(255,255,255,0.85)"); p.arc(310, 290, 212, 212, 264, 278, 22, "rgba(255,255,255,0.85)");
   g.restore();
 };

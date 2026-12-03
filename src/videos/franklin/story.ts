@@ -120,7 +120,7 @@ const pk = (x: number, z: number, r: number): Calm => [PARK[0] + x, PARK[2] + z,
 export const propPose = (id: number, f: number): PropPose => {
   const base: PropPose = { amp: 1, calm: [], oil: 0, trough: 0, wind: 0.4, shipZ: 0, t: f / FPS };
   switch (id) {
-    case 1: { const u = smooth((f - (W.flattened - 3)) / 72); return { ...base, calm: [pk(0, 2 + 8 * u, 0.2 + 25 * u)], oil: 1, wind: 0.6 }; }
+    case 1: { const u = smooth((f - (W.flattened - 3)) / 72); return { ...base, calm: u > 0 ? [pk(0, 2 + 8 * u, 0.2 + 25 * u)] : [], oil: u > 0 ? 1 : 0, wind: 0.6 }; }
     case 3: {
       const dz = shipDrift(f);
       const wake = (i: number): Calm => [SEA[0] + SHIPS[i][0], SEA[2] + SHIPS[i][2] + dz - 4.5, SEA[0] + SHIPS[i][0], SEA[2] + SHIPS[i][2] + dz - 38, 2.6 * smooth((f - 225) / 55) + 0.6];
