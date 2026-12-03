@@ -15,6 +15,7 @@ for ((a=0; a<TOTAL; a+=CH)); do
   P=$D/p_$(printf %05d $a).mp4
   for try in 1 2 3; do
     [ -s "$P" ] && break
+    [ -f out/pipeline.lock ] && touch out/pipeline.lock  # FULL AUTO heartbeat: a long render is not a dead run
     echo "[$(date +%H:%M:%S)] chunk $a-$b try $try"
     npx remotion render src/index.ts "$COMP" "$P.tmp.mp4" --codec h264 --crf 16 --scale 1.3333 --gl=angle --concurrency=50% \
       --timeout=120000 --frames=$a-$b > "$D/log_$a.txt" 2>&1 && mv "$P.tmp.mp4" "$P"
