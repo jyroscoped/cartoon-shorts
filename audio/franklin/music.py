@@ -1,11 +1,11 @@
-# Original score for "A Pocketful of Radar" (Percy Spencer and the microwave oven, 1945), composed and synthesized here:
-# our own bouncy 8-bar tune in F major (112 bpm), a gadget-shop line that hops up an octave and tumbles back, on
-# plucks, vibes and a breathy flute over soft pads. Following the picture: a low pluck pulse in the hook with a heavy
-# tuba "thud" on "pounds", a roll into the flash | the tune on plucks through the lab and the factory, a glock on the
-# invisible waves, a dead stop and a stab on "sticky", a sinking horn on "melted" | a bouncy pulse for the snacks, a
-# cymbal + glock burst on "pop" | a drum on "patents", the tune bright on "luckily", a plodding tuba for the five grown
-# men | vibes over a soft pulse under the science cards | the tune on flute in the 1967 kitchen | the tune quiet for
-# the reward, a stop on "two dollars", a wah-wah horn on "not even enough", and a dry two-note button on "bars".
+# Original score for "Can Oil Stop a Storm?" (Franklin and the oil on the pond), composed and synthesized here: our own
+# gently rocking 8-bar pond tune in D major (104 bpm), rising in thirds and settling like a ripple, on plucks, vibes
+# and a breathy flute over soft pads. Following the picture: a plucked ripple in the hook that goes still on
+# "flattened", a roll into the flash | the tune through London and out to sea, a rolling tuba under the fleet and deck,
+# vibes for the old writer | a light snare march to the windy pond, a wah-wah horn when the oil blows back, a quick
+# oompah round the pond, a swelling pad as the slick spreads and the tune broad on flute for the mirror | bright on
+# "luckily", a tiptoe tuba on "unluckily" | vibes over a soft pulse for the science cards | hushed vibes for Lord
+# Rayleigh | the tune warm and wide in the golden evening and a two-note button on "deep".
 import os
 import sys
 import importlib.util
@@ -28,7 +28,7 @@ try:
     _spec.loader.exec_module(M)
 finally:
     sys.modules["timeline"] = T
-M.Q = Q = 60 / 112          # quarter note (s); the shared oompah / snare helpers read M.Q at call time
+M.Q = Q = 60 / 104          # quarter note (s); the shared oompah / snare helpers read M.Q at call time
 M.CH.update({
     "F": dict(oom=(41, 36), pah=[53, 57, 60], hi=[57, 60, 65]),
     "Bb": dict(oom=(34, 41), pah=[53, 58, 62], hi=[58, 62, 65]),
@@ -49,21 +49,21 @@ R = M.R
 _r = M._r
 Band, oompah, snare_bar, roll, melody, cut, render, TARGET = M.Band, M.oompah, M.snare_bar, M.roll, M.melody, M.cut, M.render, M.TARGET
 
-# our theme: (bar, beat, length in quarters, midi), F major: hops up an octave and tumbles back down
+# our theme: (bar, beat, length in quarters, midi), D major: rocks upward in thirds and settles like a ripple
 THEME = [
-    (1, 0, 1, 65), (1, 1, .5, 69), (1, 1.5, .5, 72), (1, 2, 1, 77), (1, 3, 1, 76),
-    (2, 0, 1, 74), (2, 1, 1, 72), (2, 2, 2, 69),
-    (3, 0, 1, 70), (3, 1, .5, 74), (3, 1.5, .5, 77), (3, 2, 1, 79), (3, 3, 1, 77),
-    (4, 0, 1.5, 76), (4, 1.5, .5, 74), (4, 2, 2, 72),
-    (5, 0, 1, 65), (5, 1, 1, 69), (5, 2, 1, 72), (5, 3, 1, 77),
-    (6, 0, 1.5, 81), (6, 1.5, .5, 79), (6, 2, 1, 77), (6, 3, 1, 74),
-    (7, 0, 1, 72), (7, 1, .5, 76), (7, 1.5, .5, 79), (7, 2, 1, 77), (7, 3, 1, 76),
-    (8, 0, 3, 77), (8, 3, 1, 72),
+    (1, 0, 1.5, 66), (1, 1.5, .5, 69), (1, 2, 1, 74), (1, 3, 1, 73),
+    (2, 0, 1.5, 71), (2, 1.5, .5, 74), (2, 2, 2, 69),
+    (3, 0, 1.5, 67), (3, 1.5, .5, 71), (3, 2, 1, 76), (3, 3, 1, 74),
+    (4, 0, 1, 73), (4, 1, .5, 71), (4, 1.5, .5, 69), (4, 2, 2, 73),
+    (5, 0, 1.5, 66), (5, 1.5, .5, 69), (5, 2, 1, 74), (5, 3, 1, 78),
+    (6, 0, 1.5, 79), (6, 1.5, .5, 78), (6, 2, 1, 76), (6, 3, 1, 71),
+    (7, 0, 1, 74), (7, 1, 1, 71), (7, 2, 1, 73), (7, 3, .5, 76), (7, 3.5, .5, 73),
+    (8, 0, 3, 74), (8, 3, 1, 69),
 ]
 S = T.shot_t
 SECTIONS = [
-    ("hook", 0.0, T.FLASH), ("lab", T.FLASH, S(5)[1]), ("melt", S(6)[0], S(6)[1]), ("snacks", S(7)[0], S(8)[1]),
-    ("oven", S(9)[0], S(11)[1]), ("science", S(12)[0], S(14)[1]), ("kitchen", S(15)[0], S(16)[1]), ("finale", S(17)[0], T.DUR),
+    ("hook", 0.0, T.FLASH), ("sea", T.FLASH, S(5)[1]), ("pond", S(6)[0], S(8)[1]), ("mirror", S(9)[0], S(10)[1]),
+    ("unluckily", S(11)[0], S(11)[1]), ("science", S(12)[0], S(14)[1]), ("rayleigh", S(15)[0], S(16)[1]), ("finale", S(17)[0], T.DUR),
 ]
 ALL = [1, 2, 3, 4, 5, 6, 7, 8]
 
@@ -118,7 +118,8 @@ def sparkle(b, t, notes=(77, 81, 84, 89), vel=0.4, p=0.2):
         b.add("glock", I.glock(F(m), vel, _r()), t + 0.07 * k, p)
 
 
-FP = [[41, 48, 57], [38, 45, 53], [34, 41, 50], [36, 43, 52]]   # F  Dm  Bb  C (open voicings)
+FP = [[38, 45, 54], [35, 42, 50], [31, 38, 47], [33, 40, 49]]   # D  Bm  G  A (open voicings)
+RIPPLE = [62, 66, 69, 74, 69, 66]
 
 
 def build():
@@ -127,102 +128,128 @@ def build():
                        ("pluck", 0.2), ("cymbal", 0.16), ("snare", 0.12), ("stab", 0.16), ("horns", 0.2)]:
         b.track(name, send)
 
-    # ============ HOOK: low pluck pulse, a heavy tuba thud on 'pounds', glock on 'melted', roll into the flash
-    t0 = 0.1
-    ostinato(b, t0, T.FLASH - 0.7, [53, 60, 57, 60], 0.24)
-    pads(b, t0, FP[:2], (T.FLASH - t0) / 2, 0.22)
-    b.add("tuba", I.brass(F(29), 0.7, 0.5, _r(), "tuba"), fr(W["pounds"]) - 0.04, 0.0)
-    drum(b, fr(W["pounds"]) - 0.04, 41, 0.5)
-    sparkle(b, fr(W["melted"]) - 0.05, (84, 89, 93), 0.35)
-    roll(b, T.FLASH - 0.6, T.FLASH - 0.03, 0.08, 0.5)
-    b.add("cymbal", I.cymbal(0.45, _r()), T.FLASH)
-    b.cues.append((t0, "hook: low pluck pulse over F and Dm pads, a tuba thud + drum on 'pounds', glock on 'melted', roll into the flash"))
+    # ============ HOOK: a plucked ripple that goes still on 'flattened', a glock on 'teaspoon', roll into the flash
+    flat = fr(W["flattened"])
+    ostinato(b, 0.06, flat, RIPPLE, 0.34, Q / 3)
+    pads(b, 0.06, [FP[1]], flat - 0.06, 0.2)
+    drum(b, flat - 0.03, 38, 0.45)
+    pads(b, flat, [[50, 57, 66, 69]], T.FLASH - flat - 0.1, 0.3, 0.15)
+    vibes(b, before([(flat + k * Q, Q, m) for k, m in enumerate([74, 73, 69, 74, 78])], T.FLASH - 0.6), 0.3)
+    sparkle(b, fr(W["teaspoon"]) - 0.05, (86, 90, 93), 0.38)
+    roll(b, T.FLASH - 0.55, T.FLASH - 0.03, 0.06, 0.42)
+    b.add("cymbal", I.cymbal(0.4, _r()), T.FLASH)
+    b.cues.append((0.06, "hook: a plucked ripple over a Bm pad that stops on 'flattened' for a wide D pad and vibes, glock on 'teaspoon', roll into the flash"))
 
-    # ============ LAB: the tune on plucks over pads through the lab, study, magnetron and factory; stop on 'sticky'
-    t1 = T.FLASH + 0.1
-    stop = fr(W["feels"]) - 0.1
-    th = before(theme(t1, ALL) + theme(t1 + 32 * Q, ALL), stop)
-    plucks(b, th, 0.4)
-    plucks(b, [e for e in th if e[0] > S(4)[0]], 0.24, -0.2, -12)
-    ch = FP * 6
-    pads(b, t1, ch[: int((stop - t1) / (4 * Q)) + 1], 4 * Q, 0.24)
-    sparkle(b, fr(W["invisible"]) - 0.06, (84, 89, 93, 96), 0.4)
-    sparkle(b, fr(W["thousand"]) - 0.05, (81, 84, 89), 0.32)
-    cut(b, stop)
-    b.add("pad", I.pad([F(48), F(54), F(60)], fr(W["sticky"]) - fr(W["feels"]), 0.24, _r(), att=0.3), fr(W["feels"]))
-    for k in range(int((fr(W["sticky"]) - fr(W["feels"])) / (Q / 2))):
-        b.add("pluck", I.pluck(F([60, 61][k % 2]), 0.22, _r(), dur=0.25), fr(W["feels"]) + k * Q / 2, 0.2)
-    for m in [41, 53, 60, 66]:
-        b.add("stab", I.brass(F(m), 0.45, 0.55, _r(), "stab", scoop=-8), fr(W["sticky"]) - 0.04, 0.0)
-    cut(b, S(5)[1] - 0.05)
-    b.cues.append((t1, "lab: the tune on plucks (low plucks join at the factory), glock on 'invisible waves' and the tube count, a tense tick from 'feels', a brass stab on 'sticky'"))
+    # ============ SEA: the tune on plucks and flute in London, a rolling tuba out with the fleet, vibes for the old writer
+    t1 = T.FLASH + 0.08
+    th = before(theme(t1, ALL) + theme(t1 + 32 * Q, ALL), S(5)[0] - 0.1)
+    plucks(b, th, 0.42)
+    flute(b, [e for e in th if S(3)[0] - 0.1 < e[0] < S(4)[0] - 0.1], 0.42)
+    pads(b, t1, (FP * 4)[: int((S(5)[0] - t1) / (4 * Q)) + 1], 4 * Q, 0.22)
+    for k in range(int((S(5)[0] - 0.1 - S(3)[0]) / Q)):
+        b.add("tuba", I.brass(F([38, 45, 38, 33][k % 4]), 0.28, 0.4 if k % 2 == 0 else 0.3, _r(), "tuba"), S(3)[0] + k * Q, -0.1)
+    sparkle(b, fr(W["strangely"]) - 0.05, (81, 86, 90), 0.34)
+    drum(b, fr(W["overboard"]) - 0.04, 38, 0.5)
+    t1r = S(5)[0] + 0.05
+    ostinato(b, t1r, S(5)[1] - 0.15, [62, 69, 74, 76, 74, 69], 0.24, Q / 2)
+    vibes(b, before(theme(t1r, [3, 4]), S(5)[1] - 0.2), 0.3)
+    pads(b, t1r, [FP[2], FP[3]], (S(5)[1] - t1r) / 2, 0.22)
+    sparkle(b, fr(W["bottom"]) - 0.05, (86, 90, 93, 98), 0.38)
+    cut(b, S(5)[1] - 0.04)
+    b.cues.append((t1, "sea: the tune on plucks over pads, flute and a rolling tuba from the fleet, glock on 'strangely', a drum on 'overboard', vibes and harp-like plucks for the old writer"))
 
-    # ============ MELT: a sinking horn on 'melted'
-    t2 = S(6)[0] + 0.03
-    b.add("pad", I.pad([F(38), F(45), F(53)], S(6)[1] - t2, 0.2, _r(), att=0.2), t2)
-    b.add("horns", I.brass(F(57), 0.9, 0.42, _r(), "soft", scoop=-6, fall=3.0), fr(W["melted2"]) - 0.04, 0.1)
-    cut(b, S(6)[1] - 0.04)
-    b.cues.append((t2, "melt: an Dm pad and a sinking horn on 'melted'"))
+    # ============ POND: a light snare march, a tense tick as he pours, wah-wah when it blows back, quick oompah round
+    t2 = S(6)[0] + 0.04
+    pour = fr(W["pours"]) - 0.1
+    for k in range(int((pour - t2) / (4 * Q)) + 1):
+        if t2 + k * 4 * Q < pour - 0.5:
+            snare_bar(b, t2 + k * 4 * Q, "light", 0.22)
+    cut(b, pour)
+    th = before(theme(t2, [1, 2, 5, 6]), pour)
+    plucks(b, th, 0.42); flute(b, [e for e in th if e[0] > fr(W["franklin2"]) - 0.2], 0.45)
+    pads(b, t2, [FP[0], FP[1], FP[2], FP[3]], (pour - t2) / 4, 0.2)
+    for k in range(int((fr(W["back"]) - 0.15 - pour) / (Q / 2))):
+        b.add("pluck", I.pluck(F([62, 63][k % 2]), 0.2 + 0.015 * k, _r(), dur=0.25), pour + k * Q / 2, 0.2)
+    for k, mm in enumerate([62, 61, 60, 57]):
+        b.add("horns", I.brass(F(mm), 0.22 if k < 3 else 0.6, 0.4, _r(), "soft", scoop=-4, fall=2.0 if k == 3 else 0.0), fr(W["back"]) + 0.04 + k * 0.22, 0.1)
+    t2w = S(8)[0] + 0.03
+    for k in range(int((S(8)[1] - 0.12 - t2w) / Q)):
+        b.add("tuba", I.brass(F([38, 45, 33, 45][k % 4]), 0.2, 0.42, _r(), "tuba"), t2w + k * Q, -0.1)
+        b.add("pluck", I.pluck(F([66, 69, 67, 69][k % 4]), 0.3, _r(), dur=0.3), t2w + (k + 0.5) * Q, 0.2)
+    flute(b, before(theme(t2w, [7]), S(8)[1] - 0.15), 0.4)
+    cut(b, S(8)[1] - 0.04)
+    b.cues.append((t2, "pond: a light snare march with the tune on plucks + flute, a rising tick as he pours, a wah-wah horn when it blows back, a quick oompah round to the far side"))
 
-    # ============ SNACKS + POPCORN: a bouncy pulse, the tune on flute, a cymbal + glock burst on 'pop'
-    t3 = S(7)[0] + 0.05
-    ostinato(b, t3, S(8)[1] - 0.1, [65, 72, 69, 72, 70, 74, 72, 74], 0.26)
-    pads(b, t3, [FP[0], FP[2], FP[3], FP[0], FP[2], FP[3]], 4 * Q, 0.22)
-    flute(b, before(theme(fr(W["gets"]) - 0.05, [5, 6, 7, 8]), fr(W["pop"]) - 0.15), 0.5)
-    roll(b, fr(W["pop"]) - 0.5, fr(W["pop"]) - 0.04, 0.07, 0.45)
-    b.add("cymbal", I.cymbal(0.45, _r()), fr(W["pop"]) - 0.03)
-    sparkle(b, fr(W["pop"]) - 0.03, (77, 81, 84, 89, 93, 96), 0.45)
-    drum(b, fr(W["pop"]) - 0.04, 41, 0.55)
-    b.cues.append((t3, "snacks: a bouncy pluck pulse, the tune on flute from 'gets', a roll, cymbal, drum and glock burst on 'pop'"))
+    # ============ MIRROR: hold on one teaspoon, a swelling pad and glock run as it spreads, the tune broad on flute
+    t3 = S(9)[0] + 0.04
+    pads(b, t3, [FP[2]], fr(W["it"]) - t3, 0.2, 0.3)
+    sparkle(b, fr(W["teaspoon2"]) - 0.05, (86, 90), 0.35)
+    ti = fr(W["it"])
+    pads(b, ti, [[50, 57, 62, 66]], fr(W["half"]) - ti, 0.34, 1.0)
+    for k in range(int((fr(W["half"]) - ti) / (Q / 2))):
+        b.add("glock", I.glock(F([74, 78, 81, 86][k % 4] + (12 if k > 7 else 0)), 0.14 + 0.012 * k, _r()), ti + k * Q / 2, 0.25 * np.sin(k))
+    th = before(theme(fr(W["half"]) - 0.05, ALL), S(10)[0] - 0.1)
+    flute(b, th, 0.56); vibes(b, th, 0.18, -0.2, 12)
+    pads(b, fr(W["half"]), [FP[0], FP[2]], (S(10)[0] - fr(W["half"])) / 2, 0.3)
+    b.add("cymbal", I.cymbal(0.32, _r()), fr(W["mirror"]) - 0.04)
+    t3b = S(10)[0] + 0.03
+    th = before(theme(t3b, [7, 8]), S(10)[1] - 0.1)
+    plucks(b, th, 0.46); flute(b, th, 0.52)
+    drum(b, fr(W["luckily"]) - 0.04, 38, 0.45)
+    cut(b, S(10)[1] - 0.04)
+    b.cues.append((t3, "mirror: a G pad and glock on 'teaspoon', a swelling D pad with a rising glock run as it spreads, the tune broad on flute, cymbal on 'mirror', bright plucks for 'luckily'"))
 
-    # ============ OVEN: drum on 'patents', the tune bright on 'luckily', a plodding tuba for the five men, sinking horn on 'cool'
-    t4 = S(9)[0] + 0.05
-    pads(b, t4, [FP[0], FP[3]], (S(9)[1] - t4) / 2, 0.22)
-    drum(b, fr(W["patents"]) - 0.04, 41, 0.6)
-    sparkle(b, fr(W["patents"]) - 0.02, (81, 84, 89), 0.38)
-    t4b = S(10)[0] + 0.04
-    th = before(theme(t4b, [5, 6, 7, 8]), S(10)[1] - 0.1)
-    plucks(b, th, 0.44); flute(b, th, 0.55)
-    cut(b, fr(W["unluckily"]) - 0.08)
-    t4c = fr(W["unluckily"])
-    for k in range(int((S(11)[1] - 0.1 - t4c) / Q)):
-        b.add("tuba", I.brass(F([29, 29, 36, 29][k % 4]), 0.3, 0.4, _r(), "tuba"), t4c + k * Q, -0.1)
-    b.add("pad", I.pad([F(38), F(45), F(53)], S(11)[1] - t4c, 0.2, _r(), att=0.4), t4c)
-    b.add("horns", I.brass(F(53), 0.9, 0.4, _r(), "soft", scoop=-6, fall=3.0), fr(W["cool"]) - 0.04, 0.1)
-    cut(b, S(11)[1] - 0.05)
-    b.cues.append((t4, "oven: a drum + glock on 'patents', the tune bright on plucks + flute for 'luckily', a plodding tuba under 'unluckily', a sinking horn on 'cool'"))
+    # ============ UNLUCKILY: a tiptoe tuba and pizzicato, a stab on 'nearby', a glock on 'hollow'
+    t4 = S(11)[0] + 0.05
+    for k in range(int((S(11)[1] - 0.12 - t4) / Q)):
+        b.add("tuba", I.brass(F([38, 38, 45, 44][k % 4]), 0.2, 0.38, _r(), "tuba"), t4 + k * Q, -0.1)
+        b.add("pluck", I.pluck(F([62, 65, 69, 68][k % 4]), 0.28, _r(), dur=0.22), t4 + (k + 0.5) * Q, 0.2)
+    for mm in [50, 57, 62, 65]:
+        b.add("stab", I.brass(F(mm), 0.35, 0.42, _r(), "stab", scoop=-8), fr(W["nearby"]) - 0.04, 0.0)
+    sparkle(b, fr(W["hollow"]) - 0.05, (84, 88, 91), 0.36)
+    flute(b, before(theme(fr(W["ready"]) - 0.05, [4]), S(11)[1] - 0.15), 0.45)
+    cut(b, S(11)[1] - 0.04)
+    b.cues.append((t4, "unluckily: a tiptoe tuba and pizzicato in D minor, a brass stab on 'nearby', glock on 'hollow', a sly flute phrase at the puddle"))
 
-    # ============ SCIENCE: vibes over a soft pulse and pads, glock on 'heat'
+    # ============ SCIENCE: vibes over a soft pulse and pads, glock on 'film', a drum on 'off'
     t5 = S(12)[0] + 0.12
-    vibes(b, before(theme(t5, ALL, stretch=1.1) + theme(t5 + 32 * Q * 1.1, [1, 2, 3, 4], stretch=1.1), S(14)[1] - 0.2), 0.24)
-    ostinato(b, t5, S(14)[1] - 0.2, [65, 69, 72, 69], 0.2, Q)
-    pads(b, t5, FP * 3, 4 * Q * 1.1, 0.24)
-    sparkle(b, fr(W["heat"]) - 0.05, (84, 89, 93), 0.38)
+    vibes(b, before(theme(t5, ALL, stretch=1.1), S(14)[1] - 0.2), 0.25)
+    ostinato(b, t5, S(14)[1] - 0.2, [62, 66, 69, 66], 0.2, Q)
+    pads(b, t5, (FP * 3)[: int((S(14)[1] - t5) / (4 * Q * 1.1)) + 1], 4 * Q * 1.1, 0.24)
+    sparkle(b, fr(W["spreads3"]) - 0.05, (86, 90, 93), 0.34)
+    drum(b, fr(W["off"]) - 0.03, 33, 0.45)
     cut(b, S(14)[1] - 0.05)
-    b.cues.append((t5, "science: the tune on vibes over a soft pluck pulse and pads for the cards, glock on 'heat'"))
+    b.cues.append((t5, "science: the tune on vibes over a soft pluck pulse and pads, glock as the film spreads, a drum on 'off'"))
 
-    # ============ KITCHEN: the tune on flute + plucks, glock on 'kitchen counter'
-    t6 = S(15)[0] + 0.08
-    th = before(theme(t6, ALL), S(16)[1] - 0.1)
-    plucks(b, th, 0.38); flute(b, th, 0.55)
-    pads(b, t6, FP * 2, 4 * Q, 0.24)
-    sparkle(b, fr(W["kitchen"]) - 0.05, (84, 89, 93), 0.35)
-    cut(b, S(16)[1] - 0.05)
-    b.cues.append((t6, "kitchen: the tune on plucks + flute over pads, glock on 'kitchen counter'"))
+    # ============ RAYLEIGH: hushed vibes in the lamp-lit room, a glock on 'molecule'
+    t6 = S(15)[0] + 0.1
+    vibes(b, before(theme(t6, [1, 2, 3, 4], stretch=1.2), S(16)[0] - 0.1), 0.24)
+    pads(b, t6, FP, (S(16)[0] - t6) / 4, 0.24)
+    sparkle(b, fr(W["measured"]) + 0.25, (90, 93), 0.3)
+    t6b = S(16)[0] + 0.05
+    ostinato(b, t6b, S(16)[1] - 0.1, [74, 78, 81, 78], 0.2, Q / 2)
+    pads(b, t6b, [FP[2], FP[3]], (S(16)[1] - t6b) / 2, 0.26)
+    sparkle(b, fr(W["molecule"]) - 0.05, (86, 90, 93, 98), 0.4)
+    cut(b, S(16)[1] - 0.04)
+    b.cues.append((t6, "rayleigh: hushed vibes over pads in the lamp-lit room, a high plucked pulse and glock for the single molecule layer"))
 
-    # ============ FINALE: the tune quiet on vibes, stop on 'two dollars', wah-wah horn, a dry two-note button on 'bars'
+    # ============ FINALE: the tune warm and wide, a breath before 'one molecule deep', a two-note button on 'deep'
     t7 = S(17)[0] + 0.1
-    vibes(b, before(theme(t7, ALL), fr(W["two2"]) - 0.1), 0.24)
-    pads(b, t7, FP, (fr(W["two2"]) - t7) / 4, 0.22)
-    cut(b, fr(W["two2"]) - 0.08)
-    b.add("pluck", I.pluck(F(72), 0.38, _r(), dur=0.5), fr(W["dollars"]) - 0.04, 0.1)
-    b.add("pluck", I.pluck(F(65), 0.38, _r(), dur=0.8), fr(W["dollars"]) + Q - 0.04, 0.1)
-    for k, m in enumerate([57, 56, 55, 54]):
-        b.add("horns", I.brass(F(m), 0.38 if k < 3 else 0.9, 0.38, _r(), "soft", scoop=-4, fall=2.0 if k == 3 else 0.0), fr(W["not"]) - 0.04 + k * 0.38, 0.1)
-    b.add("pluck", I.pluck(F(60), 0.45, _r(), dur=0.3), fr(W["bars"]) - 0.25, 0.0)
-    b.add("pluck", I.pluck(F(53), 0.5, _r(), dur=0.5), fr(W["bars"]) + 0.08, 0.0)
-    drum(b, fr(W["bars"]) + 0.08, 41, 0.35)
-    b.cues.append((t7, "finale: the tune quiet on vibes for the reward, a stop + two plucks on 'dollars', a wah-wah horn on 'not even enough', a dry two-note button on 'bars'"))
+    stop = fr(W["with2"]) - 0.1
+    th = before(theme(t7, ALL), stop)
+    flute(b, th, 0.5); plucks(b, th, 0.34, -0.15, -12)
+    pads(b, t7, [FP[0], FP[2]], (stop - t7) / 2, 0.3)
+    cut(b, stop)
+    pads(b, stop + 0.1, [[43, 50, 59, 62]], fr(W["deep"]) - stop - 0.25, 0.24, 0.3)
+    for k, mm in enumerate([67, 69, 71, 73]):
+        b.add("pluck", I.pluck(F(mm), 0.3, _r(), dur=0.5), fr(W["with2"]) - 0.02 + k * 0.28, 0.1)
+    d = fr(W["deep"])
+    b.add("pluck", I.pluck(F(69), 0.42, _r(), dur=0.3), d - 0.22, 0.0)
+    b.add("pluck", I.pluck(F(74), 0.55, _r(), dur=0.9), d + 0.02, 0.0)
+    b.add("pad", I.pad([F(38), F(50), F(57), F(66)], max(0.5, T.DUR - d - 0.05), 0.34, _r(), att=0.05), d + 0.02)
+    drum(b, d + 0.02, 38, 0.4)
+    sparkle(b, d + 0.06, (86, 93, 98), 0.34)
+    b.cues.append((t7, "finale: the tune warm on flute with low plucks over wide pads, a breath and a climbing pluck line, a two-note button with pad, drum and glock on 'deep'"))
     end = np.ones(N)
     a = ns(T.DUR - 0.2)
     end[a:] = np.linspace(1, 0, N - a) ** 1.5

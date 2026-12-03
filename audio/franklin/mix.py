@@ -1,6 +1,6 @@
-# Final mix of "A Pocketful of Radar" (microwave): the voice (gain only) + original F-major pluck, vibes and flute score (ducked under speech,
-# per-section level automation relative to the voice) + synthesized SFX stem. Master gain to -15 LUFS integrated,
-# own 4x-oversampled look-ahead limiter for <= -1 dBTP, exactly T.DUR s / 48 kHz / stereo / 24-bit.
+# Final mix of "Can Oil Stop a Storm?" (franklin): the voice (gain only) + original D-major pluck, vibes and flute score
+# (ducked under speech, per-section level automation relative to the voice) + synthesized SFX stem. Master gain to -15
+# LUFS integrated, own 4x-oversampled look-ahead limiter for <= -1 dBTP, exactly T.DUR s / 48 kHz / stereo / 24-bit.
 # Writes mix.wav + stem_voice/music/sfx.wav (at mix gain, pre-limiter), cues.md (every SFX event, music map,
 # loudness report). Rendered stems are cached in out/<name>/audio_cache/ so a crash never costs a full re-render.
 import os
@@ -27,14 +27,14 @@ DUCK_DB = -3.0                   # music dip while the voice speaks (key = words
 
 # music level per section, LU relative to the voice in that section (after ducking); "+3 dB music" standard
 # (user standard: bed -10; the science cards sit softer so the explanations stay clear)
-MUSIC_TARGET = {"hook": -11.0, "lab": -10.5, "melt": -10.0, "snacks": -10.0, "oven": -10.5, "science": -12.0, "kitchen": -10.5,
-                "finale": -10.0}
+MUSIC_TARGET = {"hook": -10.5, "sea": -10.5, "pond": -10.0, "mirror": -9.5, "unluckily": -10.5, "science": -12.0,
+                "rayleigh": -11.5, "finale": -10.0}
 DIPS = []
 _s = lambda i: T.shot_t(i)
-REPORT = [("hook (1)", 0.0, _s(1)[1]), ("factory+study (2-3)", _s(2)[0], _s(3)[1]), ("magnetron (4)", *_s(4)), ("pocket (5)", *_s(5)),
-          ("melted+snacks (6-7)", _s(6)[0], _s(7)[1]), ("popcorn (8)", *_s(8)), ("patent+luckily (9-10)", _s(9)[0], _s(10)[1]),
-          ("unluckily (11)", *_s(11)), ("cards (12-14)", _s(12)[0], _s(14)[1]), ("kitchen (15-16)", _s(15)[0], _s(16)[1]),
-          ("paid (17)", *_s(17)), ("dollars (18)", *_s(18))]
+REPORT = [("hook (1)", 0.0, _s(1)[1]), ("london (2)", *_s(2)), ("fleet+deck (3-4)", _s(3)[0], _s(4)[1]), ("old writer (5)", *_s(5)),
+          ("march+pour (6-7)", _s(6)[0], _s(7)[1]), ("walk (8)", *_s(8)), ("spread (9)", *_s(9)), ("luckily (10)", *_s(10)),
+          ("unluckily (11)", *_s(11)), ("cards (12-14)", _s(12)[0], _s(14)[1]), ("rayleigh (15-16)", _s(15)[0], _s(16)[1]),
+          ("finale (17)", *_s(17))]
 
 
 def log(*a):
@@ -316,7 +316,7 @@ def write_cues(C, b, st_, rows, eb, v_ref, G):
         f = lambda x: "-" if x <= -98 else f"{x:.1f}"
         w(f"| {r[0]} | {r[1]:.2f}-{r[2]:.2f} | {f(r[3])} | {f(r[4])} | {f(r[5])} | {f(r[6])} | {r[7]:.1f} | {r[9]:.1f} | {r[8]:.1f} |")
     w("")
-    w("## Music map (original prairie fair-band tune, G major, 128 bpm)")
+    w("## Music map (original pond tune, D major, 104 bpm)")
     w("Music target per section, LU under the voice (after a -3 dB speech duck keyed from words.json): " +
       ", ".join(f"{k} {v:+.1f}" for k, v in MUSIC_TARGET.items()) + ". Applied section gains (dB): " +
       ", ".join(f"{k} {v:+.1f}" for k, v in st_["sec_gains"].items()) + ".")
