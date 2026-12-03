@@ -59,3 +59,4 @@ rules...), record the commit here, and set the status to `implemented`.
 | date | mature shorts | summary |
 |---|---|---|
 | 2026-12-03 | 0 of 5 | Baseline only. All five went public about 10 minutes before the review (2026-12-02 21:38-21:45 PST). See `reviews/2026-12-03.md`. |
+| 2026-12-03 (16:44 UTC) | 0 of 8 | Batch 2 public since 08:07 PST. bigben 1,236 / gimli 675 / whale 200 views, all ~60 % stayed; balloon, pisa and batch 2 barely shown. Nothing new on the ladder. See `reviews/2026-12-03b.md`. |

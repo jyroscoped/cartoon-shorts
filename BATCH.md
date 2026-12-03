@@ -1,50 +1,41 @@
-# Batch of 3 shorts (BATCH PLAN, MODE two-stops, 2026-12-02)
+# Batch of 3 shorts (BATCH PLAN, MODE two-stops, 2026-12-03)
 
 ## Phase 0: this machine
 Unchanged since `batches/2026-12-01.md` (Ryzen 5 4500U, 16 GB, integrated GPU, about 0.8 s/frame at 1440x2560).
 `REMOTION_TMP=C:/Users/danie/remotion-tmp`, `REMOTION_GL=angle`. Kit at `~/kit` (commit e3b817b).
 
 ## Phase R
-`analytics/reviews/2026-12-03.md`: 0 of 5 shorts mature (published 2026-12-02 21:38-21:45 PST). No patterns, so no
-rule changes. This batch varies hook type, title style and ending type (see the review note).
+`analytics/reviews/2026-12-03b.md`: all 8 pipeline shorts are public, 0 of 8 mature. bigben 1,236 views, gimli 675,
+whale 200 (all about 60 % stayed); balloon, pisa and batch 2 barely shown yet. No patterns, so no rule changes. This
+batch keeps varying hook type, title style and ending type.
 
 ## Phase 1: topics (suggest 6, pick 3)
 Scores out of 10: visual / analogy / jokes / kit fit / freshness.
 
 | Topic | Physics | Era, place | Vis | Ana | Jok | Kit | Fre | Avg | Picked |
 |---|---|---|---|---|---|---|---|---|---|
-| Zhang Heng's dragon seismoscope feels a quake nobody felt ([Wikipedia](https://en.wikipedia.org/wiki/Zhang_Heng)) | inertia (pendulum) | 132, China | 9 | 9 | 7 | 7 | 9 | 8.2 | yes |
-| Carrington Event: telegraphs run on the aurora ([Wikipedia](https://en.wikipedia.org/wiki/Carrington_Event)) | induced current | 1859, England/USA | 9 | 7 | 8 | 8 | 8 | 8.0 | yes |
-| Percy Spencer's melted candy bar -> microwave oven ([APS](https://www.aps.org/apsnews/2015/10/first-patent-for-microwave)) | dielectric heating | 1945, USA | 9 | 8 | 9 | 6 | 7 | 7.8 | yes: best jokes of the 7.8s |
-| Shinkansen nose copied from a kingfisher ([Trellis](https://trellis.net/article/how-one-engineers-birdwatching-made-japans-bullet-train-better)) | tunnel pressure wave | 1990s, Japan | 9 | 9 | 6 | 7 | 8 | 7.8 | no: savings figures conflict (10/13/15 %), fewer jokes |
-| Archimedes and the gold crown ([NYU](https://math.nyu.edu/Archimedes/Crown/CrownIntro.html)) | displacement, density | c. 250 BC, Sicily | 8 | 9 | 8 | 8 | 4 | 7.4 | no: very well known, and possibly a legend |
-| Velcro from burrs on a dog ([WIPO](https://www.wipo.int/web/ip-advantage/w/stories/the-velcro-ip-story)) | hook friction | 1941, Switzerland | 7 | 8 | 6 | 8 | 6 | 7.0 | no: dates conflict (1941/1948), weak escalation |
+| Franklin calms a pond with a teaspoon of oil ([Founders Online](https://founders.archives.gov/documents/Franklin/01-20-02-0250)) | surface film, wind grip | 1770s, England | 8 | 8 | 8 | 9 | 8 | 8.2 | yes |
+| Joule takes a thermometer on honeymoon to the waterfalls ([APS](https://www.aps.org/apsnews/2015/06/joule-mechanical-equivalent-heat)) | motion into heat | 1847, Alps (France) | 8 | 8 | 9 | 8 | 8 | 8.2 | yes |
+| Egyptian water-pourer on the sledge was not a priest ([Univ. of Amsterdam](https://iop.uva.nl/content/news/2014/00/prl-egyptian-pyramids.html)) | sliding friction on wet sand | c. 1900 BC, Egypt | 9 | 9 | 7 | 7 | 8 | 8.0 | yes |
+| Eratosthenes measures the Earth with a shadow ([Wikipedia](https://en.wikipedia.org/wiki/Eratosthenes)) | sun angles, geometry | c. 240 BC, Egypt | 9 | 8 | 6 | 7 | 6 | 7.2 | no: Egypt again, well known, accuracy disputed |
+| Huygens' two clocks fall in step ([Wikipedia](https://en.wikipedia.org/wiki/Christiaan_Huygens)) | coupled oscillation | 1665, Netherlands | 7 | 7 | 7 | 6 | 8 | 7.0 | no: too close to the bridge (resonance) |
+| Mpemba's ice cream freezes faster hot ([Wikipedia](https://en.wikipedia.org/wiki/Mpemba_effect)) | freezing of hot water | 1963, Tanzania | 7 | 5 | 8 | 6 | 8 | 6.8 | no: the physics is still disputed, no clean analogy |
 
-The three picked differ in era (132, 1859, 1945), place (China, England/USA, USA) and mechanism (inertia, induction,
-microwave heating), and repeat none of bridge, vasa, balloon, bigben, whale, pisa or gimli.
+The three picked differ in era (c. 1900 BC, 1770s, 1847), place (Egypt, England, the Alps) and mechanism (wet-sand
+friction, surface film, mechanical heat), and repeat no topic or mechanism in `shorts/` or `batches/`.
 
-## Phase 2: scripts (approved; each in `shorts/<name>/SCRIPT.md` with sourced facts)
+## Phase 2: scripts (each in `shorts/<name>/SCRIPT.md` with sourced facts)
 | Short | Title | Hook type | Title style | Ending | Words | Est. at 3.7 w/s |
 |---|---|---|---|---|---|---|
-| dragons | The Dragon That Felt It First | question | character | absurd-fact | 253 | 68.4 s |
-| aurora | Powered by the Sky | surprising-claim | statement | number-fact | 253 | 68.4 s |
-| microwave | A Pocketful of Radar | number | pun | callback-twist | 254 | 68.6 s |
+| franklin | Can Oil Stop a Storm? | surprising-claim | question | number-fact | 252 | 68.1 s |
+| honeymoon | A Thermometer for Two | year-opener | pun | absurd-fact | 245 | 66.2 s |
+| sledge | The Water Boy Was Right | famous-thing-flaw | character | callback-twist | 251 | 67.8 s |
 
-Status: approved by the user on 2026-12-02 (two-stops). Ready for BATCH BUILD.
+Status: waiting for approval (two-stops).
 
 ## Queue
 | # | name | title | composition | branch | status |
 |---|---|---|---|---|---|
-| 1 | dragons | The Dragon That Felt It First | DragonsShort | short/dragons | done |
-| 2 | aurora | Powered by the Sky | AuroraShort | short/aurora | done |
-| 3 | microwave | A Pocketful of Radar | MicrowaveShort | short/microwave | done |
-
-## Summary (FULL AUTO run, 2026-12-03)
-| short | title | length | words/s | loudness / true peak | verifier overall R1 -> R2 | QA | video (private) | branch |
-|---|---|---|---|---|---|---|---|---|
-| dragons | The Dragon That Felt It First | 66.0 s | 3.92 | -15.0 LUFS / -1.4 dBTP | 5.3 -> 5.5 | clean: 0 black, 0 unplanned white, 0 frozen, 18 pops all planned | https://youtube.com/shorts/VqzqJMdqi1Y | short/dragons |
-| aurora | Powered by the Sky | 68.0 s | 3.74 | -15.0 LUFS / -1.4 dBTP | 5.1 -> 6.1 | clean: 0 black, 0 unplanned white, 0 frozen, 27 pops all planned | https://youtube.com/shorts/5tATDdEpYe4 | short/aurora |
-| microwave | A Pocketful of Radar | 64.0 s | 3.97 | -15.0 LUFS / -1.4 dBTP | 5.7 -> 5.9 | clean: 0 black, 0 unplanned white, 0 frozen, 28 pops all planned | https://youtube.com/shorts/Tyi1ITtuRM4 | short/microwave |
-
-Verifier overall = mean of the area scores per round (see each `shorts/<name>/RESULT.md`). Weakest area in all three: lighting (5).
-
+| 1 | franklin | Can Oil Stop a Storm? | FranklinShort | short/franklin | todo |
+| 2 | honeymoon | A Thermometer for Two | HoneymoonShort | short/honeymoon | todo |
+| 3 | sledge | The Water Boy Was Right | SledgeShort | short/sledge | todo |

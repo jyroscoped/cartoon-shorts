@@ -4,3 +4,11 @@ review_utc,name,video_id,visibility,published_local,age_h,views,stayed_pct,swipe
 2026-12-03T05:52Z,whale,cwRhTVjAJnA,public,2026-12-02 21:44 -08:00,0.1,2,33.3,66.7,2,0,0,0.0,100,,,first hour; 3 viewers
 2026-12-03T05:52Z,balloon,xRzUv8Q72HA,public,2026-12-02 21:45 -08:00,0.1,0,,,0,0,0,0.0,,,,first hour; not shown yet
 2026-12-03T05:52Z,pisa,bBMfRfOtFe8,public,2026-12-02 21:45 -08:00,0.1,0,,,0,0,0,0.0,,,,first hour; not shown yet
+2026-12-03T16:44Z,bigben,G3BcqwVfzxw,public,2026-12-02 21:40 -08:00,11.1,1236,62.0,38.0,34,0,1,8.6,,,,
+2026-12-03T16:44Z,gimli,fSqfkH5KwgE,public,2026-12-02 21:38 -08:00,11.1,675,62.1,37.9,16,0,0,3.4,,,,Studio list shows 465
+2026-12-03T16:44Z,whale,cwRhTVjAJnA,public,2026-12-02 21:44 -08:00,11.0,200,59.8,40.2,7,0,1,1.2,,,,Studio list shows 166
+2026-12-03T16:44Z,pisa,bBMfRfOtFe8,public,2026-12-02 21:45 -08:00,11.0,5,100.0,0.0,0,0,0,0.0,,,,few viewers
+2026-12-03T16:44Z,balloon,xRzUv8Q72HA,public,2026-12-02 21:45 -08:00,11.0,3,33.3,66.7,0,0,0,0.0,,,,3 viewers
+2026-12-03T16:44Z,dragons,VqzqJMdqi1Y,public,2026-12-03 08:07 -08:00,0.6,1,0.0,100.0,0,0,0,0.0,,,,first hour; publish time from aurora/microwave charts
+2026-12-03T16:44Z,aurora,5tATDdEpYe4,public,2026-12-03 08:07 -08:00,0.6,0,,,0,0,0,0.0,,,,first hour; not shown yet
+2026-12-03T16:44Z,microwave,Tyi1ITtuRM4,public,2026-12-03 08:07 -08:00,0.6,1,0.0,100.0,0,0,0,0.0,,,,first hour; 1 view from channel page
