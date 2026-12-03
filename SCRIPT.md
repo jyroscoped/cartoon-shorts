@@ -1,59 +1,49 @@
-# "The Warship That Stood Up" - script v2 (2026-12-02)
+# "The Dragon That Felt It First" - script v1 (2026-12-02)
 Format: vertical cartoon 3D short, 55-70 s at ~3.7 words/s, one steady narrator, no captions, English only.
-Story, characters and wording are our own.
+Story, characters and wording are our own. Composition `DragonsShort`, folder `src/videos/dragons/`.
 
 ## Facts (with sources)
 | # | Fact | Source |
 |---|---|---|
-| 1 | Vasa, Swedish warship built 1626-1628 for King Gustav II Adolf, carried 64 cannons on two gun decks. | [Vasa (ship), Wikipedia](https://www.wikipedia.org/wiki/Vasa_(ship)); [Britannica](https://www.britannica.com/topic/Vasa-warship) |
-| 2 | Too much weight high in the hull and too little ballast (about 120 t) made her top-heavy. | [Wikipedia](https://www.wikipedia.org/wiki/Vasa_(ship)); [Vasa Museum: disaster](https://www.vasamuseet.se/en/vasa-history/disaster) |
-| 3 | Before sailing, a stability test at the quay: 30 men ran from side to side; after about 3 runs she rolled so much it was stopped for fear she would capsize. The voyage went ahead anyway. | [Wikipedia](https://www.wikipedia.org/wiki/Vasa_(ship)); [Discover Magazine](https://www.discovermagazine.com/the-vasa-warship-sank-after-only-25-minutes-of-sailing-taking-30-lives-with-47131) |
-| 4 | 10 August 1628: crowds watched her leave; she fired a salute. A first gust heeled her and she righted; a stronger gust off Tegelviken pushed her over, water poured in through the open gunports and she sank after about 1,300 m, in about 32 m of water. About 30 people died. | [Vasa Museum: disaster](https://www.vasamuseet.se/en/vasa-history/disaster); [Wikipedia](https://www.wikipedia.org/wiki/Vasa_(ship)) |
-| 5 | The king was away at war (in Prussia) and was not on board; the builders said the king had approved the main dimensions. | [Vasa Museum: inquest](https://www.vasamuseet.se/en/vasa-history/inquest); [Library of Congress blog](https://blogs.loc.gov/law/2024/08/visiting-the-vasa-pic-of-the-week/) |
-| 6 | At the inquiry, shipbuilder Arendt de Groote's answer to why she sank was "Only God knows". Nobody was officially blamed or punished, and all those questioned were later promoted. | [Vasa Museum: inquest](https://www.vasamuseet.se/en/vasa-history/inquest) |
-| 7 | Cold, brackish Baltic water has no shipworm, so the hull survived (about 95-98 % original). Raised in 1961 (333 years later). | [Wikipedia](https://www.wikipedia.org/wiki/Vasa_(ship)); [Vasa Museum timeline](https://www.vasamuseet.se/en/explore/vasa-history/timeline) |
-| 8 | The Vasa Museum gets well over a million visitors a year (figures quoted 0.85-1.5 M depending on year; 45 M+ since 1961). | [Vasa Museum timeline](https://www.vasamuseet.se/en/explore/vasa-history/timeline); [USNI museum report](https://www.usni.org/magazines/naval-history-magazine/2010/april/museum-report) |
+| 1 | Zhang Heng, chief astronomer/astrologer at the Eastern Han court, presented his seismoscope to the court in 132 AD. | [Zhang Heng, Wikipedia](https://en.wikipedia.org/wiki/Zhang_Heng); [Britannica](https://www.britannica.com/biography/Zhang-Heng) |
+| 2 | It was a large bronze urn-shaped vessel with eight dragon heads around the top, each holding a bronze ball; below each dragon sat a toad (frog) with an open mouth. A quake made one ball drop into a toad's mouth with a sound, showing the direction. | [Britannica](https://www.britannica.com/biography/Zhang-Heng); [Science Museum Group](https://collection.sciencemuseumgroup.org.uk/objects/co54055/model-of-the-zhang-heng-seismoscope-); [Engadget](https://www.engadget.com/2018-09-28-backlog-zhang-heng-seismoscope.html) |
+| 3 | Years later (usually dated 138), a ball dropped although no tremor was felt in the capital; his political enemies relished the failure until a messenger arrived days later reporting an earthquake far to the west (Longxi / Gansu). | [Zhang Heng, Wikipedia](https://en.wikipedia.org/wiki/Zhang_Heng); [EBSCO Research Starters](https://ebsco.com/research-starters/biography/zhang-heng); [Engadget](https://www.engadget.com/2018-09-28-backlog-zhang-heng-seismoscope.html) |
+| 4 | It is generally believed a pendulum (an inertial mass) inside drove the levers; the original is lost and the inner workings are reconstructed. | [Engadget](https://www.engadget.com/2018-09-28-backlog-zhang-heng-seismoscope.html); [EBSCO Research Starters](https://ebsco.com/research-starters/biography/zhang-heng) |
+| 5 | In 2005 researchers of the Chinese Academy of Sciences built a working reproduction that behaved as the historical texts describe. | [SCMP](https://www.scmp.com/news/china/science/article/3318318/chinese-scientists-seek-recreate-lost-wonder-antiquity-zhang-hengs-quake-sensor); [EBSCO Research Starters](https://ebsco.com/research-starters/biography/zhang-heng) |
 
-Kept out on purpose (sources conflict): exact ballast tonnage, who ran the test, the shipbuilder Hybertsson's death year, death toll beyond "about 30".
-Tone rule: the jokes land on the king, the builders and the inquiry, never on the people who drowned (deaths are not mentioned as a gag).
+Kept out on purpose (sources conflict): the exact year and month of the detection (138 is usual, but not in every source), the distance (400 km, 400 miles or 1,000 km), the urn's size, the exact inner mechanism.
+Tone rule: the far-away quake is reported, never shown; no victims. The joke lands on the smug rivals.
 
 ## Beats
 | Beat | Lines |
 |---|---|
-| Hook | 1 |
+| Hook (question) | 1 |
 | Setting | 2-3 |
-| Action (escalation x4) | 4-9 |
-| Snap | 10 |
-| Deadpan double line | 11-12 |
-| Explanation (canoe analogy) | 13-15 |
+| Escalation | 4-8 |
+| Snap | 9 |
+| Deadpan double line | 10-11 |
+| Explanation (standing-on-a-bus analogy) | 12-15 |
 | Consequence | 16-17 |
-| Callback twist | 18-19 |
+| Twist ending (absurd fact) | 18 |
 
 ## Script
-1. Sweden built the most powerful warship in the world, and it sank before it left the harbour.
-2. It's 1628, and the king wants a ship that scares every navy in Europe.
-3. So the builders stack sixty-four cannons on two decks, high above the water.
-4. Before launch, the admiral has thirty sailors run across the deck as a test.
-5. After three runs, the ship rolls so hard he stops them before it tips over at the dock.
-6. Then everyone agrees it's probably fine.
-7. Launch day: crowds cheer, the cannons fire a salute, and the sails fill.
-8. A small gust, and the ship leans. It stands back up.
-9. A second gust, and water pours in through the open gun hatches.
-10. Thirteen hundred metres later, Europe's mightiest ship is on the bottom of the harbour.
-11. Luckily, the king wasn't on board.
-12. Unluckily, he's the one who approved the design.
-13. You see, a boat stays upright when its heaviest weight sits low.
-14. Ever stood up in a canoe? Sitting down you're fine, but stand up and the smallest wobble flips you over.
-15. This ship was standing up.
-16. At the inquiry, the builders said the king approved it, and the official answer was, "Only God knows."
-17. Nobody was punished, and everyone they questioned got promoted.
-18. Three hundred and thirty-three years later, they pulled it back up, almost perfectly preserved.
-19. Today, over a million people a year come to see it, way more than ever saw it sail.
+1. How do you catch an earthquake that nobody can feel?
+2. It's the year 132, in China, and the emperor's chief astronomer, Zhang Heng, has built something new.
+3. A huge bronze jar, with eight dragons around the top, each holding a bronze ball in its mouth.
+4. Under every dragon sits a bronze toad, with its mouth wide open.
+5. When the earth shakes, one dragon drops its ball into a toad, clang, and points to where the quake came from.
+6. The court is very impressed. Then, for years, nothing happens.
+7. Until one quiet day, a dragon on the west side lets go. Clang.
+8. Everybody stops. Nobody in the whole capital felt a thing.
+9. Zhang's rivals are delighted. The great machine is broken.
+10. Luckily for Zhang, a messenger rides in a few days later.
+11. Unluckily for his rivals, the messenger brings news of an earthquake, far away, in the west.
+12. You see, the ground didn't shake hard. It shook far.
+13. Inside the jar, most historians think, hung a heavy weight on a rope.
+14. It's like standing on a bus: when the bus jerks forward, your body wants to stay put, so you sway.
+15. The jar moves with the ground, the heavy weight stays behind, and that tiny sway nudges one ball out.
+16. Nobody knows exactly what was inside, because the original jar was lost.
+17. But in 2005, scientists built a new one from the old description, and it worked.
+18. So somewhere out there, the world's first earthquake detector is still missing, and nobody felt that either.
 
-## Voice (Phase 4)
-- Kokoro-82M (Apache-2.0, offline ONNX, model from the kokoro-onnx GitHub release), voice `am_michael`, speed 1.33,
-  each line rendered on its own and joined with 0.12 s gaps: `python scripts/tts_kokoro.py SCRIPT.md voice am_michael 1.33 0.12`.
-- 64.54 s, 242 words, 3.75 words/s. Exact line spans in `voice/lines.json`.
-- Word timings: `python scripts/align_words.py voice/voice.wav SCRIPT.md voice/words.json voice/lines.json`
-  (pocketsphinx forced alignment per line: 19/19 lines aligned, 0 fallback; hand-check: all 242 words in order and
-  inside their line; only flags were 9 reduced "a" words of 30-50 ms, which is normal at this pace).
+Word count: 253 (est. 68.4 s at 3.7 w/s).
