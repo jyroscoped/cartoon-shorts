@@ -1,0 +1,1514 @@
+[
+ {
+  "word": "Benjamin",
+  "start": 0.0,
+  "end": 0.32,
+  "line": 1
+ },
+ {
+  "word": "Franklin",
+  "start": 0.32,
+  "end": 0.81,
+  "line": 1
+ },
+ {
+  "word": "once",
+  "start": 1.0,
+  "end": 1.19,
+  "line": 1
+ },
+ {
+  "word": "flattened",
+  "start": 1.19,
+  "end": 1.56,
+  "line": 1
+ },
+ {
+  "word": "the",
+  "start": 1.56,
+  "end": 1.62,
+  "line": 1
+ },
+ {
+  "word": "waves",
+  "start": 1.62,
+  "end": 1.97,
+  "line": 1
+ },
+ {
+  "word": "on",
+  "start": 1.97,
+  "end": 2.04,
+  "line": 1
+ },
+ {
+  "word": "a",
+  "start": 2.04,
+  "end": 2.07,
+  "line": 1
+ },
+ {
+  "word": "whole",
+  "start": 2.07,
+  "end": 2.34,
+  "line": 1
+ },
+ {
+  "word": "pond",
+  "start": 2.34,
+  "end": 2.76,
+  "line": 1
+ },
+ {
+  "word": "with",
+  "start": 2.76,
+  "end": 2.97,
+  "line": 1
+ },
+ {
+  "word": "one",
+  "start": 2.97,
+  "end": 3.19,
+  "line": 1
+ },
+ {
+  "word": "teaspoon",
+  "start": 3.19,
+  "end": 3.63,
+  "line": 1
+ },
+ {
+  "word": "of",
+  "start": 3.63,
+  "end": 3.73,
+  "line": 1
+ },
+ {
+  "word": "oil",
+  "start": 3.73,
+  "end": 4.06,
+  "line": 1
+ },
+ {
+  "word": "He's",
+  "start": 4.2,
+  "end": 4.34,
+  "line": 2
+ },
+ {
+  "word": "in",
+  "start": 4.34,
+  "end": 4.42,
+  "line": 2
+ },
+ {
+  "word": "London",
+  "start": 4.42,
+  "end": 4.86,
+  "line": 2
+ },
+ {
+  "word": "a",
+  "start": 5.06,
+  "end": 5.12,
+  "line": 2
+ },
+ {
+  "word": "famous",
+  "start": 5.12,
+  "end": 5.53,
+  "line": 2
+ },
+ {
+  "word": "scientist",
+  "start": 5.53,
+  "end": 6.08,
+  "line": 2
+ },
+ {
+  "word": "who",
+  "start": 6.08,
+  "end": 6.18,
+  "line": 2
+ },
+ {
+  "word": "tests",
+  "start": 6.18,
+  "end": 6.49,
+  "line": 2
+ },
+ {
+  "word": "everything",
+  "start": 6.49,
+  "end": 7.0,
+  "line": 2
+ },
+ {
+  "word": "Years",
+  "start": 7.15,
+  "end": 7.31,
+  "line": 3
+ },
+ {
+  "word": "before",
+  "start": 7.31,
+  "end": 7.79,
+  "line": 3
+ },
+ {
+  "word": "sailing",
+  "start": 7.82,
+  "end": 8.21,
+  "line": 3
+ },
+ {
+  "word": "with",
+  "start": 8.21,
+  "end": 8.31,
+  "line": 3
+ },
+ {
+  "word": "a",
+  "start": 8.31,
+  "end": 8.34,
+  "line": 3
+ },
+ {
+  "word": "fleet",
+  "start": 8.34,
+  "end": 8.69,
+  "line": 3
+ },
+ {
+  "word": "he'd",
+  "start": 8.99,
+  "end": 9.11,
+  "line": 3
+ },
+ {
+  "word": "noticed",
+  "start": 9.11,
+  "end": 9.39,
+  "line": 3
+ },
+ {
+  "word": "the",
+  "start": 9.39,
+  "end": 9.45,
+  "line": 3
+ },
+ {
+  "word": "water",
+  "start": 9.45,
+  "end": 9.72,
+  "line": 3
+ },
+ {
+  "word": "behind",
+  "start": 9.72,
+  "end": 10.05,
+  "line": 3
+ },
+ {
+  "word": "two",
+  "start": 10.05,
+  "end": 10.19,
+  "line": 3
+ },
+ {
+  "word": "of",
+  "start": 10.19,
+  "end": 10.26,
+  "line": 3
+ },
+ {
+  "word": "the",
+  "start": 10.26,
+  "end": 10.33,
+  "line": 3
+ },
+ {
+  "word": "ships",
+  "start": 10.33,
+  "end": 10.64,
+  "line": 3
+ },
+ {
+  "word": "was",
+  "start": 10.64,
+  "end": 10.77,
+  "line": 3
+ },
+ {
+  "word": "strangely",
+  "start": 10.77,
+  "end": 11.27,
+  "line": 3
+ },
+ {
+  "word": "smooth",
+  "start": 11.27,
+  "end": 11.72,
+  "line": 3
+ },
+ {
+  "word": "The",
+  "start": 11.92,
+  "end": 11.98,
+  "line": 4
+ },
+ {
+  "word": "captain's",
+  "start": 11.98,
+  "end": 12.43,
+  "line": 4
+ },
+ {
+  "word": "explanation",
+  "start": 12.43,
+  "end": 13.18,
+  "line": 4
+ },
+ {
+  "word": "the",
+  "start": 13.48,
+  "end": 13.55,
+  "line": 4
+ },
+ {
+  "word": "cooks",
+  "start": 13.55,
+  "end": 13.83,
+  "line": 4
+ },
+ {
+  "word": "had",
+  "start": 13.83,
+  "end": 13.93,
+  "line": 4
+ },
+ {
+  "word": "just",
+  "start": 13.93,
+  "end": 14.13,
+  "line": 4
+ },
+ {
+  "word": "tipped",
+  "start": 14.13,
+  "end": 14.34,
+  "line": 4
+ },
+ {
+  "word": "their",
+  "start": 14.34,
+  "end": 14.46,
+  "line": 4
+ },
+ {
+  "word": "greasy",
+  "start": 14.46,
+  "end": 14.88,
+  "line": 4
+ },
+ {
+  "word": "dishwater",
+  "start": 14.88,
+  "end": 15.36,
+  "line": 4
+ },
+ {
+  "word": "overboard",
+  "start": 15.36,
+  "end": 15.9,
+  "line": 4
+ },
+ {
+  "word": "And",
+  "start": 16.03,
+  "end": 16.12,
+  "line": 5
+ },
+ {
+  "word": "an",
+  "start": 16.12,
+  "end": 16.2,
+  "line": 5
+ },
+ {
+  "word": "old",
+  "start": 16.2,
+  "end": 16.44,
+  "line": 5
+ },
+ {
+  "word": "Roman",
+  "start": 16.44,
+  "end": 16.79,
+  "line": 5
+ },
+ {
+  "word": "writer",
+  "start": 16.79,
+  "end": 17.09,
+  "line": 5
+ },
+ {
+  "word": "said",
+  "start": 17.09,
+  "end": 17.3,
+  "line": 5
+ },
+ {
+  "word": "divers",
+  "start": 17.3,
+  "end": 17.63,
+  "line": 5
+ },
+ {
+  "word": "poured",
+  "start": 17.63,
+  "end": 17.98,
+  "line": 5
+ },
+ {
+  "word": "oil",
+  "start": 17.98,
+  "end": 18.25,
+  "line": 5
+ },
+ {
+  "word": "on",
+  "start": 18.25,
+  "end": 18.38,
+  "line": 5
+ },
+ {
+  "word": "the",
+  "start": 18.38,
+  "end": 18.44,
+  "line": 5
+ },
+ {
+  "word": "sea",
+  "start": 18.44,
+  "end": 18.8,
+  "line": 5
+ },
+ {
+  "word": "so",
+  "start": 19.07,
+  "end": 19.18,
+  "line": 5
+ },
+ {
+  "word": "they",
+  "start": 19.18,
+  "end": 19.26,
+  "line": 5
+ },
+ {
+  "word": "could",
+  "start": 19.26,
+  "end": 19.41,
+  "line": 5
+ },
+ {
+  "word": "see",
+  "start": 19.41,
+  "end": 19.56,
+  "line": 5
+ },
+ {
+  "word": "the",
+  "start": 19.56,
+  "end": 19.63,
+  "line": 5
+ },
+ {
+  "word": "bottom",
+  "start": 19.63,
+  "end": 20.02,
+  "line": 5
+ },
+ {
+  "word": "So",
+  "start": 20.18,
+  "end": 20.34,
+  "line": 6
+ },
+ {
+  "word": "on",
+  "start": 20.34,
+  "end": 20.5,
+  "line": 6
+ },
+ {
+  "word": "a",
+  "start": 20.5,
+  "end": 20.53,
+  "line": 6
+ },
+ {
+  "word": "windy",
+  "start": 20.53,
+  "end": 20.86,
+  "line": 6
+ },
+ {
+  "word": "day",
+  "start": 20.86,
+  "end": 21.09,
+  "line": 6
+ },
+ {
+  "word": "at",
+  "start": 21.09,
+  "end": 21.21,
+  "line": 6
+ },
+ {
+  "word": "Clapham",
+  "start": 21.21,
+  "end": 21.57,
+  "line": 6
+ },
+ {
+  "word": "Common",
+  "start": 21.57,
+  "end": 22.0,
+  "line": 6
+ },
+ {
+  "word": "Franklin",
+  "start": 22.25,
+  "end": 22.67,
+  "line": 6
+ },
+ {
+  "word": "marches",
+  "start": 22.67,
+  "end": 23.11,
+  "line": 6
+ },
+ {
+  "word": "up",
+  "start": 23.11,
+  "end": 23.19,
+  "line": 6
+ },
+ {
+  "word": "to",
+  "start": 23.19,
+  "end": 23.3,
+  "line": 6
+ },
+ {
+  "word": "a",
+  "start": 23.3,
+  "end": 23.33,
+  "line": 6
+ },
+ {
+  "word": "choppy",
+  "start": 23.33,
+  "end": 23.69,
+  "line": 6
+ },
+ {
+  "word": "pond",
+  "start": 23.69,
+  "end": 24.0,
+  "line": 6
+ },
+ {
+  "word": "with",
+  "start": 24.0,
+  "end": 24.1,
+  "line": 6
+ },
+ {
+  "word": "a",
+  "start": 24.1,
+  "end": 24.13,
+  "line": 6
+ },
+ {
+  "word": "little",
+  "start": 24.13,
+  "end": 24.52,
+  "line": 6
+ },
+ {
+  "word": "oil",
+  "start": 24.52,
+  "end": 24.75,
+  "line": 6
+ },
+ {
+  "word": "He",
+  "start": 24.88,
+  "end": 24.95,
+  "line": 7
+ },
+ {
+  "word": "pours",
+  "start": 24.95,
+  "end": 25.29,
+  "line": 7
+ },
+ {
+  "word": "it",
+  "start": 25.29,
+  "end": 25.36,
+  "line": 7
+ },
+ {
+  "word": "in",
+  "start": 25.36,
+  "end": 25.47,
+  "line": 7
+ },
+ {
+  "word": "at",
+  "start": 25.47,
+  "end": 25.55,
+  "line": 7
+ },
+ {
+  "word": "the",
+  "start": 25.55,
+  "end": 25.62,
+  "line": 7
+ },
+ {
+  "word": "near",
+  "start": 25.62,
+  "end": 25.83,
+  "line": 7
+ },
+ {
+  "word": "side",
+  "start": 25.83,
+  "end": 26.26,
+  "line": 7
+ },
+ {
+  "word": "The",
+  "start": 26.53,
+  "end": 26.59,
+  "line": 7
+ },
+ {
+  "word": "wind",
+  "start": 26.59,
+  "end": 26.86,
+  "line": 7
+ },
+ {
+  "word": "blows",
+  "start": 26.86,
+  "end": 27.16,
+  "line": 7
+ },
+ {
+  "word": "it",
+  "start": 27.16,
+  "end": 27.24,
+  "line": 7
+ },
+ {
+  "word": "straight",
+  "start": 27.24,
+  "end": 27.52,
+  "line": 7
+ },
+ {
+  "word": "back",
+  "start": 27.52,
+  "end": 27.79,
+  "line": 7
+ },
+ {
+  "word": "at",
+  "start": 27.79,
+  "end": 27.86,
+  "line": 7
+ },
+ {
+  "word": "him",
+  "start": 27.86,
+  "end": 28.02,
+  "line": 7
+ },
+ {
+  "word": "He",
+  "start": 28.17,
+  "end": 28.24,
+  "line": 8
+ },
+ {
+  "word": "walks",
+  "start": 28.24,
+  "end": 28.52,
+  "line": 8
+ },
+ {
+  "word": "all",
+  "start": 28.52,
+  "end": 28.77,
+  "line": 8
+ },
+ {
+  "word": "the",
+  "start": 28.77,
+  "end": 28.83,
+  "line": 8
+ },
+ {
+  "word": "way",
+  "start": 28.83,
+  "end": 29.02,
+  "line": 8
+ },
+ {
+  "word": "round",
+  "start": 29.02,
+  "end": 29.32,
+  "line": 8
+ },
+ {
+  "word": "to",
+  "start": 29.32,
+  "end": 29.38,
+  "line": 8
+ },
+ {
+  "word": "where",
+  "start": 29.38,
+  "end": 29.51,
+  "line": 8
+ },
+ {
+  "word": "the",
+  "start": 29.51,
+  "end": 29.57,
+  "line": 8
+ },
+ {
+  "word": "wind",
+  "start": 29.57,
+  "end": 29.84,
+  "line": 8
+ },
+ {
+  "word": "comes",
+  "start": 29.84,
+  "end": 30.15,
+  "line": 8
+ },
+ {
+  "word": "from",
+  "start": 30.15,
+  "end": 30.38,
+  "line": 8
+ },
+ {
+  "word": "and",
+  "start": 30.55,
+  "end": 30.7,
+  "line": 8
+ },
+ {
+  "word": "tries",
+  "start": 30.7,
+  "end": 31.01,
+  "line": 8
+ },
+ {
+  "word": "again",
+  "start": 31.01,
+  "end": 31.31,
+  "line": 8
+ },
+ {
+  "word": "One",
+  "start": 31.47,
+  "end": 31.62,
+  "line": 9
+ },
+ {
+  "word": "teaspoon",
+  "start": 31.62,
+  "end": 32.15,
+  "line": 9
+ },
+ {
+  "word": "It",
+  "start": 32.42,
+  "end": 32.51,
+  "line": 9
+ },
+ {
+  "word": "spreads",
+  "start": 32.51,
+  "end": 32.9,
+  "line": 9
+ },
+ {
+  "word": "and",
+  "start": 32.9,
+  "end": 33.01,
+  "line": 9
+ },
+ {
+  "word": "spreads",
+  "start": 33.01,
+  "end": 33.46,
+  "line": 9
+ },
+ {
+  "word": "until",
+  "start": 33.46,
+  "end": 33.76,
+  "line": 9
+ },
+ {
+  "word": "perhaps",
+  "start": 33.76,
+  "end": 34.09,
+  "line": 9
+ },
+ {
+  "word": "half",
+  "start": 34.09,
+  "end": 34.29,
+  "line": 9
+ },
+ {
+  "word": "an",
+  "start": 34.29,
+  "end": 34.37,
+  "line": 9
+ },
+ {
+  "word": "acre",
+  "start": 34.37,
+  "end": 34.6,
+  "line": 9
+ },
+ {
+  "word": "lies",
+  "start": 34.6,
+  "end": 34.95,
+  "line": 9
+ },
+ {
+  "word": "as",
+  "start": 34.95,
+  "end": 35.02,
+  "line": 9
+ },
+ {
+  "word": "smooth",
+  "start": 35.02,
+  "end": 35.46,
+  "line": 9
+ },
+ {
+  "word": "as",
+  "start": 35.46,
+  "end": 35.56,
+  "line": 9
+ },
+ {
+  "word": "a",
+  "start": 35.56,
+  "end": 35.6,
+  "line": 9
+ },
+ {
+  "word": "mirror",
+  "start": 35.6,
+  "end": 35.89,
+  "line": 9
+ },
+ {
+  "word": "Luckily",
+  "start": 36.08,
+  "end": 36.46,
+  "line": 10
+ },
+ {
+  "word": "it",
+  "start": 36.46,
+  "end": 36.52,
+  "line": 10
+ },
+ {
+  "word": "worked",
+  "start": 36.52,
+  "end": 36.88,
+  "line": 10
+ },
+ {
+  "word": "every",
+  "start": 36.88,
+  "end": 37.14,
+  "line": 10
+ },
+ {
+  "word": "single",
+  "start": 37.14,
+  "end": 37.48,
+  "line": 10
+ },
+ {
+  "word": "time",
+  "start": 37.48,
+  "end": 37.84,
+  "line": 10
+ },
+ {
+  "word": "Unluckily",
+  "start": 38.01,
+  "end": 38.44,
+  "line": 11
+ },
+ {
+  "word": "for",
+  "start": 38.44,
+  "end": 38.63,
+  "line": 11
+ },
+ {
+  "word": "everyone",
+  "start": 38.63,
+  "end": 38.99,
+  "line": 11
+ },
+ {
+  "word": "nearby",
+  "start": 38.99,
+  "end": 39.45,
+  "line": 11
+ },
+ {
+  "word": "he",
+  "start": 39.74,
+  "end": 39.83,
+  "line": 11
+ },
+ {
+  "word": "started",
+  "start": 39.83,
+  "end": 40.18,
+  "line": 11
+ },
+ {
+  "word": "carrying",
+  "start": 40.18,
+  "end": 40.54,
+  "line": 11
+ },
+ {
+  "word": "oil",
+  "start": 40.66,
+  "end": 40.9,
+  "line": 11
+ },
+ {
+  "word": "inside",
+  "start": 40.9,
+  "end": 41.3,
+  "line": 11
+ },
+ {
+  "word": "his",
+  "start": 41.3,
+  "end": 41.43,
+  "line": 11
+ },
+ {
+  "word": "hollow",
+  "start": 41.43,
+  "end": 41.79,
+  "line": 11
+ },
+ {
+  "word": "walking",
+  "start": 41.79,
+  "end": 42.18,
+  "line": 11
+ },
+ {
+  "word": "stick",
+  "start": 42.18,
+  "end": 42.54,
+  "line": 11
+ },
+ {
+  "word": "ready",
+  "start": 42.78,
+  "end": 42.99,
+  "line": 11
+ },
+ {
+  "word": "for",
+  "start": 42.99,
+  "end": 43.18,
+  "line": 11
+ },
+ {
+  "word": "any",
+  "start": 43.18,
+  "end": 43.32,
+  "line": 11
+ },
+ {
+  "word": "pond",
+  "start": 43.32,
+  "end": 43.77,
+  "line": 11
+ },
+ {
+  "word": "You",
+  "start": 43.92,
+  "end": 43.98,
+  "line": 12
+ },
+ {
+  "word": "see",
+  "start": 43.98,
+  "end": 44.29,
+  "line": 12
+ },
+ {
+  "word": "wind",
+  "start": 44.41,
+  "end": 44.61,
+  "line": 12
+ },
+ {
+  "word": "makes",
+  "start": 44.61,
+  "end": 44.86,
+  "line": 12
+ },
+ {
+  "word": "waves",
+  "start": 44.86,
+  "end": 45.19,
+  "line": 12
+ },
+ {
+  "word": "by",
+  "start": 45.19,
+  "end": 45.31,
+  "line": 12
+ },
+ {
+  "word": "grabbing",
+  "start": 45.31,
+  "end": 45.67,
+  "line": 12
+ },
+ {
+  "word": "the",
+  "start": 45.67,
+  "end": 45.73,
+  "line": 12
+ },
+ {
+  "word": "water's",
+  "start": 45.73,
+  "end": 46.04,
+  "line": 12
+ },
+ {
+  "word": "skin",
+  "start": 46.04,
+  "end": 46.45,
+  "line": 12
+ },
+ {
+  "word": "and",
+  "start": 46.48,
+  "end": 46.61,
+  "line": 12
+ },
+ {
+  "word": "dragging",
+  "start": 46.61,
+  "end": 46.97,
+  "line": 12
+ },
+ {
+  "word": "it",
+  "start": 46.97,
+  "end": 47.03,
+  "line": 12
+ },
+ {
+  "word": "along",
+  "start": 47.03,
+  "end": 47.27,
+  "line": 12
+ },
+ {
+  "word": "But",
+  "start": 47.48,
+  "end": 47.57,
+  "line": 13
+ },
+ {
+  "word": "the",
+  "start": 47.57,
+  "end": 47.68,
+  "line": 13
+ },
+ {
+  "word": "oil",
+  "start": 47.68,
+  "end": 47.92,
+  "line": 13
+ },
+ {
+  "word": "spreads",
+  "start": 47.92,
+  "end": 48.3,
+  "line": 13
+ },
+ {
+  "word": "into",
+  "start": 48.3,
+  "end": 48.53,
+  "line": 13
+ },
+ {
+  "word": "an",
+  "start": 48.53,
+  "end": 48.6,
+  "line": 13
+ },
+ {
+  "word": "impossibly",
+  "start": 48.6,
+  "end": 49.23,
+  "line": 13
+ },
+ {
+  "word": "thin",
+  "start": 49.23,
+  "end": 49.49,
+  "line": 13
+ },
+ {
+  "word": "film",
+  "start": 49.49,
+  "end": 49.87,
+  "line": 13
+ },
+ {
+  "word": "and",
+  "start": 50.17,
+  "end": 50.3,
+  "line": 13
+ },
+ {
+  "word": "the",
+  "start": 50.3,
+  "end": 50.36,
+  "line": 13
+ },
+ {
+  "word": "wind",
+  "start": 50.36,
+  "end": 50.64,
+  "line": 13
+ },
+ {
+  "word": "can't",
+  "start": 50.64,
+  "end": 50.9,
+  "line": 13
+ },
+ {
+  "word": "get",
+  "start": 50.9,
+  "end": 50.99,
+  "line": 13
+ },
+ {
+  "word": "a",
+  "start": 50.99,
+  "end": 51.02,
+  "line": 13
+ },
+ {
+  "word": "grip",
+  "start": 51.02,
+  "end": 51.27,
+  "line": 13
+ },
+ {
+  "word": "on",
+  "start": 51.27,
+  "end": 51.44,
+  "line": 13
+ },
+ {
+  "word": "it",
+  "start": 51.44,
+  "end": 51.51,
+  "line": 13
+ },
+ {
+  "word": "It's",
+  "start": 51.65,
+  "end": 51.75,
+  "line": 14
+ },
+ {
+  "word": "like",
+  "start": 51.75,
+  "end": 51.89,
+  "line": 14
+ },
+ {
+  "word": "trying",
+  "start": 51.89,
+  "end": 52.12,
+  "line": 14
+ },
+ {
+  "word": "to",
+  "start": 52.12,
+  "end": 52.18,
+  "line": 14
+ },
+ {
+  "word": "crumple",
+  "start": 52.18,
+  "end": 52.56,
+  "line": 14
+ },
+ {
+  "word": "a",
+  "start": 52.56,
+  "end": 52.59,
+  "line": 14
+ },
+ {
+  "word": "tablecloth",
+  "start": 52.59,
+  "end": 53.18,
+  "line": 14
+ },
+ {
+  "word": "with",
+  "start": 53.18,
+  "end": 53.28,
+  "line": 14
+ },
+ {
+  "word": "a",
+  "start": 53.28,
+  "end": 53.31,
+  "line": 14
+ },
+ {
+  "word": "buttered",
+  "start": 53.31,
+  "end": 53.62,
+  "line": 14
+ },
+ {
+  "word": "hand",
+  "start": 53.62,
+  "end": 54.02,
+  "line": 14
+ },
+ {
+  "word": "you",
+  "start": 54.34,
+  "end": 54.43,
+  "line": 14
+ },
+ {
+  "word": "just",
+  "start": 54.43,
+  "end": 54.62,
+  "line": 14
+ },
+ {
+  "word": "slide",
+  "start": 54.62,
+  "end": 54.97,
+  "line": 14
+ },
+ {
+  "word": "straight",
+  "start": 54.97,
+  "end": 55.26,
+  "line": 14
+ },
+ {
+  "word": "off",
+  "start": 55.26,
+  "end": 55.53,
+  "line": 14
+ },
+ {
+  "word": "More",
+  "start": 55.71,
+  "end": 55.82,
+  "line": 15
+ },
+ {
+  "word": "than",
+  "start": 55.82,
+  "end": 55.95,
+  "line": 15
+ },
+ {
+  "word": "a",
+  "start": 55.95,
+  "end": 55.98,
+  "line": 15
+ },
+ {
+  "word": "hundred",
+  "start": 55.98,
+  "end": 56.35,
+  "line": 15
+ },
+ {
+  "word": "years",
+  "start": 56.35,
+  "end": 56.59,
+  "line": 15
+ },
+ {
+  "word": "later",
+  "start": 56.59,
+  "end": 56.89,
+  "line": 15
+ },
+ {
+  "word": "Lord",
+  "start": 57.18,
+  "end": 57.4,
+  "line": 15
+ },
+ {
+  "word": "Rayleigh",
+  "start": 57.4,
+  "end": 57.68,
+  "line": 15
+ },
+ {
+  "word": "measured",
+  "start": 57.68,
+  "end": 58.0,
+  "line": 15
+ },
+ {
+  "word": "how",
+  "start": 58.0,
+  "end": 58.19,
+  "line": 15
+ },
+ {
+  "word": "thin",
+  "start": 58.19,
+  "end": 58.47,
+  "line": 15
+ },
+ {
+  "word": "a",
+  "start": 58.47,
+  "end": 58.51,
+  "line": 15
+ },
+ {
+  "word": "film",
+  "start": 58.51,
+  "end": 58.81,
+  "line": 15
+ },
+ {
+  "word": "like",
+  "start": 58.81,
+  "end": 58.97,
+  "line": 15
+ },
+ {
+  "word": "that",
+  "start": 58.97,
+  "end": 59.11,
+  "line": 15
+ },
+ {
+  "word": "really",
+  "start": 59.11,
+  "end": 59.45,
+  "line": 15
+ },
+ {
+  "word": "is",
+  "start": 59.45,
+  "end": 59.74,
+  "line": 15
+ },
+ {
+  "word": "About",
+  "start": 59.91,
+  "end": 60.11,
+  "line": 16
+ },
+ {
+  "word": "one",
+  "start": 60.11,
+  "end": 60.3,
+  "line": 16
+ },
+ {
+  "word": "molecule",
+  "start": 60.3,
+  "end": 60.84,
+  "line": 16
+ },
+ {
+  "word": "thick",
+  "start": 60.84,
+  "end": 61.23,
+  "line": 16
+ },
+ {
+  "word": "less",
+  "start": 61.49,
+  "end": 61.69,
+  "line": 16
+ },
+ {
+  "word": "than",
+  "start": 61.69,
+  "end": 61.81,
+  "line": 16
+ },
+ {
+  "word": "two",
+  "start": 61.81,
+  "end": 61.98,
+  "line": 16
+ },
+ {
+  "word": "millionths",
+  "start": 61.98,
+  "end": 62.37,
+  "line": 16
+ },
+ {
+  "word": "of",
+  "start": 62.37,
+  "end": 62.45,
+  "line": 16
+ },
+ {
+  "word": "a",
+  "start": 62.45,
+  "end": 62.48,
+  "line": 16
+ },
+ {
+  "word": "millimetre",
+  "start": 62.48,
+  "end": 63.07,
+  "line": 16
+ },
+ {
+  "word": "So",
+  "start": 63.22,
+  "end": 63.33,
+  "line": 17
+ },
+ {
+  "word": "Franklin",
+  "start": 63.33,
+  "end": 63.76,
+  "line": 17
+ },
+ {
+  "word": "calmed",
+  "start": 63.76,
+  "end": 64.11,
+  "line": 17
+ },
+ {
+  "word": "half",
+  "start": 64.11,
+  "end": 64.36,
+  "line": 17
+ },
+ {
+  "word": "an",
+  "start": 64.36,
+  "end": 64.44,
+  "line": 17
+ },
+ {
+  "word": "acre",
+  "start": 64.44,
+  "end": 64.66,
+  "line": 17
+ },
+ {
+  "word": "of",
+  "start": 64.66,
+  "end": 64.73,
+  "line": 17
+ },
+ {
+  "word": "pond",
+  "start": 64.73,
+  "end": 65.18,
+  "line": 17
+ },
+ {
+  "word": "with",
+  "start": 65.38,
+  "end": 65.55,
+  "line": 17
+ },
+ {
+  "word": "a",
+  "start": 65.55,
+  "end": 65.58,
+  "line": 17
+ },
+ {
+  "word": "layer",
+  "start": 65.58,
+  "end": 65.86,
+  "line": 17
+ },
+ {
+  "word": "one",
+  "start": 65.86,
+  "end": 66.15,
+  "line": 17
+ },
+ {
+  "word": "molecule",
+  "start": 66.15,
+  "end": 66.69,
+  "line": 17
+ },
+ {
+  "word": "deep",
+  "start": 66.69,
+  "end": 66.91,
+  "line": 17
+ }
+]
