@@ -344,7 +344,7 @@ const profile = (out: Stage, cam: CamInfo, w: Who, at: V3, dx: number, dz: numbe
 // ---------------- the jack crews ----------------
 /** how far behind the bar end the jack man's hips are (m) */
 const REACH = 0.42;
-type CrewOpt = { expr?: (i: number) => Expr | undefined; only?: (i: number) => boolean };
+type CrewOpt = { expr?: (i: number) => Expr | undefined; only?: (i: number) => boolean; face?: boolean };
 /** the men at the front jacks of a rig: each stands behind his bar end, leaning into it, both hands ON the bar (bodySide
  *  push mode with the hand target = the bar end projected into his card), turning with the shared stroke */
 const jackCrew = (out: Stage, cam: CamInfo, t: number, o: V3, xs: number[], jz: number, stroke: number, k0: number,
@@ -354,17 +354,21 @@ const jackCrew = (out: Stage, cam: CamInfo, t: number, o: V3, xs: number[], jz: 
     const w = CREW[(k0 + i) % CREW.length];
     const E = barEnd(o, xs[i], jz, i, stroke), a = barYaw(i, stroke), sd = barSide(i);
     const fx = sd * Math.cos(a), fz = -sd * Math.sin(a);
-    const px = E[0] - fx * REACH, pz = E[2] - fz * REACH, gy = gyAt(px, pz);
-    const fr = fx * cam.right.x + fz * cam.right.z;
-    const hand: [number, number] = [q(300 + (REACH * Math.abs(fr)) / SU, 0.25), q(975 - (E[1] - gy) / SU, 0.25)];
+    // slide the man along the card normal so his card plane passes through the bar end: the hand then lands on the bar
+    // in any view (a card behind the bar end met it at the chin/neck after perspective)
+    const nx = cam.right.z, nz = -cam.right.x, d0 = -(fx * REACH * nx + fz * REACH * nz);
+    const px = E[0] - fx * REACH + nx * d0, pz = E[2] - fz * REACH + nz * d0, gy = gyAt(px, pz);
+    const fr = (E[0] - px) * cam.right.x + (E[2] - pz) * cam.right.z;
+    const hand: [number, number] = [q(300 + Math.max(0.16, Math.abs(fr)) / SU, 0.25), q(975 - (E[1] - gy) / SU, 0.25)];
     const expr: Expr = opt.expr?.(i) ?? (stroke > 0.05 ? (i % 3 ? "pained" : "stern") : i % 4 === 0 ? "smile_closed" : "neutral");
-    profile(out, cam, w, [px, gy, pz], fx, fz, { mode: "push", pose: 1, expr, blink: lidAt(t, w.i), hand });
+    // face: the hotel crew is seen from the street side, where the plain push facing put the bar end at his back
+    profile(out, cam, w, [px, gy, pz], opt.face ? -fx : fx, opt.face ? -fz : fz, { mode: "push", pose: 1, expr, blink: lidAt(t, w.i), hand });
   }
 };
 const rowCrew = (out: Stage, cam: CamInfo, t: number, stroke: number, opt: CrewOpt = {}) =>
   jackCrew(out, cam, t, [0, D0, 0], JACKS_X, JACK_Z, stroke, 0, opt);
 const hotelCrew = (out: Stage, cam: CamInfo, t: number, stroke: number, opt: CrewOpt = {}) =>
-  jackCrew(out, cam, t, HOTEL, HJACKS_X, HJACK_Z, stroke, 7, opt);
+  jackCrew(out, cam, t, HOTEL, HJACKS_X, HJACK_Z, stroke, 7, { face: true, ...opt });
 /** the inner jacks under the row that the low shot 6b looks along: the ten nearest its view line */
 const INNER: V3[] = (() => {
   const cx = JACKS_X[9] + 3.0, cz = -3.3, lx = JACKS_X[9] - 0.6, lz = -10.5, dx = lx - cx, dz = lz - cz, dl = Math.hypot(dx, dz);
@@ -567,7 +571,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
         expr: (i) => (i !== 8 ? undefined : f >= W.dozen - 2 ? "grin" : f >= W.one - 2 ? "smile" : P.stroke > 0.05 ? "pained" : "stern"),
       });
       if (f >= W.like - 2) {
-        const pop = q(easeO((f - (W.like - 2)) / 8), 20), n = Math.min(12, Math.max(1, Math.floor((f - W.like + 2) / 1.5))), ph = q(t % 4, 15);
+        const pop = q(easeO((f - (W.like - 2)) / 8), 20), n = Math.min(12, Math.max(1, Math.floor((f - W.like + 2) * 1.5))), ph = q(t % 4, 15);
         fxAt(out, `dozen${pop}|${n}|${ph}`, 600, 600, (p) => fxDozen(p, pop, n, ph), lensAt(cam, 3.2, 0.28, 0.9), 0.85);
       }
       break;
@@ -620,7 +624,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
         const ph = q(t % 8, 15), x = -10 + (20 * (110 + 166 * i)) / 2048;
         fxAt(out, `sleep${i % 6}|${ph}`, 300, 300, (p) => fxSleeper(p, ph, i % 6), RL_([x, 2.43, 1.53]), 0.72);
       }
-      if (f >= W.he - 3) man(out, cam, CONDUCTOR, RL_([-6.6, 0.6, 3.0]), t, "smile_closed", { look: -1 });
+      if (f >= W.he - 3) man(out, cam, CONDUCTOR, RL_([-4.4, 0.6, 3.0]), t, "smile_closed", { look: -1 });
       const at = RL_([-11.15, 0.6, 3.75]);
       man(out, cam, PULLMAN, at, t, f >= W.rich - 2 ? "grin" : f >= W.practice - 2 ? "smile" : "smile_closed", { look: 1, headTilt: f >= W.rich - 2 ? 0.08 : 0 }, [W.practice, W.rich]);
       if (f >= W.rich - 2) { const u = q(clamp01((f - W.rich + 2) / 18), 18); if (u < 1) fxAt(out, `coins${u}`, 400, 400, (p) => fxCoins(p, u), off(cam, at, 0.1, 2.25, 0.2), 0.7); }

@@ -55,7 +55,7 @@ const SUN_SHOT: Record<number, { az?: number; el?: number }> = {
 const SUN_WORLD: Record<number, [number, number, number]> = {
   1: [-0.55, 0.835, 34], 3: [-0.55, 0.835, 32], 4: [-0.55, 0.835, 33], 5: [-0.55, 0.835, 34], 6: [-0.55, 0.835, 33],
   7: [-0.55, 0.835, 33], 8: [-0.55, 0.835, 34], 9: [-0.55, 0.835, 36], 10: [-0.55, 0.835, 34], 15: [-0.55, 0.835, 33],
-  16: [-0.55, 0.835, 33], 17: [-0.5, 0.866, 10],
+  16: [-0.55, 0.835, 33], 17: [-0.62, 0.78, 21],
 };
 /** this short's light: a warm (not orange) afternoon with deeper cool shade, and a honey (not orange) golden hour */
 const OVR: Partial<Record<LightName, Partial<LightPreset>>> = {

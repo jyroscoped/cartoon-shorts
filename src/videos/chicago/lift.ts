@@ -235,7 +235,7 @@ const timberD = () => lam("timberDark", () => ({ map: timberTex(), color: "#8a7a
 const voidM = () => lam("gapVoid", () => ({ map: rep(planksHD(), 2, 0.6), color: "#5a4a40" }));
 
 // ---------------- one jack ----------------
-const JB = { base: 0.26, body: 0.95, collar: 1.06 };
+const JB = { base: 0.2, body: 0.66, collar: 0.76 };
 const jackStatic = (b: Batch, x: number, z: number, m: THREE.Matrix4) => {
   b.add(boxGeo(V(x - 0.32, 0, z - 0.32), V(x + 0.32, JB.base, z + 0.32)), timber(), m);
   b.add(new THREE.CylinderGeometry(0.11, 0.19, JB.body - JB.base, 12).translate(x, (JB.base + JB.body) / 2, z), iron(), m);

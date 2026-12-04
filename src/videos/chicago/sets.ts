@@ -48,12 +48,12 @@ const mudTex = () => ctex("mud", 1024, 1024, (g, r) => {
     wrap((ox, oy) => { g.save(); g.translate(x + ox, y + oy); g.rotate(a); g.fillStyle = "rgba(120,95,80,0.22)"; g.fillRect(-len / 2, -4, len, 8); g.fillStyle = "rgba(255,245,230,0.25)"; g.fillRect(-len / 2, -7, len, 3); g.restore(); });
   }
   // hoof prints (horseshoe arcs) and boot prints
-  for (let i = 0; i < 70; i++) {
+  for (let i = 0; i < 22; i++) {
     const x = r() * 1024, y = r() * 1024, a = r() * TAU, boot = r() < 0.5;
     wrap((ox, oy) => {
       g.save(); g.translate(x + ox, y + oy); g.rotate(a);
       if (boot) { g.fillStyle = "rgba(100,78,64,0.34)"; g.beginPath(); g.ellipse(0, -8, 7, 11, 0, 0, TAU); g.fill(); g.beginPath(); g.ellipse(0, 12, 6, 6, 0, 0, TAU); g.fill(); }
-      else { g.strokeStyle = "rgba(100,78,64,0.4)"; g.lineWidth = 5; g.beginPath(); g.arc(0, 0, 11, 0.4, Math.PI * 2 - 0.4); g.stroke(); }
+      else { g.strokeStyle = "rgba(100,78,64,0.2)"; g.lineWidth = 4; g.beginPath(); g.arc(0, 0, 11, 0.4, Math.PI * 2 - 0.4); g.stroke(); }
       g.restore();
     });
   }
@@ -175,7 +175,7 @@ export const hgt = (x: number, z: number) => {
 };
 const mudCol = (x: number, z: number, out: THREE.Color, wetK = 1) => {
   const n = fbm(x * 0.06 + 11, z * 0.06 - 7), n2 = vnoise(x * 0.45, z * 0.45);
-  out.set("#a58a6c");
+  out.set("#8c7058");
   out.offsetHSL(0.015 * (n - 0.5), 0.12 * (n2 - 0.5), 0.12 * (n - 0.5) + 0.03 * (n2 - 0.5));
   // wheel ruts: dark wet bands where the carts run
   const az = Math.abs(z);
@@ -184,7 +184,7 @@ const mudCol = (x: number, z: number, out: THREE.Color, wetK = 1) => {
   // wet low patches (around the puddles) and dry crust toward the plank walks
   const wet = sstep(0.55, 0.75, fbm(x * 0.09 - 3, z * 0.09 + 5)) * (1 - sstep(4.5, 6.5, az));
   out.lerp(new THREE.Color("#5a4436"), wet * 0.55 * wetK);
-  out.lerp(new THREE.Color("#c2ab8a"), sstep(4.6, 6.2, az) * 0.45);
+  out.lerp(new THREE.Color("#a68d70"), sstep(4.6, 6.2, az) * 0.45);
   // grass and weeds off the street, in the yards
   if (az > 9) out.lerp(new THREE.Color(vnoise(x * 0.2, z * 0.2) > 0.5 ? "#8a9a5a" : "#9a8a5e"), sstep(9, 14, az) * 0.6 * (0.5 + 0.5 * n));
   // the shore: dark wet sand into the water
@@ -501,7 +501,7 @@ const buildRail = (root: THREE.Object3D, kit: Kit) => {
   // the platform with lamp posts, benches and trunks
   for (let x = -24; x < 6; x += 0.3) b.add(boxGeo(V(x, 0.5, 2.2), V(x + 0.28, 0.6, 5.2)), r() < 0.5 ? wood() : woodD(), m);
   b.add(boxGeo(V(-24, 0, 2.2), V(6, 0.5, 2.4)), timber(), m);
-  for (const x of [-21, -12, -3]) lampPost(b, o[0] + x, o[2] + 4.8, o[1] + 0.6);
+  for (const x of [-21, -12, -1.95]) lampPost(b, o[0] + x, o[2] + 4.8, o[1] + 0.6);
   box(b, m, -18, 0.6, 4.4, -16, 1.05, 4.9, woodD());
   // the depot: a small timber station with a deep eave
   store(b, o[0] - 14, o[2] + 12, -1, 12, 6, 4.2, 5);

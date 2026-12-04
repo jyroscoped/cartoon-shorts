@@ -132,7 +132,7 @@ const STEP_LIFT = 0.12;
 /** the gap under the row / hotel before the lift starts (the jacks need ~1.2 m: base block, body, collar) */
 export const ROW0 = 1.3, HOTEL0 = 1.3;
 /** jack: base block, iron body, the turning collar with the bar at BAR_Y above the ground */
-export const BAR_Y = 1.1, BAR_LEN = 1.05;
+export const BAR_Y = 0.8, BAR_LEN = 1.05;
 const stepped = (f: number, base: number, starts: number[], k = STEP_LIFT) => starts.reduce((a, s) => a + k * run(f, s + 4, 12), base);
 export const propPose = (id: number, f: number): PropPose => {
   const base: PropPose = { t: f / FPS, row: ROW0, hotel: HOTEL0, stroke: 0, pipes: 1, fill: 0, steps: 5, amp: 1, view: 0 };
