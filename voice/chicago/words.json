@@ -1,0 +1,1502 @@
+[
+ {
+  "word": "Six",
+  "start": 0.0,
+  "end": 0.22,
+  "line": 1
+ },
+ {
+  "word": "thousand",
+  "start": 0.22,
+  "end": 0.62,
+  "line": 1
+ },
+ {
+  "word": "jacks",
+  "start": 0.62,
+  "end": 1.11,
+  "line": 1
+ },
+ {
+  "word": "six",
+  "start": 1.11,
+  "end": 1.32,
+  "line": 1
+ },
+ {
+  "word": "hundred",
+  "start": 1.32,
+  "end": 1.61,
+  "line": 1
+ },
+ {
+  "word": "men",
+  "start": 1.61,
+  "end": 1.97,
+  "line": 1
+ },
+ {
+  "word": "and",
+  "start": 2.22,
+  "end": 2.34,
+  "line": 1
+ },
+ {
+  "word": "a",
+  "start": 2.34,
+  "end": 2.37,
+  "line": 1
+ },
+ {
+  "word": "row",
+  "start": 2.37,
+  "end": 2.6,
+  "line": 1
+ },
+ {
+  "word": "of",
+  "start": 2.6,
+  "end": 2.68,
+  "line": 1
+ },
+ {
+  "word": "shops",
+  "start": 2.68,
+  "end": 3.08,
+  "line": 1
+ },
+ {
+  "word": "rising",
+  "start": 3.08,
+  "end": 3.51,
+  "line": 1
+ },
+ {
+  "word": "into",
+  "start": 3.51,
+  "end": 3.66,
+  "line": 1
+ },
+ {
+  "word": "the",
+  "start": 3.66,
+  "end": 3.86,
+  "line": 1
+ },
+ {
+  "word": "air",
+  "start": 3.86,
+  "end": 4.12,
+  "line": 1
+ },
+ {
+  "word": "with",
+  "start": 4.24,
+  "end": 4.36,
+  "line": 1
+ },
+ {
+  "word": "the",
+  "start": 4.36,
+  "end": 4.42,
+  "line": 1
+ },
+ {
+  "word": "shops",
+  "start": 4.42,
+  "end": 4.83,
+  "line": 1
+ },
+ {
+  "word": "still",
+  "start": 4.83,
+  "end": 5.13,
+  "line": 1
+ },
+ {
+  "word": "open",
+  "start": 5.13,
+  "end": 5.45,
+  "line": 1
+ },
+ {
+  "word": "This",
+  "start": 5.61,
+  "end": 5.77,
+  "line": 2
+ },
+ {
+  "word": "is",
+  "start": 5.77,
+  "end": 5.85,
+  "line": 2
+ },
+ {
+  "word": "Chicago",
+  "start": 5.85,
+  "end": 6.44,
+  "line": 2
+ },
+ {
+  "word": "in",
+  "start": 6.44,
+  "end": 6.52,
+  "line": 2
+ },
+ {
+  "word": "1860",
+  "start": 6.52,
+  "end": 7.26,
+  "line": 2
+ },
+ {
+  "word": "and",
+  "start": 7.55,
+  "end": 7.66,
+  "line": 2
+ },
+ {
+  "word": "the",
+  "start": 7.66,
+  "end": 7.72,
+  "line": 2
+ },
+ {
+  "word": "city",
+  "start": 7.72,
+  "end": 8.01,
+  "line": 2
+ },
+ {
+  "word": "is",
+  "start": 8.01,
+  "end": 8.14,
+  "line": 2
+ },
+ {
+  "word": "built",
+  "start": 8.14,
+  "end": 8.41,
+  "line": 2
+ },
+ {
+  "word": "on",
+  "start": 8.41,
+  "end": 8.5,
+  "line": 2
+ },
+ {
+  "word": "a",
+  "start": 8.5,
+  "end": 8.54,
+  "line": 2
+ },
+ {
+  "word": "swamp",
+  "start": 8.54,
+  "end": 8.85,
+  "line": 2
+ },
+ {
+  "word": "The",
+  "start": 9.04,
+  "end": 9.1,
+  "line": 3
+ },
+ {
+  "word": "ground",
+  "start": 9.1,
+  "end": 9.47,
+  "line": 3
+ },
+ {
+  "word": "sits",
+  "start": 9.47,
+  "end": 9.65,
+  "line": 3
+ },
+ {
+  "word": "barely",
+  "start": 9.65,
+  "end": 10.01,
+  "line": 3
+ },
+ {
+  "word": "above",
+  "start": 10.01,
+  "end": 10.24,
+  "line": 3
+ },
+ {
+  "word": "the",
+  "start": 10.24,
+  "end": 10.3,
+  "line": 3
+ },
+ {
+  "word": "lake",
+  "start": 10.3,
+  "end": 10.59,
+  "line": 3
+ },
+ {
+  "word": "so",
+  "start": 10.83,
+  "end": 10.97,
+  "line": 3
+ },
+ {
+  "word": "the",
+  "start": 10.97,
+  "end": 11.04,
+  "line": 3
+ },
+ {
+  "word": "streets",
+  "start": 11.04,
+  "end": 11.42,
+  "line": 3
+ },
+ {
+  "word": "turn",
+  "start": 11.42,
+  "end": 11.69,
+  "line": 3
+ },
+ {
+  "word": "to",
+  "start": 11.69,
+  "end": 11.79,
+  "line": 3
+ },
+ {
+  "word": "mud",
+  "start": 11.79,
+  "end": 12.16,
+  "line": 3
+ },
+ {
+  "word": "So",
+  "start": 12.32,
+  "end": 12.4,
+  "line": 4
+ },
+ {
+  "word": "the",
+  "start": 12.4,
+  "end": 12.47,
+  "line": 4
+ },
+ {
+  "word": "city",
+  "start": 12.47,
+  "end": 12.71,
+  "line": 4
+ },
+ {
+  "word": "lays",
+  "start": 12.71,
+  "end": 12.95,
+  "line": 4
+ },
+ {
+  "word": "sewer",
+  "start": 12.95,
+  "end": 13.28,
+  "line": 4
+ },
+ {
+  "word": "pipes",
+  "start": 13.28,
+  "end": 13.64,
+  "line": 4
+ },
+ {
+  "word": "on",
+  "start": 13.64,
+  "end": 13.75,
+  "line": 4
+ },
+ {
+  "word": "the",
+  "start": 13.75,
+  "end": 13.81,
+  "line": 4
+ },
+ {
+  "word": "streets",
+  "start": 13.81,
+  "end": 14.27,
+  "line": 4
+ },
+ {
+  "word": "and",
+  "start": 14.48,
+  "end": 14.65,
+  "line": 4
+ },
+ {
+  "word": "buries",
+  "start": 14.65,
+  "end": 15.0,
+  "line": 4
+ },
+ {
+  "word": "them",
+  "start": 15.0,
+  "end": 15.15,
+  "line": 4
+ },
+ {
+  "word": "under",
+  "start": 15.15,
+  "end": 15.31,
+  "line": 4
+ },
+ {
+  "word": "several",
+  "start": 15.31,
+  "end": 15.71,
+  "line": 4
+ },
+ {
+  "word": "feet",
+  "start": 15.71,
+  "end": 15.92,
+  "line": 4
+ },
+ {
+  "word": "of",
+  "start": 15.92,
+  "end": 16.01,
+  "line": 4
+ },
+ {
+  "word": "dirt",
+  "start": 16.01,
+  "end": 16.22,
+  "line": 4
+ },
+ {
+  "word": "Now",
+  "start": 16.41,
+  "end": 16.57,
+  "line": 5
+ },
+ {
+  "word": "the",
+  "start": 16.57,
+  "end": 16.65,
+  "line": 5
+ },
+ {
+  "word": "streets",
+  "start": 16.65,
+  "end": 16.98,
+  "line": 5
+ },
+ {
+  "word": "are",
+  "start": 16.98,
+  "end": 17.05,
+  "line": 5
+ },
+ {
+  "word": "higher",
+  "start": 17.05,
+  "end": 17.46,
+  "line": 5
+ },
+ {
+  "word": "than",
+  "start": 17.46,
+  "end": 17.58,
+  "line": 5
+ },
+ {
+  "word": "the",
+  "start": 17.58,
+  "end": 17.64,
+  "line": 5
+ },
+ {
+  "word": "front",
+  "start": 17.64,
+  "end": 17.9,
+  "line": 5
+ },
+ {
+  "word": "doors",
+  "start": 17.9,
+  "end": 18.28,
+  "line": 5
+ },
+ {
+  "word": "So",
+  "start": 18.56,
+  "end": 18.7,
+  "line": 5
+ },
+ {
+  "word": "the",
+  "start": 18.7,
+  "end": 18.77,
+  "line": 5
+ },
+ {
+  "word": "city",
+  "start": 18.77,
+  "end": 19.11,
+  "line": 5
+ },
+ {
+  "word": "lifts",
+  "start": 19.11,
+  "end": 19.42,
+  "line": 5
+ },
+ {
+  "word": "the",
+  "start": 19.42,
+  "end": 19.5,
+  "line": 5
+ },
+ {
+  "word": "buildings",
+  "start": 19.5,
+  "end": 19.99,
+  "line": 5
+ },
+ {
+  "word": "On",
+  "start": 20.14,
+  "end": 20.23,
+  "line": 6
+ },
+ {
+  "word": "Lake",
+  "start": 20.23,
+  "end": 20.41,
+  "line": 6
+ },
+ {
+  "word": "Street",
+  "start": 20.41,
+  "end": 20.76,
+  "line": 6
+ },
+ {
+  "word": "six",
+  "start": 20.88,
+  "end": 21.12,
+  "line": 6
+ },
+ {
+  "word": "hundred",
+  "start": 21.12,
+  "end": 21.39,
+  "line": 6
+ },
+ {
+  "word": "men",
+  "start": 21.39,
+  "end": 21.67,
+  "line": 6
+ },
+ {
+  "word": "crawl",
+  "start": 21.67,
+  "end": 22.02,
+  "line": 6
+ },
+ {
+  "word": "under",
+  "start": 22.02,
+  "end": 22.18,
+  "line": 6
+ },
+ {
+  "word": "a",
+  "start": 22.18,
+  "end": 22.21,
+  "line": 6
+ },
+ {
+  "word": "block",
+  "start": 22.21,
+  "end": 22.49,
+  "line": 6
+ },
+ {
+  "word": "of",
+  "start": 22.49,
+  "end": 22.57,
+  "line": 6
+ },
+ {
+  "word": "shops",
+  "start": 22.57,
+  "end": 23.01,
+  "line": 6
+ },
+ {
+  "word": "ten",
+  "start": 23.25,
+  "end": 23.51,
+  "line": 6
+ },
+ {
+  "word": "jacks",
+  "start": 23.51,
+  "end": 23.88,
+  "line": 6
+ },
+ {
+  "word": "each",
+  "start": 23.88,
+  "end": 24.18,
+  "line": 6
+ },
+ {
+  "word": "On",
+  "start": 24.34,
+  "end": 24.42,
+  "line": 7
+ },
+ {
+  "word": "a",
+  "start": 24.42,
+  "end": 24.45,
+  "line": 7
+ },
+ {
+  "word": "signal",
+  "start": 24.45,
+  "end": 24.89,
+  "line": 7
+ },
+ {
+  "word": "everyone",
+  "start": 24.89,
+  "end": 25.31,
+  "line": 7
+ },
+ {
+  "word": "gives",
+  "start": 25.31,
+  "end": 25.49,
+  "line": 7
+ },
+ {
+  "word": "their",
+  "start": 25.49,
+  "end": 25.59,
+  "line": 7
+ },
+ {
+  "word": "screws",
+  "start": 25.59,
+  "end": 25.94,
+  "line": 7
+ },
+ {
+  "word": "a",
+  "start": 25.94,
+  "end": 25.97,
+  "line": 7
+ },
+ {
+  "word": "little",
+  "start": 25.97,
+  "end": 26.18,
+  "line": 7
+ },
+ {
+  "word": "turn",
+  "start": 26.18,
+  "end": 26.61,
+  "line": 7
+ },
+ {
+  "word": "Then",
+  "start": 26.85,
+  "end": 26.97,
+  "line": 7
+ },
+ {
+  "word": "another",
+  "start": 26.97,
+  "end": 27.38,
+  "line": 7
+ },
+ {
+  "word": "Then",
+  "start": 27.6,
+  "end": 27.79,
+  "line": 7
+ },
+ {
+  "word": "another",
+  "start": 27.79,
+  "end": 28.2,
+  "line": 7
+ },
+ {
+  "word": "The",
+  "start": 28.33,
+  "end": 28.39,
+  "line": 8
+ },
+ {
+  "word": "block",
+  "start": 28.39,
+  "end": 28.75,
+  "line": 8
+ },
+ {
+  "word": "rises",
+  "start": 28.75,
+  "end": 29.14,
+  "line": 8
+ },
+ {
+  "word": "nearly",
+  "start": 29.14,
+  "end": 29.41,
+  "line": 8
+ },
+ {
+  "word": "five",
+  "start": 29.41,
+  "end": 29.76,
+  "line": 8
+ },
+ {
+  "word": "feet",
+  "start": 29.76,
+  "end": 30.08,
+  "line": 8
+ },
+ {
+  "word": "and",
+  "start": 30.33,
+  "end": 30.46,
+  "line": 8
+ },
+ {
+  "word": "the",
+  "start": 30.46,
+  "end": 30.52,
+  "line": 8
+ },
+ {
+  "word": "shopkeepers",
+  "start": 30.52,
+  "end": 31.11,
+  "line": 8
+ },
+ {
+  "word": "never",
+  "start": 31.11,
+  "end": 31.32,
+  "line": 8
+ },
+ {
+  "word": "stop",
+  "start": 31.32,
+  "end": 31.63,
+  "line": 8
+ },
+ {
+  "word": "selling",
+  "start": 31.63,
+  "end": 32.01,
+  "line": 8
+ },
+ {
+  "word": "Luckily",
+  "start": 32.17,
+  "end": 32.58,
+  "line": 9
+ },
+ {
+  "word": "it",
+  "start": 32.58,
+  "end": 32.64,
+  "line": 9
+ },
+ {
+  "word": "works",
+  "start": 32.64,
+  "end": 32.88,
+  "line": 9
+ },
+ {
+  "word": "so",
+  "start": 32.88,
+  "end": 33.04,
+  "line": 9
+ },
+ {
+  "word": "well",
+  "start": 33.04,
+  "end": 33.31,
+  "line": 9
+ },
+ {
+  "word": "that",
+  "start": 33.31,
+  "end": 33.43,
+  "line": 9
+ },
+ {
+  "word": "a",
+  "start": 33.43,
+  "end": 33.46,
+  "line": 9
+ },
+ {
+  "word": "giant",
+  "start": 33.46,
+  "end": 33.85,
+  "line": 9
+ },
+ {
+  "word": "hotel",
+  "start": 33.85,
+  "end": 34.27,
+  "line": 9
+ },
+ {
+  "word": "signs",
+  "start": 34.27,
+  "end": 34.69,
+  "line": 9
+ },
+ {
+  "word": "up",
+  "start": 34.69,
+  "end": 34.79,
+  "line": 9
+ },
+ {
+  "word": "next",
+  "start": 34.79,
+  "end": 35.1,
+  "line": 9
+ },
+ {
+  "word": "Unluckily",
+  "start": 35.29,
+  "end": 35.73,
+  "line": 10
+ },
+ {
+  "word": "for",
+  "start": 35.73,
+  "end": 35.86,
+  "line": 10
+ },
+ {
+  "word": "the",
+  "start": 35.86,
+  "end": 35.94,
+  "line": 10
+ },
+ {
+  "word": "crew",
+  "start": 35.94,
+  "end": 36.25,
+  "line": 10
+ },
+ {
+  "word": "the",
+  "start": 36.25,
+  "end": 36.35,
+  "line": 10
+ },
+ {
+  "word": "hotel",
+  "start": 36.35,
+  "end": 36.74,
+  "line": 10
+ },
+ {
+  "word": "stays",
+  "start": 36.74,
+  "end": 37.08,
+  "line": 10
+ },
+ {
+  "word": "open",
+  "start": 37.08,
+  "end": 37.47,
+  "line": 10
+ },
+ {
+  "word": "so",
+  "start": 37.68,
+  "end": 37.81,
+  "line": 10
+ },
+ {
+  "word": "five",
+  "start": 37.81,
+  "end": 38.14,
+  "line": 10
+ },
+ {
+  "word": "hundred",
+  "start": 38.14,
+  "end": 38.37,
+  "line": 10
+ },
+ {
+  "word": "men",
+  "start": 38.37,
+  "end": 38.6,
+  "line": 10
+ },
+ {
+  "word": "lift",
+  "start": 38.6,
+  "end": 38.83,
+  "line": 10
+ },
+ {
+  "word": "it",
+  "start": 38.83,
+  "end": 38.92,
+  "line": 10
+ },
+ {
+  "word": "six",
+  "start": 38.92,
+  "end": 39.19,
+  "line": 10
+ },
+ {
+  "word": "feet",
+  "start": 39.19,
+  "end": 39.5,
+  "line": 10
+ },
+ {
+  "word": "guests",
+  "start": 39.71,
+  "end": 40.07,
+  "line": 10
+ },
+ {
+  "word": "and",
+  "start": 40.07,
+  "end": 40.19,
+  "line": 10
+ },
+ {
+  "word": "all",
+  "start": 40.19,
+  "end": 40.49,
+  "line": 10
+ },
+ {
+  "word": "You",
+  "start": 40.64,
+  "end": 40.7,
+  "line": 11
+ },
+ {
+  "word": "see",
+  "start": 40.7,
+  "end": 40.99,
+  "line": 11
+ },
+ {
+  "word": "a",
+  "start": 40.99,
+  "end": 41.03,
+  "line": 11
+ },
+ {
+  "word": "screw",
+  "start": 41.03,
+  "end": 41.33,
+  "line": 11
+ },
+ {
+  "word": "is",
+  "start": 41.33,
+  "end": 41.4,
+  "line": 11
+ },
+ {
+  "word": "just",
+  "start": 41.4,
+  "end": 41.61,
+  "line": 11
+ },
+ {
+  "word": "a",
+  "start": 41.61,
+  "end": 41.64,
+  "line": 11
+ },
+ {
+  "word": "ramp",
+  "start": 41.64,
+  "end": 42.0,
+  "line": 11
+ },
+ {
+  "word": "wrapped",
+  "start": 42.0,
+  "end": 42.28,
+  "line": 11
+ },
+ {
+  "word": "around",
+  "start": 42.28,
+  "end": 42.52,
+  "line": 11
+ },
+ {
+  "word": "a",
+  "start": 42.52,
+  "end": 42.56,
+  "line": 11
+ },
+ {
+  "word": "pole",
+  "start": 42.56,
+  "end": 42.9,
+  "line": 11
+ },
+ {
+  "word": "A",
+  "start": 43.05,
+  "end": 43.09,
+  "line": 12
+ },
+ {
+  "word": "gentle",
+  "start": 43.09,
+  "end": 43.47,
+  "line": 12
+ },
+ {
+  "word": "ramp",
+  "start": 43.47,
+  "end": 43.81,
+  "line": 12
+ },
+ {
+  "word": "is",
+  "start": 43.81,
+  "end": 43.95,
+  "line": 12
+ },
+ {
+  "word": "easier",
+  "start": 43.95,
+  "end": 44.31,
+  "line": 12
+ },
+ {
+  "word": "than",
+  "start": 44.31,
+  "end": 44.45,
+  "line": 12
+ },
+ {
+  "word": "a",
+  "start": 44.45,
+  "end": 44.48,
+  "line": 12
+ },
+ {
+  "word": "wall",
+  "start": 44.48,
+  "end": 45.01,
+  "line": 12
+ },
+ {
+  "word": "even",
+  "start": 45.24,
+  "end": 45.45,
+  "line": 12
+ },
+ {
+  "word": "though",
+  "start": 45.45,
+  "end": 45.57,
+  "line": 12
+ },
+ {
+  "word": "you",
+  "start": 45.57,
+  "end": 45.73,
+  "line": 12
+ },
+ {
+  "word": "end",
+  "start": 45.73,
+  "end": 45.95,
+  "line": 12
+ },
+ {
+  "word": "up",
+  "start": 45.95,
+  "end": 46.11,
+  "line": 12
+ },
+ {
+  "word": "just",
+  "start": 46.11,
+  "end": 46.37,
+  "line": 12
+ },
+ {
+  "word": "as",
+  "start": 46.37,
+  "end": 46.49,
+  "line": 12
+ },
+ {
+  "word": "high",
+  "start": 46.49,
+  "end": 46.85,
+  "line": 12
+ },
+ {
+  "word": "Each",
+  "start": 47.02,
+  "end": 47.21,
+  "line": 13
+ },
+ {
+  "word": "turn",
+  "start": 47.21,
+  "end": 47.48,
+  "line": 13
+ },
+ {
+  "word": "lifts",
+  "start": 47.48,
+  "end": 47.73,
+  "line": 13
+ },
+ {
+  "word": "only",
+  "start": 47.73,
+  "end": 47.95,
+  "line": 13
+ },
+ {
+  "word": "a",
+  "start": 47.95,
+  "end": 48.0,
+  "line": 13
+ },
+ {
+  "word": "tiny",
+  "start": 48.0,
+  "end": 48.35,
+  "line": 13
+ },
+ {
+  "word": "bit",
+  "start": 48.35,
+  "end": 48.57,
+  "line": 13
+ },
+ {
+  "word": "but",
+  "start": 48.84,
+  "end": 48.99,
+  "line": 13
+ },
+ {
+  "word": "it",
+  "start": 48.99,
+  "end": 49.05,
+  "line": 13
+ },
+ {
+  "word": "lets",
+  "start": 49.05,
+  "end": 49.26,
+  "line": 13
+ },
+ {
+  "word": "one",
+  "start": 49.26,
+  "end": 49.51,
+  "line": 13
+ },
+ {
+  "word": "man",
+  "start": 49.51,
+  "end": 49.82,
+  "line": 13
+ },
+ {
+  "word": "push",
+  "start": 49.82,
+  "end": 50.06,
+  "line": 13
+ },
+ {
+  "word": "like",
+  "start": 50.06,
+  "end": 50.21,
+  "line": 13
+ },
+ {
+  "word": "a",
+  "start": 50.21,
+  "end": 50.26,
+  "line": 13
+ },
+ {
+  "word": "dozen",
+  "start": 50.26,
+  "end": 50.62,
+  "line": 13
+ },
+ {
+  "word": "The",
+  "start": 50.78,
+  "end": 50.84,
+  "line": 14
+ },
+ {
+  "word": "guests",
+  "start": 50.84,
+  "end": 51.17,
+  "line": 14
+ },
+ {
+  "word": "barely",
+  "start": 51.17,
+  "end": 51.49,
+  "line": 14
+ },
+ {
+  "word": "notice",
+  "start": 51.49,
+  "end": 51.95,
+  "line": 14
+ },
+ {
+  "word": "One",
+  "start": 52.13,
+  "end": 52.3,
+  "line": 15
+ },
+ {
+  "word": "man",
+  "start": 52.3,
+  "end": 52.56,
+  "line": 15
+ },
+ {
+  "word": "only",
+  "start": 52.56,
+  "end": 52.89,
+  "line": 15
+ },
+ {
+  "word": "spotted",
+  "start": 52.89,
+  "end": 53.3,
+  "line": 15
+ },
+ {
+  "word": "the",
+  "start": 53.3,
+  "end": 53.37,
+  "line": 15
+ },
+ {
+  "word": "front",
+  "start": 53.37,
+  "end": 53.61,
+  "line": 15
+ },
+ {
+  "word": "steps",
+  "start": 53.61,
+  "end": 53.93,
+  "line": 15
+ },
+ {
+  "word": "getting",
+  "start": 53.93,
+  "end": 54.19,
+  "line": 15
+ },
+ {
+  "word": "steeper",
+  "start": 54.19,
+  "end": 54.62,
+  "line": 15
+ },
+ {
+  "word": "every",
+  "start": 54.62,
+  "end": 54.87,
+  "line": 15
+ },
+ {
+  "word": "morning",
+  "start": 54.87,
+  "end": 55.33,
+  "line": 15
+ },
+ {
+  "word": "When",
+  "start": 55.71,
+  "end": 55.81,
+  "line": 15
+ },
+ {
+  "word": "he",
+  "start": 55.81,
+  "end": 55.89,
+  "line": 15
+ },
+ {
+  "word": "checked",
+  "start": 55.89,
+  "end": 56.23,
+  "line": 15
+ },
+ {
+  "word": "out",
+  "start": 56.23,
+  "end": 56.64,
+  "line": 15
+ },
+ {
+  "word": "the",
+  "start": 56.64,
+  "end": 56.74,
+  "line": 15
+ },
+ {
+  "word": "windows",
+  "start": 56.74,
+  "end": 57.16,
+  "line": 15
+ },
+ {
+  "word": "were",
+  "start": 57.16,
+  "end": 57.28,
+  "line": 15
+ },
+ {
+  "word": "above",
+  "start": 57.28,
+  "end": 57.52,
+  "line": 15
+ },
+ {
+  "word": "his",
+  "start": 57.52,
+  "end": 57.68,
+  "line": 15
+ },
+ {
+  "word": "head",
+  "start": 57.68,
+  "end": 58.0,
+  "line": 15
+ },
+ {
+  "word": "One",
+  "start": 58.15,
+  "end": 58.24,
+  "line": 16
+ },
+ {
+  "word": "of",
+  "start": 58.24,
+  "end": 58.32,
+  "line": 16
+ },
+ {
+  "word": "the",
+  "start": 58.32,
+  "end": 58.39,
+  "line": 16
+ },
+ {
+  "word": "men",
+  "start": 58.39,
+  "end": 58.71,
+  "line": 16
+ },
+ {
+  "word": "running",
+  "start": 58.71,
+  "end": 58.95,
+  "line": 16
+ },
+ {
+  "word": "the",
+  "start": 58.95,
+  "end": 59.02,
+  "line": 16
+ },
+ {
+  "word": "job",
+  "start": 59.02,
+  "end": 59.48,
+  "line": 16
+ },
+ {
+  "word": "was",
+  "start": 59.59,
+  "end": 59.75,
+  "line": 16
+ },
+ {
+  "word": "George",
+  "start": 59.75,
+  "end": 60.1,
+  "line": 16
+ },
+ {
+  "word": "Pullman",
+  "start": 60.1,
+  "end": 60.49,
+  "line": 16
+ },
+ {
+  "word": "And",
+  "start": 60.64,
+  "end": 60.73,
+  "line": 17
+ },
+ {
+  "word": "lifting",
+  "start": 60.73,
+  "end": 61.04,
+  "line": 17
+ },
+ {
+  "word": "a",
+  "start": 61.04,
+  "end": 61.07,
+  "line": 17
+ },
+ {
+  "word": "hotel",
+  "start": 61.07,
+  "end": 61.71,
+  "line": 17
+ },
+ {
+  "word": "without",
+  "start": 61.71,
+  "end": 61.98,
+  "line": 17
+ },
+ {
+  "word": "waking",
+  "start": 61.98,
+  "end": 62.44,
+  "line": 17
+ },
+ {
+  "word": "anyone",
+  "start": 62.56,
+  "end": 62.91,
+  "line": 17
+ },
+ {
+  "word": "turned",
+  "start": 62.91,
+  "end": 63.19,
+  "line": 17
+ },
+ {
+  "word": "out",
+  "start": 63.19,
+  "end": 63.36,
+  "line": 17
+ },
+ {
+  "word": "to",
+  "start": 63.36,
+  "end": 63.44,
+  "line": 17
+ },
+ {
+  "word": "be",
+  "start": 63.44,
+  "end": 63.55,
+  "line": 17
+ },
+ {
+  "word": "good",
+  "start": 63.55,
+  "end": 63.77,
+  "line": 17
+ },
+ {
+  "word": "practice",
+  "start": 63.77,
+  "end": 64.33,
+  "line": 17
+ },
+ {
+  "word": "he",
+  "start": 64.65,
+  "end": 64.73,
+  "line": 17
+ },
+ {
+  "word": "got",
+  "start": 64.73,
+  "end": 64.94,
+  "line": 17
+ },
+ {
+  "word": "rich",
+  "start": 64.94,
+  "end": 65.17,
+  "line": 17
+ },
+ {
+  "word": "selling",
+  "start": 65.17,
+  "end": 65.49,
+  "line": 17
+ },
+ {
+  "word": "trains",
+  "start": 65.49,
+  "end": 65.86,
+  "line": 17
+ },
+ {
+  "word": "you",
+  "start": 65.86,
+  "end": 65.95,
+  "line": 17
+ },
+ {
+  "word": "sleep",
+  "start": 65.95,
+  "end": 66.24,
+  "line": 17
+ },
+ {
+  "word": "in",
+  "start": 66.24,
+  "end": 66.42,
+  "line": 17
+ }
+]
