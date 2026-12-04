@@ -47,7 +47,7 @@ bed = music + sfx. margin = voice - bed (integrated over the section). speech me
 | lamp+medal (14-15) | 51.67-58.43 | -14.7 | -25.7 | -36.9 | -25.4 | 10.8 | 10.6 | 5.8 |
 | finale (16) | 58.43-65.00 | -15.4 | -24.6 | -37.6 | -24.4 | 9.0 | 9.2 | 6.2 |
 
-## Music map (original pond tune, D major, 104 bpm)
+## Music map (original honeymoon tune, F major, 104 bpm)
 Music target per section, LU under the voice (after a -3 dB speech duck keyed from words.json): hook -10.5, shop -10.5, cards -11.5, alps -10.0, unluckily -10.5, science -12.0, lamp -11.0, finale -10.0. Applied section gains (dB): hook -10.3, shop -9.0, cards -10.3, alps -10.0, unluckily -4.8, science -11.7, lamp -9.9, finale -12.0.
 
 Rides (music only, dB):  - so quiet sentence-final words stay on top and the band blooms in the gaps after them.
@@ -161,3 +161,4 @@ Level convention: every EVENT has a naive level (LU vs the voice stem, as the ev
 | 91 | 61.167 | 1835.0 | whoosh_cut | camera cut accent | -18 | -24.0 | -38.5 | +0.00 |
 | 92 | 62.000 | 1860.0 | ting | the thermometer raised | -15 | -21.0 | -35.5 | +0.00 |
 | 93 | 62.733 | 1882.0 | sparkle | honeymoon: sparkle | -13 | -19.0 | -33.5 | +0.00 |
+| 94 | 63.333 | 1900.0 | whoosh_cut | camera cut accent | -18 | -24.0 | -38.5 | +0.00 |

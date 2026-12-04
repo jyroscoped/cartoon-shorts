@@ -410,7 +410,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
       man(out, cam, JOULE, jo, t, no ? "nervous" : "neutral", { look: 1, wave: 0.3, headTilt: no ? -0.1 : 0.05 }, [W.no], 1, 1.4);
       thermo(out, cam, jo, 0.4, 1, 1, 0.04);
       man(out, cam, AMELIA, am, t, f >= W.reading - 2 ? "smile" : "smile_closed", { look: -1 }, [W.reading], 1, 1.4);
-      if (f >= W.record - 2) fxAt(out, "towel", 300, 260, (p) => fxTowel(p), off(cam, am, -0.42, 1.12, 0.12), 0.42, 0.36);
+      if (f >= W.record - 2) fxAt(out, "towel", 300, 260, (p) => fxTowel(p), off(cam, am, -0.3, 1.12, 0.12), 0.42, 0.36);
       spray(out, t, P_([-3.0, 0.3, 15.9]), 4, 0.85);
       for (let k = 0; k < 5; k++) { const u = (t * 1.3 + k / 5) % 1, base = off(cam, jo, 0.6 + 0.05 * k, 1.35, 0.08); fxAt(out, "drip", 120, 120, (p) => fxDrip(p), [base[0], base[1] - 0.9 * u * u, base[2]], 0.05 * Math.sin(Math.PI * u) + 0.005); }
       break;

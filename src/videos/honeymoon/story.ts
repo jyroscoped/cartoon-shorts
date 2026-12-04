@@ -169,7 +169,7 @@ const S6b = (f: number) => dolly(P([-18, 3.6, -16]), P([-6, 2.6, 4]), pushK(f, W
 // 7: snowy peaks from high up; the couple breathing it in; the falls, lots of them
 const S7a = (f: number) => dolly(P([4, 34, -60]), P([0, 40, 80]), pushK(f, 882, 0.0016), { fov: 50, roll: 0.02 });
 const S7b = (f: number) => dolly(P([-0.7, 1.7, -7.4]), P([-1.3, 1.45, -2.8]), pushK(f, W.fresh - 3, 0.0024, 0.005), { fov: 44, roll: -0.04 });
-const S7c = (f: number) => dolly(P([0.2, 2.5, -12.6]), P([-0.9, 6.2, 10]), pushK(f, W.waterfalls2 - 3, 0.002, 0.005), { fov: 58, roll: 0.03 });
+const S7c = (f: number) => dolly(P([-0.4, 2.5, -12.6]), P([-1.7, 5.6, 10]), pushK(f, W.waterfalls2 - 3, 0.002, 0.005), { fov: 58, roll: 0.03 });
 // 8: on the road they meet Thomson; Joule explains, pointing at the falls
 const S8a = (f: number) => dolly(P([2.9, 1.75, -14.6]), P([2.75, 1.3, -6.5]), pushK(f, 1002, 0.0022, 0.005), { fov: 48, roll: 0.03 });
 const S8b = (f: number) => dolly(P([3.4, 1.65, -11.9]), P([3.05, 1.4, -6.4]), pushK(f, W.measuring - 3, 0.0026, 0.006), { fov: 44, roll: -0.04 });
@@ -184,7 +184,7 @@ const S14b = (f: number) => dolly(SH([0.3, 1.5, -1.5]), SH([-0.25, 1.3, 0.9]), p
 const S16a = (f: number) => dolly(P([-5.4, 3.0, -15.5]), P([0.2, 4.2, 6]), pushK(f, 1749, 0.0018, 0.004), { fov: 54, roll: 0.03 });
 const S16b = (f: number) => dolly(P([-0.75, 1.75, -9.0]), P([-1.22, 1.42, -2.75]), pushK(f, W.man - 3, 0.0026, 0.006), { fov: 46, roll: -0.03 });
 // the closing shot: a slow crane back and up from the couple to the golden falls
-const S16c = (f: number) => dolly(P([-0.9, 2.3, -8.0]), P([-1.1, 3.4, 4.0]), pushK(f, W.honeymoon2 + 16, -0.009), { fov: 50, roll: 0.02 });
+const S16c = (f: number) => dolly(P([-0.9, 3.6, -8.5]), P([-1.1, 3.0, 4.0]), pushK(f, W.honeymoon2 + 16, -0.011), { fov: 50, roll: 0.02 });
 
 const CAMS: Record<number, Key[]> = {
   1: [{ f: 0, s: S1a }, { f: W.thermometer - 3, cut: true, s: S1b }],

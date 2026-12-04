@@ -245,7 +245,7 @@ export class World {
     const wc = golden ? ["#3f7896", "#e8ac74", "#ffe2b0", "#2c5470", "#d49a6a", "#f2c088", "#4a4a30"]
       : ["#2f8f98", "#4f9fbe", "#e4f6f4", "#1c5f6a", "#5fa4d0", "#c4e2f4", "#3f7a48"];
     [W.wNearC, W.wFarC, W.wCrest, W.wTrough, W.mNear, W.mFar, W.mTree].forEach((u, i) => untone(wc[i], u.value));
-    W.wShade.value.set(...K.water.shade);
+    if (golden) W.wShade.value.set(0.62, 0.5, 0.42); else W.wShade.value.set(...K.water.shade); // amber evening pool
     this.props.falls.setLook(golden, night);
     if (!this.mtns) this.mtns = this.root.getObjectByName("mountains") ?? null;
     if (this.mtns) this.mtns.visible = cam.position.z > -400 && cam.position.x > -500;
