@@ -1,6 +1,6 @@
-// The whole film as one three.js scene: sky, the sets (sets.ts: the Alpine valley and its falls, the Manchester street,
-// the workshop), the pool, falls and apparatus posed every frame from the story, clouds and the cast. update(id, f, camera) poses everything for shot
-// `id` at frame f (pure function of id + f).
+// The whole film as one three.js scene: sky, the sets (sets.ts: the desert with the Nile, mesas, temple and camp, the
+// tomb chamber, the lab), the sledge, the Nile and the lab props posed every frame from the story, clouds and the cast.
+// update(id, f, camera) poses everything for shot `id` at frame f (pure function of id + f).
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { staticFile } from "remotion";
@@ -11,14 +11,11 @@ import { LIGHTS, LOOK, LightPreset, LightName } from "../../engine/lights";
 import { TONE, CHAR, untone } from "../../engine/shade";
 import { NOINK } from "../../engine/ink";
 import { Pool, Actor, Fx, stage } from "./cast";
-import { FPS, SHOTS, camAt, V3, FOREGROUND, ShotDef, propPose, FOG_SHOT, aurAt } from "./story";
-import { ShortProps, buildSets, nightView, dayView } from "./sets";
-import { lam } from "../../engine/build";
+import { FPS, SHOTS, camAt, V3, FOREGROUND, ShotDef, propPose, FOG_SHOT, aurAt, sledgeZ } from "./story";
+import { ShortProps, buildSets, fgProp, hgt } from "./sets";
 
 // ---------------- assets ----------------
-const KENNEY = ["tree_oak", "tree_default", "tree_detailed", "tree_fat", "tree_cone", "tree-high-round", "tree", "plant_bushLarge", "plant_bushDetailed",
-  "plant_bush", "hedge", "flower_redA", "flower_yellowA", "flower_purpleA", "grass_large", "grass", "lily_large", "lantern", "cart", "stall-red",
-  "stall-green", "stall-bench", "banner-red", "banner-green", "windmill", "canoe"];
+const KENNEY = ["lantern"];
 let kitP: Promise<Kit> | null = null;
 export const loadKit = () => {
   if (!kitP) {
@@ -44,8 +41,16 @@ const haloTex = () => ctex("sunHalo", 256, 256, (g) => {
   g.putImageData(im, 0, 0);
 });
 /** per-shot sun override (lighting.md 9.1 notes: front-light the town wide); story.ts ShotDef sunAz/sunEl win if present */
-// the finale: the low sun behind the camera, so the falls and the rock wall catch the gold
-const SUN_SHOT: Record<number, { az?: number; el?: number }> = { 16: { az: 160, el: 11 }, 1: { az: 145, el: 38 }, 6: { az: 150, el: 40 }, 7: { az: 145, el: 38 } };
+// desert day: a lower, raking afternoon sun from the side for long blue shadows and value contrast; the golden finale:
+// the low sun to the side and ahead, rim-lighting the statue and the crew
+const SUN_SHOT: Record<number, { az?: number; el?: number }> = {
+  1: { az: 115, el: 34 }, 2: { az: 100, el: 30 }, 3: { az: 70, el: 34 }, 4: { az: 120, el: 32 }, 5: { az: 125, el: 34 },
+  11: { az: 120, el: 34 }, 14: { az: 110, el: 30 }, 15: { az: 95, el: 30 }, 16: { az: 70, el: 11 },
+};
+/** the desert day sky: a pale warm haze on the horizon going up into a clear deep blue (on-screen targets) */
+const DESERT_SKY = { c: ["#f0dcb8", "#cfd8dc", "#9cc0e4", "#6a9edc", "#4a86d6"], e: [0, 3, 9, 18, 40] };
+const DESERT_FOG = "#ead6b0";
+const EGYPT = new Set([1, 2, 3, 4, 5, 11, 14, 15]);
 const smokeTex = () => ctex("smoke", 256, 256, (g) => {
   const p = new Pen(g);
   for (const [x, y, r, c] of [[90, 150, 60, "#8f8d96"], [150, 120, 70, "#a3a1aa"], [170, 165, 55, "#8f8d96"], [120, 100, 50, "#b4b2ba"]] as const) p.ell(x, y, r, r * 0.85, c, 0);
@@ -78,11 +83,10 @@ export class World {
   private sunDisc: THREE.Sprite; private sunHalo: THREE.Sprite;
   private sunCache = new Map<number, THREE.Vector3>();
   private cloudMaps: Record<LightName, THREE.Texture[]>;
-  private fgs: { o: THREE.Object3D; a: number; b: number }[] = [];
+  private fgs: { o: THREE.Object3D; a: number; b: number; pos: V3; ride: boolean }[] = [];
   private props = new ShortProps();
   private smoke: { m: THREE.Mesh; mat: THREE.MeshLambertMaterial; top: V3; k: number }[] = [];
   private clouds: THREE.Mesh[] = [];
-  private mtns: THREE.Object3D | null = null;
   private frustum = new THREE.Frustum();
   private m4 = new THREE.Matrix4(); private v = new THREE.Vector3(); private sph = new THREE.Sphere();
 
@@ -160,14 +164,14 @@ export class World {
         m.layers.set(NOINK);
         this.smoke.push({ m, mat, top: top as unknown as V3, k: k / n }); R.add(m);
       }
-    // water, ships, the trough
+    // the sledge, the Nile, the lab props
     R.add(this.props.group);
     // the CAM agent's near framing objects: built once, never passed through the sight-line filter, toggled per frame
     for (const fg of FOREGROUND) {
-      const o = kitClone(kit, fg.kit, fg.s ?? 1);
+      const o = fgProp(fg.kit, fg.s ?? 1) ?? kitClone(kit, fg.kit, fg.s ?? 1);
       if (!o) continue;
       o.position.set(...fg.pos); o.rotation.y = fg.yaw ?? 0; o.visible = false;
-      this.fgs.push({ o, a: fg.a, b: fg.b }); R.add(o);
+      this.fgs.push({ o, a: fg.a, b: fg.b, pos: fg.pos, ride: !!fg.ride }); R.add(o);
     }
   }
 
@@ -217,13 +221,14 @@ export class World {
     CHAR.uBodyGrad.value = L.bodyGrad; CHAR.uSideTint.value.set(...L.sideTint);
     // ---- sky, fog (colour = horizon colour, linear fogNear -> fogFar), sun disc + halo, clouds ----
     const su = this.skyMat.uniforms;
-    K.sky.c.forEach((h, i) => untone(h, su["c" + i].value));
-    const e = K.sky.e.map((deg) => THREE.MathUtils.degToRad(deg));
+    const egypt = EGYPT.has(id), skyL = egypt && s.light === "day" ? DESERT_SKY : K.sky;
+    skyL.c.forEach((h, i) => untone(h, su["c" + i].value));
+    const e = skyL.e.map((deg) => THREE.MathUtils.degToRad(deg));
     su.e.value.set(e[1], e[2], e[3], e[4]);
     const night = s.light === "night" || s.light === "lamp";
     su.aur.value = aurAt(id, f); su.at.value = t; su.stars.value = night ? 1 : 0;
     this.sky.position.copy(cam.position);
-    untone(L.fog, this.fog.color); this.fog.near = FOG_SHOT[id]?.[0] ?? L.fogNear; this.fog.far = FOG_SHOT[id]?.[1] ?? L.fogFar;
+    untone(egypt && s.light === "day" ? DESERT_FOG : L.fog, this.fog.color); this.fog.near = FOG_SHOT[id]?.[0] ?? L.fogNear; this.fog.far = FOG_SHOT[id]?.[1] ?? L.fogFar;
     scene.fog = this.fog; scene.background = null;
     const showSun = s.light === "golden";
     this.sunDisc.visible = this.sunHalo.visible = showSun;
@@ -240,22 +245,19 @@ export class World {
       mat.map = this.cloudMaps[s.light][i % 4];
       m.visible = !night;
     }
-    // ---- water colours (on-screen targets, tone-map-inverted): a clear green-blue Alpine pool, gold in the evening ----
+    // ---- water colours (on-screen targets, tone-map-inverted): the Nile green-blue by day, gold in the evening ----
     const W = this.props.WU, golden = s.light === "golden";
-    const wc = golden ? ["#3f7896", "#e8ac74", "#ffe2b0", "#2c5470", "#d49a6a", "#f2c088", "#4a4a30"]
-      : ["#2f8f98", "#4f9fbe", "#e4f6f4", "#1c5f6a", "#5fa4d0", "#c4e2f4", "#3f7a48"];
+    const wc = golden ? ["#4a7896", "#f0b47a", "#ffe2b0", "#2c5470", "#d49a6a", "#f2c088", "#4a4a30"]
+      : ["#2f8a9a", "#7fb4d0", "#e4f6f4", "#1c5f6a", "#6aa8d8", "#c4e2f4", "#3f7a48"];
     [W.wNearC, W.wFarC, W.wCrest, W.wTrough, W.mNear, W.mFar, W.mTree].forEach((u, i) => untone(wc[i], u.value));
-    if (golden) W.wShade.value.set(0.62, 0.5, 0.42); else W.wShade.value.set(...K.water.shade); // amber evening pool
-    this.props.falls.setLook(golden, night);
-    if (!this.mtns) this.mtns = this.root.getObjectByName("mountains") ?? null;
-    if (this.mtns) this.mtns.visible = cam.position.z > -400 && cam.position.x > -500;
-    // the workshop window shows the street by day and the night sky in the lamp shot
-    const view = lam("view1", () => ({})) as THREE.MeshLambertMaterial, want = s.light === "lamp" ? nightView() : dayView();
-    if (view.emissiveMap !== want) { view.emissiveMap = want; view.needsUpdate = true; }
+    if (golden) W.wShade.value.set(0.62, 0.5, 0.42); else W.wShade.value.set(...K.water.shade);
     // ---- foreground framing objects: inside their frames AND their own shot (so a crossfade layer never shows them) ----
-    for (const g of this.fgs) g.o.visible = f >= g.a && f < g.b && g.a < s.b && g.b > s.a;
+    for (const g of this.fgs) {
+      g.o.visible = f >= g.a && f < g.b && g.a < s.b && g.b > s.a;
+      if (g.ride && g.o.visible) g.o.position.set(g.pos[0], g.pos[1] + 0.2 + hgt(g.pos[0], g.pos[2] + sledgeZ(f)), g.pos[2] + sledgeZ(f));
+    }
     // ---- the posed props ----
-    this.props.update(propPose(id, f), t, cam);
+    this.props.update(id, propPose(id, f), t);
     for (const sm of this.smoke) {
       const u = (t * 0.11 + sm.k) % 1, sz = 3 + u * 9;
       sm.m.position.set(sm.top[0] - u * 18, sm.top[1] + u * 13 + u * u * 4, sm.top[2] + u * 3);
@@ -264,7 +266,7 @@ export class World {
     }
     // ---- cast + effects ----
     const right = V(0, 0, 0).setFromMatrixColumn(cam.matrixWorld, 0);
-    const st = stage(id, t, { pos: cam.position, right });
+    const st = stage(id, t, { pos: cam.position, right, fwd: cam.getWorldDirection(new THREE.Vector3()) });
     this.frustum.setFromProjectionMatrix(this.m4.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse));
     const tint = s.light === "golden" ? "#ffcf9e" : "#ffffff";
     let ai = 0;

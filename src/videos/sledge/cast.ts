@@ -4,9 +4,9 @@
 // the sun, painted crescent in the drawing); standing ones get a soft multiply contact blob. Effects are unlit cards.
 // Cards, effects and blobs live on the NOINK layer so the world ink pass never outlines their quads.
 import * as THREE from "three";
-import { Pen, bodyFront, bodySide, fxShadow, fxContact, fxBurst, SKINS, townsfolk, ropeman, Outfit, Expr, FrontOpts, SideOpts } from "../../engine/toon";
-import { sparkle, fxSparks, fxBang, fxPuff, fxHeat, fxThermo, fxPetal, fxTowel, fxDrip, fxFallCard, fxNiagaraCard, fxJiggleCard, fxHeatCard, fxClipCard, fxMedalCard, fxLabel } from "./fx";
-import { FPS, D0, SHOTS, V3, clamp01, W, CARD_AT, VALLEY, STREET, SHOP, NEAR_AT, AMELIA_AT, ROAD_Z, BENCH_Y, THERMO_TOP } from "./story";
+import { Pen, bodyFront, bodySide, fxShadow, fxContact, fxBurst, SKINS, SCIENTIST, Outfit, Expr, FrontOpts, SideOpts } from "../../engine/toon";
+import { sparkle, fxSparks, fxBang, fxWhat, fxPuff, fxDrip, fxJug, fxStream, fxSplashLow, fxHalo, fxShovel, fxHalfCard, fxBridgeCard } from "./fx";
+import { FPS, D0, SHOTS, V3, clamp01, W, CARD_AT, TOMB, LAB, SL, POUR_AT, ROPES, CASTLES, BENCH_Y, HAUL0, HAUL_DZ, HAULERS_PER_ROPE, sledgeZ } from "./story";
 import { NOINK } from "../../engine/ink";
 import type { LightName } from "../../engine/lights";
 import { cardShade, blobMaterial, CARD_K } from "../../engine/cardshade";
@@ -112,7 +112,7 @@ export type Place = {
 };
 export type FxPlace = { key: string; cw: number; ch: number; draw: (p: Pen) => void; x: number; y: number; z: number; w: number; h: number; flat?: boolean; rot?: number; soft?: boolean };
 /** sun = world direction TOWARD the sun (optional: when absent the scene's shadow-casting light is used) */
-export type CamInfo = { pos: THREE.Vector3; right: THREE.Vector3; sun?: THREE.Vector3 };
+export type CamInfo = { pos: THREE.Vector3; right: THREE.Vector3; sun?: THREE.Vector3; fwd?: THREE.Vector3 };
 
 const hh = (i: number, s = 0) => { const v = Math.sin(i * 127.1 + s * 311.7) * 43758.5453; return v - Math.floor(v); };
 const q = (v: number, n = 120) => Math.round(v * n) / n;
@@ -226,7 +226,7 @@ const add = (out: Stage, cam: CamInfo, who: Who, at: V3, fo: FrontOpts, opts: { 
   out.places.push(pl);
   if (!opts.noBlob) blob(out, at[0], at[1], at[2], opts.scale ?? 1);
 };
-const cheerWave = (t: number, i: number, on: boolean) => (on && i % 3 !== 2 ? q(Math.sin(t * 9 + i * 1.3), 30) : undefined);
+export const cheerWave = (t: number, i: number, on: boolean) => (on && i % 3 !== 2 ? q(Math.sin(t * 9 + i * 1.3), 30) : undefined);
 
 
 const fxAt = (out: Stage, key: string, cw: number, ch: number, draw: (p: Pen) => void, at: V3, w: number, h = w, more: Partial<FxPlace> = {}) =>
@@ -244,29 +244,43 @@ const burst = (out: Stage, f: number, f0: number, dur: number, at: V3, size: num
 };
 const smooth01 = (x: number) => { const u = clamp01(x); return u * u * (3 - 2 * u); };
 
-// ---------------- the honeymoon cast (our own caricatures, not likenesses) ----------------
-/** Joule: a young brewer's son in a bottle-green coat, top hat, brown beard; bare-headed in his workshop */
-const JOULE_O: Outfit = { jacket: "#2f5f4a", pants: "#5a5048", boots: "#2b2730", hat: "tophat", beard: "#6a4428", moustache: "#6a4428", skin: SKINS[0], buttons: "#e8c45a" };
-const JOULE_SHOP_O: Outfit = { ...JOULE_O, hat: "hair", hair: "#6a4428" };
-/** Amelia: rose dress, plum jacket, bonnet */
-const AMELIA_O: Outfit = { jacket: "#8c4a7a", pants: "#e9a0b8", dress: "#e9a0b8", boots: "#5a3b2a", hat: "bonnet", skin: SKINS[1] };
-/** William Thomson: a very young scientist in a blue coat, ginger hair */
-const THOMSON_O: Outfit = { jacket: "#3f6fb5", pants: "#d8cfb8", boots: "#2b2730", hat: "hair", hair: "#b5652a", skin: SKINS[2] };
-const JOULE: Who = { i: 800, o: JOULE_O, okey: "joule" };
-const JOULE_SHOP: Who = { i: 800, o: JOULE_SHOP_O, okey: "jouleShop" };
-const AMELIA: Who = { i: 801, o: AMELIA_O, okey: "amelia" };
-const THOMSON: Who = { i: 802, o: THOMSON_O, okey: "thomson" };
-const FOLK: Who[] = [0, 1, 2, 3, 4, 5].map((v) => ({ i: 810 + v, o: townsfolk(v), okey: `folk${v}` }));
-const BREWER: Who = { i: 820, o: ropeman(1), okey: "brewer" };
+
+// ---------------- the sledge cast (our own caricatures, not likenesses) ----------------
+const SK = ["#b97a4f", "#a8693f", "#c98a5c", "#9a5f38"];
+const SASH = ["#c0453a", "#2f7fd0", "#d9a441", "#2fa59a"];
+const darker = (h: string) => { const n = parseInt(h.slice(1), 16), c = (s: number) => Math.round(((n >> s) & 255) * 0.72).toString(16).padStart(2, "0"); return `#${c(16)}${c(8)}${c(0)}`; };
+/** a hauler: a linen tunic with a coloured sash, bare legs and feet */
+const hauler = (v: number): Outfit => {
+  const sk = SK[v % 4];
+  return { jacket: ["#f4ecd8", "#efe2c4", "#f8f2e4"][v % 3], pants: sk, boots: darker(sk), hat: "hair", hair: v % 2 ? "#1d1b22" : "#2b2328", sash: SASH[(v * 3 + 1) % 4], buttons: "#efe2c4", skin: sk, build: v % 5 === 2 ? "stout" : "adult" };
+};
+/** the water man: the same linen, a turquoise sash, a gold collar */
+const WATERMAN_O: Outfit = { jacket: "#fbf6ea", pants: "#a8693f", boots: "#7a4a2c", hat: "hair", hair: "#1d1b22", sash: "#2fa59a", buttons: "#d9a441", skin: "#a8693f" };
+/** the 1900s experts: khaki and a sun hat with a moustache; a dark suit with specs and a beard; tweed and a brown hat */
+const EXPERT_O: Outfit[] = [
+  { jacket: "#c9b48a", pants: "#b8a37a", boots: "#5a3b2a", hat: "brim", hatCol: "#ece0b8", moustache: "#6a4428", build: "stout", buttons: "#5a3b2a", skin: SKINS[1] },
+  { jacket: "#3a3f52", pants: "#3a3f52", boots: "#1e2026", hat: "hair", hair: "#cfcac0", specs: true, beard: "#cfcac0", moustache: "#cfcac0", buttons: "#d9dde0", skin: SKINS[0] },
+  { jacket: "#8a5a35", pants: "#6b5a44", boots: "#3a2a20", hat: "brim", hatCol: "#5a3b2a", moustache: "#3a2a20", buttons: "#e8c45a", skin: SKINS[2] },
+];
+const PHYS_O: Outfit[] = [{ ...SCIENTIST(0), specs: true }, { ...SCIENTIST(2), hair: "#b5652a" }];
+const WATERMAN: Who = { i: 900, o: WATERMAN_O, okey: "waterman" };
+const CREW: Who[] = Array.from({ length: ROPES.length * HAULERS_PER_ROPE }, (_, i) => ({ i: 910 + i, o: hauler(i % 12), okey: `crew${i % 12}` }));
+const EXPERTS: Who[] = EXPERT_O.map((o, k) => ({ i: 950 + k, o, okey: `expert${k}` }));
+const PHYS: Who[] = PHYS_O.map((o, k) => ({ i: 960 + k, o, okey: `phys${k}` }));
 
 const at_ = (o: V3) => (d: V3): V3 => [o[0] + d[0], D0 + d[1], o[2] + d[2]];
-const P_ = at_(VALLEY), ST_ = at_(STREET), SH_ = at_(SHOP);
+const TM_ = at_(TOMB), LB_ = at_(LAB);
 /** a point offset from `at`: `r` metres toward screen right, `up` metres up, `fwd` metres toward the lens */
 const off = (cam: CamInfo, at: V3, r: number, up: number, fwd = 0.12): V3 => toCam(cam, [at[0] + cam.right.x * r, at[1] + up, at[2] + cam.right.z * r], fwd);
-const bang = (out: Stage, f: number, f0: number, at: V3, size = 0.55) => {
+/** a point in front of the lens: d metres ahead, r to the right, u up (screen space) */
+const lensAt = (cam: CamInfo, d: number, r: number, u: number): V3 => {
+  const fw = cam.fwd ?? new THREE.Vector3(0, 0, -1), up = new THREE.Vector3().crossVectors(cam.right, fw).normalize();
+  return [cam.pos.x + fw.x * d + cam.right.x * r + up.x * u, cam.pos.y + fw.y * d + cam.right.y * r + up.y * u, cam.pos.z + fw.z * d + cam.right.z * r + up.z * u];
+};
+const bang = (out: Stage, f: number, f0: number, at: V3, size = 0.55, what = false) => {
   if (f < f0 || f > f0 + 34) return;
   const pop = q(easeO((f - f0) / 8), 20);
-  fxAt(out, `bang${pop}`, 400, 400, (p) => fxBang(p, pop), at, size);
+  fxAt(out, `${what ? "what" : "bang"}${pop}`, 400, 400, (p) => (what ? fxWhat(p, pop) : fxBang(p, pop)), at, size);
 };
 /** portrait explainer card at CARD_AT, popping in from f0 */
 const card = (out: Stage, key: string, draw: (p: Pen) => void, f: number, f0: number) => {
@@ -276,30 +290,49 @@ const card = (out: Stage, key: string, draw: (p: Pen) => void, f: number, f0: nu
 /** someone standing, with blinks across expression swaps */
 const man = (out: Stage, cam: CamInfo, who: Who, at: V3, t: number, expr: Expr, more: Partial<FrontOpts> = {}, swaps: number[] = [], scale = 1, near = 2.2) =>
   add(out, cam, who, at, { mode: "stand", expr, blink: lidAt(t, who.i, swaps.map((w) => w / FPS)), look: 1, ...more }, { near, scale });
-/** someone walking along (dx, dz) */
-const walker = (out: Stage, cam: CamInfo, who: Who, at: V3, t: number, dx: number, dz: number, expr: Expr, rate = 1.9, scale = 1) => {
-  const ph = q((t * rate + who.i * 0.31) % 1, 12), blink = lidAt(t, who.i);
-  add(out, cam, who, at, { mode: "stroll", phase: ph, expr, blink }, { side: { dx, dz, so: { phase: ph, expr, blink } }, scale });
+/** a card stretched between two world points (a beam: the poured stream), canvas top at `a` */
+const beam = (out: Stage, cam: CamInfo, key: string, cw: number, ch: number, draw: (p: Pen) => void, a: V3, b: V3, w: number) => {
+  const fw = cam.fwd ?? new THREE.Vector3(0, 0, -1), up = new THREE.Vector3().crossVectors(cam.right, fw).normalize();
+  const d = new THREE.Vector3(b[0] - a[0], b[1] - a[1], b[2] - a[2]);
+  d.addScaledVector(fw, -d.dot(fw));
+  const L = d.length() || 0.01, dx = d.dot(cam.right) / L, dy = d.dot(up) / L;
+  out.fx.push({ key, cw, ch, draw, x: (a[0] + b[0]) / 2, y: (a[1] + b[1]) / 2, z: (a[2] + b[2]) / 2, w, h: L, rot: Math.atan2(dx, -dy), soft: true });
 };
-/** the thermometer in Joule's raised right hand (the arm is up when he stands with `wave`); pop 0..1 grows it in */
-const thermo = (out: Stage, cam: CamInfo, at: V3, level: number, wet = 0, pop = 1, up = 0) => {
-  if (pop < 0.02) return;
-  const lq = q(level, 40), wq = q(wet, 4);
-  fxAt(out, `thermo${lq}|${wq}`, 200, 700, (p) => fxThermo(p, lq, wq), off(cam, at, 0.36, 1.69 + up, 0.06), 0.15 * pop, 0.52 * pop);
-};
-/** petals drifting down round (c), each fading in and out over its fall so nothing pops */
-const petals = (out: Stage, t: number, c: V3, n = 16) => {
-  const cols = ["#f6b8c8", "#ffffff", "#f6d36b", "#c9a0e8"];
-  for (let k = 0; k < n; k++) {
-    const u = (t * 0.42 + k / n) % 1, s = Math.sin(Math.PI * u);
-    fxAt(out, `petal${k % 4}`, 120, 120, (p) => fxPetal(p, cols[k % 4]), [c[0] - 1.6 + 3.2 * hh(k, 3) + 0.25 * Math.sin(t * 2 + k), c[1] + 2.9 - 2.6 * u, c[2] - 0.6 + 1.2 * hh(k, 5)], 0.17 * s + 0.005, 0.17 * s + 0.005, { rot: t * 3 + k });
+/** the water man on the front of the sledge: jug raised and pouring (pour 0..1), or held low */
+const waterman = (out: Stage, cam: CamInfo, f: number, t: number, expr: Expr, pour: number, swaps: number[] = [], more: Partial<FrontOpts> = {}, k = 1) => {
+  const wm = SL(f, POUR_AT);
+  const up = pour > 0.02;
+  man(out, cam, WATERMAN, wm, t, expr, { look: 1, wave: up ? 0.25 : undefined, ...more }, swaps, 1, 1.4);
+  if (cam.pos.distanceTo(tmp.set(wm[0], wm[1] + 1.1, wm[2])) < 1.4) return;
+  const tilt = q(up ? 0.5 + 0.55 * pour : 0.1, 20);
+  const jug = up ? off(cam, wm, 0.44, 1.58, 0.1) : off(cam, wm, 0.33, 0.98, 0.14);
+  fxAt(out, `jug${tilt}`, 300, 300, (p) => fxJug(p, tilt), jug, 0.42);
+  if (pour > 0.3) {
+    const spout = off(cam, wm, 0.56, 1.5, 0.12), land = off(cam, wm, 0.6, -0.55, 1.0), ph = q(t % 4, 30);
+    beam(out, cam, `stream${ph}|${k}`, 120, 600, (p) => fxStream(p, ph, k), spout, land, 0.11 * k);
+    fxAt(out, `splash${ph}`, 400, 200, (p) => fxSplashLow(p, ph), [land[0], land[1] + 0.12, land[2]], 0.75, 0.38, { soft: true });
   }
 };
-/** spray drifting over (c): soft puffs born, swelling and fading */
-const spray = (out: Stage, t: number, c: V3, n = 6, size = 1.4) => {
-  for (let k = 0; k < n; k++) {
-    const u = (t * 0.35 + k / n) % 1, a = q(Math.sin(Math.PI * u) * 0.42, 10);
-    fxAt(out, `spray${a}`, 300, 300, (p) => fxPuff(p, 0.3, `214,236,255`), [c[0] + (hh(k, 2) - 0.5) * 2.4 + u * 0.8, c[1] + 0.4 + 1.6 * hh(k, 4) + u * 0.6, c[2] + (hh(k, 6) - 0.5) * 0.8], size * (0.6 + 0.6 * u) * (a / 0.42 + 0.05), size * (0.6 + 0.6 * u) * (a / 0.42 + 0.05), { soft: true });
+/** the haulers on the four ropes, leaning into the pull; strain 0..1 leans them harder; from frame `drop` every other
+ *  one lets go and sits down where he stands (he stays behind as the sledge moves on) */
+const crew = (out: Stage, cam: CamInfo, f: number, t: number, o: { strain?: number; drop?: number; expr?: Expr; sweat?: boolean } = {}) => {
+  const strain = o.strain ?? 0;
+  for (let k = 0; k < ROPES.length; k++) for (let j = 0; j < HAULERS_PER_ROPE; j++) {
+    const i = k * HAULERS_PER_ROPE + j, who = CREW[i], x = ROPES[k] + 0.26 * Math.sign(ROPES[k]), zl = HAUL0 + j * HAUL_DZ + 0.15 * hh(i, 4);
+    const blink = lidAt(t, who.i);
+    if (o.drop !== undefined && f >= o.drop - 2 && (j + k) % 2 === 1) {
+      const at = SL(o.drop, [x, 0, zl]);
+      add(out, cam, who, at, { mode: "sit", expr: i % 3 ? "relief" : "smile_closed", blink, look: 0 }, {});
+      continue;
+    }
+    const at = SL(f, [x, 0, zl]);
+    const pose = q(0.92 + 0.07 * Math.sin(t * 2.3 + i * 1.7) + 0.3 * strain, 20);
+    const expr: Expr = o.expr ?? (strain > 0.5 ? (i % 3 ? "pained" : "nervous") : i % 4 === 0 ? "stern" : "neutral");
+    add(out, cam, who, at, { mode: "stand", expr, blink, look: 0 }, { side: { dx: 0, dz: 1, so: { mode: "push", pose, expr, blink } } });
+    if (o.sweat && i % 3 === 0) {
+      const u = ((t * 1.1 + hh(i, 7)) % 1), base = off(cam, at, 0.2, 2.0, 0.06);
+      fxAt(out, "drip", 120, 120, (p) => fxDrip(p), [base[0], base[1] - 0.5 * u * u, base[2]], 0.09 * Math.sin(Math.PI * u) + 0.005);
+    }
   }
 };
 
@@ -311,152 +344,99 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
   findSun(cam, SUN);
   switch (s.crowd) {
     case "hook": {
-      const jo = P_(NEAR_AT), am = P_(AMELIA_AT), cu = f >= W.thermometer - 3;
-      const pop = q(easeO((f - (W.thermometer - 2)) / 8), 20), point = f >= W.waterfalls - 2;
-      man(out, cam, JOULE, jo, t, point ? "grin" : f >= W.honeymoon - 2 ? "smile_closed" : cu ? "smile" : "smile", { look: point ? -1 : 1, wave: cu ? (point ? 0.6 : 0.2) : undefined }, [W.thermometer, W.honeymoon, W.waterfalls]);
-      man(out, cam, AMELIA, am, t, f >= W.waterfalls - 2 ? "grin" : f >= W.honeymoon - 2 ? "smile_closed" : "smile", { look: 1 }, [W.honeymoon, W.waterfalls]);
-      if (cu) thermo(out, cam, jo, 0.4, 0, pop, point ? 0.08 : 0);
-      if (cu) bang(out, f, W.temperature - 3, off(cam, am, -0.05, 2.05, 0.1), 0.34);
+      crew(out, cam, f, t);
+      const cu = f >= W.smartest - 3, pr = f >= W.priest - 2;
+      waterman(out, cam, f, t, pr ? "stern" : f >= W.mistaken - 2 ? "neutral" : cu ? "smile" : "smile_closed", 1, [W.smartest, W.mistaken, W.priest]);
+      if (pr) { const pop = q(easeO((f - (W.priest - 2)) / 8), 20), ph = q(t % 2, 30); const wm = SL(f, POUR_AT); fxAt(out, `halo${pop}|${ph}`, 400, 200, (p) => fxHalo(p, pop, ph), off(cam, wm, 0, 2.38, 0.2), 0.62, 0.31); }
       break;
     }
-    case "street": {
-      const z = -2.0 - (f - 163) * 0.032;
-      man(out, cam, JOULE, ST_([-0.4, 0, z]), t, f >= W.brewers - 2 ? "grin" : "smile", { mode: "stroll", phase: q((t * 1.8) % 1, 12), look: 0 }, [W.brewers]);
-      walker(out, cam, FOLK[0], ST_([-3.2 + (f - 163) * 0.03, 0, 3.5]), t, 1, 0, "neutral");
-      walker(out, cam, FOLK[1], ST_([3.1 - (f - 163) * 0.028, 0, 6.5]), t, -1, 0, "smile_closed");
-      walker(out, cam, BREWER, ST_([-4.2, 0, 9 - (f - 163) * 0.022]), t, 0, -1, "neutral");
-      man(out, cam, FOLK[2], ST_([3.6, 0, 13]), t, "neutral", { look: -1 });
+    case "establish": case "haul": {
+      crew(out, cam, f, t, { strain: s.crowd === "haul" ? 0.2 : 0 });
+      waterman(out, cam, f, t, "neutral", 0);
       break;
     }
-    case "shop": {
-      if (f < W.tested - 3) {
-        const idea = f >= W.idea - 2, mv = f >= W.movement - 2;
-        man(out, cam, JOULE_SHOP, SH_([0.5, 0, 1.2]), t, mv ? "grin" : idea ? "shock" : "stern", { look: 1, headTilt: idea ? 0 : -0.12, wave: mv ? cheerWave(t, 0, true) : undefined }, [W.idea, W.movement], 1, 1.4);
-        bang(out, f, W.idea - 3, SH_([0.1, 2.15, 1.05]), 0.38);
-        if (f >= W.heat - 3) { const u = q((t * 2.2) % 1, 12); fxAt(out, `heat${u}`, 300, 400, (p) => fxHeat(p, u * 2.2), SH_([0.95, 1.95, 1.0]), 0.34, 0.45); }
-      } else if (f < W.very - 3) {
-        const warm = f >= W.warms - 2;
-        man(out, cam, JOULE_SHOP, SH_([-0.55, 0, 1.25]), t, warm ? "grin" : f >= W.spin - 2 ? "smile" : "smile_closed", { look: 1, headTilt: 0.15 }, [W.spin, W.warms], 1, 1.4);
-        if (warm) { const u = q((t * 1.5) % 1, 12); fxAt(out, `heatv${u}`, 300, 400, (p) => fxHeat(p, u * 1.5), SH_([0.0, BENCH_Y + 0.62, 0.5]), 0.22, 0.3); }
-      } else {
-        const sp = f >= W.slightly + 6;
-        if (sp) { const pop = q(easeO((f - W.slightly - 6) / 8), 10); fxAt(out, `tiny${pop}`, 200, 200, (p) => sparkle(p, 100, 100, 70 * pop, "#fff3b0"), SH_([0.135, THERMO_TOP - 0.17, 0.53]), 0.05, 0.05); }
+    case "plough": {
+      const strain = f >= W.harder - 2 ? 1 : f >= W.so - 3 ? 0.4 : 0.2;
+      crew(out, cam, f, t, { strain, sweat: f >= W.so - 3 });
+      waterman(out, cam, f, t, "neutral", 0);
+      if (f >= W.like - 2 && f < W.so - 3) {
+        const pop = q(easeO((f - (W.like - 2)) / 8), 20), u = q(smooth01((f - W.snow) / 34), 20);
+        fxAt(out, `shovel${pop}|${u}`, 600, 600, (p) => fxShovel(p, pop, u), lensAt(cam, 3.0, -0.2, 0.78), 0.8);
       }
       break;
     }
-    case "fallcard": {
-      const warm = q(smooth01((f - (W.warmer - 4)) / 30), 20), tall = q(smooth01((f - (W.drop - 4)) / (W.feet - W.drop + 10)), 24), step = q(smooth01((f - (W.whole - 4)) / 12), 12), ph = q((t % 20) / 20, 600);
-      card(out, `fall${warm}|${tall}|${step}|${ph}`, (p) => fxFallCard(p, warm, tall, step, ph * 20), f, 453);
+    case "waterman": {
+      crew(out, cam, f, t);
+      const pour = clamp01((f - (W.pouring - 8)) / 10);
+      waterman(out, cam, f, t, f >= W.pouring - 2 ? "smile_closed" : f >= W.stands - 2 ? "smile" : "neutral", pour, [W.stands, W.pouring]);
       break;
     }
-    case "niagara": {
-      const nu = q(smooth01((f - (W.fifth - 4)) / 16), 16), ph = q((t % 20) / 20, 600);
-      card(out, `niag${nu}|${ph}`, (p) => fxNiagaraCard(p, nu, ph * 20), f, 697);
+    case "tomb": {
+      const rit = f >= W.ritual - 2, bl = f >= W.blessing - 2, cer = f >= W.ceremony - 2;
+      man(out, cam, EXPERTS[0], TM_([-2.05, 0, 1.75]), t, cer ? "smile_closed" : rit ? "stern" : "neutral", { look: 1, wave: f >= W.experts - 2 ? 0.55 : undefined, headTilt: rit ? -0.08 : 0 }, [W.experts, W.ritual, W.ceremony]);
+      man(out, cam, EXPERTS[1], TM_([2.05, 0, 1.55]), t, bl ? "smile_closed" : "neutral", { look: -1, headTilt: bl ? 0.12 : 0 }, [W.blessing]);
+      man(out, cam, EXPERTS[2], TM_([0.95, 0, -0.55]), t, cer ? "grin" : "smile_closed", { look: -1, wave: cer ? cheer(t) : undefined }, [W.ceremony]);
       break;
     }
-    case "wedding": {
-      if (f < W.newlyweds - 3) {
-        const jo = ST_([-0.42, 0.24, 56.5]), am = ST_([0.42, 0.24, 56.55]), named = f >= W.amelia - 2;
-        man(out, cam, JOULE, jo, t, named ? "grin" : "smile_closed", { look: 1 }, [W.amelia]);
-        man(out, cam, AMELIA, am, t, named ? "laugh" : "grin", { look: -1, wave: named ? cheerWave(t, 1, true) : undefined }, [W.amelia]);
-        man(out, cam, FOLK[3], ST_([-1.9, 0, 54.6]), t, "laugh", { look: 1, wave: cheerWave(t, 3, true) });
-        man(out, cam, FOLK[4], ST_([2.0, 0, 54.8]), t, "grin", { look: -1, wave: cheerWave(t, 4, true) });
-        man(out, cam, FOLK[0], ST_([-2.5, 0, 57.4]), t, "grin", { look: 1, wave: cheerWave(t, 5, true) });
-        man(out, cam, FOLK[5], ST_([2.55, 0, 57.3]), t, "laugh", { look: -1 });
-        man(out, cam, FOLK[1], ST_([-1.25, 0, 52.4]), t, "smile", { look: 1, wave: cheerWave(t, 6, true) }, [], 1, 1.4);
-        petals(out, t, ST_([0, 0, 56.0]), 26);
-      } else {
-        const u = clamp01((f - (W.newlyweds - 3)) / 60), x = -11 + 3.0 * u;
-        walker(out, cam, JOULE, P_([x, 0, ROAD_Z + 0.1]), t, 1, 0, "smile", 1.8);
-        walker(out, cam, AMELIA, P_([x - 1.0, 0, ROAD_Z - 0.25]), t, 1, 0, "smile_closed", 1.8);
-      }
+    case "lab": {
+      const dr = f >= W.dragged - 2;
+      man(out, cam, PHYS[0], LB_([-0.62, 0, 1.4]), t, dr ? "stern" : f >= W.physicists - 2 ? "grin" : "smile", { look: 1, wave: dr ? 0.1 : undefined }, [W.physicists, W.dragged], 1, 1.2);
+      man(out, cam, PHYS[1], LB_([0.62, 0, 1.45]), t, f >= W.tiny - 2 ? "grin" : "smile_closed", { look: -1 }, [W.tiny], 1, 1.2);
       break;
     }
-    case "alps": {
-      if (f < W.fresh - 3) break;
-      const jo = P_(NEAR_AT), am = P_(AMELIA_AT);
-      if (f < W.waterfalls2 - 3) {
-        man(out, cam, AMELIA, am, t, f >= W.air - 2 ? "relief" : "smile_closed", { look: 1, headTilt: 0.12 }, [W.air]);
-        man(out, cam, JOULE, jo, t, f >= W.mountain - 2 ? "smile_closed" : "smile", { look: -1 }, [W.mountain]);
-      } else {
-        const lots = f >= W.lots - 2;
-        man(out, cam, AMELIA, am, t, lots ? "laugh" : "grin", { look: 1 }, [W.lots]);
-        man(out, cam, JOULE, jo, t, lots ? "laugh" : "grin", { look: -1, wave: cheerWave(t, 0, lots) ?? 0.2 }, [W.lots]);
-        thermo(out, cam, jo, 0.4, 0, q(easeO((f - (W.waterfalls2 - 2)) / 8), 20));
-      }
+    case "trays": {
+      if (f >= W.sticks - 2 && f < W.damp - 3) bang(out, f, W.sticks - 2, LB_([-0.42, 0.98, 0.5]), 0.12, true);
+      if (f >= W.glides - 2) { const u = q(clamp01((f - W.glides + 2) / 16), 16); if (u < 1) fxAt(out, `spkG${u}`, 500, 500, (p) => fxSparks(p, u, 2), LB_([0.12, 0.92, 0.5]), 0.12); }
       break;
     }
-    case "road": {
-      const jo = P_([2.4, 0, ROAD_Z + 0.05]), am = P_([1.35, 0, ROAD_Z - 0.25]);
-      const u = clamp01((f - 1006) / 28), th = P_([6.6 - 2.7 * u, 0, ROAD_Z + 0.2]);
-      const ex = f >= W.explains - 2, meas = f >= W.measuring - 2, fl = f >= W.falls3 - 2;
-      if (u < 1) walker(out, cam, THOMSON, th, t, -1, 0, "smile", 2.0);
-      else man(out, cam, THOMSON, th, t, fl ? "laugh" : meas ? "shock" : f >= W.scientist2 - 2 ? "grin" : "smile", { look: -1 }, [W.scientist2, W.measuring, W.falls3]);
-      man(out, cam, JOULE, jo, t, ex ? "grin" : f >= W.meet - 2 ? "smile" : "smile_closed", { look: 1, wave: ex ? (fl ? 0.7 : 0.2) : undefined }, [W.meet, W.explains]);
-      man(out, cam, AMELIA, am, t, meas ? "smile_closed" : "smile", { look: 1 }, [W.measuring]);
-      if (ex) thermo(out, cam, jo, 0.4, 0, q(easeO((f - (W.explains - 2)) / 8), 20), fl ? 0.1 : 0);
-      if (f >= W.another - 3 && f < W.another + 30) bang(out, f, W.another - 3, off(cam, th, 0.0, 2.15, 0.1), 0.36);
+    case "halfcard": {
+      const sh = q(smooth01((f - (W.cut - 4)) / (W.half - W.cut + 8)), 24), st = q(smooth01((f - (W.half - 2)) / 8), 10), ph = q((t % 20) / 20, 600);
+      card(out, `half${sh}|${st}|${ph}`, (p) => fxHalfCard(p, sh, st, ph * 20), f, 1074);
       break;
     }
-    case "luckily": {
-      const jo = P_([0.4, 0, -1.9]), am = P_(AMELIA_AT), pl = f >= W.plenty - 2;
-      man(out, cam, JOULE, jo, t, pl ? "laugh" : "grin", { look: -1, wave: 0.5 }, [W.plenty]);
-      thermo(out, cam, jo, 0.4, 0, 1, 0.05);
-      man(out, cam, AMELIA, am, t, pl ? "laugh" : "grin", { look: 1, wave: cheerWave(t, 1, pl) }, [W.plenty]);
+    case "soaked": {
+      if (f >= W.much - 2 && f < W.much + 30) for (let k = 0; k < 5; k++) { const u = clamp01((f - W.much + 2) / 24), a = k * 1.3; fxAt(out, "drip", 120, 120, (p) => fxDrip(p), LB_([0.36 + 0.06 * Math.cos(a) * u * 2, 0.88 + 0.12 * u - 0.2 * u * u, 0.45 + 0.03 * Math.sin(a)]), 0.03 * (1 - u) + 0.004); }
+      if (f >= W.worse - 2) bang(out, f, W.worse - 2, LB_([0.62, 1.0, 0.5]), 0.12, true);
       break;
     }
-    case "unluckily": {
-      const jo = P_([-3.45, 0.3, 14.75]), am = P_([-2.25, 0.3, 14.4]), no = f >= W.no - 2;
-      man(out, cam, JOULE, jo, t, no ? "nervous" : "neutral", { look: 1, wave: 0.3, headTilt: no ? -0.1 : 0.05 }, [W.no], 1, 1.4);
-      thermo(out, cam, jo, 0.4, 1, 1, 0.04);
-      man(out, cam, AMELIA, am, t, f >= W.reading - 2 ? "smile" : "smile_closed", { look: -1 }, [W.reading], 1, 1.4);
-      if (f >= W.record - 2) fxAt(out, "towel", 300, 260, (p) => fxTowel(p), off(cam, am, -0.3, 1.12, 0.12), 0.42, 0.36);
-      spray(out, t, P_([-3.0, 0.3, 15.9]), 4, 0.85);
-      for (let k = 0; k < 5; k++) { const u = (t * 1.3 + k / 5) % 1, base = off(cam, jo, 0.6 + 0.05 * k, 1.35, 0.08); fxAt(out, "drip", 120, 120, (p) => fxDrip(p), [base[0], base[1] - 0.9 * u * u, base[2]], 0.05 * Math.sin(Math.PI * u) + 0.005); }
+    case "tricky": {
+      crew(out, cam, f, t);
+      waterman(out, cam, f, t, f >= W.trickiest - 2 ? "nervous" : "neutral", 1, [W.trickiest], { headTilt: f >= W.trickiest - 2 ? -0.12 : 0 }, 0.6);
+      if (f >= W.job - 4) { const u = ((t * 1.1) % 1), base = off(cam, SL(f, POUR_AT), -0.25, 2.1, 0.08); fxAt(out, "drip", 120, 120, (p) => fxDrip(p), [base[0], base[1] - 0.4 * u * u, base[2]], 0.09 * Math.sin(Math.PI * u) + 0.005); }
       break;
     }
-    case "jigglecard": {
-      const fall = q(smooth01((f - (W.falling - 4)) / (W.crashes - W.falling + 2)), 24), crash = q(clamp01((f - (W.crashes - 2)) / 16), 16), jig = q(smooth01((f - (W.scrambled - 4)) / 30), 20), ph = q((t % 20) / 20, 600);
-      card(out, `jig${fall}|${crash}|${jig}|${ph}`, (p) => fxJiggleCard(p, fall, crash, jig, ph * 20), f, 1255);
+    case "bridgecard": {
+      const wet = q(clamp01((f - (W.water3 - 6)) / 24), 24), br = q(smooth01((f - (W.bridges - 6)) / 20), 20), cl = q(smooth01((f - (W.cling - 4)) / 16), 16), ph = q((t % 20) / 20, 600);
+      card(out, `brid${wet}|${br}|${cl}|${ph}`, (p) => fxBridgeCard(p, wet, br, cl, ph * 20), f, 1307);
       break;
     }
-    case "heatcard": {
-      const hot = q(smooth01((f - (W.exactly - 4)) / 26), 20), ph = q((t % 20) / 20, 600);
-      card(out, `hotc${hot}|${ph}`, (p) => fxHeatCard(p, hot, ph * 20), f, 1407);
+    case "castles": {
+      const [cx0, cz0] = CASTLES[0], [cx1, cz1] = CASTLES[1];
+      if (f >= W.pours - 2 && f < W.pours + 30) for (let k = 0; k < 3; k++) { const u = q(clamp01((f - W.pours + 2 - k * 5) / 22), 20); if (u > 0 && u < 1) fxAt(out, `puffS${u}`, 300, 300, (p) => fxPuff(p, u, "236,208,156"), LB_([cx0 + 0.05 * (k - 1), BENCH_Y + 0.12 + 0.05 * k, cz0 - 0.05]), 0.16, 0.16, { soft: true }); }
+      if (f >= W.holds - 2) { const pop = q(easeO((f - (W.holds - 2)) / 8), 12), ph = q(t % 1, 20); fxAt(out, `spkC${pop}|${ph}`, 200, 200, (p) => sparkle(p, 100, 100, (50 + 12 * Math.sin(ph * 12)) * pop, "#fff3b0"), LB_([cx1 + 0.08, BENCH_Y + 0.26, cz1 - 0.06]), 0.07); }
       break;
     }
-    case "clipcard": {
-      const bend = q(smooth01((f - (W.bending - 4)) / 12), 12), hot = q(smooth01((f - (W.fast - 4)) / 28), 20), ph = q((t % 20) / 20, 600);
-      card(out, `clip${bend}|${hot}|${ph}`, (p) => fxClipCard(p, bend, hot, ph * 20), f, 1466);
+    case "slide": {
+      crew(out, cam, f, t, { expr: "smile_closed" });
+      waterman(out, cam, f, t, "smile_closed", 1);
       break;
     }
-    case "lamp": {
-      const jo = SH_([-0.55, 0, 1.25]), pr = f >= W.prove - 2, ch = f >= W.changes - 2;
-      man(out, cam, JOULE_SHOP, jo, t, f >= W.form - 2 ? "laugh" : pr ? "grin" : "smile_closed", { look: 1, headTilt: pr ? 0 : 0.16, wave: f >= W.form - 2 ? cheerWave(t, 0, true) : undefined }, [W.prove, W.form], 1, 1.4);
-      if (f >= W.energy - 3 && f < W.just) { const u = q(((f - W.energy + 3) / 22) % 1, 12); fxAt(out, `spk${u}`, 500, 500, (p) => fxSparks(p, u, 3, "#fff3b0"), SH_([0.0, BENCH_Y + 0.7, 0.5]), 0.36); }
-      if (ch) { const u = q((t * 1.5) % 1, 12); fxAt(out, `heatv${u}`, 300, 400, (p) => fxHeat(p, u * 1.5), SH_([0.0, BENCH_Y + 0.62, 0.5]), 0.24, 0.32); }
-      break;
-    }
-    case "medal": {
-      const sh = q(smooth01((f - (W.joule3 - 4)) / 10), 10), ph = q((t % 20) / 20, 600);
-      card(out, `medal${sh}|${ph}`, (p) => fxMedalCard(p, sh, ph * 20), f, 1674);
+    case "half": {
+      crew(out, cam, f, t, { drop: W.half2 });
+      waterman(out, cam, f, t, f >= W.half2 - 2 ? "smile" : "smile_closed", 1, [W.half2]);
       break;
     }
     case "finale": {
-      const jo = P_(NEAR_AT), am = P_(AMELIA_AT), cu = f >= W.man - 3, end = f >= W.honeymoon2 - 2;
-      man(out, cam, JOULE, jo, t, end ? "laugh" : cu ? "grin" : "smile", { look: cu ? 1 : -1, wave: cu ? 0.6 : 0.2 }, [W.man, W.honeymoon2]);
-      thermo(out, cam, jo, 0.4, 0, 1, cu ? 0.1 : 0);
-      man(out, cam, AMELIA, am, t, end ? "laugh" : cu ? "grin" : "smile_closed", { look: 1, wave: end ? cheerWave(t, 1, true) : undefined }, [W.man, W.honeymoon2]);
-      if (!cu && f >= W.label - 3) {
-        const pop = q(easeO((f - (W.label - 3)) / 10) * (1 + 0.12 * Math.max(0, 1 - Math.abs(f - W.kilojoules - 3) / 6)), 40), ph = q((t % 4) / 4, 80);
-        fxAt(out, `label${pop}|${ph}`, 600, 600, (p) => fxLabel(p, Math.min(1, pop), ph * 4), P_([-2.2, 3.3, -5.5]), 1.9 * Math.max(1, pop), 1.9 * Math.max(1, pop));
-      }
-      if (end) { const u = q(clamp01((f - W.honeymoon2 + 2) / 14), 14); if (u < 1) fxAt(out, `spkE${u}`, 500, 500, (p) => fxSparks(p, u, 5, "#fff3b0"), off(cam, jo, 0.6, 1.95, 0.1), 0.5); }
+      crew(out, cam, f, t, { drop: W.half2 });
+      const he = f >= W.he - 3, end = f >= W.years - 2;
+      waterman(out, cam, f, t, end ? "smile_closed" : f >= W.work - 2 ? "grin" : f >= W.wasnt - 2 ? "stern" : "smile_closed", 1, [W.wasnt, W.work, W.years], { headTilt: f >= W.wasnt - 2 && !he ? 0.1 : 0 });
+      if (end) { const u = q(clamp01((f - W.years + 2) / 14), 14); if (u < 1) fxAt(out, `spkE${u}`, 500, 500, (p) => fxSparks(p, u, 5, "#fff3b0"), off(cam, SL(f, POUR_AT), 0.0, 2.3, 0.1), 0.9); }
       break;
     }
   }
   return out;
 };
+const cheer = (t: number) => q(0.4 + 0.4 * Math.sin(t * 9), 30);
 export { FPS };
-export const _helpers = { after, burst }; // shared cast helpers kept for later shots
+export const _helpers = { after, burst, sledgeZ, sparkle }; // shared cast helpers kept for later shots
 void SKINS;

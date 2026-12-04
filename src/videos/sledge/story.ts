@@ -1,10 +1,11 @@
-// Timeline of "A Thermometer for Two" (Joule takes a thermometer on his 1847 honeymoon to measure waterfalls): shots
-// timed to the voice words (voice/honeymoon/words.json, frames = s x 30), the props posed per frame (the plunge pool,
-// the waterfalls, the paddle-wheel apparatus and its thermometer), and the camera grammar of the earlier shorts:
-// smootherstep glides 18-40 f, every hold creeps in, big reframes are cuts, impacts are 7-frame kicks.
+// Timeline of "The Water Boy Was Right" (the man pouring water in front of the statue sledge in the tomb painting of
+// Djehutihotep, c. 1900 BC, and the 2014 sand-tray experiments): shots timed to the voice words (voice/sledge/words.json,
+// frames = s x 30), the props posed per frame (the sledge creeping forward, the sand heap at its runners, the wet patch,
+// the lab's tiny sledges and sandcastles), and the camera grammar of the earlier shorts: smootherstep glides 18-40 f,
+// every hold creeps in, big reframes are cuts, impacts are 7-frame kicks.
 import type { LightName } from "../../engine/lights";
 export const FPS = 30;
-export const TOTAL = 1950;
+export const TOTAL = 1995;
 export const D0 = 0.2; // ground level (m)
 export type V3 = [number, number, number];
 
@@ -14,77 +15,83 @@ export const easeOut = (u: number) => 1 - (1 - clamp01(u)) ** 4;
 const T = (f: number) => f / FPS;
 const add3 = (a: V3, b: V3): V3 => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
 
-// ---------------- key word frames (voice/honeymoon/words.json) ----------------
+// ---------------- key word frames (voice/sledge/words.json) ----------------
 export const W = {
-  y1847: 2, scientist: 46, packed: 62, thermometer: 70, honeymoon: 92, temperature: 124, waterfalls: 140,
-  james: 165, joule: 171, brewers: 185, manchester: 206, stubborn: 241, idea: 250, movement: 273, heat: 297,
-  tested: 314, paddles: 329, churning: 340, spin: 368, long: 377, warms: 405, up: 416,
-  very: 424, very2: 431, slightly: 438,
-  so: 455, reckons: 467, falls: 499, long2: 510, warmer: 534, bottom: 548, top: 565,
-  maths: 584, drop: 605, eight: 616, seventeen: 632, feet: 642, whole: 680, degree: 685,
-  even: 699, niagara: 704, falls2: 716, river: 742, fifth: 764, degree2: 774,
-  august: 790, marries: 807, amelia: 816, grimes: 825, newlyweds: 850, head: 862, alps: 873,
-  snowy: 888, peaks: 895, fresh: 912, mountain: 919, air: 927, and: 933, waterfalls2: 938, lots: 961, lots2: 974, waterfalls3: 984,
-  on: 1008, road: 1012, meet: 1024, another: 1030, scientist2: 1041, joule2: 1065, explains: 1072, measuring: 1100, falls3: 1112,
-  luckily: 1131, alps2: 1146, plenty: 1154, waterfalls4: 1166,
-  unluckily: 1189, no: 1214, record: 1220, reading: 1242,
-  you: 1257, falling: 1267, picks: 1285, speed: 1294, when: 1318, crashes: 1323, speed2: 1354, scrambled: 1368, tiny: 1384, jiggles: 1393,
-  tiny2: 1412, jiggles2: 1420, exactly: 1435, heat2: 1450,
-  like: 1471, bending: 1475, paperclip: 1483, back: 1494, forth: 1502, fast: 1509, warm: 1536,
-  joules: 1552, careful: 1563, measurements: 1571, prove: 1589, energy: 1602, never: 1612, disappears: 1618, just: 1647, changes: 1652, form: 1662,
-  today: 1676, unit: 1688, energy2: 1698, named: 1710, him: 1722, joule3: 1739,
-  so2: 1755, every: 1760, food: 1764, label: 1773, counts: 1783, kilojoules: 1791, quietly: 1816, honouring: 1828, man: 1838, took: 1857, thermometer2: 1862, honeymoon2: 1884,
+  four: 8, smartest: 50, worker: 63, famous: 76, egyptian: 87, painting: 99, mistaken: 116, priest: 132,
+  around: 152, bc: 160, egypt: 210, giant: 231, stone: 243, statue: 252, cross: 268, sand: 279,
+  rides: 298, wooden: 311, sledge: 318, long: 341, lines: 350, workers: 362, hauling: 372, ropes: 383,
+  drag: 399, heavy: 413, dry: 425, sand2: 434, heaps: 469, front: 481, like: 498, snow: 503, shovel: 523,
+  so: 538, pull: 554, harder: 558, heap: 578, grows: 589,
+  but: 608, painting2: 614, one: 636, man: 640, stands: 646, front2: 659, sledge2: 669, pouring: 681, water: 698, sand3: 712,
+  for2: 730, very: 734, long2: 741, experts: 759, called: 770, ritual: 779, blessing: 802, bit: 825, ceremony: 832,
+  then: 851, y2014: 856, physicists: 887, built: 899, tiny: 905, sledges: 914, dragged: 932, trays: 950, sand4: 962,
+  dry2: 979, ploughs: 1007, sticks: 1020, damp: 1037, glides: 1055,
+  luckily: 1076, right: 1091, amount: 1098, water2: 1110, cut: 1118, pulling: 1125, force: 1132, roughly: 1141, half: 1151,
+  unluckily: 1166, too: 1184, much: 1188, worse: 1208, dry3: 1218, so2: 1250, waterman: 1255, trickiest: 1277, job: 1289,
+  you: 1309, little: 1321, water3: 1328, bridges: 1352, grains: 1372, cling: 1402, other: 1419,
+  sandcastle: 1433, dry4: 1460, pours: 1473, away: 1480, damp2: 1489, holds: 1503, shape: 1513, soaked: 1524, slumps: 1539,
+  stiff: 1555, damp3: 1563, doesnt: 1578, heap2: 1584, slides: 1620, over: 1631, top: 1637,
+  that: 1650, egyptians: 1664, needed: 1686, only: 1694, half2: 1716, many: 1728, people: 1734, pulling2: 1740,
+  so3: 1755, man2: 1761, jug: 1774, wasnt: 1789, blessing2: 1798, statue2: 1808,
+  he: 1828, doing: 1833, work: 1841, half3: 1850, crew: 1858, nobody: 1881, noticed: 1891, four2: 1902, years: 1921,
 };
 
 // ---------------- places ----------------
-/** the Alpine valley: a meadow, a road, a plunge pool under a rock wall with three waterfalls, snowy peaks behind */
-export const VALLEY: V3 = [0, D0, 0];
-/** a Manchester street, 1840s: brick houses, a brewery chimney, a church at the end */
-export const STREET: V3 = [0, D0, -700];
-/** Joule's workshop: the paddle-wheel apparatus on the bench */
-export const SHOP: V3 = [-900, D0, 300];
+/** the desert: the haul road runs along +z (toward the temple), the Nile and its palms at x < -40, mesas at x > 120 */
+export const EG: V3 = [0, D0, 0];
+/** the tomb chamber, 1900s: the wall painting on its back wall (z = +2.9), the experts and a lantern */
+export const TOMB: V3 = [-900, D0, 300];
+/** the 2014 lab: a bench with sand trays and tiny sledges */
+export const LAB: V3 = [900, D0, 300];
 export const CARD_AT: V3 = [0, 150, 1500];
 export const CARD_CAM: V3 = [CARD_AT[0], CARD_AT[1], CARD_AT[2] + 7.6];
-/** the plunge pool (valley local): centre and radii (m); near bank z = -1.5, far bank z = 17.5 against the rock wall */
-export const POND = { x: 0, z: 8, rx: 13, rz: 9.5, y: 0.1 };
-/** the rock wall's face (valley local z) and the three falls: [x, top y, width] */
-export const CLIFF_Z = 18.2;
-export const FALLS: [number, number, number][] = [[0, 22, 5.2], [-15.5, 15, 2.6], [17, 18.5, 3.0]];
-/** where the couple stand on the near bank, and on the road */
-export const NEAR_AT: V3 = [-0.6, 0, -2.6];
-export const AMELIA_AT: V3 = [-1.85, 0, -2.9];
-export const ROAD_Z = -6.5;
+/** the sledge (local, +z = forward): runners x = +-RUN_X, from z = -3.4 to the curled tips at +3.6; deck top DECK_Y */
+export const RUN_X = 1.05;
+export const DECK_Y = 0.55;
+export const TIP_Z = 3.6;
+/** where the water man stands on the deck, and the spot his water lands */
+export const POUR_AT: V3 = [0.05, DECK_Y, 2.95];
+export const SPLASH_Z = 3.95;
+/** the four tow ropes (local x) and the haulers on them */
+export const ROPES = [-1.65, -0.6, 0.6, 1.65];
+export const HAULERS_PER_ROPE = 6;
+export const HAUL0 = 6.2;   // first hauler, local z
+export const HAUL_DZ = 1.35; // spacing along a rope
+/** the sledge's local origin z in the desert at frame f: a slow steady creep (0.2 m/s) */
+export const sledgeZ = (f: number) => -6 + 0.2 * (f / FPS);
 export const BENCH_Y = 0.82;
-/** the apparatus on the bench (shop local): the copper vessel, its thermometer, the two pulleys */
-export const VESSEL: V3 = [0, BENCH_Y, 0.55];
-export const THERMO_TOP = BENCH_Y + 0.62;
+/** the lab trays (lab local): [x centre, z centre]; 0.62 x 0.28 m, the sledges pulled toward -x */
+export const TRAYS: [number, number][] = [[-0.38, 0.5], [0.38, 0.5]];
+export const TRAY_W = 0.62, TRAY_D = 0.28;
+/** the sandcastles on the bench (shot 13): dry, damp, soaked */
+export const CASTLES: [number, number][] = [[-0.5, 0.5], [0, 0.5], [0.5, 0.5]];
 
 // ---------------- shots ----------------
 export type Light = LightName;
-export type Crowd = "hook" | "street" | "shop" | "fallcard" | "niagara" | "wedding" | "alps" | "road" | "luckily" | "unluckily"
-  | "jigglecard" | "heatcard" | "clipcard" | "lamp" | "medal" | "finale";
+export type Crowd = "hook" | "establish" | "haul" | "plough" | "waterman" | "tomb" | "lab" | "trays" | "halfcard" | "soaked"
+  | "tricky" | "bridgecard" | "castles" | "slide" | "half" | "finale";
 export type ShotDef = { id: number; a: number; b: number; light: Light; crowd: Crowd; sunAz?: number; sunEl?: number; pool?: number };
 export const SHOTS: ShotDef[] = [
-  { id: 1, a: 0, b: 163, light: "day", crowd: "hook" },
-  { id: 2, a: 163, b: 238, light: "day", crowd: "street" },
-  { id: 3, a: 238, b: 453, light: "day", crowd: "shop", pool: 0.3 },
-  { id: 4, a: 453, b: 697, light: "day", crowd: "fallcard" },
-  { id: 5, a: 697, b: 786, light: "day", crowd: "niagara" },
-  { id: 6, a: 786, b: 886, light: "day", crowd: "wedding" },
-  { id: 7, a: 886, b: 1006, light: "day", crowd: "alps" },
-  { id: 8, a: 1006, b: 1129, light: "day", crowd: "road" },
-  { id: 9, a: 1129, b: 1187, light: "day", crowd: "luckily" },
-  { id: 10, a: 1187, b: 1255, light: "day", crowd: "unluckily" },
-  { id: 11, a: 1255, b: 1407, light: "day", crowd: "jigglecard" },
-  { id: 12, a: 1407, b: 1466, light: "day", crowd: "heatcard" },
-  { id: 13, a: 1466, b: 1550, light: "day", crowd: "clipcard" },
-  { id: 14, a: 1550, b: 1674, light: "lamp", crowd: "lamp" },
-  { id: 15, a: 1674, b: 1753, light: "day", crowd: "medal" },
+  { id: 1, a: 0, b: 149, light: "day", crowd: "hook" },
+  { id: 2, a: 149, b: 296, light: "day", crowd: "establish" },
+  { id: 3, a: 296, b: 397, light: "day", crowd: "haul" },
+  { id: 4, a: 397, b: 606, light: "day", crowd: "plough" },
+  { id: 5, a: 606, b: 728, light: "day", crowd: "waterman" },
+  { id: 6, a: 728, b: 849, light: "lamp", crowd: "tomb" },
+  { id: 7, a: 849, b: 977, light: "day", crowd: "lab", pool: 0.3 },
+  { id: 8, a: 977, b: 1074, light: "day", crowd: "trays", pool: 0.3 },
+  { id: 9, a: 1074, b: 1164, light: "day", crowd: "halfcard" },
+  { id: 10, a: 1164, b: 1248, light: "day", crowd: "soaked", pool: 0.3 },
+  { id: 11, a: 1248, b: 1307, light: "day", crowd: "tricky" },
+  { id: 12, a: 1307, b: 1428, light: "day", crowd: "bridgecard" },
+  { id: 13, a: 1428, b: 1553, light: "day", crowd: "castles", pool: 0.3 },
+  { id: 14, a: 1553, b: 1648, light: "day", crowd: "slide" },
+  { id: 15, a: 1648, b: 1753, light: "day", crowd: "half" },
   { id: 16, a: 1753, b: TOTAL, light: "golden", crowd: "finale" },
 ];
 /** crossfades (frames) at place/time changes; a white 4-frame flash after the hook */
-export const XFADE: Record<number, number> = { 3: 8, 4: 8, 5: 8, 6: 8, 7: 10, 11: 8, 12: 8, 13: 8, 14: 10, 15: 8, 16: 10 };
-export const FLASH_AT = 163;
+export const XFADE: Record<number, number> = { 6: 10, 7: 10, 9: 8, 10: 8, 11: 8, 12: 8, 13: 8, 14: 8, 16: 12 };
+export const FLASH_AT = 149;
 
 export const shotAt = (f: number) => SHOTS.find((s) => f >= s.a && f < s.b) ?? SHOTS[SHOTS.length - 1];
 export const layersAt = (f: number): { id: number; alpha: number }[] => {
@@ -97,25 +104,38 @@ export const layersAt = (f: number): { id: number; alpha: number }[] => {
 
 // ---------------- the posed props ----------------
 export type PropPose = {
-  amp: number;      // pool ripple strength 0..1.5
   t: number;
-  spin: number;     // paddle axle angle (rad)
-  drop: number;     // the weights' fall 0 (raised) .. 1 (down)
-  mercury: number;  // the vessel thermometer's red column 0..1
-  spray: number;    // the main fall's spray cloud 0..1.5
+  z: number;        // the sledge's local origin z (desert)
+  heap: number;     // dry-sand heap in front of the runners 0..1.4
+  wet: number;      // the dark wet patch ahead of the runners 0..1
+  pour: number;     // the water man's stream 0..1
+  /** lab: each tray's sledge position along the tray (0 = start at +x end .. 1 = pulled to the -x end) and heap */
+  s1: number; h1: number; s2: number; h2: number;
+  soak: number;     // tray 2 soaked (shot 10): 0 damp .. 1 puddled; its sledge sinks by `sink`
+  sink: number;
+  /** sandcastles: dry crumble 0..1, damp sparkle, soaked slump 0..1 */
+  crumble: number; slump: number;
+  amp: number;      // the Nile's ripple strength
 };
-/** the weights fall over 4.5 s; the paddles turn 9 times per metre of fall */
 const run = (f: number, f0: number, dur: number) => smooth((f - f0) / dur);
 export const propPose = (id: number, f: number): PropPose => {
-  const base: PropPose = { amp: 1, t: f / FPS, spin: 0, drop: 0, mercury: 0.42, spray: 1 };
+  const base: PropPose = { t: f / FPS, z: sledgeZ(f), heap: 0, wet: 1, pour: 1, s1: 0.15, h1: 0, s2: 0.15, h2: 0, soak: 0, sink: 0, crumble: 0, slump: 0, amp: 1 };
   switch (id) {
-    case 3: {
-      const d = run(f, W.tested - 6, W.very - W.tested + 4);
-      return { ...base, drop: d, spin: d * 52, mercury: 0.42 + 0.018 * smooth((f - (W.slightly - 2)) / 14) };
+    case 2: return { ...base, heap: 0.5, wet: 0, pour: 0 };
+    case 3: return { ...base, heap: 0.6 + 0.2 * run(f, 296, 100), wet: 0, pour: 0 };
+    case 4: return { ...base, heap: 0.75 + 0.45 * run(f, W.heaps - 6, 60) + 0.35 * run(f, W.heap - 6, 30), wet: 0, pour: 0 };
+    case 5: return { ...base, pour: run(f, W.pouring - 8, 10), wet: 0.15 + 0.85 * run(f, W.pouring - 2, 40), heap: 0.9 * (1 - run(f, W.pouring + 6, 30)) };
+    case 7: return { ...base, s1: 0.1 + 0.25 * run(f, W.dragged - 4, 50), h1: 0.3 * run(f, W.dragged, 40), s2: 0.12 };
+    case 8: {
+      // dry: ploughs, a heap grows, it sticks; damp: it glides the whole tray
+      const d = f < W.damp - 3;
+      return { ...base, s1: 0.2 + 0.32 * easeOut((f - (W.dry2 - 2)) / 45), h1: 0.25 + 0.95 * run(f, W.dry2, 40), s2: d ? 0.12 : 0.12 + 0.78 * run(f, W.glides - 14, 30), h2: 0 };
     }
-    case 10: return { ...base, spray: 1.5 };
-    case 14: { const d = run(f, W.careful, 110); return { ...base, drop: 0.15 + 0.6 * d, spin: (0.15 + 0.6 * d) * 52 }; }
-    case 16: return { ...base, amp: 0.8 };
+    case 10: return { ...base, soak: run(f, 1160, 14), s2: 0.12 + 0.14 * easeOut((f - (W.too - 4)) / 40), sink: run(f, W.much, 34), h2: 0 };
+    case 13: return { ...base, crumble: run(f, W.pours - 2, 22), slump: run(f, W.slumps - 3, 16) };
+    case 14: return { ...base, heap: 0 };
+    case 15: return { ...base, heap: 0 };
+    case 16: return { ...base, amp: 0.7 };
     default: return base;
   }
 };
@@ -149,64 +169,74 @@ const pushK = (f: number, f0: number, rate: number, punch = 0, n = 35) => {
 };
 const dolly = (pos: V3, look: V3, k: number, rest: Partial<Cam> = {}): Shot =>
   ({ pos: [look[0] + (pos[0] - look[0]) * k, look[1] + (pos[1] - look[1]) * k, look[2] + (pos[2] - look[2]) * k], look, ...rest });
-const P = (d: V3): V3 => add3(VALLEY, d);
-const ST = (d: V3): V3 => add3(STREET, d);
-const SH = (d: V3): V3 => add3(SHOP, d);
+/** a point riding with the sledge (desert): local (x, y, z) at frame f */
+export const SL = (f: number, d: V3): V3 => [EG[0] + d[0], EG[1] + d[1], EG[2] + sledgeZ(f) + d[2]];
+const TM = (d: V3): V3 => add3(TOMB, d);
+const LB = (d: V3): V3 => add3(LAB, d);
 const SC = (f0: number) => (f: number) => dolly(CARD_CAM, CARD_AT, pushK(f, f0, 0.0016), { fov: 40 });
 
-// 1: hook: the couple on the bank under the big fall; cut to Joule with the thermometer; he points at the falls
-const S1a = (f: number) => dolly(P([2.6, 2.0, -15.5]), P([-0.9, 4.4, 4]), pushK(f, 0, 0.0022, 0.005), { fov: 52, roll: -0.03 });
-const S1b = (f: number) => dolly(P([-0.05, 1.72, -9.1]), P([-1.22, 1.38, -2.75]), pushK(f, W.thermometer - 3, 0.0026, 0.006), { fov: 46, roll: 0.04 });
-// 2: a Manchester street, the brewery chimney
-const S2a = (f: number) => dolly(ST([0.8, 1.8, -11]), ST([-0.6, 3.4, 6]), pushK(f, 159, 0.0026, 0.005), { fov: 54, roll: 0.02 });
-// 3: the workshop: Joule's idea; the apparatus; the thermometer close up
-const S3a = (f: number) => dolly(SH([0.75, 1.55, -2.5]), SH([0.25, 1.3, 1.1]), pushK(f, 234, 0.0024, 0.005), { fov: 46, roll: -0.03 });
-const S3b = (f: number) => dolly(SH([0.9, 1.75, -1.55]), SH([0.0, 1.05, 0.6]), pushK(f, W.tested - 3, 0.0022, 0.005), { fov: 48, roll: 0.03 });
-const S3c = (f: number) => dolly(SH([0.21, BENCH_Y + 0.44, 0.1]), SH([0.1, BENCH_Y + 0.43, 0.55]), pushK(f, W.very - 3, 0.003, 0.008), { fov: 40, roll: -0.05 });
-// 6: the church door, petals; cut to the road into the Alps
-const S6a = (f: number) => dolly(ST([1.0, 1.9, 46.2]), ST([0.0, 1.7, 56.6]), pushK(f, 782, 0.0024, 0.005), { fov: 50, roll: 0.03 });
-const S6b = (f: number) => dolly(P([-18, 3.6, -16]), P([-6, 2.6, 4]), pushK(f, W.newlyweds - 3, 0.002, 0.004), { fov: 52, roll: -0.03 });
-// 7: snowy peaks from high up; the couple breathing it in; the falls, lots of them
-const S7a = (f: number) => dolly(P([4, 34, -60]), P([0, 40, 80]), pushK(f, 882, 0.0016), { fov: 50, roll: 0.02 });
-const S7b = (f: number) => dolly(P([-0.7, 1.7, -7.4]), P([-1.3, 1.45, -2.8]), pushK(f, W.fresh - 3, 0.0024, 0.005), { fov: 44, roll: -0.04 });
-const S7c = (f: number) => dolly(P([-0.4, 2.5, -12.6]), P([-1.7, 5.6, 10]), pushK(f, W.waterfalls2 - 3, 0.002, 0.005), { fov: 58, roll: 0.03 });
-// 8: on the road they meet Thomson; Joule explains, pointing at the falls
-const S8a = (f: number) => dolly(P([2.9, 1.75, -14.6]), P([2.75, 1.3, -6.5]), pushK(f, 1002, 0.0022, 0.005), { fov: 48, roll: 0.03 });
-const S8b = (f: number) => dolly(P([3.4, 1.65, -11.9]), P([3.05, 1.4, -6.4]), pushK(f, W.measuring - 3, 0.0026, 0.006), { fov: 44, roll: -0.04 });
-// 9: luckily: the wide valley, the falls, the couple small on the bank
-const S9a = (f: number) => dolly(P([-6, 4.2, -15]), P([0.5, 4.5, 8]), pushK(f, 1125, 0.002, 0.005), { fov: 56, roll: -0.02 });
-// 10: unluckily: at the foot of the fall in the spray
-const S10a = (f: number) => dolly(P([-1.55, 1.78, 9.2]), P([-2.85, 1.4, 14.6]), pushK(f, 1183, 0.0024, 0.004), { fov: 44, roll: 0.03 });
-// 14: the workshop at night, the lamp
-const S14a = (f: number) => dolly(SH([-0.75, 1.55, -2.5]), SH([-0.2, 1.2, 0.9]), pushK(f, 1546, 0.0024, 0.005), { fov: 46, roll: 0.03 });
-const S14b = (f: number) => dolly(SH([0.3, 1.5, -1.5]), SH([-0.25, 1.3, 0.9]), pushK(f, W.just - 3, 0.0026, 0.005), { fov: 44, roll: -0.03 });
-// 16: golden evening at the pool; then Joule and Amelia, thermometer raised
-const S16a = (f: number) => dolly(P([-5.4, 3.0, -15.5]), P([0.2, 4.2, 6]), pushK(f, 1749, 0.0018, 0.004), { fov: 54, roll: 0.03 });
-const S16b = (f: number) => dolly(P([-0.75, 1.75, -9.0]), P([-1.22, 1.42, -2.75]), pushK(f, W.man - 3, 0.0026, 0.006), { fov: 46, roll: -0.03 });
-// the closing shot: a slow crane back and up from the couple to the golden falls
-const S16c = (f: number) => dolly(P([-0.9, 3.6, -8.5]), P([-1.1, 3.0, 4.0]), pushK(f, W.honeymoon2 + 16, -0.011), { fov: 50, roll: 0.02 });
+// 1: hook: the haul, three-quarter front, the statue looming; cut to the water man pouring
+const S1a = (f: number) => dolly(SL(f, [8.5, 2.0, 17.5]), SL(f, [-0.6, 3.4, 1.5]), pushK(f, 0, 0.0024, 0.005), { fov: 52, roll: -0.03 });
+const S1b = (f: number) => dolly(SL(f, [3.6, 1.3, 7.4]), SL(f, [0.0, 1.3, 2.9]), pushK(f, W.smartest - 3, 0.0026, 0.006), { fov: 42, roll: 0.04 });
+// 2: high over the desert, the Nile, the temple; crane down to the statue looming over the camera
+const S2a = (f: number) => dolly(SL(f, [-26, 19, 30]), SL(f, [2, 2.5, 2]), pushK(f, 145, 0.0026, 0.005), { fov: 50, roll: 0.02 });
+const S2b = (f: number) => dolly(SL(f, [4.6, 0.9, 7.6]), SL(f, [0.2, 4.6, 0.2]), pushK(f, W.statue - 3, 0.0024, 0.006), { fov: 54, roll: -0.04 });
+// 3: the sledge side on, tracking; then along the rope lines
+const S3a = (f: number) => dolly(SL(f, [11.5, 2.0, 3.5]), SL(f, [0, 2.6, 0.6]), pushK(f, 292, 0.0022, 0.005), { fov: 50, roll: 0.03 });
+const S3b = (f: number) => dolly(SL(f, [7.4, 1.6, 7.4]), SL(f, [0.4, 1.15, 10.5]), pushK(f, W.workers - 3, 0.0024, 0.005), { fov: 50, roll: -0.03 });
+// 4: low at the runner tip: the heap; the haulers straining; the heap again, bigger
+const S4a = (f: number) => dolly(SL(f, [3.6, 1.05, 5.9]), SL(f, [0.7, 0.4, 3.7]), pushK(f, 393, 0.0024, 0.005), { fov: 44, roll: 0.04 });
+const S4b = (f: number) => dolly(SL(f, [-4.4, 1.15, 10.6]), SL(f, [-1.4, 1.35, 8.4]), pushK(f, W.so - 3, 0.0026, 0.006), { fov: 46, roll: -0.04 });
+const S4c = (f: number) => dolly(SL(f, [-3.3, 0.9, 5.7]), SL(f, [-0.7, 0.4, 3.8]), pushK(f, W.heap - 3, 0.003, 0.007), { fov: 44, roll: 0.05 });
+// 5: the water man from below, the statue behind him; then the jug and the water on the sand
+const S5a = (f: number) => dolly(SL(f, [3.0, 0.85, 6.4]), SL(f, [0.05, 2.6, 1.8]), pushK(f, 602, 0.0022, 0.005), { fov: 50, roll: 0.03 });
+const S5b = (f: number) => dolly(SL(f, [1.9, 1.7, 6.2]), SL(f, [0.6, 1.0, 3.0]), pushK(f, W.pouring - 3, 0.0026, 0.006), { fov: 44, roll: -0.04 });
+// 6: the tomb: the experts before the painting, a lantern; then the lead expert close
+const S6a = (f: number) => dolly(TM([0.7, 1.6, -3.0]), TM([0.0, 1.45, 2.0]), pushK(f, 723, 0.0024, 0.005), { fov: 50, roll: 0.03 });
+const S6b = (f: number) => dolly(TM([-1.55, 1.62, -1.3]), TM([-0.95, 1.5, 1.2]), pushK(f, W.blessing - 3, 0.0026, 0.006), { fov: 42, roll: -0.04 });
+// 7: the lab: two physicists, the trays; then over the tray as the tiny sledge is dragged
+const S7a = (f: number) => dolly(LB([0.5, 1.6, -2.6]), LB([0.0, 1.2, 0.9]), pushK(f, 845, 0.0024, 0.005), { fov: 48, roll: -0.03 });
+const S7b = (f: number) => dolly(LB([0.25, BENCH_Y + 0.55, -0.55]), LB([-0.4, BENCH_Y + 0.02, 0.5]), pushK(f, W.dragged - 3, 0.0026, 0.006), { fov: 44, roll: 0.04 });
+// 8: tray close-ups: dry (ploughs, sticks); damp (glides)
+const S8a = (f: number) => dolly(LB([-0.42, BENCH_Y + 0.26, -0.22]), LB([-0.52, BENCH_Y + 0.02, 0.5]), pushK(f, 973, 0.003, 0.006), { fov: 42, roll: -0.04 });
+const S8b = (f: number) => dolly(LB([0.42, BENCH_Y + 0.26, -0.22]), LB([0.3, BENCH_Y + 0.02, 0.5]), pushK(f, W.damp - 3, 0.003, 0.006), { fov: 42, roll: 0.04 });
+// 10: the soaked tray: the sledge bogs down
+const S10a = (f: number) => dolly(LB([0.62, BENCH_Y + 0.3, -0.2]), LB([0.48, BENCH_Y + 0.02, 0.5]), pushK(f, 1160, 0.003, 0.006), { fov: 42, roll: -0.03 });
+// 11: back in Egypt: the water man, careful with the jug
+const S11a = (f: number) => dolly(SL(f, [2.7, 1.6, 5.1]), SL(f, [0.0, 1.55, 2.6]), pushK(f, 1244, 0.003, 0.006), { fov: 42, roll: 0.04 });
+// 13: the three sandcastles on the bench, panning dry -> damp -> soaked
+const S13 = (x: number) => (f: number) => dolly(LB([x * 0.85, BENCH_Y + 0.36, -0.42]), LB([x, BENCH_Y + 0.1, 0.5]), pushK(f, 1424, 0.0024, 0), { fov: 42, roll: 0.02 });
+const S13w = (f: number) => dolly(LB([0.0, BENCH_Y + 0.5, -0.75]), LB([0.0, BENCH_Y + 0.08, 0.5]), pushK(f, 1424, 0.0022, 0.005), { fov: 46, roll: -0.02 });
+// 14: low along the runner over the dark wet sand
+const S14a = (f: number) => dolly(SL(f, [4.3, 0.95, 5.0]), SL(f, [0.4, 0.5, 2.6]), pushK(f, 1549, 0.003, 0.006), { fov: 48, roll: -0.04 });
+// 15: high and wide over the crew: half of them let go
+const S15a = (f: number) => dolly(SL(f, [15, 6.5, 13]), SL(f, [0, 1.6, 6.5]), pushK(f, 1644, 0.0022, 0.005), { fov: 50, roll: 0.03 });
+// 16: golden: the water man close; the crew behind him lounging; then the crane back and up over the desert
+const S16a = (f: number) => dolly(SL(f, [2.8, 1.5, 5.6]), SL(f, [0.0, 1.7, 2.5]), pushK(f, 1749, 0.0024, 0.005), { fov: 44, roll: -0.03 });
+const S16b = (f: number) => dolly(SL(f, [-3.6, 1.35, 6.8]), SL(f, [0.2, 1.8, 3.0]), pushK(f, W.he - 3, 0.0026, 0.006), { fov: 48, roll: 0.03 });
+const S16c = (f: number) => dolly(SL(f, [-6.5, 4.0, 13]), SL(f, [0.5, 3.4, 0]), pushK(f, W.nobody - 3, -0.0085), { fov: 52, roll: 0.02 });
 
 const CAMS: Record<number, Key[]> = {
-  1: [{ f: 0, s: S1a }, { f: W.thermometer - 3, cut: true, s: S1b }],
-  2: [{ f: 159, s: S2a }],
-  3: [{ f: 234, s: S3a }, { f: W.tested - 3, cut: true, s: S3b }, { f: W.very - 3, cut: true, s: S3c }],
-  4: [{ f: 449, s: SC(449) }],
-  5: [{ f: 693, s: SC(693) }],
-  6: [{ f: 782, s: S6a }, { f: W.newlyweds - 3, cut: true, s: S6b }],
-  7: [{ f: 881, s: S7a }, { f: W.fresh - 3, cut: true, s: S7b }, { f: W.waterfalls2 - 3, cut: true, s: S7c }],
-  8: [{ f: 1002, s: S8a }, { f: W.measuring - 3, cut: true, s: S8b }],
-  9: [{ f: 1125, s: S9a }],
-  10: [{ f: 1183, s: S10a }],
-  11: [{ f: 1251, s: SC(1251) }],
-  12: [{ f: 1403, s: SC(1403) }],
-  13: [{ f: 1462, s: SC(1462) }],
-  14: [{ f: 1545, s: S14a }, { f: W.just - 3, cut: true, s: S14b }],
-  15: [{ f: 1670, s: SC(1670) }],
-  16: [{ f: 1748, s: S16a }, { f: W.man - 3, cut: true, s: S16b }, { f: W.honeymoon2 + 16, cut: true, s: S16c }],
+  1: [{ f: 0, s: S1a }, { f: W.smartest - 3, cut: true, s: S1b }],
+  2: [{ f: 145, s: S2a }, { f: W.statue - 3, cut: true, s: S2b }],
+  3: [{ f: 292, s: S3a }, { f: W.workers - 3, cut: true, s: S3b }],
+  4: [{ f: 393, s: S4a }, { f: W.so - 3, cut: true, s: S4b }, { f: W.heap - 3, cut: true, s: S4c }],
+  5: [{ f: 602, s: S5a }, { f: W.pouring - 3, cut: true, s: S5b }],
+  6: [{ f: 723, s: S6a }, { f: W.blessing - 3, cut: true, s: S6b }],
+  7: [{ f: 845, s: S7a }, { f: W.dragged - 3, cut: true, s: S7b }],
+  8: [{ f: 973, s: S8a }, { f: W.damp - 3, cut: true, s: S8b }],
+  9: [{ f: 1070, s: SC(1070) }],
+  10: [{ f: 1160, s: S10a }],
+  11: [{ f: 1244, s: S11a }],
+  12: [{ f: 1303, s: SC(1303) }],
+  13: [{ f: 1424, s: S13w }, { f: W.dry4 - 3, cut: true, s: S13(CASTLES[0][0]) }, { f: W.damp2 - 6, dur: 18, s: S13(CASTLES[1][0]) }, { f: W.soaked - 6, dur: 18, s: S13(CASTLES[2][0]) }],
+  14: [{ f: 1549, s: S14a }],
+  15: [{ f: 1644, s: S15a }],
+  16: [{ f: 1748, s: S16a }, { f: W.he - 3, cut: true, s: S16b }, { f: W.nobody - 3, cut: true, s: S16c }],
 };
 
 // impact kicks: image offset flips sign every frame, decays to 0 in 7 f
-const KICKS: [number, number][] = [[T(W.idea), 0.3], [T(W.whole), 0.3], [T(W.lots2), 0.3], [T(W.crashes), 0.35], [T(W.joule3), 0.3], [T(W.honeymoon2), 0.35]];
+const KICKS: [number, number][] = [[T(W.priest), 0.3], [T(W.heap), 0.3], [T(W.ritual), 0.25], [T(W.sticks), 0.3], [T(W.slumps), 0.3], [T(W.half2), 0.3], [T(W.years), 0.35]];
 export const kickAt = (t: number) => {
   let a = 0;
   for (const [t0, g] of KICKS) {
@@ -228,28 +258,32 @@ export const camAt = (id: number, f: number): Cam => {
 export type Dof = { f: number; dur?: number; cInf: number; focus?: (f: number) => V3 };
 export const DOF: Dof[] = [
   { f: 0, cInf: 3 },
-  { f: W.thermometer - 3, cInf: 16 },
-  { f: 159, cInf: 2 },             // street
-  { f: 234, cInf: 10 },            // workshop
-  { f: W.tested - 3, cInf: 9 },
-  { f: W.very - 3, cInf: 16 },     // thermometer ECU
-  { f: 449, cInf: 10 },            // cards
-  { f: 782, cInf: 9 },             // church door
-  { f: W.newlyweds - 3, cInf: 0 }, // the road, wide
-  { f: 881, cInf: 0 },             // peaks
-  { f: W.fresh - 3, cInf: 12 },
-  { f: W.waterfalls2 - 3, cInf: 0 },
-  { f: 1002, cInf: 7 },
-  { f: W.measuring - 3, cInf: 11 },
-  { f: 1125, cInf: 0 },
-  { f: 1183, cInf: 14 },
-  { f: 1251, cInf: 10 },           // cards
-  { f: 1545, cInf: 9 },            // lamp
-  { f: W.just - 3, cInf: 11 },
-  { f: 1670, cInf: 10 },
-  { f: 1748, cInf: 2 },
-  { f: W.man - 3, cInf: 16 },
-  { f: W.honeymoon2 + 16, cInf: 5 },
+  { f: W.smartest - 3, cInf: 16 },   // the water man close
+  { f: 145, cInf: 0 },               // the desert from high up
+  { f: W.statue - 3, cInf: 6 },
+  { f: 292, cInf: 5 },
+  { f: W.workers - 3, cInf: 7 },
+  { f: 393, cInf: 18 },              // runner tip, low
+  { f: W.so - 3, cInf: 12 },
+  { f: W.heap - 3, cInf: 18 },
+  { f: 602, cInf: 8 },
+  { f: W.pouring - 3, cInf: 16 },
+  { f: 723, cInf: 9 },               // tomb
+  { f: W.blessing - 3, cInf: 14 },
+  { f: 845, cInf: 9 },               // lab
+  { f: W.dragged - 3, cInf: 16 },
+  { f: 973, cInf: 18 },              // trays
+  { f: 1070, cInf: 10 },             // card
+  { f: 1160, cInf: 18 },
+  { f: 1244, cInf: 16 },
+  { f: 1303, cInf: 10 },             // card
+  { f: 1424, cInf: 12 },             // castles
+  { f: W.dry4 - 3, cInf: 18 },
+  { f: 1549, cInf: 16 },
+  { f: 1644, cInf: 2 },              // high wide
+  { f: 1748, cInf: 15 },
+  { f: W.he - 3, cInf: 11 },
+  { f: W.nobody - 3, cInf: 3 },
 ];
 export const dofAt = (f: number) => {
   let i = 0; while (i + 1 < DOF.length && f >= DOF[i + 1].f) i++;
@@ -258,14 +292,19 @@ export const dofAt = (f: number) => {
   return { cInf: p.cInf + (d.cInf - p.cInf) * k, focus: d.focus };
 };
 
-/** near framing objects (Kenney GLB name, base pos, height, yaw), visible while a <= f < b within one shot */
-export type Fg = { a: number; b: number; kit: string; pos: V3; s?: number; yaw?: number };
+/** near framing objects (our own procedural props, sets.ts fgProp, or a Kenney GLB name), visible while a <= f < b
+ *  within one shot. `ride`: the position moves with the sledge (desert shots) */
+export type Fg = { a: number; b: number; kit: string; pos: V3; s?: number; yaw?: number; ride?: boolean };
 export const FOREGROUND: Fg[] = [
-  { a: 0, b: W.thermometer - 3, kit: "plant_bushLarge", pos: add3(VALLEY, [4.4, 0, -9.0]), s: 1.3 },
-  { a: 0, b: W.thermometer - 3, kit: "grass_large", pos: add3(VALLEY, [-2.2, 0, -9.4]), s: 0.7 },
-  { a: 1002, b: W.measuring - 3, kit: "plant_bush", pos: add3(VALLEY, [0.6, 0, -10.6]), s: 0.9 },
-  { a: 1125, b: 1187, kit: "tree_cone", pos: add3(VALLEY, [-9.5, 0, -10]), s: 6.5 },
-  { a: 1748, b: W.man - 3, kit: "plant_bush", pos: add3(VALLEY, [-3.6, 0, -11.2]), s: 0.9 },
+  { a: 0, b: W.smartest - 3, kit: "jars", pos: [5.6, 0, 13.6], s: 1, yaw: 0.4, ride: true },
+  { a: 0, b: W.smartest - 3, kit: "rock", pos: [9.6, 0, 14.4], s: 1.1, ride: true },
+  { a: 145, b: W.statue - 3, kit: "palm", pos: [-21.5, 0, 25.5], s: 7.5, yaw: 1.2, ride: true },
+  { a: W.workers - 3, b: 397, kit: "coil", pos: [5.4, 0, 8.2], s: 1, ride: true },
+  { a: W.so - 3, b: W.heap - 3, kit: "jars", pos: [-3.6, 0, 9.0], s: 0.9, yaw: 2.2, ride: true },
+  { a: 723, b: W.blessing - 3, kit: "pot", pos: add3(TOMB, [1.55, 0, -1.4]), s: 1 },
+  { a: 845, b: W.dragged - 3, kit: "flask", pos: add3(LAB, [0.78, BENCH_Y, 0.25]), s: 1 },
+  { a: 1644, b: 1753, kit: "jars", pos: [11.2, 0, 11.5], s: 1.2, yaw: 0.9, ride: true },
+  { a: W.nobody - 3, b: TOTAL, kit: "palm", pos: [-13.5, 0, 7.5], s: 6.5, yaw: 0.3, ride: true },
 ];
-/** per-shot fog (near, far) override: the valley shots see the peaks through a long haze */
-export const FOG_SHOT: Record<number, [number, number]> = { 1: [60, 900], 6: [60, 900], 7: [80, 1000], 8: [60, 900], 9: [60, 900], 10: [60, 900], 16: [80, 900] };
+/** per-shot fog (near, far) override: the desert shots see the far mesas through a warm haze */
+export const FOG_SHOT: Record<number, [number, number]> = { 1: [40, 520], 2: [60, 650], 3: [40, 520], 4: [40, 520], 5: [40, 520], 11: [40, 520], 14: [40, 520], 15: [50, 600], 16: [60, 650] };
