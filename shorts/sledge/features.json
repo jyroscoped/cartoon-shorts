@@ -1,0 +1,27 @@
+{
+  "name": "sledge",
+  "title": "The Water Boy Was Right",
+  "title_words": 5,
+  "hook": "For nearly four thousand years, the smartest worker in a famous Egyptian painting was mistaken for a priest.",
+  "hook_words": 18,
+  "ending": "He was doing the work of half the crew, and nobody noticed for four thousand years.",
+  "lines": 17,
+  "script_words": 251,
+  "duration_s": 66.5,
+  "wps": 3.89,
+  "verifier_r1": 5.3,
+  "verifier_r2": 5.7,
+  "hook_seconds": 4.6,
+  "video_id": "HhZsETnszdY",
+  "uploaded_at": "2026-12-04T12:43:42+00:00",
+  "labels": {
+    "hook_type": "famous-thing-flaw",
+    "title_style": "character",
+    "ending_type": "callback-twist",
+    "year": -1900,
+    "place": "Egypt",
+    "mechanism": "wet sand friction",
+    "danger_or_death": false,
+    "animal_character": false
+  }
+}
