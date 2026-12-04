@@ -39,6 +39,6 @@ Status: approved by score (FULL AUTO, auto mode) on 2026-12-04. Ready for BATCH 
 ## Queue
 | # | name | title | composition | branch | status |
 |---|---|---|---|---|---|
-| 1 | chicago | The Guests Never Noticed | ChicagoShort | short/chicago | todo |
+| 1 | chicago | The Guests Never Noticed | ChicagoShort | short/chicago | building |
 | 2 | magdeburg | Beaten by Nothing | MagdeburgShort | short/magdeburg | todo |
 | 3 | wave | The Wave That Wouldn't Stop | WaveShort | short/wave | todo |
