@@ -1,0 +1,27 @@
+{
+  "name": "magdeburg",
+  "title": "Beaten by Nothing",
+  "title_words": 3,
+  "hook": "Can two teams of horses lose a tug of war against absolutely nothing?",
+  "hook_words": 13,
+  "ending": "You don't notice, because you're pushing back.",
+  "lines": 18,
+  "script_words": 249,
+  "duration_s": 68.933,
+  "wps": 3.68,
+  "verifier_r1": 6.75,
+  "verifier_r2": null,
+  "hook_seconds": 3.5,
+  "video_id": "T4_fyW1dBFg",
+  "uploaded_at": "2026-12-04T22:20:11+00:00",
+  "labels": {
+    "hook_type": "question",
+    "title_style": "paradox",
+    "ending_type": "number-fact",
+    "year": 1654,
+    "place": "Germany",
+    "mechanism": "air pressure",
+    "danger_or_death": false,
+    "animal_character": true
+  }
+}
