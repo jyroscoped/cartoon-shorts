@@ -1,4 +1,4 @@
-# Final mix of "The Guests Never Noticed" (chicago): the voice (gain only) + original F major town-band score
+# Final mix of "Beaten by Nothing" (magdeburg): the voice (gain only) + original F major march score
 # (ducked under speech, per-section level automation relative to the voice) + synthesized SFX stem. Master gain to -15
 # LUFS integrated, own 4x-oversampled look-ahead limiter for <= -1 dBTP, exactly T.DUR s / 48 kHz / stereo / 24-bit.
 # Writes mix.wav + stem_voice/music/sfx.wav (at mix gain, pre-limiter), cues.md (every SFX event, music map,
@@ -27,14 +27,14 @@ DUCK_DB = -3.0                   # music dip while the voice speaks (key = words
 
 # music level per section, LU relative to the voice in that section (after ducking); "+3 dB music" standard
 # (user standard: bed -10; the science cards sit softer so the explanations stay clear)
-MUSIC_TARGET = {"hook": -10.5, "swamp": -10.5, "sewer": -10.5, "crew": -11.0, "rises": -10.0, "hotel": -10.5, "hotellift": -10.0,
-                "explain": -12.0, "guests": -11.0, "pullman": -10.5, "finale": -10.0}
+MUSIC_TARGET = {"hook": -10.5, "town": -10.0, "mayor": -10.5, "pull": -10.0, "valve": -10.5, "laugh": -10.5,
+                "explain": -12.0, "sky": -10.0, "show": -10.0, "museum": -11.0, "finale": -10.0}
 DIPS = []
 _s = lambda i: T.shot_t(i)
-REPORT = [("hook (1)", 0.0, _s(1)[1]), ("swamp+mud (2-3)", _s(2)[0], _s(3)[1]), ("sewer+doors (4-5)", _s(4)[0], _s(5)[1]),
-          ("crew+signal (6-7)", _s(6)[0], _s(7)[1]), ("rises (8)", *_s(8)), ("hotel (9)", *_s(9)), ("hotel lift (10)", *_s(10)),
-          ("cards+one man (11-13)", _s(11)[0], _s(13)[1]), ("guests+steps (14-15)", _s(14)[0], _s(15)[1]), ("pullman (16)", *_s(16)),
-          ("finale (17)", *_s(17))]
+REPORT = [("hook (1)", 0.0, _s(1)[1]), ("town (2)", *_s(2)), ("mayor+bowls (3-4)", _s(3)[0], _s(4)[1]),
+          ("hookup+pull (5-6)", _s(5)[0], _s(6)[1]), ("valve (7)", *_s(7)), ("laugh (8)", *_s(8)),
+          ("cards (9-11)", _s(9)[0], _s(11)[1]), ("sky (12)", *_s(12)), ("show (13)", *_s(13)), ("museum (14)", *_s(14)),
+          ("finale (15)", *_s(15))]
 
 
 def log(*a):

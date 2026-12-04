@@ -1,6 +1,6 @@
-// The whole film as one three.js scene: sky, the sets (sets.ts: Lake Street in 1860 with its mud, the lake, the sewer
-// stretch, the hotel's street, the dining room, the railway), the lifted row and hotel on their jacks posed every frame
-// from the story (lift.ts), chimney smoke, clouds and the cast.
+// The whole film as one three.js scene: sky, the sets (sets.ts: the market square of Regensburg in 1654 with its stand,
+// houses and cathedral towers, and the museum room), the ball, its pump and the chains posed every frame from the story
+// (hero.ts), chimney smoke, clouds and the cast.
 // update(id, f, camera) poses everything for shot `id` at frame f (pure function of id + f).
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
@@ -16,7 +16,7 @@ import { FPS, SHOTS, camAt, V3, FOREGROUND, ShotDef, propPose, FOG_SHOT, aurAt }
 import { ShortProps, buildSets, fgProp, SMOKE } from "./sets";
 
 // ---------------- assets ----------------
-const KENNEY = ["lantern"];
+const KENNEY = ["lantern", "stall-red", "stall-green", "cart", "banner-red", "banner-green", "tree_oak", "tree_fat", "tree_default", "tree_cone"];
 let kitP: Promise<Kit> | null = null;
 export const loadKit = () => {
   if (!kitP) {
@@ -41,21 +41,16 @@ const haloTex = () => ctex("sunHalo", 256, 256, (g) => {
   }
   g.putImageData(im, 0, 0);
 });
-/** per-shot sun override (camera-relative: az = degrees from the view direction toward screen right, el = elevation).
- *  1860 Chicago: an afternoon sun raking in from the side for long shadows and value contrast; the town wide lit from
- *  behind the lens; the golden finale low and to the side ahead (rim light on the car and Pullman) */
+/** per-shot sun override (camera-relative: az = degrees from the view direction toward screen right, el = elevation) */
 const SUN_SHOT: Record<number, { az?: number; el?: number }> = {
-  1: { az: 118, el: 34 }, 2: { az: 150, el: 30 }, 3: { az: 105, el: 30 }, 4: { az: 125, el: 33 }, 5: { az: 120, el: 34 },
-  6: { az: 128, el: 32 }, 7: { az: 115, el: 33 }, 8: { az: 120, el: 34 }, 9: { az: 135, el: 36 }, 10: { az: 125, el: 34 },
-  13: { az: 112, el: 30 }, 14: { az: 120, el: 30 }, 15: { az: 125, el: 32 }, 16: { az: 118, el: 32 }, 17: { az: 62, el: 9 },
+  2: { az: 150, el: 34 }, 14: { az: 120, el: 30 },
 };
-/** world-fixed sun for the street shots: [x, z] toward the sun, elevation (deg). From the south-south-west, so the
- *  row's and the hotel's fronts (facing +z) are lit at a rake from screen left, their sides fall into shade, and the
- *  jack men, lit from the side, throw their contact shadows to the right; golden: low from the west along the car */
+/** world-fixed sun for the square: [x, z] toward the sun, elevation (deg). From the south-west, behind the usual lens
+ *  side (+z), so faces turned to the camera are lit at a rake from screen left, the stand's front is in light, and the
+ *  horses throw their contact shadows to the right; golden: low from the west for long shadows and rim light */
 const SUN_WORLD: Record<number, [number, number, number]> = {
-  1: [-0.55, 0.835, 34], 3: [-0.55, 0.835, 32], 4: [-0.55, 0.835, 33], 5: [-0.55, 0.835, 34], 6: [-0.55, 0.835, 33],
-  7: [-0.55, 0.835, 33], 8: [-0.55, 0.835, 34], 9: [-0.55, 0.835, 36], 10: [-0.55, 0.835, 34], 15: [-0.55, 0.835, 33],
-  16: [-0.55, 0.835, 33], 17: [-0.62, 0.78, 21],
+  1: [-0.6, 0.8, 36], 3: [-0.6, 0.8, 36], 4: [-0.6, 0.8, 36], 5: [-0.6, 0.8, 35], 6: [-0.6, 0.8, 35], 7: [-0.6, 0.8, 36],
+  8: [-0.6, 0.8, 36], 12: [-0.6, 0.8, 38], 13: [-0.8, 0.6, 12], 15: [-0.8, 0.6, 10],
 };
 /** this short's light: a warm (not orange) afternoon with deeper cool shade, and a honey (not orange) golden hour */
 const OVR: Partial<Record<LightName, Partial<LightPreset>>> = {
@@ -179,7 +174,7 @@ export class World {
         m.layers.set(NOINK);
         this.smoke.push({ m, mat, top, k: k / n }); R.add(m);
       }
-    // the lifted row and hotel, the lake, the pipes and the fill, the dining-room window
+    // the ball, its table, the pump, the chains
     R.add(this.props.group);
     // the CAM agent's near framing objects: built once, never passed through the sight-line filter, toggled per frame
     for (const fg of FOREGROUND) {
@@ -265,20 +260,14 @@ export class World {
       const m = this.clouds[i], mat = m.material as THREE.MeshBasicMaterial;
       m.lookAt(cam.position.x, m.position.y, cam.position.z);
       mat.map = this.cloudMaps[s.light][i % 4];
-      m.visible = !night && s.light !== "golden"; // the golden crane tilts down: a cloud would sit half cut at the top edge
+      m.visible = !night;
     }
-    // ---- water colours (on-screen targets, tone-map-inverted): Lake Michigan grey-green-blue by day, honey in the evening ----
-    const W = this.props.WU, golden = s.light === "golden";
-    const wc = golden ? ["#4a6a90", "#e6c09a", "#fde6c0", "#2c4c6a", "#c8a088", "#f0d0a8", "#4a4a30"]
-      : ["#3f8494", "#8ab2c6", "#e8f2f0", "#265e6c", "#76a2c4", "#c8dce8", "#4a6a48"];
-    [W.wNearC, W.wFarC, W.wCrest, W.wTrough, W.mNear, W.mFar, W.mTree].forEach((u, i) => untone(wc[i], u.value));
-    if (golden) W.wShade.value.set(0.62, 0.5, 0.42); else W.wShade.value.set(...K.water.shade);
     // ---- foreground framing objects: inside their frames AND their own shot (so a crossfade layer never shows them) ----
     for (const g of this.fgs) {
       g.o.visible = f >= g.a && f < g.b && g.a < s.b && g.b > s.a;
     }
     // ---- the posed props ----
-    this.props.update(id, propPose(id, f), t);
+    this.props.update(id, propPose(id, f));
     for (const sm of this.smoke) {
       const u = (t * 0.11 + sm.k) % 1, sz = 3 + u * 9;
       sm.m.position.set(sm.top[0] - u * 18, sm.top[1] + u * 13 + u * u * 4, sm.top[2] + u * 3);

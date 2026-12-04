@@ -1,11 +1,12 @@
-// Effect drawings for "The Guests Never Noticed" (flat ink cards, no words or numerals): the foreman's whistle notes,
-// a pig in a puddle, mud splats, a hat handed over, the hotel contract with its seal, a teacup with steam, a newspaper,
-// a carpetbag, rolled plans, sleeping faces at the berth windows, coins, and the explainer cards (a screw is a ramp
-// wrapped round a pole; a gentle ramp against a wall; one man at a jack pushes like a dozen).
+// Effect drawings for "Beaten by Nothing" (flat ink cards, no words or numerals): the draught horse in harness (pulling,
+// puzzled, shamefaced, looking up at the sky), the driver's whip crack, sweat drops, air hissing into the tap, arrows of
+// air pressing in and pushing out, a bag of sugar, a fingertip, and the explainer cards (the ball cut open: nothing inside,
+// the air outside pressing in; air presses on everything, inside and out the same; a suction cup on a window).
 import { Pen, INK } from "../../engine/toon";
 type P2 = [number, number];
 const TAU = Math.PI * 2;
-const PAPER = "#f6eedb", RED = "#d6323a";
+const PAPER = "#f6eedb", RED = "#d6323a", AIR = "#3f8fd6", COPPER = "#d9824a";
+const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
 
 export const sparkle = (p: Pen, x: number, y: number, r: number, col = "#fff3b0") => {
   const pts: P2[] = [];
@@ -28,16 +29,6 @@ const popIn = (p: Pen, pop: number, cx: number, cy: number, draw: () => void) =>
 };
 
 // ---------------- small world fx ----------------
-/** sparks spitting out (u 0..1 over a burst), 500 x 500 */
-export const fxSparks = (p: Pen, u: number, seed: number, col = "#fff3b0") => {
-  const k = 1 - u;
-  for (let i = 0; i < 9; i++) {
-    const a = (i / 9) * TAU + seed * 1.7 + Math.sin(i * 3.1 + seed) * 0.3, r0 = 40 + 160 * u, r1 = r0 + 70 * k + 20;
-    p.stroke([[250 + r0 * Math.cos(a), 250 + r0 * Math.sin(a)], [250 + r1 * Math.cos(a), 250 + r1 * Math.sin(a)]], 9 * k + 3, INK);
-    p.stroke([[250 + r0 * Math.cos(a), 250 + r0 * Math.sin(a)], [250 + r1 * Math.cos(a), 250 + r1 * Math.sin(a)]], 5 * k + 1.5, col);
-  }
-  if (u < 0.5) sparkle(p, 250, 250, 70 * (1 - 2 * u) + 20, "#ffffff");
-};
 /** the "!" in a round bubble, popping in (400 x 400) */
 export const fxBang = (p: Pen, pop: number) => popIn(p, pop, 200, 200, () => {
   p.ell(200, 190, 150, 150, "#fff3b0", 10);
@@ -58,199 +49,205 @@ export const fxPuff = (p: Pen, u: number, col = "255,255,255") => {
   const r = 50 + 80 * u, a = 0.85 * (1 - u);
   for (const [dx, dy, k] of [[-40, 10, 0.8], [30, -10, 1], [0, -40, 0.7]] as const) p.ell(150 + dx * (0.6 + u), 150 + dy * (0.6 + u), r * k, r * k * 0.85, `rgba(${col},${a})`, 0);
 };
-/** whistle blasts: three curved strokes and a note, fanning out (400 x 300), u 0..1 */
-export const fxBlast = (p: Pen, u: number) => {
+/** shout lines: three curved strokes fanning out (400 x 300), u 0..1 */
+export const fxShout = (p: Pen, u: number) => {
   const k = 1 - 0.6 * u;
   for (let i = 0; i < 3; i++) {
     const r = 60 + 70 * i + 60 * u;
     p.arc(60, 150, r, r, -35, 35, 14 * k, INK);
     p.arc(60, 150, r, r, -35, 35, 7 * k, "#fff3b0");
   }
-  p.ell(310 + 30 * u, 100 - 40 * u, 22, 17, INK, 0); p.stroke([[330 + 30 * u, 100 - 40 * u], [330 + 30 * u, 30 - 40 * u]], 8, INK);
 };
-/** a pig wallowing in a puddle (500 x 360), ph = time (s) */
-export const fxPig = (p: Pen, ph: number) => {
-  p.ell(250, 300, 230, 46, "rgba(96,74,60,0.9)", 0);
-  p.ell(250, 296, 200, 34, "#7e94b0", 6);
-  const bob = 6 * Math.sin(ph * 5);
-  p.ell(240, 250 + bob, 120, 70, "#f2a6b0", 9);
-  p.ell(350, 220 + bob, 62, 56, "#f2a6b0", 9);
-  p.poly([[330, 170 + bob], [342, 132 + bob], [362, 168 + bob]], "#e88a98", 7);
-  p.poly([[372, 172 + bob], [392, 138 + bob], [398, 178 + bob]], "#e88a98", 7);
-  p.ell(400, 232 + bob, 26, 20, "#e88a98", 7); p.dot(392, 230 + bob, 5); p.dot(408, 230 + bob, 5);
-  p.arc(346, 206 + bob, 9, 6, 200, 340, 5, INK); p.arc(374, 206 + bob, 9, 6, 200, 340, 5, INK);
-  p.arc(370, 250 + bob, 18, 10, 20, 160, 5, INK);
-  p.arc(126, 230 + bob, 14, 14, 90, 400, 6, INK);
-  for (let k = 0; k < 5; k++) p.ell(150 + k * 50, 280 + bob, 18, 9, "rgba(110,80,60,0.85)", 0);
-  for (let k = 0; k < 3; k++) { const u = (ph * 1.3 + k / 3) % 1; p.ell(120 + k * 130, 300 - 40 * u, 7 * (1 - u) + 2, 7 * (1 - u) + 2, "rgba(220,235,255,0.8)", 3); }
+/** the whip's crack: a jagged star with a curling lash (400 x 400), u = age */
+export const fxCrack = (p: Pen, u: number) => {
+  const k = 1 - u, pts: P2[] = [];
+  for (let i = 0; i < 14; i++) { const a = (i / 14) * TAU, r = (i % 2 ? 50 : 130) * (0.6 + 0.6 * u); pts.push([200 + r * Math.cos(a), 200 + r * Math.sin(a)]); }
+  if (k > 0.05) p.poly(pts, "#fff3b0", 8 * k + 2);
+  const lash: P2[] = []; for (let i = 0; i <= 16; i++) { const v = i / 16; lash.push([20 + 180 * v, 360 - 160 * v + 40 * Math.sin(v * 9 + u * 6)]); }
+  p.line(lash, "#5a3a2a", 9 * k + 2, false);
 };
-/** a mud splat thrown up (400 x 300), u = age */
-export const fxSplat = (p: Pen, u: number) => {
-  const k = 1 - u;
-  for (let i = 0; i < 9; i++) {
-    const a = Math.PI + (i / 8) * Math.PI, d = 40 + 140 * u;
-    p.ell(200 + d * Math.cos(a), 260 + d * 0.8 * Math.sin(a) + 160 * u * u, 18 * k + 4, 14 * k + 4, "#6a4a36", 5);
+/** sweat drops flying off (300 x 300), u = age */
+export const fxSweat = (p: Pen, u: number) => {
+  for (let i = 0; i < 3; i++) {
+    const a = -2.2 + i * 0.6, d = 40 + 120 * u, x = 150 + d * Math.cos(a), y = 170 + d * Math.sin(a) + 90 * u * u;
+    p.poly([[x, y - 26], [x + 13, y + 2], [x, y + 14], [x - 13, y + 2]], "#bfe6f6", 5);
   }
 };
-/** a bowler hat held up (300 x 240) */
-export const fxHat = (p: Pen) => {
-  p.ell(150, 170, 120, 26, "#2b2730", 9);
-  p.ell(150, 120, 70, 66, "#2b2730", 9, 180, 360);
-  p.poly([[80, 122], [220, 122], [220, 150], [80, 150]], "#2b2730", 0);
-  p.poly([[82, 140], [218, 140], [218, 152], [82, 152]], "#c0453a", 0);
-  p.arc(130, 90, 30, 24, 200, 260, 6, "rgba(255,255,255,0.4)");
-};
-/** the hotel contract with a red seal and a quill (360 x 420), sign = 0..1 the signature drawn */
-export const fxContract = (p: Pen, sign: number) => {
-  p.poly([[40, 40], [320, 30], [330, 390], [44, 400]], "#fbf6e6", 9);
-  for (let k = 0; k < 7; k++) p.line([[80, 90 + k * 30], [290 - (k % 3) * 30, 88 + k * 30]], "rgba(60,50,70,0.55)", 6, false);
-  if (sign > 0.02) { const pts: P2[] = []; for (let i = 0; i <= 20 * sign; i++) { const x = 90 + i * 9; pts.push([x, 330 + 16 * Math.sin(i * 1.3)]); } if (pts.length > 1) p.line(pts, "#1d2a5a", 6, false); }
-  p.ell(270, 350, 34, 34, RED, 7); sparkle(p, 270, 350, 16, "#ffd2c0");
-  const qx = 90 + 180 * sign;
-  p.poly([[qx, 330], [qx + 70, 200], [qx + 110, 150], [qx + 90, 210]], "#f4f1ea", 6);
-};
-/** a teacup and saucer with curling steam (240 x 260), ph = time */
-export const fxCup = (p: Pen, ph: number) => {
-  for (let k = 0; k < 2; k++) { const pts: P2[] = []; for (let i = 0; i <= 10; i++) { const v = i / 10; pts.push([100 + k * 40 + 14 * Math.sin(v * 6 + ph * 4 + k), 140 - v * 110]); } p.line(pts, "rgba(255,255,255,0.8)", 7, false); }
-  p.ell(120, 220, 96, 18, "#ffffff", 7);
-  p.poly([[60, 150], [180, 150], [166, 210], [74, 210]], "#ffffff", 7);
-  p.poly([[66, 162], [174, 162], [170, 176], [70, 176]], "#5f8fd0", 0);
-  p.arc(196, 176, 22, 20, -80, 100, 9, INK);
-};
-/** an open newspaper (no words: ruled columns and a picture block), 420 x 300 */
-export const fxPaper = (p: Pen) => {
-  p.poly([[20, 40], [210, 20], [210, 280], [24, 290]], "#f2ecdc", 7);
-  p.poly([[210, 20], [400, 40], [396, 290], [210, 280]], "#fbf6ea", 7);
-  for (const x0 of [40, 230]) for (let k = 0; k < 7; k++) p.line([[x0 + 10, 90 + k * 26], [x0 + 150, 88 + k * 26]], "rgba(60,50,60,0.5)", 5, false);
-  p.poly([[250, 60], [370, 62], [368, 110], [250, 108]], "#b8b0a0", 4);
-  p.line([[40, 60], [190, 46]], "rgba(36,23,38,0.8)", 10, false);
-};
-/** a carpetbag (300 x 260) */
-export const fxBag = (p: Pen) => {
-  p.arc(150, 90, 50, 50, 180, 360, 12, "#5a3220");
-  p.poly([[50, 100], [250, 100], [270, 230], [30, 230]], "#8c3b4a", 9);
-  for (let k = 0; k < 4; k++) p.line([[60 + k * 50, 120], [50 + k * 55, 220]], "rgba(240,200,120,0.6)", 8, false);
-  p.poly([[44, 96], [256, 96], [258, 120], [42, 120]], "#5a3220", 6);
-  p.dot(150, 108, 9, "#e8c45a");
-};
-/** a roll of plans, half unrolled with a drawing of a building on jacks (420 x 300) */
-export const fxPlans = (p: Pen) => {
-  p.poly([[40, 60], [380, 40], [386, 250], [44, 266]], "#3f6fb5", 8);
-  p.poly([[110, 200], [300, 192], [300, 100], [110, 108]], null, 5);
-  for (let k = 0; k < 6; k++) p.line([[124 + k * 34, 204], [124 + k * 34, 236]], "#cfe6f8", 5, false);
-  p.line([[100, 238], [320, 232]], "#cfe6f8", 5, false);
-  arrow(p, 340, 210, 340, 110, 14, "#cfe6f8", 0);
-  p.ell(46, 160, 24, 108, "#6a8fd0", 7);
-};
-/** a sleeper's face in a berth window (300 x 300): nightcap, shut eyes, a slow breathing bubble; ph = time, s = seed */
-export const fxSleeper = (p: Pen, ph: number, s: number) => {
-  const skin = ["#ffe2c2", "#f5c9a0", "#ecd0b6", "#c99067"][s % 4], cap = ["#c0453a", "#2f6aa0", "#3f8a5a", "#e8dcc2"][s % 4];
-  p.ell(150, 230, 130, 60, "#f6f2e8", 7); // pillow
-  const tilt = 0.15 * Math.sin(s * 1.7);
-  const g = p.g; g.save(); g.translate(150, 180); g.rotate(tilt); g.translate(-150, -180);
-  p.ell(150, 180, 74, 66, skin, 8);
-  p.poly([[80, 160], [120, 90], [200, 92], [236, 60], [230, 96], [222, 160]], cap, 8);
-  p.ell(240, 60, 16, 16, "#f6f2e8", 6);
-  p.arc(122, 186, 14, 8, 20, 160, 6, INK); p.arc(178, 186, 14, 8, 20, 160, 6, INK);
-  if (s % 3 === 0) p.arc(150, 212, 16, 8, 200, 340, 5, INK); else p.ell(150, 214, 6, 5, "#5a1e28", 3);
-  if (s % 2) p.stroke([[118, 204], [104, 214]], 5, INK);
-  g.restore();
-  const u = (ph * 0.5 + s * 0.37) % 1, br = 10 + 26 * Math.sin(Math.PI * u);
-  p.ell(200 + 30 * u, 150 - 70 * u, br, br, "rgba(220,240,255,0.55)", 4);
-};
-/** a crescent moon with two stars, drifting up (200 x 200): sleep */
-export const fxMoon = (p: Pen) => {
-  p.ell(90, 100, 60, 60, "#fff3b0", 7);
-  p.ell(118, 84, 52, 52, "rgba(0,0,0,0)", 0);
-  const g = p.g; g.save(); g.globalCompositeOperation = "destination-out"; g.beginPath(); g.arc(122, 84, 50, 0, TAU); g.fill(); g.restore();
-  sparkle(p, 160, 50, 18, "#fff3b0"); sparkle(p, 150, 150, 12, "#fff3b0");
-};
-/** gold coins tumbling (400 x 400), u = age */
-export const fxCoins = (p: Pen, u: number) => {
+/** air hissing back in: streaks converging on the tap (400 x 400), u = phase */
+export const fxHiss = (p: Pen, u: number) => {
   for (let i = 0; i < 7; i++) {
-    const a = (i / 7) * TAU + 0.4, d = 40 + 150 * u, x = 200 + d * Math.cos(a), y = 200 + d * Math.sin(a) + 120 * u * u;
-    const sq = Math.abs(Math.cos(u * 9 + i));
-    p.ell(x, y, 30 * (0.3 + 0.7 * sq), 30, "#f2c230", 6);
-    p.ell(x, y, 16 * (0.3 + 0.7 * sq), 16, "#d9a020", 0);
+    const a = (i / 7) * Math.PI + Math.PI + 0.2, v = (u + i * 0.37) % 1, r0 = 190 - 150 * v, r1 = r0 + 50;
+    const x0 = 200 + r1 * Math.cos(a), y0 = 300 + r1 * Math.sin(a), x1 = 200 + r0 * Math.cos(a), y1 = 300 + r0 * Math.sin(a);
+    p.line([[x0, y0], [x1, y1]], `rgba(220,240,255,${0.9 * (1 - v)})`, 12, false);
+    p.line([[x0, y0], [x1, y1]], `rgba(63,143,214,${0.8 * (1 - v)})`, 5, false);
   }
-  if (u < 0.5) sparkle(p, 200, 200, 80 * (1 - 2 * u) + 20, "#ffffff");
+};
+/** arrows pressing in on a point from all round (600 x 600), n = how many have arrived (0..12), col */
+export const fxPressIn = (p: Pen, n: number, t: number, col = AIR, out = false) => {
+  for (let i = 0; i < 12; i++) {
+    const k = clamp01(n - i);
+    if (k <= 0) continue;
+    const a = (i / 12) * TAU + 0.13, wob = 6 * Math.sin(t * 7 + i), r0 = 150 + wob, r1 = 270;
+    const ro = out ? r0 + 30 : r1 - (r1 - r0 - 30) * k;
+    if (out) arrow(p, 300 + r0 * Math.cos(a), 300 + r0 * Math.sin(a), 300 + (r0 + (r1 - r0) * k) * Math.cos(a), 300 + (r0 + (r1 - r0) * k) * Math.sin(a), 30, col, 5);
+    else arrow(p, 300 + 290 * Math.cos(a), 300 + 290 * Math.sin(a), 300 + ro * Math.cos(a), 300 + ro * Math.sin(a), 30, col, 5);
+  }
+};
+/** a paper bag of sugar with a sugar-cube pictogram, sitting heavy (300 x 340) */
+export const fxSugar = (p: Pen, squash: number) => {
+  const s = 1 - 0.08 * squash;
+  p.poly([[60, 320], [240, 320], [250, 120 + 30 * (1 - s)], [215, 70 + 30 * (1 - s)], [85, 70 + 30 * (1 - s)], [50, 120 + 30 * (1 - s)]], "#f4ecd8", 8);
+  p.poly([[85, 70 + 30 * (1 - s)], [215, 70 + 30 * (1 - s)], [200, 40 + 30 * (1 - s)], [100, 40 + 30 * (1 - s)]], "#e2d6b8", 6);
+  p.poly([[110, 170], [190, 170], [190, 250], [110, 250]], "#ffffff", 6);
+  p.poly([[110, 170], [130, 150], [210, 150], [190, 170]], "#eef4ff", 5);
+  p.poly([[190, 170], [210, 150], [210, 230], [190, 250]], "#d8e2f0", 5);
+  p.line([[60, 300], [240, 300]], "rgba(60,90,160,0.6)", 10, false);
+  for (const x of [90, 150, 210]) arrow(p, x, -60 + 40 * squash, x, 30 + 20 * squash, 22, AIR, 4);
+};
+
+// ---------------- the horse ----------------
+export type HorseMood = "pull" | "strain" | "puzzled" | "shame" | "up" | "stand";
+export const COATS: [string, string][] = [["#a0603a", "#3a2620"], ["#7a4a2e", "#2b1d18"], ["#c98a4a", "#8a4a22"], ["#d8d0c4", "#8a8a90"], ["#4a3a3e", "#1d1b22"], ["#e8dcc0", "#c9b48a"]];
+/** a draught horse in harness seen from the side (nose to the right), in the 600 x 1000 body canvas (hooves at y 975),
+ *  drawn for a card scaled x2.2. lean 0..1 = how hard it leans into the collar; ph = the hoof-scrabble phase */
+export const horse = (p: Pen, mood: HorseMood, lean: number, ph: number, seed: number) => {
+  const g = p.g, [COAT, MANE] = COATS[seed % COATS.length], HOOF = "#2b2328", HARN = "#4a2e22", BRASS = "#e0aa48";
+  g.save();
+  // lean forward about the front hooves
+  g.translate(470, 975); g.rotate(0.13 * lean); g.translate(-470, -975);
+  const scr = mood === "strain" ? Math.sin(ph * TAU) : 0;
+  const leg = (hx: number, hy: number, fx: number, col: string) => {
+    const kx = (hx + fx) / 2 + (fx > hx ? -14 : 14), ky = (hy + 968) / 2;
+    p.line([[hx, hy], [kx, ky], [fx, 962]], col, 36);
+    p.ell(fx, 966, 22, 11, HOOF, 4);
+    // feathering at the fetlock (a draught breed)
+    p.ell(fx - 2, 940, 24, 16, "#f2ead8", 4);
+  };
+  const hind = 120 + 60 * lean, front = 480 + 25 * lean;
+  // far legs (darker)
+  const far = shadeHex(COAT, 0.82);
+  leg(205, 700, hind - 40 + 10 * scr, far); leg(410, 705, front - 30, far);
+  // tail
+  p.line([[118, 640], [80, 700 + 10 * Math.sin(ph * TAU)], [62, 800]], MANE, 30);
+  // barrel and rump
+  p.ell(280, 670, 185, 92, COAT, 7);
+  p.ell(150, 640, 80, 74, COAT, 0);
+  // neck and head by mood
+  const head: Record<HorseMood, [number, number, number]> = { pull: [560, 620, 0.35], strain: [575, 650, 0.55], puzzled: [520, 470, -0.25], shame: [560, 740, 0.9], up: [500, 420, -0.9], stand: [545, 520, 0.2] };
+  const [hx, hy, ha] = head[mood];
+  p.poly([[380, 600], [430, 580], [hx - 30, hy - 40], [hx + 10, hy + 10], [hx - 40, hy + 50], [460, 720], [400, 720]], COAT, 7);
+  g.save(); g.translate(hx, hy); g.rotate(ha);
+  p.poly([[-50, -40], [70, -10], [95, 20], [80, 48], [-20, 42], [-60, 10]], COAT, 7);
+  p.ell(78, 30, 18, 12, shadeHex(COAT, 0.75), 0); p.dot(84, 28, 5);
+  // eye by mood
+  if (mood === "strain") { p.arc(5, -6, 14, 8, 200, 340, 6, INK); }
+  else if (mood === "shame") { p.arc(5, -4, 12, 6, 20, 160, 6, INK); p.line([[-8, -14], [18, -10]], INK, 5, false); }
+  else if (mood === "up") { p.ell(8, -6, 9, 10, "#ffffff", 4); p.dot(10, -11, 5); }
+  else if (mood === "puzzled") { p.ell(2, -6, 10, 11, "#ffffff", 4); p.dot(-3, -6, 5); }
+  else { p.dot(6, -6, 6); p.arc(6, -10, 12, 8, 210, 330, 4, INK); }
+  // ears: back when ashamed or straining, up otherwise
+  const back = mood === "shame" || mood === "strain";
+  p.poly(back ? [[-40, -30], [-90, -48], [-50, -14]] : [[-36, -34], [-30, -86], [-12, -38]], COAT, 5);
+  // bridle
+  p.line([[-30, -30], [-25, 40], [60, 40]], HARN, 7, false); p.dot(-25, 10, 7, BRASS);
+  g.restore();
+  // mane along the neck
+  p.line([[hx - 20, hy - 40], [440, 570], [390, 600]], MANE, 24, false);
+  // the collar (a padded ring round the neck base) with brass hames, and the back strap
+  p.ell(445, 640, 36, 82, HARN, 7); p.ell(445, 640, 18, 60, "#c0453a", 0);
+  p.line([[460, 570], [470, 545]], BRASS, 9, false); p.line([[460, 710], [470, 735]], BRASS, 9, false);
+  p.poly([[230, 588], [330, 588], [326, 630], [234, 630]], HARN, 5);
+  p.line([[180, 600], [140, 680]], HARN, 8, false);
+  // the trace rope from the collar running back along the flank
+  p.line([[430, 680], [100, 690]], "#c9a46a", 9, false);
+  // near legs
+  leg(225, 700, hind + 10 * scr, COAT); leg(430, 708, front + 8, COAT);
+  g.restore();
+};
+const shadeHex = (hex: string, k: number) => {
+  const n = parseInt(hex.slice(1), 16), r = ((n >> 16) & 255) * k, gg = ((n >> 8) & 255) * k, b = (n & 255) * k;
+  return "#" + [r, gg, b].map((v) => Math.round(v).toString(16).padStart(2, "0")).join("");
 };
 
 // ---------------- explainer cards (portrait 900 x 1400, no words or numerals) ----------------
-/** line 11: a paper ramp (right triangle) rolls round a pole, its slope turning into the screw thread. wrap 0..1 */
-export const fxScrewCard = (p: Pen, wrap: number, t: number) => {
-  card(p, "#f2dfb0");
-  const cx = 600, top = 260, bot = 1150, pw = 110;
-  // the pole with the thread wound so far (from the bottom up)
-  p.poly([[cx - pw, top], [cx + pw, top], [cx + pw, bot], [cx - pw, bot]], "#c9c2b6", 9);
-  p.poly([[cx - pw + 18, top + 10], [cx - pw + 46, top + 10], [cx - pw + 46, bot - 10], [cx - pw + 18, bot - 10]], "rgba(255,255,255,0.45)", 0);
-  const turns = 5, pitch = (bot - top) / turns, done = wrap * turns;
-  for (let k = 0; k < turns; k++) {
-    const f = Math.min(1, Math.max(0, done - k));
-    if (f <= 0) continue;
-    const y0 = bot - k * pitch, y1 = y0 - pitch * 0.5 * f * 2;
-    p.line([[cx - pw, y0], [cx - pw + 2 * pw * Math.min(1, f * 2), y0 - (y0 - y1) * Math.min(1, f * 2)]], "#d6323a", 22, false);
-    if (f > 0.5) p.line([[cx + pw, y0 - pitch * 0.5], [cx - pw + 2 * pw * (1 - Math.min(1, (f - 0.5) * 2)), y0 - pitch * 0.5 - pitch * 0.5 * Math.min(1, (f - 0.5) * 2)]], "rgba(150,30,40,0.6)", 16, false);
-  }
-  // the paper ramp: a right triangle shrinking as it winds on (its sloped edge red)
-  const rest = 1 - wrap;
-  if (rest > 0.02) {
-    const L = 470 * rest, H = (bot - top) * rest;
-    const x1 = cx - pw, x0 = x1 - L;
-    p.poly([[x0, bot], [x1, bot], [x1, bot - H]], "#fbf3df", 8);
-    p.line([[x0, bot], [x1, bot - H]], "#d6323a", 22, false);
-    // a tiny traveller walking up the slope
-    const v = (t * 0.35) % 1, wx = x0 + L * v, wy = bot - H * v;
-    p.ell(wx, wy - 44, 18, 18, "#ffe2c2", 6); p.poly([[wx - 14, wy - 28], [wx + 14, wy - 28], [wx + 10, wy - 2], [wx - 10, wy - 2]], "#2f5fa8", 6);
-  }
-  arrow(p, 300, 230, 470, 300, 30, "#3fae5a", 7);
-  // the pole's head: a jack collar with its bar
-  p.poly([[cx - 160, top - 70], [cx + 160, top - 70], [cx + 160, top], [cx - 160, top]], "#4a4e5a", 9);
-  p.line([[cx - 300, top - 36], [cx + 300, top - 36]], "#6a707e", 18, false);
-};
-/** line 12: two climbers: a sheer wall (stuck, sweating) and a gentle ramp (strolling up); both tops level. prog 0..1 */
-export const fxRampCard = (p: Pen, prog: number, level: number, t: number) => {
-  card(p, "#cfe3f2");
-  const base = 1180, topY = 420;
-  p.poly([[60, base], [840, base], [840, 1330], [60, 1330]], "#a8865e", 0);
-  // the wall (left)
-  p.poly([[150, base], [300, base], [300, topY], [150, topY]], "#c4623f", 9);
-  for (let y = topY + 40; y < base; y += 60) p.line([[150, y], [300, y]], "rgba(60,30,20,0.4)", 5, false);
-  // the stuck climber at its foot, arms up
-  const bob = 8 * Math.sin(t * 9);
-  p.ell(110, base - 150 + bob, 30, 30, "#ffe2c2", 7); p.poly([[85, base - 120 + bob], [135, base - 120 + bob], [128, base - 40], [92, base - 40]], "#c0453a", 7);
-  p.line([[92, base - 110 + bob], [140, base - 210 + bob]], INK, 10, false); p.line([[128, base - 110 + bob], [150, base - 190 + bob]], INK, 10, false);
-  for (let k = 0; k < 3; k++) { const u = (t * 1.6 + k / 3) % 1; p.ell(70 + k * 18, base - 190 - 40 * u, 7, 10, "#bfe6f6", 3); }
-  // the ramp (right): long gentle slope from x 360 to 820
-  p.poly([[360, base], [820, base], [820, topY]], "#e8d2a4", 9);
-  const v = prog, wx = 360 + 460 * v, wy = base - (base - topY) * v;
-  p.ell(wx, wy - 120, 30, 30, "#ffe2c2", 7);
-  p.poly([[wx - 25, wy - 90], [wx + 25, wy - 90], [wx + 18, wy - 10], [wx - 18, wy - 10]], "#2f5fa8", 7);
-  const st = Math.sin(t * 10) * 14;
-  p.line([[wx - 8, wy - 12], [wx - 20 - st, wy + 6]], INK, 10, false); p.line([[wx + 8, wy - 12], [wx + 20 + st, wy - 4]], INK, 10, false);
-  // both tops level: a dashed line and a star at each top when `level`
-  if (level > 0.02) {
-    for (let x = 140; x < 830; x += 50) p.line([[x, topY - 10], [x + 26, topY - 10]], "rgba(36,23,38,0.7)", 7, false);
-    sparkle(p, 225, topY - 60, 40 * level, "#fff3b0"); sparkle(p, 800, topY - 60, 40 * level, "#fff3b0");
+const dots = (p: Pen, x0: number, y0: number, x1: number, y1: number, n: number, t: number, keep: (x: number, y: number) => boolean, seed = 1) => {
+  for (let i = 0; i < n; i++) {
+    const h1 = Math.sin(i * 127.1 + seed) * 43758.5453, h2 = Math.sin(i * 311.7 + seed * 7) * 43758.5453;
+    const u = h1 - Math.floor(h1), v = h2 - Math.floor(h2);
+    const x = x0 + (x1 - x0) * u + 10 * Math.sin(t * 3 + i), y = y0 + (y1 - y0) * v + 10 * Math.cos(t * 2.6 + i * 1.3);
+    if (keep(x, y)) p.ell(x, y, 11, 11, "#bcd8f2", 4);
   }
 };
-/** the dozen inset (600 x 600): one man at a jack (left), an equals bar, twelve little men pushing (right). pop 0..1 */
-export const fxDozen = (p: Pen, pop: number, n: number, t: number) => popIn(p, pop, 300, 300, () => {
-  p.ell(300, 300, 270, 270, "#fbf3df", 12);
-  const man = (x: number, y: number, s: number, col: string, ph: number) => {
-    const lean = 0.25 + 0.05 * Math.sin(t * 6 + ph);
-    p.ell(x + 22 * s, y - 92 * s, 18 * s, 18 * s, "#ffe2c2", 5 * s + 1);
-    p.poly([[x - 14 * s, y - 72 * s], [x + 18 * s, y - 78 * s], [x + 28 * s, y - 24 * s], [x - 2 * s, y - 18 * s]], col, 5 * s + 1);
-    p.line([[x + 14 * s, y - 64 * s], [x + 50 * s, y - 50 * s * (1 + lean)]], INK, 7 * s, false);
-    p.line([[x, y - 20 * s], [x - 16 * s, y]], INK, 7 * s, false); p.line([[x + 14 * s, y - 20 * s], [x + 30 * s, y]], INK, 7 * s, false);
-  };
-  // left: the one man and his jack bar
-  p.line([[150, 330], [150, 230]], "#4a4e5a", 26, false);
-  p.line([[90, 300], [210, 300]], "#6a707e", 12, false);
-  man(64, 380, 1.1, "#c0453a", 0);
-  // equals bar
-  p.line([[262, 290], [318, 290]], INK, 14, false); p.line([[262, 326], [318, 326]], INK, 14, false);
-  // right: up to twelve little men in three rows
-  const cols = ["#3f6fb5", "#d9a441", "#3f8a5a", "#7a4a8a", "#e8792e", "#2fa59a"];
-  for (let k = 0; k < Math.min(12, n); k++) man(352 + (k % 4) * 46, 220 + Math.floor(k / 4) * 110, 0.5, cols[k % 6], k);
-});
+/** line 12: the ball cut in half: empty inside (a hollow with nothing in it), the air outside crowding round; at `out`
+ *  arrows from all round press the two halves together; `q` pops a "?" inside at "inside" */
+export const fxBallCard = (p: Pen, q: number, out: number, t: number) => {
+  card(p, "#d8e8f4");
+  const cx = 450, cy = 700, R = 230;
+  dots(p, 70, 80, 830, 1320, 150, t, (x, y) => Math.hypot(x - cx, y - cy) > R + 40, 3);
+  // the ball in section: copper shell, dark empty inside
+  p.ell(cx, cy, R + 24, R + 24, COPPER, 10);
+  p.ell(cx, cy, R, R, "#2e2a3a", 6);
+  p.line([[cx, cy - R - 60], [cx, cy + R + 60]], "#f6eedb", 10, false); // the seam
+  for (const s of [-1, 1]) { p.poly([[cx + s * 8, cy - R - 54], [cx + s * 40, cy - R - 54], [cx + s * 40, cy + R + 54], [cx + s * 8, cy + R + 54]], "#e89a5e", 6); p.ell(cx + s * (R + 50), cy, 30, 30, null, 9); }
+  if (q > 0.02) popIn(p, q, cx, cy, () => { p.arc(cx, cy - 40, 60, 58, 180, 400, 30, "#f6eedb"); p.stroke([[cx + 30, cy + 6], [cx + 4, cy + 34], [cx + 2, cy + 64]], 30, "#f6eedb"); p.ell(cx + 2, cy + 110, 20, 20, "#f6eedb", 0); });
+  for (let i = 0; i < 12; i++) {
+    const k = clamp01(out * 12 - i);
+    if (k <= 0) continue;
+    const a = (i / 12) * TAU + 0.26, r1 = 420, r0 = R + 40 + 40 * (1 - k) + 6 * Math.sin(t * 8 + i);
+    arrow(p, cx + r1 * Math.cos(a), cy + r1 * Math.sin(a), cx + r0 * Math.cos(a), cy + r0 * Math.sin(a), 40, AIR, 7);
+  }
+};
+/** line 13: a little figure in the air: arrows press on him from outside and push out the same from inside, so he
+ *  feels nothing (he smiles). n = arrows arrived 0..1, inner = inside arrows 0..1, calm = his smile */
+export const fxAirCard = (p: Pen, n: number, inner: number, calm: number, t: number) => {
+  card(p, "#f2e2b8");
+  dots(p, 70, 80, 830, 1320, 130, t, (x, y) => !(Math.abs(x - 450) < 170 && y > 380 && y < 1180), 5);
+  // ground
+  p.poly([[60, 1180], [840, 1180], [840, 1340], [60, 1340]], "#a8c87a", 0);
+  // the figure: bean head, round body
+  const cx = 450, by = 1170, wob = 6 * Math.sin(t * 5);
+  p.ell(cx, by - 330, 150, 210, "#3f6fb5", 9);
+  p.ell(cx, by - 640 + wob * 0.3, 110, 120, "#ffe2c2", 9);
+  p.line([[cx - 60, by - 140], [cx - 70, by]], INK, 22, false); p.line([[cx + 60, by - 140], [cx + 70, by]], INK, 22, false);
+  p.dot(cx - 38, by - 660, 10); p.dot(cx + 38, by - 660, 10);
+  if (calm > 0.5) p.arc(cx, by - 610, 40, 26, 20, 160, 9, INK); else p.line([[cx - 26, by - 600], [cx + 26, by - 600]], INK, 9, false);
+  for (let i = 0; i < 10; i++) {
+    const k = clamp01(n * 10 - i);
+    if (k <= 0) continue;
+    const a = -Math.PI / 2 + ((i - 4.5) / 9) * Math.PI * 1.5, ry = i % 2 ? 0 : 1;
+    const tx = cx + Math.cos(a) * 180, ty = by - 420 + Math.sin(a) * 300 * (ry ? 1 : 0.9), fx = cx + Math.cos(a) * 330, fy = by - 420 + Math.sin(a) * 470;
+    arrow(p, fx, fy, fx + (tx - fx) * k, fy + (ty - fy) * k, 34, AIR, 6);
+  }
+  if (inner > 0.02) for (let i = 0; i < 6; i++) {
+    const a = (i / 6) * TAU + 0.5, r = 40 + 70 * inner;
+    arrow(p, cx + 20 * Math.cos(a), by - 360 + 20 * Math.sin(a), cx + r * Math.cos(a), by - 360 + r * Math.sin(a) * 1.3, 24, "#e8792e", 5);
+  }
+};
+/** line 14: a suction cup on a window. sq 0..1 = squeezed flat by a hand (air puffs out), pin 0..1 = the room's air
+ *  arrows press it flat and it stays */
+export const fxCupCard = (p: Pen, sq: number, pin: number, t: number) => {
+  card(p, "#e4eef2");
+  // the window: a frame and a pane, sky and a roof seen through it
+  p.poly([[440, 120], [800, 120], [800, 1280], [440, 1280]], "#8a6448", 10);
+  p.poly([[470, 150], [770, 150], [770, 1250], [470, 1250]], "#a8cce8", 6);
+  p.poly([[470, 980], [770, 900], [770, 1250], [470, 1250]], "#c47a5c", 0);
+  p.line([[520, 260], [560, 220]], "rgba(255,255,255,0.8)", 14, false); p.line([[520, 330], [620, 230]], "rgba(255,255,255,0.6)", 10, false);
+  // the cup, side view, its rim on the glass at x = 470
+  const cy = 680, depth = 150 * (1 - 0.8 * sq), rim = 170;
+  p.poly([[470, cy - rim], [470 - depth, cy - rim * 0.35], [470 - depth - 70, cy - 30], [470 - depth - 160, cy - 26], [470 - depth - 160, cy + 26], [470 - depth - 70, cy + 30], [470 - depth, cy + rim * 0.35], [470, cy + rim]], "#e85a6a", 9);
+  p.poly([[470, cy - rim + 20], [470 - depth + 30, cy - rim * 0.3], [470 - depth + 30, cy + rim * 0.3], [470, cy + rim - 20]], "rgba(120,30,50,0.35)", 0);
+  // the hand pushing it on (while squeezing)
+  if (sq > 0.02 && pin < 0.5) {
+    const hx = 470 - depth - 160 - 20;
+    p.ell(hx - 60, cy, 80, 60, "#ffe2c2", 8); p.poly([[hx - 140, cy - 40], [hx - 380, cy - 60], [hx - 380, cy + 60], [hx - 140, cy + 40]], "#3f6fb5", 8);
+    for (let i = 0; i < 3; i++) { const u = (t * 2 + i / 3) % 1; p.ell(470 - 20 - 30 * u, cy - rim - 40 - 120 * u + i * 6, 16 * (1 - u) + 4, 12 * (1 - u) + 4, `rgba(200,225,250,${0.9 * (1 - u)})`, 3); }
+  }
+  dots(p, 70, 80, 430, 1320, 70, t, (x, y) => !(Math.abs(y - cy) < rim + 30 && x > 470 - depth - 200), 9);
+  for (let i = 0; i < 6; i++) {
+    const k = clamp01(pin * 6 - i);
+    if (k <= 0) continue;
+    const y = cy - 140 + i * 56, x1 = 470 - depth - 30 - (i === 0 || i === 5 ? 0 : 60);
+    arrow(p, 80, y, 80 + (x1 - 80) * k, y, 38, AIR, 7);
+  }
+  if (pin > 0.9) sparkle(p, 470 - depth - 80, cy - rim - 50, 40, "#fff3b0");
+};
