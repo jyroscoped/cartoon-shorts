@@ -56,9 +56,9 @@ const faceTex = () => ctex("kingFace", 512, 512, (g) => {
 /** dark wet sand with a soft ragged edge and a glint (256 x 256, alpha) */
 const wetTex = () => ctex("wetPatch", 512, 512, (g, r) => {
   const gr = g.createRadialGradient(256, 256, 30, 256, 256, 250);
-  gr.addColorStop(0, "rgba(120,78,44,0.95)"); gr.addColorStop(0.6, "rgba(130,86,50,0.85)"); gr.addColorStop(1, "rgba(150,100,60,0)");
+  gr.addColorStop(0, "rgba(92,56,32,0.97)"); gr.addColorStop(0.6, "rgba(104,64,36,0.9)"); gr.addColorStop(1, "rgba(120,78,44,0)");
   g.fillStyle = gr; g.fillRect(0, 0, 512, 512);
-  for (let i = 0; i < 30; i++) { const a = r() * TAU, d = 150 + r() * 80; g.fillStyle = "rgba(125,82,46,0.6)"; g.beginPath(); g.ellipse(256 + d * Math.cos(a), 256 + d * Math.sin(a), 20 + r() * 40, 12 + r() * 20, a, 0, TAU); g.fill(); }
+  for (let i = 0; i < 30; i++) { const a = r() * TAU, d = 150 + r() * 80; g.fillStyle = "rgba(98,60,34,0.65)"; g.beginPath(); g.ellipse(256 + d * Math.cos(a), 256 + d * Math.sin(a), 20 + r() * 40, 12 + r() * 20, a, 0, TAU); g.fill(); }
   for (let i = 0; i < 18; i++) { g.fillStyle = "rgba(255,240,210,0.35)"; g.beginPath(); g.ellipse(160 + r() * 200, 160 + r() * 200, 8 + r() * 18, 3 + r() * 5, r() * 3, 0, TAU); g.fill(); }
 });
 /** fine dry sand for the heap: ripples and speckle */
@@ -134,7 +134,7 @@ export class Sledge {
     // the tow ropes: from the front beam, rising to the haulers' hands, out past the last hauler
     for (const x of ROPES) {
       const x0 = Math.max(-1.3, Math.min(1.3, x)), zEnd = HAUL0 + (HAULERS_PER_ROPE - 1) * HAUL_DZ + 0.9;
-      const pts = [V(x0, 0.45, 3.0), V((x0 + x) / 2, 0.72, 4.2), V(x, 0.86, HAUL0 - 0.6), V(x, 0.88, zEnd), V(x + 0.12 * Math.sign(x), 0.02, zEnd + 1.8)];
+      const pts = [V(x0, 0.45, 3.0), V((x0 + x) / 2, 0.62, 4.2), V(x, 0.72, HAUL0 - 0.6), V(x, 0.74, zEnd), V(x + 0.12 * Math.sign(x), 0.02, zEnd + 1.8)];
       b.add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 80, 0.02, 6, false), rope, I);
     }
     b.build(G, true);

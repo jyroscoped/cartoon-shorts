@@ -45,7 +45,7 @@ const haloTex = () => ctex("sunHalo", 256, 256, (g) => {
 // the low sun to the side and ahead, rim-lighting the statue and the crew
 const SUN_SHOT: Record<number, { az?: number; el?: number }> = {
   1: { az: 115, el: 34 }, 2: { az: 100, el: 30 }, 3: { az: 70, el: 34 }, 4: { az: 120, el: 32 }, 5: { az: 125, el: 34 },
-  11: { az: 120, el: 34 }, 14: { az: 110, el: 30 }, 15: { az: 95, el: 30 }, 16: { az: 70, el: 11 },
+  11: { az: 120, el: 34 }, 14: { az: 110, el: 30 }, 15: { az: 95, el: 30 }, 16: { az: 110, el: 13 },
 };
 /** the desert day sky: a pale warm haze on the horizon going up into a clear deep blue (on-screen targets) */
 const DESERT_SKY = { c: ["#f0dcb8", "#cfd8dc", "#9cc0e4", "#6a9edc", "#4a86d6"], e: [0, 3, 9, 18, 40] };

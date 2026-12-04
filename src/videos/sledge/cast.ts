@@ -308,7 +308,7 @@ const waterman = (out: Stage, cam: CamInfo, f: number, t: number, expr: Expr, po
   const jug = up ? off(cam, wm, 0.44, 1.58, 0.1) : off(cam, wm, 0.33, 0.98, 0.14);
   fxAt(out, `jug${tilt}`, 300, 300, (p) => fxJug(p, tilt), jug, 0.42);
   if (pour > 0.3) {
-    const spout = off(cam, wm, 0.56, 1.5, 0.12), land = off(cam, wm, 0.6, -0.55, 1.0), ph = q(t % 4, 30);
+    const spout = off(cam, wm, 0.6, 1.44, 0.12), land = off(cam, wm, 0.64, -0.55, 1.0), ph = q(t % 4, 30);
     beam(out, cam, `stream${ph}|${k}`, 120, 600, (p) => fxStream(p, ph, k), spout, land, 0.11 * k);
     fxAt(out, `splash${ph}`, 400, 200, (p) => fxSplashLow(p, ph), [land[0], land[1] + 0.12, land[2]], 0.75, 0.38, { soft: true });
   }

@@ -183,16 +183,16 @@ const S2a = (f: number) => dolly(SL(f, [-26, 19, 30]), SL(f, [2, 2.5, 2]), pushK
 const S2b = (f: number) => dolly(SL(f, [4.6, 0.9, 7.6]), SL(f, [0.2, 4.6, 0.2]), pushK(f, W.statue - 3, 0.0024, 0.006), { fov: 54, roll: -0.04 });
 // 3: the sledge side on, tracking; then along the rope lines
 const S3a = (f: number) => dolly(SL(f, [11.5, 2.0, 3.5]), SL(f, [0, 2.6, 0.6]), pushK(f, 292, 0.0022, 0.005), { fov: 50, roll: 0.03 });
-const S3b = (f: number) => dolly(SL(f, [7.4, 1.6, 7.4]), SL(f, [0.4, 1.15, 10.5]), pushK(f, W.workers - 3, 0.0024, 0.005), { fov: 50, roll: -0.03 });
+const S3b = (f: number) => dolly(SL(f, [6.8, 1.0, 7.6]), SL(f, [0.4, 0.95, 10.5]), pushK(f, W.workers - 3, 0.0024, 0.005), { fov: 50, roll: -0.03 });
 // 4: low at the runner tip: the heap; the haulers straining; the heap again, bigger
 const S4a = (f: number) => dolly(SL(f, [3.6, 1.05, 5.9]), SL(f, [0.7, 0.4, 3.7]), pushK(f, 393, 0.0024, 0.005), { fov: 44, roll: 0.04 });
-const S4b = (f: number) => dolly(SL(f, [-4.4, 1.15, 10.6]), SL(f, [-1.4, 1.35, 8.4]), pushK(f, W.so - 3, 0.0026, 0.006), { fov: 46, roll: -0.04 });
+const S4b = (f: number) => dolly(SL(f, [-4.4, 1.0, 10.6]), SL(f, [-1.4, 1.0, 8.4]), pushK(f, W.so - 3, 0.0026, 0.006), { fov: 46, roll: -0.04 });
 const S4c = (f: number) => dolly(SL(f, [-3.3, 0.9, 5.7]), SL(f, [-0.7, 0.4, 3.8]), pushK(f, W.heap - 3, 0.003, 0.007), { fov: 44, roll: 0.05 });
 // 5: the water man from below, the statue behind him; then the jug and the water on the sand
 const S5a = (f: number) => dolly(SL(f, [3.0, 0.85, 6.4]), SL(f, [0.05, 2.6, 1.8]), pushK(f, 602, 0.0022, 0.005), { fov: 50, roll: 0.03 });
 const S5b = (f: number) => dolly(SL(f, [1.9, 1.7, 6.2]), SL(f, [0.6, 1.0, 3.0]), pushK(f, W.pouring - 3, 0.0026, 0.006), { fov: 44, roll: -0.04 });
 // 6: the tomb: the experts before the painting, a lantern; then the lead expert close
-const S6a = (f: number) => dolly(TM([0.7, 1.6, -3.0]), TM([0.0, 1.45, 2.0]), pushK(f, 723, 0.0024, 0.005), { fov: 50, roll: 0.03 });
+const S6a = (f: number) => dolly(TM([1.25, 1.45, -2.7]), TM([0.75, 1.2, 2.0]), pushK(f, 723, 0.0024, 0.005), { fov: 50, roll: 0.03 });
 const S6b = (f: number) => dolly(TM([-1.55, 1.62, -1.3]), TM([-0.95, 1.5, 1.2]), pushK(f, W.blessing - 3, 0.0026, 0.006), { fov: 42, roll: -0.04 });
 // 7: the lab: two physicists, the trays; then over the tray as the tiny sledge is dragged
 const S7a = (f: number) => dolly(LB([0.5, 1.6, -2.6]), LB([0.0, 1.2, 0.9]), pushK(f, 845, 0.0024, 0.005), { fov: 48, roll: -0.03 });
@@ -214,7 +214,7 @@ const S15a = (f: number) => dolly(SL(f, [15, 6.5, 13]), SL(f, [0, 1.6, 6.5]), pu
 // 16: golden: the water man close; the crew behind him lounging; then the crane back and up over the desert
 const S16a = (f: number) => dolly(SL(f, [2.8, 1.5, 5.6]), SL(f, [0.0, 1.7, 2.5]), pushK(f, 1749, 0.0024, 0.005), { fov: 44, roll: -0.03 });
 const S16b = (f: number) => dolly(SL(f, [-3.6, 1.35, 6.8]), SL(f, [0.2, 1.8, 3.0]), pushK(f, W.he - 3, 0.0026, 0.006), { fov: 48, roll: 0.03 });
-const S16c = (f: number) => dolly(SL(f, [-6.5, 4.0, 13]), SL(f, [0.5, 3.4, 0]), pushK(f, W.nobody - 3, -0.0085), { fov: 52, roll: 0.02 });
+const S16c = (f: number) => dolly(SL(f, [-6.5, 4.0, 13]), SL(f, [0.5, 1.6, 0]), pushK(f, W.nobody - 3, -0.0085), { fov: 52, roll: 0.02 });
 
 const CAMS: Record<number, Key[]> = {
   1: [{ f: 0, s: S1a }, { f: W.smartest - 3, cut: true, s: S1b }],
@@ -299,6 +299,8 @@ export const FOREGROUND: Fg[] = [
   { a: 0, b: W.smartest - 3, kit: "jars", pos: [5.6, 0, 13.6], s: 1, yaw: 0.4, ride: true },
   { a: 0, b: W.smartest - 3, kit: "rock", pos: [9.6, 0, 14.4], s: 1.1, ride: true },
   { a: 145, b: W.statue - 3, kit: "palm", pos: [-21.5, 0, 25.5], s: 7.5, yaw: 1.2, ride: true },
+  { a: 145, b: W.statue - 3, kit: "rock", pos: [-15.5, 0, 17.5], s: 2.2, yaw: 0.6, ride: true },
+  { a: 145, b: W.statue - 3, kit: "jars", pos: [-13.8, 0, 16.2], s: 1.6, yaw: 1.4, ride: true },
   { a: W.workers - 3, b: 397, kit: "coil", pos: [5.4, 0, 8.2], s: 1, ride: true },
   { a: W.so - 3, b: W.heap - 3, kit: "jars", pos: [-3.6, 0, 9.0], s: 0.9, yaw: 2.2, ride: true },
   { a: 723, b: W.blessing - 3, kit: "pot", pos: add3(TOMB, [1.55, 0, -1.4]), s: 1 },
