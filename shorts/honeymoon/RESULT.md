@@ -12,6 +12,7 @@
 | Verifier round 1 | overall 5.0: colour day 5, colour golden 3, lighting 4, ink 7, textures 5, characters 7, depth 4, composition 5. Fixed: golden finale lit from behind the camera with a warm pool, warmer rock, sunlit church with more guests and petals, CUs pulled back so nobody is clipped, softer blue spray and a plain ledge rock (no black cracks), workshop strings off the ink pass, thermometer lowered into Joule's hand, a distinct closing crane shot, stronger depth of field |
 | Verifier round 2 | overall 5.9: colour day 6.5, colour golden 5.5, lighting 5, ink 7, textures 5, characters 7, depth 5.5, composition 5.5. Fixed after: amber evening pool shading, the day wide recentred on the couple, the closing crane ends higher, Amelia's towel moved inside the frame |
 | Final | `out/honeymoon/final.mp4` |
+| Video (private) | https://youtube.com/shorts/TQygnyUDNxA |
 
 ## Notes
 - All music and SFX are original and synthesized (`audio/honeymoon/music.py`, `sfx.py`, `mix.py`): an F-major tune that goes silent for "very, very slightly" and after "unluckily", with a two-note button on "honeymoon". Voice-over-bed margins are 8.0-14.4 LU in all 12 sections.
