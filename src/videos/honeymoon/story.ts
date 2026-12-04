@@ -156,7 +156,7 @@ const SC = (f0: number) => (f: number) => dolly(CARD_CAM, CARD_AT, pushK(f, f0, 
 
 // 1: hook: the couple on the bank under the big fall; cut to Joule with the thermometer; he points at the falls
 const S1a = (f: number) => dolly(P([2.6, 2.0, -15.5]), P([-0.9, 4.4, 4]), pushK(f, 0, 0.0022, 0.005), { fov: 52, roll: -0.03 });
-const S1b = (f: number) => dolly(P([0.0, 1.62, -7.9]), P([-1.25, 1.36, -2.75]), pushK(f, W.thermometer - 3, 0.0026, 0.006), { fov: 42, roll: 0.04 });
+const S1b = (f: number) => dolly(P([-0.05, 1.72, -9.1]), P([-1.22, 1.38, -2.75]), pushK(f, W.thermometer - 3, 0.0026, 0.006), { fov: 46, roll: 0.04 });
 // 2: a Manchester street, the brewery chimney
 const S2a = (f: number) => dolly(ST([0.8, 1.8, -11]), ST([-0.6, 3.4, 6]), pushK(f, 159, 0.0026, 0.005), { fov: 54, roll: 0.02 });
 // 3: the workshop: Joule's idea; the apparatus; the thermometer close up
@@ -164,25 +164,27 @@ const S3a = (f: number) => dolly(SH([0.75, 1.55, -2.5]), SH([0.25, 1.3, 1.1]), p
 const S3b = (f: number) => dolly(SH([0.9, 1.75, -1.55]), SH([0.0, 1.05, 0.6]), pushK(f, W.tested - 3, 0.0022, 0.005), { fov: 48, roll: 0.03 });
 const S3c = (f: number) => dolly(SH([0.21, BENCH_Y + 0.44, 0.1]), SH([0.1, BENCH_Y + 0.43, 0.55]), pushK(f, W.very - 3, 0.003, 0.008), { fov: 40, roll: -0.05 });
 // 6: the church door, petals; cut to the road into the Alps
-const S6a = (f: number) => dolly(ST([1.2, 1.7, 49.5]), ST([-0.2, 1.6, 56.6]), pushK(f, 782, 0.0024, 0.005), { fov: 46, roll: 0.03 });
+const S6a = (f: number) => dolly(ST([1.0, 1.9, 46.2]), ST([0.0, 1.7, 56.6]), pushK(f, 782, 0.0024, 0.005), { fov: 50, roll: 0.03 });
 const S6b = (f: number) => dolly(P([-18, 3.6, -16]), P([-6, 2.6, 4]), pushK(f, W.newlyweds - 3, 0.002, 0.004), { fov: 52, roll: -0.03 });
 // 7: snowy peaks from high up; the couple breathing it in; the falls, lots of them
 const S7a = (f: number) => dolly(P([4, 34, -60]), P([0, 40, 80]), pushK(f, 882, 0.0016), { fov: 50, roll: 0.02 });
 const S7b = (f: number) => dolly(P([-0.7, 1.7, -7.4]), P([-1.3, 1.45, -2.8]), pushK(f, W.fresh - 3, 0.0024, 0.005), { fov: 44, roll: -0.04 });
-const S7c = (f: number) => dolly(P([1.5, 3.2, -16]), P([0, 7, 10]), pushK(f, W.waterfalls2 - 3, 0.002, 0.005), { fov: 58, roll: 0.03 });
+const S7c = (f: number) => dolly(P([0.2, 2.5, -12.6]), P([-0.9, 6.2, 10]), pushK(f, W.waterfalls2 - 3, 0.002, 0.005), { fov: 58, roll: 0.03 });
 // 8: on the road they meet Thomson; Joule explains, pointing at the falls
 const S8a = (f: number) => dolly(P([2.9, 1.75, -14.6]), P([2.75, 1.3, -6.5]), pushK(f, 1002, 0.0022, 0.005), { fov: 48, roll: 0.03 });
 const S8b = (f: number) => dolly(P([3.4, 1.65, -11.9]), P([3.05, 1.4, -6.4]), pushK(f, W.measuring - 3, 0.0026, 0.006), { fov: 44, roll: -0.04 });
 // 9: luckily: the wide valley, the falls, the couple small on the bank
 const S9a = (f: number) => dolly(P([-6, 4.2, -15]), P([0.5, 4.5, 8]), pushK(f, 1125, 0.002, 0.005), { fov: 56, roll: -0.02 });
 // 10: unluckily: at the foot of the fall in the spray
-const S10a = (f: number) => dolly(P([-1.75, 1.6, 10.3]), P([-3.0, 1.5, 14.6]), pushK(f, 1183, 0.0024, 0.004), { fov: 44, roll: 0.03 });
+const S10a = (f: number) => dolly(P([-1.55, 1.78, 9.2]), P([-2.85, 1.4, 14.6]), pushK(f, 1183, 0.0024, 0.004), { fov: 44, roll: 0.03 });
 // 14: the workshop at night, the lamp
 const S14a = (f: number) => dolly(SH([-0.75, 1.55, -2.5]), SH([-0.2, 1.2, 0.9]), pushK(f, 1546, 0.0024, 0.005), { fov: 46, roll: 0.03 });
 const S14b = (f: number) => dolly(SH([0.3, 1.5, -1.5]), SH([-0.25, 1.3, 0.9]), pushK(f, W.just - 3, 0.0026, 0.005), { fov: 44, roll: -0.03 });
 // 16: golden evening at the pool; then Joule and Amelia, thermometer raised
 const S16a = (f: number) => dolly(P([-5.4, 3.0, -15.5]), P([0.2, 4.2, 6]), pushK(f, 1749, 0.0018, 0.004), { fov: 54, roll: 0.03 });
-const S16b = (f: number) => dolly(P([-0.7, 1.68, -7.6]), P([-1.15, 1.42, -2.75]), pushK(f, W.man - 3, 0.0026, 0.006), { fov: 44, roll: -0.03 });
+const S16b = (f: number) => dolly(P([-0.75, 1.75, -9.0]), P([-1.22, 1.42, -2.75]), pushK(f, W.man - 3, 0.0026, 0.006), { fov: 46, roll: -0.03 });
+// the closing shot: a slow crane back and up from the couple to the golden falls
+const S16c = (f: number) => dolly(P([-0.9, 2.3, -8.0]), P([-1.1, 3.4, 4.0]), pushK(f, W.honeymoon2 + 16, -0.009), { fov: 50, roll: 0.02 });
 
 const CAMS: Record<number, Key[]> = {
   1: [{ f: 0, s: S1a }, { f: W.thermometer - 3, cut: true, s: S1b }],
@@ -200,7 +202,7 @@ const CAMS: Record<number, Key[]> = {
   13: [{ f: 1462, s: SC(1462) }],
   14: [{ f: 1545, s: S14a }, { f: W.just - 3, cut: true, s: S14b }],
   15: [{ f: 1670, s: SC(1670) }],
-  16: [{ f: 1748, s: S16a }, { f: W.man - 3, cut: true, s: S16b }],
+  16: [{ f: 1748, s: S16a }, { f: W.man - 3, cut: true, s: S16b }, { f: W.honeymoon2 + 16, cut: true, s: S16c }],
 };
 
 // impact kicks: image offset flips sign every frame, decays to 0 in 7 f
@@ -226,7 +228,7 @@ export const camAt = (id: number, f: number): Cam => {
 export type Dof = { f: number; dur?: number; cInf: number; focus?: (f: number) => V3 };
 export const DOF: Dof[] = [
   { f: 0, cInf: 3 },
-  { f: W.thermometer - 3, cInf: 12 },
+  { f: W.thermometer - 3, cInf: 16 },
   { f: 159, cInf: 2 },             // street
   { f: 234, cInf: 10 },            // workshop
   { f: W.tested - 3, cInf: 9 },
@@ -240,13 +242,14 @@ export const DOF: Dof[] = [
   { f: 1002, cInf: 7 },
   { f: W.measuring - 3, cInf: 11 },
   { f: 1125, cInf: 0 },
-  { f: 1183, cInf: 10 },
+  { f: 1183, cInf: 14 },
   { f: 1251, cInf: 10 },           // cards
   { f: 1545, cInf: 9 },            // lamp
   { f: W.just - 3, cInf: 11 },
   { f: 1670, cInf: 10 },
   { f: 1748, cInf: 2 },
-  { f: W.man - 3, cInf: 11 },
+  { f: W.man - 3, cInf: 16 },
+  { f: W.honeymoon2 + 16, cInf: 5 },
 ];
 export const dofAt = (f: number) => {
   let i = 0; while (i + 1 < DOF.length && f >= DOF[i + 1].f) i++;

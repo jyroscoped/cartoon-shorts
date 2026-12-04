@@ -254,9 +254,9 @@ export const buildSets = (root: THREE.Object3D, kit: Kit, rays: Ray[]) => {
 
 /** grey-blue rock with strata, cracks and lichen dabs */
 const rockTex = () => ctex("rockFace", 1024, 1024, (g, r) => {
-  g.fillStyle = "#8f8a94"; g.fillRect(0, 0, 1024, 1024);
+  g.fillStyle = "#a39482"; g.fillRect(0, 0, 1024, 1024);
   for (let y = 0; y < 1024; y += 40 + r() * 50) {
-    const h = 30 + r() * 40, col = ["#9a95a0", "#85808c", "#a39d9a", "#7d7a88"][Math.floor(r() * 4)];
+    const h = 30 + r() * 40, col = ["#ae9e88", "#968878", "#b8a990", "#8a7f74"][Math.floor(r() * 4)];
     g.fillStyle = col; g.beginPath(); g.moveTo(0, y);
     for (let x = 0; x <= 1024; x += 64) g.lineTo(x, y + (r() - 0.5) * 18);
     for (let x = 1024; x >= 0; x -= 64) g.lineTo(x, y + h + (r() - 0.5) * 18);
@@ -322,7 +322,7 @@ const buildValley = (root: THREE.Object3D, kit: Kit) => {
     b.add(new THREE.DodecahedronGeometry(s, 0).scale(1.3, 0.6, 1).rotateY(r() * 3).translate(x, 0.08 + s * 0.25, z), boulder, m);
   }
   // a flat ledge of rock in the pool near the fall's foot (shot 10)
-  b.add(new THREE.DodecahedronGeometry(1, 0).scale(1.9, 0.3, 1.0).rotateY(0.2).translate(-2.85, 0.06, 14.6), boulder, m);
+  b.add(new THREE.DodecahedronGeometry(1, 0).scale(1.9, 0.3, 1.0).rotateY(0.2).translate(-2.85, 0.06, 14.6), lam("ledge", () => ({ color: "#9c8f80" })), m);
   // the couple's luggage: a travel trunk with brass corners on the near bank
   const trunk = lam("trunk", () => ({ color: "#8a4a2c" })), band = lam("trunkBand", () => ({ color: "#5a3420" })), br = brass();
   box(b, m, -3.55, 0, -3.75, -2.75, 0.48, -3.25, trunk);
@@ -377,7 +377,7 @@ const buildStreet = (root: THREE.Object3D, kit: Kit) => {
   }
   w.build(root, false);
   // the church at the end of the street: nave, a tower over the door, a spire
-  const c = new Batch(), stoneC = lam("church", () => ({ color: "#d8cdb4" })), slate = lam("spire", () => ({ color: "#6a7488" }));
+  const c = new Batch(), stoneC = lam("church", () => ({ color: "#e6cc9c" })), slate = lam("spire", () => ({ color: "#6a7488" }));
   box(c, m, -6, 0, 60, 6, 9, 76, stoneC); box(c, m, -2.6, 0, 57.8, 2.6, 15, 62, stoneC);
   c.add(new THREE.ConeGeometry(3.4, 11, 4).rotateY(Math.PI / 4).translate(0, 20.5, 59.9), slate, m);
   c.add(new THREE.ConeGeometry(8.6, 3.6, 4).rotateY(Math.PI / 4).scale(1, 1, 1.3).translate(0, 10.8, 68), slate, m);
@@ -466,8 +466,8 @@ export class ShortProps {
     for (let k = 0; k < 2; k++) {
       const wgt = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.16, 16), lead); wgt.castShadow = true; wgt.receiveShadow = true;
       this.weights.push(wgt); this.group.add(wgt);
-      const st = new THREE.Mesh(new THREE.BoxGeometry(1, 0.006, 0.006), cord); this.strings.push(st); this.group.add(st);
-      const dn = new THREE.Mesh(new THREE.BoxGeometry(0.006, 1, 0.006), cord); this.strings.push(dn); this.group.add(dn);
+      const st = new THREE.Mesh(new THREE.BoxGeometry(1, 0.006, 0.006), cord); st.layers.set(NOINK); this.strings.push(st); this.group.add(st);
+      const dn = new THREE.Mesh(new THREE.BoxGeometry(0.006, 1, 0.006), cord); dn.layers.set(NOINK); this.strings.push(dn); this.group.add(dn);
     }
     // the red column in the glass tube
     this.column = new THREE.Mesh(new THREE.CylinderGeometry(0.007, 0.007, 1, 8).translate(0, 0.5, 0), new THREE.MeshBasicMaterial({ color: "#e0303a" }));

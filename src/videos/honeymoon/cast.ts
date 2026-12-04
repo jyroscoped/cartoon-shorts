@@ -285,7 +285,7 @@ const walker = (out: Stage, cam: CamInfo, who: Who, at: V3, t: number, dx: numbe
 const thermo = (out: Stage, cam: CamInfo, at: V3, level: number, wet = 0, pop = 1, up = 0) => {
   if (pop < 0.02) return;
   const lq = q(level, 40), wq = q(wet, 4);
-  fxAt(out, `thermo${lq}|${wq}`, 200, 700, (p) => fxThermo(p, lq, wq), off(cam, at, 0.36, 1.78 + up, 0.06), 0.15 * pop, 0.52 * pop);
+  fxAt(out, `thermo${lq}|${wq}`, 200, 700, (p) => fxThermo(p, lq, wq), off(cam, at, 0.36, 1.69 + up, 0.06), 0.15 * pop, 0.52 * pop);
 };
 /** petals drifting down round (c), each fading in and out over its fall so nothing pops */
 const petals = (out: Stage, t: number, c: V3, n = 16) => {
@@ -298,8 +298,8 @@ const petals = (out: Stage, t: number, c: V3, n = 16) => {
 /** spray drifting over (c): soft puffs born, swelling and fading */
 const spray = (out: Stage, t: number, c: V3, n = 6, size = 1.4) => {
   for (let k = 0; k < n; k++) {
-    const u = (t * 0.35 + k / n) % 1, a = q(Math.sin(Math.PI * u) * 0.7, 10);
-    fxAt(out, `spray${a}`, 300, 300, (p) => fxPuff(p, 0.3, `255,255,255`), [c[0] + (hh(k, 2) - 0.5) * 2.4 + u * 0.8, c[1] + 0.4 + 1.6 * hh(k, 4) + u * 0.6, c[2] + (hh(k, 6) - 0.5) * 0.8], size * (0.6 + 0.6 * u) * (a / 0.7 + 0.05), size * (0.6 + 0.6 * u) * (a / 0.7 + 0.05), { soft: true });
+    const u = (t * 0.35 + k / n) % 1, a = q(Math.sin(Math.PI * u) * 0.42, 10);
+    fxAt(out, `spray${a}`, 300, 300, (p) => fxPuff(p, 0.3, `214,236,255`), [c[0] + (hh(k, 2) - 0.5) * 2.4 + u * 0.8, c[1] + 0.4 + 1.6 * hh(k, 4) + u * 0.6, c[2] + (hh(k, 6) - 0.5) * 0.8], size * (0.6 + 0.6 * u) * (a / 0.42 + 0.05), size * (0.6 + 0.6 * u) * (a / 0.42 + 0.05), { soft: true });
   }
 };
 
@@ -361,7 +361,10 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
         man(out, cam, AMELIA, am, t, named ? "laugh" : "grin", { look: -1, wave: named ? cheerWave(t, 1, true) : undefined }, [W.amelia]);
         man(out, cam, FOLK[3], ST_([-1.9, 0, 54.6]), t, "laugh", { look: 1, wave: cheerWave(t, 3, true) });
         man(out, cam, FOLK[4], ST_([2.0, 0, 54.8]), t, "grin", { look: -1, wave: cheerWave(t, 4, true) });
-        petals(out, t, ST_([0, 0, 56.0]));
+        man(out, cam, FOLK[0], ST_([-2.5, 0, 57.4]), t, "grin", { look: 1, wave: cheerWave(t, 5, true) });
+        man(out, cam, FOLK[5], ST_([2.55, 0, 57.3]), t, "laugh", { look: -1 });
+        man(out, cam, FOLK[1], ST_([-1.25, 0, 52.4]), t, "smile", { look: 1, wave: cheerWave(t, 6, true) }, [], 1, 1.4);
+        petals(out, t, ST_([0, 0, 56.0]), 26);
       } else {
         const u = clamp01((f - (W.newlyweds - 3)) / 60), x = -11 + 3.0 * u;
         walker(out, cam, JOULE, P_([x, 0, ROAD_Z + 0.1]), t, 1, 0, "smile", 1.8);
@@ -408,7 +411,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
       thermo(out, cam, jo, 0.4, 1, 1, 0.04);
       man(out, cam, AMELIA, am, t, f >= W.reading - 2 ? "smile" : "smile_closed", { look: -1 }, [W.reading], 1, 1.4);
       if (f >= W.record - 2) fxAt(out, "towel", 300, 260, (p) => fxTowel(p), off(cam, am, -0.42, 1.12, 0.12), 0.42, 0.36);
-      spray(out, t, P_([-3.0, 0.3, 15.6]), 7, 1.2);
+      spray(out, t, P_([-3.0, 0.3, 15.9]), 4, 0.85);
       for (let k = 0; k < 5; k++) { const u = (t * 1.3 + k / 5) % 1, base = off(cam, jo, 0.6 + 0.05 * k, 1.35, 0.08); fxAt(out, "drip", 120, 120, (p) => fxDrip(p), [base[0], base[1] - 0.9 * u * u, base[2]], 0.05 * Math.sin(Math.PI * u) + 0.005); }
       break;
     }

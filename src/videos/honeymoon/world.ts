@@ -44,7 +44,8 @@ const haloTex = () => ctex("sunHalo", 256, 256, (g) => {
   g.putImageData(im, 0, 0);
 });
 /** per-shot sun override (lighting.md 9.1 notes: front-light the town wide); story.ts ShotDef sunAz/sunEl win if present */
-const SUN_SHOT: Record<number, { az?: number; el?: number }> = {};
+// the finale: the low sun behind the camera, so the falls and the rock wall catch the gold
+const SUN_SHOT: Record<number, { az?: number; el?: number }> = { 16: { az: 160, el: 11 }, 1: { az: 145, el: 38 }, 6: { az: 150, el: 40 }, 7: { az: 145, el: 38 } };
 const smokeTex = () => ctex("smoke", 256, 256, (g) => {
   const p = new Pen(g);
   for (const [x, y, r, c] of [[90, 150, 60, "#8f8d96"], [150, 120, 70, "#a3a1aa"], [170, 165, 55, "#8f8d96"], [120, 100, 50, "#b4b2ba"]] as const) p.ell(x, y, r, r * 0.85, c, 0);
@@ -241,7 +242,7 @@ export class World {
     }
     // ---- water colours (on-screen targets, tone-map-inverted): a clear green-blue Alpine pool, gold in the evening ----
     const W = this.props.WU, golden = s.light === "golden";
-    const wc = golden ? ["#3f6aa0", "#c79a8c", "#ffd6a8", "#2f4a7a", "#8a8aa8", "#eaa878", "#3c3150"]
+    const wc = golden ? ["#3f7896", "#e8ac74", "#ffe2b0", "#2c5470", "#d49a6a", "#f2c088", "#4a4a30"]
       : ["#2f8f98", "#4f9fbe", "#e4f6f4", "#1c5f6a", "#5fa4d0", "#c4e2f4", "#3f7a48"];
     [W.wNearC, W.wFarC, W.wCrest, W.wTrough, W.mNear, W.mFar, W.mTree].forEach((u, i) => untone(wc[i], u.value));
     W.wShade.value.set(...K.water.shade);
