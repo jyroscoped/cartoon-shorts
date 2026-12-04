@@ -12,3 +12,15 @@ review_utc,name,video_id,visibility,published_local,age_h,views,stayed_pct,swipe
 2026-12-03T16:44Z,dragons,VqzqJMdqi1Y,public,2026-12-03 08:07 -08:00,0.6,1,0.0,100.0,0,0,0,0.0,,,,first hour; publish time from aurora/microwave charts
 2026-12-03T16:44Z,aurora,5tATDdEpYe4,public,2026-12-03 08:07 -08:00,0.6,0,,,0,0,0,0.0,,,,first hour; not shown yet
 2026-12-03T16:44Z,microwave,Tyi1ITtuRM4,public,2026-12-03 08:07 -08:00,0.6,1,0.0,100.0,0,0,0,0.0,,,,first hour; 1 view from channel page
+2026-12-04T12:47Z,bigben,G3BcqwVfzxw,public,2026-12-02 21:40 -08:00,31.1,1181,62.0,38.0,34,0,1,8.6,93.1,45,65,views = Studio 48-hour count (headline 1.2K; Content list 1241); engaged views 660; still watching at 0:30 57.7 %
+2026-12-04T12:47Z,gimli,fSqfkH5KwgE,public,2026-12-02 21:38 -08:00,31.2,916,61.8,38.2,21,0,0,4.7,97.7,30,45,Content list 693; engaged views 519; still watching at 0:30 45.4 %
+2026-12-04T12:47Z,whale,cwRhTVjAJnA,public,2026-12-02 21:44 -08:00,31.1,1148,60.9,39.1,23,0,2,7.0,95.8,42,60,views = Studio 48-hour count (headline 1.1K; Content list 632); engaged views 599; still watching at 0:30 56.4 %
+2026-12-04T12:47Z,pisa,bBMfRfOtFe8,public,2026-12-02 21:45 -08:00,31.0,5,100.0,0.0,0,0,0,0.0,,39,,5 views (search 3, channel 2); not shown in the feed
+2026-12-04T12:47Z,balloon,xRzUv8Q72HA,public,2026-12-02 21:45 -08:00,31.0,3,33.3,66.7,0,0,0,0.0,,14,,3 views (search 2, channel 1); not shown in the feed
+2026-12-04T12:47Z,dragons,VqzqJMdqi1Y,public,2026-12-03 08:07 -08:00,20.7,3,33.3,66.7,0,0,0,0.0,,44,,3 views; not shown in the feed
+2026-12-04T12:47Z,aurora,5tATDdEpYe4,public,2026-12-03 08:07 -08:00,20.7,0,,,0,0,0,0.0,,,,not shown yet
+2026-12-04T12:47Z,microwave,Tyi1ITtuRM4,public,2026-12-03 08:07 -08:00,20.7,1,0.0,100.0,0,0,0,0.0,,,,1 view
+2026-12-04T12:47Z,vasa,fNX2nLijkOQ,public,2026-12-03 09:18 -08:00,19.5,0,,,0,0,0,0.0,,,,not shown yet; publish time from chart start
+2026-12-04T12:47Z,franklin,KJFAjJ4aZps,private,,,,,,,,,,,,,uploaded 2026-12-03; private
+2026-12-04T12:47Z,honeymoon,TQygnyUDNxA,private,,,,,,,,,,,,,uploaded 2026-12-04; private
+2026-12-04T12:47Z,sledge,HhZsETnszdY,private,,,,,,,,,,,,,uploaded 2026-12-04; private; still processing HD
