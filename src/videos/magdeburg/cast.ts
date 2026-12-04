@@ -359,7 +359,7 @@ const crowd = (out: Stage, cam: CamInfo, t: number, f: number, n: number, ex: (k
     const w = CROWD[k % CROWD.length], side = k % 5 === 4 ? (k % 10 === 4 ? -1 : 1) : 0;
     const x = side ? side * (16.4 + 0.7 * hh(k, 4)) : -13.5 + ((k * 7.3) % 27) + 0.6 * (hh(k, 2) - 0.5);
     const z = side ? -4.5 + ((k * 3.1) % 9.5) : 7.4 + 1.3 * Math.floor(hh(k, 5) * 2.2) + 0.3 * hh(k, 6);
-    if (cam.pos.distanceTo(tmp.set(x, D0 + 1.2, z)) < 4) continue;
+    if (cam.pos.distanceTo(tmp.set(x, D0 + 1.2, z)) < (side ? 7 : 4)) continue;
     man(out, cam, w, [x, gyAt(x, z), z], t, ex(k), { look: x > 0 ? -1 : 1, wave: cheer ? cheerWave(t, k, true) : undefined, headTilt: lean * (x > 0 ? -1 : 1) * 0.12 });
   }
   void f;
@@ -431,7 +431,8 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
         man(out, cam, GUERICKE, [-0.75, gyAt(-0.75, -0.6), -0.6], t, f >= W.rim - 2 ? "smile" : "stern", { look: 1, wave: q(0.25 + 0.05 * Math.sin(t * 4), 20) }, [W.rim]);
         nobles(out, cam, t, (k) => (k % 3 ? "neutral" : "smile_closed"));
       } else if (f < W.no - 3) {
-        pumper(out, cam, t, P.handle, P.handle > 0.3 ? "pained" : "stern");
+        man(out, cam, GUERICKE, [PUMP[0] + 0.15, gyAt(PUMP[0] + 0.15, PUMP[2] - 0.6), PUMP[2] - 0.6], t, P.handle > 0.3 ? "pained" : "stern", { look: -1, wave: q(0.35 + 0.5 * P.handle, 20) });
+        void pumper;
         // a puff of air from the pump's valve on every down-stroke
         const u = ((f - W.pumps + 4) % 18) / 12;
         if (u < 1) { const uu = q(u, 12); fxAt(out, `puffA${uu}`, 300, 300, (p) => fxPuff(p, uu, "235,245,255"), [PUMP[0] - 0.05, D0 + 1.95 + 0.4 * uu, PUMP[2] + 0.1], 0.5 + 0.4 * uu, 0.5 + 0.4 * uu, { soft: true }); }
@@ -540,7 +541,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
     }
     case "show": {
       // years later, golden: the mayor shows off his bowls to another delighted crowd
-      man(out, cam, GUERICKE, [-0.25, gyAt(-0.25, -0.75), -0.75], t, f >= W.years - 2 ? "laugh" : "grin", { look: 1, wave: q(0.85 + 0.1 * Math.sin(t * 5), 20) }, [W.years]);
+      man(out, cam, GUERICKE, [-0.8, gyAt(-0.8, -0.5), -0.5], t, f >= W.years - 2 ? "laugh" : "grin", { look: 1, wave: q(0.85 + 0.1 * Math.sin(t * 5), 20) }, [W.years]);
       crowd(out, cam, t, f, 24, (k) => (k % 2 ? "grin" : "smile"), f >= W.showing - 2);
       nobles(out, cam, t, (k) => (k % 2 ? "smile" : "grin"), 0, true);
       break;
@@ -556,7 +557,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
       if (f < W.you2 - 3) {
         man(out, cam, GIRL, gat, t, f >= W.sugar - 2 ? "shock" : f >= W.every - 2 ? "nervous" : "smile", { look: 1, wave: f >= W.right - 2 ? 0.95 : undefined }, [W.every, W.sugar]);
         if (f >= W.pressing - 4) { const n = q(Math.min(12, (f - W.pressing + 4) * 0.4), 2), ph = q(t % 4, 15); fxAt(out, `press${n}|${ph}`, 600, 600, (p) => fxPressIn(p, n, ph), off(cam, gat, -0.3, 1.25, 0.3), 1.6); }
-        if (f >= W.bag - 2) { const pop = q(easeO((f - W.bag + 2) / 8), 20), sq = q(clamp01((f - W.sugar) / 6), 6); fxAt(out, `sugar${pop}|${sq}`, 300, 340, (p) => fxSugar(p, sq), off(cam, gat, 0.22, 1.95, 0.35), 0.42 * pop + 0.01, 0.48 * pop + 0.01); }
+        if (f >= W.bag - 2) { const pop = q(easeO((f - W.bag + 2) / 8), 20), sq = q(clamp01((f - W.sugar) / 6), 6); fxAt(out, `sugar${pop}|${sq}`, 300, 340, (p) => fxSugar(p, sq), off(cam, gat, 0.4, 1.6, 0.35), 0.42 * pop + 0.01, 0.48 * pop + 0.01); }
         for (let k = 0; k < 5; k++) { const x = -9 + 4.5 * k + 0.5 * hh(k, 3), z = -6 - 3 * hh(k, 8); man(out, cam, CROWD[(k * 5) % 24], [x, gyAt(x, z), z], t, "smile_closed", { look: x > 0 ? -1 : 1 }); }
       } else {
         // she pushes back: arrows out from her, and a grin

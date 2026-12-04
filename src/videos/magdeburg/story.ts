@@ -158,7 +158,7 @@ const SC = (f0: number) => (f: number) => dolly(CARD_CAM, CARD_AT, pushK(f, f0, 
 const BY = D0 + BALL_Y;
 
 // 1: hook: both teams straining, low and wide from the front; cut to the ball, close: nothing inside it
-const S1a = (f: number) => dolly([20, 2.2, 6.5], [-1, 1.4, -1.2], pushK(f, 0, 0.0024, 0.005), { fov: 50, roll: -0.03 });
+const S1a = (f: number) => dolly([15, 1.6, 4.6], [-1, 1.1, -0.8], pushK(f, 0, 0.0024, 0.005), { fov: 52, roll: -0.03 });
 const S1b = (f: number) => dolly([0.9, BY + 0.25, 2.3], [0, BY, 0], pushK(f, W.nothing - 3, 0.003, 0.007), { fov: 40, roll: 0.04 });
 // 2: high over the square and its roofs, craning down onto the crowd; cut to the stand of the great and good
 const S2a = (f: number) => dolly([30, 34, 42], [-4, 1, -6], pushK(f, 114, 0.0024, 0.005), { fov: 50, roll: 0.02 });
@@ -185,10 +185,10 @@ const S7b = (f: number) => dolly([1.1, BY + 0.45, 2.1], [0, BY - 0.25, 0], pushK
 const S8a = (f: number) => dolly([4.5, 2.6, 16], [-1, 1.6, -2], pushK(f, 1062, 0.0024, 0.005), { fov: 54, roll: -0.02 });
 const S8b = (f: number) => dolly([2.4, 1.7, 4.2], [0.55, 1.5, 0.6], pushK(f, W.mayor2 - 3, 0.003, 0.006), { fov: 44, roll: 0.04 });
 // 12: under the great sky: low looking up past the ball between the teams; cut to a horse looking up at the sky
-const S12a = (f: number) => dolly([18, 0.7, 6], [-1, BY + 2.6 - 1.4 * glide((f - 1562) / 60), -1.2], pushK(f, 1558, 0.0024, 0.005), { fov: 58, roll: 0.03 });
-const S12b = (f: number) => dolly([7.4, 1.4, 4.6], [9.6, 2.6, 0.75], pushK(f, W.horses6 - 3, 0.003, 0.006), { fov: 48, roll: -0.04 });
+const S12a = (f: number) => dolly([13, 0.9, 4.8], [-1, BY + 1.6 - 0.9 * glide((f - 1562) / 60), -0.6], pushK(f, 1558, 0.0024, 0.005), { fov: 58, roll: 0.03 });
+const S12b = (f: number) => dolly([4.6, 1.7, 8.2], [9.4, 2.6, 0.75], pushK(f, W.horses6 - 3, 0.003, 0.006), { fov: 48, roll: -0.04 });
 // 13: golden, years later: the mayor holding his bowls up to another crowd
-const S13a = (f: number) => dolly([1.3, 1.5, 6.6], [0, 2.0, 0], pushK(f, 1689, 0.0028, 0.006), { fov: 46, roll: 0.03 });
+const S13a = (f: number) => dolly([1.0, 1.6, 3.6], [-0.15, 1.45, -0.3], pushK(f, 1689, 0.0028, 0.006), { fov: 46, roll: 0.03 });
 // 14: the museum: the bowls and the pump in their case
 const S14a = (f: number) => dolly(RM([2.2, 1.55, 4.2]), RM([-0.4, 1.1, -0.6]), pushK(f, 1759, 0.003, 0.006), { fov: 46, roll: -0.03 });
 // 15: golden: a girl in the empty square holds up a fingertip; cut close as she pushes back with a grin; crane up
