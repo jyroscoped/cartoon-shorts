@@ -38,7 +38,7 @@ Status: approved by the user on 2026-12-03 (two-stops). Ready for BATCH BUILD.
 |---|---|---|---|---|---|
 | 1 | franklin | Can Oil Stop a Storm? | FranklinShort | short/franklin | done |
 | 2 | honeymoon | A Thermometer for Two | HoneymoonShort | short/honeymoon | done |
-| 3 | sledge | The Water Boy Was Right | SledgeShort | short/sledge | todo |
+| 3 | sledge | The Water Boy Was Right | SledgeShort | short/sledge | building |
 
 ## Run log: FULL AUTO, count 1 (2026-12-03)
 | short | title | length | words/s | loudness / true peak | verifier overall r1 / r2 | QA | video (private) | branch |
