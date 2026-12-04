@@ -1,0 +1,1472 @@
+[
+ {
+  "word": "In",
+  "start": 0.0,
+  "end": 0.08,
+  "line": 1
+ },
+ {
+  "word": "1847",
+  "start": 0.08,
+  "end": 1.05,
+  "line": 1
+ },
+ {
+  "word": "a",
+  "start": 1.26,
+  "end": 1.33,
+  "line": 1
+ },
+ {
+  "word": "young",
+  "start": 1.33,
+  "end": 1.54,
+  "line": 1
+ },
+ {
+  "word": "scientist",
+  "start": 1.54,
+  "end": 2.06,
+  "line": 1
+ },
+ {
+  "word": "packed",
+  "start": 2.06,
+  "end": 2.3,
+  "line": 1
+ },
+ {
+  "word": "a",
+  "start": 2.3,
+  "end": 2.34,
+  "line": 1
+ },
+ {
+  "word": "thermometer",
+  "start": 2.34,
+  "end": 2.8,
+  "line": 1
+ },
+ {
+  "word": "for",
+  "start": 2.8,
+  "end": 2.95,
+  "line": 1
+ },
+ {
+  "word": "his",
+  "start": 2.95,
+  "end": 3.06,
+  "line": 1
+ },
+ {
+  "word": "honeymoon",
+  "start": 3.06,
+  "end": 3.54,
+  "line": 1
+ },
+ {
+  "word": "to",
+  "start": 3.79,
+  "end": 3.88,
+  "line": 1
+ },
+ {
+  "word": "take",
+  "start": 3.88,
+  "end": 4.05,
+  "line": 1
+ },
+ {
+  "word": "the",
+  "start": 4.05,
+  "end": 4.12,
+  "line": 1
+ },
+ {
+  "word": "temperature",
+  "start": 4.12,
+  "end": 4.56,
+  "line": 1
+ },
+ {
+  "word": "of",
+  "start": 4.56,
+  "end": 4.66,
+  "line": 1
+ },
+ {
+  "word": "waterfalls",
+  "start": 4.66,
+  "end": 5.33,
+  "line": 1
+ },
+ {
+  "word": "James",
+  "start": 5.5,
+  "end": 5.71,
+  "line": 2
+ },
+ {
+  "word": "Joule",
+  "start": 5.71,
+  "end": 6.05,
+  "line": 2
+ },
+ {
+  "word": "is",
+  "start": 6.05,
+  "end": 6.13,
+  "line": 2
+ },
+ {
+  "word": "a",
+  "start": 6.13,
+  "end": 6.17,
+  "line": 2
+ },
+ {
+  "word": "brewer's",
+  "start": 6.17,
+  "end": 6.45,
+  "line": 2
+ },
+ {
+  "word": "son",
+  "start": 6.45,
+  "end": 6.64,
+  "line": 2
+ },
+ {
+  "word": "from",
+  "start": 6.64,
+  "end": 6.79,
+  "line": 2
+ },
+ {
+  "word": "near",
+  "start": 6.79,
+  "end": 6.88,
+  "line": 2
+ },
+ {
+  "word": "Manchester",
+  "start": 6.88,
+  "end": 7.45,
+  "line": 2
+ },
+ {
+  "word": "and",
+  "start": 7.64,
+  "end": 7.82,
+  "line": 2
+ },
+ {
+  "word": "he",
+  "start": 7.82,
+  "end": 7.89,
+  "line": 2
+ },
+ {
+  "word": "has",
+  "start": 7.89,
+  "end": 8.01,
+  "line": 2
+ },
+ {
+  "word": "a",
+  "start": 8.01,
+  "end": 8.04,
+  "line": 2
+ },
+ {
+  "word": "stubborn",
+  "start": 8.04,
+  "end": 8.33,
+  "line": 2
+ },
+ {
+  "word": "idea",
+  "start": 8.33,
+  "end": 8.82,
+  "line": 2
+ },
+ {
+  "word": "movement",
+  "start": 9.11,
+  "end": 9.43,
+  "line": 2
+ },
+ {
+  "word": "can",
+  "start": 9.43,
+  "end": 9.54,
+  "line": 2
+ },
+ {
+  "word": "turn",
+  "start": 9.54,
+  "end": 9.76,
+  "line": 2
+ },
+ {
+  "word": "into",
+  "start": 9.76,
+  "end": 9.89,
+  "line": 2
+ },
+ {
+  "word": "heat",
+  "start": 9.89,
+  "end": 10.2,
+  "line": 2
+ },
+ {
+  "word": "He's",
+  "start": 10.37,
+  "end": 10.47,
+  "line": 3
+ },
+ {
+  "word": "tested",
+  "start": 10.47,
+  "end": 10.81,
+  "line": 3
+ },
+ {
+  "word": "it",
+  "start": 10.81,
+  "end": 10.87,
+  "line": 3
+ },
+ {
+  "word": "with",
+  "start": 10.87,
+  "end": 10.98,
+  "line": 3
+ },
+ {
+  "word": "paddles",
+  "start": 10.98,
+  "end": 11.35,
+  "line": 3
+ },
+ {
+  "word": "churning",
+  "start": 11.35,
+  "end": 11.66,
+  "line": 3
+ },
+ {
+  "word": "water",
+  "start": 11.66,
+  "end": 11.99,
+  "line": 3
+ },
+ {
+  "word": "spin",
+  "start": 12.25,
+  "end": 12.46,
+  "line": 3
+ },
+ {
+  "word": "them",
+  "start": 12.46,
+  "end": 12.58,
+  "line": 3
+ },
+ {
+  "word": "long",
+  "start": 12.58,
+  "end": 12.78,
+  "line": 3
+ },
+ {
+  "word": "enough",
+  "start": 12.78,
+  "end": 13.04,
+  "line": 3
+ },
+ {
+  "word": "and",
+  "start": 13.04,
+  "end": 13.18,
+  "line": 3
+ },
+ {
+  "word": "the",
+  "start": 13.18,
+  "end": 13.24,
+  "line": 3
+ },
+ {
+  "word": "water",
+  "start": 13.24,
+  "end": 13.49,
+  "line": 3
+ },
+ {
+  "word": "warms",
+  "start": 13.49,
+  "end": 13.87,
+  "line": 3
+ },
+ {
+  "word": "up",
+  "start": 13.87,
+  "end": 13.99,
+  "line": 3
+ },
+ {
+  "word": "Very",
+  "start": 14.14,
+  "end": 14.38,
+  "line": 4
+ },
+ {
+  "word": "very",
+  "start": 14.38,
+  "end": 14.59,
+  "line": 4
+ },
+ {
+  "word": "slightly",
+  "start": 14.59,
+  "end": 15.02,
+  "line": 4
+ },
+ {
+  "word": "So",
+  "start": 15.18,
+  "end": 15.43,
+  "line": 5
+ },
+ {
+  "word": "he",
+  "start": 15.43,
+  "end": 15.57,
+  "line": 5
+ },
+ {
+  "word": "reckons",
+  "start": 15.57,
+  "end": 16.03,
+  "line": 5
+ },
+ {
+  "word": "water",
+  "start": 16.31,
+  "end": 16.54,
+  "line": 5
+ },
+ {
+  "word": "that",
+  "start": 16.54,
+  "end": 16.65,
+  "line": 5
+ },
+ {
+  "word": "falls",
+  "start": 16.65,
+  "end": 16.95,
+  "line": 5
+ },
+ {
+  "word": "a",
+  "start": 16.95,
+  "end": 16.99,
+  "line": 5
+ },
+ {
+  "word": "long",
+  "start": 16.99,
+  "end": 17.33,
+  "line": 5
+ },
+ {
+  "word": "way",
+  "start": 17.33,
+  "end": 17.51,
+  "line": 5
+ },
+ {
+  "word": "should",
+  "start": 17.51,
+  "end": 17.68,
+  "line": 5
+ },
+ {
+  "word": "be",
+  "start": 17.68,
+  "end": 17.79,
+  "line": 5
+ },
+ {
+  "word": "warmer",
+  "start": 17.79,
+  "end": 18.11,
+  "line": 5
+ },
+ {
+  "word": "at",
+  "start": 18.11,
+  "end": 18.19,
+  "line": 5
+ },
+ {
+  "word": "the",
+  "start": 18.19,
+  "end": 18.25,
+  "line": 5
+ },
+ {
+  "word": "bottom",
+  "start": 18.25,
+  "end": 18.59,
+  "line": 5
+ },
+ {
+  "word": "than",
+  "start": 18.59,
+  "end": 18.68,
+  "line": 5
+ },
+ {
+  "word": "at",
+  "start": 18.68,
+  "end": 18.76,
+  "line": 5
+ },
+ {
+  "word": "the",
+  "start": 18.76,
+  "end": 18.83,
+  "line": 5
+ },
+ {
+  "word": "top",
+  "start": 18.83,
+  "end": 19.04,
+  "line": 5
+ },
+ {
+  "word": "By",
+  "start": 19.24,
+  "end": 19.34,
+  "line": 6
+ },
+ {
+  "word": "his",
+  "start": 19.34,
+  "end": 19.47,
+  "line": 6
+ },
+ {
+  "word": "maths",
+  "start": 19.47,
+  "end": 19.89,
+  "line": 6
+ },
+ {
+  "word": "a",
+  "start": 20.11,
+  "end": 20.17,
+  "line": 6
+ },
+ {
+  "word": "drop",
+  "start": 20.17,
+  "end": 20.42,
+  "line": 6
+ },
+ {
+  "word": "of",
+  "start": 20.42,
+  "end": 20.52,
+  "line": 6
+ },
+ {
+  "word": "eight",
+  "start": 20.52,
+  "end": 20.67,
+  "line": 6
+ },
+ {
+  "word": "hundred",
+  "start": 20.67,
+  "end": 20.94,
+  "line": 6
+ },
+ {
+  "word": "and",
+  "start": 20.94,
+  "end": 21.05,
+  "line": 6
+ },
+ {
+  "word": "seventeen",
+  "start": 21.05,
+  "end": 21.39,
+  "line": 6
+ },
+ {
+  "word": "feet",
+  "start": 21.39,
+  "end": 21.63,
+  "line": 6
+ },
+ {
+  "word": "should",
+  "start": 21.63,
+  "end": 21.79,
+  "line": 6
+ },
+ {
+  "word": "warm",
+  "start": 21.79,
+  "end": 22.11,
+  "line": 6
+ },
+ {
+  "word": "water",
+  "start": 22.11,
+  "end": 22.33,
+  "line": 6
+ },
+ {
+  "word": "by",
+  "start": 22.33,
+  "end": 22.47,
+  "line": 6
+ },
+ {
+  "word": "one",
+  "start": 22.47,
+  "end": 22.65,
+  "line": 6
+ },
+ {
+  "word": "whole",
+  "start": 22.65,
+  "end": 22.84,
+  "line": 6
+ },
+ {
+  "word": "degree",
+  "start": 22.84,
+  "end": 23.12,
+  "line": 6
+ },
+ {
+  "word": "Even",
+  "start": 23.31,
+  "end": 23.45,
+  "line": 7
+ },
+ {
+  "word": "Niagara",
+  "start": 23.45,
+  "end": 23.85,
+  "line": 7
+ },
+ {
+  "word": "Falls",
+  "start": 23.85,
+  "end": 24.19,
+  "line": 7
+ },
+ {
+  "word": "should",
+  "start": 24.19,
+  "end": 24.39,
+  "line": 7
+ },
+ {
+  "word": "warm",
+  "start": 24.39,
+  "end": 24.62,
+  "line": 7
+ },
+ {
+  "word": "its",
+  "start": 24.62,
+  "end": 24.74,
+  "line": 7
+ },
+ {
+  "word": "river",
+  "start": 24.74,
+  "end": 24.95,
+  "line": 7
+ },
+ {
+  "word": "by",
+  "start": 24.95,
+  "end": 25.25,
+  "line": 7
+ },
+ {
+  "word": "about",
+  "start": 25.25,
+  "end": 25.42,
+  "line": 7
+ },
+ {
+  "word": "a",
+  "start": 25.42,
+  "end": 25.45,
+  "line": 7
+ },
+ {
+  "word": "fifth",
+  "start": 25.45,
+  "end": 25.7,
+  "line": 7
+ },
+ {
+  "word": "of",
+  "start": 25.7,
+  "end": 25.76,
+  "line": 7
+ },
+ {
+  "word": "a",
+  "start": 25.76,
+  "end": 25.79,
+  "line": 7
+ },
+ {
+  "word": "degree",
+  "start": 25.79,
+  "end": 26.11,
+  "line": 7
+ },
+ {
+  "word": "In",
+  "start": 26.28,
+  "end": 26.34,
+  "line": 8
+ },
+ {
+  "word": "August",
+  "start": 26.34,
+  "end": 26.78,
+  "line": 8
+ },
+ {
+  "word": "he",
+  "start": 26.78,
+  "end": 26.9,
+  "line": 8
+ },
+ {
+  "word": "marries",
+  "start": 26.9,
+  "end": 27.21,
+  "line": 8
+ },
+ {
+  "word": "Amelia",
+  "start": 27.21,
+  "end": 27.51,
+  "line": 8
+ },
+ {
+  "word": "Grimes",
+  "start": 27.51,
+  "end": 27.96,
+  "line": 8
+ },
+ {
+  "word": "and",
+  "start": 28.15,
+  "end": 28.28,
+  "line": 8
+ },
+ {
+  "word": "the",
+  "start": 28.28,
+  "end": 28.34,
+  "line": 8
+ },
+ {
+  "word": "newlyweds",
+  "start": 28.34,
+  "end": 28.74,
+  "line": 8
+ },
+ {
+  "word": "head",
+  "start": 28.74,
+  "end": 28.88,
+  "line": 8
+ },
+ {
+  "word": "for",
+  "start": 28.88,
+  "end": 28.97,
+  "line": 8
+ },
+ {
+  "word": "the",
+  "start": 28.97,
+  "end": 29.1,
+  "line": 8
+ },
+ {
+  "word": "Alps",
+  "start": 29.1,
+  "end": 29.42,
+  "line": 8
+ },
+ {
+  "word": "Snowy",
+  "start": 29.6,
+  "end": 29.84,
+  "line": 9
+ },
+ {
+  "word": "peaks",
+  "start": 29.84,
+  "end": 30.24,
+  "line": 9
+ },
+ {
+  "word": "Fresh",
+  "start": 30.4,
+  "end": 30.62,
+  "line": 9
+ },
+ {
+  "word": "mountain",
+  "start": 30.62,
+  "end": 30.9,
+  "line": 9
+ },
+ {
+  "word": "air",
+  "start": 30.9,
+  "end": 31.1,
+  "line": 9
+ },
+ {
+  "word": "And",
+  "start": 31.1,
+  "end": 31.25,
+  "line": 9
+ },
+ {
+  "word": "waterfalls",
+  "start": 31.25,
+  "end": 31.83,
+  "line": 9
+ },
+ {
+  "word": "Lots",
+  "start": 32.05,
+  "end": 32.39,
+  "line": 9
+ },
+ {
+  "word": "and",
+  "start": 32.39,
+  "end": 32.48,
+  "line": 9
+ },
+ {
+  "word": "lots",
+  "start": 32.48,
+  "end": 32.71,
+  "line": 9
+ },
+ {
+  "word": "of",
+  "start": 32.71,
+  "end": 32.8,
+  "line": 9
+ },
+ {
+  "word": "waterfalls",
+  "start": 32.8,
+  "end": 33.46,
+  "line": 9
+ },
+ {
+  "word": "On",
+  "start": 33.61,
+  "end": 33.67,
+  "line": 10
+ },
+ {
+  "word": "the",
+  "start": 33.67,
+  "end": 33.73,
+  "line": 10
+ },
+ {
+  "word": "road",
+  "start": 33.73,
+  "end": 34.06,
+  "line": 10
+ },
+ {
+  "word": "they",
+  "start": 34.06,
+  "end": 34.15,
+  "line": 10
+ },
+ {
+  "word": "meet",
+  "start": 34.15,
+  "end": 34.33,
+  "line": 10
+ },
+ {
+  "word": "another",
+  "start": 34.33,
+  "end": 34.5,
+  "line": 10
+ },
+ {
+  "word": "young",
+  "start": 34.5,
+  "end": 34.71,
+  "line": 10
+ },
+ {
+  "word": "scientist",
+  "start": 34.71,
+  "end": 35.35,
+  "line": 10
+ },
+ {
+  "word": "and",
+  "start": 35.35,
+  "end": 35.51,
+  "line": 10
+ },
+ {
+  "word": "Joule",
+  "start": 35.51,
+  "end": 35.72,
+  "line": 10
+ },
+ {
+  "word": "explains",
+  "start": 35.72,
+  "end": 36.26,
+  "line": 10
+ },
+ {
+  "word": "he's",
+  "start": 36.53,
+  "end": 36.68,
+  "line": 10
+ },
+ {
+  "word": "measuring",
+  "start": 36.68,
+  "end": 37.02,
+  "line": 10
+ },
+ {
+  "word": "the",
+  "start": 37.02,
+  "end": 37.08,
+  "line": 10
+ },
+ {
+  "word": "falls",
+  "start": 37.08,
+  "end": 37.53,
+  "line": 10
+ },
+ {
+  "word": "Luckily",
+  "start": 37.71,
+  "end": 38.07,
+  "line": 11
+ },
+ {
+  "word": "the",
+  "start": 38.07,
+  "end": 38.19,
+  "line": 11
+ },
+ {
+  "word": "Alps",
+  "start": 38.19,
+  "end": 38.37,
+  "line": 11
+ },
+ {
+  "word": "had",
+  "start": 38.37,
+  "end": 38.47,
+  "line": 11
+ },
+ {
+  "word": "plenty",
+  "start": 38.47,
+  "end": 38.76,
+  "line": 11
+ },
+ {
+  "word": "of",
+  "start": 38.76,
+  "end": 38.85,
+  "line": 11
+ },
+ {
+  "word": "waterfalls",
+  "start": 38.85,
+  "end": 39.47,
+  "line": 11
+ },
+ {
+  "word": "Unluckily",
+  "start": 39.64,
+  "end": 40.1,
+  "line": 12
+ },
+ {
+  "word": "there's",
+  "start": 40.1,
+  "end": 40.45,
+  "line": 12
+ },
+ {
+  "word": "no",
+  "start": 40.45,
+  "end": 40.66,
+  "line": 12
+ },
+ {
+  "word": "record",
+  "start": 40.66,
+  "end": 40.94,
+  "line": 12
+ },
+ {
+  "word": "he",
+  "start": 40.94,
+  "end": 41.07,
+  "line": 12
+ },
+ {
+  "word": "ever",
+  "start": 41.07,
+  "end": 41.2,
+  "line": 12
+ },
+ {
+  "word": "got",
+  "start": 41.2,
+  "end": 41.38,
+  "line": 12
+ },
+ {
+  "word": "a",
+  "start": 41.38,
+  "end": 41.41,
+  "line": 12
+ },
+ {
+  "word": "reading",
+  "start": 41.41,
+  "end": 41.75,
+  "line": 12
+ },
+ {
+  "word": "You",
+  "start": 41.91,
+  "end": 41.97,
+  "line": 13
+ },
+ {
+  "word": "see",
+  "start": 41.97,
+  "end": 42.22,
+  "line": 13
+ },
+ {
+  "word": "falling",
+  "start": 42.22,
+  "end": 42.6,
+  "line": 13
+ },
+ {
+  "word": "water",
+  "start": 42.6,
+  "end": 42.84,
+  "line": 13
+ },
+ {
+  "word": "picks",
+  "start": 42.84,
+  "end": 43.02,
+  "line": 13
+ },
+ {
+  "word": "up",
+  "start": 43.02,
+  "end": 43.12,
+  "line": 13
+ },
+ {
+  "word": "speed",
+  "start": 43.12,
+  "end": 43.53,
+  "line": 13
+ },
+ {
+  "word": "and",
+  "start": 43.8,
+  "end": 43.94,
+  "line": 13
+ },
+ {
+  "word": "when",
+  "start": 43.94,
+  "end": 44.03,
+  "line": 13
+ },
+ {
+  "word": "it",
+  "start": 44.03,
+  "end": 44.1,
+  "line": 13
+ },
+ {
+  "word": "crashes",
+  "start": 44.1,
+  "end": 44.6,
+  "line": 13
+ },
+ {
+  "word": "all",
+  "start": 44.81,
+  "end": 45.02,
+  "line": 13
+ },
+ {
+  "word": "that",
+  "start": 45.02,
+  "end": 45.15,
+  "line": 13
+ },
+ {
+  "word": "speed",
+  "start": 45.15,
+  "end": 45.41,
+  "line": 13
+ },
+ {
+  "word": "gets",
+  "start": 45.41,
+  "end": 45.59,
+  "line": 13
+ },
+ {
+  "word": "scrambled",
+  "start": 45.59,
+  "end": 45.98,
+  "line": 13
+ },
+ {
+  "word": "into",
+  "start": 45.98,
+  "end": 46.12,
+  "line": 13
+ },
+ {
+  "word": "tiny",
+  "start": 46.12,
+  "end": 46.43,
+  "line": 13
+ },
+ {
+  "word": "jiggles",
+  "start": 46.43,
+  "end": 46.83,
+  "line": 13
+ },
+ {
+  "word": "And",
+  "start": 46.98,
+  "end": 47.07,
+  "line": 14
+ },
+ {
+  "word": "tiny",
+  "start": 47.07,
+  "end": 47.32,
+  "line": 14
+ },
+ {
+  "word": "jiggles",
+  "start": 47.32,
+  "end": 47.65,
+  "line": 14
+ },
+ {
+  "word": "are",
+  "start": 47.65,
+  "end": 47.83,
+  "line": 14
+ },
+ {
+  "word": "exactly",
+  "start": 47.83,
+  "end": 48.21,
+  "line": 14
+ },
+ {
+  "word": "what",
+  "start": 48.21,
+  "end": 48.34,
+  "line": 14
+ },
+ {
+  "word": "heat",
+  "start": 48.34,
+  "end": 48.53,
+  "line": 14
+ },
+ {
+  "word": "is",
+  "start": 48.53,
+  "end": 48.78,
+  "line": 14
+ },
+ {
+  "word": "It's",
+  "start": 48.92,
+  "end": 49.02,
+  "line": 15
+ },
+ {
+  "word": "like",
+  "start": 49.02,
+  "end": 49.16,
+  "line": 15
+ },
+ {
+  "word": "bending",
+  "start": 49.16,
+  "end": 49.38,
+  "line": 15
+ },
+ {
+  "word": "a",
+  "start": 49.38,
+  "end": 49.42,
+  "line": 15
+ },
+ {
+  "word": "paperclip",
+  "start": 49.42,
+  "end": 49.79,
+  "line": 15
+ },
+ {
+  "word": "back",
+  "start": 49.79,
+  "end": 49.99,
+  "line": 15
+ },
+ {
+  "word": "and",
+  "start": 49.99,
+  "end": 50.08,
+  "line": 15
+ },
+ {
+  "word": "forth",
+  "start": 50.08,
+  "end": 50.3,
+  "line": 15
+ },
+ {
+  "word": "fast",
+  "start": 50.3,
+  "end": 50.73,
+  "line": 15
+ },
+ {
+  "word": "it",
+  "start": 50.93,
+  "end": 51.04,
+  "line": 15
+ },
+ {
+  "word": "gets",
+  "start": 51.04,
+  "end": 51.19,
+  "line": 15
+ },
+ {
+  "word": "warm",
+  "start": 51.19,
+  "end": 51.59,
+  "line": 15
+ },
+ {
+  "word": "Joule's",
+  "start": 51.75,
+  "end": 52.09,
+  "line": 16
+ },
+ {
+  "word": "careful",
+  "start": 52.09,
+  "end": 52.36,
+  "line": 16
+ },
+ {
+  "word": "measurements",
+  "start": 52.36,
+  "end": 52.76,
+  "line": 16
+ },
+ {
+  "word": "helped",
+  "start": 52.76,
+  "end": 52.96,
+  "line": 16
+ },
+ {
+  "word": "prove",
+  "start": 52.96,
+  "end": 53.26,
+  "line": 16
+ },
+ {
+  "word": "that",
+  "start": 53.26,
+  "end": 53.39,
+  "line": 16
+ },
+ {
+  "word": "energy",
+  "start": 53.39,
+  "end": 53.72,
+  "line": 16
+ },
+ {
+  "word": "never",
+  "start": 53.72,
+  "end": 53.94,
+  "line": 16
+ },
+ {
+  "word": "disappears",
+  "start": 53.94,
+  "end": 54.53,
+  "line": 16
+ },
+ {
+  "word": "It",
+  "start": 54.8,
+  "end": 54.9,
+  "line": 16
+ },
+ {
+  "word": "just",
+  "start": 54.9,
+  "end": 55.07,
+  "line": 16
+ },
+ {
+  "word": "changes",
+  "start": 55.07,
+  "end": 55.39,
+  "line": 16
+ },
+ {
+  "word": "form",
+  "start": 55.39,
+  "end": 55.73,
+  "line": 16
+ },
+ {
+  "word": "Today",
+  "start": 55.88,
+  "end": 56.17,
+  "line": 17
+ },
+ {
+  "word": "the",
+  "start": 56.17,
+  "end": 56.27,
+  "line": 17
+ },
+ {
+  "word": "unit",
+  "start": 56.27,
+  "end": 56.49,
+  "line": 17
+ },
+ {
+  "word": "of",
+  "start": 56.49,
+  "end": 56.6,
+  "line": 17
+ },
+ {
+  "word": "energy",
+  "start": 56.6,
+  "end": 56.9,
+  "line": 17
+ },
+ {
+  "word": "is",
+  "start": 56.9,
+  "end": 57.0,
+  "line": 17
+ },
+ {
+  "word": "named",
+  "start": 57.0,
+  "end": 57.16,
+  "line": 17
+ },
+ {
+  "word": "after",
+  "start": 57.16,
+  "end": 57.4,
+  "line": 17
+ },
+ {
+  "word": "him",
+  "start": 57.4,
+  "end": 57.68,
+  "line": 17
+ },
+ {
+  "word": "the",
+  "start": 57.89,
+  "end": 57.97,
+  "line": 17
+ },
+ {
+  "word": "joule",
+  "start": 57.97,
+  "end": 58.34,
+  "line": 17
+ },
+ {
+  "word": "So",
+  "start": 58.5,
+  "end": 58.65,
+  "line": 18
+ },
+ {
+  "word": "every",
+  "start": 58.65,
+  "end": 58.79,
+  "line": 18
+ },
+ {
+  "word": "food",
+  "start": 58.79,
+  "end": 59.1,
+  "line": 18
+ },
+ {
+  "word": "label",
+  "start": 59.1,
+  "end": 59.33,
+  "line": 18
+ },
+ {
+  "word": "that",
+  "start": 59.33,
+  "end": 59.43,
+  "line": 18
+ },
+ {
+  "word": "counts",
+  "start": 59.43,
+  "end": 59.69,
+  "line": 18
+ },
+ {
+  "word": "kilojoules",
+  "start": 59.69,
+  "end": 60.22,
+  "line": 18
+ },
+ {
+  "word": "is",
+  "start": 60.41,
+  "end": 60.54,
+  "line": 18
+ },
+ {
+  "word": "quietly",
+  "start": 60.54,
+  "end": 60.95,
+  "line": 18
+ },
+ {
+  "word": "honouring",
+  "start": 60.95,
+  "end": 61.24,
+  "line": 18
+ },
+ {
+  "word": "a",
+  "start": 61.24,
+  "end": 61.28,
+  "line": 18
+ },
+ {
+  "word": "man",
+  "start": 61.28,
+  "end": 61.62,
+  "line": 18
+ },
+ {
+  "word": "who",
+  "start": 61.82,
+  "end": 61.91,
+  "line": 18
+ },
+ {
+  "word": "took",
+  "start": 61.91,
+  "end": 62.04,
+  "line": 18
+ },
+ {
+  "word": "a",
+  "start": 62.04,
+  "end": 62.08,
+  "line": 18
+ },
+ {
+  "word": "thermometer",
+  "start": 62.08,
+  "end": 62.61,
+  "line": 18
+ },
+ {
+  "word": "on",
+  "start": 62.61,
+  "end": 62.68,
+  "line": 18
+ },
+ {
+  "word": "his",
+  "start": 62.68,
+  "end": 62.81,
+  "line": 18
+ },
+ {
+  "word": "honeymoon",
+  "start": 62.81,
+  "end": 63.18,
+  "line": 18
+ }
+]
