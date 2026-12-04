@@ -40,7 +40,7 @@ Status: approved by score (FULL AUTO, auto mode) on 2026-12-04. Ready for BATCH 
 | # | name | title | composition | branch | status |
 |---|---|---|---|---|---|
 | 1 | chicago | The Guests Never Noticed | ChicagoShort | short/chicago | done |
-| 2 | magdeburg | Beaten by Nothing | MagdeburgShort | short/magdeburg | todo |
+| 2 | magdeburg | Beaten by Nothing | MagdeburgShort | short/magdeburg | building |
 | 3 | wave | The Wave That Wouldn't Stop | WaveShort | short/wave | todo |
 
 ## Run log: FULL AUTO, count 3 (2026-12-04; honeymoon and sledge from the previous batch, then this plan)
