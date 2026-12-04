@@ -1,55 +1,44 @@
-# Batch of 3 shorts (BATCH PLAN, MODE two-stops, 2026-12-03)
+# Batch of 3 shorts (BATCH PLAN, FULL AUTO, MODE auto, 2026-12-04)
 
 ## Phase 0: this machine
-Unchanged since `batches/2026-12-01.md` (Ryzen 5 4500U, 16 GB, integrated GPU, about 0.8 s/frame at 1440x2560).
+Unchanged since `batches/2026-12-03.md` (Ryzen 5 4500U, 16 GB, integrated GPU, about 0.8 s/frame at 1440x2560).
 `REMOTION_TMP=C:/Users/danie/remotion-tmp`, `REMOTION_GL=angle`. Kit at `~/kit` (commit e3b817b).
 
 ## Phase R
-`analytics/reviews/2026-12-03b.md`: all 8 pipeline shorts are public, 0 of 8 mature. bigben 1,236 views, gimli 675,
-whale 200 (all about 60 % stayed); balloon, pisa and batch 2 barely shown yet. No patterns, so no rule changes. This
-batch keeps varying hook type, title style and ending type.
+`analytics/reviews/2026-12-04.md`: 9 pipeline shorts public, 0 of 9 mature (franklin, honeymoon, sledge private).
+The feed-tested trio has levelled off: bigben 1,181 / whale 1,148 / gimli 916 views, all 61-62 % stayed, average %
+viewed 65 / 60 / 45. Pisa, balloon, batch 2 and vasa are still not shown in the Shorts feed. No patterns, so no rule
+changes. This batch keeps varying hook type, title style and ending type (and differs from batch 3 on hook and title).
 
 ## Phase 1: topics (suggest 6, pick 3)
-Scores out of 10: visual / analogy / jokes / kit fit / freshness.
+Scores out of 10: visual / analogy / jokes / kit fit / freshness. Kit fit favours outdoor town and water worlds
+(vasa and franklin scored best with the verifier; the big desert and alpine sets of batch 3 scored below 6).
 
 | Topic | Physics | Era, place | Vis | Ana | Jok | Kit | Fre | Avg | Picked |
 |---|---|---|---|---|---|---|---|---|---|
-| Franklin calms a pond with a teaspoon of oil ([Founders Online](https://founders.archives.gov/documents/Franklin/01-20-02-0250)) | surface film, wind grip | 1770s, England | 8 | 8 | 8 | 9 | 8 | 8.2 | yes |
-| Joule takes a thermometer on honeymoon to the waterfalls ([APS](https://www.aps.org/apsnews/2015/06/joule-mechanical-equivalent-heat)) | motion into heat | 1847, Alps (France) | 8 | 8 | 9 | 8 | 8 | 8.2 | yes |
-| Egyptian water-pourer on the sledge was not a priest ([Univ. of Amsterdam](https://iop.uva.nl/content/news/2014/00/prl-egyptian-pyramids.html)) | sliding friction on wet sand | c. 1900 BC, Egypt | 9 | 9 | 7 | 7 | 8 | 8.0 | yes |
-| Eratosthenes measures the Earth with a shadow ([Wikipedia](https://en.wikipedia.org/wiki/Eratosthenes)) | sun angles, geometry | c. 240 BC, Egypt | 9 | 8 | 6 | 7 | 6 | 7.2 | no: Egypt again, well known, accuracy disputed |
-| Huygens' two clocks fall in step ([Wikipedia](https://en.wikipedia.org/wiki/Christiaan_Huygens)) | coupled oscillation | 1665, Netherlands | 7 | 7 | 7 | 6 | 8 | 7.0 | no: too close to the bridge (resonance) |
-| Mpemba's ice cream freezes faster hot ([Wikipedia](https://en.wikipedia.org/wiki/Mpemba_effect)) | freezing of hot water | 1963, Tanzania | 7 | 5 | 8 | 6 | 8 | 6.8 | no: the physics is still disputed, no clean analogy |
+| Chicago jacks up a hotel with the guests inside ([Wikipedia](https://en.wikipedia.org/wiki/Raising_of_Chicago)) | screw jack (mechanical advantage) | 1860, USA | 9 | 8 | 9 | 9 | 9 | 8.8 | yes |
+| Guericke's horses can't pull apart an empty ball ([Physics Today](https://physicstoday.aip.org/backscatter/magdeburg-hemispheres)) | air pressure, vacuum | 1654, Germany | 9 | 9 | 8 | 8 | 8 | 8.4 | yes |
+| Scott Russell chases a wave on horseback ([Wikipedia](https://en.wikipedia.org/wiki/John_Scott_Russell)) | solitary wave | 1834, Scotland | 8 | 6 | 8 | 9 | 9 | 8.0 | yes |
+| Stevin's sailing wagon races horses on the beach ([Wikipedia](https://en.wikipedia.org/wiki/Simon_Stevin)) | wind on a sail | c. 1600, Netherlands | 8 | 7 | 6 | 9 | 8 | 7.6 | no: speed, date and passenger figures conflict, weak twist |
+| Olympic sucks in HMS Hawke ([Wikipedia](https://en.wikipedia.org/wiki/Olympic%E2%80%93Hawke_collision)) | ship suction (Bernoulli) | 1911, England | 9 | 8 | 6 | 8 | 7 | 7.6 | no: the suction cause was disputed at the time; Titanic link |
+| Perier carries a barometer up the Puy de Dome ([Wikipedia](https://en.wikipedia.org/wiki/Blaise_Pascal)) | air pressure with height | 1648, France | 7 | 8 | 7 | 5 | 7 | 6.8 | no: same mechanism as Guericke, mountain set |
 
-The three picked differ in era (c. 1900 BC, 1770s, 1847), place (Egypt, England, the Alps) and mechanism (wet-sand
-friction, surface film, mechanical heat), and repeat no topic or mechanism in `shorts/` or `batches/`.
+The three picked differ in era (1654, 1834, 1860), place (Germany, Scotland, USA) and mechanism (vacuum and air
+pressure, solitary wave, screw jack), and repeat no topic or mechanism in `shorts/` or `batches/`. All three are
+outdoor town or water worlds: a town square, a canal with a towpath, a muddy street and a hotel.
 
-## Phase 2: scripts (approved; each in `shorts/<name>/SCRIPT.md` with sourced facts)
+## Phase 2: scripts (approved by score; each in `shorts/<name>/SCRIPT.md` with sourced facts)
 | Short | Title | Hook type | Title style | Ending | Words | Est. at 3.7 w/s |
 |---|---|---|---|---|---|---|
-| franklin | Can Oil Stop a Storm? | surprising-claim | question | number-fact | 252 | 68.1 s |
-| honeymoon | A Thermometer for Two | year-opener | pun | absurd-fact | 245 | 66.2 s |
-| sledge | The Water Boy Was Right | famous-thing-flaw | character | callback-twist | 251 | 67.8 s |
+| chicago | The Guests Never Noticed | number | statement | callback-twist | 250 | 67.6 s |
+| magdeburg | Beaten by Nothing | question | paradox | number-fact | 249 | 67.3 s |
+| wave | The Wave That Wouldn't Stop | year-opener | character | absurd-fact | 244 | 65.9 s |
 
-Status: approved by the user on 2026-12-03 (two-stops). Ready for BATCH BUILD.
+Status: approved by score (FULL AUTO, auto mode) on 2026-12-04. Ready for BATCH BUILD.
 
 ## Queue
 | # | name | title | composition | branch | status |
 |---|---|---|---|---|---|
-| 1 | franklin | Can Oil Stop a Storm? | FranklinShort | short/franklin | done |
-| 2 | honeymoon | A Thermometer for Two | HoneymoonShort | short/honeymoon | done |
-| 3 | sledge | The Water Boy Was Right | SledgeShort | short/sledge | done |
-
-## Run log: FULL AUTO, count 1 (2026-12-03)
-| short | title | length | words/s | loudness / true peak | verifier overall r1 / r2 | QA | video (private) | branch |
-|---|---|---|---|---|---|---|---|---|
-| franklin | Can Oil Stop a Storm? | 68.0 s | 3.77 | -15.0 LUFS / -1.3 dBFS | 6.7 / 7.8 | clean; 10 planned card pop-ins flagged | https://youtube.com/shorts/KJFAjJ4aZps | short/franklin |
-
-
-## Run log: FULL AUTO, count 3 (2026-12-04)
-| short | title | length | words/s | loudness / true peak | verifier overall r1 / r2 | QA | video (private) | branch |
-|---|---|---|---|---|---|---|---|---|
-| honeymoon | A Thermometer for Two | 65.0 s | 3.88 | -15.0 LUFS / -1.4 dBFS | 5.0 / 5.9 | clean; 6 planned card pop-ins flagged | https://youtube.com/shorts/TQygnyUDNxA | short/honeymoon |
-| sledge | The Water Boy Was Right | 66.5 s | 3.89 | -15.0 LUFS / -1.4 dBFS | 5.3 / 5.7 | clean; 3 planned pops (pose swap, 2 card settles) | https://youtube.com/shorts/HhZsETnszdY | short/sledge |
-
-Batch complete. honeymoon and sledge finished below the verifier's 6 mark after round 2 (open fixes in each RESULT.md).
+| 1 | chicago | The Guests Never Noticed | ChicagoShort | short/chicago | todo |
+| 2 | magdeburg | Beaten by Nothing | MagdeburgShort | short/magdeburg | todo |
+| 3 | wave | The Wave That Wouldn't Stop | WaveShort | short/wave | todo |
