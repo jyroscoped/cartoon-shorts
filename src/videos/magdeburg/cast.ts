@@ -547,7 +547,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
       break;
     }
     case "museum": {
-      man(out, cam, VISITORS[0], RM_([0.9, 0, 1.3]), t, f >= W.munich - 2 ? "grin" : "smile", { look: -1 }, [W.munich], 2.0);
+      man(out, cam, VISITORS[0], RM_([1.1, 0, 0.75]), t, f >= W.munich - 2 ? "grin" : "smile", { look: -1 }, [W.munich], 2.0);
       man(out, cam, VISITORS[1], RM_([1.1, 0, 0.3]), t, "smile_closed", { look: 1 }, [], 2.0);
       break;
     }

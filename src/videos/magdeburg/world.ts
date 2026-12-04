@@ -55,7 +55,7 @@ const SUN_WORLD: Record<number, [number, number, number]> = {
 /** this short's light: a warm (not orange) afternoon with deeper cool shade, and a honey (not orange) golden hour */
 const OVR: Partial<Record<LightName, Partial<LightPreset>>> = {
   day: { lit: [1.62, 1.48, 1.24], shade: [0.27, 0.27, 0.37], charTint: [1.0, 0.95, 0.9], sunCol: "#fff0d8", fog: "#cdd6de" },
-  golden: { lit: [1.45, 1.08, 0.72], shade: [0.3, 0.26, 0.36], charTint: [1.0, 0.88, 0.74], sunCol: "#ffd7a8", fog: "#f0d6b4", sunDisc: "#ffe0b0" },
+  golden: { lit: [1.55, 1.06, 0.6], shade: [0.38, 0.28, 0.27], charTint: [1.0, 0.88, 0.74], sunCol: "#ffd7a8", fog: "#f0d6b4", sunDisc: "#ffe0b0" },
 };
 const SKY: Partial<Record<LightName, { c: string[]; e: number[] }>> = {
   day: { c: ["#d6dde4", "#bccfe4", "#94b6de", "#6c9ad6", "#5086cc"], e: [0, 3, 9, 18, 40] },

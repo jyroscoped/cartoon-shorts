@@ -173,7 +173,7 @@ const S4c = (f: number) => dolly([0.55, 1.3, 1.55], [0, 1.05 + 0.32, 0], pushK(f
 // 5: the teams hooked on, wide; the driver with his whip; low from behind the left team as they pull, the crowd beyond
 const S5a = (f: number) => dolly([-6, 4.2, 15], [1, 1.2, 0], pushK(f, 614, 0.0022, 0.005), { fov: 52, roll: 0.02 });
 const S5b = (f: number) => dolly([-4.2, 1.85, 5.6], [-6.7, 1.75, 1.9], pushK(f, W.drivers - 3, 0.003, 0.006), { fov: 44, roll: -0.04 });
-const S5c = (f: number) => dolly([-11, 1.3, 8], [-4, 1.6, -0.5], pushK(f, W.pull - 3, 0.0026, 0.006), { fov: 50, roll: 0.03 });
+const S5c = (f: number) => dolly([-15, 1.8, 11.5], [-4.5, 1.5, -0.3], pushK(f, W.pull - 3, 0.0026, 0.006), { fov: 50, roll: 0.03 });
 // 6: the ball between taut chains, close; wide from the front as they pull harder; a horse looking back, puzzled
 const S6a = (f: number) => dolly([1.4, BY + 0.15, 2.6], [0, BY, 0], pushK(f, 758, 0.003, 0.007), { fov: 40, roll: -0.03 });
 const S6b = (f: number) => dolly([-2.8, 1.0, 14.5], [0.6, 1.9, 0], pushK(f, W.pull2 - 3, 0.0026, 0.006), { fov: 56, roll: 0.04 });
@@ -190,7 +190,7 @@ const S12b = (f: number) => dolly([4.6, 1.7, 8.2], [9.4, 2.6, 0.75], pushK(f, W.
 // 13: golden, years later: the mayor holding his bowls up to another crowd
 const S13a = (f: number) => dolly([1.0, 1.6, 3.6], [-0.15, 1.45, -0.3], pushK(f, 1689, 0.0028, 0.006), { fov: 46, roll: 0.03 });
 // 14: the museum: the bowls and the pump in their case
-const S14a = (f: number) => dolly(RM([2.2, 1.55, 4.2]), RM([-0.4, 1.1, -0.6]), pushK(f, 1759, 0.003, 0.006), { fov: 46, roll: -0.03 });
+const S14a = (f: number) => dolly(RM([2.0, 1.8, 4.2]), RM([-0.4, 1.15, -0.6]), pushK(f, 1759, 0.003, 0.006), { fov: 46, roll: -0.03 });
 // 15: golden: a girl in the empty square holds up a fingertip; cut close as she pushes back with a grin; crane up
 const S15a = (f: number) => dolly([1.6, 1.25, 4.4], [0, 1.25, 0], pushK(f, 1810, 0.0026, 0.006), { fov: 44, roll: -0.03 });
 const S15b = (f: number) => dolly([0.8, 1.05, 2.9], [0, 1.0, 0], pushK(f, W.you2 - 3, 0.003, 0.007), { fov: 40, roll: 0.04 });
