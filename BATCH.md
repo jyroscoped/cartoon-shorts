@@ -42,3 +42,10 @@ Status: approved by score (FULL AUTO, auto mode) on 2026-12-04. Ready for BATCH 
 | 1 | chicago | The Guests Never Noticed | ChicagoShort | short/chicago | done |
 | 2 | magdeburg | Beaten by Nothing | MagdeburgShort | short/magdeburg | todo |
 | 3 | wave | The Wave That Wouldn't Stop | WaveShort | short/wave | todo |
+
+## Run log: FULL AUTO, count 3 (2026-12-04; honeymoon and sledge from the previous batch, then this plan)
+| short | title | length | words/s | loudness / true peak | verifier overall r1 / r2 | QA | video (private) | branch |
+|---|---|---|---|---|---|---|---|---|
+| chicago | The Guests Never Noticed | 68.5 s | 3.76 | -15.0 LUFS / -1.4 dBFS | 5.6 / 5.75 | clean; 2 planned card settles flagged, 11 held frames (1 %) | https://youtube.com/shorts/monY92kaOBE | short/chicago |
+
+magdeburg and wave are still `todo`.
