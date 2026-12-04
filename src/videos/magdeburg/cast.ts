@@ -561,7 +561,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
         for (let k = 0; k < 5; k++) { const x = -9 + 4.5 * k + 0.5 * hh(k, 3), z = -6 - 3 * hh(k, 8); man(out, cam, CROWD[(k * 5) % 24], [x, gyAt(x, z), z], t, "smile_closed", { look: x > 0 ? -1 : 1 }); }
       } else {
         // she pushes back: arrows out from her, and a grin
-        man(out, cam, GIRL, gat, t, "grin", { look: 1, wave: q(0.7 + 0.25 * Math.sin(t * 9), 20) }, [W.pushing]);
+        man(out, cam, GIRL, gat, t, "grin", { look: 1, wave: q(0.7 + 0.25 * Math.sin(t * 9), 20) }, [W.pushing], 1.0);
         if (f >= W.pushing - 3) { const n = q(Math.min(12, (f - W.pushing + 3) * 0.8), 2), ph = q(t % 4, 15); fxAt(out, `pressO${n}|${ph}`, 600, 600, (p) => fxPressIn(p, n, ph, "#e8792e", true), off(cam, gat, 0, 0.9, 0.3), 1.9); }
         if (f >= W.back - 2) bang(out, f, W.back - 2, off(cam, gat, 0.55, 1.65, 0.25), 0.4);
       }
