@@ -1,7 +1,7 @@
-# Every sound effect + ambience bed of "A Thermometer for Two" (Joule's honeymoon thermometer) as a cue list timed to
-# the picture (timeline.py), rendered into one stereo SFX stem with the shared rules of audio/sfx.py (events placed
-# SFX_DB = -6 dB under their naive level, beds not reduced). The waterfall roar, the paddle ratchet, the church bell,
-# drips and chimes are synthesized here.
+# Every sound effect + ambience bed of "The Water Boy Was Right" (the Egyptian statue sledge and the water pourer) as a
+# cue list timed to the picture (timeline.py), rendered into one stereo SFX stem with the shared rules of audio/sfx.py
+# (events placed SFX_DB = -6 dB under their naive level, beds not reduced). Desert wind, the sledge scraping over sand,
+# hauling grunts, the pour and splash, the shovel, the lab and the tomb are synthesized here.
 
 
 import os
@@ -220,54 +220,82 @@ def bubbles_diver(r, dur=2.0):
 
 
 # ================================================================ cues
-def falls_bed(dur, r, close=1.0):
-    """a waterfall: a broad steady roar (low rumble + bright hiss), slowly breathing, plus pool lapping"""
+def desert_bed(dur, r, level=1.0):
+    """open desert: a dry gusting wind with sand hiss and, now and then, a far bird"""
     t = tt(dur)
-    n = len(t)
-    rum = lp(colored(n, r, 1.0), 380, 2) * 0.9
-    hiss = bp(r.standard_normal(n), 900, 6000, 2) * 0.35 * close
-    br = 0.85 + 0.15 * smooth_noise(n, r, 0.4)
-    return mx(widen((rum + hiss) * br, r, 13, 0.7), lapping(dur, r, 0.5))
+    hiss = hp(colored(len(t), r, 0.5), 2500, 2) * 0.12 * (0.5 + 0.5 * smooth_noise(len(t), r, 0.5))
+    return mx(st(G.breeze(dur, r, 0.8 * level, 0.35, 1100)), widen(hiss * level, r, 11, 0.6), st(G.bird_chirps(dur, r, 0.12, "sparrow")) * 0.15)
 
 
-def valley_bed(dur, r):
-    """the open meadow with the falls far off: distant roar, breeze, birds"""
-    return mx(falls_bed(dur, r, 0.4) * 0.45, st(G.breeze(dur, r, 0.5, 0.12, 900)), st(G.bird_chirps(dur, r, 0.4, "sparrow")) * 0.3)
-
-
-def shop_bed(dur, r):
-    """the workshop by day: a quiet room, a slow clock, street murmur through the window"""
-    return mx(study_bed(dur, r) * 0.8, B._murmur(dur, r, 3) * 0.12)
-
-
-def bell(r, f=392.0, dur=2.6):
-    """a church bell: inharmonic modes with a long decay"""
-    modes = [(f * k, a, tau) for k, a, tau in [(0.5, 0.5, 2.4), (1.0, 1.0, 1.8), (1.19, 0.6, 1.2), (1.5, 0.45, 1.0), (2.0, 0.4, 0.8), (2.6, 0.25, 0.5)]]
+def scrape(r, dur=1.0, bright=1.0):
+    """wood runners grinding through dry sand: gritty band noise with a slow shove"""
     t = tt(dur)
-    y = sum(a * np.sin(2 * np.pi * fr_ * t) * np.exp(-t / tau) for fr_, a, tau in modes)
-    return fades(y * 0.4, 0.002, 0.3)
+    y = bp(r.standard_normal(len(t)), 250, 2200 * bright, 1) * (0.55 + 0.45 * smooth_noise(len(t), r, 2.0))
+    y += crackle(r, dur, 120, 3000)[: len(t)] * 0.25
+    return fades(y, 0.08, 0.2)
 
 
-def ratchet(r, dur=1.0, rate=14.0):
-    """the paddle axle turning: wooden ticks speeding up"""
-    out = np.zeros(ns(dur))
-    k, tk = 0, 0.02
-    while tk < dur - 0.05:
-        c = G.clink(r, 1300 + 200 * r.random(), 0.04, 0.5) * 0.5
-        i = ns(tk); out[i:i + len(c)] += c[: len(out) - i]
-        k += 1
-        tk += 1.0 / (rate * (0.6 + 0.4 * min(1.0, tk / dur * 2)))
+def haul_bed(dur, r):
+    """the haul: desert wind, the sledge scraping steadily, the crew murmuring and creaking ropes"""
+    y = np.zeros(ns(dur))
+    k = r.uniform(0.2, 0.8)
+    while k < dur - 0.6:
+        c = G.creak(0.5, r, 60, 90, scale=1.2) * 0.25; i = ns(k); y[i:i + len(c)] += c[: len(y) - i]
+        k += r.uniform(1.0, 2.0)
+    return mx(desert_bed(dur, r, 0.8), st(scrape(r, dur, 0.8)) * 0.35, B._murmur(dur, r, 8) * 0.18, st(y))
+
+
+def heave(r, n=4, gap=0.18):
+    """a few men grunting on the pull"""
+    out = np.zeros(ns(gap * n + 0.5))
+    for k in range(n):
+        c = G.oof(r, "ugh" if k % 2 else "oof") * r.uniform(0.6, 1.0)
+        i = ns(gap * k + r.uniform(0, 0.05)); out[i:i + len(c)] += c[: len(out) - i]
     return out
 
 
+def shovel(r):
+    """a spade biting into sand and flinging it: scrape then a soft hiss of thrown grains"""
+    a = scrape(r, 0.35, 1.3)
+    b_ = hp(r.standard_normal(ns(0.5)), 2500, 2) * np.exp(-tt(0.5) / 0.15) * 0.5
+    out = np.zeros(ns(0.9)); out[: len(a)] += a; out[ns(0.3): ns(0.3) + len(b_)] += b_
+    return fades(out, 0.005, 0.1)
+
+
+def pour(r, dur=1.6):
+    """water poured from a jug onto sand: a steady glug-trickle with a wet patter"""
+    t = tt(dur)
+    y = G.bubbles(dur, r, 26, 400, 1800)[: len(t)]
+    y = y + bp(r.standard_normal(len(t)), 900, 5000, 1) * 0.25 * (0.7 + 0.3 * smooth_noise(len(t), r, 3.0))
+    return fades(y, 0.05, 0.3)
+
+
+def tomb_bed(dur, r):
+    """a stone chamber: low air, a lantern's faint hiss, a slow drip"""
+    t = tt(dur)
+    y = lp(colored(len(t), r, 1.0), 300, 2) * 0.25 + hp(r.standard_normal(len(t)), 4000, 2) * 0.02
+    k = 0.7
+    while k < dur - 0.3:
+        c = drip(r, 700) * 0.12; i = ns(k); y[i:i + len(c)] += c[: len(y) - i]
+        k += r.uniform(1.6, 2.6)
+    return st(y)
+
+
+def lab_bed(dur, r):
+    """the lab: room tone, a fan hum, street murmur through the window"""
+    t = tt(dur)
+    hum = (np.sin(2 * np.pi * 100 * t) * 0.03 + lp(colored(len(t), r, 1.0), 400, 2) * 0.12)
+    return mx(st(hum), room(dur, r) * 0.7, B._murmur(dur, r, 3) * 0.08)
+
+
 def thunk(r):
-    """a weight touching down on the floor"""
+    """something heavy stopping dead"""
     return G.clink(r, 180, 0.25, 0.3) * 1.2
 
 
 def cues():
     C = []
-    R = rng(1847)
+    R = rng(1900)
     rr = lambda: rng(int(R.integers(1 << 30)))
     add = C.append
     fr = T.fr
@@ -276,17 +304,16 @@ def cues():
 
     # ------------------------------------------------ beds (not reduced)
     beds = [
-        (0, S(2)[0] + 4, "amb_falls", "the valley under the big fall (hook)", falls_bed, -29),
-        (S(2)[0] - 4, S(3)[0] + 4, "amb_street", "a Manchester street (shot 2)", street_bed, -29),
-        (S(3)[0] - 4, S(4)[0] + 4, "amb_shop", "the workshop by day (shot 3)", shop_bed, -32),
-        (S(4)[0] - 4, S(6)[0] + 4, "amb_card", "the waterfall and Niagara cards (shots 4-5)", room, -36),
-        (S(6)[0] - 4, W["newlyweds"] - 3, "amb_street", "the church steps (shot 6)", street_bed, -30),
-        (W["newlyweds"] - 3, W["waterfalls2"] - 3, "amb_valley", "the road into the Alps, the peaks, fresh air (shots 6-7)", valley_bed, -30),
-        (W["waterfalls2"] - 6, S(11)[0] + 4, "amb_falls", "the falls (shots 7-10)", falls_bed, -28),
-        (S(11)[0] - 4, S(14)[0] + 4, "amb_card", "science cards (shots 11-13)", room, -36),
-        (S(14)[0] - 4, S(15)[0] + 4, "amb_shop_night", "the workshop at night (shot 14)", study_bed, -31),
-        (S(15)[0] - 4, S(16)[0] + 4, "amb_card", "the medal card (shot 15)", room, -36),
-        (S(16)[0] - 4, T.TOTAL, "amb_golden", "golden evening at the falls (shot 16)", lambda d, r: mx(falls_bed(d, r, 0.6) * 0.6, golden_bed(d, r)), -29),
+        (0, S(2)[0] + 4, "amb_haul", "the haul across the desert (hook)", haul_bed, -29),
+        (S(2)[0] - 4, S(6)[0] + 4, "amb_haul", "the haul: wind, scraping runners, crew (shots 2-5)", haul_bed, -29),
+        (S(6)[0] - 4, S(7)[0] + 4, "amb_tomb", "the tomb chamber (shot 6)", tomb_bed, -33),
+        (S(7)[0] - 4, S(9)[0] + 4, "amb_lab", "the physics lab (shots 7-8)", lab_bed, -33),
+        (S(9)[0] - 4, S(10)[0] + 4, "amb_card", "the half card (shot 9)", room, -36),
+        (S(10)[0] - 4, S(11)[0] + 4, "amb_lab", "the lab, soaked tray (shot 10)", lab_bed, -33),
+        (S(11)[0] - 4, S(12)[0] + 4, "amb_desert", "the water man on the sledge (shot 11)", desert_bed, -30),
+        (S(12)[0] - 4, S(14)[0] + 4, "amb_lab", "bridge card and sandcastles (shots 12-13)", lab_bed, -34),
+        (S(14)[0] - 4, S(16)[0] + 4, "amb_haul", "the sledge slides on damp sand (shots 14-15)", haul_bed, -29),
+        (S(16)[0] - 4, T.TOTAL, "amb_golden", "golden evening in the desert (shot 16)", lambda d, r: mx(desert_bed(d, r, 0.5), golden_bed(d, r)), -30),
     ]
     for (a, b, name, desc, gen, lvl) in beds:
         a = max(0, a)
@@ -304,73 +331,58 @@ def cues():
         ev(S(i)[0], "whoosh_xfade", f"crossfade into shot {i}", lambda r: G.whoosh(0.8, r, 0.32, 300, 1600, 0.9, 0.22, 0.1), -18, 0.15, 0.32)
 
     # 1 hook
-    ev(W["thermometer"] - 2, "ting", "the thermometer comes out: glassy ting", lambda r: ting(r, 2637, 0.5, 0.7), -13, 0.3)
-    ev(W["temperature"] - 3, "pop", "Amelia's bubble pops up", pop, -16, 0.2)
-    ev(W["waterfalls"] - 2, "swell", "he points at the falls", lambda r: swell(r, 1.0, 400, 1200), -17, 0.35)
-    # 2 street
-    for k in range(4):
-        ev(S(2)[0] + 6 + k * 16, "step", "his footsteps on cobbles", lambda r: G.stroll_step(r, 0.4), -22, 0.1, 0.0, "steps")
-    ev(W["brewers"] - 2, "barrel", "a barrel knocks by the brewery gate", knock, -19, 0.15)
-    # 3 workshop
-    ev(W["idea"] - 3, "pop", "the idea: pop", pop, -13, 0.2)
-    ev(W["movement"] - 2, "zip", "movement", zip_up, -18, 0.2)
-    ev(W["tested"] - 3, "ratchet", "the weights sink, the paddles turn", lambda r: ratchet(r, 3.3, 12), -17, 0.15)
-    ev(W["churning"], "churn", "water churning in the vessel", lambda r: st(G.bubbles(2.4, r, 9, 250, 900)), -21, 0.1)
-    ev(W["very"] - 6, "thunk", "a weight touches down", thunk, -15, 0.2)
-    ev(W["slightly"] + 6, "ting", "the tiniest rise: a tiny ting", lambda r: ting(r, 3136, 0.3, 0.35), -20, 0.3)
-    # 4-5 cards
-    ev(S(4)[0] + 2, "pop", "the card pops up", pop, -17, 0.1, 0.0, "card_pop")
-    ev(W["warmer"] - 3, "swell", "warmer at the bottom", lambda r: swell(r, 1.0, 500, 900), -18, 0.3)
-    ev(W["drop"] - 3, "stretch", "the cliff stretches up", lambda r: swell(r, 1.4, 300, 1300), -16, 0.3)
-    ev(W["whole"] - 2, "ding", "one whole degree: ding", lambda r: ting(r, 1760, 0.7, 0.7), -13, 0.3)
-    ev(S(5)[0] + 2, "pop", "the Niagara card", pop, -17, 0.1, 0.0, "card_pop")
-    ev(W["fifth"] - 2, "ting", "a fifth of a degree: a small ting", lambda r: ting(r, 2349, 0.35, 0.45), -18, 0.3)
-    # 6 wedding
-    ev(W["marries"] - 6, "bell", "the church bell", lambda r: bell(r, 392), -14, 0.4)
-    ev(W["amelia"] + 4, "bell", "the church bell again", lambda r: bell(r, 330), -17, 0.4)
-    ev(W["marries"] - 2, "cheer", "the guests cheer", lambda r: G.hurrah(r, 190, 1.1), -21, 0.25)
-    # 7 alps
-    ev(W["snowy"] - 3, "swell", "snowy peaks: a high shimmer", lambda r: B._shimmer(r), -17, 0.4)
-    ev(W["air"] - 2, "sigh", "a deep breath of mountain air", lambda r: G.whoosh(1.0, r, 0.45, 300, 1200, 0.9, 0.35, 0.6), -20, 0.2, 0.45)
-    ev(W["waterfalls2"] - 2, "ting", "the thermometer is out again", lambda r: ting(r, 2637, 0.5, 0.7), -15, 0.3)
-    ev(W["lots2"] - 2, "chime", "lots and lots", chime, -15, 0.35)
-    # 8 road
-    for k in range(3):
-        ev(S(8)[0] + 4 + k * 9, "step", "Thomson walks up", lambda r: G.stroll_step(r, 0.5), -22, 0.1, 0.0, "steps")
-    ev(W["another"] - 3, "pop", "another scientist: pop", pop, -16, 0.2)
-    ev(W["explains"] - 2, "babble", "Joule explains", lambda r: G.babble(0.9, r, 125, 1.0, 4.5, 0.9), -23, 0.2)
-    ev(W["measuring"] - 2, "whoa", "Thomson: whoa", lambda r: G.oof(r, "oh"), -19, 0.2)
-    ev(W["falls3"] - 2, "ting", "he waves the thermometer at the falls", lambda r: ting(r, 2349, 0.4, 0.6), -17, 0.3)
+    ev(10, "pour", "the water man pours", lambda r: st(pour(r, 1.4)), -20, 0.15)
+    ev(W["smartest"] - 2, "chime", "the halo appears: chime", chime, -14, 0.35)
+    ev(W["priest"] - 2, "slide", "mistaken for a priest: a deflating whistle", lambda r: slide_down(r, 0.6, 800, 400) * 0.5, -18, 0.2)
+    # 2-3 establishing, the haul
+    ev(W["rides"] - 3, "creak", "the sledge creaks under the statue", lambda r: st(G.creak(1.2, r, 55, 80, scale=1.4)), -18, 0.15)
+    ev(W["hauling"] - 3, "heave", "the crew heaves", lambda r: heave(r, 5), -19, 0.2)
+    # 4 plough
+    ev(W["drag"] - 2, "scrape", "the runners grind into dry sand", lambda r: st(scrape(r, 1.6, 1.1)), -15, 0.1)
+    ev(W["heaps"] - 3, "pile", "sand piles up at the tips", lambda r: st(crackle(r, 1.0, 70, 2500)), -19, 0.1)
+    ev(W["shovel"] - 3, "shovel", "the shovel inset", shovel, -15, 0.15)
+    ev(W["pull"] - 3, "heave", "they pull harder", lambda r: heave(r, 6, 0.14), -16, 0.2)
+    ev(W["heap"] - 3, "pile", "the heap grows", lambda r: st(scrape(r, 0.9, 0.7)), -17, 0.1)
+    # 5 the water man
+    ev(W["stands"] - 2, "pop", "he steps up", pop, -18, 0.2)
+    ev(W["pouring"] - 6, "pour", "the jug pours", lambda r: st(pour(r, 2.2)), -14, 0.2)
+    ev(W["water"] - 2, "splash", "water hits the sand", lambda r: st(splash(r, 0.6, 2500)), -17, 0.2)
+    # 6 tomb
+    ev(W["experts"] - 2, "babble", "the experts murmur", lambda r: G.babble(1.0, r, 115, 1.0, 4.0, 0.8), -23, 0.25)
+    ev(W["blessing"] - 3, "chime", "ritual blessing: a solemn chime", lambda r: chime(r, (784.0, 988.0, 1175.0), 0.12), -17, 0.4)
+    # 7-8 lab
+    ev(W["built"] - 2, "click", "the tiny sledges are set down", lambda r: G.clink(r, 1400, 0.08, 0.6), -18, 0.1)
+    ev(W["dragged"] - 3, "string", "the string pulls the mini sledge", lambda r: st(scrape(r, 1.2, 1.4)) * 0.6, -18, 0.1)
+    ev(W["ploughs"] - 3, "pile", "dry sand ploughs up", lambda r: st(crackle(r, 1.0, 80, 3000)), -18, 0.1)
+    ev(W["sticks"] - 2, "thud", "it sticks", thunk, -15, 0.15)
+    ev(W["damp"] - 3, "drip", "the damp tray", lambda r: drip(r, 900), -18, 0.2)
+    ev(W["glides"] - 2, "zip", "it glides", zip_up, -16, 0.2)
     # 9 luckily
+    ev(S(9)[0] + 2, "pop", "the half card pops up", pop, -17, 0.1, 0.0, "card_pop")
     ev(W["luckily"] - 2, "ding", "luckily: ding", lambda r: ting(r, 1760, 0.7, 0.7), -14, 0.3)
-    ev(W["plenty"] - 3, "ha", "they laugh", lambda r: G.hurrah(r, 140, 1.0), -22, 0.25)
+    ev(W["half"] - 2, "shrink", "the force halves", lambda r: slide_down(r, 0.5, 900, 600) * 0.4, -18, 0.2)
     # 10 unluckily (deadpan)
-    ev(W["unluckily"] - 2, "slide", "unluckily: a sinking whistle", lambda r: slide_down(r, 0.7, 700, 300) * 0.5, -17, 0.2)
-    for k in range(4):
-        ev(W["no"] + k * 7, "drip", "drips off the thermometer", lambda r, k=k: drip(r, 900 - 80 * k), -19, 0.3, 0.0, "drips")
-    ev(W["record"] - 2, "towel", "Amelia holds out a towel: a soft flap", lambda r: G.whoosh(0.4, r, 0.12, 600, 3000, 0.8, 0.15, 0.6), -20, 0.1, 0.12)
-    # 11-13 cards
-    for i in (11, 12, 13):
-        ev(S(i)[0] + 2, "pop", "a card pops up", pop, -17, 0.1, 0.0, "card_pop")
-    ev(W["falling"] - 2, "fall", "drops falling faster", lambda r: slide_down(r, 1.0, 1400, 400) * 0.5, -18, 0.2)
-    ev(W["crashes"] - 2, "splash", "the crash", lambda r: st(splash(r, 0.9)), -12, 0.25)
-    ev(W["scrambled"] - 3, "jiggle", "scrambled into jiggles", lambda r: st(crackle(r, 1.4, 50, 2500)), -19, 0.15)
-    ev(W["exactly"] - 3, "warm", "jiggles are heat: a warm swell", lambda r: swell(r, 1.3, 300, 800), -16, 0.3)
-    ev(W["bending"] - 2, "bend", "bending the paperclip", lambda r: st(G.creak(1.6, r, 70, 110, scale=1.5)), -19, 0.15)
-    ev(W["warm"] - 3, "sizzle", "it gets warm", lambda r: st(crackle(r, 0.9, 90, 4000)), -18, 0.2)
-    # 14 lamp
-    ev(W["careful"] - 3, "ratchet", "the paddles turn again", lambda r: ratchet(r, 3.2, 10), -20, 0.15)
-    ev(W["energy"] - 3, "spark", "energy: sparks", lambda r: st(crackle(r, 0.6, 80)), -17, 0.2)
-    ev(W["prove"] - 2, "pop", "prove", pop, -18, 0.2)
-    ev(W["changes"] - 3, "swell", "it changes form", lambda r: swell(r, 1.0, 400, 1100), -16, 0.35)
-    # 15 medal
-    ev(S(15)[0] + 2, "pop", "the medal card", pop, -17, 0.1, 0.0, "card_pop")
-    ev(W["joule3"] - 2, "chime", "the joule: chime", chime, -13, 0.4)
+    ev(W["unluckily"] - 2, "squelch", "unluckily: a soggy squelch", squelch, -16, 0.15)
+    ev(W["worse"] - 3, "sink", "the sledge sinks into mud", lambda r: squelch(r, 0.7), -17, 0.15)
+    # 11 tricky
+    ev(W["trickiest"] - 3, "pour", "a careful dribble", lambda r: st(trickle(r, 1.2)), -19, 0.15)
+    ev(W["job"] - 2, "gulp", "nervous gulp", lambda r: drip(r, 500), -19, 0.15)
+    # 12-13 bridges and sandcastles
+    ev(S(12)[0] + 2, "pop", "the bridge card", pop, -17, 0.1, 0.0, "card_pop")
+    ev(W["bridges"] - 2, "swell", "water bridges form", lambda r: swell(r, 1.2, 400, 1000), -17, 0.3)
+    ev(W["cling"] - 2, "squelch", "grains cling", lambda r: squelch(r, 0.35), -19, 0.15)
+    ev(W["pours"] - 2, "crumble", "the dry castle pours away", lambda r: st(crackle(r, 1.4, 90, 2500)), -16, 0.15)
+    ev(W["holds"] - 2, "ting", "the damp castle holds", lambda r: ting(r, 2349, 0.4, 0.6), -17, 0.3)
+    ev(W["slumps"] - 3, "slump", "the soaked castle slumps", lambda r: squelch(r, 0.8), -15, 0.15)
+    # 14-15 slide, half the crew
+    ev(W["slides"] - 3, "glide", "the sledge slides over damp sand", lambda r: G.whoosh(1.2, r, 0.5, 300, 1800, 0.9, 0.3, 0.3), -17, 0.15, 0.5)
+    ev(W["half2"] - 2, "sit", "half the crew sit down", lambda r: st(G.clink(r, 160, 0.3, 0.3)) * 1.2, -15, 0.2)
+    ev(W["half2"] + 4, "sigh", "relieved sighs", lambda r: G.whoosh(0.9, r, 0.4, 300, 1200, 0.9, 0.3, 0.6), -20, 0.2, 0.4)
     # 16 finale
-    ev(W["label"] - 3, "pop", "the food label pops up", pop, -14, 0.2)
-    ev(W["kilojoules"] - 2, "ting", "kilojoules", lambda r: ting(r, 2093, 0.4, 0.6), -17, 0.3)
-    ev(W["thermometer2"] - 2, "ting", "the thermometer raised", lambda r: ting(r, 2637, 0.5, 0.7), -15, 0.3)
-    ev(W["honeymoon2"] - 2, "sparkle", "honeymoon: sparkle", lambda r: chime(r, (1568.0, 1976.0, 2349.0, 3136.0), 0.07), -13, 0.4)
+    ev(W["jug"] - 3, "pour", "the jug again", lambda r: st(pour(r, 1.6)), -18, 0.2)
+    ev(W["work"] - 2, "chime", "doing the work: chime", chime, -15, 0.35)
+    ev(W["nobody"] - 3, "whoosh", "the crane up", lambda r: G.whoosh(1.4, r, 0.6, 300, 1500, 0.9, 0.4, 0.3), -19, 0.15, 0.6)
+    ev(W["years"] - 2, "sparkle", "four thousand years: sparkle", lambda r: chime(r, (1568.0, 1976.0, 2349.0, 3136.0), 0.07), -14, 0.4)
     return C
 
 
@@ -397,7 +409,7 @@ def render(v_ref, on_event=None):
         if c.send > 0:
             G._place_mono(send, c.send * x.mean(0), t0)
     # open air and small rooms: short early echoes
-    field = make_ir(1.0, 1847, pre=0.015, hf=1.4, early=[(0.07, 0.4, -0.5), (0.16, 0.3, 0.6), (0.29, 0.18, -0.2)])
+    field = make_ir(1.0, 1900, pre=0.015, hf=1.4, early=[(0.07, 0.4, -0.5), (0.16, 0.3, 0.6), (0.29, 0.18, -0.2)])
     out += 0.4 * convolve_st(send, field)
     out = hp(out, 25, 2)
     end = ns(T.DUR - 0.12)

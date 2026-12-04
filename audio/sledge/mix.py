@@ -1,4 +1,4 @@
-# Final mix of "A Thermometer for Two" (honeymoon): the voice (gain only) + original F-major pluck, vibes and flute score
+# Final mix of "The Water Boy Was Right" (sledge): the voice (gain only) + original D phrygian flute, pluck and vibes score
 # (ducked under speech, per-section level automation relative to the voice) + synthesized SFX stem. Master gain to -15
 # LUFS integrated, own 4x-oversampled look-ahead limiter for <= -1 dBTP, exactly T.DUR s / 48 kHz / stereo / 24-bit.
 # Writes mix.wav + stem_voice/music/sfx.wav (at mix gain, pre-limiter), cues.md (every SFX event, music map,
@@ -27,13 +27,13 @@ DUCK_DB = -3.0                   # music dip while the voice speaks (key = words
 
 # music level per section, LU relative to the voice in that section (after ducking); "+3 dB music" standard
 # (user standard: bed -10; the science cards sit softer so the explanations stay clear)
-MUSIC_TARGET = {"hook": -10.5, "shop": -10.5, "cards": -11.5, "alps": -10.0, "unluckily": -10.5, "science": -12.0,
-                "lamp": -11.0, "finale": -10.0}
+MUSIC_TARGET = {"hook": -10.5, "haul": -10.0, "waterman": -10.5, "tomb": -11.5, "lab": -11.5, "unluckily": -10.5,
+                "tricky": -11.0, "science": -12.0, "slide": -10.0, "finale": -10.0}
 DIPS = []
 _s = lambda i: T.shot_t(i)
-REPORT = [("hook (1)", 0.0, _s(1)[1]), ("street (2)", *_s(2)), ("workshop (3)", *_s(3)), ("falls+niagara (4-5)", _s(4)[0], _s(5)[1]),
-          ("wedding (6)", *_s(6)), ("alps (7)", *_s(7)), ("road (8)", *_s(8)), ("luckily (9)", *_s(9)),
-          ("unluckily (10)", *_s(10)), ("cards (11-13)", _s(11)[0], _s(13)[1]), ("lamp+medal (14-15)", _s(14)[0], _s(15)[1]),
+REPORT = [("hook (1)", 0.0, _s(1)[1]), ("haul (2-3)", _s(2)[0], _s(3)[1]), ("plough (4)", *_s(4)), ("water man (5)", *_s(5)),
+          ("tomb (6)", *_s(6)), ("lab (7-8)", _s(7)[0], _s(8)[1]), ("luckily (9)", *_s(9)), ("unluckily (10)", *_s(10)),
+          ("tricky (11)", *_s(11)), ("bridges+castles (12-13)", _s(12)[0], _s(13)[1]), ("slide+half (14-15)", _s(14)[0], _s(15)[1]),
           ("finale (16)", *_s(16))]
 
 
@@ -316,7 +316,7 @@ def write_cues(C, b, st_, rows, eb, v_ref, G):
         f = lambda x: "-" if x <= -98 else f"{x:.1f}"
         w(f"| {r[0]} | {r[1]:.2f}-{r[2]:.2f} | {f(r[3])} | {f(r[4])} | {f(r[5])} | {f(r[6])} | {r[7]:.1f} | {r[9]:.1f} | {r[8]:.1f} |")
     w("")
-    w("## Music map (original honeymoon tune, F major, 104 bpm)")
+    w("## Music map (original desert tune, D phrygian dominant, 100 bpm)")
     w("Music target per section, LU under the voice (after a -3 dB speech duck keyed from words.json): " +
       ", ".join(f"{k} {v:+.1f}" for k, v in MUSIC_TARGET.items()) + ". Applied section gains (dB): " +
       ", ".join(f"{k} {v:+.1f}" for k, v in st_["sec_gains"].items()) + ".")
