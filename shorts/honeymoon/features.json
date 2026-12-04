@@ -1,0 +1,27 @@
+{
+  "name": "honeymoon",
+  "title": "A Thermometer for Two",
+  "title_words": 4,
+  "hook": "In 1847, a young scientist packed a thermometer for his honeymoon, to take the temperature of waterfalls.",
+  "hook_words": 17,
+  "ending": "So every food label that counts kilojoules is quietly honouring a man who took a thermometer on his honeymoon.",
+  "lines": 18,
+  "script_words": 245,
+  "duration_s": 65.0,
+  "wps": 3.88,
+  "verifier_r1": 5.0,
+  "verifier_r2": 5.9,
+  "hook_seconds": 4.4,
+  "video_id": "TQygnyUDNxA",
+  "uploaded_at": "2026-12-04T09:02:20+00:00",
+  "labels": {
+    "hook_type": "year-opener",
+    "title_style": "pun",
+    "ending_type": "absurd-fact",
+    "year": 1847,
+    "place": "France",
+    "mechanism": "motion into heat",
+    "danger_or_death": false,
+    "animal_character": false
+  }
+}
