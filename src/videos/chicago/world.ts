@@ -1,5 +1,6 @@
-// The whole film as one three.js scene: sky, the sets (sets.ts: the desert with the Nile, mesas, temple and camp, the
-// tomb chamber, the lab), the sledge, the Nile and the lab props posed every frame from the story, clouds and the cast.
+// The whole film as one three.js scene: sky, the sets (sets.ts: Lake Street in 1860 with its mud, the lake, the sewer
+// stretch, the hotel's street, the dining room, the railway), the lifted row and hotel on their jacks posed every frame
+// from the story (lift.ts), chimney smoke, clouds and the cast.
 // update(id, f, camera) poses everything for shot `id` at frame f (pure function of id + f).
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
@@ -11,8 +12,8 @@ import { LIGHTS, LOOK, LightPreset, LightName } from "../../engine/lights";
 import { TONE, CHAR, untone } from "../../engine/shade";
 import { NOINK } from "../../engine/ink";
 import { Pool, Actor, Fx, stage } from "./cast";
-import { FPS, SHOTS, camAt, V3, FOREGROUND, ShotDef, propPose, FOG_SHOT, aurAt, sledgeZ } from "./story";
-import { ShortProps, buildSets, fgProp, hgt } from "./sets";
+import { FPS, SHOTS, camAt, V3, FOREGROUND, ShotDef, propPose, FOG_SHOT, aurAt } from "./story";
+import { ShortProps, buildSets, fgProp, SMOKE } from "./sets";
 
 // ---------------- assets ----------------
 const KENNEY = ["lantern"];
@@ -40,17 +41,31 @@ const haloTex = () => ctex("sunHalo", 256, 256, (g) => {
   }
   g.putImageData(im, 0, 0);
 });
-/** per-shot sun override (lighting.md 9.1 notes: front-light the town wide); story.ts ShotDef sunAz/sunEl win if present */
-// desert day: a lower, raking afternoon sun from the side for long blue shadows and value contrast; the golden finale:
-// the low sun to the side and ahead, rim-lighting the statue and the crew
+/** per-shot sun override (camera-relative: az = degrees from the view direction toward screen right, el = elevation).
+ *  1860 Chicago: an afternoon sun raking in from the side for long shadows and value contrast; the town wide lit from
+ *  behind the lens; the golden finale low and to the side ahead (rim light on the car and Pullman) */
 const SUN_SHOT: Record<number, { az?: number; el?: number }> = {
-  1: { az: 115, el: 34 }, 2: { az: 100, el: 30 }, 3: { az: 70, el: 34 }, 4: { az: 120, el: 32 }, 5: { az: 125, el: 34 },
-  11: { az: 120, el: 34 }, 14: { az: 110, el: 30 }, 15: { az: 95, el: 30 }, 16: { az: 110, el: 13 },
+  1: { az: 118, el: 34 }, 2: { az: 150, el: 30 }, 3: { az: 105, el: 30 }, 4: { az: 125, el: 33 }, 5: { az: 120, el: 34 },
+  6: { az: 128, el: 32 }, 7: { az: 115, el: 33 }, 8: { az: 120, el: 34 }, 9: { az: 135, el: 36 }, 10: { az: 125, el: 34 },
+  13: { az: 112, el: 30 }, 14: { az: 120, el: 30 }, 15: { az: 125, el: 32 }, 16: { az: 118, el: 32 }, 17: { az: 62, el: 9 },
 };
-/** the desert day sky: a pale warm haze on the horizon going up into a clear deep blue (on-screen targets) */
-const DESERT_SKY = { c: ["#f0dcb8", "#cfd8dc", "#9cc0e4", "#6a9edc", "#4a86d6"], e: [0, 3, 9, 18, 40] };
-const DESERT_FOG = "#ead6b0";
-const EGYPT = new Set([1, 2, 3, 4, 5, 11, 14, 15]);
+/** world-fixed sun for the street shots: [x, z] toward the sun, elevation (deg). From the south-south-west, so the
+ *  row's and the hotel's fronts (facing +z) are lit at a rake from screen left, their sides fall into shade, and the
+ *  jack men, lit from the side, throw their contact shadows to the right; golden: low from the west along the car */
+const SUN_WORLD: Record<number, [number, number, number]> = {
+  1: [-0.55, 0.835, 34], 3: [-0.55, 0.835, 32], 4: [-0.55, 0.835, 33], 5: [-0.55, 0.835, 34], 6: [-0.55, 0.835, 33],
+  7: [-0.55, 0.835, 33], 8: [-0.55, 0.835, 34], 9: [-0.55, 0.835, 36], 10: [-0.55, 0.835, 34], 15: [-0.55, 0.835, 33],
+  16: [-0.55, 0.835, 33], 17: [-0.5, 0.866, 10],
+};
+/** this short's light: a warm (not orange) afternoon with deeper cool shade, and a honey (not orange) golden hour */
+const OVR: Partial<Record<LightName, Partial<LightPreset>>> = {
+  day: { lit: [1.62, 1.48, 1.24], shade: [0.27, 0.27, 0.37], charTint: [1.0, 0.95, 0.9], sunCol: "#fff0d8", fog: "#cdd6de" },
+  golden: { lit: [1.45, 1.08, 0.72], shade: [0.3, 0.26, 0.36], charTint: [1.0, 0.88, 0.74], sunCol: "#ffd7a8", fog: "#f0d6b4", sunDisc: "#ffe0b0" },
+};
+const SKY: Partial<Record<LightName, { c: string[]; e: number[] }>> = {
+  day: { c: ["#d6dde4", "#bccfe4", "#94b6de", "#6c9ad6", "#5086cc"], e: [0, 3, 9, 18, 40] },
+  golden: { c: ["#f8dcae", "#efcaa4", "#d6b8b0", "#9eaccc", "#7290c4"], e: [0, 4, 10, 20, 40] },
+};
 const smokeTex = () => ctex("smoke", 256, 256, (g) => {
   const p = new Pen(g);
   for (const [x, y, r, c] of [[90, 150, 60, "#8f8d96"], [150, 120, 70, "#a3a1aa"], [170, 165, 55, "#8f8d96"], [120, 100, 50, "#b4b2ba"]] as const) p.ell(x, y, r, r * 0.85, c, 0);
@@ -83,7 +98,7 @@ export class World {
   private sunDisc: THREE.Sprite; private sunHalo: THREE.Sprite;
   private sunCache = new Map<number, THREE.Vector3>();
   private cloudMaps: Record<LightName, THREE.Texture[]>;
-  private fgs: { o: THREE.Object3D; a: number; b: number; pos: V3; ride: boolean }[] = [];
+  private fgs: { o: THREE.Object3D; a: number; b: number }[] = [];
   private props = new ShortProps();
   private smoke: { m: THREE.Mesh; mat: THREE.MeshLambertMaterial; top: V3; k: number }[] = [];
   private clouds: THREE.Mesh[] = [];
@@ -157,21 +172,21 @@ export class World {
 
     // chimney smoke
     const smokeT = smokeTex();
-    for (const [top, n] of [] as [number[], number][])
+    for (const [top, n] of SMOKE)
       for (let k = 0; k < n; k++) {
         const mat = new THREE.MeshLambertMaterial({ map: smokeT, transparent: true, depthWrite: false });
         const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), mat);
         m.layers.set(NOINK);
-        this.smoke.push({ m, mat, top: top as unknown as V3, k: k / n }); R.add(m);
+        this.smoke.push({ m, mat, top, k: k / n }); R.add(m);
       }
-    // the sledge, the Nile, the lab props
+    // the lifted row and hotel, the lake, the pipes and the fill, the dining-room window
     R.add(this.props.group);
     // the CAM agent's near framing objects: built once, never passed through the sight-line filter, toggled per frame
     for (const fg of FOREGROUND) {
       const o = fgProp(fg.kit, fg.s ?? 1) ?? kitClone(kit, fg.kit, fg.s ?? 1);
       if (!o) continue;
       o.position.set(...fg.pos); o.rotation.y = fg.yaw ?? 0; o.visible = false;
-      this.fgs.push({ o, a: fg.a, b: fg.b, pos: fg.pos, ride: !!fg.ride }); R.add(o);
+      this.fgs.push({ o, a: fg.a, b: fg.b }); R.add(o);
     }
   }
 
@@ -179,6 +194,13 @@ export class World {
   private shotSun(id: number, s: ShotDef, L: LightPreset) {
     let v = this.sunCache.get(id);
     if (v) return v;
+    const sw = SUN_WORLD[id];
+    if (sw) {
+      const el = THREE.MathUtils.degToRad(sw[2]);
+      v = new THREE.Vector3(sw[0] * Math.cos(el), Math.sin(el), sw[1] * Math.cos(el)).normalize();
+      this.sunCache.set(id, v);
+      return v;
+    }
     let fx = 0, fz = 0;
     for (let f = s.a; f < s.b; f += 3) {
       const c = camAt(id, f), x = c.look[0] - c.pos[0], z = c.look[2] - c.pos[2], n = Math.hypot(x, z) || 1;
@@ -197,7 +219,7 @@ export class World {
   private fx(i: number) { while (this.fxs.length <= i) this.fxs.push(new Fx(this.root)); return this.fxs[i]; }
 
   update(id: number, f: number, cam: THREE.PerspectiveCamera, scene: THREE.Scene) {
-    const t = f / FPS, s = SHOTS[id - 1], L = LIGHTS[s.light];
+    const t = f / FPS, s = SHOTS[id - 1], L: LightPreset = { ...LIGHTS[s.light], ...OVR[s.light] };
     // ---- camera ----
     const c = camAt(id, f);
     cam.position.set(...c.pos); cam.up.set(0, 1, 0); cam.lookAt(...c.look); cam.rotateZ(c.roll);
@@ -221,14 +243,14 @@ export class World {
     CHAR.uBodyGrad.value = L.bodyGrad; CHAR.uSideTint.value.set(...L.sideTint);
     // ---- sky, fog (colour = horizon colour, linear fogNear -> fogFar), sun disc + halo, clouds ----
     const su = this.skyMat.uniforms;
-    const egypt = EGYPT.has(id), skyL = egypt && s.light === "day" ? DESERT_SKY : K.sky;
+    const skyL = SKY[s.light] ?? K.sky;
     skyL.c.forEach((h, i) => untone(h, su["c" + i].value));
     const e = skyL.e.map((deg) => THREE.MathUtils.degToRad(deg));
     su.e.value.set(e[1], e[2], e[3], e[4]);
     const night = s.light === "night" || s.light === "lamp";
     su.aur.value = aurAt(id, f); su.at.value = t; su.stars.value = night ? 1 : 0;
     this.sky.position.copy(cam.position);
-    untone(egypt && s.light === "day" ? DESERT_FOG : L.fog, this.fog.color); this.fog.near = FOG_SHOT[id]?.[0] ?? L.fogNear; this.fog.far = FOG_SHOT[id]?.[1] ?? L.fogFar;
+    untone(L.fog, this.fog.color); this.fog.near = FOG_SHOT[id]?.[0] ?? L.fogNear; this.fog.far = FOG_SHOT[id]?.[1] ?? L.fogFar;
     scene.fog = this.fog; scene.background = null;
     const showSun = s.light === "golden";
     this.sunDisc.visible = this.sunHalo.visible = showSun;
@@ -245,16 +267,15 @@ export class World {
       mat.map = this.cloudMaps[s.light][i % 4];
       m.visible = !night && s.light !== "golden"; // the golden crane tilts down: a cloud would sit half cut at the top edge
     }
-    // ---- water colours (on-screen targets, tone-map-inverted): the Nile green-blue by day, gold in the evening ----
+    // ---- water colours (on-screen targets, tone-map-inverted): Lake Michigan grey-green-blue by day, honey in the evening ----
     const W = this.props.WU, golden = s.light === "golden";
-    const wc = golden ? ["#4a7896", "#f0b47a", "#ffe2b0", "#2c5470", "#d49a6a", "#f2c088", "#4a4a30"]
-      : ["#2f8a9a", "#7fb4d0", "#e4f6f4", "#1c5f6a", "#6aa8d8", "#c4e2f4", "#3f7a48"];
+    const wc = golden ? ["#4a6a90", "#e6c09a", "#fde6c0", "#2c4c6a", "#c8a088", "#f0d0a8", "#4a4a30"]
+      : ["#3f8494", "#8ab2c6", "#e8f2f0", "#265e6c", "#76a2c4", "#c8dce8", "#4a6a48"];
     [W.wNearC, W.wFarC, W.wCrest, W.wTrough, W.mNear, W.mFar, W.mTree].forEach((u, i) => untone(wc[i], u.value));
     if (golden) W.wShade.value.set(0.62, 0.5, 0.42); else W.wShade.value.set(...K.water.shade);
     // ---- foreground framing objects: inside their frames AND their own shot (so a crossfade layer never shows them) ----
     for (const g of this.fgs) {
       g.o.visible = f >= g.a && f < g.b && g.a < s.b && g.b > s.a;
-      if (g.ride && g.o.visible) g.o.position.set(g.pos[0], g.pos[1] + 0.2 + hgt(g.pos[0], g.pos[2] + sledgeZ(f)), g.pos[2] + sledgeZ(f));
     }
     // ---- the posed props ----
     this.props.update(id, propPose(id, f), t);
