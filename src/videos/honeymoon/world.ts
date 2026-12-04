@@ -1,5 +1,5 @@
-// The whole film as one three.js scene: sky, the sets (sets.ts: common and pond, street, study, sea, deck, bench),
-// the water posed every frame from the story, clouds and the cast. update(id, f, camera) poses everything for shot
+// The whole film as one three.js scene: sky, the sets (sets.ts: the Alpine valley and its falls, the Manchester street,
+// the workshop), the pool, falls and apparatus posed every frame from the story, clouds and the cast. update(id, f, camera) poses everything for shot
 // `id` at frame f (pure function of id + f).
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
@@ -12,7 +12,8 @@ import { TONE, CHAR, untone } from "../../engine/shade";
 import { NOINK } from "../../engine/ink";
 import { Pool, Actor, Fx, stage } from "./cast";
 import { FPS, SHOTS, camAt, V3, FOREGROUND, ShotDef, propPose, FOG_SHOT, aurAt } from "./story";
-import { ShortProps, buildSets } from "./sets";
+import { ShortProps, buildSets, nightView, dayView } from "./sets";
+import { lam } from "../../engine/build";
 
 // ---------------- assets ----------------
 const KENNEY = ["tree_oak", "tree_default", "tree_detailed", "tree_fat", "tree_cone", "tree-high-round", "tree", "plant_bushLarge", "plant_bushDetailed",
@@ -80,6 +81,7 @@ export class World {
   private props = new ShortProps();
   private smoke: { m: THREE.Mesh; mat: THREE.MeshLambertMaterial; top: V3; k: number }[] = [];
   private clouds: THREE.Mesh[] = [];
+  private mtns: THREE.Object3D | null = null;
   private frustum = new THREE.Frustum();
   private m4 = new THREE.Matrix4(); private v = new THREE.Vector3(); private sph = new THREE.Sphere();
 
@@ -237,17 +239,22 @@ export class World {
       mat.map = this.cloudMaps[s.light][i % 4];
       m.visible = !night;
     }
-    // ---- water colours (on-screen targets, tone-map-inverted): a green-blue pond, a deeper sea, a gold evening ----
-    const W = this.props.WU, golden = s.light === "golden", sea = id === 3 || id === 4;
-    const wc = golden ? ["#47599c", "#b98a9c", "#f2c9a8", "#2c3a76", "#6f6a9e", "#dc9a78", "#3c3150"]
-      : sea ? ["#1b7fa8", "#2a64a8", "#cdeef4", "#10507e", "#9fe0e4", "#bfe0f6", "#2a5a5a"]
-      : ["#2f7f80", "#4f8fae", "#dcf2ee", "#1c5560", "#4f94c4", "#bcdcf2", "#3f7a48"];
+    // ---- water colours (on-screen targets, tone-map-inverted): a clear green-blue Alpine pool, gold in the evening ----
+    const W = this.props.WU, golden = s.light === "golden";
+    const wc = golden ? ["#3f6aa0", "#c79a8c", "#ffd6a8", "#2f4a7a", "#8a8aa8", "#eaa878", "#3c3150"]
+      : ["#2f8f98", "#4f9fbe", "#e4f6f4", "#1c5f6a", "#5fa4d0", "#c4e2f4", "#3f7a48"];
     [W.wNearC, W.wFarC, W.wCrest, W.wTrough, W.mNear, W.mFar, W.mTree].forEach((u, i) => untone(wc[i], u.value));
     W.wShade.value.set(...K.water.shade);
+    this.props.falls.setLook(golden, night);
+    if (!this.mtns) this.mtns = this.root.getObjectByName("mountains") ?? null;
+    if (this.mtns) this.mtns.visible = cam.position.z > -400 && cam.position.x > -500;
+    // the workshop window shows the street by day and the night sky in the lamp shot
+    const view = lam("view1", () => ({})) as THREE.MeshLambertMaterial, want = s.light === "lamp" ? nightView() : dayView();
+    if (view.emissiveMap !== want) { view.emissiveMap = want; view.needsUpdate = true; }
     // ---- foreground framing objects: inside their frames AND their own shot (so a crossfade layer never shows them) ----
     for (const g of this.fgs) g.o.visible = f >= g.a && f < g.b && g.a < s.b && g.b > s.a;
-    // ---- the beach props ----
-    this.props.update(propPose(id, f), t, cam.position);
+    // ---- the posed props ----
+    this.props.update(propPose(id, f), t, cam);
     for (const sm of this.smoke) {
       const u = (t * 0.11 + sm.k) % 1, sz = 3 + u * 9;
       sm.m.position.set(sm.top[0] - u * 18, sm.top[1] + u * 13 + u * u * 4, sm.top[2] + u * 3);
