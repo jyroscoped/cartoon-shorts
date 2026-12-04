@@ -1,0 +1,27 @@
+{
+  "name": "chicago",
+  "title": "The Guests Never Noticed",
+  "title_words": 4,
+  "hook": "Six thousand jacks, six hundred men, and a row of shops rising into the air, with the shops still open.",
+  "hook_words": 20,
+  "ending": "And lifting a hotel without waking anyone turned out to be good practice: he got rich selling trains you sleep in.",
+  "lines": 17,
+  "script_words": 250,
+  "duration_s": 68.5,
+  "wps": 3.76,
+  "verifier_r1": null,
+  "verifier_r2": null,
+  "hook_seconds": 5.3,
+  "video_id": "monY92kaOBE",
+  "uploaded_at": "2026-12-04T14:55:21+00:00",
+  "labels": {
+    "hook_type": "number",
+    "title_style": "statement",
+    "ending_type": "callback-twist",
+    "year": 1860,
+    "place": "USA",
+    "mechanism": "screw jack",
+    "danger_or_death": false,
+    "animal_character": false
+  }
+}
