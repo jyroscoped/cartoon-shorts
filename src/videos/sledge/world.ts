@@ -243,7 +243,7 @@ export class World {
       const m = this.clouds[i], mat = m.material as THREE.MeshBasicMaterial;
       m.lookAt(cam.position.x, m.position.y, cam.position.z);
       mat.map = this.cloudMaps[s.light][i % 4];
-      m.visible = !night;
+      m.visible = !night && s.light !== "golden"; // the golden crane tilts down: a cloud would sit half cut at the top edge
     }
     // ---- water colours (on-screen targets, tone-map-inverted): the Nile green-blue by day, gold in the evening ----
     const W = this.props.WU, golden = s.light === "golden";
