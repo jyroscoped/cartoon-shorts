@@ -45,4 +45,11 @@ Status: approved by the user on 2026-12-03 (two-stops). Ready for BATCH BUILD.
 |---|---|---|---|---|---|---|---|---|
 | franklin | Can Oil Stop a Storm? | 68.0 s | 3.77 | -15.0 LUFS / -1.3 dBFS | 6.7 / 7.8 | clean; 10 planned card pop-ins flagged | https://youtube.com/shorts/KJFAjJ4aZps | short/franklin |
 
-honeymoon and sledge are still `todo`.
+
+## Run log: FULL AUTO, count 3 (2026-12-04)
+| short | title | length | words/s | loudness / true peak | verifier overall r1 / r2 | QA | video (private) | branch |
+|---|---|---|---|---|---|---|---|---|
+| honeymoon | A Thermometer for Two | 65.0 s | 3.88 | -15.0 LUFS / -1.4 dBFS | 5.0 / 5.9 | clean; 6 planned card pop-ins flagged | https://youtube.com/shorts/TQygnyUDNxA | short/honeymoon |
+| sledge | The Water Boy Was Right | 66.5 s | 3.89 | -15.0 LUFS / -1.4 dBFS | 5.3 / 5.7 | clean; 3 planned pops (pose swap, 2 card settles) | https://youtube.com/shorts/HhZsETnszdY | short/sledge |
+
+Batch complete. honeymoon and sledge finished below the verifier's 6 mark after round 2 (open fixes in each RESULT.md).
