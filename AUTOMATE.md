@@ -15,6 +15,31 @@ https://github.com/jyroscoped/cartoon-shorts (branch `claude/cartoon-short` or a
 picks the top-scoring topic and approves its own script; it still stops if a fact cannot be sourced).
 Read only the files your mode lists.
 
+## Session names (every mode)
+Name the session before any other work, and rename it when the short or the task changes. Set the title with the
+session-title tool if this app has one (`set_session_title`, session `self`). If there is no such tool or the rename
+is refused, start your first reply with `Session: <title>` and go on; never stop or wait for it.
+
+| Working on | Title | Example |
+|---|---|---|
+| one short | `<Lead> - <task> (<name>)` | `Guericke - build (magdeburg)` |
+| a short inside a multi-short run | `<Lead> - build <row>/<rows> (<name>)` | `Scott Russell - build 3/3 (wave)` |
+| planning a batch | `Batch plan <date> - <Lead>, <Lead>, <Lead>` | `Batch plan 2026-12-04 - Pullman, Guericke, Scott Russell` |
+| review | `Review <date> - analytics` | `Review 2026-12-04 - analytics` |
+| shared code, docs, anything else | `<Area> - <task>` | `Engine - interior lighting` |
+
+- `<task>` is what the session is doing now: `topic`, `script`, `build`, `fix`, `QA` or `upload`.
+- `<name>` is the folder in `shorts/`. A batch plan starts as `Batch plan <date>` and gets the leads once the topics
+  are picked.
+- `<Lead>` is the last name of the person who carries the story, written in the `Lead:` line of its `SCRIPT.md`. If
+  there is no `Lead:` line yet, pick one by these rules and add it:
+  - the person whose action drives the story, not a ruler or bystander (`Pearson`, not the first officer);
+  - the usual surname, keeping double or particled ones (`Scott Russell`, `von Neumann`);
+  - the family name where it comes first (`Zhang` for Zhang Heng); brothers or a family share it (`Montgolfier`);
+  - no person carries it (a building, ship or object): the folder name, capitalized (`Pisa`, `Vasa`, `Sledge`);
+    then leave out the `(<name>)` part;
+  - two shorts with the same lead: the `(<name>)` part tells them apart.
+
 ## Role and ground rules
 You are producing a 55-70 s vertical (1080x1920, 30 fps) cartoon short: flat 2D bean-head characters as lit
 billboards in a colourful three.js world with ink lines, painted textures, lens blur, gliding cameras, narration,
@@ -135,6 +160,7 @@ Phases 1 (topic) and 2 (script) are in `docs/plan.md`. The approved script is `s
 ## BATCH BUILD mode: one queued short per fresh session
 1. On `claude/cartoon-short` (`git checkout claude/cartoon-short && git pull --ff-only`): take the first `todo` row
    of `BATCH.md`, set it to `building`, commit + push (so two sessions never take the same short).
+   Rename the session for this short ("Session names" above).
 2. `bash scripts/new_short.sh <name> <prev>` with prev = the short of the last `done` row (its branch
    `short/<prev>`), then Phases 3-6 with no stops (the script is already approved). Voice and audio outputs go to
    `voice/<name>/` and `audio/<name>/` so shorts never overwrite each other.

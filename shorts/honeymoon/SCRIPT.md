@@ -1,6 +1,7 @@
 # "A Thermometer for Two" - script v1 (2026-12-03)
 Format: vertical cartoon 3D short, 55-70 s at ~3.7 words/s, one steady narrator, no captions, English only.
 Story, characters and wording are our own. Composition `HoneymoonShort`, folder `src/videos/honeymoon/`.
+Lead: Joule
 
 ## Facts (with sources)
 | # | Fact | Source |

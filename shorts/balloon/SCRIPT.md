@@ -1,6 +1,7 @@
 # "The Sheep Who Flew First" - script v1 (2026-12-01)
 Format: vertical cartoon 3D short, 55-70 s at ~3.7 words/s, one steady narrator, no captions, English only.
 Story, characters and wording are our own. Composition `BalloonShort`, folder `src/videos/balloon/`.
+Lead: Montgolfier
 
 ## Facts (with sources)
 | # | Fact | Source |

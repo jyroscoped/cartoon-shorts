@@ -1,6 +1,7 @@
 # "The Dragon That Felt It First" - script v1 (2026-12-02)
 Format: vertical cartoon 3D short, 55-70 s at ~3.7 words/s, one steady narrator, no captions, English only.
 Story, characters and wording are our own. Composition `DragonsShort`, folder `src/videos/dragons/`.
+Lead: Zhang
 
 ## Facts (with sources)
 | # | Fact | Source |

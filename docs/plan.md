@@ -7,6 +7,7 @@ Part of AUTOMATE.md: read AUTOMATE.md first. Used in two-stops/auto single runs 
   with sources, recommend one. In `auto` mode take the highest average.
 
 ## Phase 2: script (STOP in two-stops mode)
+- Under the `Format:` lines add `Lead: <last name>` (rules in "Session names", AUTOMATE.md), then retitle the session.
 - Web-search real sources; write the facts table with links at the top of `SCRIPT.md`; leave out facts sources disagree on.
 - Beat formula: hook / setting / 3-4 escalation beats / snap / "Luckily ... / Unluckily ..." / "You see," physics
   analogy / consequence / callback twist. Never describe what the viewer already sees. No jokes about real deaths.

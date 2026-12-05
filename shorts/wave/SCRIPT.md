@@ -1,6 +1,7 @@
 # "The Wave That Wouldn't Stop" - script v1 (2026-12-04)
 Format: vertical cartoon 3D short, 55-70 s at ~3.7 words/s, one steady narrator, no captions, English only.
 Story, characters and wording are our own. Composition `WaveShort`, folder `src/videos/wave/`.
+Lead: Scott Russell
 
 ## Facts (with sources)
 | # | Fact | Source |

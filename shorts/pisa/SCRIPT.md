@@ -1,6 +1,7 @@
 # "Saved by a War" - script v1 (2026-12-01)
 Format: vertical cartoon 3D short, 55-70 s at ~3.7 words/s, one steady narrator, no captions, English only.
 Story, characters and wording are our own. Composition `PisaShort`, folder `src/videos/pisa/`.
+Lead: Pisa
 
 ## Facts (with sources)
 | # | Fact | Source |

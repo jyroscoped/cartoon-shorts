@@ -19,6 +19,8 @@ the same line, or with `RESUME ONLY.`, carries on from where the last one stoppe
    authorised: go on). Commit + push the new UPLOAD.json files.
 
 **Main loop**
+Retitle the session each time the loop moves to planning or to another short ("Session names", AUTOMATE.md).
+
 5. Read `BATCH.md`:
    - A `building` row (a run stopped mid-short): resume it. `git checkout short/<name>` (fetch it if it is only on
      origin), read its last commits and `out/<name>/` to see which phase finished last, and continue from the next

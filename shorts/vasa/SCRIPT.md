@@ -1,6 +1,7 @@
 # "The Warship That Stood Up" - script v2 (2026-12-02)
 Format: vertical cartoon 3D short, 55-70 s at ~3.7 words/s, one steady narrator, no captions, English only.
 Story, characters and wording are our own.
+Lead: Vasa
 
 ## Facts (with sources)
 | # | Fact | Source |
