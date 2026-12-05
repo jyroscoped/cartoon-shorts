@@ -41,7 +41,7 @@ Status: approved by score (FULL AUTO, auto mode) on 2026-12-04. Ready for BATCH 
 |---|---|---|---|---|---|
 | 1 | chicago | The Guests Never Noticed | ChicagoShort | short/chicago | done |
 | 2 | magdeburg | Beaten by Nothing | MagdeburgShort | short/magdeburg | done |
-| 3 | wave | The Wave That Wouldn't Stop | WaveShort | short/wave | building |
+| 3 | wave | The Wave That Wouldn't Stop | WaveShort | short/wave | done |
 
 ## Run log: FULL AUTO, count 3 (2026-12-04; honeymoon and sledge from the previous batch, then this plan)
 | short | title | length | words/s | loudness / true peak | verifier overall r1 / r2 | QA | video (private) | branch |
@@ -51,3 +51,10 @@ Status: approved by score (FULL AUTO, auto mode) on 2026-12-04. Ready for BATCH 
 
 ## Run log: FULL AUTO, count 1 (2026-12-04)
 Built magdeburg (row above). wave is still `todo`.
+
+## Run log: FULL AUTO, count 1 (2026-12-05): final summary, every row of this plan is done
+| short | title | length | words/s | loudness / true peak | verifier overall r1 / r2 | QA | video (private) | branch |
+|---|---|---|---|---|---|---|---|---|
+| chicago | The Guests Never Noticed | 68.5 s | 3.76 | -15.0 LUFS / -1.4 dBFS | 5.6 / 5.75 | clean; 2 planned card settles flagged, 11 held frames (1 %) | https://youtube.com/shorts/monY92kaOBE | short/chicago |
+| magdeburg | Beaten by Nothing | 68.9 s | 3.68 | -15.0 LUFS / -1.4 dBFS | 6.75 / - | clean; 6 planned pose swaps and card pops flagged, 0 held frames, 1 glitch fixed | https://youtube.com/shorts/T4_fyW1dBFg | short/magdeburg |
+| wave | The Wave That Wouldn't Stop | 66.7 s | 3.73 | -15.0 LUFS / -1.4 dBFS | 6.25 / - | clean; 7 planned card animations flagged, 0 held frames, 1 glitch fixed | https://youtube.com/shorts/oKffddgf1ZQ | short/wave |

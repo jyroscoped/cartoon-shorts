@@ -1,0 +1,27 @@
+{
+  "name": "wave",
+  "title": "The Wave That Wouldn't Stop",
+  "title_words": 5,
+  "hook": "In 1834, a Scottish engineer chased one single wave on horseback, for a mile or two.",
+  "hook_words": 16,
+  "ending": "Today it carries his canal right over a busy road full of cars.",
+  "lines": 18,
+  "script_words": 244,
+  "duration_s": 66.667,
+  "wps": 3.73,
+  "verifier_r1": 6.25,
+  "verifier_r2": null,
+  "hook_seconds": 4.3,
+  "video_id": "oKffddgf1ZQ",
+  "uploaded_at": "2026-12-05T10:01:08+00:00",
+  "labels": {
+    "hook_type": "year-opener",
+    "title_style": "character",
+    "ending_type": "absurd-fact",
+    "year": 1834,
+    "place": "Scotland",
+    "mechanism": "solitary wave",
+    "danger_or_death": false,
+    "animal_character": false
+  }
+}
