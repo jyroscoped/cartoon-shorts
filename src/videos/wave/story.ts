@@ -190,7 +190,7 @@ const A = (d: V3): V3 => add3(AQ, d);
 // 1: hook: from the far bank, Russell galloping level with one hump of water; the hump close; Russell close; then high
 // behind them as the pair run away down the canal
 const S1a = (f: number) => { const x = waveX(1, f); return dolly([x + 4.5, 2.9, -10.5], [x - 0.8, 1.15, 1.8], pushK(f, 0, 0.0018, 0.004), { fov: 54, roll: -0.04 }); };
-const S1b = (f: number) => { const x = waveX(1, f); return dolly([x + 6.4, 2.7, -8.2], [x - 0.2, 1.15, 1.4], pushK(f, W.wave - 3, 0.003, 0.007), { fov: 44, roll: 0.05 }); };
+const S1b = (f: number) => { const x = waveX(1, f); return dolly([x + 5.8, 2.55, -7.5], [x - 0.3, 0.95, 1.4], pushK(f, W.wave - 3, 0.003, 0.007), { fov: 44, roll: 0.05 }); };
 const S1c = (f: number) => { const x = rider(1, f).x; return dolly([x + 6.4, 2.1, 0.2], [x + 0.2, 2.0, PATH_Z], pushK(f, W.horseback - 3, 0.003, 0.006), { fov: 44, roll: -0.04 }); };
 const S1d = (f: number) => { const x = waveX(1, f); return dolly([x - 12, 6.6, -3.4], [x + 4, 0.2, 1.8], pushK(f, W.formile - 3, 0.0026, 0.005), { fov: 50, roll: 0.03 }); };
 // 2: Russell on the towpath; the canal and Edinburgh from high up; Russell thinking about boats
@@ -227,7 +227,7 @@ const S10a = (f: number) => dolly(IN(STUDY, [0.1, 1.95, 5.9]), IN(STUDY, [-0.2, 
 const S10b = (f: number) => dolly(IN(STUDY, [0.1, 1.8, 3.4]), IN(STUDY, [-0.72, 1.5, -0.9]), pushK(f, W.day - 3, 0.003, 0.006), { fov: 44, roll: -0.04 });
 // 15: a century on: the computer room; close on the spinning reels
 const S15a = (f: number) => dolly(IN(COMP, [0.9, 2.0, 4.3]), IN(COMP, [0, 1.4, -0.8]), pushK(f, 1518, 0.0028, 0.006), { fov: 46, roll: -0.03 });
-const S15b = (f: number) => dolly(IN(COMP, [0.9, 2.0, 3.9]), IN(COMP, [0.08, 1.6, -1.2]), pushK(f, W.computers - 3, 0.003, 0.006), { fov: 44, roll: 0.04 });
+const S15b = (f: number) => dolly(IN(COMP, [0.9, 2.0, 4.3]), IN(COMP, [0.08, 1.4, -1.2]), pushK(f, W.computers - 3, 0.003, 0.006), { fov: 44, roll: 0.04 });
 // 17: 1995: the ribbon on the new aqueduct; its side from the road with the plaque; close on the plaque
 const S17a = (f: number) => dolly(A([2.4, DECK + 2.2, 11.6]), A([0, DECK + 1.25, 4.6]), pushK(f, 1708, 0.0026, 0.006), { fov: 46, roll: 0.03 });
 const S17b = (f: number) => dolly(A([6.5, 2.6, 22]), A([0, 4.6, 5]), pushK(f, W.named - 3, 0.0026, 0.006), { fov: 50, roll: -0.03 });
@@ -280,7 +280,7 @@ export const camAt = (id: number, f: number): Cam => {
 export type Dof = { f: number; dur?: number; cInf: number; focus?: (f: number) => V3 };
 export const DOF: Dof[] = [
   { f: 0, cInf: 6 },
-  { f: W.wave - 3, cInf: 12 },
+  { f: W.wave - 3, cInf: 8 },
   { f: W.horseback - 3, cInf: 12 },
   { f: W.formile - 3, cInf: 3 },
   { f: 148, cInf: 13 },
@@ -299,8 +299,8 @@ export const DOF: Dof[] = [
   { f: 739, cInf: 12 },
   { f: W.follows - 3, cInf: 5 },
   { f: W.eight - 3, cInf: 12 },
-  { f: 847, cInf: 8 },
-  { f: W.shrinks - 9, cInf: 12 },
+  { f: 847, cInf: 4 },
+  { f: W.shrinks - 9, cInf: 6 },
   { f: W.until - 3, cInf: 3 },
   { f: 963, cInf: 12 },
   { f: W.builds - 3, cInf: 15 },

@@ -339,7 +339,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
       const r = rider(1, f), wx = waveX(1, f);
       mounted(out, cam, t, f, r.x, true, f >= W.chased - 2 ? "grin" : "stern");
       wake(out, f, wx, 0);
-      if (f >= W.wave - 3 && f < W.horseback - 3) { spark(out, cam, f, W.wave - 2, [wx + 0.2, WY + 1.05, -0.8], 0.7); spray(out, f, W.wave - 2, 18, [wx + 1.5, WY, -1.2], 1.3); }
+      if (f >= W.wave - 3 && f < W.horseback - 3) { spark(out, cam, f, W.wave - 2, [wx + 0.2, WY + 1.05, -0.8], 0.7); spray(out, f, W.wave - 2, 18, [wx + 0.1, WY + 0.6, -1.2], 1.1); }
       for (let k = 0; k < 5; k++) { const x = 52 + 13 * k, z = zc(x) + 8.4 + (k % 2); man(out, cam, WALKERS[k], [x, D0, z], t, f >= W.wave - 2 ? "shock" : "neutral", { look: -1 }, [W.wave]); }
       break;
     }
@@ -361,6 +361,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
     }
     case "boat": {
       const bx = boatX(3, f), stopped = f >= W.stops - 3;
+      for (const [k, dx] of [[0, 3.6], [3, 4.6], [1, 5.6]] as const) add(out, cam, WALKERS[k], [bx - dx + (stopped ? 0.18 * Math.sin(Math.PI * clamp01((f - W.stops + 3) / 12)) : 0), WY + 1.32, 1.2], { mode: "stand", expr: stopped ? "shock" : "smile_closed", blink: lidAt(t, WALKERS[k].i), look: 1, wave: stopped && k === 3 ? 0.85 : undefined }, { noBlob: true, scale: 0.62 });
       towTeam(out, cam, t, bx, stopped ? "puzzled" : "pull", stopped ? "shock" : "whistle");
       const u = clamp01((f - W.stops + 3) / 12), lurch = stopped ? 0.35 * Math.sin(Math.PI * u) : 0;
       boatman(out, cam, t, bx, stopped ? "shock" : "smile_closed", stopped ? 0.8 : undefined, lurch);
@@ -435,7 +436,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
       const no = f >= W.believe - 2, shake = no ? q(0.14 * Math.sin((f - W.believe) * 0.55), 40) : 0;
       man(out, cam, PROFS[0], IN(STUDY, [-1.2, 0, -1.1]), t, no ? "stern" : f >= W.scientists - 2 ? "stern" : "neutral", { look: 1, headTilt: shake, facing: 1 }, [W.believe]);
       man(out, cam, PROFS[1], IN(STUDY, [-0.25, 0, -1.15]), t, no ? "laugh" : "neutral", { look: 1, headTilt: -shake }, [W.believe]);
-      man(out, cam, RUSSELL, IN(STUDY, [0.72, 0, -0.05]), t, f >= W.him - 2 ? "pained" : no ? "shock" : "smile", { look: -1, wave: f < W.believe - 2 ? q(0.35 + 0.1 * Math.sin(t * 6), 20) : undefined }, [W.believe, W.him]);
+      man(out, cam, RUSSELL, IN(STUDY, [0.6, 0, -0.1]), t, f >= W.him - 2 ? "pained" : no ? "shock" : "smile", { look: -1, wave: f < W.believe - 2 ? q(0.35 + 0.1 * Math.sin(t * 6), 20) : undefined }, [W.believe, W.him]);
       bang(out, f, W.believe - 2, IN(STUDY, [-0.8, 2.5, -0.6]), 0.55, true);
       break;
     }
@@ -462,7 +463,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
     case "computer": {
       const got = f >= W.catchup - 2;
       man(out, cam, BOFFINS[0], IN(COMP, [-0.6, 0, -1.1]), t, got ? "grin" : f >= W.computers - 2 ? "shock" : "nervous", { look: 1, wave: got ? q(0.8 + 0.15 * Math.sin(t * 9), 20) : undefined }, [W.computers, W.catchup]);
-      man(out, cam, BOFFINS[1], IN(COMP, [0.7, 0, -0.7]), t, got ? "laugh" : "neutral", { look: -1 }, [W.catchup]);
+      man(out, cam, BOFFINS[1], IN(COMP, [0.66, 0, -1.05]), t, got ? "laugh" : "neutral", { look: -1 }, [W.catchup]);
       spark(out, cam, f, W.computers - 2, IN(COMP, [0.4, 2.9, -2.0]), 0.5); spark(out, cam, f, W.catchup - 2, IN(COMP, [-0.2, 2.5, -1.2]), 0.55);
       break;
     }

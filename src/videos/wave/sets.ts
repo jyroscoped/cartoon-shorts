@@ -127,7 +127,7 @@ const dirtTex = () => ctex("towDirt", 1024, 1024, (g, r) => {
 });
 const coping = () => lam("canalCope", () => ({ map: stoneHD("copeHD", ["#e6dccd", "#ddd3c3", "#ece4d6", "#d6cbba"], "#aea293"), side: THREE.DoubleSide }));
 const canalWall = () => lam("canalWall", () => ({ map: stoneHD("canalWallHD", ["#b4a694", "#a89a88", "#bfb2a0", "#9c8f7e"], "#7a6e60"), side: THREE.DoubleSide }));
-const grassM = () => lam("meadowV", () => ({ map: grassHD(), color: "#cfdca8", vertexColors: true, side: THREE.DoubleSide }));
+const grassM = () => lam("meadowV", () => ({ map: grassHD(), color: "#d2cc94", vertexColors: true, side: THREE.DoubleSide }));
 
 /** a clump of reeds: thin leaning blades and a few brown bulrush heads */
 const reeds = (b: Batch, x: number, y: number, z: number, s: number, seed: number) => {
@@ -152,7 +152,7 @@ const buildCanal = (root: THREE.Object3D, kit: Kit) => {
   // the towpath on the +z bank
   ribbon(root, X0, X1, 1.5, (x) => zc(x) + HW + 0.4, (x) => zc(x) + 7, D0, lam("towpath", () => ({ map: dirtTex(), side: THREE.DoubleSide })), 4);
   // meadows, mown and darker patches so the repeat never reads
-  const patch = (x: number, z: number) => 0.9 + 0.22 * fbm(x * 0.06, z * 0.06) + 0.05 * (vnoise(x * 0.4, z * 0.4) - 0.5);
+  const patch = (x: number, z: number) => 0.82 + 0.38 * fbm(x * 0.075, z * 0.075) + 0.12 * (vnoise(x * 0.5, z * 0.5) - 0.5);
   ribbon(root, X0, X1, 3, () => -330, (x) => zc(x) - HW - 0.4, D0, grassM(), 7, 60, patch);
   ribbon(root, X0, X1, 3, (x) => zc(x) + 7, () => 330, D0, grassM(), 7, 60, patch);
   const far = lam("meadowFar", () => ({ map: grassHD(), color: "#b8d08a" }));
@@ -162,11 +162,11 @@ const buildCanal = (root: THREE.Object3D, kit: Kit) => {
     const m = new THREE.Mesh(g, far); m.position.set((a + c) / 2, D0 - 0.02, 0); m.receiveShadow = true; root.add(m);
   }
   // flowers and tufts on the banks
-  const fl = ["#f4f1ea", "#f2c230", "#e889a8"];
+  const fl = ["#f4f1ea", "#f2c230", "#e889a8"], tufts = new Batch();
   for (let i = 0; i < 700; i++) {
     const x = -90 + r() * 230, north = r() < 0.55, z = zc(x) + (north ? -HW - 0.5 - r() * 6 : 7.1 + r() * 6);
-    if (i % 3 === 0) { const k = (i / 3) % 3; b.add(new THREE.SphereGeometry(0.055, 6, 5).translate(x, D0 + 0.12, z), lam("flower" + k, () => ({ color: fl[k] }))); }
-    else b.add(new THREE.ConeGeometry(0.09, 0.2 + r() * 0.14, 5).translate(x, D0 + 0.09, z), lam("tuft" + (i % 2), () => ({ color: i % 2 ? "#6f9a3e" : "#86ac4a" })));
+    if (i % 2 === 0) { const k = (i / 2) % 3; b.add(new THREE.SphereGeometry(0.055, 6, 5).translate(x, D0 + 0.12, z), lam("flower" + k, () => ({ color: fl[k] }))); }
+    else for (const d of [-0.09, 0, 0.1]) tufts.add(new THREE.ConeGeometry(0.035, 0.16 + r() * 0.14, 4).rotateZ(-d * 2.4).translate(x + d, D0 + 0.08, z + d * 0.4), lam("tuft" + ((i >> 1) % 2), () => ({ color: (i >> 1) % 2 ? "#8aa845" : "#a8bc55" })));
   }
   // reeds along both edges
   for (let i = 0; i < 70; i++) {
@@ -216,6 +216,7 @@ const buildCanal = (root: THREE.Object3D, kit: Kit) => {
     b.add(hill, hm[i % 3], new THREE.Matrix4().compose(V(x, D0 - 2, z), new THREE.Quaternion(), V(sx, sy, sz))));
   for (let i = 0; i < 90; i++) { const a = r() * TAU, d = 120 + r() * 160, x = Math.cos(a) * d * 1.3, z = Math.sin(a) * d; if (Math.abs(z - zc(Math.min(x, X1))) > 14 && Math.hypot(x - CX, z - CZ) > 70) prop(b, kit, pick(["tree_cone", "tree_default", "tree_oak", "tree_fat"]), x, D0, z, 8 + r() * 5, r() * 6); }
   b.build(root, true);
+  const tg = new THREE.Group(); tufts.build(tg, false); tg.traverse((o) => o.layers.set(NOINK)); root.add(tg);
 };
 
 // ---------------- interiors ----------------
@@ -240,22 +241,23 @@ const shell = (root: THREE.Object3D, b: Batch, o: V3, key: string, paperCol: str
   b.add(boxGeo(V(-X, -0.1, Z0), V(X, 0, Z1)), floor, m);
   b.add(quad(V(-X, H, Z1), V(X, H, Z1), V(X, H, Z0), V(-X, H, Z0)), lam("ceil", () => ({ color: "#efe6d0" })), m);
   const back = (x0: number, x1: number, y0: number, y1: number) => b.add(quad(V(x0, y0, Z0), V(x1, y0, Z0), V(x1, y1, Z0), V(x0, y1, Z0), (x1 - x0) / 2.4, (y1 - y0) / 3), y1 <= 1.0 ? wains : paper, m);
-  back(-X, X, 1.0, H); back(-X, X, 0, 1.0);
+  back(-X, X, 1.0, H + 2.6); back(-X, X, 0, 1.0);
   for (const s of [-1, 1]) {
     const x = s * X;
-    b.add(s < 0 ? quad(V(x, 1.0, Z1), V(x, 1.0, Z0), V(x, H, Z0), V(x, H, Z1), 2.4, 1) : quad(V(x, 1.0, Z0), V(x, 1.0, Z1), V(x, H, Z1), V(x, H, Z0), 2.4, 1), paper, m);
+    b.add(s < 0 ? quad(V(x, 1.0, Z1), V(x, 1.0, Z0), V(x, H + 2.6, Z0), V(x, H + 2.6, Z1), 2.4, 1.8) : quad(V(x, 1.0, Z0), V(x, 1.0, Z1), V(x, H + 2.6, Z1), V(x, H + 2.6, Z0), 2.4, 1.8), paper, m);
     b.add(s < 0 ? quad(V(x, 0, Z1), V(x, 0, Z0), V(x, 1.0, Z0), V(x, 1.0, Z1)) : quad(V(x, 0, Z0), V(x, 0, Z1), V(x, 1.0, Z1), V(x, 1.0, Z0)), wains, m);
     box(b, m, s < 0 ? -X : X - 0.08, 0.96, Z0, s < 0 ? -X + 0.08 : X, 1.04, Z1, trim);
   }
   box(b, m, -X, 0.96, Z0, X, 1.04, Z0 + 0.08, trim);
-  b.add(boxGeo(V(-X, 0, Z0 - 0.3), V(X, H, Z0 - 0.05)), lam("roomOuter", () => ({ color: "#5a4a40" })), m);
+  b.add(boxGeo(V(-X, 0, Z0 - 0.3), V(X, H + 2.6, Z0 - 0.05)), lam("roomOuter", () => ({ color: "#5a4a40" })), m);
   // a lit window on the back wall, right of centre
   const win = new THREE.Mesh(new THREE.PlaneGeometry(1.35, 1.7).translate(1.75, 2.35, Z0 + 0.02), new THREE.MeshLambertMaterial({ color: "#000000", emissive: new THREE.Color(1.1, 1.1, 1.1), emissiveMap: skyView() }));
   win.position.set(...o); root.add(win);
   for (const [x0, x1, y0, y1] of [[1.0, 1.08, 1.44, 3.26], [2.42, 2.5, 1.44, 3.26], [1.0, 2.5, 3.2, 3.3], [0.95, 2.55, 1.4, 1.5], [1.72, 1.78, 1.5, 3.2], [1.07, 2.43, 2.34, 2.39]] as const) box(b, m, x0, y0, Z0, x1, y1, Z0 + 0.1, trim);
   // a hanging lamp and two wall lamps
-  b.add(new THREE.CylinderGeometry(0.015, 0.015, 0.8, 6).translate(-0.9, H - 0.4, -1.2), iron(), m);
-  b.add(new THREE.SphereGeometry(0.2, 16, 12).translate(-0.9, H - 0.95, -1.2), glow("roomLamp", "#ffd9a0", 2.2), m);
+  b.add(new THREE.CylinderGeometry(0.015, 0.015, 0.8, 6).translate(-0.9, H - 0.05, -1.2), iron(), m);
+  b.add(new THREE.SphereGeometry(0.2, 16, 12).translate(-0.9, H - 0.55, -1.2), glow("roomLamp", "#ffd9a0", 2.2), m);
+  glowPlane(root, [o[0] - 0.9, o[1] + H - 0.55, o[2] - 1.1], 1.8, 1.8, false, 0.55);
   for (const lx of [-3.8, 3.8]) b.add(new THREE.SphereGeometry(0.13, 14, 10).translate(lx, 2.35, -1.0), glow("roomLamp", "#ffd9a0", 2.2), m);
   glowPlane(root, [o[0] - 0.9, o[1] + 0.012, o[2] - 1.0], 3.6, 3.2, true, 0.25);
   for (const lx of [-3.9, 3.9]) glowPlane(root, [o[0] + lx, o[1] + 2.35, o[2] - 1.0], 1.7, 1.7, false, 0.5, lx < 0 ? Math.PI / 2 : -Math.PI / 2);
@@ -353,7 +355,7 @@ const buildAqueduct = (root: THREE.Object3D, kit: Kit) => {
   const gg = new THREE.PlaneGeometry(900, 900).rotateX(-Math.PI / 2), uv = gg.attributes.uv;
   for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * 128, uv.getY(i) * 128);
   const ground = new THREE.Mesh(gg, lam("meadowFar", () => ({ map: grassHD(), color: "#b8d08a" }))); ground.position.set(AQ[0], AQ[1] - 0.04, AQ[2]); ground.receiveShadow = true; root.add(ground);
-  box(b, m, -8, -0.05, -150, 8, 0.0, 150, lam("tarmac", () => ({ color: "#55565e" })));
+  box(b, m, -8, -0.05, -150, 8, 0.0, 150, lam("tarmac", () => ({ color: "#7c7c82" })));
   const paint = lam("roadPaint", () => ({ color: "#f4f1ea" }));
   for (let z = -140; z < 140; z += 5) for (const x of [-3.75, 3.75]) box(b, m, x - 0.08, 0.0, z, x + 0.08, 0.012, z + 2.2, paint);
   for (const x of [-7.6, 7.6]) box(b, m, x - 0.07, 0.0, -150, x + 0.07, 0.012, 150, paint);

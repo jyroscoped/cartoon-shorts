@@ -50,20 +50,20 @@ const SUN_WORLD: Record<number, [number, number, number]> = {};
 /** this short's light: a clear soft day with cool shade, and a honey (not orange) evening */
 const OVR: Partial<Record<LightName, Partial<LightPreset>>> = {
   day: { lit: [1.6, 1.49, 1.28], shade: [0.28, 0.29, 0.38], charTint: [1.0, 0.95, 0.91], sunCol: "#fff2da", fog: "#cbd9e4" },
-  golden: { lit: [1.56, 1.1, 0.64], shade: [0.34, 0.29, 0.32], charTint: [1.0, 0.89, 0.76], sunCol: "#ffd7a8", fog: "#f0d6b4", sunDisc: "#ffe0b0" },
+  golden: { lit: [1.56, 1.1, 0.64], shade: [0.34, 0.29, 0.32], charTint: [1.0, 0.89, 0.76], sunCol: "#ffcd8c", fog: "#fbc690", sunDisc: "#ffdc9c" },
 };
 const SKY: Partial<Record<LightName, { c: string[]; e: number[] }>> = {
   day: { c: ["#d6e2ea", "#bbd2ea", "#93b9e2", "#699cda", "#4c87d0"], e: [0, 3, 9, 18, 40] },
-  golden: { c: ["#f8dcae", "#efcaa4", "#d6b8b0", "#9eaccc", "#7290c4"], e: [0, 4, 10, 20, 40] },
+  golden: { c: ["#ffcb74", "#ffb27a", "#ee9c98", "#b194bc", "#7a8cc4"], e: [0, 4, 10, 20, 40] },
 };
 /** the canal's own water colours: a calm green-blue in the day, plum and gold in the evening */
 const CANAL: Partial<Record<LightName, string[]>> = {
   day: ["#2a7f84", "#3a86a0", "#86b4d4", "#9fdcd8", "#17505e", "#ffffff"],
-  golden: ["#37607a", "#6a6e96", "#f0bc8a", "#f0c09a", "#243e5c", "#ffe2b0"],
+  golden: ["#4c667a", "#a87488", "#ffc078", "#ffc884", "#37425c", "#ffe29c"],
 };
 const smokeTex = () => ctex("smoke", 256, 256, (g) => {
   const p = new Pen(g);
-  for (const [x, y, r, c] of [[90, 150, 60, "#8f8d96"], [150, 120, 70, "#a3a1aa"], [170, 165, 55, "#8f8d96"], [120, 100, 50, "#b4b2ba"]] as const) p.ell(x, y, r, r * 0.85, c, 0);
+  for (const [x, y, r, c] of [[90, 150, 60, "#d4d2d8"], [150, 120, 70, "#e4e2e6"], [170, 165, 55, "#d4d2d8"], [120, 100, 50, "#f2f0f2"]] as const) p.ell(x, y, r, r * 0.85, c, 0);
 });
 
 /** every lens position of the film looking at its subject: centre, sides and top of frame (houses there are left out) */
@@ -250,7 +250,7 @@ export class World {
     const showSun = s.light === "golden";
     this.sunDisc.visible = this.sunHalo.visible = showSun;
     if (showSun) this.sunDisc.visible = false; // the low sun stays out of frame: only its glow
-    this.sunHalo.visible = showSun && id !== 8;
+    this.sunHalo.visible = showSun;
     if (showSun) {
       this.sunDisc.position.copy(cam.position).addScaledVector(sunDir, 900);
       this.sunDisc.scale.setScalar(2 * 900 * Math.tan(THREE.MathUtils.degToRad(1.7)));

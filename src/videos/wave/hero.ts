@@ -23,7 +23,7 @@ class Hump {
     this.geo.setAttribute("color", new THREE.BufferAttribute(new Float32Array(this.geo.attributes.position.count * 3), 3));
     this.mesh = new THREE.Mesh(this.geo, lam("humpWater", () => ({ vertexColors: true, side: THREE.DoubleSide })));
     this.mesh.receiveShadow = true; this.mesh.frustumCulled = false; this.group.add(this.mesh);
-    for (const col of ["#eefcff", "#c4eef2", "#a6e0e8"]) {
+    for (const col of ["#eefcff", "#c4eef2", "#a6e0e8", "#e4f8f8"]) {
       const m = new THREE.Mesh(new THREE.PlaneGeometry(1, width * 0.94, 1, 24).rotateX(-Math.PI / 2), flat(col));
       m.layers.set(NOINK); m.frustumCulled = false; this.lips.push(m); this.group.add(m);
     }
@@ -32,13 +32,13 @@ class Hump {
     const e = Math.min(1, Math.abs(z) / (this.width / 2));
     return h * (1 / Math.cosh(x / (0.62 * len)) ** 2) * (1 - 0.3 * e ** 6) * (1 + 0.035 * Math.sin((z * 6.2) / Math.max(0.1, len)));
   }
-  set(h: number, len: number) {
+  set(h: number, len: number, warm = false) {
     this.group.visible = h > 0.004;
-    const key = `${h.toFixed(4)}|${len}`;
+    const key = `${h.toFixed(4)}|${len}|${warm}`;
     if (key === this.last || !this.group.visible) return;
     this.last = key;
     const p = this.geo.attributes.position as THREE.BufferAttribute, c = this.geo.attributes.color as THREE.BufferAttribute;
-    const deep = new THREE.Color("#1c5560"), mid = new THREE.Color("#2b7a82"), top = new THREE.Color("#a4d4d6"), tmp = new THREE.Color();
+    const deep = new THREE.Color(warm ? "#3a5260" : "#1c5560"), mid = new THREE.Color(warm ? "#8a7078" : "#2b7a82"), top = new THREE.Color(warm ? "#ffce8a" : "#bce8e4"), tmp = new THREE.Color();
     const L = len * 5;
     for (let j = 0; j <= this.nz; j++) for (let i = 0; i <= this.nx; i++) {
       const k = j * (this.nx + 1) + i, x = (i / this.nx - 0.5) * L, z = (j / this.nz - 0.5) * this.width, y = this.yAt(x, z, h, len), u = y / h;
@@ -48,9 +48,9 @@ class Hump {
       c.setXYZ(k, tmp.r, tmp.g, tmp.b);
     }
     p.needsUpdate = true; c.needsUpdate = true; this.geo.computeVertexNormals();
-    [0.04, -1.15, -1.75].forEach((dx, n) => {
+    [0.04, -1.15, -1.75, 1.42].forEach((dx, n) => {
       const q = this.lips[n].geometry.attributes.position as THREE.BufferAttribute;
-      const w = [0.11, 0.055, 0.045][n] * Math.min(1, len / 2) * Math.min(1, h * 2.5);
+      const w = [0.14, 0.055, 0.045, 0.09][n] * Math.min(1, len / 2) * Math.min(1, h * 2.5);
       for (let i = 0; i < q.count; i++) {
         const side = i % 2 ? 1 : -1, z = q.getZ(i), x = dx * len * 0.5 + 0.06 * Math.sin(z * 2.3 + n * 2) + side * w * 0.5;
         q.setXYZ(i, x, this.yAt(x, z, h, len) + 0.012, z);
@@ -132,7 +132,7 @@ export class Hero {
   update(id: number, p: PropPose) {
     const aq = id >= 17, w = p.wave;
     // the wave
-    this.wave.set(w.h, w.len);
+    this.wave.set(w.h, w.len, id === 8 || id === 18);
     if (!(id === 1 || (id >= 4 && id <= 8) || id === 18)) this.wave.group.visible = false;
     this.wave.group.scale.z = aq ? 5.9 / (HW * 2 - 0.06) : 1;
     this.wave.group.position.set(w.x, aq ? AQ[1] + DECK - 0.28 : WY, w.z); this.wave.group.rotation.y = w.yaw;

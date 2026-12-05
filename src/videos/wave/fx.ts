@@ -121,7 +121,9 @@ export const horse = (p: Pen, mood: HorseMood, ph: number, seed: number, rider?:
   const bob = run ? -26 * Math.max(0, s) - 4 : walk ? -6 * Math.abs(s) : 0;
   const leg = (hx: number, hy: number, fx: number, fy: number, col: string, bend: number) => {
     const kx = (hx + fx) / 2 + bend, ky = (hy + fy) / 2 + 4;
-    p.line([[hx, hy + bob], [kx, ky + bob * 0.5], [fx, fy - 6]], col, 36);
+    p.line([[hx, hy + bob], [kx, ky + bob * 0.5]], col, 52);
+    p.line([[kx, ky + bob * 0.5], [fx, fy - 6]], col, 28);
+    p.ell(kx, ky + bob * 0.5, 19, 19, col, 0);
     p.ell(fx, fy - 2, 22, 11, HOOF, 4);
     p.ell(fx - 2, fy - 28, 24, 16, "#f2ead8", 4);
   };
