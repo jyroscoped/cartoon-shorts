@@ -39,12 +39,14 @@ class Hump {
     this.last = key;
     const p = this.geo.attributes.position as THREE.BufferAttribute, c = this.geo.attributes.color as THREE.BufferAttribute;
     const deep = new THREE.Color(warm ? "#3a5260" : "#1c5560"), mid = new THREE.Color(warm ? "#8a7078" : "#2b7a82"), top = new THREE.Color(warm ? "#ffce8a" : "#bce8e4"), tmp = new THREE.Color();
+    const still = new THREE.Color(warm ? "#58708a" : "#226a72");
     const L = len * 5;
     for (let j = 0; j <= this.nz; j++) for (let i = 0; i <= this.nx; i++) {
       const k = j * (this.nx + 1) + i, x = (i / this.nx - 0.5) * L, z = (j / this.nz - 0.5) * this.width, y = this.yAt(x, z, h, len), u = y / h;
       p.setXYZ(k, x, y - 0.012, z);
       if (u < 0.55) tmp.copy(deep).lerp(mid, u / 0.55); else tmp.copy(mid).lerp(top, ((u - 0.55) / 0.45) ** 1.6);
       if (x > 0 && u > 0.15 && u < 0.8) tmp.multiplyScalar(1.08);
+      if (this.width > 3 && h < 0.35) tmp.lerp(still, 1 - h / 0.35); // a hump just forming is still the canal's own colour
       c.setXYZ(k, tmp.r, tmp.g, tmp.b);
     }
     p.needsUpdate = true; c.needsUpdate = true; this.geo.computeVertexNormals();
