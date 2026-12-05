@@ -1,12 +1,10 @@
-// Timeline of "Beaten by Nothing" (Regensburg, 1654: Otto von Guericke, mayor of Magdeburg, pumps the air out of two
-// copper bowls fitted rim to rim, and two teams of horses cannot pull them apart; a little valve lets the air back in
-// and they fall apart): shots timed to the voice words (voice/magdeburg/words.json, frames = s x 30), the props posed
-// per frame (the bowls closing, the pump handle, the chains, the valve, the bowls dropping apart), and the camera
-// grammar of the earlier shorts: smootherstep glides 18-40 f, every hold creeps in, big reframes are cuts, impacts are
-// 7-frame kicks.
+// Timeline of "The Wave That Wouldn't Stop" (1834: John Scott Russell watches a canal boat stop, the water it was
+// pushing rolls on alone as one smooth hump, and he chases it on horseback): shots timed to the voice words
+// (voice/wave/words.json, frames = s x 30), the wave, boat and horse posed per frame, and the camera grammar of the
+// earlier shorts: smootherstep glides 18-40 f, every hold creeps in, big reframes are cuts, impacts are 7-frame kicks.
 import type { LightName } from "../../engine/lights";
 export const FPS = 30;
-export const TOTAL = 2068;
+export const TOTAL = 2000;
 export const D0 = 0.2; // ground level (m)
 export type V3 = [number, number, number];
 
@@ -16,72 +14,68 @@ export const easeOut = (u: number) => 1 - (1 - clamp01(u)) ** 4;
 const T = (f: number) => f / FPS;
 const add3 = (a: V3, b: V3): V3 => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
 
-// ---------------- key word frames (voice/magdeburg/words.json) ----------------
+// ---------------- key word frames (voice/wave/words.json) ----------------
 export const W = {
-  can: 0, teams: 10, horses: 22, lose: 42, tug: 50, war: 60, against: 79, absolutely: 87, nothing: 105,
-  its: 121, y1654: 124, regensburg: 162, germany: 191, most: 221, important: 229, people: 242, empire: 259, watching: 275,
-  mayor: 294, otto: 311, guericke: 328, brought: 351, two: 357, copper: 364, bowls: 374, pump: 397, built: 409, himself: 415,
-  puts: 436, bowls2: 444, together: 454, rim: 473, rim2: 482, pumps: 503, air: 516, out: 520, inside: 529,
-  no: 548, glue: 551, no2: 561, bolts: 567, just: 584, bowls3: 595, touching: 604,
-  then: 621, hooks: 626, team: 636, horses2: 645, each: 661, side: 665,
-  drivers: 682, shout: 693, horses3: 708, pull: 719, crowd: 735, leans: 746,
-  ball: 770, doesnt: 780, open: 788,
-  pull2: 805, harder: 811, still: 823, nothing2: 831, horses4: 854, losing: 869, empty: 886, ball2: 896,
-  luckily: 912, guericke2: 921, knows: 934, trick: 945, opens: 969, little: 978, valve: 984, air2: 1001, hisses: 1007,
-  fall: 1048, apart: 1054,
-  unluckily: 1069, horses5: 1089, everyone: 1114, knows2: 1131, lost: 1143, mayor2: 1154, pump2: 1167,
-  see: 1184, ball3: 1193, isnt: 1203, held: 1208, inside2: 1231, held2: 1258, outside: 1270,
-  air3: 1291, presses: 1294, everything: 1310, usually: 1337, pushes: 1352, same: 1364, inside3: 1374, out2: 1390, never: 1411, feel: 1417,
-  suction: 1437, cup: 1449, window: 1459, squeeze: 1480, air4: 1497, out3: 1503, room: 1533, pins: 1542, flat: 1552,
-  empty2: 1566, bowls4: 1575, whole: 1595, sky: 1601, squeezes: 1612, together2: 1629, horses6: 1652, cant: 1664, beat: 1672, sky2: 1679,
-  guericke3: 1696, kept: 1707, showing: 1713, bowls5: 1730, years: 1744, theyre: 1766, museum: 1784, munich: 1802,
-  right: 1820, now: 1826, air5: 1851, pressing: 1860, every: 1874, fingernail: 1883, patch: 1911, you: 1922, weight: 1939, bag: 1951, sugar: 1961,
-  you2: 1977, dont: 1979, notice: 1985, because: 1997, pushing: 2007, back: 2018,
+  y1834: 2, engineer: 52, chased: 64, one: 75, wave: 92, horseback: 104, formile: 126, two: 142,
+  hes: 156, john: 160, russell: 181, canal: 206, edinburgh: 218, working: 246, how: 260, boats: 273, faster: 282,
+  boat: 301, comes: 308, pulled: 328, horses: 345, then: 365, suddenly: 371, stops: 380,
+  water: 403, pushing: 421, keeps: 432, piles: 465, up: 476, front: 483, rolls: 495, alone: 511,
+  smooth: 532, hump: 542, thirty: 565, feet: 574, foot: 592, high: 599, sliding: 614,
+  normal: 651, spread: 670, fade: 687, thisone: 700, going: 729,
+  so: 745, jumps: 758, horse: 773, follows: 785, eight: 821, miles: 826, hour: 840,
+  break1: 861, spread2: 873, shrinks: 904, until: 925, loses: 933, bends: 951,
+  luckily: 970, hooked: 994, builds: 1016, tank: 1034, home: 1042,
+  unluckily: 1057, scientists: 1087, day: 1107, believe: 1125, him: 1136,
+  see: 1147, shallow: 1158, taller: 1190, travels: 1208, faster2: 1220, shorter: 1235,
+  hump2: 1258, wants: 1274, flat: 1293, pancake: 1316, batter: 1329,
+  tall: 1351, middle: 1360, rushing: 1377, forward: 1388, catch: 1400, edges: 1419,
+  cancel: 1443, so2: 1467, holds: 1481, shape: 1492, rollson: 1505,
+  science: 1525, century: 1547, computers: 1570, catchup: 1594, now: 1621, studied: 1647, sending: 1661, light: 1671, glass: 1688, fibres: 1696,
+  and95: 1716, y1995: 1722, named: 1763, bridge: 1784, man: 1805, raced: 1817, wave2: 1828, horse2: 1843,
+  today: 1862, carries: 1872, over: 1913, busy: 1919, road: 1928, cars: 1943,
 };
 
 // ---------------- places ----------------
-/** the market square of Regensburg: cobbles inside |x| < 40, |z| < 24; gabled houses all round; the stand for the
- *  Empire's great and good on the north side (front edge at z = TRIB_Z, deck at TRIB_H); the ball in the middle */
-export const SQ: V3 = [0, D0, 0];
-export const TRIB_Z = -12.5, TRIB_H = 1.7, TRIB_W = 22;
-/** the copper ball: centre height above the cobbles, radius; the chains run along x to the teams' bars at +-BAR_X */
-export const BALL_Y = 1.25, BALL_R = 0.32, BAR_X = 3.4;
-/** the horses of one team: [distance from the middle along x, z]; the left team is the mirror image */
-export const HORSES: [number, number][] = [[4.6, -0.75], [4.6, 0.75], [7.2, -0.75], [7.2, 0.75], [9.8, -0.75], [9.8, 0.75]];
-/** the table the bowls sit on while he pumps, and the pump beside it */
-export const TABLE: V3 = [0, D0, 0];
-export const PUMP: V3 = [1.25, D0, 0.35];
-/** the museum room (interior set) */
-export const ROOM: V3 = [-900, D0, 300];
+/** the canal runs along +x; water surface WY, half width HW; the towpath is on its +z side (z = zc + 3.5 .. 7) */
+export const HW = 3.5, WY = D0 - 0.28, PATH_Z = 5.1;
+/** the canal bends away toward -z past BEND (where Russell loses the wave) */
+export const BEND = 118;
+export const zc = (x: number) => (x < BEND ? 0 : -((x - BEND) ** 2) / 45);
+/** rooms (interiors) and the 1995 aqueduct */
+export const TANK: V3 = [-900, D0, 300], STUDY: V3 = [-900, D0, 340], COMP: V3 = [-900, D0, 380];
+export const AQ: V3 = [700, D0, 700];
+export const DECK = 5.4; // aqueduct towpath height above the road
 export const CARD_AT: V3 = [0, 150, 1500];
 export const CARD_CAM: V3 = [CARD_AT[0], CARD_AT[1], CARD_AT[2] + 7.6];
 
 // ---------------- shots ----------------
 export type Light = LightName;
-export type Crowd = "hook" | "town" | "stand" | "mayor" | "pumpcu" | "bowls" | "pumping" | "seam" | "hookup" | "driver" | "pull"
-  | "strain" | "harder" | "losing" | "valve" | "apart" | "laugh" | "ballcard" | "aircard" | "cupcard" | "sky" | "shrug"
-  | "show" | "museum" | "finger";
+export type Crowd = "hook" | "intro" | "boat" | "bow" | "hump" | "fade" | "jump" | "bends" | "tank" | "doubt"
+  | "speedcard" | "pancake" | "catch" | "balance" | "computer" | "fibre" | "naming" | "road";
 export type ShotDef = { id: number; a: number; b: number; light: Light; crowd: Crowd; sunAz?: number; sunEl?: number; pool?: number };
 export const SHOTS: ShotDef[] = [
-  { id: 1, a: 0, b: 118, light: "day", crowd: "hook", pool: 0.12 },
-  { id: 2, a: 118, b: 290, light: "day", crowd: "town" },
-  { id: 3, a: 290, b: 432, light: "day", crowd: "mayor", pool: 0.12 },
-  { id: 4, a: 432, b: 618, light: "day", crowd: "bowls", pool: 0.12 },
-  { id: 5, a: 618, b: 762, light: "day", crowd: "hookup", pool: 0.12 },
-  { id: 6, a: 762, b: 910, light: "day", crowd: "strain", pool: 0.12 },
-  { id: 7, a: 910, b: 1066, light: "day", crowd: "valve", pool: 0.12 },
-  { id: 8, a: 1066, b: 1180, light: "day", crowd: "laugh", pool: 0.12 },
-  { id: 9, a: 1180, b: 1288, light: "day", crowd: "ballcard" },
-  { id: 10, a: 1288, b: 1430, light: "day", crowd: "aircard" },
-  { id: 11, a: 1430, b: 1562, light: "day", crowd: "cupcard" },
-  { id: 12, a: 1562, b: 1693, light: "day", crowd: "sky", pool: 0.12 },
-  { id: 13, a: 1693, b: 1763, light: "golden", crowd: "show" },
-  { id: 14, a: 1763, b: 1814, light: "day", crowd: "museum", pool: 0.35 },
-  { id: 15, a: 1814, b: TOTAL, light: "golden", crowd: "finger" },
+  { id: 1, a: 0, b: 152, light: "day", crowd: "hook" },
+  { id: 2, a: 152, b: 297, light: "day", crowd: "intro" },
+  { id: 3, a: 297, b: 397, light: "day", crowd: "boat" },
+  { id: 4, a: 397, b: 526, light: "day", crowd: "bow", pool: 0.12 },
+  { id: 5, a: 526, b: 649, light: "day", crowd: "hump" },
+  { id: 6, a: 649, b: 743, light: "day", crowd: "fade", pool: 0.12 },
+  { id: 7, a: 743, b: 852, light: "day", crowd: "jump" },
+  { id: 8, a: 852, b: 968, light: "golden", crowd: "bends" },
+  { id: 9, a: 968, b: 1055, light: "day", crowd: "tank", pool: 0.35 },
+  { id: 10, a: 1055, b: 1143, light: "day", crowd: "doubt", pool: 0.4 },
+  { id: 11, a: 1143, b: 1256, light: "day", crowd: "speedcard" },
+  { id: 12, a: 1256, b: 1342, light: "day", crowd: "pancake" },
+  { id: 13, a: 1342, b: 1433, light: "day", crowd: "catch" },
+  { id: 14, a: 1433, b: 1523, light: "day", crowd: "balance" },
+  { id: 15, a: 1523, b: 1621, light: "day", crowd: "computer", pool: 0.35 },
+  { id: 16, a: 1621, b: 1714, light: "day", crowd: "fibre" },
+  { id: 17, a: 1714, b: 1857, light: "day", crowd: "naming" },
+  { id: 18, a: 1857, b: TOTAL, light: "golden", crowd: "road" },
 ];
 /** crossfades (frames) at place/time changes; a white 4-frame flash after the hook */
-export const XFADE: Record<number, number> = { 9: 8, 10: 8, 11: 8, 12: 8, 13: 12, 14: 10, 15: 12 };
-export const FLASH_AT = 118;
+export const XFADE: Record<number, number> = { 8: 10, 9: 10, 10: 8, 11: 8, 12: 8, 13: 8, 14: 8, 15: 10, 16: 8, 17: 12, 18: 12 };
+export const FLASH_AT = 152;
 
 export const shotAt = (f: number) => SHOTS.find((s) => f >= s.a && f < s.b) ?? SHOTS[SHOTS.length - 1];
 export const layersAt = (f: number): { id: number; alpha: number }[] => {
@@ -92,36 +86,72 @@ export const layersAt = (f: number): { id: number; alpha: number }[] => {
   return [{ id: shotAt(f).id, alpha: 1 }];
 };
 
-// ---------------- the posed props ----------------
-const run = (f: number, f0: number, dur: number) => smooth((f - f0) / dur);
+// ---------------- the posed wave, boat and horse ----------------
+/** the freed wave's centre: it gathers at the bow (x 1.4), lets go on "rolls" and reaches its speed in half a second */
+const released = (f: number) => { const u = Math.max(0, (f - (W.rolls - 3)) / FPS); return 1.4 + 3.4 * (u < 0.5 ? u * u : u - 0.25); };
+export const waveX = (id: number, f: number): number => {
+  if (id === 1) return 40 + 3.6 * (f / FPS);
+  if (id >= 4 && id <= 6) return released(f);
+  if (id === 7) return released(743) + 3.4 * ((f - 743) / FPS);
+  if (id === 8) return 112 + 4.2 * ((f - 852) / FPS);
+  if (id === 18) return AQ[0] - 8.5 + 3.0 * ((f - 1851) / FPS);
+  return -300;
+};
+export const waveH = (id: number, f: number): number => {
+  if (id === 4) return 0.2 * smooth((f - (W.water - 3)) / 30) + 0.5 * smooth((f - (W.piles - 6)) / 22);
+  if (id === 8) return 0.7 - 0.34 * smooth((f - (W.shrinks - 3)) / 44);
+  if (id === 18) return 0.42;
+  if (id === 6 && f < W.thisone - 3) return 0; // the ordinary ripples have the water to themselves
+  return 0.7;
+};
+/** the canal boat's bow: it comes on at 2.4 m/s and stops dead on "stops" */
+export const boatX = (id: number, f: number): number => {
+  if (id === 18) return AQ[0] + 4;
+  if (f >= W.stops - 3) return 0.25 * easeOut((f - (W.stops - 3)) / 10);
+  return -2.4 * ((W.stops - 3 - f) / FPS);
+};
+/** Russell and his horse on the towpath: x, and 0 = on foot beside it .. 1 = in the saddle; gallop 0..1 */
+export const rider = (id: number, f: number): { x: number; up: number; gallop: number; show: boolean } => {
+  if (id === 1) return { x: waveX(1, f) - 1.6, up: 1, gallop: 1, show: true };
+  if (id === 7) {
+    const go = Math.max(0, (f - (W.horse + 2)) / FPS), d = go < 1 ? 2.6 * go * go : 2.6 + 5.2 * (go - 1);
+    return { x: 31.6 + d, up: smooth((f - (W.jumps - 3)) / 14), gallop: f > W.horse + 2 ? 1 : 0, show: true };
+  }
+  if (id === 8) {
+    const x = Math.min(waveX(8, f) - 2.6, 116.2), stop = f >= W.loses - 4;
+    return { x: stop ? Math.min(116.6, x + 0.4) : x, up: 1, gallop: x < 116.1 && !stop ? 1 : 0, show: true };
+  }
+  return { x: 0, up: 0, gallop: 0, show: false };
+};
+
 export type PropPose = {
   t: number;
-  gap: number;      // the bowls' gap (m): 0 = rim to rim
-  drop: number;     // 0 hanging .. 1 the two halves fallen apart onto the cobbles
-  table: number;    // 1 = on the table (shots 3-4), 0 = hanging between the chains
-  chains: number;   // 0 slack on the cobbles .. 1 taut
-  shake: number;    // the strain wobble amplitude (m)
-  handle: number;   // pump lever angle (rad)
-  valve: number;    // valve tap turned 0..1
+  wave: { x: number; h: number; z: number; len: number; yaw: number };
+  boat: { x: number; show: boolean; bob: number };
+  tow: number;      // tow rope: 0 slack .. 1 taut
+  measure: number;  // the yellow measuring arrow along the hump (30 ft) 0..1
+  measureH: number; // and the one up it (a foot or so) 0..1
+  tank: number;     // the little wave in his home tank: x offset (m)
+  reel: number;     // computer tape reels' angle
+  ribbon: number;   // the naming ribbon: 0 whole .. 1 cut and fallen
+  cars: number;     // road traffic time (s)
 };
-/** pump strokes (shot 4): the lever goes down and up once per 18 f */
-const strokes = (f: number, a: number, b: number) => (f < a || f > b ? 0 : 0.5 - 0.5 * Math.cos(((f - a) / 18) * Math.PI * 2));
 export const propPose = (id: number, f: number): PropPose => {
-  const base: PropPose = { t: f / FPS, gap: 0, drop: 0, table: 0, chains: 1, shake: 0, handle: 0, valve: 0 };
-  switch (id) {
-    case 1: return { ...base, shake: 0.012 };
-    case 2: return { ...base, shake: 0.008 };
-    case 3: return { ...base, table: 1, chains: 0, gap: 0.75 };
-    case 4: return { ...base, table: 1, chains: 0, gap: 0.75 * (1 - run(f, W.together - 4, 30)), handle: 0.55 * strokes(f, W.pumps - 4, W.no - 4) };
-    case 5: return { ...base, chains: f < W.hooks ? 0 : run(f, W.hooks, 40), shake: f > W.pull - 4 ? 0.01 : 0 };
-    case 6: return { ...base, shake: f < W.pull2 - 3 ? 0.012 : 0.02 };
-    case 7: return { ...base, shake: f < W.apart - 8 ? 0.006 : 0, valve: run(f, W.opens - 2, 16),
-      drop: f < W.apart - 8 ? 0 : clamp01((f - (W.apart - 8)) / 9), chains: f < W.apart - 8 ? 1 : 0.4 };
-    case 8: return { ...base, drop: 1, chains: 0.3, valve: 1 };
-    case 12: return { ...base, shake: 0.014 };
-    case 13: return { ...base, table: 1, chains: 0, gap: 0 };
-    default: return base;
-  }
+  const wx = waveX(id, f), onAq = id === 18;
+  const z = onAq ? AQ[2] : zc(wx);
+  const yaw = onAq ? 0 : -Math.atan((zc(wx + 1) - zc(wx - 1)) / 2);
+  return {
+    t: f / FPS,
+    wave: { x: wx, h: waveH(id, f), z, len: onAq ? 1.3 : 2.0, yaw },
+    boat: { x: boatX(id, f), show: id === 3 || id === 4 || id === 5 || id === 18, bob: f > W.stops ? 0.02 : 0.008 },
+    tow: id === 3 && f < W.stops - 3 ? 1 : 0.2,
+    measure: id === 5 && f < W.sliding - 3 ? smooth((f - (W.thirty - 6)) / 12) : 0,
+    measureH: id === 5 && f < W.sliding - 3 ? smooth((f - (W.foot - 6)) / 8) : 0,
+    tank: -0.95 + 1.9 * smooth((f - (W.builds - 14)) / 62),
+    reel: id === 15 ? (f / FPS) * (f > W.computers - 4 ? 7 : 1.2) : 0,
+    ribbon: id === 18 ? 1 : smooth((f - (W.named - 3)) / 12),
+    cars: f / FPS,
+  };
 };
 /** no aurora in this short (world.ts reads it for the sky shader) */
 export const aurAt = (_id: number, _f: number) => 0;
@@ -153,68 +183,82 @@ const pushK = (f: number, f0: number, rate: number, punch = 0, n = 35) => {
 };
 const dolly = (pos: V3, look: V3, k: number, rest: Partial<Cam> = {}): Shot =>
   ({ pos: [look[0] + (pos[0] - look[0]) * k, look[1] + (pos[1] - look[1]) * k, look[2] + (pos[2] - look[2]) * k], look, ...rest });
-const RM = (d: V3): V3 => add3(ROOM, d);
+const IN = (o: V3, d: V3): V3 => add3(o, d);
 const SC = (f0: number) => (f: number) => dolly(CARD_CAM, CARD_AT, pushK(f, f0, 0.0016), { fov: 40 });
-const BY = D0 + BALL_Y;
+const A = (d: V3): V3 => add3(AQ, d);
 
-// 1: hook: both teams straining, low and wide from the front; cut to the ball, close: nothing inside it
-const S1a = (f: number) => dolly([15, 1.6, 4.6], [-1, 1.1, -0.8], pushK(f, 0, 0.0024, 0.005), { fov: 52, roll: -0.03 });
-const S1b = (f: number) => dolly([0.9, BY + 0.25, 2.3], [0, BY, 0], pushK(f, W.nothing - 3, 0.003, 0.007), { fov: 40, roll: 0.04 });
-// 2: high over the square and its roofs, craning down onto the crowd; cut to the stand of the great and good
-const S2a = (f: number) => dolly([30, 34, 42], [-4, 1, -6], pushK(f, 114, 0.0024, 0.005), { fov: 50, roll: 0.02 });
-const S2b = (f: number) => dolly([5.5, 2.6, -3.6], [0.6, D0 + TRIB_H + 1.3, TRIB_Z - 2.2], pushK(f, W.important - 3, 0.003, 0.006), { fov: 46, roll: -0.04 });
-// 3: the mayor at his table with the bowls apart and his pump; cut to the pump, close
-const S3a = (f: number) => dolly([-0.4, 1.75, 5.4], [-0.45, 1.35, 0], pushK(f, 286, 0.0026, 0.006), { fov: 46, roll: 0.03 });
-const S3b = (f: number) => dolly([PUMP[0] + 2.3, 1.55, PUMP[2] + 2.6], [PUMP[0] - 0.15, 1.25, PUMP[2]], pushK(f, W.pump - 3, 0.003, 0.006), { fov: 42, roll: -0.04 });
-// 4: the bowls slide together on the table; cut to him pumping; cut to the seam, close
-const S4a = (f: number) => dolly([0.1, 1.95, 3.5], [-0.3, 1.1, 0], pushK(f, 428, 0.0028, 0.006), { fov: 46, roll: -0.03 });
-const S4b = (f: number) => dolly([2.9, 1.6, 4.0], [0.7, 1.35, 0.2], pushK(f, W.pumps - 3, 0.0026, 0.006), { fov: 46, roll: 0.04 });
-const S4c = (f: number) => dolly([0.55, 1.3, 1.55], [0, 1.05 + 0.32, 0], pushK(f, W.no - 3, 0.0034, 0.007), { fov: 38, roll: -0.04 });
-// 5: the teams hooked on, wide; the driver with his whip; low from behind the left team as they pull, the crowd beyond
-const S5a = (f: number) => dolly([-6, 4.2, 15], [1, 1.2, 0], pushK(f, 614, 0.0022, 0.005), { fov: 52, roll: 0.02 });
-const S5b = (f: number) => dolly([-4.2, 1.85, 5.6], [-6.7, 1.75, 1.9], pushK(f, W.drivers - 3, 0.003, 0.006), { fov: 44, roll: -0.04 });
-const S5c = (f: number) => dolly([-15, 1.8, 11.5], [-4.5, 1.5, -0.3], pushK(f, W.pull - 3, 0.0026, 0.006), { fov: 50, roll: 0.03 });
-// 6: the ball between taut chains, close; wide from the front as they pull harder; a horse looking back, puzzled
-const S6a = (f: number) => dolly([1.4, BY + 0.15, 2.6], [0, BY, 0], pushK(f, 758, 0.003, 0.007), { fov: 40, roll: -0.03 });
-const S6b = (f: number) => dolly([-2.8, 1.0, 14.5], [0.6, 1.9, 0], pushK(f, W.pull2 - 3, 0.0026, 0.006), { fov: 56, roll: 0.04 });
-const S6c = (f: number) => dolly([6.6, 2.2, 4.4], [9.9, 2.2, 0.75], pushK(f, W.horses4 - 3, 0.003, 0.006), { fov: 44, roll: -0.04 });
-// 7: the mayor walks up to the ball; cut to the valve, close, as it opens and the bowls drop
-const S7a = (f: number) => dolly([-2.6, 1.7, 5.0], [-0.2, 1.45, 0], pushK(f, 906, 0.0026, 0.006), { fov: 44, roll: 0.03 });
-const S7b = (f: number) => dolly([1.1, BY + 0.45, 2.1], [0, BY - 0.25, 0], pushK(f, W.opens - 3, 0.003, 0.007), { fov: 42, roll: -0.03 });
-// 8: wide: the horses shamefaced, the crowd laughing; cut to the mayor and his pump
-const S8a = (f: number) => dolly([4.5, 2.6, 16], [-1, 1.6, -2], pushK(f, 1062, 0.0024, 0.005), { fov: 54, roll: -0.02 });
-const S8b = (f: number) => dolly([2.4, 1.7, 4.2], [0.55, 1.5, 0.6], pushK(f, W.mayor2 - 3, 0.003, 0.006), { fov: 44, roll: 0.04 });
-// 12: under the great sky: low looking up past the ball between the teams; cut to a horse looking up at the sky
-const S12a = (f: number) => dolly([13, 0.9, 4.8], [-1, BY + 1.6 - 0.9 * glide((f - 1562) / 60), -0.6], pushK(f, 1558, 0.0024, 0.005), { fov: 58, roll: 0.03 });
-const S12b = (f: number) => dolly([4.6, 1.7, 8.2], [9.4, 2.6, 0.75], pushK(f, W.horses6 - 3, 0.003, 0.006), { fov: 48, roll: -0.04 });
-// 13: golden, years later: the mayor holding his bowls up to another crowd
-const S13a = (f: number) => dolly([1.0, 1.6, 3.6], [-0.15, 1.45, -0.3], pushK(f, 1689, 0.0028, 0.006), { fov: 46, roll: 0.03 });
-// 14: the museum: the bowls and the pump in their case
-const S14a = (f: number) => dolly(RM([2.0, 1.8, 4.2]), RM([-0.4, 1.15, -0.6]), pushK(f, 1759, 0.003, 0.006), { fov: 46, roll: -0.03 });
-// 15: golden: a girl in the empty square holds up a fingertip; cut close as she pushes back with a grin; crane up
-const S15a = (f: number) => dolly([1.6, 1.25, 4.4], [0, 1.25, 0], pushK(f, 1810, 0.0026, 0.006), { fov: 44, roll: -0.03 });
-const S15b = (f: number) => dolly([0.8, 1.05, 2.9], [0, 1.0, 0], pushK(f, W.you2 - 3, 0.003, 0.007), { fov: 40, roll: 0.04 });
+// 1: hook: from the far bank, Russell galloping level with one hump of water; the hump close; Russell close; then high
+// behind them as the pair run away down the canal
+const S1a = (f: number) => { const x = waveX(1, f); return dolly([x + 4.5, 2.9, -10.5], [x - 0.8, 1.15, 1.8], pushK(f, 0, 0.0018, 0.004), { fov: 54, roll: -0.04 }); };
+const S1b = (f: number) => { const x = waveX(1, f); return dolly([x + 6.4, 2.7, -8.2], [x - 0.2, 1.15, 1.4], pushK(f, W.wave - 3, 0.003, 0.007), { fov: 44, roll: 0.05 }); };
+const S1c = (f: number) => { const x = rider(1, f).x; return dolly([x + 6.4, 2.1, 0.2], [x + 0.2, 2.0, PATH_Z], pushK(f, W.horseback - 3, 0.003, 0.006), { fov: 44, roll: -0.04 }); };
+const S1d = (f: number) => { const x = waveX(1, f); return dolly([x - 12, 6.6, -3.4], [x + 4, 0.2, 1.8], pushK(f, W.formile - 3, 0.0026, 0.005), { fov: 50, roll: 0.03 }); };
+// 2: Russell on the towpath; the canal and Edinburgh from high up; Russell thinking about boats
+const S2a = (f: number) => dolly([-28.4, 1.75, 10.4], [-30.1, 1.4, PATH_Z], pushK(f, 148, 0.0028, 0.007), { fov: 44, roll: 0.03 });
+const S2b = (f: number) => dolly([-46, 15, 30], [6, 2.5, -14], pushK(f, W.canal - 3, 0.0024, 0.005), { fov: 52, roll: -0.02 });
+const S2c = (f: number) => dolly([-32.8, 1.9, 10.2], [-29.9, 1.85, PATH_Z], pushK(f, W.working - 3, 0.0028, 0.006), { fov: 46, roll: -0.04 });
+// 3: the boat coming on behind its two horses, down the canal; the horses side on; the boat from the far bank, stopping
+const S3a = (f: number) => dolly([17, 3.3, -2.6], [0.5, 1.0, 2.6], pushK(f, 293, 0.0026, 0.006), { fov: 48, roll: 0.03 });
+const S3b = (f: number) => { const x = boatX(3, f); return dolly([x + 13.5, 1.9, -5.6], [x + 9.6, 1.45, PATH_Z], pushK(f, W.pulled - 3, 0.0028, 0.006), { fov: 48, roll: -0.04 }); };
+const S3c = (f: number) => dolly([4.8, 2.7, -8.8], [-1.8, 0.9, 1.0], pushK(f, W.then - 3, 0.0026, 0.007), { fov: 50, roll: 0.03 });
+// 4: close on the bow as the water runs on; side on as it piles up; from over the boat as it rolls away alone
+const S4a = (f: number) => dolly([7.6, 3.3, -6.6], [0.2, 0.3, 0.9], pushK(f, 393, 0.003, 0.006), { fov: 44, roll: -0.03 });
+const S4b = (f: number) => dolly([2.6, 1.35, -7.4], [1.3, 0.35, 0.6], pushK(f, W.piles - 3, 0.003, 0.007), { fov: 44, roll: 0.04 });
+const S4c = (f: number) => { const x = 1.4 + 0.55 * (waveX(4, f) - 1.4); return dolly([-6.5, 4.4, -5.8], [x + 1.2, 0.1, 0.4], pushK(f, W.rolls - 3, 0.0022, 0.005), { fov: 48, roll: -0.03 }); };
+// 5: the hump measured, seen on the quarter; then from high behind as it slides down the canal
+const S5a = (f: number) => { const x = waveX(5, f); return dolly([x + 8.6, 3.5, -9.2], [x, 0.35, 0], pushK(f, 522, 0.0018, 0.004), { fov: 48, roll: 0.03 }); };
+const S5b = (f: number) => { const x = waveX(5, f); return dolly([x - 10.5, 5.6, -1.6], [x + 4, 0, 0.2], pushK(f, W.sliding - 3, 0.0026, 0.005), { fov: 46, roll: -0.03 }); };
+// 6: ordinary ripples spreading and fading, from above; the hump coming straight on, low
+const S6a = (f: number) => dolly([28.5, 4.6, -6.2], [24, -0.1, 0.2], pushK(f, 645, 0.0028, 0.006), { fov: 46, roll: -0.03 });
+const S6b = (f: number) => { const x = waveX(6, f); return dolly([x + 10.5, 3.0, -5.6], [x - 0.4, 0.4, 0.8], pushK(f, W.thisone - 3, 0.003, 0.007), { fov: 44, roll: 0.04 }); };
+// 7: he swings up onto the horse; the chase from the far bank; close on the pair at speed
+const S7a = (f: number) => dolly([28.6, 1.9, 11.8], [31.4, 1.65, PATH_Z], pushK(f, 739, 0.0026, 0.006), { fov: 46, roll: -0.03 });
+const S7b = (f: number) => { const x = rider(7, f).x; return dolly([x + 5.5, 3.0, -10.4], [x + 0.2, 1.2, 1.9], pushK(f, W.follows - 3, 0.0022, 0.005), { fov: 54, roll: 0.04 }); };
+const S7c = (f: number) => { const x = rider(7, f).x; return dolly([x + 6.8, 1.9, 0.4], [x + 0.3, 2.0, PATH_Z], pushK(f, W.eight - 3, 0.003, 0.006), { fov: 44, roll: -0.04 }); };
+// 8: golden: the hump still whole, side on; lower as it shrinks; from behind Russell as it goes round the bend
+const S8a = (f: number) => { const x = waveX(8, f); return dolly([x + 5.6, 2.8, -7.8], [x - 0.5, 0.65, 0.9], pushK(f, 848, 0.0024, 0.005), { fov: 46, roll: 0.03 }); };
+const S8b = (f: number) => { const x = waveX(8, f); return dolly([x + 8.0, 3.4, -8.4], [x - 1.4, 0.9, 1.9], pushK(f, W.shrinks - 9, 0.003, 0.006), { fov: 42, roll: -0.04 }); };
+const S8c = (f: number) => dolly([106.0, 5.0, 4.4], [123, 0.8, 4.0], pushK(f, W.until - 3, 0.0028, 0.006), { fov: 48, roll: 0.02 });
+// 9: his own wave tank at home; close on the little hump
+const S9a = (f: number) => dolly(IN(TANK, [0.9, 2.1, 3.8]), IN(TANK, [0, 1.25, -0.8]), pushK(f, 963, 0.0028, 0.006), { fov: 46, roll: -0.03 });
+const S9b = (f: number) => dolly(IN(TANK, [1.7, 1.75, 1.5]), IN(TANK, [0.2, 1.05, -0.45]), pushK(f, W.builds - 3, 0.003, 0.006), { fov: 44, roll: 0.04 });
+// 10: the learned gentlemen; close as they shake their heads
+const S10a = (f: number) => dolly(IN(STUDY, [0.1, 1.95, 5.9]), IN(STUDY, [-0.2, 1.3, -0.7]), pushK(f, 1051, 0.0028, 0.006), { fov: 46, roll: 0.03 });
+const S10b = (f: number) => dolly(IN(STUDY, [0.1, 1.8, 3.4]), IN(STUDY, [-0.72, 1.5, -0.9]), pushK(f, W.day - 3, 0.003, 0.006), { fov: 44, roll: -0.04 });
+// 15: a century on: the computer room; close on the spinning reels
+const S15a = (f: number) => dolly(IN(COMP, [0.9, 2.0, 4.3]), IN(COMP, [0, 1.4, -0.8]), pushK(f, 1518, 0.0028, 0.006), { fov: 46, roll: -0.03 });
+const S15b = (f: number) => dolly(IN(COMP, [0.9, 2.0, 3.9]), IN(COMP, [0.08, 1.6, -1.2]), pushK(f, W.computers - 3, 0.003, 0.006), { fov: 44, roll: 0.04 });
+// 17: 1995: the ribbon on the new aqueduct; its side from the road with the plaque; close on the plaque
+const S17a = (f: number) => dolly(A([2.4, DECK + 2.2, 11.6]), A([0, DECK + 1.25, 4.6]), pushK(f, 1708, 0.0026, 0.006), { fov: 46, roll: 0.03 });
+const S17b = (f: number) => dolly(A([6.5, 2.6, 22]), A([0, 4.6, 5]), pushK(f, W.named - 3, 0.0026, 0.006), { fov: 50, roll: -0.03 });
+const S17c = (f: number) => dolly(A([1.1, 4.7, 12.6]), A([0, DECK - 0.65, 6.1]), pushK(f, W.man - 3, 0.003, 0.007), { fov: 36, roll: 0.04 });
+// 18: golden: the canal carried high over the road, from above; then from the road as the cars pass under, craning up
+const S18a = (f: number) => { const x = waveX(18, f) - AQ[0]; return dolly(A([x - 4.6, 10.4, 15.5]), A([x + 1.3, 4.9, 2.4]), pushK(f, 1851, 0.0024, 0.005), { fov: 48, roll: -0.03 }); };
+const S18b = (f: number) => { const u = glide((f - W.busy - 20) / 60); return dolly(A([3.5, 2.0 + 5.5 * u, 25]), A([0, 3.8 + 0.6 * u, 3]), pushK(f, W.over - 3, 0.0026, 0.005), { fov: 52, roll: 0.02 }); };
 
 const CAMS: Record<number, Key[]> = {
-  1: [{ f: 0, s: S1a }, { f: W.nothing - 3, cut: true, s: S1b }],
-  2: [{ f: 114, s: S2a }, { f: W.important - 3, cut: true, s: S2b }],
-  3: [{ f: 286, s: S3a }, { f: W.pump - 3, cut: true, s: S3b }],
-  4: [{ f: 428, s: S4a }, { f: W.pumps - 3, cut: true, s: S4b }, { f: W.no - 3, cut: true, s: S4c }],
-  5: [{ f: 614, s: S5a }, { f: W.drivers - 3, cut: true, s: S5b }, { f: W.pull - 3, cut: true, s: S5c }],
-  6: [{ f: 758, s: S6a }, { f: W.pull2 - 3, cut: true, s: S6b }, { f: W.horses4 - 3, cut: true, s: S6c }],
-  7: [{ f: 906, s: S7a }, { f: W.opens - 3, cut: true, s: S7b }],
-  8: [{ f: 1062, s: S8a }, { f: W.mayor2 - 3, cut: true, s: S8b }],
-  9: [{ f: 1176, s: SC(1176) }],
-  10: [{ f: 1284, s: SC(1284) }],
-  11: [{ f: 1426, s: SC(1426) }],
-  12: [{ f: 1558, s: S12a }, { f: W.horses6 - 3, cut: true, s: S12b }],
-  13: [{ f: 1689, s: S13a }],
-  14: [{ f: 1759, s: S14a }],
-  15: [{ f: 1810, s: S15a }, { f: W.you2 - 3, cut: true, s: S15b }],
+  1: [{ f: 0, s: S1a }, { f: W.wave - 3, cut: true, s: S1b }, { f: W.horseback - 3, cut: true, s: S1c }, { f: W.formile - 3, cut: true, s: S1d }],
+  2: [{ f: 148, s: S2a }, { f: W.canal - 3, cut: true, s: S2b }, { f: W.working - 3, cut: true, s: S2c }],
+  3: [{ f: 293, s: S3a }, { f: W.pulled - 3, cut: true, s: S3b }, { f: W.then - 3, cut: true, s: S3c }],
+  4: [{ f: 393, s: S4a }, { f: W.piles - 3, cut: true, s: S4b }, { f: W.rolls - 3, cut: true, s: S4c }],
+  5: [{ f: 522, s: S5a }, { f: W.sliding - 3, cut: true, s: S5b }],
+  6: [{ f: 645, s: S6a }, { f: W.thisone - 3, cut: true, s: S6b }],
+  7: [{ f: 739, s: S7a }, { f: W.follows - 3, cut: true, s: S7b }, { f: W.eight - 3, cut: true, s: S7c }],
+  8: [{ f: 847, s: S8a }, { f: W.shrinks - 9, cut: true, s: S8b }, { f: W.until - 3, cut: true, s: S8c }],
+  9: [{ f: 963, s: S9a }, { f: W.builds - 3, cut: true, s: S9b }],
+  10: [{ f: 1051, s: S10a }, { f: W.day - 3, cut: true, s: S10b }],
+  11: [{ f: 1139, s: SC(1139) }],
+  12: [{ f: 1252, s: SC(1252) }],
+  13: [{ f: 1338, s: SC(1338) }],
+  14: [{ f: 1429, s: SC(1429) }],
+  15: [{ f: 1518, s: S15a }, { f: W.computers - 3, cut: true, s: S15b }],
+  16: [{ f: 1617, s: SC(1617) }],
+  17: [{ f: 1708, s: S17a }, { f: W.named - 3, cut: true, s: S17b }, { f: W.man - 3, cut: true, s: S17c }],
+  18: [{ f: 1851, s: S18a }, { f: W.over - 3, cut: true, s: S18b }],
 };
 
 // impact kicks: image offset flips sign every frame, decays to 0 in 7 f
-const KICKS: [number, number][] = [[T(W.nothing), 0.3], [T(W.shout), 0.25], [T(W.open), 0.3], [T(W.harder), 0.3], [T(W.apart), 0.4], [T(W.pump2), 0.3], [T(W.sky2), 0.3], [T(W.sugar), 0.3], [T(W.back), 0.35]];
+const KICKS: [number, number][] = [[T(W.wave), 0.3], [T(W.stops), 0.45], [T(W.rolls), 0.25], [T(W.jumps), 0.3], [T(W.loses), 0.25], [T(W.believe), 0.3], [T(W.flat), 0.25], [T(W.cancel), 0.25], [T(W.named), 0.3], [T(W.cars), 0.35]];
 export const kickAt = (t: number) => {
   let a = 0;
   for (const [t0, g] of KICKS) {
@@ -235,32 +279,42 @@ export const camAt = (id: number, f: number): Cam => {
 // ---------------- lens ----------------
 export type Dof = { f: number; dur?: number; cInf: number; focus?: (f: number) => V3 };
 export const DOF: Dof[] = [
-  { f: 0, cInf: 5 },
-  { f: W.nothing - 3, cInf: 16 },     // the ball, close
-  { f: 114, cInf: 0 },                // the square from high up
-  { f: W.important - 3, cInf: 13 },
-  { f: 286, cInf: 12 },
-  { f: W.pump - 3, cInf: 15 },
-  { f: 428, cInf: 14 },
-  { f: W.pumps - 3, cInf: 12 },
-  { f: W.no - 3, cInf: 18 },
-  { f: 614, cInf: 4 },
-  { f: W.drivers - 3, cInf: 13 },
-  { f: W.pull - 3, cInf: 7 },
-  { f: 758, cInf: 16 },
-  { f: W.pull2 - 3, cInf: 5 },
-  { f: W.horses4 - 3, cInf: 13 },
-  { f: 906, cInf: 12 },
-  { f: W.opens - 3, cInf: 16 },
-  { f: 1062, cInf: 4 },
-  { f: W.mayor2 - 3, cInf: 13 },
-  { f: 1176, cInf: 10 },              // cards
-  { f: 1558, cInf: 8 },
-  { f: W.horses6 - 3, cInf: 12 },
-  { f: 1689, cInf: 13 },
-  { f: 1759, cInf: 13 },              // museum
-  { f: 1810, cInf: 13 },
-  { f: W.you2 - 3, cInf: 16 },
+  { f: 0, cInf: 6 },
+  { f: W.wave - 3, cInf: 12 },
+  { f: W.horseback - 3, cInf: 12 },
+  { f: W.formile - 3, cInf: 3 },
+  { f: 148, cInf: 13 },
+  { f: W.canal - 3, cInf: 0 },
+  { f: W.working - 3, cInf: 12 },
+  { f: 293, cInf: 5 },
+  { f: W.pulled - 3, cInf: 10 },
+  { f: W.then - 3, cInf: 5 },
+  { f: 393, cInf: 12 },
+  { f: W.piles - 3, cInf: 11 },
+  { f: W.rolls - 3, cInf: 4 },
+  { f: 522, cInf: 4 },
+  { f: W.sliding - 3, cInf: 3 },
+  { f: 645, cInf: 10 },
+  { f: W.thisone - 3, cInf: 12 },
+  { f: 739, cInf: 12 },
+  { f: W.follows - 3, cInf: 5 },
+  { f: W.eight - 3, cInf: 12 },
+  { f: 847, cInf: 8 },
+  { f: W.shrinks - 9, cInf: 12 },
+  { f: W.until - 3, cInf: 3 },
+  { f: 963, cInf: 12 },
+  { f: W.builds - 3, cInf: 15 },
+  { f: 1051, cInf: 10 },
+  { f: W.day - 3, cInf: 13 },
+  { f: 1139, cInf: 10 },             // cards
+  { f: 1518, cInf: 11 },
+  { f: W.computers - 3, cInf: 14 },
+  { f: 1617, cInf: 10 },             // card
+  { f: 1708, cInf: 11 },
+  { f: W.named - 3, cInf: 3 },
+  { f: W.man - 3, cInf: 12 },
+  { f: 1851, cInf: 0 },
+  { f: W.over - 3, cInf: 4 },
 ];
 export const dofAt = (f: number) => {
   let i = 0; while (i + 1 < DOF.length && f >= DOF[i + 1].f) i++;
@@ -272,16 +326,14 @@ export const dofAt = (f: number) => {
 /** near framing objects (our own procedural props, sets.ts fgProp), visible while a <= f < b within one shot */
 export type Fg = { a: number; b: number; kit: string; pos: V3; s?: number; yaw?: number };
 export const FOREGROUND: Fg[] = [
-  { a: 0, b: W.nothing - 3, kit: "barrels", pos: [5.4, D0, 10.6], s: 1, yaw: 0.5 },
-  { a: 286, b: W.pump - 3, kit: "crates", pos: [-2.7, D0, 3.9], s: 1, yaw: 0.4 },
-  { a: 614, b: W.drivers - 3, kit: "post", pos: [-5.2, D0, 12.2], s: 1 },
-  { a: W.pull - 3, b: 762, kit: "barrels", pos: [-13.6, D0, 3.3], s: 1, yaw: 0.2 },
-  { a: W.pull2 - 3, b: W.horses4 - 3, kit: "post", pos: [-1.7, D0, 12.0], s: 1 },
-  { a: 1062, b: W.mayor2 - 3, kit: "crates", pos: [5.6, D0, 13.2], s: 1.1, yaw: 0.8 },
-  { a: 1810, b: W.you2 - 3, kit: "barrels", pos: [2.6, D0, 2.6], s: 0.9, yaw: 0.3 },
+  { a: 152, b: W.canal - 3, kit: "post", pos: [-27.9, D0, 7.6], s: 0.9 },
+  { a: 293, b: W.pulled - 3, kit: "reeds", pos: [11.8, D0 - 0.2, -4.2], s: 1 },
+  { a: 393, b: W.piles - 3, kit: "reeds", pos: [3.4, D0 - 0.2, -4.1], s: 0.7 },
+  { a: 739, b: W.follows - 3, kit: "barrels", pos: [29.5, D0, 8.3], s: 0.55, yaw: 0.4 },
+  { a: 963, b: W.builds - 3, kit: "crates", pos: [-901.9, D0, 301.4], s: 0.8, yaw: 0.4 },
 ];
 /** per-shot fog (near, far) override: haze layers for depth in the wides */
 export const FOG_SHOT: Record<number, [number, number]> = {
-  1: [26, 240], 2: [60, 420], 3: [20, 200], 4: [20, 200], 5: [24, 220], 6: [24, 220], 7: [20, 200], 8: [24, 240],
-  12: [30, 260], 13: [30, 300], 15: [30, 320],
+  1: [24, 260], 2: [50, 430], 3: [24, 260], 4: [24, 240], 5: [26, 280], 6: [24, 240], 7: [24, 260], 8: [28, 300],
+  17: [40, 380], 18: [45, 400],
 };

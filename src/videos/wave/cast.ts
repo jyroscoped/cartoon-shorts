@@ -1,18 +1,14 @@
 // Our cast as lit flat sprites in the 3D world. Each frame every character asks for a drawing (a key + a draw call);
-// the pool keeps one canvas per distinct drawing. Characters are yaw-only billboards shaded by cardShade() (scene tint,
-// bright floor, side gradient toward the sun, painted crescent in the drawing); standing ones get a soft multiply contact
-// blob. Effects are unlit cards. Cards, effects and blobs live on the NOINK layer so the world ink pass never outlines them.
-// The horses are one lit card each (fx.ts horse, x2.2), mirrored to face the way their team pulls.
+// the pool keeps one canvas per distinct drawing. Characters are yaw-only billboards shaded by cardShade(); standing
+// ones get a soft multiply contact blob. Effects are unlit cards. Cards, effects and blobs live on the NOINK layer.
+// The horses are one lit card each (fx.ts horse, x1.75), mirrored to face the way they travel; Russell rides his.
 import * as THREE from "three";
-import { Pen, bodyFront, bodySide, fxShadow, fxContact, fxBurst, SKINS, Outfit, Expr, FrontOpts, SideOpts, folk1628, tourist } from "../../engine/toon";
-import { sparkle, fxBang, fxWhat, fxPuff, fxShout, fxCrack, fxSweat, fxHiss, fxPressIn, fxSugar, horse, HorseMood, fxBallCard, fxAirCard, fxCupCard } from "./fx";
-import { FPS, D0, SHOTS, V3, clamp01, W, CARD_AT, ROOM, HORSES, PUMP, BALL_Y, BALL_R, TRIB_Z, TRIB_H, propPose } from "./story";
-import { hgt } from "./sets";
+import { Pen, bodyFront, bodySide, fxShadow, fxContact, SKINS, Outfit, Expr, FrontOpts, SideOpts, townsfolk, tourist } from "../../engine/toon";
+import { sparkle, fxBang, fxWhat, fxPuff, fxSpray, fxRipple, fxConfetti, fxThink, horse, HorseMood, Rider, fxSpeedCard, fxPancakeCard, fxCatchCard, fxBalanceCard, fxFibreCard } from "./fx";
+import { FPS, D0, WY, SHOTS, V3, clamp01, W, CARD_AT, TANK, STUDY, COMP, AQ, DECK, PATH_Z, zc, waveX, waveH, boatX, rider } from "./story";
 import { NOINK } from "../../engine/ink";
 import type { LightName } from "../../engine/lights";
 import { cardShade, blobMaterial, CARD_K } from "../../engine/cardshade";
-
-
 
 // ---------------- canvas pool ----------------
 type Entry = { cv: HTMLCanvasElement; tex: THREE.CanvasTexture; w: number; h: number };
@@ -57,7 +53,6 @@ export class Pool {
 // ---------------- sprite meshes ----------------
 const blank = (() => { const c = document.createElement("canvas"); c.width = c.height = 2; return new THREE.CanvasTexture(c); })();
 export const SU = 0.00216; // metres per design unit: 1000 units = 2.16 m
-export const SU_SWING = 2.3 / 1830; // swing canvas: rope of 1830 units = 2.3 m
 const BODY = (() => { const g = new THREE.PlaneGeometry(600 * SU, 1000 * SU); g.translate(0, (975 - 500) * SU, 0); return g; })();
 const CARD = new THREE.PlaneGeometry(1, 1);
 /** world roots that hold actors (to find the scene's sun when world.ts does not pass it) */
@@ -218,7 +213,6 @@ const blob = (out: Stage, x: number, y: number, z: number, sc = 1, k = 1) => {
 // ---------------- staging helpers ----------------
 export type Stage = { places: Place[]; fx: FxPlace[] };
 const F_ = (t: number) => Math.round(t * FPS);
-const after = (t: number, w: number) => F_(t) >= w - 2; // reactions land 0-3 f before the word
 const easeO = (u: number) => 1 - (1 - clamp01(u)) ** 3;
 const add = (out: Stage, cam: CamInfo, who: Who, at: V3, fo: FrontOpts, opts: { scale?: number; roll?: number; side?: { dx: number; dz: number; so: SideOpts }; noBlob?: boolean; near?: number } = {}) => {
   if (cam.pos.distanceTo(tmp.set(at[0], at[1] + 1.1, at[2])) < (opts.near ?? 2.6)) return; // nobody pressed against the lens
@@ -238,27 +232,13 @@ const toCam = (cam: CamInfo, at: V3, d: number): V3 => {
   const v = tmp.set(cam.pos.x - at[0], cam.pos.y - at[1], cam.pos.z - at[2]).normalize();
   return [at[0] + v.x * d, at[1] + v.y * d, at[2] + v.z * d];
 };
-const burst = (out: Stage, f: number, f0: number, dur: number, at: V3, size: number, col = "#fff3b0") => {
-  const u = (f - f0) / dur;
-  if (u < 0 || u >= 1) return;
-  const b = q(u, 30);
-  fxAt(out, `burst${b}|${col}`, 500, 500, (pp) => fxBurst(pp, b, col), at, size);
-};
 const smooth01 = (x: number) => { const u = clamp01(x); return u * u * (3 - 2 * u); };
 
 
 // ---------------- places ----------------
-const R_ = (o: V3) => (d: V3): V3 => [o[0] + d[0], D0 + d[1], o[2] + d[2]];
-const RM_ = R_(ROOM);
-/** ground height under (x, z): the square follows sets.ts hgt; the museum room is flat */
-const gyAt = (x: number, z: number) => (x < -600 ? D0 : D0 + hgt(x, z));
+const IN = (o: V3, d: V3): V3 => [o[0] + d[0], o[1] + d[1], o[2] + d[2]];
 /** a point offset from `at`: `r` metres toward screen right, `up` metres up, `fwd` metres toward the lens */
 const off = (cam: CamInfo, at: V3, r: number, up: number, fwd = 0.12): V3 => toCam(cam, [at[0] + cam.right.x * r, at[1] + up, at[2] + cam.right.z * r], fwd);
-/** a point in front of the lens: d metres ahead, r to the right, u up (screen space) */
-const lensAt = (cam: CamInfo, d: number, r: number, u: number): V3 => {
-  const fw = cam.fwd ?? new THREE.Vector3(0, 0, -1), up = new THREE.Vector3().crossVectors(cam.right, fw).normalize();
-  return [cam.pos.x + fw.x * d + cam.right.x * r + up.x * u, cam.pos.y + fw.y * d + cam.right.y * r + up.y * u, cam.pos.z + fw.z * d + cam.right.z * r + up.z * u];
-};
 const bang = (out: Stage, f: number, f0: number, at: V3, size = 0.55, what = false) => {
   if (f < f0 || f > f0 + 34) return;
   const pop = q(easeO((f - f0) / 8), 20);
@@ -269,6 +249,24 @@ const card = (out: Stage, key: string, draw: (p: Pen) => void, f: number, f0: nu
   const pop = q(easeO((f - f0) / 10), 20);
   fxAt(out, `${key}|${pop}`, 900, 1400, draw, CARD_AT, 2.3 * pop + 0.01, 3.58 * pop + 0.01);
 };
+const spray = (out: Stage, f: number, f0: number, dur: number, at: V3, size: number) => {
+  const u = (f - f0) / dur;
+  if (u < 0 || u >= 1) return;
+  const uu = q(u, 16);
+  fxAt(out, `spray${uu}`, 400, 400, (p) => fxSpray(p, uu), [at[0], at[1] + size * 0.45, at[2]], size * 1.4);
+};
+const ripple = (out: Stage, f: number, f0: number, dur: number, at: V3, size: number) => {
+  const u = (f - f0) / dur;
+  if (u < 0 || u >= 1) return;
+  const uu = q(u, 40);
+  fxAt(out, `ripple${uu}`, 600, 600, (p) => fxRipple(p, uu), at, size, size, { flat: true, soft: true });
+};
+const spark = (out: Stage, cam: CamInfo, f: number, f0: number, at: V3, size = 0.4) => {
+  const u = (f - f0) / 14;
+  if (u < 0 || u >= 1) return;
+  const pop = q(Math.sin(Math.PI * u), 12);
+  fxAt(out, `spk${pop}`, 200, 200, (p) => sparkle(p, 100, 100, 70 * pop + 2, "#fff3b0"), toCam(cam, at, 0.2), size);
+};
 /** someone standing (front view), with blinks across expression swaps */
 const man = (out: Stage, cam: CamInfo, w: Who, at: V3, t: number, expr: Expr, more: Partial<FrontOpts> = {}, swaps: number[] = [], near = 2.2) =>
   add(out, cam, w, at, { mode: "stand", expr, blink: lidAt(t, w.i, swaps.map((s) => s / FPS)), look: 0, ...more }, { near });
@@ -278,297 +276,222 @@ const walker = (out: Stage, cam: CamInfo, w: Who, at: V3, dx: number, dz: number
   add(out, cam, w, at, { mode: "stroll", phase, expr, blink, look: dx * cam.right.x + dz * cam.right.z > 0 ? 1 : -1 },
     { side: { dx, dz, so: { mode: "march", phase, stride, expr, blink } } });
 };
-/** a figure in side view facing along (dx, dz) whatever the angle (to someone, a bar, a shovel) */
-const profile = (out: Stage, cam: CamInfo, w: Who, at: V3, dx: number, dz: number, so: SideOpts, tool?: (p: Pen) => void) => {
-  if (cam.pos.distanceTo(tmp.set(at[0], at[1] + 1.1, at[2])) < 1.8) return null;
-  const pl = person(cam, w, at[0], at[1], at[2], { side: true, mirror: dx * cam.right.x + dz * cam.right.z < 0 }, {}, so);
-  if (tool) { const d0 = pl.draw; pl.key += "|tool"; pl.draw = (p) => { d0(p); tool(p); }; }
-  out.places.push(pl);
-  blob(out, at[0], at[1], at[2]);
-  return pl;
-};
 
-// ---------------- the cast of 1654 (our own caricatures, not likenesses) ----------------
+// ---------------- the cast (our own caricatures, not likenesses) ----------------
 const who = (i: number, o: Outfit, okey: string): Who => ({ i, o, okey });
-/** the mayor: black coat, a gold chain of office (sash), wide black hat, moustache and beard */
-const GUERICKE = who(900, { jacket: "#2b2730", pants: "#2b2730", boots: "#1d1b22", hat: "brim", hatCol: "#1d1b22", moustache: "#7a5a3a", beard: "#7a5a3a", sash: "#e3b23c", buttons: "#e3b23c", skin: SKINS[0] }, "guericke");
-const DRIVERS: Who[] = [
-  who(901, { jacket: "#8a5a3a", pants: "#5a4a3a", boots: "#3a2a20", hat: "cap", cap: "#c0353a", moustache: "#3a2a20", build: "stout", skin: SKINS[3], belt: "#3a2a20" }, "driverA"),
-  who(902, { jacket: "#3f6a4a", pants: "#4a3a2a", boots: "#3a2a20", hat: "brim", hatCol: "#6a5a48", moustache: "#8a5a34", skin: SKINS[1], belt: "#3a2a20" }, "driverB"),
+/** Russell: tall hat, blue frock coat, buff trousers, brown side whiskers */
+const RUSSELL = who(900, { jacket: "#2c4f8a", pants: "#c4a878", boots: "#2b2328", hat: "tophat", hair: "#7a4a28", moustache: "#7a4a28", buttons: "#e8c45a", sash: "#e8dfc8", skin: SKINS[0] }, "russell");
+const BOATMAN = who(901, { jacket: "#a8503a", pants: "#4a4a52", boots: "#2b2328", hat: "cap", cap: "#2b3a5a", beard: "#6a4a2a", build: "stout", skin: SKINS[3], belt: "#3a2a20" }, "boatman");
+const LAD = who(902, { jacket: "#5f8a3a", pants: "#6a5240", boots: "#3a2a20", hat: "cap", cap: "#8a5a35", build: "kid", skin: SKINS[1] }, "lad");
+const PROFS: Who[] = [
+  who(903, { jacket: "#2b2730", pants: "#4a4a52", boots: "#1d1b22", hat: "hair", hair: "#d8d4cc", beard: "#d8d4cc", moustache: "#d8d4cc", specs: true, build: "stout", buttons: "#e8c45a", skin: SKINS[0] }, "profA"),
+  who(904, { jacket: "#4a2f3a", pants: "#2b2730", boots: "#1d1b22", hat: "tophat", moustache: "#9a9a9a", skin: SKINS[2], buttons: "#e8c45a" }, "profB"),
 ];
-const NOBLE_COATS = ["#7a2a6a", "#1f3f7a", "#a8262e", "#2f6a43", "#5a3a7a", "#c9a46a", "#3a3550", "#8c3b4a"];
-/** the great and good on the stand: plumed hats, sashes, swords, stout builds; two ladies in court dress */
-const NOBLES: Who[] = Array.from({ length: 10 }, (_, v) => who(1000 + v, v % 4 === 3
-  ? { jacket: NOBLE_COATS[v % 8], pants: "#3a3550", boots: "#f4f1ea", hat: "bonnet", dress: ["#e889a8", "#5a8fc2", "#d9a441"][v % 3], skin: SKINS[v % 3], hair: "#5a3b2a" }
-  : { jacket: NOBLE_COATS[v % 8], pants: "#2a2f45", boots: "#1d1b22", hat: "brim", hatCol: ["#1d1b22", "#3a3040", "#5a2f2a"][v % 3], plume: ["#f4f1ea", "#e3b23c", "#c0453a", "#6fb3e0"][v % 4],
-    sash: ["#e3b23c", "#f4f1ea", "#c0353a"][v % 3], sword: v % 2 === 0, moustache: ["#cfcac0", "#3a2a20", "#8a5a2a"][v % 3], beard: v % 3 === 1 ? "#cfcac0" : undefined, build: v % 3 === 0 ? "stout" : "adult", buttons: "#e3b23c", skin: SKINS[(v + 1) % 4] }, `noble${v}`));
-const CROWD: Who[] = Array.from({ length: 24 }, (_, v) => {
-  const o = folk1628(v);
-  if (v % 5 === 2) o.moustache = "#5a3b2a";
-  if (v % 7 === 4) o.beard = "#8a6a4a";
-  if (v % 6 === 3) o.build = "stout";
-  if (v % 9 === 7) o.build = "kid";
-  return who(1100 + v, o, `crowd${v}`);
-});
-const GIRL = who(930, { jacket: "#f08a2c", pants: "#3b5b9a", boots: "#f4f1ea", hat: "hair", hair: "#8a4a2a", build: "kid", skin: SKINS[1] }, "girl");
-const VISITORS: Who[] = [who(931, { ...tourist(1), build: "kid" }, "visitorKid"), who(932, tourist(4), "visitorMum")];
+const BOFFINS: Who[] = [
+  who(905, { jacket: "#f4f6f8", pants: "#3b5b9a", boots: "#2b2328", hat: "hair", hair: "#3a2a20", specs: true, skin: SKINS[1] }, "boffinA"),
+  who(906, { jacket: "#f4f6f8", pants: "#6b5a44", boots: "#2b2328", hat: "hair", hair: "#a8602a", dress: "#f4f6f8", skin: SKINS[0] }, "boffinB"),
+];
+const MAYOR = who(907, { jacket: "#2b2f3a", pants: "#5a5a62", boots: "#2b2730", hat: "hair", hair: "#9a9a9a", sash: "#c0353a", build: "stout", buttons: "#e8c45a", skin: SKINS[1] }, "mayor95");
+const GUESTS: Who[] = Array.from({ length: 12 }, (_, v) => { const o = tourist(v); if (v % 4 === 3) o.build = "kid"; return who(1000 + v, o, `guest${v}`); });
+const WALKERS: Who[] = Array.from({ length: 6 }, (_, v) => who(1100 + v, townsfolk(v), `town${v}`));
+const KID = who(930, { jacket: "#f08a2c", pants: "#3b5b9a", boots: "#f4f1ea", hat: "cap", cap: "#e2453c", build: "kid", skin: SKINS[1] }, "kid");
 
 // ---------------- the horses ----------------
-/** the horses of both teams; team s (-1 left, +1 right) pulls toward s*x; mood/lean per team or per horse */
-const horses = (out: Stage, cam: CamInfo, t: number, mood: (s: number, k: number) => HorseMood, lean: (s: number, k: number) => number, only?: (s: number, k: number) => boolean) => {
-  for (const s of [-1, 1]) HORSES.forEach(([hx, hz], k) => {
-    if (only && !only(s, k)) return;
-    const x = s * hx, z = hz, y = gyAt(x, z);
-    if (cam.pos.distanceTo(tmp.set(x, y + 1.6, z)) < 2.4) return;
-    const seed = (s > 0 ? 3 : 0) + k, md = mood(s, k), ln = q(lean(s, k), 10), ph = q((t * 2.2 + k * 0.37) % 1, 12);
-    const mirror = s * cam.right.x + 0 * cam.right.z < 0;
-    out.places.push({ key: `horse|${md}|${ln}|${md === "strain" ? ph : 0}|${seed}`, draw: (p) => horse(p, md, ln, ph, seed), x, y, z, scale: 2.2, mirror, size: [900, 1500, 1.5] });
-    blob(out, x, y, z, 2.6);
-  });
+/** one horse at (x, z) facing (dx, dz), with an optional rider */
+const steed = (out: Stage, cam: CamInfo, t: number, x: number, z: number, y: number, mood: HorseMood, seed: number, rd?: Rider & { key: string }, dir = 1, rate = 2.2) => {
+  if (cam.pos.distanceTo(tmp.set(x, y + 1.6, z)) < 2.4) return;
+  const moving = mood === "gallop" || mood === "pull";
+  const ph = moving ? q((((t * (mood === "gallop" ? rate : 1.1) + seed * 0.31) % 1) + 1) % 1, 12) : 0;
+  const mirror = dir * cam.right.x < 0;
+  out.places.push({ key: `horse|${mood}|${ph}|${seed}|${rd ? rd.key : ""}`, draw: (p) => horse(p, mood, ph, seed, rd), x, y, z, scale: 1.75, mirror, size: [900, 1500, 1.5] });
+  blob(out, x, y, z, 2.0);
 };
-const sweat = (out: Stage, cam: CamInfo, f: number, every = 26) => {
-  for (const s of [-1, 1]) HORSES.forEach(([hx, hz], k) => {
-    const u = ((f + k * 7 + (s > 0 ? 11 : 0)) % every) / 16;
-    if (u >= 1 || k % 2) return;
-    const uu = q(u, 16);
-    fxAt(out, `sweat${uu}`, 300, 300, (p) => fxSweat(p, uu), off(cam, [s * (hx + 0.9), gyAt(0, hz), hz], 0, 2.0, 0.3), 0.6);
-  });
-};
-
-// ---------------- people ----------------
-/** a whip held up at the hand (canvas units, side view): stock up and forward, lash curling */
-const whip = (hand: [number, number], crack: number) => (p: Pen) => {
-  const [hx, hy] = hand, tx = hx + 120, ty = hy - 260;
-  p.line([[hx, hy], [tx, ty]], "#5a3a2a", 10);
-  const pts: [number, number][] = [];
-  for (let i = 0; i <= 10; i++) { const v = i / 10; pts.push([tx + 120 * v * (1 - crack) - 60 * v * crack, ty - 40 * Math.sin(v * 3) + 120 * v * crack]); }
-  p.line(pts, "#3a2a20", 5, false);
-  p.dot(hx, hy, 13);
-};
-/** a team's driver beside his lead horse, whip up, shouting on cue */
-const driver = (out: Stage, cam: CamInfo, t: number, f: number, s: number, shout: boolean, ex: Expr = "stern") => {
-  const w = DRIVERS[s > 0 ? 1 : 0], x = s * 8.4, z = 2.3, gy = gyAt(x, z);
-  const hand: [number, number] = [q(300 + 0.22 / SU, 0.25), q(975 - 1.45 / SU, 0.25)];
-  const crack = shout ? q(clamp01(((f - W.shout + 2) % 30) / 10), 10) : 0;
-  profile(out, cam, w, [x, gy, z], s, 0, { mode: "stand", expr: shout ? "laugh" : ex, blink: lidAt(t, w.i), hand }, whip(hand, crack));
-  if (shout && crack < 1) fxAt(out, `crack${crack}`, 400, 400, (p) => fxCrack(p, crack), off(cam, [x, gy, z], s * 0.6, 2.7, 0.2), 0.8);
-};
-/** the crowd behind the rope line (front row along z = 7.4, the sides along |x| = 16.4) */
-const crowd = (out: Stage, cam: CamInfo, t: number, f: number, n: number, ex: (k: number) => Expr, cheer = false, lean = 0) => {
-  for (let k = 0; k < n; k++) {
-    const w = CROWD[k % CROWD.length], side = k % 5 === 4 ? (k % 10 === 4 ? -1 : 1) : 0;
-    const x = side ? side * (16.4 + 0.7 * hh(k, 4)) : -13.5 + ((k * 7.3) % 27) + 0.6 * (hh(k, 2) - 0.5);
-    const z = side ? -4.5 + ((k * 3.1) % 9.5) : 7.4 + 1.3 * Math.floor(hh(k, 5) * 2.2) + 0.3 * hh(k, 6);
-    if (cam.pos.distanceTo(tmp.set(x, D0 + 1.2, z)) < (side ? 7 : 4)) continue;
-    man(out, cam, w, [x, gyAt(x, z), z], t, ex(k), { look: x > 0 ? -1 : 1, wave: cheer ? cheerWave(t, k, true) : undefined, headTilt: lean * (x > 0 ? -1 : 1) * 0.12 });
-  }
-  void f;
-};
-/** the nobles on the stand's three tiers */
-const nobles = (out: Stage, cam: CamInfo, t: number, ex: (k: number) => Expr, lean = 0, cheer = false) => {
-  for (let k = 0; k < NOBLES.length; k++) {
-    const tier = k < 4 ? 0 : k < 7 ? 1 : 2, i = tier === 0 ? k : tier === 1 ? k - 4 : k - 7;
-    const x = -6 + i * (tier === 0 ? 4 : 5) + tier * 1.2 + 0.4 * hh(k, 1), z = TRIB_Z - 1.0 - tier * 1.5, y = D0 + TRIB_H + tier * 0.45;
-    const w = NOBLES[k];
-    add(out, cam, w, [x, y, z], { mode: tier === 0 ? "stand" : "sit", expr: ex(k), blink: lidAt(t, w.i), look: x > 0 ? -1 : 1, headTilt: lean * 0.1, wave: cheer && k % 2 ? cheerWave(t, k, true) : undefined }, { near: 2.2, noBlob: tier > 0 });
+/** Russell in the saddle at x on the towpath, hoof dust behind when galloping */
+const mounted = (out: Stage, cam: CamInfo, t: number, f: number, x: number, gallop: boolean, ex: Expr) => {
+  const z = zc(x) + PATH_Z;
+  steed(out, cam, t, x, z, D0, gallop ? "gallop" : "stand", 0, { o: RUSSELL.o, expr: ex, key: `russ-${ex}` });
+  if (gallop) for (let k = 0; k < 3; k++) {
+    const u = (((f + k * 4) % 12) + 0.5) / 12, uu = q(u, 12);
+    fxAt(out, `dust${uu}`, 300, 300, (p) => fxPuff(p, uu, "214,190,150"), [x - 1.3 - 2.0 * u, D0 + 0.25 + 0.35 * u, z + 0.25 * (k - 1)], 0.6 + 0.8 * u, 0.6 + 0.8 * u, { soft: true });
   }
 };
-/** the mayor at the lever end of his pump: side view, both hands on the lever */
-const pumper = (out: Stage, cam: CamInfo, t: number, handle: number, ex: Expr) => {
-  const a = -0.5, ex0 = PUMP[0] + 0.75 * Math.cos(a), ez0 = PUMP[2] - 0.75 * Math.sin(a), ey = D0 + 1.97 + 0.75 * Math.sin(-handle + 0.12);
-  const fx = -Math.cos(a), fz = Math.sin(a), REACH = 0.45;
-  const nx = cam.right.z, nz = -cam.right.x, d0 = -(fx * REACH * nx + fz * REACH * nz);
-  const px = ex0 - fx * REACH + nx * d0, pz = ez0 - fz * REACH + nz * d0, gy = gyAt(px, pz);
-  const fr = (ex0 - px) * cam.right.x + (ez0 - pz) * cam.right.z;
-  const hand: [number, number] = [q(300 + Math.max(0.16, Math.abs(fr)) / SU, 0.25), q(975 - (ey - gy) / SU, 0.25)];
-  profile(out, cam, GUERICKE, [px, gy, pz], fx, fz, { mode: "push", pose: 1, expr: ex, blink: lidAt(t, GUERICKE.i), hand });
+const towTeam = (out: Stage, cam: CamInfo, t: number, bx: number, mood: HorseMood, ladEx: Expr) => {
+  for (const [k, dx] of [[1, 8.5], [2, 11.4]] as const) steed(out, cam, t, bx + dx, PATH_Z + (k === 1 ? -0.1 : 0.15), D0, mood, k);
+  const lx = bx + 12.9, at: V3 = [lx, D0, PATH_Z + 0.9];
+  if (mood === "pull") walker(out, cam, LAD, at, 1, 0, 2.4, t, ladEx);
+  else man(out, cam, LAD, at, t, ladEx, { look: -1 });
 };
-const ballAt: V3 = [0, D0 + BALL_Y, 0];
+const boatman = (out: Stage, cam: CamInfo, t: number, bx: number, ex: Expr, wave?: number, lurch = 0) =>
+  add(out, cam, BOATMAN, [bx - 7.15 + lurch, WY + 0.55, 1.2], { mode: "stand", expr: ex, blink: lidAt(t, BOATMAN.i), look: 1, wave, headTilt: lurch * 0.6 }, { noBlob: true, scale: 0.92 });
+/** water broken at the foot of the moving hump */
+const wake = (out: Stage, f: number, x: number, z: number, k = 1) => {
+  for (let i = 0; i < 2; i++) { const u = (((f + i * 11) % 22) + 0.5) / 22; ripple(out, Math.floor(u * 22), 0, 22, [x - 2.4 - 1.4 * u, WY + 0.02 + i * 0.002, z + (i ? 1.5 : -1.4)], 1.8 * k); }
+};
 
 // ---------------- crowd by shot ----------------
 export const stage = (id: number, t: number, cam: CamInfo): Stage => {
   const out: Stage = { places: [], fx: [] };
-  const s = SHOTS[id - 1], f = F_(t), P = propPose(id, f);
+  const s = SHOTS[id - 1], f = F_(t);
   LNAME = s.light;
   findSun(cam, SUN);
-  const cr = (k: number): Expr => (["neutral", "smile_closed", "nervous", "smile", "neutral", "shock"] as Expr[])[k % 6];
   switch (s.crowd) {
     case "hook": {
-      horses(out, cam, t, () => "strain", () => 1);
-      sweat(out, cam, f, 30);
-      if (f < W.nothing - 3) {
-        driver(out, cam, t, f, -1, true); driver(out, cam, t, f, 1, false, "pained");
-        crowd(out, cam, t, f, 24, (k) => (k % 3 ? "shock" : "nervous"), false, 1);
-        nobles(out, cam, t, (k) => (k % 2 ? "shock" : "nervous"), 1);
+      const r = rider(1, f), wx = waveX(1, f);
+      mounted(out, cam, t, f, r.x, true, f >= W.chased - 2 ? "grin" : "stern");
+      wake(out, f, wx, 0);
+      if (f >= W.wave - 3 && f < W.horseback - 3) { spark(out, cam, f, W.wave - 2, [wx + 0.2, WY + 1.05, -0.8], 0.7); spray(out, f, W.wave - 2, 18, [wx + 1.5, WY, -1.2], 1.3); }
+      for (let k = 0; k < 5; k++) { const x = 52 + 13 * k, z = zc(x) + 8.4 + (k % 2); man(out, cam, WALKERS[k], [x, D0, z], t, f >= W.wave - 2 ? "shock" : "neutral", { look: -1 }, [W.wave]); }
+      break;
+    }
+    case "intro": {
+      const at: V3 = [-30, D0, PATH_Z + 0.1];
+      if (f < W.canal - 3) {
+        man(out, cam, RUSSELL, at, t, f >= W.russell - 2 ? "grin" : "smile", { wave: f >= W.john - 2 && f < W.canal ? q(0.7 + 0.2 * Math.sin(t * 9), 20) : undefined }, [W.russell]);
+        spark(out, cam, f, W.russell, off(cam, at, 0.45, 2.15), 0.4);
+      } else if (f < W.working - 3) {
+        man(out, cam, RUSSELL, at, t, "smile_closed");
+        for (let k = 0; k < 4; k++) { const x = -18 + 15 * k + (k % 2 ? -1 : 1) * 1.2 * (t - 7); walker(out, cam, WALKERS[k], [x, D0, PATH_Z + 0.6], k % 2 ? -1 : 1, 0, 1.2, t, "smile_closed"); }
+        steed(out, cam, t, 6 + 1.0 * (t - 7), PATH_Z, D0, "pull", 3);
       } else {
-        // the ball, close: nothing inside it, and still it holds; a "?" pops at "nothing"
-        bang(out, f, W.nothing - 2, off(cam, ballAt, 0.42, 0.42, 0.2), 0.3, true);
+        man(out, cam, RUSSELL, at, t, f >= W.faster - 2 ? "grin" : f >= W.how - 2 ? "stern" : "neutral", { look: 1, wave: f >= W.how - 2 && f < W.faster - 2 ? 0.2 : undefined }, [W.how, W.faster]);
+        const pop = q(easeO((f - (W.how - 4)) / 9), 16), run = q(clamp01((f - W.faster + 3) / 12), 12);
+        if (pop > 0.02) fxAt(out, `think${pop}|${run}`, 600, 500, (p) => fxThink(p, pop, run), off(cam, at, 0.25, 2.85, 0.3), 1.5, 1.25);
       }
       break;
     }
-    case "town": {
-      horses(out, cam, t, () => "stand", () => 0);
-      crowd(out, cam, t, f, 24, (k) => cr(k));
-      nobles(out, cam, t, (k) => (f >= W.watching - 2 ? (k % 3 ? "smile_closed" : "stern") : k % 2 ? "neutral" : "smile_closed"), f >= W.watching - 2 ? 0.6 : 0);
-      if (f < W.important - 3) for (let k = 0; k < 6; k++) { const x0 = -26 + 9 * k, dir = k % 2 ? -1 : 1; walker(out, cam, CROWD[(k + 11) % 24], [x0 + dir * 1.1 * (t - 4), gyAt(x0, 14), 13 + 2 * (k % 3)], dir, 0, 1.1, t, "smile_closed"); }
+    case "boat": {
+      const bx = boatX(3, f), stopped = f >= W.stops - 3;
+      towTeam(out, cam, t, bx, stopped ? "puzzled" : "pull", stopped ? "shock" : "whistle");
+      const u = clamp01((f - W.stops + 3) / 12), lurch = stopped ? 0.35 * Math.sin(Math.PI * u) : 0;
+      boatman(out, cam, t, bx, stopped ? "shock" : "smile_closed", stopped ? 0.8 : undefined, lurch);
+      if (stopped) { bang(out, f, W.stops - 2, [bx - 6.8, D0 + 2.9, 1.2], 0.75); spray(out, f, W.stops - 2, 16, [bx + 0.5, WY, 0.4], 1.5); spray(out, f, W.stops + 2, 16, [bx + 0.3, WY, 2.1], 1.1); bang(out, f, W.stops, [bx + 11.6, D0 + 3.6, PATH_Z], 0.8, true); }
+      else if (f < W.then - 3) for (let i = 0; i < 2; i++) { const v = (((f + i * 9) % 18) + 0.5) / 18; ripple(out, Math.floor(v * 18), 0, 18, [bx + 0.2 - 0.8 * v, WY + 0.02, 1.2 + (i ? 1 : -1)], 1.5); }
       break;
     }
-    case "mayor": {
-      if (f < W.pump - 3) {
-        const pr = f >= W.bowls - 2;
-        man(out, cam, GUERICKE, [-1.15, gyAt(-1.15, 0.35), 0.35], t, f >= W.guericke - 2 ? "smile" : "smile_closed", { look: 1, wave: pr ? q(0.45 + 0.1 * Math.sin(t * 3), 20) : undefined }, [W.guericke, W.bowls]);
-        nobles(out, cam, t, (k) => (k % 2 ? "neutral" : "stern"));
-        crowd(out, cam, t, f, 16, (k) => cr(k));
+    case "bow": {
+      const bx = boatX(4, f), wx = waveX(4, f);
+      towTeam(out, cam, t, bx, "stand", "nervous");
+      boatman(out, cam, t, bx, f >= W.alone - 2 ? "shock" : f >= W.piles - 2 ? "nervous" : "neutral", f >= W.alone - 2 ? 0.75 : undefined);
+      if (f < W.rolls - 3) {
+        for (let i = 0; i < 3; i++) { const v = (((f + i * 8) % 24) + 0.5) / 24; ripple(out, Math.floor(v * 24), 0, 24, [0.8 + 1.7 * v, WY + 0.03 + i * 0.002 + waveH(4, f) * 0.1, 0.3 + (i - 1) * 1.3], 1.7); }
+        spray(out, f, W.keeps - 2, 18, [1.0, WY + 0.1, -0.2], 1.0); spray(out, f, W.up - 2, 18, [wx + 0.2, WY + waveH(4, f), -0.8], 0.9);
       } else {
-        man(out, cam, GUERICKE, [PUMP[0] + 0.15, gyAt(PUMP[0] + 0.15, PUMP[2] - 0.6), PUMP[2] - 0.6], t, f >= W.himself - 2 ? "grin" : "smile", { look: 1, wave: f >= W.built - 2 ? q(0.55 + 0.25 * Math.sin(t * 7), 20) : undefined }, [W.himself]);
-        if (f >= W.himself - 2) { const u = (f - W.himself + 2) / 14; if (u < 1) { const pop = q(Math.sin(Math.PI * u), 12); fxAt(out, `spk${pop}`, 200, 200, (p) => sparkle(p, 100, 100, 70 * pop + 2, "#fff3b0"), off(cam, [PUMP[0], D0 + 2.05, PUMP[2]], 0.15, 0, 0.2), 0.4); } }
+        wake(out, f, wx, 0, 0.8);
+        bang(out, f, W.alone - 2, [wx, WY + 1.7, -0.4], 0.7);
       }
       break;
     }
-    case "bowls": {
-      if (f < W.pumps - 3) {
-        // he slides the two bowls together across the table
-        man(out, cam, GUERICKE, [-0.75, gyAt(-0.75, -0.6), -0.6], t, f >= W.rim - 2 ? "smile" : "stern", { look: 1, wave: q(0.25 + 0.05 * Math.sin(t * 4), 20) }, [W.rim]);
-        nobles(out, cam, t, (k) => (k % 3 ? "neutral" : "smile_closed"));
-      } else if (f < W.no - 3) {
-        man(out, cam, GUERICKE, [PUMP[0] + 0.15, gyAt(PUMP[0] + 0.15, PUMP[2] - 0.6), PUMP[2] - 0.6], t, P.handle > 0.3 ? "pained" : "stern", { look: -1, wave: q(0.35 + 0.5 * P.handle, 20) });
-        void pumper;
-        // a puff of air from the pump's valve on every down-stroke
-        const u = ((f - W.pumps + 4) % 18) / 12;
-        if (u < 1) { const uu = q(u, 12); fxAt(out, `puffA${uu}`, 300, 300, (p) => fxPuff(p, uu, "235,245,255"), [PUMP[0] - 0.05, D0 + 1.95 + 0.4 * uu, PUMP[2] + 0.1], 0.5 + 0.4 * uu, 0.5 + 0.4 * uu, { soft: true }); }
-        crowd(out, cam, t, f, 14, (k) => (k % 2 ? "smile_closed" : "neutral"));
+    case "hump": {
+      const wx = waveX(5, f);
+      wake(out, f, wx, 0);
+      boatman(out, cam, t, boatX(5, f), "nervous");
+      towTeam(out, cam, t, boatX(5, f), "stand", "shock");
+      spark(out, cam, f, W.smooth - 2, [wx - 0.1, WY + 1.1, -1.2], 0.7); spark(out, cam, f, W.hump - 2, [wx + 0.3, WY + 0.95, 0.9], 0.55);
+      break;
+    }
+    case "fade": {
+      if (f < W.thisone - 3) {
+        // a stone drops in: ordinary rings spread out and fade to nothing
+        spray(out, f, 650, 16, [24, WY, 0.2], 1.5);
+        ripple(out, f, 651, 62, [24, WY + 0.025, 0.2], 6.6);
+        ripple(out, f, W.spread - 3, 40, [24.2, WY + 0.03, 0.0], 5.2);
+      } else wake(out, f, waveX(6, f), 0);
+      break;
+    }
+    case "jump": {
+      const r = rider(7, f), wx = waveX(7, f);
+      wake(out, f, wx, 0);
+      if (r.up < 1) {
+        // on foot beside the horse, then up and over into the saddle
+        steed(out, cam, t, r.x, PATH_Z, D0, "stand", 0);
+        const u = r.up, mx = r.x - 1.7 * (1 - u), y = D0 + 1.0 * u + 0.95 * Math.sin(Math.PI * u), z = PATH_Z + 0.5 * (1 - u) + 0.15;
+        add(out, cam, RUSSELL, [mx, y, z], { mode: u > 0.02 ? "fall" : "stand", expr: u > 0.02 ? "grin" : f >= W.so - 2 ? "shock" : "neutral", blink: lidAt(t, RUSSELL.i), look: 1, wave: u > 0.02 ? 0.9 : undefined }, { noBlob: u > 0.1, scale: 1 - 0.06 * u });
+        bang(out, f, W.so - 1, [r.x - 1.9, D0 + 2.9, PATH_Z], 0.6);
       } else {
-        // the seam, close: two bowls just touching; a sparkle runs along the rim on "touching"
-        nobles(out, cam, t, (k) => (k % 2 ? "nervous" : "neutral"));
-        if (f >= W.touching - 2) { const u = (f - W.touching + 2) / 14; if (u < 1) { const pop = q(Math.sin(Math.PI * u), 12); fxAt(out, `spk${pop}`, 200, 200, (p) => sparkle(p, 100, 100, 70 * pop + 2, "#fff3b0"), off(cam, ballAt, 0.02, BALL_R * 1.05, 0.25), 0.25); } }
+        mounted(out, cam, t, f, r.x, r.gallop > 0.5, f >= W.eight - 2 ? "laugh" : "grin");
+        spray(out, f, W.horse + 1, 14, [r.x - 1.0, D0, PATH_Z], 0.9);
       }
+      for (let k = 0; k < 3; k++) { const x = 44 + 9 * k; man(out, cam, WALKERS[k + 2], [x, D0, zc(x) + 8.6], t, f >= W.follows - 2 ? "laugh" : "shock", { look: -1 }, [W.follows]); }
       break;
     }
-    case "hookup": {
-      if (f < W.drivers - 3) {
-        horses(out, cam, t, () => "stand", () => 0);
-        man(out, cam, GUERICKE, [1.0, gyAt(1, 2.2), 2.2], t, f >= W.each - 2 ? "grin" : "smile", { look: -1, wave: f >= W.hooks - 2 && f < W.hooks + 30 ? 0.7 : undefined }, [W.hooks, W.each]);
-        driver(out, cam, t, f, -1, false, "smile_closed"); driver(out, cam, t, f, 1, false, "neutral");
-        crowd(out, cam, t, f, 24, (k) => cr(k));
-        nobles(out, cam, t, (k) => (k % 2 ? "smile_closed" : "neutral"));
-      } else if (f < W.pull - 3) {
-        horses(out, cam, t, () => (f >= W.shout - 2 ? "pull" : "stand"), () => (f >= W.shout - 2 ? 0.5 : 0));
-        driver(out, cam, t, f, -1, f >= W.shout - 2);
-        if (f >= W.shout - 2) { const u = q(((f - W.shout + 2) / 14) % 1, 14); fxAt(out, `shout${u}`, 400, 300, (p) => fxShout(p, u), off(cam, [-8.4, D0, 2.3], 0.45, 1.75, 0.2), 0.62, 0.46); }
-      } else {
-        horses(out, cam, t, () => "strain", () => 1);
-        driver(out, cam, t, f, -1, true); driver(out, cam, t, f, 1, true);
-        crowd(out, cam, t, f, 24, (k) => (k % 3 ? "nervous" : "shock"), false, f >= W.leans - 2 ? 1 : 0);
-        nobles(out, cam, t, (k) => (k % 2 ? "nervous" : "stern"), f >= W.leans - 2 ? 1 : 0);
+    case "bends": {
+      const r = rider(8, f), wx = waveX(8, f);
+      const lost = f >= W.loses - 2;
+      mounted(out, cam, t, f, r.x, r.gallop > 0.5, lost ? "shock" : f >= W.shrinks - 2 ? "nervous" : "grin");
+      wake(out, f, wx, zc(wx), 0.5 + waveH(8, f));
+      if (f < W.until - 3) { spark(out, cam, f, W.break1 - 2, [wx + 0.2, WY + 1.1, -0.8], 0.55); spark(out, cam, f, W.spread2 - 2, [wx - 0.8, WY + 0.8, 0.9], 0.45); }
+      if (f >= W.loses - 2) { const x = r.x; bang(out, f, W.loses - 2, [x - 0.4, D0 + 4.0, zc(x) + PATH_Z], 1.0, true); }
+      break;
+    }
+    case "tank": {
+      const at = IN(TANK, [-0.55, 0.34, -1.65]), hx = TANK[0] + (-0.95 + 1.9 * smooth01((f - (W.builds - 14)) / 62)) * 0.9;
+      man(out, cam, RUSSELL, at, t, f >= W.home - 2 ? "laugh" : f >= W.hooked - 2 ? "grin" : "smile", { look: hx > at[0] ? 1 : -1, wave: f >= W.tank - 2 ? q(0.7 + 0.15 * Math.sin(t * 8), 20) : undefined }, [W.hooked, W.home]);
+      spark(out, cam, f, W.hooked - 2, IN(TANK, [-0.15, 2.2, -1.4]), 0.45);
+      spray(out, f, W.builds - 14, 16, [TANK[0] - 0.9, TANK[1] + 0.95, TANK[2] - 0.5], 0.45);
+      spark(out, cam, f, W.tank - 2, [hx, TANK[1] + 1.3, TANK[2] - 0.45], 0.3);
+      break;
+    }
+    case "doubt": {
+      const no = f >= W.believe - 2, shake = no ? q(0.14 * Math.sin((f - W.believe) * 0.55), 40) : 0;
+      man(out, cam, PROFS[0], IN(STUDY, [-1.2, 0, -1.1]), t, no ? "stern" : f >= W.scientists - 2 ? "stern" : "neutral", { look: 1, headTilt: shake, facing: 1 }, [W.believe]);
+      man(out, cam, PROFS[1], IN(STUDY, [-0.25, 0, -1.15]), t, no ? "laugh" : "neutral", { look: 1, headTilt: -shake }, [W.believe]);
+      man(out, cam, RUSSELL, IN(STUDY, [0.72, 0, -0.05]), t, f >= W.him - 2 ? "pained" : no ? "shock" : "smile", { look: -1, wave: f < W.believe - 2 ? q(0.35 + 0.1 * Math.sin(t * 6), 20) : undefined }, [W.believe, W.him]);
+      bang(out, f, W.believe - 2, IN(STUDY, [-0.8, 2.5, -0.6]), 0.55, true);
+      break;
+    }
+    case "speedcard": {
+      const a = q(smooth01((f - (W.taller - 5)) / 8), 8), b = q(smooth01((f - (W.shorter - 8)) / 8), 8), u = q(clamp01((f - (W.travels - 4)) / 52), 52);
+      card(out, `spd${a}|${b}|${u}`, (p) => fxSpeedCard(p, a, b, u, f / FPS - ((f / FPS) % 0.1)), f, 1141);
+      break;
+    }
+    case "pancake": {
+      const sp = q(smooth01((f - (W.wants - 4)) / 56), 40), pan = q(easeO((f - (W.pancake - 5)) / 9), 16), ph = q(t % 4, 8);
+      card(out, `pan${sp}|${pan}|${ph}`, (p) => fxPancakeCard(p, sp, pan, ph), f, 1254);
+      break;
+    }
+    case "catch": {
+      const tall = q(smooth01((f - (W.tall - 4)) / 12), 12), r = q(smooth01((f - (W.rushing - 4)) / 40), 40), edge = q(easeO((f - (W.edges - 3)) / 8), 12), ph = q(t % 4, 10);
+      card(out, `cat${tall}|${r}|${edge}|${ph}`, (p) => fxCatchCard(p, tall, r, edge, ph), f, 1340);
+      break;
+    }
+    case "balance": {
+      const m = q(smooth01((f - (W.cancel - 5)) / 14), 14), held = q(easeO((f - (W.holds - 3)) / 9), 12), roll = q(smooth01((f - (W.rollson - 8)) / 22), 24), ph = q(t % 4, 8);
+      card(out, `bal${m}|${held}|${roll}|${ph}`, (p) => fxBalanceCard(p, m, held, roll, ph), f, 1431);
+      break;
+    }
+    case "computer": {
+      const got = f >= W.catchup - 2;
+      man(out, cam, BOFFINS[0], IN(COMP, [-0.6, 0, -1.1]), t, got ? "grin" : f >= W.computers - 2 ? "shock" : "nervous", { look: 1, wave: got ? q(0.8 + 0.15 * Math.sin(t * 9), 20) : undefined }, [W.computers, W.catchup]);
+      man(out, cam, BOFFINS[1], IN(COMP, [0.7, 0, -0.7]), t, got ? "laugh" : "neutral", { look: -1 }, [W.catchup]);
+      spark(out, cam, f, W.computers - 2, IN(COMP, [0.4, 2.9, -2.0]), 0.5); spark(out, cam, f, W.catchup - 2, IN(COMP, [-0.2, 2.5, -1.2]), 0.55);
+      break;
+    }
+    case "fibre": {
+      const u = q(clamp01((f - (W.sending - 4)) / 46), 46), on = f >= W.light - 3 || f >= W.sending - 4 ? 1 : 0, ph = q(t % 2, 12);
+      card(out, `fib${u}|${on}|${ph}`, (p) => fxFibreCard(p, u, on, ph), f, 1619);
+      break;
+    }
+    case "naming": {
+      const done = f >= W.named - 2;
+      man(out, cam, MAYOR, IN(AQ, [0.15, DECK, 4.15]), t, done ? "laugh" : "smile", { wave: done ? q(0.8 + 0.12 * Math.sin(t * 9), 20) : f >= W.named - 16 ? 0.3 : undefined }, [W.named], 2.0);
+      for (let k = 0; k < 10; k++) {
+        const side = k % 2 ? 1 : -1, x = side * (1.15 + 0.78 * Math.floor(k / 2) + 0.2 * hh(k, 2)), z = 3.9 + 0.6 * (k % 3 === 0 ? -0.3 : hh(k, 5));
+        man(out, cam, GUESTS[k], IN(AQ, [x, DECK, z]), t, done ? (k % 3 ? "laugh" : "grin") : k % 2 ? "smile" : "smile_closed", { look: x > 0 ? -1 : 1, wave: done ? cheerWave(t, k, true) : undefined }, [W.named], 2.0);
       }
+      if (done && f < W.man - 3) { const u = q((f - W.named + 2) / 40, 40); if (u < 1) fxAt(out, `conf${u}`, 600, 600, (p) => fxConfetti(p, u), IN(AQ, [0, DECK + 2.0, 5.2]), 4.2, 4.2); }
+      if (f >= W.man - 3) { spark(out, cam, f, W.raced - 2, IN(AQ, [-0.55, DECK - 0.35, 6.4]), 0.4); spark(out, cam, f, W.wave2 - 2, IN(AQ, [0.65, DECK - 0.8, 6.4]), 0.4); spark(out, cam, f, W.horse2 - 2, IN(AQ, [-0.35, DECK - 1.05, 6.4]), 0.35); }
       break;
     }
-    case "strain": {
-      if (f < W.pull2 - 3) {
-        horses(out, cam, t, () => "strain", () => 1);
-        nobles(out, cam, t, (k) => (f >= W.open - 2 ? (k % 2 ? "shock" : "nervous") : "nervous"), 0.5);
-        if (f >= W.open - 2) bang(out, f, W.open - 2, off(cam, ballAt, -0.45, 0.4, 0.2), 0.3, true);
-      } else if (f < W.horses4 - 3) {
-        horses(out, cam, t, () => "strain", () => 1);
-        sweat(out, cam, f, 20);
-        driver(out, cam, t, f, -1, true); driver(out, cam, t, f, 1, true);
-        crowd(out, cam, t, f, 24, (k) => (f >= W.nothing2 - 2 ? (k % 2 ? "shock" : "laugh") : "nervous"), false, 1);
-        nobles(out, cam, t, (k) => (f >= W.nothing2 - 2 ? (k % 3 ? "shock" : "grin") : "nervous"), 0.8);
-      } else {
-        // the lead horse of the right team looks back at the ball, baffled
-        const puzzled = f >= W.losing - 2;
-        horses(out, cam, t, (_s, k) => (k >= 4 && puzzled ? "puzzled" : "strain"), (_s, k) => (k >= 4 && puzzled ? 0.3 : 1), (s2) => s2 > 0);
-        if (puzzled) bang(out, f, W.losing - 2, off(cam, [9.8, D0, 0.75], -0.5, 3.0, 0.4), 0.55, true);
-        sweat(out, cam, f, 22);
-      }
-      break;
-    }
-    case "valve": {
-      if (f < W.opens - 3) {
-        horses(out, cam, t, () => "pull", () => 0.6);
-        // he strolls up to the ball and reaches for the little tap
-        const arr = clamp01((f - 906) / 50), x = -2.3 + 1.75 * smooth01(arr);
-        if (arr < 1) walker(out, cam, GUERICKE, [x, gyAt(x, 0.55), 0.55], 1, 0, 1.0, t, "smile_closed");
-        else man(out, cam, GUERICKE, [-0.55, gyAt(-0.55, 0.55), 0.55], t, f >= W.trick - 2 ? "grin" : "smile", { look: 1, wave: f >= W.trick - 2 ? 0.35 : undefined }, [W.trick]);
-        nobles(out, cam, t, () => "nervous");
-      } else {
-        // the tap, close: the air hisses in, then the bowls drop apart
-        if (f >= W.air2 - 3 && f < W.apart - 6) { const u = q((f * 0.07) % 1, 14); fxAt(out, `hiss${u}`, 400, 400, (p) => fxHiss(p, u), off(cam, [-BALL_R * 0.35, D0 + BALL_Y + BALL_R + 0.12, 0], 0, 0, 0.12), 0.55); }
-        if (f >= W.apart - 1) for (const sg of [-1, 1]) { const u = (f - W.apart + 1) / 16; if (u < 1) { const uu = q(u, 16); fxAt(out, `puffD${uu}`, 300, 300, (p) => fxPuff(p, uu, "200,180,150"), [sg * 0.45, D0 + 0.2 + 0.2 * uu, 0.2], 0.7 + 0.4 * uu, 0.7 + 0.4 * uu, { soft: true }); } }
-        if (f >= W.apart - 1) burst(out, f, W.apart - 1, 10, off(cam, ballAt, 0, -0.4, 0.3), 0.9);
-      }
-      break;
-    }
-    case "laugh": {
-      horses(out, cam, t, () => "shame", () => 0);
-      if (f < W.mayor2 - 3) {
-        crowd(out, cam, t, f, 24, (k) => (f >= W.everyone - 2 ? (k % 3 ? "laugh" : "grin") : k % 2 ? "grin" : "smile"), f >= W.everyone - 2);
-        nobles(out, cam, t, (k) => (f >= W.knows2 - 2 ? (k % 2 ? "laugh" : "grin") : "smile"), 0, f >= W.knows2 - 2);
-        man(out, cam, GUERICKE, [0.55, gyAt(0.55, 0.6), 0.6], t, "grin", { look: 1, wave: q(0.6 + 0.3 * Math.sin(t * 6), 20) });
-        driver(out, cam, t, f, -1, false, "dazed"); driver(out, cam, t, f, 1, false, "nervous");
-      } else {
-        man(out, cam, GUERICKE, [0.55, gyAt(0.55, 0.6), 0.6], t, "grin", { look: 1, wave: q(0.75 + 0.2 * Math.sin(t * 8), 20), headTilt: 0.08 }, [W.pump2]);
-        if (f >= W.pump2 - 2) { const u = (f - W.pump2 + 2) / 14; if (u < 1) { const pop = q(Math.sin(Math.PI * u), 12); fxAt(out, `spk${pop}`, 200, 200, (p) => sparkle(p, 100, 100, 70 * pop + 2, "#fff3b0"), [PUMP[0] + 0.9, D0 + 2.1, PUMP[2] + 1.1], 0.45); } }
-      }
-      break;
-    }
-    case "ballcard": {
-      const qq = q(smooth01((f - (W.inside2 - 4)) / 10), 12), o = q(smooth01((f - (W.outside - 6)) / 16), 24), ph = q(t % 20, 30);
-      card(out, `ballc${qq}|${o}|${ph}`, (p) => fxBallCard(p, qq, o, ph), f, 1178);
-      break;
-    }
-    case "aircard": {
-      const n = q(smooth01((f - (W.presses - 4)) / 26), 20), inn = q(smooth01((f - (W.inside3 - 4)) / 14), 14), calm = f >= W.never - 2 ? 1 : 0, ph = q(t % 20, 30);
-      card(out, `airc${n}|${inn}|${calm}|${ph}`, (p) => fxAirCard(p, n, inn, calm, ph), f, 1286);
-      break;
-    }
-    case "cupcard": {
-      const sq = q(smooth01((f - (W.squeeze - 4)) / 16), 16), pin = q(smooth01((f - (W.room - 6)) / 18), 18), ph = q(t % 20, 30);
-      card(out, `cupc${sq}|${pin}|${ph}`, (p) => fxCupCard(p, sq, pin, ph), f, 1428);
-      break;
-    }
-    case "sky": {
-      if (f < W.horses6 - 3) {
-        horses(out, cam, t, () => "strain", () => 1);
-        // the whole sky leans on the ball: arrows from all round, arriving one by one
-        if (f >= W.sky - 6) { const n = q(Math.min(12, (f - W.sky + 6) * 0.5), 2), ph = q(t % 4, 15); fxAt(out, `press${n}|${ph}`, 600, 600, (p) => fxPressIn(p, n, ph), toCam(cam, ballAt, 0.4), 1.5); }
-      } else {
-        const up = f < W.beat - 2;
-        horses(out, cam, t, (_s, k) => (k >= 4 ? (up ? "up" : "shame") : "strain"), (_s, k) => (k >= 4 ? 0 : 1), (s2) => s2 > 0);
-        if (!up) bang(out, f, W.beat - 2, off(cam, [9.8, D0, 0.75], -0.5, 3.1, 0.4), 0.55, true);
-      }
-      break;
-    }
-    case "show": {
-      // years later, golden: the mayor shows off his bowls to another delighted crowd
-      man(out, cam, GUERICKE, [-0.8, gyAt(-0.8, -0.5), -0.5], t, f >= W.years - 2 ? "laugh" : "grin", { look: 1, wave: q(0.85 + 0.1 * Math.sin(t * 5), 20) }, [W.years]);
-      crowd(out, cam, t, f, 24, (k) => (k % 2 ? "grin" : "smile"), f >= W.showing - 2);
-      nobles(out, cam, t, (k) => (k % 2 ? "smile" : "grin"), 0, true);
-      break;
-    }
-    case "museum": {
-      man(out, cam, VISITORS[0], RM_([1.1, 0, 0.75]), t, f >= W.munich - 2 ? "grin" : "smile", { look: -1 }, [W.munich], 2.0);
-      man(out, cam, VISITORS[1], RM_([1.1, 0, 0.3]), t, "smile_closed", { look: 1 }, [], 2.0);
-      break;
-    }
-    case "finger": {
-      // golden, the empty square: a girl holds up a fingertip; the air presses on it with the weight of a bag of sugar
-      const gat: V3 = [0, gyAt(0, 0), 0];
-      if (f < W.you2 - 3) {
-        man(out, cam, GIRL, gat, t, f >= W.sugar - 2 ? "shock" : f >= W.every - 2 ? "nervous" : "smile", { look: 1, wave: f >= W.right - 2 ? 0.95 : undefined }, [W.every, W.sugar]);
-        if (f >= W.pressing - 4) { const n = q(Math.min(12, (f - W.pressing + 4) * 0.4), 2), ph = q(t % 4, 15); fxAt(out, `press${n}|${ph}`, 600, 600, (p) => fxPressIn(p, n, ph), off(cam, gat, -0.3, 1.25, 0.3), 1.6); }
-        if (f >= W.bag - 2) { const pop = q(easeO((f - W.bag + 2) / 8), 20), sq = q(clamp01((f - W.sugar) / 6), 6); fxAt(out, `sugar${pop}|${sq}`, 300, 340, (p) => fxSugar(p, sq), off(cam, gat, 0.4, 1.6, 0.35), 0.42 * pop + 0.01, 0.48 * pop + 0.01); }
-        for (let k = 0; k < 5; k++) { const x = -9 + 4.5 * k + 0.5 * hh(k, 3), z = -6 - 3 * hh(k, 8); man(out, cam, CROWD[(k * 5) % 24], [x, gyAt(x, z), z], t, "smile_closed", { look: x > 0 ? -1 : 1 }); }
-      } else {
-        // she pushes back: arrows out from her, and a grin
-        man(out, cam, GIRL, gat, t, "grin", { look: 1, wave: q(0.7 + 0.25 * Math.sin(t * 9), 20) }, [W.pushing], 1.0);
-        if (f >= W.pushing - 3) { const n = q(Math.min(12, (f - W.pushing + 3) * 0.8), 2), ph = q(t % 4, 15); fxAt(out, `pressO${n}|${ph}`, 600, 600, (p) => fxPressIn(p, n, ph, "#e8792e", true), off(cam, gat, 0, 0.9, 0.3), 1.9); }
-        if (f >= W.back - 2) bang(out, f, W.back - 2, off(cam, gat, 0.55, 1.65, 0.25), 0.4);
-      }
+    case "road": {
+      // today: a child runs the towpath level with one small hump of water, people watching from the rail
+      const wx = waveX(18, f);
+      const stride = 0.75, phase = q((((3.0 * t) / (1.6 * stride)) % 1 + 1) % 1, 24);
+      add(out, cam, KID, [wx - 0.4, AQ[1] + DECK, AQ[2] + 4.2], { mode: "march", phase, expr: "laugh", blink: lidAt(t, KID.i), look: 1 }, { side: { dx: 1, dz: 0, so: { mode: "march", phase, stride, expr: "laugh" } }, near: 2.0 });
+      for (let k = 0; k < 6; k++) { const x = [3.4, 5.4, 8.2, 11, -12.5, -16][k]; man(out, cam, GUESTS[k + 5], IN(AQ, [x, DECK, 5.3]), t, f >= W.cars - 2 ? "laugh" : "smile", { wave: k % 3 === 0 && f >= W.today - 2 ? cheerWave(t, k, true) : undefined }, [W.cars]); }
       break;
     }
   }
   return out;
 };
 export { FPS };
-void after; void BALL_R; void lensAt; void fxBang; void fxWhat;
+void bodySide; void fxShadow; void sparkle;

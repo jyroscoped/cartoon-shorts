@@ -1,7 +1,6 @@
-// The whole film as one three.js scene: sky, the sets (sets.ts: the market square of Regensburg in 1654 with its stand,
-// houses and cathedral towers, and the museum room), the ball, its pump and the chains posed every frame from the story
-// (hero.ts), chimney smoke, clouds and the cast.
-// update(id, f, camera) poses everything for shot `id` at frame f (pure function of id + f).
+// The whole film as one three.js scene: sky, the sets (sets.ts: the Union Canal in 1834, three rooms and the 1995
+// aqueduct), the wave, boats, cars and ribbon posed every frame from the story (hero.ts), chimney smoke, clouds and the
+// cast. update(id, f, camera) poses everything for shot `id` at frame f (pure function of id + f).
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { staticFile } from "remotion";
@@ -13,10 +12,10 @@ import { TONE, CHAR, untone } from "../../engine/shade";
 import { NOINK } from "../../engine/ink";
 import { Pool, Actor, Fx, stage } from "./cast";
 import { FPS, SHOTS, camAt, V3, FOREGROUND, ShotDef, propPose, FOG_SHOT, aurAt } from "./story";
-import { ShortProps, buildSets, fgProp, SMOKE } from "./sets";
+import { ShortProps, buildSets, fgProp, SMOKE, WU } from "./sets";
 
 // ---------------- assets ----------------
-const KENNEY = ["lantern", "stall-red", "stall-green", "cart", "banner-red", "banner-green", "tree_oak", "tree_fat", "tree_default", "tree_cone"];
+const KENNEY = ["lantern", "cart", "tree_oak", "tree_fat", "tree_default", "tree_cone"];
 let kitP: Promise<Kit> | null = null;
 export const loadKit = () => {
   if (!kitP) {
@@ -43,23 +42,24 @@ const haloTex = () => ctex("sunHalo", 256, 256, (g) => {
 });
 /** per-shot sun override (camera-relative: az = degrees from the view direction toward screen right, el = elevation) */
 const SUN_SHOT: Record<number, { az?: number; el?: number }> = {
-  2: { az: 150, el: 34 }, 14: { az: 120, el: 30 },
+  1: { az: 128, el: 40 }, 2: { az: 125, el: 34 }, 3: { az: 130, el: 40 }, 4: { az: 120, el: 40 }, 5: { az: 125, el: 38 }, 6: { az: 120, el: 40 },
+  7: { az: 130, el: 38 }, 8: { az: 105, el: 13 }, 9: { az: 120, el: 40 }, 10: { az: -120, el: 40 }, 15: { az: 130, el: 40 }, 17: { az: 135, el: 38 },
+  18: { az: 100, el: 14 },
 };
-/** world-fixed sun for the square: [x, z] toward the sun, elevation (deg). From the south-west, behind the usual lens
- *  side (+z), so faces turned to the camera are lit at a rake from screen left, the stand's front is in light, and the
- *  horses throw their contact shadows to the right; golden: low from the west for long shadows and rim light */
-const SUN_WORLD: Record<number, [number, number, number]> = {
-  1: [-0.6, 0.8, 36], 3: [-0.6, 0.8, 36], 4: [-0.6, 0.8, 36], 5: [-0.6, 0.8, 35], 6: [-0.6, 0.8, 35], 7: [-0.6, 0.8, 36],
-  8: [-0.6, 0.8, 36], 12: [-0.6, 0.8, 38], 13: [-0.8, 0.6, 12], 15: [-0.8, 0.6, 10],
-};
-/** this short's light: a warm (not orange) afternoon with deeper cool shade, and a honey (not orange) golden hour */
+const SUN_WORLD: Record<number, [number, number, number]> = {};
+/** this short's light: a clear soft day with cool shade, and a honey (not orange) evening */
 const OVR: Partial<Record<LightName, Partial<LightPreset>>> = {
-  day: { lit: [1.62, 1.48, 1.24], shade: [0.27, 0.27, 0.37], charTint: [1.0, 0.95, 0.9], sunCol: "#fff0d8", fog: "#cdd6de" },
-  golden: { lit: [1.55, 1.06, 0.6], shade: [0.38, 0.28, 0.27], charTint: [1.0, 0.88, 0.74], sunCol: "#ffd7a8", fog: "#f0d6b4", sunDisc: "#ffe0b0" },
+  day: { lit: [1.6, 1.49, 1.28], shade: [0.28, 0.29, 0.38], charTint: [1.0, 0.95, 0.91], sunCol: "#fff2da", fog: "#cbd9e4" },
+  golden: { lit: [1.56, 1.1, 0.64], shade: [0.34, 0.29, 0.32], charTint: [1.0, 0.89, 0.76], sunCol: "#ffd7a8", fog: "#f0d6b4", sunDisc: "#ffe0b0" },
 };
 const SKY: Partial<Record<LightName, { c: string[]; e: number[] }>> = {
-  day: { c: ["#d6dde4", "#bccfe4", "#94b6de", "#6c9ad6", "#5086cc"], e: [0, 3, 9, 18, 40] },
+  day: { c: ["#d6e2ea", "#bbd2ea", "#93b9e2", "#699cda", "#4c87d0"], e: [0, 3, 9, 18, 40] },
   golden: { c: ["#f8dcae", "#efcaa4", "#d6b8b0", "#9eaccc", "#7290c4"], e: [0, 4, 10, 20, 40] },
+};
+/** the canal's own water colours: a calm green-blue in the day, plum and gold in the evening */
+const CANAL: Partial<Record<LightName, string[]>> = {
+  day: ["#2a7f84", "#3a86a0", "#86b4d4", "#9fdcd8", "#17505e", "#ffffff"],
+  golden: ["#37607a", "#6a6e96", "#f0bc8a", "#f0c09a", "#243e5c", "#ffe2b0"],
 };
 const smokeTex = () => ctex("smoke", 256, 256, (g) => {
   const p = new Pen(g);
@@ -162,7 +162,7 @@ export class World {
       this.clouds.push(m); R.add(m);
     }
 
-    // ---- the common, street, rooms and deck (static batches) ----
+    // ---- the canal, rooms and aqueduct (static) ----
     buildSets(R, kit, sightLines());
 
     // chimney smoke
@@ -174,7 +174,7 @@ export class World {
         m.layers.set(NOINK);
         this.smoke.push({ m, mat, top, k: k / n }); R.add(m);
       }
-    // the ball, its table, the pump, the chains
+    // the wave, boats, cars, ribbon, reels
     R.add(this.props.group);
     // the CAM agent's near framing objects: built once, never passed through the sight-line filter, toggled per frame
     for (const fg of FOREGROUND) {
@@ -250,6 +250,7 @@ export class World {
     const showSun = s.light === "golden";
     this.sunDisc.visible = this.sunHalo.visible = showSun;
     if (showSun) this.sunDisc.visible = false; // the low sun stays out of frame: only its glow
+    this.sunHalo.visible = showSun && id !== 8;
     if (showSun) {
       this.sunDisc.position.copy(cam.position).addScaledVector(sunDir, 900);
       this.sunDisc.scale.setScalar(2 * 900 * Math.tan(THREE.MathUtils.degToRad(1.7)));
@@ -262,6 +263,10 @@ export class World {
       mat.map = this.cloudMaps[s.light][i % 4];
       m.visible = !night;
     }
+    // ---- canal water colours (on-screen targets, tone-map-inverted) ----
+    const wc = CANAL[s.light] ?? CANAL.day!;
+    ["wNearC", "wMidC", "wFarC", "wCrest", "wTrough", "wGlint"].forEach((k, i) => untone(wc[i], WU[k].value as THREE.Color));
+    (WU.wShade.value as THREE.Vector3).set(0.55, 0.6, 0.74); WU.wTime.value = t;
     // ---- foreground framing objects: inside their frames AND their own shot (so a crossfade layer never shows them) ----
     for (const g of this.fgs) {
       g.o.visible = f >= g.a && f < g.b && g.a < s.b && g.b > s.a;
