@@ -1,5 +1,5 @@
-// The whole film as one three.js scene: sky, the sets (sets.ts: the Union Canal in 1834, three rooms and the 1995
-// aqueduct), the wave, boats, cars and ribbon posed every frame from the story (hero.ts), chimney smoke, clouds and the
+// The whole film as one three.js scene: sky, the sets (sets.ts: the River Irwell at Manchester in 1831, a swing
+// garden and a study), the chain bridge posed every frame from the story (hero.ts), chimney smoke, clouds and the
 // cast. update(id, f, camera) poses everything for shot `id` at frame f (pure function of id + f).
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
@@ -10,7 +10,7 @@ import { Pen } from "../../engine/toon";
 import { LIGHTS, LOOK, LightPreset, LightName } from "../../engine/lights";
 import { TONE, CHAR, untone } from "../../engine/shade";
 import { NOINK } from "../../engine/ink";
-import { Pool, Actor, Fx, stage } from "./cast";
+import { Pool, Actor, Fx, stage, SWINGGEO } from "./cast";
 import { FPS, SHOTS, camAt, V3, FOREGROUND, ShotDef, propPose, FOG_SHOT, aurAt } from "./story";
 import { ShortProps, buildSets, fgProp, SMOKE, WU } from "./sets";
 
@@ -42,9 +42,9 @@ const haloTex = () => ctex("sunHalo", 256, 256, (g) => {
 });
 /** per-shot sun override (camera-relative: az = degrees from the view direction toward screen right, el = elevation) */
 const SUN_SHOT: Record<number, { az?: number; el?: number }> = {
-  1: { az: 128, el: 40 }, 2: { az: 125, el: 34 }, 3: { az: 130, el: 40 }, 4: { az: 120, el: 40 }, 5: { az: 125, el: 38 }, 6: { az: 120, el: 40 },
-  7: { az: 130, el: 38 }, 8: { az: 105, el: 13 }, 9: { az: 120, el: 40 }, 10: { az: -120, el: 40 }, 15: { az: 130, el: 40 }, 17: { az: 135, el: 38 },
-  18: { az: 100, el: 14 },
+  1: { az: 128, el: 40 }, 2: { az: 125, el: 36 }, 3: { az: 135, el: 40 }, 4: { az: 130, el: 38 }, 5: { az: 120, el: 40 }, 6: { az: 125, el: 38 },
+  7: { az: 130, el: 38 }, 8: { az: 120, el: 40 }, 9: { az: 120, el: 36 }, 10: { az: 125, el: 40 }, 11: { az: 128, el: 40 }, 12: { az: 125, el: 42 },
+  13: { az: 105, el: 15 }, 15: { az: 105, el: 16 }, 17: { az: 130, el: 40 }, 18: { az: 102, el: 14 }, 19: { az: -120, el: 40 }, 20: { az: 110, el: 15 },
 };
 const SUN_WORLD: Record<number, [number, number, number]> = {};
 /** this short's light: a clear soft day with cool shade, and a honey (not orange) evening */
@@ -56,9 +56,9 @@ const SKY: Partial<Record<LightName, { c: string[]; e: number[] }>> = {
   day: { c: ["#d6e2ea", "#bbd2ea", "#93b9e2", "#699cda", "#4c87d0"], e: [0, 3, 9, 18, 40] },
   golden: { c: ["#ffcb74", "#ffb27a", "#ee9c98", "#b194bc", "#7a8cc4"], e: [0, 4, 10, 20, 40] },
 };
-/** the canal's own water colours: a calm green-blue in the day, plum and gold in the evening */
+/** the river's own water colours: a calm green-blue in the day, plum and gold in the evening */
 const CANAL: Partial<Record<LightName, string[]>> = {
-  day: ["#2a7f84", "#3a86a0", "#86b4d4", "#9fdcd8", "#17505e", "#ffffff"],
+  day: ["#3f7c78", "#4c88a0", "#8cb6d4", "#b4dcd6", "#27545a", "#ffffff"],
   golden: ["#4c667a", "#a87488", "#ffc078", "#ffc884", "#37425c", "#ffe29c"],
 };
 const smokeTex = () => ctex("smoke", 256, 256, (g) => {
@@ -162,7 +162,7 @@ export class World {
       this.clouds.push(m); R.add(m);
     }
 
-    // ---- the canal, rooms and aqueduct (static) ----
+    // ---- the river, the swing garden and the study (static) ----
     buildSets(R, kit, sightLines());
 
     // chimney smoke
@@ -174,7 +174,7 @@ export class World {
         m.layers.set(NOINK);
         this.smoke.push({ m, mat, top, k: k / n }); R.add(m);
       }
-    // the wave, boats, cars, ribbon, reels
+    // the bridge deck, chains, post, bolt
     R.add(this.props.group);
     // the CAM agent's near framing objects: built once, never passed through the sight-line filter, toggled per frame
     for (const fg of FOREGROUND) {
@@ -211,6 +211,7 @@ export class World {
   }
 
   private actor(i: number) { while (this.actors.length <= i) this.actors.push(new Actor(this.root)); return this.actors[i]; }
+  private swingActor: Actor | null = null;
   private fx(i: number) { while (this.fxs.length <= i) this.fxs.push(new Fx(this.root)); return this.fxs[i]; }
 
   update(id: number, f: number, cam: THREE.PerspectiveCamera, scene: THREE.Scene) {
@@ -286,17 +287,20 @@ export class World {
     const tint = s.light === "golden" ? "#ffcf9e" : "#ffffff";
     let ai = 0;
     const used: Actor[] = [];
+    if (this.swingActor) this.swingActor.mesh.visible = false;
     for (const p of st.places) {
       const sc2 = p.scale ?? 1;
-      if (!this.frustum.intersectsSphere(this.sph.set(this.v.set(p.x, p.y + 1.1 * sc2, p.z), 3.5))) continue;
-      const a = this.actor(ai++);
+      const swing = p.geo === "swing";
+      if (!this.frustum.intersectsSphere(this.sph.set(this.v.set(p.x, p.y + (swing ? -2.5 : 1.1 * sc2), p.z), swing ? 6 : 3.5))) continue;
+      const a = swing ? (this.swingActor ??= new Actor(this.root, SWINGGEO)) : this.actor(ai++);
       const [w, h, k] = p.size ?? [300, 500, 0.5];
       a.r = this.pool.req(p.key, w, h, k, p.draw);
       a.mesh.visible = true;
       a.mesh.position.set(p.x, p.y, p.z);
       a.mesh.rotation.set(0, p.yaw ?? Math.atan2(cam.position.x - p.x, cam.position.z - p.z), p.roll ?? 0);
       a.mesh.scale.set(p.mirror ? -sc2 : sc2, sc2, sc2);
-      if (a.mat.emissiveMap) a.mat.emissive.set(tint); // legacy emissive card until the CHAR agent's cardShade lands
+      if (a.mat.emissiveMap) a.mat.emissive.set(tint);
+      if (swing) a.mesh.rotation.set(0, 0, p.roll ?? 0); // legacy emissive card until the CHAR agent's cardShade lands
       a.mesh.castShadow = L.actorShadow; // day: soft contact blobs instead (CHAR agent)
       used.push(a);
     }

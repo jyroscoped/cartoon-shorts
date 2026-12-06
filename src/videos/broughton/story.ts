@@ -1,10 +1,10 @@
-// Timeline of "The Wave That Wouldn't Stop" (1834: John Scott Russell watches a canal boat stop, the water it was
-// pushing rolls on alone as one smooth hump, and he chases it on horseback): shots timed to the voice words
-// (voice/wave/words.json, frames = s x 30), the wave, boat and horse posed per frame, and the camera grammar of the
-// earlier shorts: smootherstep glides 18-40 f, every hold creeps in, big reframes are cuts, impacts are 7-frame kicks.
+// Timeline of "Left, Right, Splash" (1831: riflemen marching in step set the Broughton chain bridge bouncing until a
+// bolt snaps and a corner drops into the shallow River Irwell): shots timed to the voice words
+// (voice/broughton/words.json, frames = s x 30), the deck, tower, bolt, swing and soldiers posed per frame, and the
+// camera grammar of the earlier shorts: smootherstep glides, every hold creeps in, big reframes are cuts.
 import type { LightName } from "../../engine/lights";
 export const FPS = 30;
-export const TOTAL = 2000;
+export const TOTAL = 1990;
 export const D0 = 0.2; // ground level (m)
 export type V3 = [number, number, number];
 
@@ -14,68 +14,73 @@ export const easeOut = (u: number) => 1 - (1 - clamp01(u)) ** 4;
 const T = (f: number) => f / FPS;
 const add3 = (a: V3, b: V3): V3 => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
 
-// ---------------- key word frames (voice/wave/words.json) ----------------
+// ---------------- key word frames (voice/broughton/words.json) ----------------
 export const W = {
-  y1834: 2, engineer: 52, chased: 64, one: 75, wave: 92, horseback: 104, formile: 126, two: 142,
-  hes: 156, john: 160, russell: 181, canal: 206, edinburgh: 218, working: 246, how: 260, boats: 273, faster: 282,
-  boat: 301, comes: 308, pulled: 328, horses: 345, then: 365, suddenly: 371, stops: 380,
-  water: 403, pushing: 421, keeps: 432, piles: 465, up: 476, front: 483, rolls: 495, alone: 511,
-  smooth: 532, hump: 542, thirty: 565, feet: 574, foot: 592, high: 599, sliding: 614,
-  normal: 651, spread: 670, fade: 687, thisone: 700, going: 729,
-  so: 745, jumps: 758, horse: 773, follows: 785, eight: 821, miles: 826, hour: 840,
-  break1: 861, spread2: 873, shrinks: 904, until: 925, loses: 933, bends: 951,
-  luckily: 970, hooked: 994, builds: 1016, tank: 1034, home: 1042,
-  unluckily: 1057, scientists: 1087, day: 1107, believe: 1125, him: 1136,
-  see: 1147, shallow: 1158, taller: 1190, travels: 1208, faster2: 1220, shorter: 1235,
-  hump2: 1258, wants: 1274, flat: 1293, pancake: 1316, batter: 1329,
-  tall: 1351, middle: 1360, rushing: 1377, forward: 1388, catch: 1400, edges: 1419,
-  cancel: 1443, so2: 1467, holds: 1481, shape: 1492, rollson: 1505,
-  science: 1525, century: 1547, computers: 1570, catchup: 1594, now: 1621, studied: 1647, sending: 1661, light: 1671, glass: 1688, fibres: 1696,
-  and95: 1716, y1995: 1722, named: 1763, bridge: 1784, man: 1805, raced: 1817, wave2: 1828, horse2: 1843,
-  today: 1862, carries: 1872, over: 1913, busy: 1919, road: 1928, cars: 1943,
+  some: 0, soldiers: 4, england: 21, helped: 34, wreck: 40, bridge: 45, walking: 74, time: 86,
+  its: 102, y1831: 106, manchester: 137, broughton: 168, hangs: 186, iron: 204, chains: 209, over: 222, river: 228,
+  seventyfour: 242, riflemen: 256, marching: 270, home: 280, training: 291, four: 309, sideby: 316,
+  incharge: 349, young: 366, lieutenant: 373, named: 383, fitzgerald: 388, remember: 415, name: 427,
+  they: 440, step: 442, onto: 448, left: 474, right: 483, left2: 491, right2: 500,
+  and1: 512, deck: 517, starts: 523, bouncing: 529, exactly: 549, intime: 561, boots: 577,
+  sensible: 594, might: 609, stop: 614, these: 632, think: 643, wonderful: 651,
+  some2: 670, whistle: 675, tune: 694, stamp: 706, along: 714, make: 734, bounce: 741, more: 755,
+  higher: 769, higher2: 778, higher3: 791,
+  then: 806, bang: 816, ragged: 838, volley: 848, rifles: 858,
+  an: 878, post: 890, topples: 896, one: 918, corner: 923, drops: 932, forty: 962, men: 971, thrown: 982, water: 998, against: 1014, thechains: 1024,
+  luckily: 1045, onlyw: 1069, two: 1079, feet: 1083, deep: 1089, nobody: 1108, dies: 1118,
+  unluckily: 1140, twenty: 1159, hurt: 1169, broken: 1192, bones: 1202,
+  see: 1221, abridge: 1234, own: 1263, natural: 1270, bounce2: 1279,
+  works: 1299, childs: 1310, swing: 1321, onesmall: 1341, push: 1352, nothing: 1372,
+  but: 1387, timeit: 1389, every: 1397, push2: 1401, justright: 1414, swing2: 1434, climbs: 1442, higher4: 1450, higher5: 1463,
+  those: 1478, boots2: 1483, pushing: 1498, together: 1506, rightw: 1523, beat: 1536,
+  abadly: 1550, bolt: 1568, snapped: 1574, itwas: 1595, weak: 1601, andthe: 1619, marching2: 1624, finished: 1635, off: 1645,
+  soon: 1659, british: 1667, army: 1675, order: 1692, crossing: 1700, brk: 1736, step2: 1741,
+  andman: 1753, man: 1757, paid: 1770, build: 1777, bridge3: 1787, his: 1806, wasf: 1819, fitz2: 1823, too: 1838,
+  thelt: 1851, lt2: 1853, just: 1866, stomped: 1871, own2: 1884, dads: 1892, bridge4: 1901, into: 1914, river2: 1921,
 };
 
 // ---------------- places ----------------
-/** the canal runs along +x; water surface WY, half width HW; the towpath is on its +z side (z = zc + 3.5 .. 7) */
-export const HW = 3.5, WY = D0 - 0.28, PATH_Z = 5.1;
-/** the canal bends away toward -z past BEND (where Russell loses the wave) */
-export const BEND = 118;
-export const zc = (x: number) => (x < BEND ? 0 : -((x - BEND) ** 2) / 45);
-/** rooms (interiors) and the 1995 aqueduct */
-export const TANK: V3 = [-900, D0, 300], STUDY: V3 = [-900, D0, 340], COMP: V3 = [-900, D0, 380];
-export const AQ: V3 = [700, D0, 700];
-export const DECK = 5.4; // aqueduct towpath height above the road
+/** the river runs along +x between z = -HW and +HW, water surface WY (about two feet deep over a flat bed) */
+export const HW = 11, WY = D0 - 1.45;
+/** the chain bridge spans z at x = 0: deck half length L, half width BW, deck level DY, tower top TOPY */
+export const L = HW + 0.6, BW = 2.3, DY = D0 + 0.16, TOPY = D0 + 5.2, ANCH = L + 6;
+/** feet of someone standing knee deep in the river */
+export const WADE = WY - 0.55;
+export const SB = -52; // x of the old stone bridge where they "break step"
+export const SWING: V3 = [-600, D0, 600], STUDY: V3 = [-900, D0, 340];
 export const CARD_AT: V3 = [0, 150, 1500];
 export const CARD_CAM: V3 = [CARD_AT[0], CARD_AT[1], CARD_AT[2] + 7.6];
 
 // ---------------- shots ----------------
 export type Light = LightName;
-export type Crowd = "hook" | "intro" | "boat" | "bow" | "hump" | "fade" | "jump" | "bends" | "tank" | "doubt"
-  | "speedcard" | "pancake" | "catch" | "balance" | "computer" | "fibre" | "naming" | "road";
+export type Crowd = "hook" | "town" | "road" | "officer" | "stepon" | "bouncing" | "sensible" | "whistle" | "higher" | "bang"
+  | "collapse" | "shallow" | "hurt" | "natural" | "swing" | "boots" | "bolt" | "breakstep" | "owner" | "ending";
 export type ShotDef = { id: number; a: number; b: number; light: Light; crowd: Crowd; sunAz?: number; sunEl?: number; pool?: number };
 export const SHOTS: ShotDef[] = [
-  { id: 1, a: 0, b: 152, light: "day", crowd: "hook" },
-  { id: 2, a: 152, b: 297, light: "day", crowd: "intro" },
-  { id: 3, a: 297, b: 397, light: "day", crowd: "boat" },
-  { id: 4, a: 397, b: 526, light: "day", crowd: "bow", pool: 0.12 },
-  { id: 5, a: 526, b: 649, light: "day", crowd: "hump" },
-  { id: 6, a: 649, b: 743, light: "day", crowd: "fade", pool: 0.12 },
-  { id: 7, a: 743, b: 852, light: "day", crowd: "jump" },
-  { id: 8, a: 852, b: 968, light: "golden", crowd: "bends" },
-  { id: 9, a: 968, b: 1055, light: "day", crowd: "tank", pool: 0.35 },
-  { id: 10, a: 1055, b: 1143, light: "day", crowd: "doubt", pool: 0.4 },
-  { id: 11, a: 1143, b: 1256, light: "day", crowd: "speedcard" },
-  { id: 12, a: 1256, b: 1342, light: "day", crowd: "pancake" },
-  { id: 13, a: 1342, b: 1433, light: "day", crowd: "catch" },
-  { id: 14, a: 1433, b: 1523, light: "day", crowd: "balance" },
-  { id: 15, a: 1523, b: 1621, light: "day", crowd: "computer", pool: 0.35 },
-  { id: 16, a: 1621, b: 1714, light: "day", crowd: "fibre" },
-  { id: 17, a: 1714, b: 1857, light: "day", crowd: "naming" },
-  { id: 18, a: 1857, b: TOTAL, light: "golden", crowd: "road" },
+  { id: 1, a: 0, b: 96, light: "day", crowd: "hook" },
+  { id: 2, a: 96, b: 238, light: "day", crowd: "town" },
+  { id: 3, a: 238, b: 346, light: "day", crowd: "road" },
+  { id: 4, a: 346, b: 440, light: "day", crowd: "officer", pool: 0.12 },
+  { id: 5, a: 440, b: 512, light: "day", crowd: "stepon" },
+  { id: 6, a: 512, b: 594, light: "day", crowd: "bouncing" },
+  { id: 7, a: 594, b: 670, light: "day", crowd: "sensible" },
+  { id: 8, a: 670, b: 769, light: "day", crowd: "whistle", pool: 0.1 },
+  { id: 9, a: 769, b: 806, light: "day", crowd: "higher" },
+  { id: 10, a: 806, b: 878, light: "day", crowd: "bang", pool: 0.12 },
+  { id: 11, a: 878, b: 1043, light: "day", crowd: "collapse" },
+  { id: 12, a: 1043, b: 1138, light: "day", crowd: "shallow" },
+  { id: 13, a: 1138, b: 1219, light: "golden", crowd: "hurt" },
+  { id: 14, a: 1219, b: 1294, light: "day", crowd: "natural" },
+  { id: 15, a: 1294, b: 1476, light: "golden", crowd: "swing" },
+  { id: 16, a: 1476, b: 1548, light: "day", crowd: "boots" },
+  { id: 17, a: 1548, b: 1655, light: "day", crowd: "bolt", pool: 0.2 },
+  { id: 18, a: 1655, b: 1749, light: "golden", crowd: "breakstep" },
+  { id: 19, a: 1749, b: 1848, light: "day", crowd: "owner", pool: 0.4 },
+  { id: 20, a: 1848, b: TOTAL, light: "golden", crowd: "ending" },
 ];
 /** crossfades (frames) at place/time changes; a white 4-frame flash after the hook */
-export const XFADE: Record<number, number> = { 8: 10, 9: 10, 10: 8, 11: 8, 12: 8, 13: 8, 14: 8, 15: 10, 16: 8, 17: 12, 18: 12 };
-export const FLASH_AT = 152;
+export const XFADE: Record<number, number> = { 13: 10, 14: 8, 15: 10, 16: 8, 17: 8, 18: 10, 19: 10, 20: 10 };
+export const FLASH_AT = 96;
 
 export const shotAt = (f: number) => SHOTS.find((s) => f >= s.a && f < s.b) ?? SHOTS[SHOTS.length - 1];
 export const layersAt = (f: number): { id: number; alpha: number }[] => {
@@ -86,73 +91,103 @@ export const layersAt = (f: number): { id: number; alpha: number }[] => {
   return [{ id: shotAt(f).id, alpha: 1 }];
 };
 
-// ---------------- the posed wave, boat and horse ----------------
-/** the freed wave's centre: it gathers at the bow (x 1.4), lets go on "rolls" and reaches its speed in half a second */
-const released = (f: number) => { const u = Math.max(0, (f - (W.rolls - 3)) / FPS); return 1.4 + 3.4 * (u < 0.5 ? u * u : u - 0.25); };
-export const waveX = (id: number, f: number): number => {
-  if (id === 1) return 40 + 3.6 * (f / FPS);
-  if (id >= 4 && id <= 6) return released(f);
-  if (id === 7) return released(743) + 3.4 * ((f - 743) / FPS);
-  if (id === 8) return 112 + 4.2 * ((f - 852) / FPS);
-  if (id === 18) return AQ[0] - 8.5 + 3.0 * ((f - 1851) / FPS);
-  return -300;
-};
-export const waveH = (id: number, f: number): number => {
-  if (id === 4) return 0.2 * smooth((f - (W.water - 3)) / 30) + 0.5 * smooth((f - (W.piles - 6)) / 22);
-  if (id === 8) return 0.7 - 0.34 * smooth((f - (W.shrinks - 3)) / 44);
-  if (id === 18) return 0.42;
-  if (id === 6 && f < W.thisone - 3) return 0; // the ordinary ripples have the water to themselves
-  return 0.7;
-};
-/** the canal boat's bow: it comes on at 2.4 m/s and stops dead on "stops" */
-export const boatX = (id: number, f: number): number => {
-  if (id === 18) return AQ[0] + 4;
-  if (f >= W.stops - 3) return 0.25 * easeOut((f - (W.stops - 3)) / 10);
-  return -2.4 * ((W.stops - 3 - f) / FPS);
-};
-/** Russell and his horse on the towpath: x, and 0 = on foot beside it .. 1 = in the saddle; gallop 0..1 */
-export const rider = (id: number, f: number): { x: number; up: number; gallop: number; show: boolean } => {
-  if (id === 1) return { x: waveX(1, f) - 1.6, up: 1, gallop: 1, show: true };
-  if (id === 7) {
-    const go = Math.max(0, (f - (W.horse + 2)) / FPS), d = go < 1 ? 2.6 * go * go : 2.6 + 5.2 * (go - 1);
-    return { x: 31.6 + d, up: smooth((f - (W.jumps - 3)) / 14), gallop: f > W.horse + 2 ? 1 : 0, show: true };
+// ---------------- the posed bridge ----------------
+/** frames per bounce = frames per footfall (a full stride is two footfalls) */
+export const BEAT = 18;
+export const bounceAmp = (id: number, f: number): number => {
+  switch (id) {
+    case 1: return 0.26 + 0.1 * smooth((f - W.wreck) / 20);
+    case 5: return 0.05 * smooth((f - W.left) / 30);
+    case 6: return 0.04 + 0.18 * smooth((f - (W.starts - 3)) / 40);
+    case 7: return 0.22;
+    case 8: return 0.22 + 0.1 * smooth((f - (W.make - 3)) / 24);
+    case 9: return 0.32 + 0.16 * smooth((f - 769) / 30);
+    case 10: return 0.48 * (1 - 0.7 * smooth((f - (W.bang - 2)) / 20));
+    case 11: return 0.14 * (1 - smooth((f - (W.one - 8)) / 14));
+    case 17: return f >= W.andthe - 3 ? 0.4 : 0;
+    default: return 0;
   }
-  if (id === 8) {
-    const x = Math.min(waveX(8, f) - 2.6, 116.2), stop = f >= W.loses - 4;
-    return { x: stop ? Math.min(116.6, x + 0.4) : x, up: 1, gallop: x < 116.1 && !stop ? 1 : 0, show: true };
-  }
-  return { x: 0, up: 0, gallop: 0, show: false };
+};
+export const bounceAt = (id: number, f: number) => -bounceAmp(id, f) * Math.sin((Math.PI * 2 * f) / BEAT);
+/** the iron post at the (+x, +z) corner: 0 upright .. 1 toppled; the deck corner: 0 level .. 1 in the river */
+export const topple = (id: number, f: number): number => {
+  if (id === 10) return 0.06 * smooth((f - (W.bang - 2)) / 6);
+  if (id === 11) return 0.06 + 0.94 * Math.pow(clamp01((f - (W.topples - 6)) / 26), 2);
+  return id === 12 || id === 13 || id === 20 ? 1 : 0;
+};
+export const dropK = (id: number, f: number): number => {
+  if (id === 10) return 0.07 * smooth((f - (W.bang - 1)) / 5);
+  if (id === 11) return 0.07 + 0.93 * Math.pow(clamp01((f - (W.one - 4)) / 18), 2);
+  return id === 12 || id === 13 || id === 20 ? 1 : 0;
+};
+export const DROP = DY - (WY - 0.3);
+export const deckY = (x: number, z: number, id: number, f: number): number => {
+  const end = Math.max(0, Math.cos((Math.PI * z) / (2 * L)));
+  const wz = Math.pow(clamp01((z + L * 0.45) / (1.45 * L)), 1.5), wx = 0.3 + 0.7 * clamp01((x + BW) / (2 * BW));
+  return DY + bounceAt(id, f) * end - DROP * dropK(id, f) * wz * wx;
+};
+/** the bolt that holds the chain at its ground anchor: 0 whole .. 1 snapped */
+export const boltK = (id: number, f: number): number => {
+  if (id === 10) return easeOut((f - (W.bang - 2)) / 6);
+  if (id === 17) return easeOut((f - (W.snapped - 2)) / 6);
+  return id === 11 || id === 12 || id === 13 || id === 20 ? 1 : 0;
+};
+/** the child's swing: angle (radians) */
+export const swingA = (f: number): number => {
+  const amp = 0.012 + 0.075 * smooth((f - (W.push - 3)) / 10) * (1 - 0.5 * smooth((f - W.push - 12) / 20))
+    + 0.2 * smooth((f - (W.push2 - 3)) / 12) + 0.3 * smooth((f - (W.justright + 2)) / 16) + 0.32 * smooth((f - (W.climbs + 2)) / 18);
+  return amp * Math.sin((Math.PI * 2 * (f - (W.push - 3))) / 34);
 };
 
-export type PropPose = {
-  t: number;
-  wave: { x: number; h: number; z: number; len: number; yaw: number };
-  boat: { x: number; show: boolean; bob: number };
-  tow: number;      // tow rope: 0 slack .. 1 taut
-  measure: number;  // the yellow measuring arrow along the hump (30 ft) 0..1
-  measureH: number; // and the one up it (a foot or so) 0..1
-  tank: number;     // the little wave in his home tank: x offset (m)
-  reel: number;     // computer tape reels' angle
-  ribbon: number;   // the naming ribbon: 0 whole .. 1 cut and fallen
-  cars: number;     // road traffic time (s)
+// ---------------- the column ----------------
+export const ROWS = 11, LANES = [-1.5, -0.5, 0.5, 1.5], GAP = 1.45;
+/** z of the front rank (they march toward -z); NaN = no column in this shot */
+export const headZ = (id: number, f: number): number => {
+  const s = SHOTS[id - 1], t = (f - s.a) / FPS;
+  switch (id) {
+    case 1: return -7.0 - 1.1 * t;
+    case 3: return 20.5 - 1.35 * t;
+    case 4: return 15.6;
+    case 5: return L + 0.6 - 1.25 * t;
+    case 6: return 1.5 - 1.1 * t;
+    case 7: return -3.0 - 1.0 * t;
+    case 8: return -4.6 - 1.0 * t;
+    case 9: return -7.0 - 1.0 * t;
+    case 10: return -8.0 - 1.0 * (Math.min(f, W.bang) - s.a) / FPS;
+    case 11: case 12: case 13: case 20: return -8.4;
+    case 17: return f >= W.andthe - 3 ? -6.0 - 1.0 * t : NaN;
+    default: return NaN;
+  }
 };
-export const propPose = (id: number, f: number): PropPose => {
-  const wx = waveX(id, f), onAq = id === 18;
-  const z = onAq ? AQ[2] : zc(wx);
-  const yaw = onAq ? 0 : -Math.atan((zc(wx + 1) - zc(wx - 1)) / 2);
-  return {
-    t: f / FPS,
-    wave: { x: wx, h: waveH(id, f), z, len: onAq ? 1.3 : 2.0, yaw },
-    boat: { x: boatX(id, f), show: id === 3 || id === 4 || id === 5 || id === 18, bob: f > W.stops ? 0.02 : 0.008 },
-    tow: id === 3 && f < W.stops - 3 ? 1 : 0.2,
-    measure: id === 5 && f < W.sliding - 3 ? smooth((f - (W.thirty - 6)) / 12) : 0,
-    measureH: id === 5 && f < W.sliding - 3 ? smooth((f - (W.foot - 6)) / 8) : 0,
-    tank: -0.95 + 1.9 * smooth((f - (W.builds - 14)) / 62),
-    reel: id === 15 ? (f / FPS) * (f > W.computers - 4 ? 7 : 1.2) : 0,
-    ribbon: id === 18 ? 1 : smooth((f - (W.named - 3)) / 12),
-    cars: f / FPS,
-  };
+const hh = (i: number, s = 0) => { const v = Math.sin(i * 127.1 + s * 311.7) * 43758.5453; return v - Math.floor(v); };
+export type Man = { i: number; x: number; y: number; z: number; state: "march" | "stand" | "air" | "water"; u: number; land: number };
+/** every rifleman of the column posed at (shot, frame): marching in step, or thrown from the dropping corner */
+export const column = (id: number, f: number): Man[] => {
+  const hz = headZ(id, f), out: Man[] = [];
+  if (!isFinite(hz)) return out;
+  const after = id === 11 || id === 12 || id === 13 || id === 20;
+  for (let r = 0; r < ROWS; r++) for (let l = 0; l < 4; l++) {
+    const i = r * 4 + l, x = LANES[l], z = hz + r * GAP + (after ? 0.3 * (hh(i, 1) - 0.5) : 0);
+    if (!after) {
+      out.push({ i, x, y: Math.abs(z) < L ? deckY(x, z, id, f) : D0 + 0.02, z, state: id === 4 || (id === 10 && f >= W.bang) ? "stand" : "march", u: 0, land: 0 });
+      continue;
+    }
+    const falls = z > -7.0 + 1.5 * (l < 2 ? 1 : 0);
+    if (!falls) { if (id !== 11 && z > -L - 3) continue; out.push({ i, x, y: Math.abs(z) < L ? deckY(x, z, id, f) : D0 + 0.02, z, state: "stand", u: 0, land: 0 }); continue; }
+    const t0 = W.forty - 12 + 30 * hh(i, 2) + 0.6 * (L - Math.min(L, z)), dur = 20, land = t0 + dur;
+    const wx = x + 1.0 + 3.6 * hh(i, 3), wz = Math.max(-1.5, Math.min(HW - 1.2, z + 2.4 * (hh(i, 4) - 0.5)));
+    const u = id === 11 ? (f - t0) / dur : 1;
+    if (u <= 0) out.push({ i, x, y: deckY(x, z, id, f), z, state: "stand", u: 0, land });
+    else if (u < 1) {
+      const y0 = deckY(x, z, id, t0);
+      out.push({ i, x: x + (wx - x) * u, y: y0 + (WADE - y0) * u * u + 1.3 * Math.sin(Math.PI * u), z: z + (wz - z) * u, state: "air", u, land });
+    } else out.push({ i, x: wx, y: WADE, z: wz, state: "water", u: 1, land });
+  }
+  return out;
 };
+
+export type PropPose = { t: number; id: number; f: number; bridge: boolean; swing: number };
+export const propPose = (id: number, f: number): PropPose => ({ t: f / FPS, id, f, bridge: id !== 15, swing: id === 15 ? swingA(f) : 0 });
 /** no aurora in this short (world.ts reads it for the sky shader) */
 export const aurAt = (_id: number, _f: number) => 0;
 
@@ -183,82 +218,59 @@ const pushK = (f: number, f0: number, rate: number, punch = 0, n = 35) => {
 };
 const dolly = (pos: V3, look: V3, k: number, rest: Partial<Cam> = {}): Shot =>
   ({ pos: [look[0] + (pos[0] - look[0]) * k, look[1] + (pos[1] - look[1]) * k, look[2] + (pos[2] - look[2]) * k], look, ...rest });
-const IN = (o: V3, d: V3): V3 => add3(o, d);
+/** a camera that creeps in from f0: position, target, field of view, roll */
+const cam = (f0: number, pos: V3, look: V3, fov: number, roll = 0, rate = 0.0026, punch = 0.006) =>
+  (f: number) => dolly(pos, look, pushK(f, f0, rate, punch), { fov, roll });
 const SC = (f0: number) => (f: number) => dolly(CARD_CAM, CARD_AT, pushK(f, f0, 0.0016), { fov: 40 });
-const A = (d: V3): V3 => add3(AQ, d);
+const SW = (d: V3): V3 => add3(SWING, d);
+const ST = (d: V3): V3 => add3(STUDY, d);
+const BOLT: V3 = [2.45, D0 + 0.55, ANCH];
+export const BOLT_AT = BOLT;
 
-// 1: hook: from the far bank, Russell galloping level with one hump of water; the hump close; Russell close; then high
-// behind them as the pair run away down the canal
-const S1a = (f: number) => { const x = waveX(1, f); return dolly([x + 4.5, 2.9, -10.5], [x - 0.8, 1.15, 1.8], pushK(f, 0, 0.0018, 0.004), { fov: 54, roll: -0.04 }); };
-const S1b = (f: number) => { const x = waveX(1, f); return dolly([x + 5.8, 2.55, -7.5], [x - 0.3, 0.95, 1.4], pushK(f, W.wave - 3, 0.003, 0.007), { fov: 44, roll: 0.05 }); };
-const S1c = (f: number) => { const x = rider(1, f).x; return dolly([x + 6.4, 2.1, 0.2], [x + 0.2, 2.0, PATH_Z], pushK(f, W.horseback - 3, 0.003, 0.006), { fov: 44, roll: -0.04 }); };
-const S1d = (f: number) => { const x = waveX(1, f); return dolly([x - 12, 6.6, -3.4], [x + 4, 0.2, 1.8], pushK(f, W.formile - 3, 0.0026, 0.005), { fov: 50, roll: 0.03 }); };
-// 2: Russell on the towpath; the canal and Edinburgh from high up; Russell thinking about boats
-const S2a = (f: number) => dolly([-28.4, 1.75, 10.4], [-30.1, 1.4, PATH_Z], pushK(f, 148, 0.0028, 0.007), { fov: 44, roll: 0.03 });
-const S2b = (f: number) => dolly([-46, 15, 30], [6, 2.5, -14], pushK(f, W.canal - 3, 0.0024, 0.005), { fov: 52, roll: -0.02 });
-const S2c = (f: number) => dolly([-32.8, 1.9, 10.2], [-29.9, 1.85, PATH_Z], pushK(f, W.working - 3, 0.0028, 0.006), { fov: 46, roll: -0.04 });
-// 3: the boat coming on behind its two horses, down the canal; the horses side on; the boat from the far bank, stopping
-const S3a = (f: number) => dolly([17, 3.3, -2.6], [0.5, 1.0, 2.6], pushK(f, 293, 0.0026, 0.006), { fov: 48, roll: 0.03 });
-const S3b = (f: number) => { const x = boatX(3, f); return dolly([x + 13.5, 1.9, -5.6], [x + 9.6, 1.45, PATH_Z], pushK(f, W.pulled - 3, 0.0028, 0.006), { fov: 48, roll: -0.04 }); };
-const S3c = (f: number) => dolly([4.8, 2.7, -8.8], [-1.8, 0.9, 1.0], pushK(f, W.then - 3, 0.0026, 0.007), { fov: 50, roll: 0.03 });
-// 4: close on the bow as the water runs on; side on as it piles up; from over the boat as it rolls away alone
-const S4a = (f: number) => dolly([7.6, 3.3, -6.6], [0.2, 0.3, 0.9], pushK(f, 393, 0.003, 0.006), { fov: 44, roll: -0.03 });
-const S4b = (f: number) => dolly([2.6, 1.35, -7.4], [1.3, 0.35, 0.6], pushK(f, W.piles - 3, 0.003, 0.007), { fov: 44, roll: 0.04 });
-const S4c = (f: number) => { const x = 1.4 + 0.55 * (waveX(4, f) - 1.4); return dolly([-6.5, 4.4, -5.8], [x + 1.2, 0.1, 0.4], pushK(f, W.rolls - 3, 0.0022, 0.005), { fov: 48, roll: -0.03 }); };
-// 5: the hump measured, seen on the quarter; then from high behind as it slides down the canal
-const S5a = (f: number) => { const x = waveX(5, f); return dolly([x + 8.6, 3.5, -9.2], [x, 0.35, 0], pushK(f, 522, 0.0018, 0.004), { fov: 48, roll: 0.03 }); };
-const S5b = (f: number) => { const x = waveX(5, f); return dolly([x - 10.5, 5.6, -1.6], [x + 4, 0, 0.2], pushK(f, W.sliding - 3, 0.0026, 0.005), { fov: 46, roll: -0.03 }); };
-// 6: ordinary ripples spreading and fading, from above; the hump coming straight on, low
-const S6a = (f: number) => dolly([28.5, 4.6, -6.2], [24, -0.1, 0.2], pushK(f, 645, 0.0028, 0.006), { fov: 46, roll: -0.03 });
-const S6b = (f: number) => { const x = waveX(6, f); return dolly([x + 10.5, 3.0, -5.6], [x - 0.4, 0.4, 0.8], pushK(f, W.thisone - 3, 0.003, 0.007), { fov: 44, roll: 0.04 }); };
-// 7: he swings up onto the horse; the chase from the far bank; close on the pair at speed
-const S7a = (f: number) => dolly([28.6, 1.9, 11.8], [31.4, 1.65, PATH_Z], pushK(f, 739, 0.0026, 0.006), { fov: 46, roll: -0.03 });
-const S7b = (f: number) => { const x = rider(7, f).x; return dolly([x + 5.5, 3.0, -10.4], [x + 0.2, 1.2, 1.9], pushK(f, W.follows - 3, 0.0022, 0.005), { fov: 54, roll: 0.04 }); };
-const S7c = (f: number) => { const x = rider(7, f).x; return dolly([x + 6.8, 1.9, 0.4], [x + 0.3, 2.0, PATH_Z], pushK(f, W.eight - 3, 0.003, 0.006), { fov: 44, roll: -0.04 }); };
-// 8: golden: the hump still whole, side on; lower as it shrinks; from behind Russell as it goes round the bend
-const S8a = (f: number) => { const x = waveX(8, f); return dolly([x + 5.6, 2.8, -7.8], [x - 0.5, 0.65, 0.9], pushK(f, 848, 0.0024, 0.005), { fov: 46, roll: 0.03 }); };
-const S8b = (f: number) => { const x = waveX(8, f); return dolly([x + 8.0, 3.4, -8.4], [x - 1.4, 0.9, 1.9], pushK(f, W.shrinks - 9, 0.003, 0.006), { fov: 42, roll: -0.04 }); };
-const S8c = (f: number) => dolly([106.0, 5.0, 4.4], [123, 0.8, 4.0], pushK(f, W.until - 3, 0.0028, 0.006), { fov: 48, roll: 0.02 });
-// 9: his own wave tank at home; close on the little hump
-const S9a = (f: number) => dolly(IN(TANK, [0.9, 2.1, 3.8]), IN(TANK, [0, 1.25, -0.8]), pushK(f, 963, 0.0028, 0.006), { fov: 46, roll: -0.03 });
-const S9b = (f: number) => dolly(IN(TANK, [1.7, 1.75, 1.5]), IN(TANK, [0.2, 1.05, -0.45]), pushK(f, W.builds - 3, 0.003, 0.006), { fov: 44, roll: 0.04 });
-// 10: the learned gentlemen; close as they shake their heads
-const S10a = (f: number) => dolly(IN(STUDY, [0.1, 1.95, 5.9]), IN(STUDY, [-0.2, 1.3, -0.7]), pushK(f, 1051, 0.0028, 0.006), { fov: 46, roll: 0.03 });
-const S10b = (f: number) => dolly(IN(STUDY, [0.1, 1.8, 3.4]), IN(STUDY, [-0.72, 1.5, -0.9]), pushK(f, W.day - 3, 0.003, 0.006), { fov: 44, roll: -0.04 });
-// 15: a century on: the computer room; close on the spinning reels
-const S15a = (f: number) => dolly(IN(COMP, [0.9, 2.0, 4.3]), IN(COMP, [0, 1.4, -0.8]), pushK(f, 1518, 0.0028, 0.006), { fov: 46, roll: -0.03 });
-const S15b = (f: number) => dolly(IN(COMP, [0.9, 2.0, 4.3]), IN(COMP, [0.08, 1.4, -1.2]), pushK(f, W.computers - 3, 0.003, 0.006), { fov: 44, roll: 0.04 });
-// 17: 1995: the ribbon on the new aqueduct; its side from the road with the plaque; close on the plaque
-const S17a = (f: number) => dolly(A([2.4, DECK + 2.2, 11.6]), A([0, DECK + 1.25, 4.6]), pushK(f, 1708, 0.0026, 0.006), { fov: 46, roll: 0.03 });
-const S17b = (f: number) => dolly(A([6.5, 2.6, 22]), A([0, 4.6, 5]), pushK(f, W.named - 3, 0.0026, 0.006), { fov: 50, roll: -0.03 });
-const S17c = (f: number) => dolly(A([1.1, 4.7, 12.6]), A([0, DECK - 0.65, 6.1]), pushK(f, W.man - 3, 0.003, 0.007), { fov: 36, roll: 0.04 });
-// 18: golden: the canal carried high over the road, from above; then from the road as the cars pass under, craning up
-const S18a = (f: number) => { const x = waveX(18, f) - AQ[0]; return dolly(A([x - 4.6, 10.4, 15.5]), A([x + 1.3, 4.9, 2.4]), pushK(f, 1851, 0.0024, 0.005), { fov: 48, roll: -0.03 }); };
-const S18b = (f: number) => { const u = glide((f - W.busy - 20) / 60); return dolly(A([3.5, 2.0 + 5.5 * u, 25]), A([0, 3.8 + 0.6 * u, 3]), pushK(f, W.over - 3, 0.0026, 0.005), { fov: 52, roll: 0.02 }); };
-
+/** cut keys: [frame, camera] */
 const CAMS: Record<number, Key[]> = {
-  1: [{ f: 0, s: S1a }, { f: W.wave - 3, cut: true, s: S1b }, { f: W.horseback - 3, cut: true, s: S1c }, { f: W.formile - 3, cut: true, s: S1d }],
-  2: [{ f: 148, s: S2a }, { f: W.canal - 3, cut: true, s: S2b }, { f: W.working - 3, cut: true, s: S2c }],
-  3: [{ f: 293, s: S3a }, { f: W.pulled - 3, cut: true, s: S3b }, { f: W.then - 3, cut: true, s: S3c }],
-  4: [{ f: 393, s: S4a }, { f: W.piles - 3, cut: true, s: S4b }, { f: W.rolls - 3, cut: true, s: S4c }],
-  5: [{ f: 522, s: S5a }, { f: W.sliding - 3, cut: true, s: S5b }],
-  6: [{ f: 645, s: S6a }, { f: W.thisone - 3, cut: true, s: S6b }],
-  7: [{ f: 739, s: S7a }, { f: W.follows - 3, cut: true, s: S7b }, { f: W.eight - 3, cut: true, s: S7c }],
-  8: [{ f: 847, s: S8a }, { f: W.shrinks - 9, cut: true, s: S8b }, { f: W.until - 3, cut: true, s: S8c }],
-  9: [{ f: 963, s: S9a }, { f: W.builds - 3, cut: true, s: S9b }],
-  10: [{ f: 1051, s: S10a }, { f: W.day - 3, cut: true, s: S10b }],
-  11: [{ f: 1139, s: SC(1139) }],
-  12: [{ f: 1252, s: SC(1252) }],
-  13: [{ f: 1338, s: SC(1338) }],
-  14: [{ f: 1429, s: SC(1429) }],
-  15: [{ f: 1518, s: S15a }, { f: W.computers - 3, cut: true, s: S15b }],
-  16: [{ f: 1617, s: SC(1617) }],
-  17: [{ f: 1708, s: S17a }, { f: W.named - 3, cut: true, s: S17b }, { f: W.man - 3, cut: true, s: S17c }],
-  18: [{ f: 1851, s: S18a }, { f: W.over - 3, cut: true, s: S18b }],
+  // 1 hook: the column bouncing the bridge, seen down its length; the boots close
+  1: [{ f: 0, s: cam(0, [1.7, 3.1, -19.6], [0, 1.35, -5.5], 44, -0.04, 0.0026, 0.006) }, { f: W.walking - 3, cut: true, s: cam(W.walking - 3, [6.2, 0.95, 5.4], [1.0, 1.05, 0.6], 44, 0.06, 0.003, 0.007) }],
+  // 2 1831 Manchester: high over the river and the mills; low under the deck; the chain at the post
+  2: [{ f: 90, s: cam(90, [31, 15, 33], [-3, 0.8, -7], 52, -0.02, 0.0024, 0.004) }, { f: W.broughton - 3, cut: true, s: cam(W.broughton - 3, [9.5, 4.2, 25], [0, 1.5, 3], 52, 0.03) }, { f: W.iron - 3, cut: true, s: cam(W.iron - 3, [9.5, 3.2, 20.5], [1.6, 3.0, 9.6], 46, -0.05) }],
+  // 3 the column coming down the road: head on; then high on the quarter, four side by side
+  3: [{ f: 234, s: cam(234, [1.5, 2.1, 9.2], [0, 1.35, 20], 46, 0.03) }, { f: W.four - 3, cut: true, s: (f) => { const z = headZ(3, f) + 3; return dolly([6.4, 5.8, z - 9.4], [0, 0.8, z], pushK(f, W.four - 3, 0.002, 0.004), { fov: 46, roll: -0.04 }); } }],
+  // 4 Lieutenant Fitzgerald
+  4: [{ f: 342, s: cam(342, [-1.3, 1.9, 9.6], [0, 1.4, 14.2], 42, -0.03) }, { f: W.remember - 3, cut: true, s: cam(W.remember - 3, [0.75, 1.85, 10.9], [0.02, 1.72, 14.2], 38, 0.05, 0.0026, 0.007) }],
+  // 5 onto the bridge; the boots left, right
+  5: [{ f: 436, s: cam(436, [7.4, 2.0, 15.6], [0, 1.15, 10.2], 48, 0.03) }, { f: W.left - 3, cut: true, s: cam(W.left - 3, [5.0, 2.15, 6.4], [0.7, 0.75, 10.2], 42, -0.05, 0.003, 0.008) }],
+  // 6 the deck bouncing: along it from the bank; low from the water
+  6: [{ f: 508, s: cam(508, [8.6, 2.5, 18.5], [0, 0.85, 0], 48, -0.03) }, { f: W.exactly - 3, cut: true, s: cam(W.exactly - 3, [8.2, 0.1, 7.2], [0.4, 0.95, 2.4], 44, 0.04) }],
+  // 7 the sensible ones on the bank; the men who think it is wonderful
+  7: [{ f: 590, s: cam(590, [10.6, 2.3, 19.2], [4.4, 1.3, 12.6], 44, 0.04) }, { f: W.these - 3, cut: true, s: cam(W.these - 3, [8.0, 2.0, 3.8], [0.4, 1.35, -0.6], 40, -0.04, 0.003, 0.007) }],
+  // 8 whistling close; stamping; the bridge answering
+  8: [{ f: 666, s: cam(666, [6.1, 1.95, -2.2], [1.1, 1.55, 0.2], 36, 0.04, 0.0028, 0.006) }, { f: W.stamp - 3, cut: true, s: cam(W.stamp - 3, [6.9, 2.7, 6.6], [1.0, 0.95, 1.2], 43, -0.06, 0.003, 0.008) }, { f: W.bounce - 3, cut: true, s: cam(W.bounce - 3, [13, 3.0, 15.5], [0, 0.8, 0], 48, 0.03) }],
+  // 9 higher and higher
+  9: [{ f: 765, s: cam(765, [8.8, 0.35, 7.4], [0.2, 1.4, -0.6], 48, -0.05, 0.004, 0.011) }],
+  // 10 bang: the bolt at the anchor; the faces
+  10: [{ f: 802, s: cam(802, [6.4, 2.0, ANCH + 3.6], [2.45, 0.95, ANCH - 0.35], 42, 0.05, 0.003, 0.007) }, { f: W.ragged - 3, cut: true, s: cam(W.ragged - 3, [7.2, 2.0, 5.6], [0.6, 1.3, 1.6], 40, -0.05) }],
+  // 11 the post topples; the corner drops; men into the river; the wreck from above
+  11: [{ f: 874, s: cam(874, [13.5, 3.2, 23], [1.4, 2.0, 8.5], 48, -0.03, 0.0022, 0.004) }, { f: W.one - 3, cut: true, s: cam(W.one - 3, [12.0, 2.5, 10.2], [0.8, 0.7, 5.6], 46, 0.05) }, { f: W.thrown - 3, cut: true, s: cam(W.thrown - 3, [12.8, 0.25, 9.6], [2.6, -0.1, 4.4], 46, -0.05) }, { f: W.against - 3, cut: true, s: cam(W.against - 3, [13.5, 6.6, 17.5], [1.4, -0.7, 4.6], 46, 0.03) }],
+  // 12 knee deep
+  12: [{ f: 1039, s: cam(1039, [12.0, 0.9, 11.4], [3.6, -0.55, 5.6], 44, 0.03) }, { f: W.onlyw - 3, cut: true, s: cam(W.onlyw - 3, [9.4, -0.1, 9.6], [4.5, -0.42, 6.4], 38, -0.04, 0.0028, 0.006) }],
+  // 13 the hurt, looked after on the bank
+  13: [{ f: 1133, s: cam(1133, [9.4, 2.15, L + 8.0], [5.1, 0.82, L + 2.2], 42, -0.02, 0.0024, 0.004) }],
+  14: [{ f: 1215, s: SC(1215) }],
+  // 15 the swing: a small push; timed pushes; climbing
+  15: [{ f: 1289, s: cam(1289, SW([0.4, 2.2, 9.6]), SW([-0.2, 1.9, 0]), 44, 0.02) }, { f: W.but - 3, cut: true, s: cam(W.but - 3, SW([-2.6, 1.7, 9.6]), SW([-0.2, 1.9, 0]), 46, -0.04) }, { f: W.climbs - 3, cut: true, s: cam(W.climbs - 3, SW([1.8, 0.65, 9.4]), SW([0, 2.25, 0]), 48, 0.06) }],
+  16: [{ f: 1472, s: SC(1472) }],
+  // 17 the bolt; then the boots that finished it
+  17: [{ f: 1544, s: cam(1544, [5.2, 1.55, ANCH + 2.9], [2.35, 0.7, ANCH], 38, -0.04, 0.003, 0.006) }, { f: W.itwas - 3, cut: true, s: cam(W.itwas - 3, [4.2, 2.1, ANCH + 1.6], [2.45, 0.62, ANCH - 0.05], 38, 0.06) }, { f: W.andthe - 3, cut: true, s: cam(W.andthe - 3, [7.4, 2.8, 7.8], [0.7, 1.05, 2.2], 43, -0.06, 0.003, 0.008) }],
+  // 18 break step on the old stone bridge
+  18: [{ f: 1650, s: cam(1650, [SB + 9.4, 3.5, 12.8], [SB, 1.0, 3.2], 46, 0.03) }, { f: W.brk - 3, cut: true, s: cam(W.brk - 3, [SB + 5.6, 2.1, -6.4], [SB + 0.3, 1.5, -1.6], 40, -0.06, 0.003, 0.008) }],
+  // 19 the man who paid for it
+  19: [{ f: 1744, s: cam(1744, ST([0.9, 1.95, 4.7]), ST([-0.15, 1.65, -1.2]), 46, -0.03) }, { f: W.his - 3, cut: true, s: cam(W.his - 3, ST([0.35, 1.9, 3.4]), ST([-0.42, 1.6, -1.5]), 44, 0.04, 0.003, 0.007) }],
+  // 20 the lieutenant in the river; his father on the bank; the wreck
+  20: [{ f: 1843, s: cam(1843, [8.9, 0.35, 3.4], [4.7, 0.05, 7.4], 38, 0.04) }, { f: W.dads - 5, cut: true, s: cam(W.dads - 5, [8.6, 0.55, -0.6], [4.9, 0.8, 9.6], 40, -0.04) }, { f: W.river2 - 3, cut: true, s: (f) => { const u = glide((f - W.river2 + 3) / 60); return dolly([15 + 2 * u, 3.2 + 4.2 * u, -4.5 - 3 * u], [3.7, 0.35, 8.8], pushK(f, W.river2 - 3, 0.0012, 0.003), { fov: 48, roll: 0.03 }); } }],
 };
 
 // impact kicks: image offset flips sign every frame, decays to 0 in 7 f
-const KICKS: [number, number][] = [[T(W.wave), 0.3], [T(W.stops), 0.45], [T(W.rolls), 0.25], [T(W.jumps), 0.3], [T(W.loses), 0.25], [T(W.believe), 0.3], [T(W.flat), 0.25], [T(W.cancel), 0.25], [T(W.named), 0.3], [T(W.cars), 0.35]];
+const KICKS: [number, number][] = [[T(W.wreck), 0.35], [T(W.left), 0.2], [T(W.right), 0.2], [T(W.left2), 0.2], [T(W.right2), 0.2], [T(W.stamp), 0.35], [T(W.bang), 0.8], [T(W.corner), 0.7], [T(W.thrown), 0.4], [T(W.snapped), 0.55], [T(W.brk), 0.3], [T(W.fitz2), 0.2], [T(W.river2), 0.35]];
 export const kickAt = (t: number) => {
   let a = 0;
   for (const [t0, g] of KICKS) {
@@ -279,42 +291,26 @@ export const camAt = (id: number, f: number): Cam => {
 // ---------------- lens ----------------
 export type Dof = { f: number; dur?: number; cInf: number; focus?: (f: number) => V3 };
 export const DOF: Dof[] = [
-  { f: 0, cInf: 6 },
-  { f: W.wave - 3, cInf: 8 },
-  { f: W.horseback - 3, cInf: 12 },
-  { f: W.formile - 3, cInf: 3 },
-  { f: 148, cInf: 13 },
-  { f: W.canal - 3, cInf: 0 },
-  { f: W.working - 3, cInf: 12 },
-  { f: 293, cInf: 5 },
-  { f: W.pulled - 3, cInf: 10 },
-  { f: W.then - 3, cInf: 5 },
-  { f: 393, cInf: 12 },
-  { f: W.piles - 3, cInf: 11 },
-  { f: W.rolls - 3, cInf: 4 },
-  { f: 522, cInf: 4 },
-  { f: W.sliding - 3, cInf: 3 },
-  { f: 645, cInf: 10 },
-  { f: W.thisone - 3, cInf: 12 },
-  { f: 739, cInf: 12 },
-  { f: W.follows - 3, cInf: 5 },
-  { f: W.eight - 3, cInf: 12 },
-  { f: 847, cInf: 4 },
-  { f: W.shrinks - 9, cInf: 6 },
-  { f: W.until - 3, cInf: 3 },
-  { f: 963, cInf: 12 },
-  { f: W.builds - 3, cInf: 15 },
-  { f: 1051, cInf: 10 },
-  { f: W.day - 3, cInf: 13 },
-  { f: 1139, cInf: 10 },             // cards
-  { f: 1518, cInf: 11 },
-  { f: W.computers - 3, cInf: 14 },
-  { f: 1617, cInf: 10 },             // card
-  { f: 1708, cInf: 11 },
-  { f: W.named - 3, cInf: 3 },
-  { f: W.man - 3, cInf: 12 },
-  { f: 1851, cInf: 0 },
-  { f: W.over - 3, cInf: 4 },
+  { f: 0, cInf: 4 }, { f: W.walking - 3, cInf: 11 },
+  { f: 96, cInf: 0 }, { f: W.broughton - 3, cInf: 4 }, { f: W.iron - 3, cInf: 10 },
+  { f: 234, cInf: 10 }, { f: W.four - 3, cInf: 5 },
+  { f: 342, cInf: 13 }, { f: W.remember - 3, cInf: 15 },
+  { f: 436, cInf: 8 }, { f: W.left - 3, cInf: 12 },
+  { f: 508, cInf: 4 }, { f: W.exactly - 3, cInf: 5 },
+  { f: 590, cInf: 11 }, { f: W.these - 3, cInf: 12 },
+  { f: 666, cInf: 14 }, { f: W.stamp - 3, cInf: 11 }, { f: W.bounce - 3, cInf: 4 },
+  { f: 765, cInf: 4 },
+  { f: 802, cInf: 13 }, { f: W.ragged - 3, cInf: 11 },
+  { f: 874, cInf: 4 }, { f: W.one - 3, cInf: 4 }, { f: W.thrown - 3, cInf: 6 }, { f: W.against - 3, cInf: 3 },
+  { f: 1039, cInf: 7 }, { f: W.onlyw - 3, cInf: 13 },
+  { f: 1133, cInf: 9 },
+  { f: 1215, cInf: 10 },
+  { f: 1289, cInf: 9 }, { f: W.but - 3, cInf: 9 }, { f: W.climbs - 3, cInf: 9 },
+  { f: 1472, cInf: 10 },
+  { f: 1544, cInf: 13 }, { f: W.itwas - 3, cInf: 14 }, { f: W.andthe - 3, cInf: 11 },
+  { f: 1650, cInf: 5 }, { f: W.brk - 3, cInf: 12 },
+  { f: 1744, cInf: 10 }, { f: W.his - 3, cInf: 12 },
+  { f: 1843, cInf: 13 }, { f: W.dads - 5, cInf: 8 }, { f: W.river2 - 3, cInf: 3 },
 ];
 export const dofAt = (f: number) => {
   let i = 0; while (i + 1 < DOF.length && f >= DOF[i + 1].f) i++;
@@ -326,14 +322,15 @@ export const dofAt = (f: number) => {
 /** near framing objects (our own procedural props, sets.ts fgProp), visible while a <= f < b within one shot */
 export type Fg = { a: number; b: number; kit: string; pos: V3; s?: number; yaw?: number };
 export const FOREGROUND: Fg[] = [
-  { a: 152, b: W.canal - 3, kit: "post", pos: [-27.9, D0, 7.6], s: 0.9 },
-  { a: 293, b: W.pulled - 3, kit: "reeds", pos: [11.8, D0 - 0.2, -4.2], s: 1 },
-  { a: 393, b: W.piles - 3, kit: "reeds", pos: [3.4, D0 - 0.2, -4.1], s: 0.7 },
-  { a: 739, b: W.follows - 3, kit: "barrels", pos: [29.5, D0, 8.3], s: 0.55, yaw: 0.4 },
-  { a: 963, b: W.builds - 3, kit: "crates", pos: [-901.9, D0, 301.4], s: 0.8, yaw: 0.4 },
+  { a: 96, b: W.broughton - 3, kit: "barrels", pos: [24.5, D0, 28.5], s: 0.9, yaw: 0.4 },
+  { a: W.broughton - 3, b: W.iron - 3, kit: "reeds", pos: [12.8, WY, 8.6], s: 1.0 },
+  { a: 342, b: W.remember - 3, kit: "post", pos: [-2.5, D0, 12.6], s: 1 },
+  { a: 508, b: W.exactly - 3, kit: "crates", pos: [7.4, D0, 15.4], s: 0.75, yaw: 0.5 },
+  { a: 590, b: W.these - 3, kit: "post", pos: [8.9, D0, 15.6], s: 0.9 },
+  { a: 874, b: W.one - 3, kit: "barrels", pos: [10.4, D0, 18.4], s: 0.8, yaw: 1.1 },
+  { a: 1133, b: 1219, kit: "crates", pos: [8.9, D0, L + 5.8], s: 0.7, yaw: 0.3 },
 ];
 /** per-shot fog (near, far) override: haze layers for depth in the wides */
 export const FOG_SHOT: Record<number, [number, number]> = {
-  1: [24, 260], 2: [50, 430], 3: [24, 260], 4: [24, 240], 5: [26, 280], 6: [24, 240], 7: [24, 260], 8: [28, 300],
-  17: [40, 380], 18: [45, 400],
+  1: [24, 220], 2: [40, 330], 3: [26, 240], 6: [24, 230], 9: [24, 230], 11: [26, 250], 20: [32, 300],
 };
