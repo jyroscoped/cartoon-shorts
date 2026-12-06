@@ -14,6 +14,10 @@ note per review in `reviews/`. What each short *is* (hook, title, era, mechanism
 - Primary metric: **stayed to watch %** (Studio "How viewers engaged": stayed vs swiped away). This is the Shorts feed's
   own signal.
 - Secondary metrics: views at day 7, average % viewed, likes per 100 views, subscribers gained.
+- Thumbnail metric: **thumbnail click-through rate** (Advanced mode, "Thumbnail impressions" and "Thumbnail
+  click-through rate"; one row per short per review in `thumbnails.csv`). It measures the places outside the Shorts
+  feed (search, home, channel, subscriptions). Compare only shorts with 50+ thumbnail impressions. Why it matters and
+  what a good thumbnail looks like: "Why thumbnails matter" in `docs/review.md`.
 
 ## Feature labels (fixed vocabulary for `features.json` "labels")
 | label | values |
@@ -24,6 +28,11 @@ note per review in `reviews/`. What each short *is* (hook, title, era, mechanism
 | year / place / mechanism | the story's year (start), country, physics mechanism (one or two words) |
 | danger_or_death | true if the story involves danger, war, explosions or deaths |
 | animal_character | true if an animal is a main character |
+| thumb_source | auto (YouTube-picked frame), frame (a frame we chose), custom (a designed image) |
+| thumb_subject | face (character close-up), character (whole figure), object, scene |
+| thumb_face_emotion | shock, fear, joy, anger, calm, none |
+| thumb_text | none, or the number of words on it |
+| thumb_palette | bright-contrast, warm, cool, dark, muted |
 
 Automatic fields (from `scripts/short_features.py`): title words, hook words and seconds, script words, duration, words/s,
 verifier overall per round. A new label may be added when a review suspects it matters. Backfill it for every short.

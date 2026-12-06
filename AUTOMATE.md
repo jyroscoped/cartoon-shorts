@@ -156,6 +156,15 @@ Phases 1 (topic) and 2 (script) are in `docs/plan.md`. The approved script is `s
    Exit code 2 = not authorised or token expired: skip the upload (a later `pending` run catches it up), note it in
    RESULT.md, and tell the user to run `python scripts/youtube_upload.py auth --no-browser` and open the printed link
    in Chrome. Add the video link to RESULT.md and commit both json files.
+5. Choose the thumbnail frame with care: no generated images, just the best real frame of `final.mp4`. Outside the
+   Shorts feed (search, home, channel, subscriptions) the thumbnail is all a viewer sees. Look at 6-10 candidate
+   frames (`ffmpeg -ss <s> -i out/<name>/final.mp4 -frames:v 1 out/<name>/thumb/<frame>.jpg`) and pick the one that
+   best meets "What to look for in a thumbnail" in `docs/review.md`: the lead's face, big, with a clear emotion, at the
+   story's moment of tension; bold contrast; readable at about 150 px wide; subject inside the centre 4:5 area; no
+   flash, blur or mid-transition frame; true to the story. Save it as `out/<name>/thumbnail.jpg` (not committed),
+   write `"thumbnail": {"frame": <n>, "why": "<one line>"}` into `shorts/<name>/youtube.json`, and fill the `thumb_*`
+   labels in `features.json` (`thumb_source: frame`). Never set it in Studio yourself: put the frame number and file
+   path in RESULT.md so the user can upload it (Studio: Content > Shorts > the short > Thumbnail > Upload file).
 
 ## BATCH BUILD mode: one queued short per fresh session
 1. On `claude/cartoon-short` (`git checkout claude/cartoon-short && git pull --ff-only`): take the first `todo` row
@@ -165,7 +174,7 @@ Phases 1 (topic) and 2 (script) are in `docs/plan.md`. The approved script is `s
    `short/<prev>`), then Phases 3-6 with no stops (the script is already approved). Voice and audio outputs go to
    `voice/<name>/` and `audio/<name>/` so shorts never overwrite each other.
 3. Finish on `short/<name>`: QA table in `shorts/<name>/RESULT.md`, commit + push. Then on `claude/cartoon-short`
-   (pull first): `git checkout short/<name> -- shorts/<name>/`, upload as in Phase 6 step 4, then
+   (pull first): `git checkout short/<name> -- shorts/<name>/`, upload and choose the thumbnail frame as in Phase 6 steps 4-5, then
    `python scripts/short_features.py <name>` and fill every empty `labels` field in `shorts/<name>/features.json`
    (vocabulary in `analytics/PATTERNS.md`). Set the row to `done`, commit + push. Merge any shared-code changes
    (`src/engine/`, `scripts/`, shared `audio/*.py`) into `claude/cartoon-short` in the same commit.

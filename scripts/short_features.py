@@ -14,7 +14,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 LABELS = {"hook_type": None, "title_style": None, "ending_type": None, "year": None, "place": None,
-          "mechanism": None, "danger_or_death": None, "animal_character": None}
+          "mechanism": None, "danger_or_death": None, "animal_character": None,
+          "thumb_source": None, "thumb_subject": None, "thumb_face_emotion": None, "thumb_text": None,
+          "thumb_palette": None}
 
 
 def num(pattern, text, cast=float):
