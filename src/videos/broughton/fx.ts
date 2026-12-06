@@ -82,7 +82,7 @@ const bridge = (p: Pen, base: number, d: number, ghost = false) => {
 };
 const riverBand = (p: Pen, y: number, t: number) => {
   p.poly([[60, y], [840, y], [840, 1340], [60, 1340]], WATER, 8);
-  for (let i = 0; i < 12; i++) { const x = 100 + ((i * 197 + t * 60) % 660), yy = y + 40 + (i % 4) * 55; p.line([[x, yy], [x + 60, yy]], FOAM, 9, false); }
+  for (let i = 0; i < 12; i++) { const x = 100 + ((i * 197) % 600) + 30 * Math.sin(t * TAU + i), yy = y + 40 + (i % 4) * 55; p.line([[x, yy], [x + 60, yy]], FOAM, 9, false); }
 };
 /** line 14: the bridge rising and falling at its own pace. show = the two outer positions appear; ph = 0..1 */
 export const fxBounceCard = (p: Pen, show: number, ph: number) => {
