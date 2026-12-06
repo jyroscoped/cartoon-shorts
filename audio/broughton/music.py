@@ -1,11 +1,10 @@
-# Original score for "The Wave That Wouldn't Stop" (Union Canal, 1834: the hump of water a stopped boat leaves behind,
-# chased on horseback), composed and synthesized here: our own flowing 8-bar canal tune in G major (112 bpm) on horn and
-# fife over a tuba oom-pah, following the picture: a galloping pluck-and-tuba figure in the hook, a stab on "wave" | the
-# tune gently on horn by the towpath | on fife behind the tow horses, cut dead on "stops" | a swelling pad and roll as the
-# water piles up, a stab as it rolls away | wondering vibes beside the smooth hump, dying away with the ordinary ripples,
-# a pulse coming back on "this one" | the chase as a quick march, sagging on "loses" | musicbox at the tank | a grumbling
-# tuba for the doubters | vibes and pluck under the explainer cards | blinking plucks for the computer, musicbox for the
-# fibre | the tune broad at the naming, cymbal on "named" | slow and warm over the road, a two-note button after "cars".
+# Original score for "Left, Right, Splash" (Broughton Suspension Bridge, 1831), composed and synthesized here: our own
+# 8-bar quick march in D major for fife, horn, snare and tuba at 100 bpm, so one beat is exactly one footfall of the
+# column (18 frames). Following the picture: the march over the hook | gently on horn over Manchester | the march on the
+# road, a proud horn call for the lieutenant | growing onto the bridge, doubled and louder as they whistle and stamp,
+# cut dead on "bang" | falling chords for the collapse | soft vibes for the shallow water | vibes and pluck under the
+# cards and the swing, climbing with it | a tuba pulse at the bolt, cut on "snapped" | the tune loose and out of step on
+# pluck for "break step" | musicbox in the study, silence for the name | a rueful horn and a two-note button on "river".
 import os
 import sys
 import importlib.util
@@ -28,14 +27,14 @@ try:
     _spec.loader.exec_module(M)
 finally:
     sys.modules["timeline"] = T
-M.Q = Q = 60 / 112          # quarter note (s)
+M.Q = Q = 60 / 100          # quarter note (s) = one footfall (18 frames)
 M.TARGET.update({"horn": -1.0, "fife": -1.5, "musicbox": -1.5, "stab": -3.0, "pah": -8.0, "tuba": -3.0})
 M.CH.update({
+    "D": dict(oom=(38, 45), pah=[54, 57, 62], hi=[62, 66, 69]),
     "G": dict(oom=(43, 38), pah=[55, 59, 62], hi=[59, 62, 67]),
-    "C": dict(oom=(36, 43), pah=[55, 60, 64], hi=[60, 64, 67]),
-    "D7": dict(oom=(38, 45), pah=[54, 57, 60], hi=[60, 62, 66]),
+    "A7": dict(oom=(45, 40), pah=[55, 57, 61], hi=[61, 64, 67]),
+    "Bm": dict(oom=(47, 42), pah=[54, 59, 62], hi=[59, 62, 66]),
     "Em": dict(oom=(40, 47), pah=[55, 59, 64], hi=[59, 64, 67]),
-    "Am7": dict(oom=(45, 40), pah=[55, 60, 64], hi=[60, 64, 69]),
 })
 N = ns(T.DUR)
 fr = T.fr
@@ -45,28 +44,28 @@ R = M.R
 _r = M._r
 Band, roll, cut, render, TARGET, oompah, snare_bar, melody = M.Band, M.roll, M.cut, M.render, M.TARGET, M.oompah, M.snare_bar, M.melody
 
-# our theme: (bar, beat, length in quarters, midi), G major: a rolling, dotted tune (a swell and a slide), a half cadence
-# on D in bar 4, up to the high B in bar 5, home in bar 8
+# our theme: (bar, beat, length in quarters, midi), D major: a jaunty dotted quick march, a half cadence on A in bar 4,
+# up to the high B in bar 6, home in bar 8
 THEME = [
-    (1, 0, 1.5, 74), (1, 1.5, .5, 71), (1, 2, 1, 67), (1, 3, 1, 71),
-    (2, 0, 1.5, 72), (2, 1.5, .5, 76), (2, 2, 2, 74),
-    (3, 0, 1.5, 76), (3, 1.5, .5, 72), (3, 2, 1, 69), (3, 3, 1, 72),
-    (4, 0, .5, 71), (4, .5, .5, 72), (4, 1, 1, 74), (4, 2, 2, 69),
-    (5, 0, 1.5, 74), (5, 1.5, .5, 79), (5, 2, 1, 83), (5, 3, 1, 79),
-    (6, 0, .5, 76), (6, .5, .5, 79), (6, 1, 1, 81), (6, 2, 1, 79), (6, 3, 1, 76),
-    (7, 0, 1, 74), (7, 1, .5, 71), (7, 1.5, .5, 72), (7, 2, 1, 69), (7, 3, 1, 66),
-    (8, 0, 2, 67), (8, 2, 1, 62), (8, 3, 1, 67),
+    (1, 0, .75, 69), (1, .75, .25, 74), (1, 1, 1, 78), (1, 2, .75, 78), (1, 2.75, .25, 76), (1, 3, 1, 74),
+    (2, 0, .75, 71), (2, .75, .25, 74), (2, 1, 1, 79), (2, 2, 2, 78),
+    (3, 0, .75, 76), (3, .75, .25, 78), (3, 1, 1, 79), (3, 2, .5, 76), (3, 2.5, .5, 73), (3, 3, 1, 69),
+    (4, 0, .5, 74), (4, .5, .5, 76), (4, 1, 1, 78), (4, 2, 2, 76),
+    (5, 0, .75, 69), (5, .75, .25, 74), (5, 1, 1, 78), (5, 2, .75, 81), (5, 2.75, .25, 78), (5, 3, 1, 74),
+    (6, 0, .75, 79), (6, .75, .25, 81), (6, 1, 1, 83), (6, 2, 1, 81), (6, 3, 1, 79),
+    (7, 0, .5, 78), (7, .5, .5, 74), (7, 1, .5, 76), (7, 1.5, .5, 78), (7, 2, 1, 76), (7, 3, 1, 73),
+    (8, 0, 2, 74), (8, 2, 1, 69), (8, 3, 1, 74),
 ]
-CHB = {1: ["G"] * 4, 2: ["C", "C", "G", "G"], 3: ["C", "C", "Am7", "Am7"], 4: ["G", "G", "D7", "D7"],
-       5: ["G"] * 4, 6: ["C", "C", "Am7", "Am7"], 7: ["G", "G", "D7", "D7"], 8: ["G"] * 4}
+CHB = {1: ["D"] * 4, 2: ["G", "G", "D", "D"], 3: ["Em", "Em", "A7", "A7"], 4: ["D", "D", "A7", "A7"],
+       5: ["D"] * 4, 6: ["G"] * 4, 7: ["D", "D", "A7", "A7"], 8: ["D"] * 4}
 S = T.shot_t
 SECTIONS = [
-    ("hook", 0.0, T.FLASH), ("towpath", T.FLASH, S(2)[1]), ("boat", S(3)[0], S(4)[1]), ("hump", S(5)[0], S(6)[1]),
-    ("chase", S(7)[0], S(8)[1]), ("tank", S(9)[0], S(10)[1]), ("explain", S(11)[0], S(14)[1]), ("science", S(15)[0], S(16)[1]),
-    ("naming", *S(17)), ("finale", S(18)[0], T.DUR),
+    ("hook", 0.0, T.FLASH), ("town", T.FLASH, S(2)[1]), ("road", S(3)[0], S(4)[1]), ("march", S(5)[0], S(10)[1]),
+    ("collapse", S(11)[0], S(11)[1]), ("calm", S(12)[0], S(13)[1]), ("explain", S(14)[0], S(16)[1]), ("bolt", *S(17)),
+    ("order", *S(18)), ("owner", *S(19)), ("ending", S(20)[0], T.DUR),
 ]
 ALL = [1, 2, 3, 4, 5, 6, 7, 8]
-FC = {"G": [43, 55, 59, 62], "C": [36, 52, 55, 60], "D7": [38, 54, 57, 60], "Em": [40, 52, 55, 59], "Am7": [45, 55, 60, 64]}
+FC = {"D": [38, 54, 57, 62], "G": [43, 55, 59, 62], "A7": [45, 55, 57, 61], "Bm": [47, 54, 59, 62], "Em": [40, 52, 55, 59]}
 
 
 def theme(t0, bars, transpose=0, stretch=1.0):
@@ -135,175 +134,162 @@ def build():
                        ("vibes", 0.28), ("pluck", 0.2), ("cymbal", 0.16), ("snare", 0.12), ("stab", 0.16), ("musicbox", 0.3)]:
         b.track(name, send)
     w = lambda k: fr(W[k])
+    beat = lambda t: np.ceil((t - 1e-6) / Q) * Q                # the next footfall at or after t
 
-    def gallop_fig(t0, t1, vel=0.3, root=(43, 43, 38, 43)):
-        step = 0.4545                                  # one stride of the horse
-        k = 0
-        while t0 + k * step < t1 - 0.1:
-            for d, v, m in ((0.0, 0.6, 62), (0.085, 0.8, 67), (0.17, 1.0, 71)):
-                b.add("pluck", I.pluck(F(m), vel * v, _r(), dur=0.2), t0 + k * step + d, 0.2 * np.sin(k))
-            b.add("tuba", I.brass(F(root[(k // 2) % len(root)]), 0.2, vel * 0.9, _r(), "tuba", scoop=-20), t0 + k * step + 0.17, -0.1)
-            k += 1
-
-    # ============ HOOK
-    t0 = 0.05
-    tw = w("wave") - 0.05
-    gallop_fig(t0, T.FLASH - 0.4, 0.3)
-    pads(b, t0, ["Em", "D7"], (T.FLASH - t0) / 2, 0.2, 0.4)
-    roll(b, tw - 0.7, tw - 0.02, 0.08, 0.34)
-    stab(b, tw, [43, 50, 55, 59, 62], 0.42)
-    b.add("cymbal", I.cymbal(0.22, _r()), tw)
-    th0 = w("horseback")
-    horn(b, [(th0, Q, 67), (th0 + Q, Q, 71), (th0 + 2 * Q, 1.6 * Q, 74)], 0.36)
-    roll(b, T.FLASH - 0.45, T.FLASH - 0.03, 0.1, 0.38, accent=0.5)
+    # ============ HOOK: the march already going, a stab on "wreck"
+    t0 = 0.0
+    e0 = T.FLASH - 0.05
+    band(b, t0, e0 + 4 * Q, 0.42, 0.3, "march", 0.34, [1, 2])
+    melody(b, "fife", before(theme(t0, [1, 2]), e0 - 0.3), 0.36, 0, "fife", 0.1)
+    tw = w("wreck") - 0.04
+    stab(b, tw, [38, 50, 54, 57, 62], 0.4)
+    b.add("cymbal", I.cymbal(0.2, _r()), tw)
+    roll(b, T.FLASH - 0.45, T.FLASH - 0.03, 0.1, 0.36, accent=0.5)
     cut(b, T.FLASH - 0.02)
-    b.cues.append((t0, "hook: a galloping pluck-and-tuba figure over dark pads, a roll into a stab and cymbal on 'wave', a horn call on 'horseback', a roll into the flash"))
+    b.cues.append((t0, "hook: the quick march in step with the boots (fife, tuba oom-pah, snare), a stab and cymbal on 'wreck', a roll into the flash"))
 
-    # ============ TOWPATH: the tune gently on soft horn over a light band
+    # ============ TOWN: the tune gently on soft horn
     t1 = T.FLASH + 0.05
     e1 = S(2)[1] - 0.08
-    band(b, t1, e1, 0.34, 0.26, "light", 0.22)
-    horn(b, before(theme(t1, ALL), e1), 0.4, 0, 0.05, "soft")
-    sparkle(b, w("russell") - 0.05, (86, 91, 95), 0.32)
-    sparkle(b, w("faster") - 0.05, (83, 86, 91, 95), 0.3)
+    pads(b, t1, ["D", "G", "D", "A7"], (e1 - t1) / 4, 0.24, 0.6)
+    horn(b, before(theme(t1, [1, 2], stretch=1.15), e1), 0.38, -12, 0.05, "soft")
+    sparkle(b, w("broughton") - 0.05, (86, 90, 93), 0.28)
+    sparkle(b, w("chains") - 0.05, (81, 85, 90), 0.24)
     cut(b, e1 + 0.04)
-    b.cues.append((t1, "towpath: the tune gently on soft horn over a light oom-pah, glock on 'Russell' and 'faster'"))
+    b.cues.append((t1, "town: the tune slow on soft horn over pads, glock on 'Broughton' and 'chains'"))
 
-    # ============ BOAT: the tune on fife behind the horses, cut dead on 'stops'; the water piles up; a stab as it rolls off
-    t2 = S(3)[0] + 0.05
-    ts = w("stops") - 0.12
-    band(b, t2, ts, 0.4, 0.3, "light", 0.3, [1, 2])
-    melody(b, "fife", before(theme(t2, ALL), ts - 0.05), 0.4, 0, "fife", 0.1)
-    cut(b, ts)
-    melody(b, "vibes", [(w("stops") + 0.25, 0.5, 74), (w("stops") + 0.25 + Q * 0.6, 0.9, 73)], 0.26, 0, "vibes")
-    tr = w("rolls") - 0.08
-    tp = w("pushing") - 0.1
-    pads(b, tp, ["Em", "C", "D7"], (tr - tp) / 3, 0.24, 0.5)
-    roll(b, w("piles") - 0.1, tr - 0.02, 0.08, 0.42)
-    k = 0
-    while tp + k * Q / 2 < tr - 0.1:
-        b.add("pluck", I.pluck(F(55 + 2 * (k // 2)), 0.18 + 0.015 * k, _r(), dur=0.25), tp + k * Q / 2, 0.2 * np.sin(k))
-        k += 1
-    stab(b, tr, [43, 50, 55, 59, 67], 0.46)
-    b.add("cymbal", I.cymbal(0.26, _r()), tr)
-    drum(b, tr, 43, 0.55)
-    horn(b, before(theme(tr + 0.25, [5]), S(4)[1] - 0.08), 0.4)
-    cut(b, S(4)[1] - 0.04)
-    b.cues.append((t2, "boat: the tune on fife over an oom-pah, cut dead on 'stops' for a vibes pair; rising plucks and a roll as the water piles up, a stab, cymbal and the high bar on horn as it rolls away"))
-
-    # ============ HUMP: wondering vibes; dying away with the ordinary ripples; a pulse back on 'this one'
-    t3 = S(5)[0] + 0.05
-    tf = S(6)[0]
-    melody(b, "vibes", before(theme(t3, [1, 2, 3], stretch=1.15), tf - 0.1), 0.28, 0, "vibes")
-    pads(b, t3, ["G", "C", "Am7"], (tf - t3) / 3, 0.22, 0.6)
-    sparkle(b, w("smooth") - 0.05, (86, 91, 95), 0.28)
-    for k, m in enumerate([79, 76, 74, 71, 67]):
-        melody(b, "vibes", [(fr(655) + 0.32 * k, 0.4, m)], 0.3 - 0.05 * k, 0, "vibes", 0.1)
-    tg = w("thisone") - 0.1
-    cut(b, tg - 0.15)
-    k = 0
-    while tg + k * Q / 2 < S(6)[1] - 0.1:
-        b.add("tuba", I.brass(F(43 if k % 2 == 0 else 50), 0.22, 0.2 + 0.03 * k, _r(), "tuba", scoop=-16), tg + k * Q / 2, -0.1)
-        k += 1
-    pads(b, tg, ["D7"], S(6)[1] - tg, 0.24, 0.6)
-    cut(b, S(6)[1] - 0.04)
-    b.cues.append((t3, "hump: the tune slow on vibes over pads, a falling line fading with the ordinary ripples, silence, then a building tuba pulse on 'this one'"))
-
-    # ============ CHASE: rising plucks, quick gallop and the tune on horn; sag on 'loses'
-    t4 = S(7)[0] + 0.05
-    th = w("horse") - 0.05
-    k = 0
-    while t4 + k * Q / 2 < w("jumps") - 0.15:
-        b.add("pluck", I.pluck(F([62, 66, 69, 74][k % 4]), 0.24, _r(), dur=0.2), t4 + k * Q / 2, 0.2)
-        k += 1
-    stab(b, w("jumps") - 0.05, [38, 50, 54, 57, 62], 0.42)
-    roll(b, w("jumps"), th - 0.02, 0.1, 0.4)
-    tl = w("loses") - 0.12
-    gallop_fig(th, tl, 0.26)
-    band(b, th, tl, 0.42, 0.3, "march", 0.32, [1, 2, 5, 6])
-    horn(b, before(theme(th, [1, 2, 5, 6]), tl), 0.46)
-    b.add("cymbal", I.cymbal(0.22, _r()), th)
+    # ============ ROAD: the march home; a proud horn call for the lieutenant, held on "remember"
+    t2 = beat(S(3)[0])
+    tl = w("fitzgerald") - 0.7
+    band(b, t2, tl + 0.1, 0.4, 0.28, "march", 0.3, [5, 6])
+    melody(b, "fife", before(theme(t2, [5, 6]), tl), 0.34, 0, "fife", 0.1)
     cut(b, tl)
-    melody(b, "vibes", [(w("loses") - 0.04, 0.7, 71), (w("loses") + Q * 0.8, 1.2, 66)], 0.3, 0, "vibes")
-    cut(b, S(8)[1] - 0.04)
-    b.cues.append((t4, "chase: rising plucks, a stab on 'jumps' and a roll, then the tune on horn over gallop and march, cut for a sagging vibes pair on 'loses'"))
+    tr = w("remember") - 0.1
+    horn(b, before([(tl + 0.05, Q * 0.7, 69), (tl + 0.05 + Q * 0.75, Q * 0.25, 69), (tl + 0.05 + Q, 1.8 * Q, 74)], tr), 0.4)
+    pads(b, tr, ["Bm"], S(4)[1] - tr, 0.22, 0.3)
+    drum(b, w("name") - 0.05, 38, 0.4)
+    sparkle(b, w("name") - 0.03, (78, 81, 86), 0.3)
+    cut(b, S(4)[1] - 0.04)
+    b.cues.append((t2, "road: bars 5-6 on fife over the march, a horn call for the lieutenant, a held minor pad, timpani and glock on 'name'"))
 
-    # ============ TANK + DOUBT: musicbox at home; a grumbling tuba for the doubters
-    t5 = S(9)[0] + 0.1
+    # ============ ONTO THE BRIDGE: starts spare, grows, doubled while they stamp; cut dead on "bang"
+    t3 = beat(S(5)[0])
+    tb = w("bang") - 0.1
+    ws = beat(w("whistle") - 0.5)
+    band(b, t3, ws + 0.02, 0.36, 0.26, "light", 0.26, [1, 2, 3, 4])
+    plucks(b, before(theme(t3, [1, 2, 3, 4]), ws - 0.05), 0.34)
+    band(b, ws, tb + 4 * Q, 0.46, 0.34, "march", 0.38, [5, 6, 7, 8])
+    melody(b, "fife", before(theme(ws, [5, 6, 7, 8]), tb), 0.4, 0, "fife", 0.1)
+    horn(b, before(theme(w("higher") - 0.1, [6]), tb), 0.46, -12)
+    roll(b, w("higher") - 0.1, tb - 0.02, 0.1, 0.46)
+    b.add("cymbal", I.cymbal(0.2, _r()), w("wonderful") - 0.05)
+    cut(b, tb)
+    b.cues.append((t3, "bridge: the tune on pluck over a light march, then fife and a full march from 'whistle', horn and a roll on 'higher', cut dead on 'bang'"))
+
+    # ============ COLLAPSE: falling chords after the volley
+    t4 = w("one") - 0.15
+    stab(b, w("corner") - 0.04, [38, 50, 53, 56, 62], 0.44, fall=2.0)
+    drum(b, w("corner") - 0.02, 38, 0.6)
+    k = 0
+    while t4 + k * Q < S(11)[1] - 0.3:
+        b.add("tuba", I.brass(F(50 - k % 6), 0.4, 0.26, _r(), "tuba", scoop=-30), t4 + k * Q, -0.1)
+        k += 1
+    pads(b, t4, ["Bm", "Em"], (S(11)[1] - t4) / 2, 0.24, 0.4)
+    stab(b, w("against") - 0.04, [37, 49, 52, 55], 0.34, fall=3.0)
+    cut(b, S(11)[1] - 0.04)
+    b.cues.append((t4, "collapse: a sagging stab and timpani on 'corner', a stepping-down tuba under minor pads, another on 'against'"))
+
+    # ============ CALM: shallow water; the hurt
+    t5 = S(12)[0] + 0.1
     tu = w("unluckily") - 0.1
-    melody(b, "musicbox", before(theme(t5, [1, 2], stretch=0.9), tu), 0.3, 12, "musicbox", 0.1)
-    pads(b, t5, ["G", "C"], (tu - t5) / 2, 0.18, 0.5)
-    sparkle(b, w("home") - 0.05, (86, 91, 95), 0.3)
+    melody(b, "vibes", before(theme(t5, [1, 2], stretch=1.2), tu), 0.28, 0, "vibes")
+    pads(b, t5, ["D", "G"], (tu - t5) / 2, 0.22, 0.6)
+    sparkle(b, w("nobody") - 0.05, (86, 90, 93, 98), 0.3)
     cut(b, tu)
-    stab(b, tu + 0.04, [40, 47, 52, 55], 0.34, fall=2.5)
+    pads(b, tu + 0.05, ["Bm", "Em", "A7"], (S(13)[1] - tu) / 3, 0.22, 0.5)
+    horn(b, before([(tu + 0.2, 1.5 * Q, 62), (tu + 0.2 + 1.6 * Q, Q, 61), (tu + 0.2 + 2.7 * Q, 2 * Q, 59)], S(13)[1]), 0.26, 0, 0.0, "soft")
+    cut(b, S(13)[1] - 0.04)
+    b.cues.append((t5, "calm: the tune slow on vibes, glock on 'nobody', then a low soft horn line for the injured"))
+
+    # ============ EXPLAIN: vibes and pluck, climbing with the swing, then the beat back for the boots
+    t6 = S(14)[0] + 0.1
+    ts = S(15)[0]
+    tc = w("timeit") - 0.1
+    tk = S(16)[0]
+    melody(b, "vibes", before(theme(t6, [1, 2], stretch=1.15), ts - 0.1), 0.24, 0, "vibes")
+    pads(b, t6, ["D", "G"], (ts - t6) / 2, 0.2, 0.7)
+    pads(b, ts, ["D", "A7"], (tc - ts) / 2, 0.2, 0.6)
+    melody(b, "musicbox", before(theme(ts + 0.1, [3], stretch=1.3), tc), 0.24, 12, "musicbox", 0.1)
     k = 0
-    while w("scientists") + k * Q < w("believe") - 0.2:
-        b.add("tuba", I.brass(F([40, 39, 38, 37][k % 4]), 0.35, 0.28, _r(), "tuba", scoop=-30), w("scientists") + k * Q, -0.1)
+    scale = [62, 64, 66, 67, 69, 71, 73, 74, 76, 78, 79, 81, 83, 85, 86]
+    while tc + k * Q / 2 < tk - 0.1:
+        b.add("pluck", I.pluck(F(scale[min(k, 14)] - (0 if k % 2 == 0 else 12)), 0.22 + 0.008 * k, _r(), dur=0.3), tc + k * Q / 2, 0.25 * np.sin(k))
         k += 1
-    stab(b, w("believe") - 0.04, [37, 49, 52, 55], 0.36, fall=3.0)
-    cut(b, S(10)[1] - 0.04)
-    b.cues.append((t5, "tank: the tune on musicbox over soft pads, glock on 'home'; a falling chord on 'unluckily', a slow descending tuba for the scientists, a sagging stab on 'believe'"))
+    pads(b, tc, ["D", "G", "A7", "D"], (tk - tc) / 4, 0.24, 0.4)
+    sparkle(b, w("climbs") - 0.05, (86, 90, 93), 0.3)
+    tk2 = beat(tk)
+    band(b, tk2, S(16)[1], 0.3, 0.2, "light", 0.2, [1])
+    ostinato(b, tk2, S(16)[1] - 0.1, [62, 66, 69, 66], 0.2, Q / 2)
+    cut(b, S(16)[1] - 0.04)
+    b.cues.append((t6, "explain: the tune slow on vibes, musicbox for the swing, a climbing pluck scale from 'time it', glock on 'climbs', a light beat under the boots card"))
 
-    # ============ EXPLAIN: vibes and pluck under the cards
-    t6 = S(11)[0] + 0.1
-    e6 = S(14)[1] - 0.1
-    tc = w("cancel") - 0.1
-    melody(b, "vibes", before(theme(t6, ALL, stretch=1.15), tc), 0.24, 0, "vibes")
-    pads(b, t6, ["G", "C", "Am7", "D7", "G"], (tc - t6) / 5, 0.2, 0.7)
+    # ============ BOLT: a tuba pulse, cut on "snapped"; the march swells back to finish it
+    t7 = S(17)[0] + 0.05
+    tn = w("snapped") - 0.08
+    pads(b, t7, ["Bm"], tn - t7, 0.2, 0.2)
     k = 0
-    while t6 + k * Q < e6:
-        b.add("pluck", I.pluck(F([55, 62][k % 2]), 0.16, _r(), dur=0.3), t6 + k * Q, 0.2 * np.sin(k))
+    while t7 + k * Q / 2 < tn - 0.05:
+        b.add("tuba", I.brass(F(47 if k % 2 == 0 else 46), 0.2, 0.24, _r(), "tuba", scoop=-16), t7 + k * Q / 2, -0.1)
         k += 1
-    sparkle(b, w("faster2") - 0.05, (86, 91, 95), 0.28)
-    drum(b, w("rushing") - 0.05, 38, 0.36)
-    drum(b, w("catch") - 0.05, 43, 0.42)
-    pads(b, tc, ["C", "D7", "G"], (e6 - tc) / 3, 0.28, 0.25)
-    sparkle(b, w("cancel") - 0.05, (83, 86, 91), 0.34)
-    horn(b, before(theme(w("holds") - 0.05, [8]), e6), 0.32, 0, 0.0, "soft")
-    cut(b, e6 + 0.06)
-    b.cues.append((t6, "explain: the tune slow on vibes over pads and a quarter-note pluck, drums on 'rushing' and 'catch', glock on 'cancel', the home bar on soft horn on 'holds'"))
+    cut(b, tn)
+    ta = beat(w("andthe") - 0.1)
+    pads(b, w("weak") - 0.1, ["Em"], max(0.4, ta - w("weak")), 0.2, 0.3)
+    band(b, ta, S(17)[1] + 4 * Q, 0.42, 0.3, "march", 0.34, [7])
+    roll(b, ta, S(17)[1] - 0.05, 0.1, 0.42)
+    stab(b, w("finished") - 0.04, [38, 50, 54, 57, 62], 0.38)
+    cut(b, S(17)[1] - 0.04)
+    b.cues.append((t7, "bolt: a see-saw tuba pulse over a minor pad, silent on 'snapped', the march and a roll back for 'marching finished it off'"))
 
-    # ============ SCIENCE: blinking plucks for the computer, musicbox for the fibre
-    t7 = S(15)[0] + 0.1
-    tf2 = S(16)[0]
-    ostinato(b, t7, tf2 - 0.1, [67, 74, 79, 74, 71, 78, 83, 78], 0.24, Q / 3)
-    pads(b, t7, ["Em", "C"], (tf2 - t7) / 2, 0.2, 0.5)
-    sparkle(b, w("catchup") - 0.05, (86, 91, 95), 0.32)
-    e7 = S(16)[1] - 0.1
-    melody(b, "musicbox", before(theme(tf2 + 0.05, [5]), e7), 0.26, 12, "musicbox", 0.1)
-    pads(b, tf2, ["G", "D7"], (e7 - tf2) / 2, 0.24, 0.5)
-    cut(b, e7 + 0.06)
-    b.cues.append((t7, "science: quick blinking plucks for the computer, glock on 'catch up'; the high bar on musicbox over pads for the glass fibre"))
-
-    # ============ NAMING: a roll into the broad tune, cymbal on 'named'
-    t8 = S(17)[0] + 0.05
-    tn = w("named") - 0.08
-    pads(b, t8, ["D7"], tn - t8, 0.2, 0.4)
-    roll(b, tn - 0.9, tn - 0.02, 0.08, 0.4)
-    stab(b, tn, [43, 50, 55, 59, 67], 0.46)
-    b.add("cymbal", I.cymbal(0.3, _r()), tn)
-    e8 = S(17)[1] - 0.08
-    band(b, tn, e8, 0.46, 0.34, "march", 0.36, [5, 6])
-    horn(b, before(theme(tn, [5, 6]), e8), 0.48)
-    melody(b, "fife", before(theme(tn, [5, 6]), e8), 0.28, 12, "fife", 0.1)
+    # ============ ORDER: a horn call, then the tune loose and out of step on pluck
+    t8 = S(18)[0] + 0.1
+    tbk = w("brk") - 0.1
+    e8 = S(18)[1] - 0.08
+    pads(b, t8, ["D"], tbk - t8, 0.2, 0.3)
+    horn(b, before([(t8 + 0.1, Q * 0.75, 69), (t8 + 0.1 + Q * 0.75, Q * 0.25, 69), (t8 + 0.1 + Q, Q, 74)], tbk), 0.34)
+    cut(b, tbk)
+    drum(b, tbk + 0.05, 38, 0.4)
+    loose = [(tbk + 0.3 + Q * (0.62 * k + 0.14 * np.sin(k * 2.7)), 0.3, m) for k, m in enumerate([69, 74, 78, 78, 76, 74, 71, 74])]
+    plucks(b, before(loose, e8), 0.36)
+    pads(b, tbk + 0.1, ["D", "G"], (e8 - tbk) / 2, 0.2, 0.4)
     cut(b, e8 + 0.04)
-    b.cues.append((t8, "naming: a pad and roll into a stab and cymbal on 'named', then bars 5-6 broad on horn and fife over the march"))
+    b.cues.append((t8, "order: a horn call, a drum on 'Break step', then the tune wandering out of time on pluck"))
 
-    # ============ FINALE: slow and warm, a two-note button after 'cars'
-    t9 = S(18)[0] + 0.1
-    d = w("cars")
-    stop = d - 0.3
-    th9 = before(theme(t9, [1, 2, 7], stretch=1.1), stop)
-    horn(b, th9, 0.34, 0, 0.0, "soft")
-    melody(b, "musicbox", th9, 0.2, 12, "musicbox", -0.1)
-    pads(b, t9, ["G", "C", "G", "D7"], (stop - t9) / 4, 0.28, 0.6)
+    # ============ OWNER: musicbox pride; silence for the name
+    t9 = S(19)[0] + 0.1
+    th = w("his") - 0.1
+    melody(b, "musicbox", before(theme(t9, [5, 6]), th), 0.28, 12, "musicbox", 0.1)
+    pads(b, t9, ["D", "G"], (th - t9) / 2, 0.2, 0.5)
+    cut(b, th)
+    stab(b, w("too") + 0.12, [35, 47, 50, 54], 0.3, fall=1.5)
+    cut(b, S(19)[1] - 0.04)
+    b.cues.append((t9, "owner: bars 5-6 on musicbox, silence under 'His name was Fitzgerald', one low chord after 'too'"))
+
+    # ============ ENDING: rueful soft horn, a two-note button on "river"
+    ta9 = S(20)[0] + 0.1
+    d = w("river2")
+    stop = w("stomped") - 0.12
+    horn(b, before(theme(ta9, [3, 4], stretch=1.05), stop), 0.3, -12, 0.0, "soft")
+    pads(b, ta9, ["Em", "A7"], (stop - ta9) / 2, 0.26, 0.5)
     cut(b, stop)
-    b.add("pluck", I.pluck(F(74), 0.42, _r(), dur=0.3), d + 0.45, 0.0)
-    b.add("pluck", I.pluck(F(79), 0.55, _r(), dur=0.9), d + 0.82, 0.0)
-    b.add("pad", I.pad([F(43), F(55), F(62), F(71)], max(0.5, T.DUR - d - 0.85), 0.32, _r(), att=0.05), d + 0.82)
-    drum(b, d + 0.82, 43, 0.4)
-    sparkle(b, d + 0.86, (86, 91, 95), 0.32)
-    b.cues.append((t9, "finale: the tune slow and warm on soft horn and musicbox over wide pads, a two-note button after 'cars'"))
+    roll(b, w("dads") - 0.1, d - 0.05, 0.06, 0.3)
+    b.add("pluck", I.pluck(F(69), 0.46, _r(), dur=0.3), d + 0.42, 0.0)
+    b.add("pluck", I.pluck(F(74), 0.6, _r(), dur=0.9), d + 0.72, 0.0)
+    b.add("tuba", I.brass(F(38), 0.35, 0.4, _r(), "tuba", scoop=-16), d + 0.72, -0.1)
+    b.add("pad", I.pad([F(38), F(54), F(62), F(69)], max(0.4, T.DUR - d - 0.75), 0.32, _r(), att=0.05), d + 0.72)
+    drum(b, d + 0.72, 38, 0.42)
+    b.add("cymbal", I.cymbal(0.18, _r()), d + 0.72)
+    sparkle(b, d + 0.76, (86, 90, 93), 0.3)
+    b.cues.append((ta9, "ending: bars 3-4 low on soft horn, a drum roll under 'dad's', a two-note button with cymbal after 'river'"))
     end = np.ones(N)
     a = ns(T.DUR - 0.2)
     end[a:] = np.linspace(1, 0, N - a) ** 1.5
