@@ -1,0 +1,31 @@
+{
+  "name": "broughton",
+  "title": "Left, Right, Splash",
+  "title_words": 3,
+  "hook": "Some soldiers in England once helped wreck a bridge, just by walking in time.",
+  "hook_words": 14,
+  "ending": "The lieutenant had just stomped his own dad's bridge into the river.",
+  "lines": 21,
+  "script_words": 251,
+  "duration_s": 66.333,
+  "wps": 3.78,
+  "verifier_r1": 6.0,
+  "verifier_r2": null,
+  "video_id": "U8OkBH0jJqI",
+  "uploaded_at": "2026-12-06T04:01:22+00:00",
+  "labels": {
+    "hook_type": "surprising-claim",
+    "title_style": "pun",
+    "ending_type": "callback-twist",
+    "year": 1831,
+    "place": "England",
+    "mechanism": "resonance",
+    "danger_or_death": true,
+    "animal_character": false,
+    "thumb_source": "frame",
+    "thumb_subject": "lieutenant",
+    "thumb_face_emotion": "laugh",
+    "thumb_text": "none",
+    "thumb_palette": "blue sky, green uniform, cobble yellow"
+  }
+}

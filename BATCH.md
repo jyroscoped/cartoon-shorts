@@ -27,4 +27,11 @@ Status: approved by score (FULL AUTO, auto mode) on 2026-12-05. Ready for BATCH 
 ## Queue
 | # | name | title | composition | branch | status |
 |---|---|---|---|---|---|
-| 1 | broughton | Left, Right, Splash | BroughtonShort | short/broughton | building |
+| 1 | broughton | Left, Right, Splash | BroughtonShort | short/broughton | done |
+
+## Run log (2026-12-05, FULL AUTO, count 1)
+| Short | Title | Length | Words/s | LUFS / true peak | Verifier r1 / r2 | QA | Video (private) | Branch |
+|---|---|---|---|---|---|---|---|---|
+| broughton | Left, Right, Splash | 66.3 s | 3.78 (voice 3.90) | -15.0 / -1.5 dBTP | 6.0 / not needed | black 0, white 0, frozen 0; one planned crossfade pop (1225) | https://youtube.com/shorts/U8OkBH0jJqI | short/broughton |
+
+Notes: uploaded private only; the user publishes by hand. Shared changes merged here: `scripts/tts_kokoro.py` (1831, Broughton), `scripts/align_words.py` (1831, broughton, riflemen). Build leftovers outside `out/` (audio/pisa, voice/gimli_tts.log, scripts/__pycache__) were not touched or committed.
