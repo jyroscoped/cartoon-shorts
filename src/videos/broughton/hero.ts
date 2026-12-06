@@ -10,7 +10,7 @@ const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
 const iron = () => lam("heroIron", () => ({ color: "#3f4450" }));
 const postM = () => lam("chainPost", () => ({ color: "#4f6f74" }));
 const gold = () => lam("brass", () => ({ color: "#d9a441" }));
-const plank = () => lam("deckPlank", () => ({ map: rep(planksHD(), 1, 1), color: "#d2a576", side: THREE.DoubleSide }));
+const plank = () => lam("deckPlank", () => ({ map: rep(planksHD(), 1, 1), color: "#bd9e82", side: THREE.DoubleSide }));
 const under = () => lam("deckUnder", () => ({ map: rep(planksHD(), 1, 1), color: "#7a5638", side: THREE.DoubleSide }));
 
 /** one sheet of the deck: x across (-BW..BW), z along the river crossing (-L..L), dy below the walking surface */

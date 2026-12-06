@@ -42,16 +42,18 @@ const haloTex = () => ctex("sunHalo", 256, 256, (g) => {
 });
 /** per-shot sun override (camera-relative: az = degrees from the view direction toward screen right, el = elevation) */
 const SUN_SHOT: Record<number, { az?: number; el?: number }> = {
-  1: { az: 128, el: 40 }, 2: { az: 125, el: 36 }, 3: { az: 135, el: 40 }, 4: { az: 130, el: 38 }, 5: { az: 120, el: 40 }, 6: { az: 125, el: 38 },
-  7: { az: 130, el: 38 }, 8: { az: 120, el: 40 }, 9: { az: 120, el: 36 }, 10: { az: 125, el: 40 }, 11: { az: 128, el: 40 }, 12: { az: 125, el: 42 },
+  1: { az: 132, el: 34 }, 2: { az: 128, el: 32 }, 3: { az: 138, el: 34 }, 4: { az: 130, el: 34 }, 5: { az: 124, el: 34 }, 6: { az: 128, el: 34 },
+  7: { az: 132, el: 34 }, 8: { az: 124, el: 34 }, 9: { az: 124, el: 32 }, 10: { az: 128, el: 34 }, 11: { az: 132, el: 35 }, 12: { az: 128, el: 36 },
   13: { az: 105, el: 15 }, 15: { az: 105, el: 16 }, 17: { az: 130, el: 40 }, 18: { az: 102, el: 14 }, 19: { az: -120, el: 40 }, 20: { az: 110, el: 15 },
 };
 const SUN_WORLD: Record<number, [number, number, number]> = {};
 /** this short's light: a clear soft day with cool shade, and a honey (not orange) evening */
 const OVR: Partial<Record<LightName, Partial<LightPreset>>> = {
-  day: { lit: [1.6, 1.49, 1.28], shade: [0.28, 0.29, 0.38], charTint: [1.0, 0.95, 0.91], sunCol: "#fff2da", fog: "#cbd9e4" },
+  day: { lit: [1.62, 1.48, 1.24], shade: [0.22, 0.24, 0.36], charTint: [1.0, 0.95, 0.91], sunCol: "#ffedcc", fog: "#c0d6ec" },
   golden: { lit: [1.56, 1.1, 0.64], shade: [0.34, 0.29, 0.32], charTint: [1.0, 0.89, 0.76], sunCol: "#ffcd8c", fog: "#fbc690", sunDisc: "#ffdc9c" },
 };
+/** the study: a warm window key against a much darker room */
+const STUDY_LIGHT: Partial<LightPreset> = { lit: [1.75, 1.38, 0.98], shade: [0.17, 0.14, 0.2], charTint: [1.02, 0.93, 0.84], sunCol: "#ffd9a0" };
 const SKY: Partial<Record<LightName, { c: string[]; e: number[] }>> = {
   day: { c: ["#d6e2ea", "#bbd2ea", "#93b9e2", "#699cda", "#4c87d0"], e: [0, 3, 9, 18, 40] },
   golden: { c: ["#ffcb74", "#ffb27a", "#ee9c98", "#b194bc", "#7a8cc4"], e: [0, 4, 10, 20, 40] },
@@ -215,7 +217,7 @@ export class World {
   private fx(i: number) { while (this.fxs.length <= i) this.fxs.push(new Fx(this.root)); return this.fxs[i]; }
 
   update(id: number, f: number, cam: THREE.PerspectiveCamera, scene: THREE.Scene) {
-    const t = f / FPS, s = SHOTS[id - 1], L: LightPreset = { ...LIGHTS[s.light], ...OVR[s.light] };
+    const t = f / FPS, s = SHOTS[id - 1], L: LightPreset = { ...LIGHTS[s.light], ...OVR[s.light], ...(id === 19 ? STUDY_LIGHT : {}) };
     // ---- camera ----
     const c = camAt(id, f);
     cam.position.set(...c.pos); cam.up.set(0, 1, 0); cam.lookAt(...c.look); cam.rotateZ(c.roll);

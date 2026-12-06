@@ -230,7 +230,7 @@ export const BOLT_AT = BOLT;
 /** cut keys: [frame, camera] */
 const CAMS: Record<number, Key[]> = {
   // 1 hook: the column bouncing the bridge, seen down its length; the boots close
-  1: [{ f: 0, s: cam(0, [1.7, 3.1, -19.6], [0, 1.35, -5.5], 44, -0.04, 0.0026, 0.006) }, { f: W.walking - 3, cut: true, s: cam(W.walking - 3, [6.2, 0.95, 5.4], [1.0, 1.05, 0.6], 44, 0.06, 0.003, 0.007) }],
+  1: [{ f: 0, s: cam(0, [1.5, 2.45, -17.4], [0, 1.45, -5.5], 44, -0.04, 0.0026, 0.006) }, { f: W.walking - 3, cut: true, s: cam(W.walking - 3, [6.2, 0.95, 5.4], [1.0, 1.05, 0.6], 44, 0.06, 0.003, 0.007) }],
   // 2 1831 Manchester: high over the river and the mills; low under the deck; the chain at the post
   2: [{ f: 90, s: cam(90, [31, 15, 33], [-3, 0.8, -7], 52, -0.02, 0.0024, 0.004) }, { f: W.broughton - 3, cut: true, s: cam(W.broughton - 3, [9.5, 4.2, 25], [0, 1.5, 3], 52, 0.03) }, { f: W.iron - 3, cut: true, s: cam(W.iron - 3, [9.5, 3.2, 20.5], [1.6, 3.0, 9.6], 46, -0.05) }],
   // 3 the column coming down the road: head on; then high on the quarter, four side by side
@@ -250,7 +250,7 @@ const CAMS: Record<number, Key[]> = {
   // 10 bang: the bolt at the anchor; the faces
   10: [{ f: 802, s: cam(802, [6.4, 2.0, ANCH + 3.6], [2.45, 0.95, ANCH - 0.35], 42, 0.05, 0.003, 0.007) }, { f: W.ragged - 3, cut: true, s: cam(W.ragged - 3, [7.2, 2.0, 5.6], [0.6, 1.3, 1.6], 40, -0.05) }],
   // 11 the post topples; the corner drops; men into the river; the wreck from above
-  11: [{ f: 874, s: cam(874, [13.5, 3.2, 23], [1.4, 2.0, 8.5], 48, -0.03, 0.0022, 0.004) }, { f: W.one - 3, cut: true, s: cam(W.one - 3, [12.0, 2.5, 10.2], [0.8, 0.7, 5.6], 46, 0.05) }, { f: W.thrown - 3, cut: true, s: cam(W.thrown - 3, [12.8, 0.25, 9.6], [2.6, -0.1, 4.4], 46, -0.05) }, { f: W.against - 3, cut: true, s: cam(W.against - 3, [13.5, 6.6, 17.5], [1.4, -0.7, 4.6], 46, 0.03) }],
+  11: [{ f: 874, s: cam(874, [13.5, 3.2, 23], [1.4, 2.0, 8.5], 48, -0.03, 0.0022, 0.004) }, { f: W.one - 3, cut: true, s: cam(W.one - 3, [12.0, 2.5, 10.2], [0.8, 0.7, 5.6], 46, 0.05) }, { f: W.thrown - 3, cut: true, s: cam(W.thrown - 3, [9.4, -0.1, 8.9], [2.8, 0.05, 4.7], 42, -0.05) }, { f: W.against - 3, cut: true, s: cam(W.against - 3, [13.5, 6.6, 17.5], [1.4, -0.7, 4.6], 46, 0.03) }],
   // 12 knee deep
   12: [{ f: 1039, s: cam(1039, [12.0, 0.9, 11.4], [3.6, -0.55, 5.6], 44, 0.03) }, { f: W.onlyw - 3, cut: true, s: cam(W.onlyw - 3, [9.4, -0.1, 9.6], [4.5, -0.42, 6.4], 38, -0.04, 0.0028, 0.006) }],
   // 13 the hurt, looked after on the bank
@@ -262,11 +262,11 @@ const CAMS: Record<number, Key[]> = {
   // 17 the bolt; then the boots that finished it
   17: [{ f: 1544, s: cam(1544, [5.2, 1.55, ANCH + 2.9], [2.35, 0.7, ANCH], 38, -0.04, 0.003, 0.006) }, { f: W.itwas - 3, cut: true, s: cam(W.itwas - 3, [4.2, 2.1, ANCH + 1.6], [2.45, 0.62, ANCH - 0.05], 38, 0.06) }, { f: W.andthe - 3, cut: true, s: cam(W.andthe - 3, [7.4, 2.8, 7.8], [0.7, 1.05, 2.2], 43, -0.06, 0.003, 0.008) }],
   // 18 break step on the old stone bridge
-  18: [{ f: 1650, s: cam(1650, [SB + 9.4, 3.5, 12.8], [SB, 1.0, 3.2], 46, 0.03) }, { f: W.brk - 3, cut: true, s: cam(W.brk - 3, [SB + 5.6, 2.1, -6.4], [SB + 0.3, 1.5, -1.6], 40, -0.06, 0.003, 0.008) }],
+  18: [{ f: 1650, s: cam(1650, [SB + 3.4, 4.3, -9.6], [SB - 0.1, 0.9, 3.6], 46, 0.03) }, { f: W.brk - 3, cut: true, s: cam(W.brk - 3, [SB + 5.6, 2.1, -6.4], [SB + 0.3, 1.5, -1.6], 40, -0.06, 0.003, 0.008) }],
   // 19 the man who paid for it
-  19: [{ f: 1744, s: cam(1744, ST([0.9, 1.95, 4.7]), ST([-0.15, 1.65, -1.2]), 46, -0.03) }, { f: W.his - 3, cut: true, s: cam(W.his - 3, ST([0.35, 1.9, 3.4]), ST([-0.42, 1.6, -1.5]), 44, 0.04, 0.003, 0.007) }],
+  19: [{ f: 1744, s: cam(1744, ST([2.5, 1.55, 4.2]), ST([0.1, 1.72, -1.3]), 46, -0.03) }, { f: W.his - 3, cut: true, s: cam(W.his - 3, ST([1.55, 1.5, 3.2]), ST([-0.08, 1.65, -1.6]), 47, 0.04, 0.003, 0.007) }],
   // 20 the lieutenant in the river; his father on the bank; the wreck
-  20: [{ f: 1843, s: cam(1843, [8.9, 0.35, 3.4], [4.7, 0.05, 7.4], 38, 0.04) }, { f: W.dads - 5, cut: true, s: cam(W.dads - 5, [8.6, 0.55, -0.6], [4.9, 0.8, 9.6], 40, -0.04) }, { f: W.river2 - 3, cut: true, s: (f) => { const u = glide((f - W.river2 + 3) / 60); return dolly([15 + 2 * u, 3.2 + 4.2 * u, -4.5 - 3 * u], [3.7, 0.35, 8.8], pushK(f, W.river2 - 3, 0.0012, 0.003), { fov: 48, roll: 0.03 }); } }],
+  20: [{ f: 1843, s: cam(1843, [7.9, 0.3, 4.4], [4.7, 0.0, 7.4], 37, 0.04) }, { f: W.dads - 5, cut: true, s: cam(W.dads - 5, [8.6, 0.55, -0.6], [4.9, 0.8, 9.6], 40, -0.04) }, { f: W.river2 - 3, cut: true, s: (f) => { const u = glide((f - W.river2 + 3) / 60); return dolly([15 + 2 * u, 3.2 + 4.2 * u, -4.5 - 3 * u], [3.7, 1.25, 8.8], pushK(f, W.river2 - 3, 0.0012, 0.003), { fov: 48, roll: 0.03 }); } }],
 };
 
 // impact kicks: image offset flips sign every frame, decays to 0 in 7 f

@@ -511,8 +511,8 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
       const gasp = f >= W.fitz2 - 2, at = IN(STUDY, [-0.62, 0, -1.5]);
       man(out, cam, DAD, at, t, f >= W.too - 2 ? "pained" : gasp ? "shock" : f >= W.wasf - 2 ? "nervous" : f >= W.paid - 2 ? "grin" : "smile", { look: gasp ? 1 : -1, wave: f >= W.paid - 2 && f < W.his - 3 ? 0.55 : undefined }, [W.paid, W.wasf, W.fitz2, W.too]);
       spark(out, cam, f, W.paid, IN(STUDY, [-1.3, 2.95, -3.0]), 0.55); spark(out, cam, f, W.bridge3, IN(STUDY, [-2.5, 2.0, -3.0]), 0.45);
-      bang(out, f, W.fitz2 - 2, IN(STUDY, [-0.98, 2.5, -1.2]), 0.5);
-      spark(out, cam, f, W.fitz2 + 1, IN(STUDY, [0.62, 3.2, -3.0]), 0.55); spark(out, cam, f, W.too, IN(STUDY, [-0.15, 2.35, -3.0]), 0.45);
+      bang(out, f, W.fitz2 - 2, IN(STUDY, [-0.42, 2.5, -1.2]), 0.46);
+      spark(out, cam, f, W.fitz2 + 1, IN(STUDY, [0.42, 3.22, -3.0]), 0.5); spark(out, cam, f, W.too, IN(STUDY, [-0.15, 2.35, -3.0]), 0.45);
       break;
     }
     case "ending": {
