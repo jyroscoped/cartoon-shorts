@@ -15,6 +15,6 @@ Broughton Suspension Bridge, 1831: riflemen marching in step bounce a chain brid
 | fixes applied | day sun lowered to 32-36 deg and shade darkened, study got a warm key against a darker room, action shot at water level, closer golden close-up, 3/4 view down the column on the stone bridge, ending tilted up |
 | final video | `out/broughton/final.mp4` (not committed) |
 | upload | private: https://youtube.com/shorts/U8OkBH0jJqI (user publishes by hand) |
-| thumbnail | frame 436 (lieutenant laughing, column behind): chosen in `youtube.json`, not set in Studio |
+| thumbnail | frame 436 (lieutenant laughing, column behind): chosen in `youtube.json`. NOT yet set in Studio (Claude in Chrome was not connected on 2026-12-05): file `out/broughton/thumbnail.jpg`, Studio > Content > Shorts > the short > Thumbnail > Upload file |
 
 Notes: nobody died in the 1831 incident (about twenty hurt, water about two feet deep); the script keeps jokes off the injured. Leftover build files outside `out/` (audio/pisa, voice/gimli_tts.log, scripts/__pycache__) were left alone and not committed.

@@ -152,7 +152,8 @@ Phases 1 (topic) and 2 (script) are in `docs/plan.md`. The approved script is `s
 4. Upload, always PRIVATE: `python scripts/youtube_upload.py upload <name>`. Title, description and source links come
    from `shorts/<name>/SCRIPT.md` (saved to `shorts/<name>/youtube.json`, edit it before uploading if needed); the
    video id goes to `shorts/<name>/UPLOAD.json` so nothing is sent twice. The script has no public or unlisted
-   option, and nothing else may upload: never use YouTube Studio or a browser to upload or change visibility.
+   option, and nothing else may upload: never use YouTube Studio or a browser to upload or change visibility (Studio is
+   used for one thing only: setting the thumbnail, step 5).
    Exit code 2 = not authorised or token expired: skip the upload (a later `pending` run catches it up), note it in
    RESULT.md, and tell the user to run `python scripts/youtube_upload.py auth --no-browser` and open the printed link
    in Chrome. Add the video link to RESULT.md and commit both json files.
@@ -163,8 +164,15 @@ Phases 1 (topic) and 2 (script) are in `docs/plan.md`. The approved script is `s
    story's moment of tension; bold contrast; readable at about 150 px wide; subject inside the centre 4:5 area; no
    flash, blur or mid-transition frame; true to the story. Save it as `out/<name>/thumbnail.jpg` (not committed),
    write `"thumbnail": {"frame": <n>, "why": "<one line>"}` into `shorts/<name>/youtube.json`, and fill the `thumb_*`
-   labels in `features.json` (`thumb_source: frame`). Never set it in Studio yourself: put the frame number and file
-   path in RESULT.md so the user can upload it (Studio: Content > Shorts > the short > Thumbnail > Upload file).
+   labels in `features.json` (`thumb_source: frame`). **Then set it in YouTube Studio yourself** (the user asked for
+   this; the upload script cannot set thumbnails): with Claude in Chrome open
+   `https://studio.youtube.com/video/<videoId>/edit`, upload `out/<name>/thumbnail.jpg` as the custom thumbnail
+   (the file input under Thumbnail; use `file_upload`, never click the native picker), save, and check the new
+   thumbnail shows. Touch nothing else in Studio: visibility stays private, nothing is scheduled or published. Put
+   "thumbnail set in Studio" in RESULT.md. If Chrome or the extension is not connected, or Studio refuses (custom
+   thumbnails need a verified channel), do not retry in a loop: write "thumbnail NOT set: frame <n>, file
+   `out/<name>/thumbnail.jpg`, set it in Studio: Content > Shorts > the short > Thumbnail > Upload file" in RESULT.md
+   and in the run summary.
 
 ## BATCH BUILD mode: one queued short per fresh session
 1. On `claude/cartoon-short` (`git checkout claude/cartoon-short && git pull --ff-only`): take the first `todo` row
