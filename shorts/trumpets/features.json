@@ -1,0 +1,31 @@
+{
+  "name": "trumpets",
+  "title": "Out of Tune on Purpose",
+  "title_words": 5,
+  "hook": "One steam train, a car of trumpeters, and half a note proved a strange idea.",
+  "hook_words": 15,
+  "ending": "With Doppler radar. The same trick as the trumpet train.",
+  "lines": 24,
+  "script_words": 252,
+  "duration_s": 68.03,
+  "wps": 3.76,
+  "verifier_r1": 5.0,
+  "verifier_r2": 5.4,
+  "video_id": "SipytSKuUWw",
+  "uploaded_at": "2026-12-07T07:03:43+00:00",
+  "labels": {
+    "hook_type": "number",
+    "title_style": "paradox",
+    "ending_type": "callback-twist",
+    "year": 1845,
+    "place": "Netherlands",
+    "mechanism": "sound waves (Doppler effect)",
+    "danger_or_death": false,
+    "animal_character": false,
+    "thumb_source": "frame",
+    "thumb_subject": "face",
+    "thumb_face_emotion": "joy",
+    "thumb_text": "none",
+    "thumb_palette": "bright-contrast"
+  }
+}
