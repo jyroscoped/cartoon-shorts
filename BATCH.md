@@ -29,5 +29,5 @@ Status: approved by score (FULL AUTO, auto mode) on 2026-12-07. Ready for BATCH 
 ## Queue
 | # | name | title | composition | branch | status |
 |---|---|---|---|---|---|
-| 1 | pitch | Slower Than Watching Paint Dry | PitchShort | short/pitch | todo |
+| 1 | pitch | Slower Than Watching Paint Dry | PitchShort | short/pitch | building |
 | 2 | bus | Albert Didn't Brake | BusShort | short/bus | todo |
