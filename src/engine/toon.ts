@@ -342,6 +342,13 @@ const faceSide = (p: Pen, hx: number, hy: number, W: number, expr: Expr, lid: nu
 const BONNET = "#e9cf8f", BONNET_BRIM = "#d6b46a";
 /** parts of a hat that sit behind the head (bonnet) */
 const hatBehind = (p: Pen, o: Outfit, H: Blob, cx: number, hc: number, light: number, thick: number, ow: number, side: boolean) => {
+  if (o.hat === "hood") { // a monk's cowl: a loose hood round the whole head, its opening framing the face
+    const col = o.hatCol ?? "#ece6d8";
+    const hb = blobPts(cx - (side ? 16 : 0) * (H.a / 50), hc + 0.04 * H.b, { ...H, a: H.a * 1.26, b: H.b * 1.2, asym: 0, egg: 0.08, seed: H.seed + 5 });
+    p.shadedFill(hb, col, mul(col, SH_CLOTH), light, H.a * 1.26);
+    p.inkRing(hb, ow * 0.85, thick);
+    return;
+  }
   if (o.hat !== "bonnet") return;
   const bb = blobPts(cx - (side ? 12 : 0) * (H.a / 50), hc - 0.07 * 2 * H.b, { ...H, a: H.a * 1.17, b: H.b * 1.13, asym: 0, egg: 0.04, seed: H.seed + 3 });
   p.shadedFill(bb, BONNET, mul(BONNET, SH_CLOTH), light, H.a * 1.17);
@@ -530,6 +537,12 @@ const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, lig
     }
     // two thin wisps on the crown
     for (const d of [-0.08, 0.06]) p.stroke(R([[cx + d * W, crown + 0.04 * HH], [cx + (d + 0.07) * W, crown - 0.05 * HH]]), 1.6 * u, shade(col, 0.8));
+  } else if (o.hat === "hood") {
+    // the hood's front edge over the crown: a thick fold of cloth from ear to ear
+    const col = o.hatCol ?? "#ece6d8", [bx, by] = R([[cx + (side ? -8 * u : 0), crown + 0.34 * HH]])[0];
+    p.arc(bx, by, 0.5 * W, 0.36 * HH, side ? 190 : 196, side ? 300 : 344, 10 * u, col);
+    p.arc(bx, by, 0.5 * W + 5 * u, 0.36 * HH + 5 * u, side ? 190 : 196, side ? 300 : 344, 1.4 * u);
+    p.arc(bx, by, 0.5 * W - 5 * u, 0.36 * HH - 5 * u, side ? 190 : 196, side ? 300 : 344, 1.2 * u, shade(col, 0.7));
   } else if (o.hat === "bonnet") {
     const [bx, by] = R([[cx + (side ? 6 * u : 0), crown + 0.16 * HH]])[0];
     p.arc(bx, by, 0.5 * W, 0.2 * HH, 200, 340, 7 * u, BONNET_BRIM);

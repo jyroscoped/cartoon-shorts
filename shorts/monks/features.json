@@ -1,0 +1,31 @@
+{
+  "name": "monks",
+  "title": "Two Hundred Monks Jumped at Once",
+  "title_words": 6,
+  "hook": "Two hundred monks once jumped at exactly the same moment.",
+  "hook_words": 10,
+  "ending": "Nollet handed one to the king's own guards instead.",
+  "lines": 21,
+  "script_words": 253,
+  "duration_s": 65.5,
+  "wps": 3.93,
+  "verifier_r1": 5.6,
+  "verifier_r2": 5.4,
+  "video_id": "GaxxDBau6Hc",
+  "uploaded_at": "2026-12-07T06:02:37+00:00",
+  "labels": {
+    "hook_type": "number",
+    "title_style": "number",
+    "ending_type": "callback-twist",
+    "year": 1746,
+    "place": "France",
+    "mechanism": "electricity",
+    "danger_or_death": false,
+    "animal_character": false,
+    "thumb_source": "frame",
+    "thumb_subject": "face",
+    "thumb_face_emotion": "shock",
+    "thumb_text": "none",
+    "thumb_palette": "bright-contrast"
+  }
+}
