@@ -436,7 +436,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
       break;
     }
     case "dayoff": {
-      const at = HM_([-0.35, 0, 0.42]);
+      const at = HM_([-0.35, 0.5, 0.05]);
       add(out, cam, ALBH, at, { mode: "sit", expr: f >= W.stay - 2 ? "smile_closed" : "smile", blink: lidAt(t, ALBH.i, [W.stay / FPS]), look: 1 }, { near: 1.4 });
       bubble(out, cam, at, f, W.day - 2, "sun", 0.8, W.stay - 4);
       bubble(out, cam, at, f, W.stay - 2, "bridge", 0.8);

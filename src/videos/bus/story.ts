@@ -240,7 +240,7 @@ const CAMS: Record<number, Key[]> = {
   // 5 December 1952: the number 78 coming down the approach toward the lens
   5: [{ f: 356, s: (f) => { const b = busAt(5, f); return { pos: [LANE + 2.6, Y + 1.2, b.z + 16], look: [LANE - 0.4, Y + 2.0, b.z], fov: 40, roll: -0.02 }; } }],
   // 6 Albert at the wheel (through the open cab window), then the full bus with its passengers
-  6: [{ f: 409, s: onBus(6, [-3.9, 1.85, 3.3], [-0.6, 1.8, 3.2], 30, 0.02) },
+  6: [{ f: 409, s: onBus(6, [-3.9, 1.55, 3.3], [-0.6, 1.25, 3.2], 30, 0.02) },
     { f: W.twenty - 6, cut: true, s: onBus(6, [12.5, 2.6, 1.0], [0, 2.3, 0], 40, -0.02) }],
   // 7 he rolls onto the bridge (wide from the east bank)
   7: [{ f: 546, s: cam(546, G([34, DECK + 5, -30]), G([0, DECK + 3, -22]), 40, -0.02) }],
@@ -266,7 +266,7 @@ const CAMS: Record<number, Key[]> = {
   18: [{ f: 1260, s: SC(1260) }],
   19: [{ f: 1369, s: SC(1369) }],
   // 20 the jump: wide side from the west, the bus flies the gap and slams down; then close on the landing
-  20: [{ f: 1455, s: cam(1455, G([-30, DECK - 2.5, 0]), G([0, DECK + 3.5, 0]), 42, 0.05, 0.001, 0.002) },
+  20: [{ f: 1455, s: (f) => { const b = busAt(20, f); return { pos: [-30, Y - 2.5, 0.6 * b.z] as V3, look: [0, Y + 3, b.z] as V3, fov: 42, roll: 0.05 }; } },
     { f: W.slams - 2, cut: true, s: cam(W.slams - 2, G([-12, DECK + 1.4, 3]), G([LANE, DECK + 1.6, 8]), 40, -0.04, 0.003, 0.01) }],
   // 21 the aftermath on the south leaf: the conductor, the passengers, then the bus sagging on its wheels
   21: [{ f: 1535, s: cam(1535, G([-8, DECK + 1.8, 1]), G([0.5, DECK + 1.0, 8.5]), 40, 0.02) },

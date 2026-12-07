@@ -102,7 +102,7 @@ const makeBus = () => {
   b.add(new THREE.BoxGeometry(W, 1.95, L - 1.4).translate(0, 0.35 + 0.975, -0.7), red);      // saloon, behind the cab / bonnet
   b.add(new THREE.BoxGeometry(W, 0.28, L).translate(0, 2.42, 0), cream);                     // between-decks band
   b.add(new THREE.BoxGeometry(W, 1.75, L).translate(0, 2.56 + 0.875, 0), red);               // upper deck
-  b.add(new THREE.CylinderGeometry(W / 2, W / 2, L, 20, 1, false, 0, Math.PI).rotateZ(Math.PI / 2).rotateX(Math.PI / 2).scale(1, 0.32, 1).translate(0, 4.3, 0), red);
+  b.add(new THREE.CylinderGeometry(W / 2, W / 2, L, 20, 1, false, 0, Math.PI).rotateX(Math.PI / 2).rotateZ(Math.PI / 2).scale(1, 0.32, 1).translate(0, 4.3, 0), red);
   b.add(new THREE.BoxGeometry(W * 0.98, 0.08, L * 0.98).translate(0, 4.32, 0), lam("busRoof", () => ({ color: "#b0222a" })));
   // the front: bonnet and radiator on the near side of the cab, the cab itself on the off side (open, Albert sits in it)
   b.add(new THREE.BoxGeometry(1.25, 1.1, 1.4).translate(0.62, 0.35 + 0.55, z1 - 0.7), red);  // bonnet

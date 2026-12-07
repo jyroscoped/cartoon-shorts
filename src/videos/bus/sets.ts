@@ -172,7 +172,7 @@ const buildBridge = (root: THREE.Object3D) => {
     for (let z = Math.min(zt, zb) + 6; z < Math.max(zt, zb) - 2; z += 9) for (const sx of [-1, 1]) lamp(b, sx * (ROAD_W / 2 + FW - 0.25), z);
   }
   // the watchman's hut on the north footway, a bracket for the bell over the road side
-  const hm = at(HUT), hut = lam("hutGreen", () => ({ color: "#3f6a52" })), hutTrim = lam("hutTrim", () => ({ color: "#efe3c2" }));
+  const hm = at(HUT), hut = lam("hutGreen", () => ({ color: "#e8dcbc" })), hutTrim = lam("hutTrim", () => ({ color: "#3f6a52" }));
   box(b, hm, -0.8, 0, -1.0, 0.7, 2.5, 1.0, hut);
   box(b, hm, -0.95, 2.5, -1.15, 0.85, 2.7, 1.15, hutTrim);
   b.add(new THREE.ConeGeometry(1.35, 0.9, 4).rotateY(Math.PI / 4).scale(0.75, 1, 1).translate(-0.05, 3.15, 0), towerRoof(), hm);
@@ -316,7 +316,7 @@ const buildRoom = (root: THREE.Object3D, o: V3, key: string, base: string, strip
     box(b, m, -1.2, 1.5, Z0, -0.2, 2.3, Z0 + 0.05, lam("frameGold", () => ({ color: "#c9983a" })));
     box(b, m, -1.12, 1.58, Z0 + 0.05, -0.28, 2.22, Z0 + 0.07, lam("busPhoto", () => ({ map: photoTex() })));
     // Albert's armchair facing the room (+z), a side table with a teapot
-    const chair = lam("armchair", () => ({ map: rep(planksHD(), 0.4, 0.4), color: "#7fb07a" }));
+    const chair = lam("armchair", () => ({ color: "#6f9a6a" }));
     box(b, m, -0.85, 0.15, -0.45, 0.15, 0.5, 0.35, chair);
     box(b, m, -0.85, 0.15, -0.65, 0.15, 1.2, -0.42, chair);
     for (const x of [-0.95, 0.05]) box(b, m, x, 0.15, -0.6, x + 0.18, 0.75, 0.35, chair);
