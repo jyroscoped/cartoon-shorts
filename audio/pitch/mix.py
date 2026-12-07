@@ -1,4 +1,4 @@
-# Final mix of "Is It a Boat or a Plane?" (hovercraft): the voice (gain only) + original D major score
+# Final mix of "Slower Than Watching Paint Dry" (pitch): the voice (gain only) + original G major score
 # (ducked under speech, per-section level automation relative to the voice) + synthesized SFX stem. Master gain to -15
 # LUFS integrated, own 4x-oversampled look-ahead limiter for <= -1 dBTP, exactly T.DUR s / 48 kHz / stereo / 24-bit.
 # Writes mix.wav + stem_voice/music/sfx.wav (at mix gain, pre-limiter), cues.md (every SFX event, music map,
@@ -27,14 +27,14 @@ DUCK_DB = -3.0                   # music dip while the voice speaks (key = words
 
 # music level per section, LU relative to the voice in that section (after ducking); "+3 dB music" standard
 # (user standard: bed -10; the science cards sit softer so the explanations stay clear)
-MUSIC_TARGET = {"hook": -10.5, "river": -10.5, "kitchen": -11.0, "ministry": -10.5, "explain": -12.0, "built": -10.0,
-                "crossing": -10.0, "finale": -10.0}
+MUSIC_TARGET = {"hook": -10.5, "lecture": -10.5, "mainstone": -10.5, "camera": -11.0, "explain": -12.0, "prize": -10.0,
+                "ninth": -11.0, "finale": -10.0}
 DIPS = []
 _s = lambda i: T.shot_t(i)
-REPORT = [("hook (1)", 0.0, _s(1)[1]), ("river (2-4)", _s(2)[0], _s(4)[1]), ("kitchen (5-7)", _s(5)[0], _s(7)[1]),
-          ("model (8)", *_s(8)), ("forces (9)", *_s(9)), ("secret (10-12)", _s(10)[0], _s(12)[1]),
-          ("cards (13-17)", _s(13)[0], _s(17)[1]), ("built (18)", *_s(18)), ("crossing (19-20)", _s(19)[0], _s(20)[1]),
-          ("bleriot (21)", *_s(21)), ("ending (22)", *_s(22))]
+REPORT = [("hook (1)", 0.0, _s(1)[1]), ("1927 (2-6)", _s(2)[0], _s(6)[1]), ("drops (7-8)", _s(7)[0], _s(8)[1]),
+          ("mainstone (9-11)", _s(9)[0], _s(11)[1]), ("misses (12-16)", _s(12)[0], _s(16)[1]),
+          ("camera (17-19)", _s(17)[0], _s(19)[1]), ("cards (20-22)", _s(20)[0], _s(22)[1]), ("prize (23)", *_s(23)),
+          ("ninth (24-25)", _s(24)[0], _s(25)[1]), ("ending (26)", *_s(26))]
 
 
 def log(*a):
@@ -316,7 +316,7 @@ def write_cues(C, b, st_, rows, eb, v_ref, G):
         f = lambda x: "-" if x <= -98 else f"{x:.1f}"
         w(f"| {r[0]} | {r[1]:.2f}-{r[2]:.2f} | {f(r[3])} | {f(r[4])} | {f(r[5])} | {f(r[6])} | {r[7]:.1f} | {r[9]:.1f} | {r[8]:.1f} |")
     w("")
-    w("## Music map (original tune, D major, 116 bpm)")
+    w("## Music map (original tune, G major, 96 bpm)")
     w("Music target per section, LU under the voice (after a -3 dB speech duck keyed from words.json): " +
       ", ".join(f"{k} {v:+.1f}" for k, v in MUSIC_TARGET.items()) + ". Applied section gains (dB): " +
       ", ".join(f"{k} {v:+.1f}" for k, v in st_["sec_gains"].items()) + ".")

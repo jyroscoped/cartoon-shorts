@@ -1,6 +1,6 @@
-// The whole film as one three.js scene: sky, the sets (sets.ts: the market square of Regensburg in 1654 with its stand,
-// houses and cathedral towers, and the museum room), the ball, its pump and the chains posed every frame from the story
-// (hero.ts), chimney smoke, clouds and the cast.
+// The whole film as one three.js scene: sky, the sets (sets.ts: the university town, the river, the lecture room and
+// Mainstone's office by day and by night), the pitch-drop rig posed every frame from the story (hero.ts), chimney smoke,
+// clouds and the cast.
 // update(id, f, camera) poses everything for shot `id` at frame f (pure function of id + f).
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
@@ -42,15 +42,11 @@ const haloTex = () => ctex("sunHalo", 256, 256, (g) => {
   g.putImageData(im, 0, 0);
 });
 /** per-shot sun override (camera-relative: az = degrees from the view direction toward screen right, el = elevation) */
-const SUN_SHOT: Record<number, { az?: number; el?: number }> = {
-  4: { az: 140, el: 34 }, 5: { az: 140, el: 34 },
-};
+const SUN_SHOT: Record<number, { az?: number; el?: number }> = {};
 /** world-fixed sun for the square: [x, z] toward the sun, elevation (deg). From the south-west, behind the usual lens
  *  side (+z), so faces turned to the camera are lit at a rake from screen left, the stand's front is in light, and the
  *  horses throw their contact shadows to the right; golden: low from the west for long shadows and rim light */
-const SUN_WORLD: Record<number, [number, number, number]> = {
-  18: [-0.8, 0.6, 16],
-};
+const SUN_WORLD: Record<number, [number, number, number]> = {};
 /** this short's light: a warm (not orange) afternoon with deeper cool shade, and a honey (not orange) golden hour */
 const OVR: Partial<Record<LightName, Partial<LightPreset>>> = {
   day: { lit: [1.62, 1.48, 1.24], shade: [0.27, 0.27, 0.37], charTint: [1.0, 0.95, 0.9], sunCol: "#fff0d8", fog: "#cdd6de" },

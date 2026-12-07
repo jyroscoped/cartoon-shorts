@@ -1,8 +1,8 @@
-# Every sound effect + ambience bed of "Is It a Boat or a Plane?" (1955-59: Christopher Cockerell's hovercraft) as a
+# Every sound effect + ambience bed of "Slower Than Watching Paint Dry" (the pitch drop experiment, 1927-2014) as a
 # cue list timed to the picture (timeline.py), rendered into one stereo SFX stem with the shared rules of
-# audio/sfx.py (events placed SFX_DB = -6 dB under their naive level, beds not reduced). The rowing boats, the tins
-# and scales, the ministry's stamp and drawer, the hovercraft's fan and spray, the sea and gulls and Bleriot's engine
-# are synthesized here.
+# audio/sfx.py (events placed SFX_DB = -6 dB under their naive level, beds not reduced). The rooms and clocks, the
+# burner and the pour, the snip, the drops landing, the camera and the power cut, the hammer and the shattering
+# pitch and the prize applause are synthesized here.
 
 
 import os
@@ -497,27 +497,66 @@ def river_bed(dur, r):
     return mx(lapping(dur, r, 0.8), st(G.breeze(dur, r, 0.4, 0.12, 900)), st(G.bird_chirps(dur, r, 0.4, "sparrow")) * 0.3)
 
 
+def day_room(dur, r):
+    """a quiet university room by day: soft air, a slow clock, a few sparrows outside"""
+    t = tt(dur)
+    y = np.zeros(len(t))
+    k = 0.4
+    while k < dur:
+        c = G.clink(r, 2500 if int(k) % 2 else 2100, 0.03, 0.6) * 0.18
+        i = ns(k); y[i:i + len(c)] += c[: len(y) - i]
+        k += 1.0
+    return mx(room(dur, r), st(y), st(G.bird_chirps(dur, r, 0.2, "sparrow")) * 0.12)
+
+
+def dark_bed(dur, r):
+    """the power is out: only the crickets"""
+    return st(G.crickets(dur, r, 2)) * 0.5
+
+
+def plop(r, big=1.0):
+    """a drop of pitch landing on the pile: a soft, heavy blob"""
+    return am(squelch(r, 0.3) * 0.7 * big, thump(r) * 0.5 * big)
+
+
+def snip(r):
+    return am(G.clink(r, 3600, 0.03, 1.0), G.clink(r, 3000, 0.04, 0.8))
+
+
+def shatter(r):
+    y = crackle(r, 0.7, 260, 6000)
+    for k in range(6):
+        c = G.clink(r, 2600 + 900 * r.uniform(), 0.08, 0.9) * (0.7 - 0.08 * k)
+        z = np.zeros(ns(0.8)); i = ns(0.04 * k + 0.02 * r.uniform()); z[i:i + len(c)] += c[: len(z) - i]
+        y = am(y, z)
+    return y
+
+
 def cues():
     C = []
-    R = rng(1955)
+    R = rng(1927)
     rr = lambda: rng(int(R.integers(1 << 30)))
     add = C.append
     fr = T.fr
     W = T.W
     S = lambda i: T.SHOTS[i]
     card = lambda d, r: st(G.breeze(d, r, 0.3, 0.04, 600))
+    murmur = lambda d, r: mx(room(d, r), B._murmur(d, r, 5) * 0.4)
 
     # ------------------------------------------------ beds (not reduced)
     beds = [
-        (0, S(5)[0] + 4, "amb_river", "the Norfolk river (shots 1-4)", river_bed, -29),
-        (S(5)[0] - 4, W["shows"], "amb_kitchen", "the kitchen (shots 5-8)", room, -33),
-        (W["shows"] - 4, S(13)[0] + 4, "amb_office", "the ministry office (shots 8-12)", study_bed, -31),
-        (S(13)[0] - 4, S(18)[0] + 4, "amb_card", "the explainer cards (shots 13-17)", card, -37),
-        (S(18)[0] - 4, W["full"], "amb_office", "the office in 1958 (shot 18)", study_bed, -31),
-        (W["full"] - 4, S(20)[0] + 4, "amb_river", "the river (shots 18-19)", river_bed, -30),
-        (S(20)[0] - 4, S(21)[0] + 4, "amb_sea", "the Channel (shot 20)", sea_bed, -28),
-        (S(21)[0] - 4, S(22)[0] + 4, "amb_card", "the Bleriot card (shot 21)", card, -37),
-        (S(22)[0] - 4, T.TOTAL, "amb_sea", "the beach under the cliffs (shot 22)", sea_bed, -29),
+        (0, S(2)[0] + 4, "amb_room", "the office by day (shot 1)", day_room, -33),
+        (S(2)[0] - 4, S(3)[0] + 4, "amb_street", "Brisbane, 1927 (shot 2)", street_bed, -31),
+        (S(3)[0] - 4, S(7)[0] + 6, "amb_room", "the lecture room by day (shots 3-6)", day_room, -33),
+        (S(7)[0] - 6, S(8)[0] + 6, "amb_night", "the lecture room at night (shot 7)", study_bed, -33),
+        (S(8)[0] - 6, S(12)[0] + 4, "amb_room", "the lecture room, then the office (shots 8-11)", day_room, -33),
+        (S(12)[0] - 4, S(13)[0] + 4, "amb_park", "the weekend by the river (shot 12)", park_bed, -31),
+        (S(13)[0] - 4, S(17)[0] + 6, "amb_room", "the office (shots 13-16)", day_room, -33),
+        (S(17)[0] - 6, W["out2"], "amb_night", "the office in the evening (shots 17-18)", study_bed, -33),
+        (W["out2"], S(20)[0] + 4, "amb_dark", "the power cut (shots 18-19)", dark_bed, -38),
+        (S(20)[0] - 4, S(23)[0] + 4, "amb_card", "the explainer cards (shots 20-22)", card, -37),
+        (S(23)[0] - 4, S(26)[0] + 6, "amb_room", "the office (shots 23-25)", day_room, -33),
+        (S(26)[0] - 6, T.TOTAL, "amb_golden", "the office at golden hour (shot 26)", calm_bed, -33),
     ]
     for (a, b, name, desc, gen, lvl) in beds:
         a = max(0, a)
@@ -527,10 +566,6 @@ def cues():
     def ev(f, name, desc, gen, lvl, send=0.15, anchor=0.0, group=None):
         add(Cue(fr(f), name, desc, (lambda r=rr(), g=gen, an=anchor: (g(r), an)), lvl, send=send, group=group or name))
 
-    def craft(f0, f1, name, desc, lvl, spray=0.6):
-        d = (f1 - f0) / T.FPS
-        ev(f0, name, desc, lambda r: fan(d, r, 1.0, spray), lvl, 0.1)
-
     # ------------------------------------------------ cuts, crossfades, flash
     add(Cue(T.FLASH, "flash", "white flash out of the hook: whoosh + low boom", lambda: B._flash(rng(5)), -9, send=0.2))
     for f in T.CUTS:
@@ -538,65 +573,50 @@ def cues():
     for i in T.XFADE:
         ev(S(i)[0], "whoosh_xfade", f"crossfade into shot {i}", lambda r: G.whoosh(0.8, r, 0.32, 300, 1600, 0.9, 0.22, 0.1), -18, 0.15, 0.32)
 
-    # 1 hook: the hire boats row slowly past; 'wrong'
-    for f in range(6, S(1)[1] - 10, 38):
-        ev(f, "oar", "an oar stroke", oar, -22, 0.15, 0.0, "oar")
-    ev(W["wrong"] - 2, "slide", "all wrong: a deflating whistle", lambda r: slide_down(r, 0.7, 760, 380) * 0.5, -19, 0.2)
-    # 2 the boatyard barely pays
-    ev(W["barely"] - 2, "coin", "two coins in an empty tin", lambda r: coin(r, 2), -17, 0.15)
-    # 3 slow: oars, the water drags
-    for f in range(S(3)[0] + 4, S(3)[1] - 10, 34):
-        ev(f, "oar", "an oar stroke", oar, -20, 0.15, 0.0, "oar")
-    ev(W["drags"] - 4, "drag", "water dragging on the hull", lambda r: trickle(r, 1.4), -19, 0.1)
-    # 4 floated above the water
-    ev(W["floated"] - 4, "swell", "floated: a rising swell", lambda r: swell(r, 1.0, 400, 1100) * 0.6, -20, 0.2)
-    ev(W["floated"] + 6, "sparkle", "the idea: a sparkle", chime, -19, 0.35)
-    # 5-7 the tins and the kitchen scales
-    ev(W["tin"] - 2, "tin", "the cat food tin clanks", tin, -18, 0.1, 0.0, "tin")
-    ev(W["tin2"] - 2, "tin", "into the coffee tin", lambda r: tin(r) * 0.8, -18, 0.1, 0.0, "tin")
-    ev(W["blows"] - 3, "blow", "air blown through the tins", lambda r: hiss(r, 1.6), -17, 0.1)
-    ev(W["sinks"] - 2, "sinks", "the pan sinks: a thump and the scale's bell", lambda r: am(thump(r), ting(r, 2200, 0.4, 0.5)), -15, 0.15)
-    ev(W["but"] - 2, "sparkle", "nothing but air", chime, -18, 0.35)
-    # 8 the balsa model, the patent, the forces
-    ev(W["model"] - 4, "whir", "the model's tiny fan", lambda r: whir(r, 1.4), -22, 0.1)
-    ev(W["patent"] - 2, "stamp", "patent: a small stamp", lambda r: G.boot(r, 0.6), -18, 0.15)
-    # 9 the Navy, the Air Force, the Army
-    ev(W["plane"] - 3, "swish", "a plane", lambda r: G.whoosh(0.7, r, 0.3, 600, 3200, 0.9, 0.2, 0.1), -19, 0.15, 0.3)
-    ev(W["boat3"] - 2, "splash", "a boat", lambda r: splash(r, 0.6, 2500) * 0.7, -20, 0.15)
-    ev(W["interested"] - 2, "slide", "not interested: a long low slide", lambda r: slide_down(r, 1.1, 420, 160) * 0.5, -20, 0.2)
-    # 10 the secret stamp
-    ev(W["secret"] - 1, "stamp", "SECRET: a heavy stamp", lambda r: G.boot(r, 1.3), -12, 0.2)
-    # 11-12 locked in a drawer
-    ev(W["safe"] - 3, "lock", "the padlock clicks shut", lambda r: am(G.clink(r, 1900, 0.06, 0.8), knock(r) * 0.4), -17, 0.15)
-    ev(W["safe"] + 4, "sparkle", "perfectly safe", chime, -19, 0.35)
-    ev(W["locked"] - 2, "slam", "the drawer slams", lambda r: am(thump(r), knock(r) * 0.8), -14, 0.2)
-    # 13-17 the cards
-    for i in range(13, 18):
-        ev(S(i)[0] + 2, "pop", f"card {i}", pop, -17, 0.1, 0.0, "card_pop")
-    ev(W["escapes"] - 3, "escape", "air escaping round the sides", lambda r: hiss(r, 1.0) * 0.7, -20, 0.1)
-    ev(W["ring"] - 3, "ring", "air through the ring", lambda r: hiss(r, 1.8), -20, 0.1)
-    ev(W["wall"] - 3, "swish", "a wall of air", lambda r: G.whoosh(0.8, r, 0.35, 300, 2000, 0.9, 0.25, 0.1), -18, 0.15, 0.35)
-    ev(W["pushes"] - 3, "swell", "the trapped air pushes up", lambda r: swell(r, 1.2, 300, 900) * 0.6, -20, 0.2)
-    ev(W["lifts"] - 3, "swell", "lifts a heavy load", lambda r: swell(r, 0.9, 500, 1300) * 0.6, -19, 0.2)
-    ev(W["puck"] - 3, "glide", "an air hockey puck glides", lambda r: am(G.whoosh(1.0, r, 0.2, 800, 4000, 0.8, 0.3, 0.2), knock(r) * 0.3), -19, 0.15, 0.2)
-    # 18 1958: the drawer opens; the full-size craft is built
-    ev(W["lifted"] - 6, "drawer", "the drawer slides open", lambda r: scrape(r, 0.6), -18, 0.1)
-    ev(W["lifted"] + 2, "sparkle", "the secret is lifted", chime, -18, 0.35)
+    # 2-3 Brisbane 1927; the students murmur at the strange experiment
+    ev(S(3)[0] + 6, "murmur", "the students murmur", lambda r: B._murmur(1.6, r, 6), -24, 0.2)
+    # 4 the professor heats the pitch and pours it into the funnel
+    ev(W["heats"] - 2, "burner", "the burner under the pot", lambda r: crackle(r, 1.6, 40, 2500), -22, 0.1)
+    ev(W["pours"] - 2, "pour", "the hot pitch pours, thick and slow", lambda r: squelch(r, 1.0), -20, 0.1)
+    # 5-6 three years; snips the stem open
+    ev(W["snips"] - 2, "snip", "scissors snip the sealed stem", snip, -16, 0.1)
+    # 7 1938: the first drop falls at night
+    ev(W["falls"] + 4, "plop", "the first drop lands on the beaker", plop, -17, 0.2, 0.0, "plop")
+    ev(W["nobody"] - 2, "slide", "nobody sees it: a deflating whistle", lambda r: slide_down(r, 0.7, 760, 380) * 0.5, -21, 0.2)
+    # 8 1947: the second drop
+    ev(W["y1947"] + 10, "plop", "the second drop lands", plop, -17, 0.2, 0.0, "plop")
+    # 9-11 Mainstone takes the funnel; he waits; he goes home
     for k in range(3):
-        ev(W["built"] - 10 + 7 * k, "hammer", "a hammer on the hull", lambda r: G.hammer_hit(r, 0.7), -20, 0.15, 0.0, "hammer")
-    # 19-20 the craft on the river and across the Channel
-    craft(S(19)[0], S(19)[1] + 4, "fan", "the hovercraft roars past on the river", -18, 0.5)
-    craft(S(20)[0], S(20)[1] + 4, "fan", "the hovercraft crossing the Channel", -19, 0.8)
-    for f in (S(20)[0] + 20, W["dover"] - 6, S(20)[1] - 16):
-        ev(f, "gull", "a gull", lambda r: gull(r, 1500 + 200 * r.uniform()), -24, 0.3, 0.0, "gull")
-    ev(W["dover"] - 2, "sparkle", "Dover", chime, -19, 0.35)
-    # 21 Bleriot's flight
-    ev(S(21)[0] + 2, "pop", "the Bleriot card", pop, -17, 0.1, 0.0, "card_pop")
-    ev(S(21)[0] + 6, "drone", "Bleriot's engine buzzes across", lambda r: drone((S(21)[1] - S(21)[0] - 8) / T.FPS, r), -21, 0.15)
-    # 22 the craft comes in from the sea
-    craft(S(22)[0], T.TOTAL, "fan", "the craft comes in, far off then nearer", -25, 0.6)
-    ev(S(22)[0] + 10, "gull", "a gull", gull, -24, 0.3, 0.0, "gull")
-    ev(W["sea"] - 2, "sparkle", "by sea", chime, -18, 0.35)
+        ev(W["takes"] - 14 + 7 * k, "step", "Mainstone's footsteps", lambda r: G.stroll_step(r, 0.4), -24, 0.1, 0.0, "step")
+    ev(W["ready"] - 2, "ting", "ready", lambda r: ting(r, 2349, 0.4, 0.5), -21, 0.3)
+    for k in range(3):
+        ev(W["goes"] - 4 + 6 * k, "step", "he goes home", lambda r: G.stroll_step(r, 0.4), -24, 0.1, 0.0, "step")
+    # 13 the drop falls while he is away
+    ev(S(13)[0] + 6, "plop", "the drop lands with nobody there", plop, -17, 0.2, 0.0, "plop")
+    ev(W["misses"] - 2, "slide", "misses it: a long low slide", lambda r: slide_down(r, 1.0, 520, 200) * 0.5, -20, 0.2)
+    # 14-15 he steps out for a drink; it falls again
+    for k in range(2):
+        ev(W["steps"] - 4 + 6 * k, "step", "he steps out", lambda r: G.stroll_step(r, 0.4), -24, 0.1, 0.0, "step")
+    ev(W["drink"] - 2, "cup", "a cup set down on a saucer", lambda r: G.clink(r, 1800, 0.1, 0.7), -20, 0.15)
+    ev(W["falls2"] + 2, "plop", "the drop lands again", plop, -17, 0.2, 0.0, "plop")
+    ev(W["falls2"] + 10, "slide", "missed again", lambda r: slide_down(r, 0.8, 600, 260) * 0.5, -21, 0.2)
+    # 16-18 the camera
+    ev(W["camera"] - 2, "click", "the camera switches on", lambda r: am(knock(r) * 0.5, ting(r, 1900, 0.15, 0.4)), -19, 0.15)
+    ev(S(17)[0] + 4, "whir", "the camera whirs as it records", lambda r: whir(r, (fr(W["out2"]) - fr(S(17)[0] + 4))) * 0.6, -26, 0.05)
+    ev(W["out2"] - 2, "power", "the power goes out: a zap and a dying hum", lambda r: am(zap(r, 0.6), slide_down(r, 0.6, 300, 60) * 0.6), -16, 0.2)
+    # 20-22 the cards
+    for i in (20, 21, 22):
+        ev(S(i)[0] + 2, "pop", f"card {i}", pop, -17, 0.1, 0.0, "card_pop")
+    ev(W["hit"] - 2, "hammer", "the hammer swings", lambda r: G.hammer_hit(r, 1.0), -16, 0.15)
+    ev(W["shatters"] - 2, "shatter", "the pitch shatters like glass", shatter, -15, 0.2)
+    ev(W["liquid"] - 4, "trickle", "syrup drips", lambda r: trickle(r, 1.2), -21, 0.1)
+    ev(W["glacier"] - 4, "creak", "the glacier creeps: a low groan", lambda r: swell(r, 1.4, 180, 420) * 0.6, -21, 0.2)
+    ev(W["stretches"] - 4, "stretch", "the drop stretches", lambda r: swell(r, 1.2, 400, 900) * 0.5, -21, 0.2)
+    # 23 the Ig Nobel prize
+    ev(W["prize"] - 4, "applause", "applause for the prize", lambda r: G.applause(2.2, r, 30), -20, 0.25)
+    # 24 the ninth drop touches the bottom and never lets go
+    ev(W["bottom"] - 2, "touch", "the ninth drop touches the pile, softly", lambda r: squelch(r, 0.5) * 0.6, -19, 0.2)
+    ev(W["nine"] - 2, "ting", "nine drops", lambda r: ting(r, 2093, 0.4, 0.5), -21, 0.3)
     return C
 
 

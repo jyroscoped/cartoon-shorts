@@ -1,172 +1,141 @@
-// The heroes of "Is It a Boat or a Plane?": our own cartoon hovercraft (an oval white hull with a red band, a big fan
-// in a round duct amidships, a small glazed cockpit at the bow, a guard rail; it hovers on its air with a ring of
-// spray), the hire rowing boats on the Norfolk river, the two tins and the kitchen scales (the pan sinks), the balsa
-// model (in the kitchen and on a stand in the ministry), and the steel filing cabinet whose top drawer swallows the
-// folder. Posed every frame from story.ts propPose.
+// The heroes of "Slower Than Watching Paint Dry": our own cartoon pitch-drop rig in every room (a small table, a brass
+// retort stand with a ring, a glass funnel filled with black pitch, a beaker with the pile of fallen drops, the hanging
+// drop on its neck), a wooden chair, and the video camera on its tripod (Mainstone's office from 2000). Posed every
+// frame from story.ts propPose: the funnel fills, the tip is snipped, drops stretch, fall and pile up, and the 2014 drop
+// stretches all the way down without letting go.
 import * as THREE from "three";
 import { Batch, lam } from "../../engine/build";
 import { rep, planksHD } from "../../engine/paint";
-import { D0, ROOM, ROOM2, RIVER, BOAT_Z, boatX, SCALES, TINS, MODEL_K, CABINET, STAND, WATER_Y, PropPose, V3 } from "./story";
+import { D0, ROOMS, ROOM2, ROOM4, FUN, TABLE_Y, TIP_Y, MOUTH_Y, PILE_Y, TRIPOD, CHAIR, PropPose, V3 } from "./story";
 
 const iron = () => lam("ironHero", () => ({ color: "#3a3e48" }));
-const white = () => lam("hullWhite", () => ({ color: "#eef0ee" }));
-const red = () => lam("hullRed", () => ({ color: "#c8382e" }));
-const grey = () => lam("hullGrey", () => ({ color: "#8a929c" }));
-const tinMat = () => lam("tinSilver", () => ({ color: "#c9ced6" }));
-const wood = () => lam("heroWood", () => ({ map: rep(planksHD(), 0.4, 0.4), color: "#d49a5a" }));
-const balsa = () => lam("balsa", () => ({ color: "#f0d9a8" }));
-const shadowAll = (g: THREE.Object3D) => g.traverse((o) => { const m = o as THREE.Mesh; if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
-const put = (o: THREE.Object3D, base: V3, d: V3, yaw = 0) => { o.position.set(base[0] + d[0], base[1] + d[1], base[2] + d[2]); o.rotation.y = yaw; };
+const brass = () => lam("brassHero", () => ({ color: "#d9a441" }));
+const pitchM = () => lam("pitchBlack", () => ({ color: "#221c1a" }));
+const pitchHi = () => lam("pitchHi", () => ({ color: "#3a302c" }));
+const glass = () => lam("glassHero", () => ({ color: "#cfe9f2", transparent: true, opacity: 0.32, depthWrite: false }));
+const glassRim = () => lam("glassRim", () => ({ color: "#e6f6fb" }));
+const wood = () => lam("heroWood", () => ({ map: rep(planksHD(), 0.4, 0.4), color: "#a8744a" }));
+const shadowAll = (g: THREE.Object3D) => g.traverse((o) => { const m = o as THREE.Mesh; if (m.isMesh && !(m.material as THREE.Material).transparent) { m.castShadow = true; m.receiveShadow = true; } });
+const CONE_H = MOUTH_Y - 0.18, R_TOP = 0.12, R_STEM = 0.016;
 
-/** the craft: centre at local 0, bow toward -x, hull bottom at y = 0; deck at y = 0.9. Returns the fan rotor too */
-const makeCraft = (mini = false) => {
+/** the rig at a room's funnel spot (local origin = floor under the stem) */
+const makeRig = () => {
   const g = new THREE.Group(), b = new Batch();
-  const hullW = mini ? balsa() : white(), band = mini ? lam("balsaD", () => ({ color: "#d8b77a" })) : red();
-  b.add(new THREE.CylinderGeometry(1, 1.06, 0.7, 48).scale(4.6, 1, 3.6).translate(0, 0.35, 0), hullW);
-  b.add(new THREE.CylinderGeometry(1.07, 1.07, 0.2, 48).scale(4.6, 1, 3.6).translate(0, 0.78, 0), band);
-  b.add(new THREE.CylinderGeometry(1, 1, 0.04, 48).scale(4.4, 1, 3.4).translate(0, 0.9, 0), mini ? balsa() : grey());
-  // the fan duct amidships (slightly aft), dark inside
-  b.add(new THREE.CylinderGeometry(1.25, 1.25, 1.3, 32, 1, true).translate(0.6, 1.5, 0), hullW);
-  b.add(new THREE.TorusGeometry(1.25, 0.08, 8, 32).rotateX(Math.PI / 2).translate(0.6, 2.15, 0), band);
-  b.add(new THREE.CircleGeometry(1.2, 32).rotateX(-Math.PI / 2).translate(0.6, 1.0, 0), iron());
-  // the cockpit at the bow: a low cabin with a glazed front
-  b.add(new THREE.BoxGeometry(1.4, 0.9, 1.8).translate(-3.0, 1.35, 0), hullW);
-  b.add(new THREE.BoxGeometry(0.06, 0.45, 1.6).translate(-3.72, 1.5, 0), lam("cockpitGlass", () => ({ color: "#9fd0e8" })));
-  for (const s of [-1, 1]) b.add(new THREE.BoxGeometry(1.0, 0.4, 0.06).translate(-3.0, 1.5, s * 0.92), lam("cockpitGlass", () => ({ color: "#9fd0e8" })));
-  // a guard rail round the deck edge
-  for (let k = 0; k < 20; k++) {
-    const a = (k / 20) * Math.PI * 2, x = Math.cos(a) * 4.3, z = Math.sin(a) * 3.3;
-    if (x < -2.2 && Math.abs(z) < 1.2) continue;
-    b.add(new THREE.CylinderGeometry(0.025, 0.025, 0.7, 6).translate(x, 1.25, z), iron());
+  // the table
+  b.add(new THREE.BoxGeometry(0.62, 0.05, 0.62).translate(0, TABLE_Y - 0.025, 0), wood());
+  for (const [x, z] of [[-0.27, -0.27], [0.27, -0.27], [-0.27, 0.27], [0.27, 0.27]]) b.add(new THREE.BoxGeometry(0.05, TABLE_Y - 0.05, 0.05).translate(x, (TABLE_Y - 0.05) / 2, z), wood());
+  // the retort stand: a heavy base, a rod, a ring clamp holding the funnel, a second clamp on the stem
+  b.add(new THREE.BoxGeometry(0.2, 0.025, 0.3).translate(0.24, TABLE_Y + 0.0125, 0), iron());
+  b.add(new THREE.CylinderGeometry(0.012, 0.012, 1.0, 8).translate(0.28, TABLE_Y + 0.5, 0), iron());
+  b.add(new THREE.TorusGeometry(R_TOP * 0.92, 0.008, 6, 32).rotateX(Math.PI / 2).translate(0, CONE_H + 0.12, 0), brass());
+  b.add(new THREE.BoxGeometry(0.27, 0.014, 0.014).translate(0.15, CONE_H + 0.12, 0), brass());
+  b.add(new THREE.BoxGeometry(0.27, 0.012, 0.012).translate(0.15, CONE_H - 0.06, 0), brass());
+  b.add(new THREE.TorusGeometry(R_STEM * 1.6, 0.006, 6, 16).rotateX(Math.PI / 2).translate(0, CONE_H - 0.06, 0), brass());
+  // the beaker under the tip
+  b.add(new THREE.TorusGeometry(0.1, 0.006, 6, 32).rotateX(Math.PI / 2).translate(0, PILE_Y + 0.26, 0), glassRim());
+  b.add(new THREE.CircleGeometry(0.1, 32).rotateX(-Math.PI / 2).translate(0, PILE_Y - 0.035, 0), glassRim());
+  b.build(g, false);
+  // glass (transparent, its own meshes): the funnel cone, the stem, the beaker wall
+  const cone = new THREE.Mesh(new THREE.CylinderGeometry(R_TOP, R_STEM, MOUTH_Y - CONE_H, 32, 1, true).translate(0, (MOUTH_Y + CONE_H) / 2, 0), glass());
+  const stem = new THREE.Mesh(new THREE.CylinderGeometry(R_STEM, R_STEM, CONE_H - TIP_Y, 12, 1, true).translate(0, (CONE_H + TIP_Y) / 2, 0), glass());
+  const beak = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.3, 32, 1, true).translate(0, PILE_Y + 0.11, 0), glass());
+  const rim = new THREE.Mesh(new THREE.TorusGeometry(R_TOP, 0.006, 6, 32).rotateX(Math.PI / 2).translate(0, MOUTH_Y, 0), glassRim());
+  for (const m of [cone, stem, beak]) m.renderOrder = 2;
+  g.add(cone, stem, beak, rim);
+  // the pitch in the funnel (a cone scaled by fill), in the stem, the seal on the tip
+  const fillM = new THREE.Mesh(new THREE.CylinderGeometry(1, 0, 1, 32).translate(0, 0.5, 0), pitchM());
+  const stemP = new THREE.Mesh(new THREE.CylinderGeometry(R_STEM * 0.8, R_STEM * 0.8, CONE_H - TIP_Y, 10).translate(0, (CONE_H + TIP_Y) / 2, 0), pitchM());
+  const seal = new THREE.Mesh(new THREE.SphereGeometry(R_STEM * 1.3, 12, 8).translate(0, TIP_Y, 0), glassRim());
+  // the drop: a neck (unit cylinder scaled) and a teardrop blob
+  const neck = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 1, 12).translate(0, -0.5, 0), pitchM());
+  const blob = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 14), pitchM());
+  const hi = new THREE.Mesh(new THREE.SphereGeometry(1, 10, 8), pitchHi());
+  // the pile: nine flattened blobs in a mound
+  const pile: THREE.Mesh[] = [];
+  for (let k = 0; k < 10; k++) {
+    const m = new THREE.Mesh(new THREE.SphereGeometry(1, 16, 10), pitchM());
+    const a = k * 2.4, r = k === 0 ? 0 : 0.03 + 0.012 * (k % 3);
+    m.position.set(Math.cos(a) * r, PILE_Y - 0.02 + 0.016 * k, Math.sin(a) * r * 0.8); m.scale.set(0.045, 0.022, 0.045);
+    pile.push(m); g.add(m);
   }
-  b.add(new THREE.TorusGeometry(1, 0.025, 6, 64).rotateX(Math.PI / 2).scale(4.3, 1, 3.3).translate(0, 1.6, 0), iron());
-  b.build(g, false);
-  const rotor = new THREE.Group(); rotor.position.set(0.6, 1.45, 0);
-  const rb = new Batch();
-  for (let k = 0; k < 6; k++) rb.add(new THREE.BoxGeometry(2.2, 0.04, 0.32).rotateX(0.35).rotateY((k * Math.PI) / 3).translate(0, 0, 0), grey());
-  rb.add(new THREE.CylinderGeometry(0.25, 0.25, 0.3, 16), iron());
-  rb.build(rotor, false);
-  g.add(rotor);
+  g.add(fillM, stemP, seal, neck, blob, hi);
   shadowAll(g);
-  return { g, rotor };
+  return { g, fillM, stemP, seal, neck, blob, hi, pile };
 };
 
-/** a hire rowing boat: pointed bow toward -x, oars shipped */
-const makeBoat = (col: string) => {
+/** a plain wooden chair facing -z (toward the funnel) */
+const makeChair = () => {
   const g = new THREE.Group(), b = new Batch();
-  const sh = new THREE.Shape();
-  sh.moveTo(-1.8, 0); sh.quadraticCurveTo(-0.6, 0.62, 1.4, 0.58); sh.lineTo(1.4, -0.58); sh.quadraticCurveTo(-0.6, -0.62, -1.8, 0);
-  const hull = new THREE.ExtrudeGeometry(sh, { depth: 0.5, bevelEnabled: false }).rotateX(Math.PI / 2).translate(0, 0.5, 0);
-  b.add(hull, lam("boat" + col, () => ({ color: col })));
-  const inner = new THREE.ExtrudeGeometry(sh, { depth: 0.05, bevelEnabled: false }).rotateX(Math.PI / 2).scale(0.9, 1, 0.85).translate(0, 0.3, 0);
-  b.add(inner, wood());
-  for (const x of [-0.3, 0.7]) b.add(new THREE.BoxGeometry(0.22, 0.05, 1.0).translate(x, 0.42, 0), wood());
-  for (const s of [-1, 1]) b.add(new THREE.BoxGeometry(2.4, 0.04, 0.08).rotateY(s * 0.08).translate(0.1, 0.5, s * 0.5), wood());
-  b.build(g, false);
-  shadowAll(g);
+  b.add(new THREE.BoxGeometry(0.46, 0.05, 0.44).translate(0, 0.46, 0), wood());
+  for (const [x, z] of [[-0.2, -0.19], [0.2, -0.19], [-0.2, 0.19], [0.2, 0.19]]) b.add(new THREE.BoxGeometry(0.04, 0.46, 0.04).translate(x, 0.23, z), wood());
+  for (const x of [-0.2, 0.2]) b.add(new THREE.BoxGeometry(0.04, 0.5, 0.04).translate(x, 0.71, 0.2), wood());
+  b.add(new THREE.BoxGeometry(0.44, 0.12, 0.03).translate(0, 0.88, 0.2), wood());
+  b.build(g, false); shadowAll(g);
   return g;
 };
 
-/** the kitchen scales: a base, a column and the pan (returned to sink) */
-const makeScales = () => {
-  const g = new THREE.Group(), b = new Batch();
-  b.add(new THREE.BoxGeometry(0.3, 0.06, 0.22).translate(0, 0.03, 0), lam("scaleBase", () => ({ color: "#d8443a" })));
-  b.add(new THREE.CylinderGeometry(0.03, 0.04, 0.16, 10).translate(0, 0.14, 0), iron());
-  b.add(new THREE.CylinderGeometry(0.075, 0.075, 0.02, 24).rotateX(Math.PI / 2).translate(0, 0.11, 0.115), lam("dialFace", () => ({ color: "#f6f1e2" })));
-  b.build(g, false);
-  const pan = new THREE.Group(), pb = new Batch();
-  pb.add(new THREE.CylinderGeometry(0.15, 0.11, 0.035, 28), lam("panBrass", () => ({ color: "#d9a441" })));
-  pb.build(pan, false);
-  pan.position.y = 0.24;
-  g.add(pan);
-  const needle = new THREE.Mesh(new THREE.BoxGeometry(0.006, 0.06, 0.004).translate(0, 0.03, 0), lam("needle", () => ({ color: "#2a2a3a" })));
-  needle.position.set(0, 0.11, 0.128); g.add(needle);
-  shadowAll(g);
-  return { g, pan, needle };
-};
-
-/** the two tins upside down on a wire stand over the pan, the cat food tin inside the coffee tin, a tube in the top */
-const makeTins = () => {
-  const g = new THREE.Group(), b = new Batch();
-  b.add(new THREE.CylinderGeometry(0.1, 0.1, 0.17, 24, 1, true).translate(0, 0.085, 0), tinMat());
-  b.add(new THREE.CylinderGeometry(0.101, 0.101, 0.06, 24, 1, true).translate(0, 0.09, 0), lam("coffeeLabel", () => ({ color: "#6a3a28" })));
-  b.add(new THREE.CircleGeometry(0.1, 24).rotateX(-Math.PI / 2).translate(0, 0.17, 0), tinMat());
-  b.add(new THREE.CylinderGeometry(0.07, 0.07, 0.06, 20).translate(0, 0.03, 0), lam("catLabel", () => ({ color: "#3a7ab8" })));
-  b.add(new THREE.CircleGeometry(0.07, 20).rotateX(Math.PI / 2).translate(0, -0.001, 0), tinMat());
-  b.add(new THREE.CylinderGeometry(0.018, 0.018, 0.22, 8).translate(0, 0.28, 0), lam("tube", () => ({ color: "#5a5a62" })));
-  b.add(new THREE.CylinderGeometry(0.018, 0.018, 0.5, 8).rotateZ(Math.PI / 2).translate(-0.25, 0.39, 0), lam("tube", () => ({ color: "#5a5a62" })));
-  for (const s of [-1, 1]) b.add(new THREE.CylinderGeometry(0.006, 0.006, 0.42, 6).translate(s * 0.11, -0.12, 0), iron());
-  b.build(g, false);
-  shadowAll(g);
+/** the video camera on a tripod, lens toward local -z */
+const makeTripod = () => {
+  const g = new THREE.Group(), b = new Batch(), blk = lam("camBlack", () => ({ color: "#2a2a30" }));
+  for (let k = 0; k < 3; k++) {
+    const a = (k / 3) * Math.PI * 2, x = Math.cos(a) * 0.32, z = Math.sin(a) * 0.32;
+    const v = new THREE.Vector3(-x, 1.25, -z), L = v.length();
+    const geo = new THREE.CylinderGeometry(0.012, 0.016, L, 6).translate(0, L / 2, 0);
+    geo.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), v.normalize())).translate(x, 0, z);
+    b.add(geo, iron());
+  }
+  b.add(new THREE.BoxGeometry(0.16, 0.16, 0.3).translate(0, 1.34, 0), blk);
+  b.add(new THREE.CylinderGeometry(0.05, 0.055, 0.12, 16).rotateX(Math.PI / 2).translate(0, 1.36, -0.2), blk);
+  b.add(new THREE.CircleGeometry(0.04, 16).translate(0, 1.36, -0.261).rotateY(0), lam("camLens", () => ({ color: "#5a7aa0" })));
+  b.add(new THREE.BoxGeometry(0.1, 0.07, 0.02).translate(0.09, 1.38, 0.0), lam("camSide", () => ({ color: "#55555e" })));
+  b.build(g, false); shadowAll(g);
   return g;
 };
 
-/** a grey steel filing cabinet (3 drawers); the top drawer slides out along +z with a folder in it */
-const makeCabinet = () => {
-  const g = new THREE.Group(), b = new Batch(), st = lam("cabinetSteel", () => ({ color: "#7d8a86" }));
-  b.add(new THREE.BoxGeometry(0.62, 1.32, 0.66).translate(0, 0.66, 0), st);
-  for (const y of [0.25, 0.68]) { b.add(new THREE.BoxGeometry(0.56, 0.38, 0.02).translate(0, y, 0.335), st); b.add(new THREE.BoxGeometry(0.16, 0.03, 0.04).translate(0, y + 0.08, 0.35), iron()); }
-  b.build(g, false);
-  const dr = new THREE.Group(), db = new Batch();
-  db.add(new THREE.BoxGeometry(0.56, 0.38, 0.02).translate(0, 0, 0.335), st);
-  db.add(new THREE.BoxGeometry(0.16, 0.03, 0.04).translate(0, 0.08, 0.35), iron());
-  db.add(new THREE.BoxGeometry(0.54, 0.3, 0.6).translate(0, -0.02, 0.03), lam("drawerIn", () => ({ color: "#5d6864" })));
-  db.add(new THREE.BoxGeometry(0.46, 0.28, 0.03).rotateX(-0.15).translate(0, 0.08, 0.1), lam("folder", () => ({ color: "#e2c98a" })));
-  db.build(dr, false);
-  dr.position.y = 1.12;
-  g.add(dr);
-  shadowAll(g);
-  return { g, dr };
-};
-
-/** a spray ring under the craft: a flat translucent white ring at the waterline */
-const sprayRing = () => {
-  const m = new THREE.Mesh(new THREE.RingGeometry(0.9, 1.25, 48).rotateX(-Math.PI / 2).scale(4.6, 1, 3.6), new THREE.MeshBasicMaterial({ color: "#ffffff", transparent: true, opacity: 0.55, depthWrite: false }));
-  return m;
-};
-
+const at = (o: V3, d: V3): V3 => [o[0] + d[0], D0 + d[1], o[2] + d[2]];
 export class Hero {
   group = new THREE.Group();
-  private craft = makeCraft();
-  private spray = sprayRing();
-  private boats: THREE.Group[] = [];
-  private scales = makeScales();
-  private models = [makeCraft(true), makeCraft(true)];
-  private cab = makeCabinet();
+  private rigs = ROOMS.map(() => makeRig());
+  private tripods = [makeTripod(), makeTripod()];
   constructor() {
-    this.group.add(this.craft.g, this.spray);
-    ["#2f6a9a", "#c8573a", "#3a7a5a", "#d9a441", "#7a4a8a"].forEach((c) => { const bt = makeBoat(c); this.boats.push(bt); this.group.add(bt); });
-    put(this.scales.g, ROOM, SCALES); this.group.add(this.scales.g);
-    const tins = makeTins(); put(tins, ROOM, [TINS[0] + 0.55, TINS[1] + 0.47, TINS[2]]); this.group.add(tins);
-    this.models.forEach((m) => { m.g.scale.setScalar(0.07); this.group.add(m.g); });
-    put(this.models[0].g, ROOM, MODEL_K);
-    // the ministry: a little stand for the model, and the cabinet
-    const stand = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.4, 0.85, 20).translate(0, 0.425, 0), wood());
-    put(stand, ROOM2, STAND); stand.castShadow = stand.receiveShadow = true; this.group.add(stand);
-    put(this.models[1].g, ROOM2, [STAND[0], 0.86, STAND[2]], 0.6);
-    put(this.cab.g, ROOM2, CABINET, 0.25); this.group.add(this.cab.g);
+    ROOMS.forEach((o, i) => {
+      const r = this.rigs[i]; r.g.position.set(...at(o, FUN)); this.group.add(r.g);
+      const ch = makeChair(); ch.position.set(...at(o, CHAIR)); ch.rotation.y = 0.3; this.group.add(ch);
+    });
+    [ROOM2, ROOM4].forEach((o, i) => {
+      const tp = this.tripods[i]; const p = at(o, TRIPOD); tp.position.set(...p);
+      tp.rotation.y = Math.atan2(p[0] - (o[0] + FUN[0]), p[2] - (o[2] + FUN[2]));
+      this.group.add(tp);
+    });
   }
   update(_id: number, p: PropPose) {
-    const c = p.craft;
-    this.craft.g.visible = this.spray.visible = !!c;
-    if (c) {
-      this.craft.g.position.set(c.at[0], c.at[1] + c.lift, c.at[2]);
-      this.craft.g.rotation.y = c.yaw;
-      this.craft.rotor.rotation.y = c.fan;
-      this.spray.visible = c.lift > 0.1;
-      this.spray.position.set(c.at[0], c.at[1] + 0.03, c.at[2]);
-      this.spray.rotation.y = c.yaw;
+    const d = p.drip, pileTop = PILE_Y - 0.02 + 0.016 * Math.max(0, d.pile + (d.fall >= 1 ? 1 : 0) - 1) + 0.02;
+    for (const r of this.rigs) {
+      // pitch level: a cone from the stem top up to the fill height
+      const h = (MOUTH_Y - 0.03 - CONE_H) * Math.max(0.001, d.fill), rr = R_STEM + (R_TOP - 0.01 - R_STEM) * Math.max(0.001, d.fill);
+      r.fillM.visible = d.fill > 0.01;
+      r.fillM.scale.set(rr, h, rr); r.fillM.position.y = CONE_H;
+      r.stemP.visible = d.fill > 0.6;
+      r.seal.visible = !d.open;
+      // the drop: neck from the tip down; blob at its end; falling = blob drops to the pile, neck snaps back
+      const reach = TIP_Y - pileTop;
+      let len = d.len + (reach - d.len) * d.touch;
+      const falling = d.fall > 0 && d.fall < 1, gone = d.fall >= 1;
+      if (gone) len = 0.015;
+      const br = 0.022 + 0.012 * Math.min(1, d.len / 0.15) * (gone ? 0.3 : 1);
+      r.neck.visible = d.open && len > 0.004 && !falling;
+      r.neck.scale.set(R_STEM * (0.75 - 0.3 * Math.min(1, len / 0.2)), Math.max(0.001, len - br * 0.6), R_STEM * (0.75 - 0.3 * Math.min(1, len / 0.2)));
+      r.neck.position.y = TIP_Y;
+      let by = TIP_Y - len, sy = 1.25 + 0.6 * Math.min(1, len / 0.15);
+      if (falling) { const u = d.fall; by = TIP_Y - d.len - (TIP_Y - d.len - pileTop) * u * u; sy = 1.6 - 0.4 * u; }
+      if (d.touch > 0) sy = 1 + 0.3 * (1 - d.touch);
+      r.blob.visible = r.hi.visible = d.open && len > 0.004;
+      r.blob.position.set(0, by, 0); r.blob.scale.set(br, br * sy, br);
+      r.hi.position.set(-br * 0.35, by + br * 0.4, br * 0.55); r.hi.scale.setScalar(br * 0.28);
+      // the pile
+      const n = d.pile + (d.fall >= 1 ? 1 : 0);
+      r.pile.forEach((m, k) => (m.visible = k < n));
     }
-    const boatsOn = p.id <= 4;
-    this.boats.forEach((bt, k) => {
-      bt.visible = boatsOn;
-      bt.position.set(RIVER[0] + boatX(k, p.f), D0 + WATER_Y - 0.15 + 0.03 * Math.sin(p.t * 2 + k), RIVER[2] + BOAT_Z[k]);
-      bt.rotation.z = 0.02 * Math.sin(p.t * 1.7 + k);
-    });
-    this.scales.pan.position.y = 0.24 - 0.05 * p.pan;
-    this.scales.needle.rotation.z = -2.2 * p.pan;
-    this.models[0].g.position.y = ROOM[1] + MODEL_K[1] + p.model;
-    this.models[1].g.position.y = ROOM2[1] + 0.86 + (p.id === 8 || p.id === 9 ? 0.05 + 0.03 * Math.sin(p.t * 4) : 0);
-    this.cab.dr.position.z = 0.42 * p.drawer;
+    this.tripods.forEach((tp) => (tp.visible = d.cam > 0));
   }
 }

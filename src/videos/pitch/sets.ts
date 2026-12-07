@@ -7,7 +7,7 @@ import * as THREE from "three";
 import { Batch, V, lam, boxGeo, quad, tri, Kit, Ray, setSight, inTheWay, prop, house } from "../../engine/build";
 import { ctex, rng, planksHD, rep, jit, cobbleHD, grassHD, stoneHD, roofHD, waterNear, waterFar } from "../../engine/paint";
 import { NOINK } from "../../engine/ink";
-import { D0, TRIB_Z, TRIB_H, TRIB_W, ROOM, ROOM2, RIVER, RIVER_W, STAITHE, WATER_Y, SEA, CLIFF_Z, BEACH_Z, PropPose, V3 } from "./story";
+import { D0, TRIB_Z, TRIB_H, TRIB_W, ROOM, ROOM2, ROOM3, ROOM4, RIVER, RIVER_W, STAITHE, WATER_Y, SEA, CLIFF_Z, BEACH_Z, PropPose, V3 } from "./story";
 import { Hero } from "./hero";
 
 const TAU = Math.PI * 2;
@@ -34,6 +34,7 @@ const glowPlane = (root: THREE.Object3D, p: V3, w: number, h: number, flat: bool
   const g = new THREE.PlaneGeometry(w, h); if (flat) g.rotateX(-Math.PI / 2); else g.rotateY(yaw);
   const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: lightPool(), transparent: true, opacity: k, blending: THREE.AdditiveBlending, depthWrite: false }));
   m.position.set(...p); m.layers.set(NOINK); root.add(m);
+  return m;
 };
 const timberTex = () => ctex("timberRough", 256, 512, (g, r) => {
   g.fillStyle = "#b08a62"; g.fillRect(0, 0, 256, 512);
@@ -247,7 +248,10 @@ const bottles = (b: Batch, m: THREE.Matrix4, x0: number, x1: number, y: number, 
     b.add(new THREE.CylinderGeometry(rr * 0.4, rr * 0.5, 0.05, 8).translate(x, y + h + 0.025, z), lam("bottle" + c, () => ({ color: c })), m);
   }
 };
-const buildRoom = (root: THREE.Object3D, o: V3, key: string, base: string, stripe: string, dusk: boolean) => {
+/** the lamps (emissive materials) and light pools of the evening office, dimmed when the power goes out (shot 18-19) */
+export const DIM: { mats: [THREE.MeshLambertMaterial, THREE.Color][]; pools: THREE.Mesh[] } = { mats: [], pools: [] };
+const buildRoom = (root: THREE.Object3D, o: V3, key: string, base: string, stripe: string, dusk: boolean, board = false, dimmable = false) => {
+  const gk = dimmable ? key : "";
   const b = new Batch(), m = at(o);
   const paper = lam("roomWall" + key, () => ({ map: rep(wallpaper(key, base, stripe), 3, 1.2) })), wains = lam("roomWains", () => ({ map: rep(planksHD(), 1, 0.3), color: "#5a3a2a" }));
   const floor = lam("parquet", () => ({ map: rep(parquet(), 2, 2) })), ceil = lam("roomCeil", () => ({ color: "#efe6d0" }));
@@ -286,25 +290,44 @@ const buildRoom = (root: THREE.Object3D, o: V3, key: string, base: string, strip
   b.add(new THREE.CylinderGeometry(0.05, 0.06, 0.06, 10).translate(2.6, 0.83, -0.6), lam("inkwell", () => ({ color: "#2a2a3a" })), m);
   b.add(new THREE.BoxGeometry(0.3, 0.005, 0.22).rotateY(0.2).translate(2.2, 0.805, -0.5), lam("letterPaper", () => ({ color: "#f4ecd8" })), m);
   b.add(new THREE.CylinderGeometry(0.03, 0.05, 0.22, 10).translate(1.85, 0.91, -0.7), lam("brass", () => ({ color: "#d9a441" })), m);
-  b.add(new THREE.SphereGeometry(0.05, 10, 8).scale(0.7, 1.2, 0.7).translate(1.85, 1.08, -0.7), glow("candle", "#ffd27a", 3.0), m);
+  b.add(new THREE.SphereGeometry(0.05, 10, 8).scale(0.7, 1.2, 0.7).translate(1.85, 1.08, -0.7), glow("candle" + gk, "#ffd27a", 3.0), m);
   // brass lamps on the walls and a hanging lamp
   for (const lx of [-3.4, 3.4]) {
     b.add(new THREE.CylinderGeometry(0.1, 0.13, 0.25, 12).translate(lx, 2.2, 1.2), lam("brass", () => ({ color: "#d9a441" })), m);
-    b.add(new THREE.SphereGeometry(0.15, 14, 10).translate(lx, 2.46, 1.2), glow("roomLamp", "#ffd9a0", 2.4), m);
+    b.add(new THREE.SphereGeometry(0.15, 14, 10).translate(lx, 2.46, 1.2), glow("roomLamp" + gk, "#ffd9a0", 2.4), m);
   }
   b.add(new THREE.CylinderGeometry(0.015, 0.015, 1.0, 6).translate(-0.8, H - 0.5, -1.0), iron(), m);
-  b.add(new THREE.SphereGeometry(0.22, 16, 12).translate(-0.8, H - 1.1, -1.0), glow("roomHang", "#ffe0b0", 2.0), m);
+  b.add(new THREE.SphereGeometry(0.22, 16, 12).translate(-0.8, H - 1.1, -1.0), glow("roomHang" + gk, "#ffe0b0", 2.0), m);
   // outer shell so nothing leaks
   for (const s of [-1, 1]) b.add(boxGeo(V(s < 0 ? -X - 0.2 : X, 0, Z0 - 0.2), V(s < 0 ? -X : X + 0.2, H + 0.2, Z1 + 0.2)), lam("roomOuter", () => ({ color: "#5a4a40" })), m);
   b.add(boxGeo(V(-X, 0, Z0 - 0.2), V(X, H + 0.2, Z0)), lam("roomOuter", () => ({ color: "#5a4a40" })), m);
   b.add(boxGeo(V(-X, 0, Z1), V(X, H + 0.2, Z1 + 0.2)), lam("roomOuter", () => ({ color: "#5a4a40" })), m);
+  // a blackboard on the left wall of the lecture room, chalk squiggles (no words)
+  if (board) {
+    box(b, m, -X, 1.2, -1.6, -X + 0.06, 2.7, 1.6, lam("boardFrame", () => ({ color: "#6a4a34" })));
+    box(b, m, -X + 0.06, 1.28, -1.5, -X + 0.08, 2.62, 1.5, lam("blackboard", () => ({ map: chalkTex(), color: "#ffffff" })));
+  }
   b.build(root, false);
   // warm light pools: under the hanging lamp, by the wall lamps, the window patch on the floor, the candle on the desk
-  glowPlane(root, [o[0] - 0.8, o[1] + 0.012, o[2] - 1.0], 3.4, 3.0, true, dusk ? 0.35 : 0.22);
-  for (const lx of [-3.4, 3.4]) glowPlane(root, [o[0] + lx * 0.98, o[1] + 2.4, o[2] + 1.2], 1.6, 1.6, false, 0.5, lx < 0 ? Math.PI / 2 : -Math.PI / 2);
+  const pools = [glowPlane(root, [o[0] - 0.8, o[1] + 0.012, o[2] - 1.0], 3.4, 3.0, true, dusk ? 0.35 : 0.22)];
+  for (const lx of [-3.4, 3.4]) pools.push(glowPlane(root, [o[0] + lx * 0.98, o[1] + 2.4, o[2] + 1.2], 1.6, 1.6, false, 0.5, lx < 0 ? Math.PI / 2 : -Math.PI / 2));
   glowPlane(root, [o[0] + 2.4, o[1] + 0.012, o[2] - 1.6], 2.2, 2.8, true, dusk ? 0.1 : 0.35);
-  glowPlane(root, [o[0] + 1.9, o[1] + 0.81, o[2] - 0.6], 1.0, 1.0, true, dusk ? 0.5 : 0.2);
+  pools.push(glowPlane(root, [o[0] + 1.9, o[1] + 0.81, o[2] - 0.6], 1.0, 1.0, true, dusk ? 0.5 : 0.2));
+  if (dimmable) {
+    DIM.pools.push(...pools);
+    for (const k of ["candle", "roomLamp", "roomHang"]) { const mm = lam("glow" + k + gk, () => ({})) as THREE.MeshLambertMaterial; DIM.mats.push([mm, mm.emissive.clone()]); }
+  }
 };
+const chalkTex = () => ctex("chalkboard", 512, 512, (g, r) => {
+  g.fillStyle = "#2f4a3a"; g.fillRect(0, 0, 512, 512);
+  for (let i = 0; i < 300; i++) { g.fillStyle = "rgba(255,255,255,0.04)"; g.fillRect(r() * 512, r() * 512, 30, 8); }
+  g.strokeStyle = "rgba(240,240,230,0.75)"; g.lineWidth = 5; g.lineCap = "round";
+  // a funnel and a falling drop, a few wavy lines and arrows (no words or numbers)
+  g.beginPath(); g.moveTo(150, 120); g.lineTo(250, 120); g.lineTo(206, 200); g.lineTo(206, 250); g.lineTo(194, 250); g.lineTo(194, 200); g.closePath(); g.stroke();
+  g.beginPath(); g.arc(200, 300, 14, 0, TAU); g.stroke();
+  g.beginPath(); g.moveTo(200, 340); g.lineTo(200, 420); g.moveTo(186, 404); g.lineTo(200, 420); g.lineTo(214, 404); g.stroke();
+  for (let k = 0; k < 4; k++) { g.beginPath(); for (let x = 300; x <= 470; x += 6) g.lineTo(x, 130 + k * 60 + 10 * Math.sin(x / 14 + k)); g.stroke(); }
+});
 
 // ---------------- the monastery meadow ----------------
 /** a Dutch windmill: a tapering octagonal body, a cap, four lattice sails (static, angled) */
@@ -404,10 +427,11 @@ export const buildSets = (root: THREE.Object3D, kit: Kit, rays: Ray[]) => {
   setSight(rays);
   buildSquare(root, kit);
   buildRiver(root, kit);
-  buildSea(root);
   setSight([]);
-  buildRoom(root, ROOM, "kitchen", "#e6d38a", "rgba(255,250,230,0.25)", false);
+  buildRoom(root, ROOM, "lecture", "#e6d38a", "rgba(255,250,230,0.25)", false, true);
+  buildRoom(root, ROOM3, "lectureN", "#e6d38a", "rgba(255,250,230,0.25)", true, true);
   buildRoom(root, ROOM2, "office", "#9fb0a2", "rgba(240,240,220,0.14)", false);
+  buildRoom(root, ROOM4, "officeN", "#9fb0a2", "rgba(240,240,220,0.14)", true, false, true);
 };
 /** chimney smoke columns: [top, puffs] */
 export const SMOKE: [V3, number][] = [[[-26, D0 + 16, -31], 5], [[12, D0 + 16.5, -31], 4], [[-30, D0 + 15, 37], 4], [[28, D0 + 15, 37], 4], [[RIVER[0] + STAITHE - 14, D0 + 8.5, RIVER[2] + 19], 2]];
@@ -416,12 +440,26 @@ export const SMOKE: [V3, number][] = [[[-26, D0 + 16, -31], 5], [[12, D0 + 16.5,
 export class ShortProps {
   group = new THREE.Group();
   hero = new Hero();
-  constructor() { this.group.add(this.hero.group); }
+  /** the power cut: a black veil just in front of the evening office cameras (shots 18-19) */
+  veil = new THREE.Mesh(new THREE.PlaneGeometry(5, 5), new THREE.MeshBasicMaterial({ color: "#02030a", transparent: true, opacity: 0, depthWrite: false, fog: false }));
+  constructor() {
+    this.group.add(this.hero.group);
+    this.veil.position.set(ROOM4[0] + 1.2, ROOM4[1] + 1.6, ROOM4[2] + 2.0);
+    this.veil.rotation.y = 0.35;
+    this.veil.renderOrder = 10;
+    this.veil.layers.set(NOINK);
+    this.group.add(this.veil);
+  }
   update(id: number, p: PropPose) {
     this.hero.update(id, p);
+    (this.veil.material as THREE.MeshBasicMaterial).opacity = 0.78 * p.dark;
+    this.veil.visible = p.dark > 0.01;
+    const k = 1 - 0.97 * p.dark;
+    for (const [mm, c] of DIM.mats) mm.emissive.copy(c).multiplyScalar(k);
+    for (const pl of DIM.pools) pl.visible = p.dark < 0.5;
     const m = (glint?.material as THREE.MeshBasicMaterial | undefined)?.map, n = (seaGlint?.material as THREE.MeshBasicMaterial | undefined)?.map;
     if (m) m.offset.set(p.t * 0.02, p.t * 0.01);
     if (n) n.offset.set(p.t * 0.004, p.t * 0.003);
   }
 }
-void wood;
+void wood; void buildSea;
