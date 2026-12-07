@@ -10,9 +10,9 @@ import { D0, ROOMS, ROOM2, ROOM4, FUN, TABLE_Y, TIP_Y, MOUTH_Y, PILE_Y, TRIPOD, 
 
 const iron = () => lam("ironHero", () => ({ color: "#3a3e48" }));
 const brass = () => lam("brassHero", () => ({ color: "#d9a441" }));
-const pitchM = () => lam("pitchBlack", () => ({ color: "#221c1a" }));
-const pitchHi = () => lam("pitchHi", () => ({ color: "#3a302c" }));
-const glass = () => lam("glassHero", () => ({ color: "#cfe9f2", transparent: true, opacity: 0.32, depthWrite: false }));
+const pitchM = () => lam("pitchBlack", () => ({ color: "#0e0a09" }));
+const pitchHi = () => lam("pitchHi", () => ({ color: "#2a2220" }));
+const glass = () => lam("glassHero", () => ({ color: "#e8f6fa", transparent: true, opacity: 0.12, depthWrite: false }));
 const glassRim = () => lam("glassRim", () => ({ color: "#e6f6fb" }));
 const wood = () => lam("heroWood", () => ({ map: rep(planksHD(), 0.4, 0.4), color: "#a8744a" }));
 const shadowAll = (g: THREE.Object3D) => g.traverse((o) => { const m = o as THREE.Mesh; if (m.isMesh && !(m.material as THREE.Material).transparent) { m.castShadow = true; m.receiveShadow = true; } });

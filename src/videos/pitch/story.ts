@@ -202,7 +202,7 @@ const CAMS: Record<number, Key[]> = {
   // 2 the town in 1927: a slow crane down over the square to the university's stand
   2: [{ f: 60, s: crane(60, Q([6, 14, 34]), Q([3, 4, 24]), Q([0, 3, -10]), 48, 60, -0.02) }],
   // 3 the lecture room: Parnell at the front, the students in rows
-  3: [{ f: 122, s: cam(122, A([2.2, 1.7, 3.4]), A([-0.8, 1.4, -1.2]), 46, 0.02) }, { f: W.students - 4, cut: true, s: cam(W.students - 4, A([0.6, 1.6, 1.4]), A([-1.0, 1.5, -1.0]), 38, -0.03, 0.003, 0.008) }],
+  3: [{ f: 122, s: cam(122, A([1.0, 1.6, 2.6]), A([-1.2, 1.3, -1.4]), 42, 0.02) }, { f: W.students - 4, cut: true, s: cam(W.students - 4, A([0.6, 1.6, 1.4]), A([-1.0, 1.5, -1.0]), 38, -0.03, 0.003, 0.008) }],
   // 4 he heats the pitch and pours it into the funnel: close on the funnel filling
   4: [{ f: 204, s: cam(204, A([-2.4, 1.6, 1.6]), A([-1.5, 1.3, -0.2]), 46, -0.03) }, { f: W.pours - 4, cut: true, s: cam(W.pours - 4, tipOf(ROOM, [0.4, 0.3, 0.9]), tipOf(ROOM, [0, 0.18, 0]), 34, 0.03, 0.002, 0.005) }],
   // 5 three years: the sealed funnel under a cobweb
@@ -210,10 +210,10 @@ const CAMS: Record<number, Key[]> = {
   // 6 the snip, then Parnell settles down to wait
   6: [{ f: 348, s: cam(348, tipOf(ROOM, [0.25, 0.0, 0.5]), tipOf(ROOM, [0, -0.02, 0]), 30, 0.03, 0.003, 0.008) }, { f: W.waits - 6, cut: true, s: cam(W.waits - 6, A([2.6, 1.4, 0.4]), A([0.3, 0.85, 0.8]), 44, -0.02) }],
   // 7 1938, at night: the empty room, the drop falls with nobody there
-  7: [{ f: 410, s: cam(410, C([1.8, 1.6, 2.8]), C([-0.5, 1.2, -1.0]), 44, 0.02, 0.0015, 0.003) }, { f: W.first - 6, cut: true, s: cam(W.first - 6, tipOf(ROOM3, [0.3, -0.15, 0.85]), tipOf(ROOM3, [0, -0.24, 0]), 32, -0.03, 0.002, 0.006) },
+  7: [{ f: 410, s: cam(410, C([1.8, 1.6, 2.8]), C([-0.5, 1.2, -1.0]), 44, 0.02, 0.0015, 0.003) }, { f: W.first - 6, cut: true, s: cam(W.first - 6, tipOf(ROOM3, [0.35, -0.2, 1.15]), tipOf(ROOM3, [0, -0.27, 0]), 34, -0.03, 0.002, 0.006) },
     { f: W.nobody - 4, cut: true, s: cam(W.nobody - 4, C([1.2, 1.4, 2.6]), C([0.3, 1.0, 0.6]), 42, 0.03) }],
   // 8 1947: Parnell lecturing with his back to the funnel; the drop falls behind him
-  8: [{ f: 512, s: cam(512, A([1.6, 1.6, 2.6]), A([-0.6, 1.4, -1.0]), 42, -0.02) }, { f: W.nobody2 - 4, cut: true, s: cam(W.nobody2 - 4, tipOf(ROOM, [0.3, -0.1, 0.9]), tipOf(ROOM, [0, -0.25, 0]), 34, 0.03, 0.002, 0.006) }],
+  8: [{ f: 512, s: cam(512, A([1.6, 1.6, 2.6]), A([-0.6, 1.4, -1.0]), 42, -0.02) }, { f: W.nobody2 - 4, cut: true, s: cam(W.nobody2 - 4, tipOf(ROOM, [0.35, -0.2, 1.15]), tipOf(ROOM, [0, -0.27, 0]), 34, 0.03, 0.002, 0.006) }],
   // 9 1961: Mainstone's office; he takes the funnel over
   9: [{ f: 606, s: cam(606, B([2.4, 1.8, 3.4]), B([-0.4, 1.3, -0.8]), 46, 0.02) }, { f: W.takes - 4, cut: true, s: cam(W.takes - 4, B([0.9, 1.6, 1.4]), B([-0.3, 1.45, -0.7]), 38, -0.03, 0.003, 0.008) }],
   // 10 ready / patient / watching: three close-ups
@@ -225,11 +225,11 @@ const CAMS: Record<number, Key[]> = {
   // 12 the weekend: Mainstone fishing on the staithe
   12: [{ f: 804, s: cam(804, L([S0 + 3, 1.3, 15.8]), L([S0 + 0.2, 1.4, 10.6]), 40, 0.03) }],
   // 13 the drop falls in the empty office
-  13: [{ f: 838, s: cam(838, tipOf(ROOM2, [0.25, -0.2, 0.9]), tipOf(ROOM2, [0, -0.28, 0]), 34, -0.03, 0.002, 0.006) }],
+  13: [{ f: 838, s: cam(838, tipOf(ROOM2, [0.3, -0.2, 1.15]), tipOf(ROOM2, [0, -0.27, 0]), 34, -0.03, 0.002, 0.006) }],
   // 14 1988: he steps out for a drink, past the lens toward the door
   14: [{ f: 858, s: cam(858, B([2.8, 1.6, 2.6]), B([0.4, 1.3, 0.4]), 44, 0.02) }],
   // 15 of course it falls
-  15: [{ f: 916, s: cam(916, tipOf(ROOM2, [-0.3, -0.18, 0.85]), tipOf(ROOM2, [0, -0.28, 0]), 34, 0.03, 0.002, 0.008) }],
+  15: [{ f: 916, s: cam(916, tipOf(ROOM2, [-0.35, -0.2, 1.1]), tipOf(ROOM2, [0, -0.27, 0]), 34, 0.03, 0.002, 0.008) }],
   // 16 the video camera goes up on its tripod
   16: [{ f: 944, s: cam(944, B([2.6, 1.6, 3.2]), B([0.3, 1.2, -0.2]), 44, -0.02) }],
   // 17 2000, evening: the camera rolling, close on the drop as it gets close
@@ -242,13 +242,13 @@ const CAMS: Record<number, Key[]> = {
   21: [{ f: 1266, s: SC(1266) }],
   22: [{ f: 1386, s: SC(1386) }],
   // 23 2005: the prize on the funnel table, Mainstone beaming; then deadpan, nothing happens
-  23: [{ f: 1470, s: cam(1470, B([1.8, 1.7, 2.4]), B([0.0, 1.3, -1.1]), 42, -0.02) }, { f: W.nothing - 12, cut: true, s: cam(W.nothing - 12, B([1.0, 1.7, 2.6]), B([0.1, 1.55, -0.2]), 36, 0.03, 0.002, 0.004) }],
+  23: [{ f: 1470, s: cam(1470, B([2.0, 1.6, 2.8]), B([0.15, 1.2, -1.2]), 44, -0.02) }, { f: W.nothing - 12, cut: true, s: cam(W.nothing - 12, B([1.0, 1.7, 2.6]), B([0.1, 1.55, -0.2]), 36, 0.03, 0.002, 0.004) }],
   // 24 2014: close on the ninth drop reaching down, touching, not letting go
   24: [{ f: 1618, s: cam(1618, B([1.5, 1.6, 2.6]), B([-0.4, 1.3, -0.8]), 40, 0.02) }, { f: W.ninth - 6, cut: true, s: cam(W.ninth - 6, tipOf(ROOM2, [0.3, -0.2, 0.75]), tipOf(ROOM2, [0, -0.3, 0]), 32, -0.03, 0.002, 0.006) }],
   // 25 nearly a hundred years: crane up and back from the beaker
   25: [{ f: 1752, s: crane(1752, tipOf(ROOM2, [0.2, -0.35, 0.6]), tipOf(ROOM2, [0.6, 0.3, 1.6]), tipOf(ROOM2, [0, -0.3, 0]), 36, 54, 0.02) }],
   // 26 golden: students crowded round the funnel, staring; hold on the hanging drop
-  26: [{ f: 1806, s: cam(1806, B([1.8, 1.6, 3.0]), B([-0.4, 1.35, -0.8]), 44, -0.02, 0.0015, 0.003) },
+  26: [{ f: 1806, s: cam(1806, B([1.3, 1.6, 3.1]), B([-0.5, 1.3, -0.8]), 44, -0.02, 0.0015, 0.003) },
     { f: W.seen - 8, cut: true, s: cam(W.seen - 8, tipOf(ROOM2, [0.35, -0.15, 1.05]), tipOf(ROOM2, [0, -0.25, 0]), 34, 0.03, 0.002, 0.004) }],
 };
 

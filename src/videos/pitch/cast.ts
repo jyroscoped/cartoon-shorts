@@ -289,7 +289,7 @@ const PARN = who(900, { jacket: "#7a5a3a", pants: "#5a4a3a", boots: "#2b2730", h
 /** Mainstone, 1961: a green cardigan, dark hair, spectacles */
 const MAIN = who(901, { jacket: "#4a6a4a", pants: "#4a4a52", boots: "#2b2730", hat: "hair", hair: "#3a2e28", specs: true, buttons: "#d9c39a", skin: SKINS[1] } as Outfit, "main");
 /** Mainstone, 2000s: the same cardigan, white hair and beard */
-const MAINO = who(902, { jacket: "#4a6a4a", pants: "#4a4a52", boots: "#2b2730", hat: "hair", hair: "#e8e4dc", beard: "#e8e4dc", specs: true, buttons: "#d9c39a", skin: SKINS[1] } as Outfit, "maino");
+const MAINO = who(902, { jacket: "#4a6a4a", pants: "#4a4a52", boots: "#2b2730", hat: "franklin", hair: "#e8e4dc", moustache: "#e8e4dc", specs: true, buttons: "#d9c39a", skin: SKINS[1] } as Outfit, "maino");
 /** students of 1927 (caps, brims) and of today (bright tops) */
 const OLD: Who[] = Array.from({ length: 6 }, (_, v) => who(1000 + v, { jacket: ["#3a4a5a", "#6a4a3a", "#4a5a4a", "#5a4a6a", "#2b2f3a", "#7a6a4a"][v], pants: ["#3b3f52", "#5a5a62", "#4a4038"][v % 3], boots: "#2b2730",
   hat: v % 3 === 0 ? "brim" : v % 3 === 1 ? "cap" : "hair", hatCol: "#4a4038", cap: "#3a3a44", hair: ["#5a3b2a", "#2b2730", "#c9a46a"][v % 3], skin: SKINS[v % 4] } as Outfit, `old${v}`));

@@ -7,7 +7,7 @@ import * as THREE from "three";
 import { Batch, V, lam, boxGeo, quad, tri, Kit, Ray, setSight, inTheWay, prop, house } from "../../engine/build";
 import { ctex, rng, planksHD, rep, jit, cobbleHD, grassHD, stoneHD, roofHD, waterNear, waterFar } from "../../engine/paint";
 import { NOINK } from "../../engine/ink";
-import { D0, TRIB_Z, TRIB_H, TRIB_W, ROOM, ROOM2, ROOM3, ROOM4, RIVER, RIVER_W, STAITHE, WATER_Y, SEA, CLIFF_Z, BEACH_Z, PropPose, V3 } from "./story";
+import { D0, TRIB_Z, TRIB_H, TRIB_W, ROOM, ROOM2, ROOM3, ROOM4, RIVER, RIVER_W, STAITHE, WATER_Y, SEA, CLIFF_Z, BEACH_Z, PropPose, V3, camAt } from "./story";
 import { Hero } from "./hero";
 
 const TAU = Math.PI * 2;
@@ -249,9 +249,10 @@ const bottles = (b: Batch, m: THREE.Matrix4, x0: number, x1: number, y: number, 
   }
 };
 /** the lamps (emissive materials) and light pools of the evening office, dimmed when the power goes out (shot 18-19) */
+export const GOLD: THREE.Mesh[] = [];
 export const DIM: { mats: [THREE.MeshLambertMaterial, THREE.Color][]; pools: THREE.Mesh[] } = { mats: [], pools: [] };
 const buildRoom = (root: THREE.Object3D, o: V3, key: string, base: string, stripe: string, dusk: boolean, board = false, dimmable = false) => {
-  const gk = dimmable ? key : "";
+  const gk = dimmable ? key : dusk ? "" : "Day";
   const b = new Batch(), m = at(o);
   const paper = lam("roomWall" + key, () => ({ map: rep(wallpaper(key, base, stripe), 3, 1.2) })), wains = lam("roomWains", () => ({ map: rep(planksHD(), 1, 0.3), color: "#5a3a2a" }));
   const floor = lam("parquet", () => ({ map: rep(parquet(), 2, 2) })), ceil = lam("roomCeil", () => ({ color: "#efe6d0" }));
@@ -294,10 +295,10 @@ const buildRoom = (root: THREE.Object3D, o: V3, key: string, base: string, strip
   // brass lamps on the walls and a hanging lamp
   for (const lx of [-3.4, 3.4]) {
     b.add(new THREE.CylinderGeometry(0.1, 0.13, 0.25, 12).translate(lx, 2.2, 1.2), lam("brass", () => ({ color: "#d9a441" })), m);
-    b.add(new THREE.SphereGeometry(0.15, 14, 10).translate(lx, 2.46, 1.2), glow("roomLamp" + gk, "#ffd9a0", 2.4), m);
+    b.add(new THREE.SphereGeometry(0.15, 14, 10).translate(lx, 2.46, 1.2), glow("roomLamp" + gk, "#ffd9a0", dusk ? 2.4 : 0.22), m);
   }
   b.add(new THREE.CylinderGeometry(0.015, 0.015, 1.0, 6).translate(-0.8, H - 0.5, -1.0), iron(), m);
-  b.add(new THREE.SphereGeometry(0.22, 16, 12).translate(-0.8, H - 1.1, -1.0), glow("roomHang" + gk, "#ffe0b0", 2.0), m);
+  b.add(new THREE.SphereGeometry(0.22, 16, 12).translate(-0.8, H - 1.1, -1.0), glow("roomHang" + gk, "#ffe0b0", dusk ? 2.0 : 0.2), m);
   // outer shell so nothing leaks
   for (const s of [-1, 1]) b.add(boxGeo(V(s < 0 ? -X - 0.2 : X, 0, Z0 - 0.2), V(s < 0 ? -X : X + 0.2, H + 0.2, Z1 + 0.2)), lam("roomOuter", () => ({ color: "#5a4a40" })), m);
   b.add(boxGeo(V(-X, 0, Z0 - 0.2), V(X, H + 0.2, Z0)), lam("roomOuter", () => ({ color: "#5a4a40" })), m);
@@ -309,9 +310,19 @@ const buildRoom = (root: THREE.Object3D, o: V3, key: string, base: string, strip
   }
   b.build(root, false);
   // warm light pools: under the hanging lamp, by the wall lamps, the window patch on the floor, the candle on the desk
-  const pools = [glowPlane(root, [o[0] - 0.8, o[1] + 0.012, o[2] - 1.0], 3.4, 3.0, true, dusk ? 0.35 : 0.22)];
-  for (const lx of [-3.4, 3.4]) pools.push(glowPlane(root, [o[0] + lx * 0.98, o[1] + 2.4, o[2] + 1.2], 1.6, 1.6, false, 0.5, lx < 0 ? Math.PI / 2 : -Math.PI / 2));
-  glowPlane(root, [o[0] + 2.4, o[1] + 0.012, o[2] - 1.6], 2.2, 2.8, true, dusk ? 0.1 : 0.35);
+  // (by day the lamps are off: no lamp pools, a stronger sun patch under the window)
+  const pools: THREE.Mesh[] = [];
+  if (dusk) {
+    pools.push(glowPlane(root, [o[0] - 0.8, o[1] + 0.012, o[2] - 1.0], 3.4, 3.0, true, 0.35));
+    for (const lx of [-3.4, 3.4]) pools.push(glowPlane(root, [o[0] + lx * 0.98, o[1] + 2.4, o[2] + 1.2], 1.6, 1.6, false, 0.5, lx < 0 ? Math.PI / 2 : -Math.PI / 2));
+  }
+  glowPlane(root, [o[0] + 2.4, o[1] + 0.012, o[2] - 1.6], 2.2, 2.8, true, dusk ? 0.1 : 0.5);
+  // golden hour (office, shot 26): long gold patches from the window across the floor and up the left wall
+  if (key === "office") {
+    const a = glowPlane(root, [o[0] + 1.0, o[1] + 0.014, o[2] - 0.2], 1.9, 5.2, true, 0.75); a.rotation.y = 0.55; GOLD.push(a);
+    GOLD.push(glowPlane(root, [o[0] - 3.95, o[1] + 1.4, o[2] + 0.6], 2.6, 1.6, false, 0.55, Math.PI / 2));
+    GOLD.push(glowPlane(root, [o[0] + 0.2, o[1] + 1.6, o[2] - 3.58], 1.8, 2.2, false, 0.45, 0));
+  }
   pools.push(glowPlane(root, [o[0] + 1.9, o[1] + 0.81, o[2] - 0.6], 1.0, 1.0, true, dusk ? 0.5 : 0.2));
   if (dimmable) {
     DIM.pools.push(...pools);
@@ -444,16 +455,23 @@ export class ShortProps {
   veil = new THREE.Mesh(new THREE.PlaneGeometry(5, 5), new THREE.MeshBasicMaterial({ color: "#02030a", transparent: true, opacity: 0, depthWrite: false, fog: false }));
   constructor() {
     this.group.add(this.hero.group);
-    this.veil.position.set(ROOM4[0] + 1.2, ROOM4[1] + 1.6, ROOM4[2] + 2.0);
-    this.veil.rotation.y = 0.35;
     this.veil.renderOrder = 10;
     this.veil.layers.set(NOINK);
     this.group.add(this.veil);
   }
   update(id: number, p: PropPose) {
     this.hero.update(id, p);
-    (this.veil.material as THREE.MeshBasicMaterial).opacity = 0.78 * p.dark;
-    this.veil.visible = p.dark > 0.01;
+    // a sheet just in front of the lens: black for the power cut (shots 18-19), warm amber for golden hour (shot 26)
+    const gold = id === 26 ? 1 : 0, vm = this.veil.material as THREE.MeshBasicMaterial;
+    this.veil.visible = p.dark > 0.01 || gold > 0;
+    if (this.veil.visible) {
+      const c = camAt(id, p.f), d = new THREE.Vector3(c.look[0] - c.pos[0], c.look[1] - c.pos[1], c.look[2] - c.pos[2]).normalize();
+      this.veil.position.set(c.pos[0] + d.x * 0.25, c.pos[1] + d.y * 0.25, c.pos[2] + d.z * 0.25);
+      this.veil.lookAt(c.pos[0], c.pos[1], c.pos[2]);
+      vm.color.set(gold ? "#ff9a3c" : "#02030a");
+      vm.opacity = gold ? 0.08 : 0.78 * p.dark;
+    }
+    for (const g of GOLD) g.visible = gold > 0;
     const k = 1 - 0.97 * p.dark;
     for (const [mm, c] of DIM.mats) mm.emissive.copy(c).multiplyScalar(k);
     for (const pl of DIM.pools) pl.visible = p.dark < 0.5;
