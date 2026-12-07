@@ -1,0 +1,1430 @@
+[
+ {
+  "word": "London's",
+  "start": 0.0,
+  "end": 0.33,
+  "line": 1
+ },
+ {
+  "word": "most",
+  "start": 0.33,
+  "end": 0.5,
+  "line": 1
+ },
+ {
+  "word": "famous",
+  "start": 0.5,
+  "end": 0.89,
+  "line": 1
+ },
+ {
+  "word": "bridge",
+  "start": 0.89,
+  "end": 1.26,
+  "line": 1
+ },
+ {
+  "word": "has",
+  "start": 1.26,
+  "end": 1.42,
+  "line": 1
+ },
+ {
+  "word": "one",
+  "start": 1.42,
+  "end": 1.63,
+  "line": 1
+ },
+ {
+  "word": "small",
+  "start": 1.63,
+  "end": 1.98,
+  "line": 1
+ },
+ {
+  "word": "design",
+  "start": 1.98,
+  "end": 2.35,
+  "line": 1
+ },
+ {
+  "word": "problem",
+  "start": 2.35,
+  "end": 2.8,
+  "line": 1
+ },
+ {
+  "word": "it",
+  "start": 3.12,
+  "end": 3.23,
+  "line": 1
+ },
+ {
+  "word": "opens",
+  "start": 3.23,
+  "end": 3.62,
+  "line": 1
+ },
+ {
+  "word": "in",
+  "start": 3.62,
+  "end": 3.73,
+  "line": 1
+ },
+ {
+  "word": "the",
+  "start": 3.73,
+  "end": 3.79,
+  "line": 1
+ },
+ {
+  "word": "middle",
+  "start": 3.79,
+  "end": 4.08,
+  "line": 1
+ },
+ {
+  "word": "Tower",
+  "start": 4.22,
+  "end": 4.46,
+  "line": 2
+ },
+ {
+  "word": "Bridge",
+  "start": 4.46,
+  "end": 4.78,
+  "line": 2
+ },
+ {
+  "word": "splits",
+  "start": 4.78,
+  "end": 5.08,
+  "line": 2
+ },
+ {
+  "word": "in",
+  "start": 5.08,
+  "end": 5.2,
+  "line": 2
+ },
+ {
+  "word": "two",
+  "start": 5.2,
+  "end": 5.57,
+  "line": 2
+ },
+ {
+  "word": "and",
+  "start": 5.78,
+  "end": 5.95,
+  "line": 2
+ },
+ {
+  "word": "both",
+  "start": 5.95,
+  "end": 6.2,
+  "line": 2
+ },
+ {
+  "word": "halves",
+  "start": 6.2,
+  "end": 6.41,
+  "line": 2
+ },
+ {
+  "word": "swing",
+  "start": 6.41,
+  "end": 6.63,
+  "line": 2
+ },
+ {
+  "word": "up",
+  "start": 6.63,
+  "end": 6.74,
+  "line": 2
+ },
+ {
+  "word": "to",
+  "start": 6.74,
+  "end": 6.8,
+  "line": 2
+ },
+ {
+  "word": "let",
+  "start": 6.8,
+  "end": 6.97,
+  "line": 2
+ },
+ {
+  "word": "tall",
+  "start": 6.97,
+  "end": 7.2,
+  "line": 2
+ },
+ {
+  "word": "ships",
+  "start": 7.2,
+  "end": 7.48,
+  "line": 2
+ },
+ {
+  "word": "through",
+  "start": 7.48,
+  "end": 7.73,
+  "line": 2
+ },
+ {
+  "word": "Before",
+  "start": 7.89,
+  "end": 8.14,
+  "line": 3
+ },
+ {
+  "word": "it",
+  "start": 8.14,
+  "end": 8.2,
+  "line": 3
+ },
+ {
+  "word": "opens",
+  "start": 8.2,
+  "end": 8.67,
+  "line": 3
+ },
+ {
+  "word": "a",
+  "start": 8.89,
+  "end": 8.94,
+  "line": 3
+ },
+ {
+  "word": "watchman",
+  "start": 8.94,
+  "end": 9.42,
+  "line": 3
+ },
+ {
+  "word": "rings",
+  "start": 9.42,
+  "end": 9.64,
+  "line": 3
+ },
+ {
+  "word": "a",
+  "start": 9.64,
+  "end": 9.68,
+  "line": 3
+ },
+ {
+  "word": "bell",
+  "start": 9.68,
+  "end": 10.02,
+  "line": 3
+ },
+ {
+  "word": "and",
+  "start": 10.02,
+  "end": 10.11,
+  "line": 3
+ },
+ {
+  "word": "the",
+  "start": 10.11,
+  "end": 10.18,
+  "line": 3
+ },
+ {
+  "word": "traffic",
+  "start": 10.18,
+  "end": 10.58,
+  "line": 3
+ },
+ {
+  "word": "stops",
+  "start": 10.58,
+  "end": 11.03,
+  "line": 3
+ },
+ {
+  "word": "That's",
+  "start": 11.19,
+  "end": 11.37,
+  "line": 4
+ },
+ {
+  "word": "the",
+  "start": 11.37,
+  "end": 11.45,
+  "line": 4
+ },
+ {
+  "word": "plan",
+  "start": 11.45,
+  "end": 11.9,
+  "line": 4
+ },
+ {
+  "word": "December",
+  "start": 12.05,
+  "end": 12.4,
+  "line": 5
+ },
+ {
+  "word": "1952",
+  "start": 12.4,
+  "end": 13.37,
+  "line": 5
+ },
+ {
+  "word": "Albert",
+  "start": 13.77,
+  "end": 14.1,
+  "line": 5
+ },
+ {
+  "word": "Gunter",
+  "start": 14.1,
+  "end": 14.48,
+  "line": 5
+ },
+ {
+  "word": "is",
+  "start": 14.48,
+  "end": 14.61,
+  "line": 5
+ },
+ {
+  "word": "driving",
+  "start": 14.61,
+  "end": 15.02,
+  "line": 5
+ },
+ {
+  "word": "the",
+  "start": 15.02,
+  "end": 15.08,
+  "line": 5
+ },
+ {
+  "word": "number",
+  "start": 15.08,
+  "end": 15.35,
+  "line": 5
+ },
+ {
+  "word": "78",
+  "start": 15.35,
+  "end": 15.92,
+  "line": 5
+ },
+ {
+  "word": "bus",
+  "start": 15.92,
+  "end": 16.3,
+  "line": 5
+ },
+ {
+  "word": "with",
+  "start": 16.48,
+  "end": 16.59,
+  "line": 5
+ },
+ {
+  "word": "about",
+  "start": 16.59,
+  "end": 16.83,
+  "line": 5
+ },
+ {
+  "word": "twenty",
+  "start": 16.83,
+  "end": 17.15,
+  "line": 5
+ },
+ {
+  "word": "passengers",
+  "start": 17.15,
+  "end": 17.69,
+  "line": 5
+ },
+ {
+  "word": "on",
+  "start": 17.69,
+  "end": 17.86,
+  "line": 5
+ },
+ {
+  "word": "board",
+  "start": 17.86,
+  "end": 18.21,
+  "line": 5
+ },
+ {
+  "word": "He",
+  "start": 18.35,
+  "end": 18.42,
+  "line": 6
+ },
+ {
+  "word": "rolls",
+  "start": 18.42,
+  "end": 18.75,
+  "line": 6
+ },
+ {
+  "word": "onto",
+  "start": 18.75,
+  "end": 18.89,
+  "line": 6
+ },
+ {
+  "word": "the",
+  "start": 18.89,
+  "end": 18.96,
+  "line": 6
+ },
+ {
+  "word": "bridge",
+  "start": 18.96,
+  "end": 19.45,
+  "line": 6
+ },
+ {
+  "word": "No",
+  "start": 19.51,
+  "end": 19.75,
+  "line": 6
+ },
+ {
+  "word": "bell",
+  "start": 19.75,
+  "end": 20.07,
+  "line": 6
+ },
+ {
+  "word": "Then",
+  "start": 20.22,
+  "end": 20.32,
+  "line": 7
+ },
+ {
+  "word": "the",
+  "start": 20.32,
+  "end": 20.39,
+  "line": 7
+ },
+ {
+  "word": "road",
+  "start": 20.39,
+  "end": 20.69,
+  "line": 7
+ },
+ {
+  "word": "in",
+  "start": 20.69,
+  "end": 20.78,
+  "line": 7
+ },
+ {
+  "word": "front",
+  "start": 20.78,
+  "end": 21.0,
+  "line": 7
+ },
+ {
+  "word": "of",
+  "start": 21.0,
+  "end": 21.08,
+  "line": 7
+ },
+ {
+  "word": "him",
+  "start": 21.08,
+  "end": 21.26,
+  "line": 7
+ },
+ {
+  "word": "starts",
+  "start": 21.26,
+  "end": 21.6,
+  "line": 7
+ },
+ {
+  "word": "to",
+  "start": 21.6,
+  "end": 21.71,
+  "line": 7
+ },
+ {
+  "word": "tilt",
+  "start": 21.71,
+  "end": 21.99,
+  "line": 7
+ },
+ {
+  "word": "The",
+  "start": 22.12,
+  "end": 22.18,
+  "line": 8
+ },
+ {
+  "word": "bridge",
+  "start": 22.18,
+  "end": 22.49,
+  "line": 8
+ },
+ {
+  "word": "is",
+  "start": 22.49,
+  "end": 22.63,
+  "line": 8
+ },
+ {
+  "word": "opening",
+  "start": 22.63,
+  "end": 23.05,
+  "line": 8
+ },
+ {
+  "word": "With",
+  "start": 23.23,
+  "end": 23.41,
+  "line": 8
+ },
+ {
+  "word": "a",
+  "start": 23.41,
+  "end": 23.45,
+  "line": 8
+ },
+ {
+  "word": "double",
+  "start": 23.45,
+  "end": 23.78,
+  "line": 8
+ },
+ {
+  "word": "decker",
+  "start": 23.78,
+  "end": 24.05,
+  "line": 8
+ },
+ {
+  "word": "bus",
+  "start": 24.05,
+  "end": 24.3,
+  "line": 8
+ },
+ {
+  "word": "on",
+  "start": 24.3,
+  "end": 24.49,
+  "line": 8
+ },
+ {
+  "word": "it",
+  "start": 24.49,
+  "end": 24.55,
+  "line": 8
+ },
+ {
+  "word": "The",
+  "start": 24.7,
+  "end": 24.76,
+  "line": 9
+ },
+ {
+  "word": "gap",
+  "start": 24.76,
+  "end": 24.99,
+  "line": 9
+ },
+ {
+  "word": "ahead",
+  "start": 24.99,
+  "end": 25.2,
+  "line": 9
+ },
+ {
+  "word": "is",
+  "start": 25.2,
+  "end": 25.3,
+  "line": 9
+ },
+ {
+  "word": "getting",
+  "start": 25.3,
+  "end": 25.6,
+  "line": 9
+ },
+ {
+  "word": "wider",
+  "start": 25.6,
+  "end": 25.99,
+  "line": 9
+ },
+ {
+  "word": "The",
+  "start": 26.21,
+  "end": 26.3,
+  "line": 9
+ },
+ {
+  "word": "road",
+  "start": 26.3,
+  "end": 26.55,
+  "line": 9
+ },
+ {
+  "word": "behind",
+  "start": 26.55,
+  "end": 26.93,
+  "line": 9
+ },
+ {
+  "word": "is",
+  "start": 26.93,
+  "end": 27.02,
+  "line": 9
+ },
+ {
+  "word": "getting",
+  "start": 27.02,
+  "end": 27.27,
+  "line": 9
+ },
+ {
+  "word": "steeper",
+  "start": 27.27,
+  "end": 27.67,
+  "line": 9
+ },
+ {
+  "word": "Albert",
+  "start": 27.85,
+  "end": 28.11,
+  "line": 10
+ },
+ {
+  "word": "decides",
+  "start": 28.11,
+  "end": 28.57,
+  "line": 10
+ },
+ {
+  "word": "braking",
+  "start": 28.57,
+  "end": 29.01,
+  "line": 10
+ },
+ {
+  "word": "is",
+  "start": 29.01,
+  "end": 29.13,
+  "line": 10
+ },
+ {
+  "word": "not",
+  "start": 29.13,
+  "end": 29.31,
+  "line": 10
+ },
+ {
+  "word": "an",
+  "start": 29.31,
+  "end": 29.41,
+  "line": 10
+ },
+ {
+  "word": "option",
+  "start": 29.41,
+  "end": 29.85,
+  "line": 10
+ },
+ {
+  "word": "So",
+  "start": 30.12,
+  "end": 30.26,
+  "line": 10
+ },
+ {
+  "word": "he",
+  "start": 30.26,
+  "end": 30.33,
+  "line": 10
+ },
+ {
+  "word": "puts",
+  "start": 30.33,
+  "end": 30.56,
+  "line": 10
+ },
+ {
+  "word": "his",
+  "start": 30.56,
+  "end": 30.7,
+  "line": 10
+ },
+ {
+  "word": "foot",
+  "start": 30.7,
+  "end": 30.92,
+  "line": 10
+ },
+ {
+  "word": "down",
+  "start": 30.92,
+  "end": 31.29,
+  "line": 10
+ },
+ {
+  "word": "Luckily",
+  "start": 31.44,
+  "end": 31.85,
+  "line": 11
+ },
+ {
+  "word": "the",
+  "start": 31.85,
+  "end": 31.94,
+  "line": 11
+ },
+ {
+  "word": "far",
+  "start": 31.94,
+  "end": 32.16,
+  "line": 11
+ },
+ {
+  "word": "half",
+  "start": 32.16,
+  "end": 32.39,
+  "line": 11
+ },
+ {
+  "word": "of",
+  "start": 32.39,
+  "end": 32.45,
+  "line": 11
+ },
+ {
+  "word": "the",
+  "start": 32.45,
+  "end": 32.52,
+  "line": 11
+ },
+ {
+  "word": "bridge",
+  "start": 32.52,
+  "end": 32.89,
+  "line": 11
+ },
+ {
+  "word": "hasn't",
+  "start": 32.89,
+  "end": 33.21,
+  "line": 11
+ },
+ {
+  "word": "started",
+  "start": 33.21,
+  "end": 33.53,
+  "line": 11
+ },
+ {
+  "word": "rising",
+  "start": 33.53,
+  "end": 33.9,
+  "line": 11
+ },
+ {
+  "word": "yet",
+  "start": 33.9,
+  "end": 34.05,
+  "line": 11
+ },
+ {
+  "word": "Unluckily",
+  "start": 34.24,
+  "end": 34.72,
+  "line": 12
+ },
+ {
+  "word": "there's",
+  "start": 34.72,
+  "end": 35.07,
+  "line": 12
+ },
+ {
+  "word": "a",
+  "start": 35.07,
+  "end": 35.11,
+  "line": 12
+ },
+ {
+  "word": "gap",
+  "start": 35.11,
+  "end": 35.36,
+  "line": 12
+ },
+ {
+  "word": "of",
+  "start": 35.36,
+  "end": 35.45,
+  "line": 12
+ },
+ {
+  "word": "open",
+  "start": 35.45,
+  "end": 35.8,
+  "line": 12
+ },
+ {
+  "word": "air",
+  "start": 35.8,
+  "end": 36.14,
+  "line": 12
+ },
+ {
+  "word": "above",
+  "start": 36.14,
+  "end": 36.31,
+  "line": 12
+ },
+ {
+  "word": "the",
+  "start": 36.31,
+  "end": 36.38,
+  "line": 12
+ },
+ {
+  "word": "Thames",
+  "start": 36.38,
+  "end": 36.69,
+  "line": 12
+ },
+ {
+  "word": "between",
+  "start": 36.69,
+  "end": 37.02,
+  "line": 12
+ },
+ {
+  "word": "them",
+  "start": 37.02,
+  "end": 37.17,
+  "line": 12
+ },
+ {
+  "word": "You",
+  "start": 37.33,
+  "end": 37.39,
+  "line": 13
+ },
+ {
+  "word": "see",
+  "start": 37.39,
+  "end": 37.69,
+  "line": 13
+ },
+ {
+  "word": "a",
+  "start": 37.69,
+  "end": 37.78,
+  "line": 13
+ },
+ {
+  "word": "moving",
+  "start": 37.78,
+  "end": 38.14,
+  "line": 13
+ },
+ {
+  "word": "bus",
+  "start": 38.14,
+  "end": 38.35,
+  "line": 13
+ },
+ {
+  "word": "wants",
+  "start": 38.35,
+  "end": 38.6,
+  "line": 13
+ },
+ {
+  "word": "to",
+  "start": 38.6,
+  "end": 38.66,
+  "line": 13
+ },
+ {
+  "word": "keep",
+  "start": 38.66,
+  "end": 38.86,
+  "line": 13
+ },
+ {
+  "word": "moving",
+  "start": 38.86,
+  "end": 39.24,
+  "line": 13
+ },
+ {
+  "word": "Ride",
+  "start": 39.41,
+  "end": 39.57,
+  "line": 14
+ },
+ {
+  "word": "a",
+  "start": 39.57,
+  "end": 39.6,
+  "line": 14
+ },
+ {
+  "word": "bike",
+  "start": 39.6,
+  "end": 39.88,
+  "line": 14
+ },
+ {
+  "word": "off",
+  "start": 39.88,
+  "end": 40.02,
+  "line": 14
+ },
+ {
+  "word": "a",
+  "start": 40.02,
+  "end": 40.07,
+  "line": 14
+ },
+ {
+  "word": "kerb",
+  "start": 40.07,
+  "end": 40.45,
+  "line": 14
+ },
+ {
+  "word": "and",
+  "start": 40.67,
+  "end": 40.78,
+  "line": 14
+ },
+ {
+  "word": "you",
+  "start": 40.78,
+  "end": 40.87,
+  "line": 14
+ },
+ {
+  "word": "don't",
+  "start": 40.87,
+  "end": 41.04,
+  "line": 14
+ },
+ {
+  "word": "drop",
+  "start": 41.04,
+  "end": 41.27,
+  "line": 14
+ },
+ {
+  "word": "straight",
+  "start": 41.27,
+  "end": 41.59,
+  "line": 14
+ },
+ {
+  "word": "down",
+  "start": 41.59,
+  "end": 41.98,
+  "line": 14
+ },
+ {
+  "word": "You",
+  "start": 42.12,
+  "end": 42.18,
+  "line": 15
+ },
+ {
+  "word": "keep",
+  "start": 42.18,
+  "end": 42.35,
+  "line": 15
+ },
+ {
+  "word": "going",
+  "start": 42.35,
+  "end": 42.57,
+  "line": 15
+ },
+ {
+  "word": "forward",
+  "start": 42.57,
+  "end": 42.97,
+  "line": 15
+ },
+ {
+  "word": "while",
+  "start": 42.97,
+  "end": 43.12,
+  "line": 15
+ },
+ {
+  "word": "gravity",
+  "start": 43.12,
+  "end": 43.56,
+  "line": 15
+ },
+ {
+  "word": "pulls",
+  "start": 43.56,
+  "end": 43.83,
+  "line": 15
+ },
+ {
+  "word": "you",
+  "start": 43.83,
+  "end": 43.92,
+  "line": 15
+ },
+ {
+  "word": "down",
+  "start": 43.92,
+  "end": 44.31,
+  "line": 15
+ },
+ {
+  "word": "so",
+  "start": 44.52,
+  "end": 44.64,
+  "line": 15
+ },
+ {
+  "word": "you",
+  "start": 44.64,
+  "end": 44.77,
+  "line": 15
+ },
+ {
+  "word": "land",
+  "start": 44.77,
+  "end": 45.04,
+  "line": 15
+ },
+ {
+  "word": "further",
+  "start": 45.04,
+  "end": 45.4,
+  "line": 15
+ },
+ {
+  "word": "on",
+  "start": 45.4,
+  "end": 45.63,
+  "line": 15
+ },
+ {
+  "word": "The",
+  "start": 45.76,
+  "end": 45.82,
+  "line": 16
+ },
+ {
+  "word": "faster",
+  "start": 45.82,
+  "end": 46.18,
+  "line": 16
+ },
+ {
+  "word": "you",
+  "start": 46.18,
+  "end": 46.32,
+  "line": 16
+ },
+ {
+  "word": "go",
+  "start": 46.32,
+  "end": 46.73,
+  "line": 16
+ },
+ {
+  "word": "the",
+  "start": 46.87,
+  "end": 46.98,
+  "line": 16
+ },
+ {
+  "word": "further",
+  "start": 46.98,
+  "end": 47.32,
+  "line": 16
+ },
+ {
+  "word": "you",
+  "start": 47.32,
+  "end": 47.45,
+  "line": 16
+ },
+ {
+  "word": "fly",
+  "start": 47.45,
+  "end": 47.75,
+  "line": 16
+ },
+ {
+  "word": "before",
+  "start": 47.75,
+  "end": 47.98,
+  "line": 16
+ },
+ {
+  "word": "you",
+  "start": 47.98,
+  "end": 48.1,
+  "line": 16
+ },
+ {
+  "word": "land",
+  "start": 48.1,
+  "end": 48.5,
+  "line": 16
+ },
+ {
+  "word": "The",
+  "start": 48.64,
+  "end": 48.7,
+  "line": 17
+ },
+ {
+  "word": "bus",
+  "start": 48.7,
+  "end": 48.93,
+  "line": 17
+ },
+ {
+  "word": "leaps",
+  "start": 48.93,
+  "end": 49.16,
+  "line": 17
+ },
+ {
+  "word": "the",
+  "start": 49.16,
+  "end": 49.24,
+  "line": 17
+ },
+ {
+  "word": "gap",
+  "start": 49.24,
+  "end": 49.58,
+  "line": 17
+ },
+ {
+  "word": "and",
+  "start": 49.73,
+  "end": 49.85,
+  "line": 17
+ },
+ {
+  "word": "slams",
+  "start": 49.85,
+  "end": 50.21,
+  "line": 17
+ },
+ {
+  "word": "down",
+  "start": 50.21,
+  "end": 50.46,
+  "line": 17
+ },
+ {
+  "word": "on",
+  "start": 50.46,
+  "end": 50.52,
+  "line": 17
+ },
+ {
+  "word": "the",
+  "start": 50.52,
+  "end": 50.58,
+  "line": 17
+ },
+ {
+  "word": "far",
+  "start": 50.58,
+  "end": 50.8,
+  "line": 17
+ },
+ {
+  "word": "side",
+  "start": 50.8,
+  "end": 51.17,
+  "line": 17
+ },
+ {
+  "word": "The",
+  "start": 51.31,
+  "end": 51.37,
+  "line": 18
+ },
+ {
+  "word": "conductor",
+  "start": 51.37,
+  "end": 51.81,
+  "line": 18
+ },
+ {
+  "word": "breaks",
+  "start": 51.81,
+  "end": 52.06,
+  "line": 18
+ },
+ {
+  "word": "a",
+  "start": 52.06,
+  "end": 52.09,
+  "line": 18
+ },
+ {
+  "word": "leg",
+  "start": 52.09,
+  "end": 52.47,
+  "line": 18
+ },
+ {
+  "word": "a",
+  "start": 52.78,
+  "end": 52.85,
+  "line": 18
+ },
+ {
+  "word": "dozen",
+  "start": 52.85,
+  "end": 53.17,
+  "line": 18
+ },
+ {
+  "word": "people",
+  "start": 53.17,
+  "end": 53.53,
+  "line": 18
+ },
+ {
+  "word": "get",
+  "start": 53.53,
+  "end": 53.7,
+  "line": 18
+ },
+ {
+  "word": "bumps",
+  "start": 53.7,
+  "end": 54.02,
+  "line": 18
+ },
+ {
+  "word": "and",
+  "start": 54.02,
+  "end": 54.14,
+  "line": 18
+ },
+ {
+  "word": "bruises",
+  "start": 54.14,
+  "end": 54.63,
+  "line": 18
+ },
+ {
+  "word": "and",
+  "start": 54.73,
+  "end": 54.85,
+  "line": 18
+ },
+ {
+  "word": "the",
+  "start": 54.85,
+  "end": 54.91,
+  "line": 18
+ },
+ {
+  "word": "suspension",
+  "start": 54.91,
+  "end": 55.48,
+  "line": 18
+ },
+ {
+  "word": "is",
+  "start": 55.48,
+  "end": 55.61,
+  "line": 18
+ },
+ {
+  "word": "wrecked",
+  "start": 55.61,
+  "end": 56.0,
+  "line": 18
+ },
+ {
+  "word": "But",
+  "start": 56.13,
+  "end": 56.27,
+  "line": 19
+ },
+ {
+  "word": "everyone",
+  "start": 56.27,
+  "end": 56.67,
+  "line": 19
+ },
+ {
+  "word": "on",
+  "start": 56.67,
+  "end": 56.88,
+  "line": 19
+ },
+ {
+  "word": "board",
+  "start": 56.88,
+  "end": 57.24,
+  "line": 19
+ },
+ {
+  "word": "makes",
+  "start": 57.24,
+  "end": 57.51,
+  "line": 19
+ },
+ {
+  "word": "it",
+  "start": 57.51,
+  "end": 57.57,
+  "line": 19
+ },
+ {
+  "word": "across",
+  "start": 57.57,
+  "end": 57.9,
+  "line": 19
+ },
+ {
+  "word": "the",
+  "start": 57.9,
+  "end": 57.97,
+  "line": 19
+ },
+ {
+  "word": "river",
+  "start": 57.97,
+  "end": 58.32,
+  "line": 19
+ },
+ {
+  "word": "Albert",
+  "start": 58.46,
+  "end": 58.72,
+  "line": 20
+ },
+ {
+  "word": "is",
+  "start": 58.72,
+  "end": 58.83,
+  "line": 20
+ },
+ {
+  "word": "a",
+  "start": 58.83,
+  "end": 58.86,
+  "line": 20
+ },
+ {
+  "word": "hero",
+  "start": 58.86,
+  "end": 59.34,
+  "line": 20
+ },
+ {
+  "word": "His",
+  "start": 59.54,
+  "end": 59.7,
+  "line": 20
+ },
+ {
+  "word": "reward",
+  "start": 59.7,
+  "end": 60.08,
+  "line": 20
+ },
+ {
+  "word": "from",
+  "start": 60.08,
+  "end": 60.23,
+  "line": 20
+ },
+ {
+  "word": "the",
+  "start": 60.23,
+  "end": 60.29,
+  "line": 20
+ },
+ {
+  "word": "bosses",
+  "start": 60.29,
+  "end": 60.85,
+  "line": 20
+ },
+ {
+  "word": "A",
+  "start": 61.03,
+  "end": 61.08,
+  "line": 21
+ },
+ {
+  "word": "day",
+  "start": 61.08,
+  "end": 61.29,
+  "line": 21
+ },
+ {
+  "word": "off",
+  "start": 61.29,
+  "end": 61.63,
+  "line": 21
+ },
+ {
+  "word": "Presumably",
+  "start": 61.63,
+  "end": 62.24,
+  "line": 21
+ },
+ {
+  "word": "to",
+  "start": 62.24,
+  "end": 62.31,
+  "line": 21
+ },
+ {
+  "word": "stay",
+  "start": 62.31,
+  "end": 62.56,
+  "line": 21
+ },
+ {
+  "word": "away",
+  "start": 62.56,
+  "end": 62.79,
+  "line": 21
+ },
+ {
+  "word": "from",
+  "start": 62.79,
+  "end": 62.96,
+  "line": 21
+ },
+ {
+  "word": "bridges",
+  "start": 62.96,
+  "end": 63.51,
+  "line": 21
+ }
+]
