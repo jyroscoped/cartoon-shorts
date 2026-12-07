@@ -1,0 +1,31 @@
+{
+  "name": "hovercraft",
+  "title": "Is It a Boat or a Plane?",
+  "title_words": 7,
+  "hook": "In 1955, an English boat man decides boats are doing it all wrong.",
+  "hook_words": 13,
+  "ending": "So the Navy's plane finally crossed the Channel. By sea.",
+  "lines": 22,
+  "script_words": 252,
+  "duration_s": 64.0,
+  "wps": 4.0,
+  "verifier_r1": 4.1,
+  "verifier_r2": 4.7,
+  "video_id": "VfJmxjlJmUQ",
+  "uploaded_at": "2026-12-07T16:46:20+00:00",
+  "labels": {
+    "hook_type": "year-opener",
+    "title_style": "question",
+    "ending_type": "callback-twist",
+    "year": 1955,
+    "place": "England",
+    "mechanism": "air cushion (air pressure)",
+    "danger_or_death": false,
+    "animal_character": false,
+    "thumb_source": "frame",
+    "thumb_subject": "face",
+    "thumb_face_emotion": "joy",
+    "thumb_text": "none",
+    "thumb_palette": "warm"
+  }
+}

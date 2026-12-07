@@ -33,4 +33,13 @@ Status: approved by score (FULL AUTO, auto mode) on 2026-12-06. Ready for BATCH 
 |---|---|---|---|---|---|
 | 1 | monks | Two Hundred Monks Jumped at Once | MonksShort | short/monks | done |
 | 2 | trumpets | Out of Tune on Purpose | TrumpetsShort | short/trumpets | done |
-| 3 | hovercraft | Is It a Boat or a Plane? | HovercraftShort | short/hovercraft | building |
+| 3 | hovercraft | Is It a Boat or a Plane? | HovercraftShort | short/hovercraft | done |
+
+## Batch summary (FULL AUTO, 2026-12-07)
+| # | short | duration | w/s | LUFS | true peak | QA | verifier r1 / r2 (mean) | YouTube (private) | thumbnail |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | monks | 65.50 s | 3.93 | -15.0 | -1.5 dBTP | clean, POPS planned | 5.6 / 5.4 | GaxxDBau6Hc | NOT set: frame 1655 |
+| 2 | trumpets | 68.03 s | 3.76 | -15.0 | -1.5 dBTP | clean, POPS planned | 5.0 / 5.4 | SipytSKuUWw | NOT set: frame 484 |
+| 3 | hovercraft | 64.00 s | 4.00 | -15.0 | -1.5 dBTP | clean, POPS planned | 4.1 / 4.7 | VfJmxjlJmUQ | NOT set: frame 540 |
+
+Thumbnails: set each in YouTube Studio: Content > Shorts > the short > Thumbnail > Upload file, using `out/<name>/thumbnail.jpg`.
