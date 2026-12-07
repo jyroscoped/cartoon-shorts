@@ -542,7 +542,7 @@ const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, lig
 // ---------------- bodies ----------------
 export type Arms = [P2[], P2[]];
 /** held prop; for the hammer the number is the strike 0 (raised) .. 1 (struck) */
-export type Prop = null | "icecream" | "shako" | ["hammer", number];
+export type Prop = null | "icecream" | "shako" | ["hammer", number] | "iceblock" | "paper";
 
 const BUILD: Record<Build, { a: number; torso: number; legs: number; tw: number }> = {
   adult: { a: 118, torso: 1.1, legs: 1.4, tw: 0.8 },
@@ -641,6 +641,12 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
     } else if (prop === "icecream") {
       const S = sh(1);
       arms.push({ pts: [S, [tcx + 1.05 * T.a + 4 * u, S[1] + 0.45 * HH], [tcx + 0.5 * T.a, S[1] + 0.4 * HH]], front: true });
+    } else if (prop === "iceblock") {
+      const S = sh(1);
+      arms.push({ pts: [S, [tcx + 1.1 * T.a + 10 * u, S[1] - 0.22 * HH], [tcx + 1.12 * T.a + 12 * u, S[1] - 0.62 * HH]], front: true });
+    } else if (prop === "paper") {
+      const S = sh(1);
+      arms.push({ pts: [S, [tcx + 1.05 * T.a + 4 * u, S[1] + 0.42 * HH], [tcx + 0.35 * T.a, S[1] + 0.3 * HH]], front: true });
     } else if (Array.isArray(prop)) {
       const S = sh(1), k = clamp(prop[1], 0, 1);
       const E = lerp2([tcx + 1.1 * T.a + 10 * u, S[1] - 0.15 * HH], [tcx + 1.2 * T.a + 10 * u, S[1] + 0.3 * HH], k);
@@ -702,6 +708,18 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
     if (prop === "icecream") {
       p.poly([[hx - 8 * u, hy - 12 * u], [hx + 8 * u, hy - 12 * u], [hx, hy + 7 * u]], "#e0a35a", 1.8 * u);
       p.ell(hx, hy - 19 * u, 11 * u, 10 * u, "#f7c6d9", 2.2 * u);
+      p.dot(hx, hy, 5.5 * u);
+    } else if (prop === "iceblock") { // a block of pond ice held up high
+      const b = 26 * u, cy = hy - b * 0.85;
+      p.poly([[hx - b, cy - b * 0.55], [hx - b * 0.55, cy - b * 1.05], [hx + b * 1.15, cy - b * 1.05], [hx + b * 0.7, cy - b * 0.55]], "#e8fbff", 2.2 * u);
+      p.poly([[hx - b, cy - b * 0.55], [hx + b * 0.7, cy - b * 0.55], [hx + b * 0.7, cy + b * 0.9], [hx - b, cy + b * 0.9]], "#9fdcf2", 2.4 * u);
+      p.poly([[hx + b * 0.7, cy - b * 0.55], [hx + b * 1.15, cy - b * 1.05], [hx + b * 1.15, cy + b * 0.42], [hx + b * 0.7, cy + b * 0.9]], "#6fb8dc", 2.2 * u);
+      p.stroke([[hx - b * 0.7, cy - b * 0.2], [hx - b * 0.2, cy - b * 0.35]], 2.4 * u, "#ffffff");
+      p.dot(hx, hy, 5.5 * u);
+    } else if (prop === "paper") { // a folded newspaper
+      p.poly([[hx - 30 * u, hy - 44 * u], [hx + 26 * u, hy - 48 * u], [hx + 30 * u, hy + 18 * u], [hx - 26 * u, hy + 22 * u]], "#f3ecd8", 2.2 * u);
+      p.stroke([[hx - 20 * u, hy - 34 * u], [hx + 18 * u, hy - 37 * u]], 5 * u, "#3a3440");
+      for (let k = 0; k < 4; k++) p.stroke([[hx - 20 * u, hy - 20 * u + 10 * k * u], [hx + 20 * u, hy - 23 * u + 10 * k * u]], 1.6 * u, "#8a8478");
       p.dot(hx, hy, 5.5 * u);
     } else if (Array.isArray(prop)) {
       const ang = rad(-70 + 105 * clamp(prop[1], 0, 1));

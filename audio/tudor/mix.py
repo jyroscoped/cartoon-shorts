@@ -1,4 +1,4 @@
-# Final mix of "Left, Right, Splash" (broughton): the voice (gain only) + original D major march
+# Final mix of "The Man Who Sold Winter" (tudor): the voice (gain only) + original G major shanty score
 # (ducked under speech, per-section level automation relative to the voice) + synthesized SFX stem. Master gain to -15
 # LUFS integrated, own 4x-oversampled look-ahead limiter for <= -1 dBTP, exactly T.DUR s / 48 kHz / stereo / 24-bit.
 # Writes mix.wav + stem_voice/music/sfx.wav (at mix gain, pre-limiter), cues.md (every SFX event, music map,
@@ -27,14 +27,14 @@ DUCK_DB = -3.0                   # music dip while the voice speaks (key = words
 
 # music level per section, LU relative to the voice in that section (after ducking); "+3 dB music" standard
 # (user standard: bed -10; the science cards sit softer so the explanations stay clear)
-MUSIC_TARGET = {"hook": -10.5, "town": -10.0, "road": -10.0, "march": -10.5, "collapse": -10.5, "calm": -10.5,
-                "explain": -11.5, "bolt": -10.5, "order": -10.5, "owner": -11.0, "ending": -10.0}
+MUSIC_TARGET = {"hook": -10.5, "boston": -10.0, "pond": -10.0, "tropic": -10.5, "loading": -10.0, "joke": -10.0, "sea": -10.5,
+                "chase": -10.0, "luck": -10.5, "explain": -11.5, "voyage": -10.0, "calcutta": -9.5, "ending": -10.0}
 DIPS = []
 _s = lambda i: T.shot_t(i)
-REPORT = [("hook (1)", 0.0, _s(1)[1]), ("town (2)", *_s(2)), ("road+lt (3-4)", _s(3)[0], _s(4)[1]),
-          ("bridge (5-9)", _s(5)[0], _s(9)[1]), ("bang+fall (10-11)", _s(10)[0], _s(11)[1]), ("water+hurt (12-13)", _s(12)[0], _s(13)[1]),
-          ("cards+swing (14-16)", _s(14)[0], _s(16)[1]), ("bolt (17)", *_s(17)), ("order (18)", *_s(18)), ("owner (19)", *_s(19)),
-          ("ending (20)", *_s(20))]
+REPORT = [("hook (1)", 0.0, _s(1)[1]), ("boston+pond (2-3)", _s(2)[0], _s(3)[1]), ("tropic+loading (4-5)", _s(4)[0], _s(5)[1]),
+          ("paper+laugh (6-7)", _s(6)[0], _s(7)[1]), ("sea+loss+prison (8-10)", _s(8)[0], _s(10)[1]), ("chase+fruit (11-12)", _s(11)[0], _s(12)[1]),
+          ("luck+melt (13-14)", _s(13)[0], _s(14)[1]), ("cards+hold (15-18)", _s(15)[0], _s(18)[1]), ("voyage (19-21)", _s(19)[0], _s(21)[1]),
+          ("calcutta (22)", *_s(22)), ("ending (23-24)", _s(23)[0], _s(24)[1])]
 
 
 def log(*a):
@@ -316,7 +316,7 @@ def write_cues(C, b, st_, rows, eb, v_ref, G):
         f = lambda x: "-" if x <= -98 else f"{x:.1f}"
         w(f"| {r[0]} | {r[1]:.2f}-{r[2]:.2f} | {f(r[3])} | {f(r[4])} | {f(r[5])} | {f(r[6])} | {r[7]:.1f} | {r[9]:.1f} | {r[8]:.1f} |")
     w("")
-    w("## Music map (original quick march, D major, 100 bpm = one footfall per beat)")
+    w("## Music map (original shanty tune, G major, 112 bpm)")
     w("Music target per section, LU under the voice (after a -3 dB speech duck keyed from words.json): " +
       ", ".join(f"{k} {v:+.1f}" for k, v in MUSIC_TARGET.items()) + ". Applied section gains (dB): " +
       ", ".join(f"{k} {v:+.1f}" for k, v in st_["sec_gains"].items()) + ".")

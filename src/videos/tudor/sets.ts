@@ -1,15 +1,14 @@
-// The sets of "Left, Right, Splash", our own storybook River Irwell by Manchester in 1831: stone embankments, a cobbled
-// road, brick terraces, cotton mills and smoking chimneys, the abutments, anchors and posts of the chain bridge (the
-// deck, chains, toppling post and bolt are hero.ts, posed per frame), an old stone bridge downstream, a garden with a
-// swing, and the study of the man who paid for the bridge.
+// The sets of "The Man Who Sold Winter", our own storybook harbours: one long harbour with three wharves on it
+// (brick Boston, a pastel tropical port for Martinique and Havana, Calcutta with its domes and palms), the open sea, a
+// snowy New England pond being sawn into blocks, the ship's hold where the ice is buried in sawdust, and a debtors'
+// prison cell. The ship, its ice, the stacks, the fruit and the sawdust are hero.ts, posed per frame.
 import * as THREE from "three";
 import { Batch, V, lam, boxGeo, quad, Kit, Ray, setSight, inTheWay, prop, house } from "../../engine/build";
 import { ctex, rng, planksHD, rep, jit, grassHD, stoneHD, cobbleHD, waterNear, waterFar } from "../../engine/paint";
 import { LFB } from "../../engine/shade";
 import { NOINK } from "../../engine/ink";
-import { Pen, bodyFront, OFFICER } from "../../engine/toon";
-import { D0, HW, WY, L, ANCH, TOPY, SB, SWING, STUDY, PropPose, V3 } from "./story";
-import { Hero } from "./hero";
+import { D0, WY, BOS, TROP, CAL, POND, HOLD, PRISON, PW, PL, PropPose, V3 } from "./story";
+import { Hero, makeShip } from "./hero";
 
 const TAU = Math.PI * 2;
 // ---------------- noise ----------------
@@ -63,7 +62,7 @@ const WATER_COL = `
   float wDep = asin(clamp(-wV.y / wd, 0.0, 1.0));
   float wf = 1.0 - smoothstep(0.0, 0.42, wDep);
   vec3 wc = mix(mix(wNearC, wMidC, smoothstep(0.0, 0.55, wf)), wFarC, smoothstep(0.55, 1.0, wf));
-  vec2 wp = vWP.xz + vec2(0.12 * wTime, 0.0);
+  vec2 wp = vWP.xz + vec2(0.12 * wTime, 0.05 * wTime);
   vec4 mk = mix(texture2D(wNearTex, wp / 6.0), texture2D(wFarTex, wp / 30.0 + 0.37), smoothstep(22.0, 80.0, wd));
   wc = mix(wc, wTrough, mk.g * 0.55);
   wc = mix(wc, wCrest, mk.r * 0.65);
@@ -87,7 +86,7 @@ export const waterMat = () => {
       .replace("#include <lights_fragment_begin>", "float sunVis = 1.0;\n" + LFB)
       .replace("#include <lights_fragment_end>", "#include <lights_fragment_end>\n  reflectedLight.directDiffuse = diffuseColor.rgb * mix(wShade, vec3(1.0), sunVis);\n  reflectedLight.indirectDiffuse = vec3(0.0);");
   };
-  m.customProgramCacheKey = () => "canal1";
+  m.customProgramCacheKey = () => "harbour1";
   return (waterM = m);
 };
 
@@ -110,12 +109,6 @@ const ribbon = (root: THREE.Object3D, x0: number, x1: number, step: number, za: 
   const m = new THREE.Mesh(g, mat); m.receiveShadow = true; root.add(m);
   return m;
 };
-/** a vertical strip along the line z(x) from y0 to y1 */
-const dirtTex = () => ctex("towDirt", 1024, 1024, (g, r) => {
-  g.fillStyle = "#c9a878"; g.fillRect(0, 0, 1024, 1024);
-  for (let i = 0; i < 2600; i++) { const x = r() * 1024, y = r() * 1024; g.fillStyle = r() < 0.5 ? "rgba(120,90,60,0.22)" : "rgba(255,235,200,0.2)"; g.beginPath(); g.ellipse(x, y, 4 + r() * 12, 3 + r() * 6, r() * 3, 0, TAU); g.fill(); }
-  for (let i = 0; i < 240; i++) { g.fillStyle = jit(r, "#9a8a70", 0.12); g.beginPath(); g.arc(r() * 1024, r() * 1024, 3 + r() * 4, 0, TAU); g.fill(); }
-});
 const wallStrip = (root: THREE.Object3D, x0: number, x1: number, step: number, z: (x: number) => number, y0: number, y1: number, mat: THREE.Material) => {
   const pos: number[] = [], uv: number[] = [], idx: number[] = [];
   const n = Math.ceil((x1 - x0) / step);
@@ -126,254 +119,269 @@ const wallStrip = (root: THREE.Object3D, x0: number, x1: number, step: number, z
   const m = new THREE.Mesh(g, mat); m.receiveShadow = true; root.add(m);
 };
 const coping = () => lam("canalCope", () => ({ map: stoneHD("copeHD", ["#e6dccd", "#ddd3c3", "#ece4d6", "#d6cbba"], "#aea293"), side: THREE.DoubleSide }));
-const canalWall = () => lam("canalWall", () => ({ map: stoneHD("canalWallHD", ["#b4a694", "#a89a88", "#bfb2a0", "#9c8f7e"], "#7a6e60"), side: THREE.DoubleSide }));
+const quayWall = () => lam("quayWall", () => ({ map: stoneHD("quayWallHD", ["#b4a694", "#a89a88", "#bfb2a0", "#9c8f7e"], "#7a6e60"), side: THREE.DoubleSide }));
 const grassM = () => lam("meadowV", () => ({ map: grassHD(), color: "#d2cc94", vertexColors: true, side: THREE.DoubleSide }));
+const cobbleM = () => lam("quayCob", () => ({ map: rep(cobbleHD(), 1, 1), color: "#d8ccbc", side: THREE.DoubleSide }));
+const sandTex = () => ctex("sandQuay", 1024, 1024, (g, r) => {
+  g.fillStyle = "#e6c894"; g.fillRect(0, 0, 1024, 1024);
+  for (let i = 0; i < 2600; i++) { const x = r() * 1024, y = r() * 1024; g.fillStyle = r() < 0.5 ? "rgba(170,120,70,0.18)" : "rgba(255,245,215,0.25)"; g.beginPath(); g.ellipse(x, y, 4 + r() * 12, 3 + r() * 6, r() * 3, 0, TAU); g.fill(); }
+  for (let i = 0; i < 240; i++) { g.fillStyle = jit(r, "#b89a70", 0.12); g.beginPath(); g.arc(r() * 1024, r() * 1024, 3 + r() * 4, 0, TAU); g.fill(); }
+});
+const sandM = () => lam("sandM", () => ({ map: sandTex(), color: "#ffffff", vertexColors: true, side: THREE.DoubleSide }));
+const snowTex = () => ctex("snowField", 1024, 1024, (g, r) => {
+  g.fillStyle = "#f2f6fa"; g.fillRect(0, 0, 1024, 1024);
+  for (let i = 0; i < 1600; i++) { const x = r() * 1024, y = r() * 1024; g.fillStyle = r() < 0.5 ? "rgba(170,190,220,0.16)" : "rgba(255,255,255,0.5)"; g.beginPath(); g.ellipse(x, y, 8 + r() * 30, 4 + r() * 12, r() * 3, 0, TAU); g.fill(); }
+});
+const snowM = () => lam("snowM", () => ({ map: snowTex(), color: "#ffffff", vertexColors: true, side: THREE.DoubleSide }));
+/** the frozen pond: pale blue ice with white frost swirls and the sawn grid near the bank */
+const pondIceTex = () => ctex("pondIce", 1024, 1024, (g, r) => {
+  g.fillStyle = "#a9d8ea"; g.fillRect(0, 0, 1024, 1024);
+  for (let i = 0; i < 90; i++) { g.strokeStyle = `rgba(255,255,255,${0.2 + 0.4 * r()})`; g.lineWidth = 3 + r() * 10; const x = r() * 1024, y = r() * 1024; g.beginPath(); g.arc(x, y, 30 + r() * 120, r() * 6, r() * 6 + 1.5); g.stroke(); }
+  g.strokeStyle = "rgba(40,90,130,0.55)"; g.lineWidth = 5;
+  for (let k = 0; k <= 8; k++) { g.beginPath(); g.moveTo(440 + k * 30, 470); g.lineTo(440 + k * 30, 650); g.stroke(); g.beginPath(); g.moveTo(440, 470 + k * 22.5); g.lineTo(680, 470 + k * 22.5); g.stroke(); }
+});
 
-/** a clump of reeds: thin leaning blades and a few brown bulrush heads */
-const reeds = (b: Batch, x: number, y: number, z: number, s: number, seed: number) => {
-  const r = rng(seed), blade = lam("reed", () => ({ color: "#6f9a3e" })), head = lam("bulrush", () => ({ color: "#7a4a2a" }));
+/** a clump of reeds */
+const reeds = (b: Batch, x: number, y: number, z: number, s: number, seed: number, col = "#6f9a3e") => {
+  const r = rng(seed), blade = lam("reed" + col, () => ({ color: col })), head = lam("bulrush", () => ({ color: "#7a4a2a" }));
   for (let i = 0; i < 14; i++) {
     const dx = (r() - 0.5) * 0.9 * s, dz = (r() - 0.5) * 0.4 * s, h = (0.55 + r() * 0.6) * s, lean = (r() - 0.5) * 0.35;
     b.add(new THREE.ConeGeometry(0.035 * s, h, 5).translate(0, h / 2, 0).rotateZ(lean).translate(x + dx, y, z + dz), blade);
     if (i % 4 === 0) b.add(new THREE.CylinderGeometry(0.035 * s, 0.035 * s, 0.22 * s, 7).translate(0, h * 1.05, 0).rotateZ(lean).translate(x + dx, y, z + dz), head);
   }
 };
+/** a palm: a gently curving ringed trunk and a crown of drooping fronds */
+const palm = (b: Batch, x: number, y: number, z: number, h: number, seed: number) => {
+  const r = rng(seed), lean = (r() - 0.5) * 0.5, dir = r() * TAU;
+  const trunk = lam("palmTrunk", () => ({ color: "#a8845a" })), ring = lam("palmRing", () => ({ color: "#7a5a3a" }));
+  const frond = lam("palmFrond", () => ({ color: "#4f9a3a", side: THREE.DoubleSide })), frond2 = lam("palmFrond2", () => ({ color: "#6fb84a", side: THREE.DoubleSide }));
+  let px = x, pz = z, py = y;
+  const n = 8, seg = h / n;
+  for (let i = 0; i < n; i++) {
+    const k = (i + 0.5) / n, bend = lean * k * k, nx = px + Math.cos(dir) * bend * seg, nz = pz + Math.sin(dir) * bend * seg, ny = py + seg;
+    const len = Math.hypot(nx - px, ny - py, nz - pz), mid = V((px + nx) / 2, (py + ny) / 2, (pz + nz) / 2);
+    const g = new THREE.CylinderGeometry(0.15 - 0.05 * k, 0.17 - 0.05 * k, len, 9);
+    const q = new THREE.Quaternion().setFromUnitVectors(V(0, 1, 0), V(nx - px, ny - py, nz - pz).normalize());
+    b.add(g, trunk, new THREE.Matrix4().compose(mid, q, V(1, 1, 1)));
+    b.add(new THREE.TorusGeometry(0.16 - 0.05 * k, 0.025, 4, 12).rotateX(Math.PI / 2), ring, new THREE.Matrix4().compose(V(nx, ny - 0.05, nz), q, V(1, 1, 1)));
+    px = nx; py = ny; pz = nz;
+  }
+  for (let i = 0; i < 9; i++) {
+    const a = (i / 9) * TAU + r() * 0.3, L = 2.0 + r() * 0.8, droop = 0.5 + r() * 0.5;
+    const g = new THREE.PlaneGeometry(L, 0.55, 6, 1), p = g.attributes.position;
+    for (let k = 0; k < p.count; k++) { const u = (p.getX(k) + L / 2) / L; p.setY(k, p.getY(k) * (1 - 0.7 * u) * Math.sin(Math.PI * Math.min(1, u * 1.2 + 0.1)) * 1.6 - droop * u * u * L * 0.6); p.setX(k, u * L); }
+    g.computeVertexNormals();
+    b.add(g, i % 2 ? frond : frond2, new THREE.Matrix4().compose(V(px, py + 0.05, pz), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, -a, 0.15)), V(1, 1, 1)));
+  }
+  for (let i = 0; i < 3; i++) b.add(new THREE.SphereGeometry(0.11, 8, 6).translate(px + 0.15 * Math.cos(i * 2.1), py - 0.2, pz + 0.15 * Math.sin(i * 2.1)), lam("coconut", () => ({ color: "#6a4a2a" })));
+};
+/** a domed hall (Calcutta): a block with a white dome, four little corner domes and an arcade of dark arches */
+const domed = (b: Batch, x: number, z: number, w: number, h: number, yaw: number) => {
+  if (inTheWay(x - w / 2 - 1, x + w / 2 + 1, D0, D0 + h + w * 0.6 + 2, z - w / 2 - 1, z + w / 2 + 1)) return;
+  const m = new THREE.Matrix4().makeRotationY(yaw).setPosition(x, D0, z);
+  const wall = lam("domedWall", () => ({ map: stoneHD("domedHD", ["#f0dfb8", "#e8d4a8", "#f4e6c4", "#e2cc9c"], "#c8b088") })), white = lam("domeWhite", () => ({ color: "#f6f0e2" })), arch = lam("archDark", () => ({ color: "#5a3a3a" }));
+  box(b, m, -w / 2, 0, -w / 2, w / 2, h, w / 2, wall, 2);
+  box(b, m, -w / 2 - 0.2, h, -w / 2 - 0.2, w / 2 + 0.2, h + 0.35, w / 2 + 0.2, white);
+  b.add(new THREE.CylinderGeometry(w * 0.3, w * 0.3, 1.2, 20).translate(0, h + 0.9, 0), wall, m);
+  b.add(new THREE.SphereGeometry(w * 0.32, 24, 14, 0, TAU, 0, Math.PI / 2).scale(1, 1.25, 1).translate(0, h + 1.5, 0), white, m);
+  b.add(new THREE.ConeGeometry(0.15, 1.2, 8).translate(0, h + 1.5 + w * 0.4 + 0.5, 0), lam("finial", () => ({ color: "#d9a441" })), m);
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
+    b.add(new THREE.CylinderGeometry(0.5, 0.5, 1.6, 12).translate(sx * (w / 2 - 0.5), h + 0.8, sz * (w / 2 - 0.5)), wall, m);
+    b.add(new THREE.SphereGeometry(0.55, 14, 8, 0, TAU, 0, Math.PI / 2).scale(1, 1.4, 1).translate(sx * (w / 2 - 0.5), h + 1.6, sz * (w / 2 - 0.5)), white, m);
+  }
+  for (let i = 0; i < Math.floor(w / 1.8); i++) { const ax = -w / 2 + 0.9 + i * 1.8; box(b, m, ax - 0.45, 0.4, w / 2, ax + 0.45, 2.6, w / 2 + 0.06, arch); b.add(new THREE.CylinderGeometry(0.45, 0.45, 0.06, 16, 1, false, 0, Math.PI).rotateX(Math.PI / 2).rotateZ(Math.PI / 2).translate(ax, 2.6, w / 2 + 0.03), arch, m); }
+};
+/** a warehouse: a long brick block, rows of small windows, a big loading door, slate roof */
+const brickM = () => lam("whBrick", () => ({ map: stoneHD("whBrickHD", ["#b8624a", "#a85440", "#c46e52", "#9c4c3c"], "#c8b8a8") }));
+const slateM = () => lam("whSlate", () => ({ color: "#5a6078" }));
+const warehouse = (b: Batch, x: number, z: number, w: number, h: number, d: number) => {
+  if (inTheWay(x - w / 2 - 1, x + w / 2 + 1, D0, D0 + h + 3, z - d / 2 - 1, z + d / 2 + 1)) return;
+  b.add(boxGeo(V(x - w / 2, D0, z - d / 2), V(x + w / 2, D0 + h, z + d / 2), 3), brickM());
+  const glass = lam("whWin", () => ({ color: "#39455e" })), sill = lam("whSill", () => ({ color: "#e6dccb" }));
+  const zf = z - d / 2;
+  for (let wx = x - w / 2 + 1.1; wx < x + w / 2 - 0.9; wx += 1.7) for (let wy = D0 + 3.2; wy < D0 + h - 1; wy += 1.9) {
+    b.add(boxGeo(V(wx - 0.38, wy, zf - 0.05), V(wx + 0.38, wy + 1.0, zf + 0.05)), glass);
+    b.add(boxGeo(V(wx - 0.46, wy - 0.12, zf - 0.09), V(wx + 0.46, wy, zf + 0.09)), sill);
+  }
+  b.add(boxGeo(V(x - 1.4, D0, zf - 0.06), V(x + 1.4, D0 + 2.8, zf + 0.02)), woodD());
+  b.add(new THREE.CylinderGeometry(d * 0.62, d * 0.62, w + 0.4, 3, 1).rotateZ(Math.PI / 2).rotateX(-Math.PI / 2).scale(1, 0.55, 1).translate(x, D0 + h + d * 0.16, z), slateM());
+};
+
+// ---------------- the harbour ----------------
+type Style = "boston" | "tropic" | "calcutta";
+const X0 = -300, X1 = 1100;
+/** a wharf: the plank pier on its piles, bollards, a crane, barrels and crates, buildings behind */
+const wharf = (b: Batch, root: THREE.Object3D, kit: Kit, P: V3, style: Style, seed: number) => {
+  const r = rng(seed), m = at(P);
+  // pier deck and piles
+  box(b, m, -PW, D0 - 0.28, -PL, PW, D0, 0.2, lam("pierDeck", () => ({ map: rep(planksHD(), 1, 1), color: "#c8a47c" })));
+  for (let z = -PL + 0.4; z < 0; z += 2.6) for (const x of [-PW + 0.2, PW - 0.2]) b.add(new THREE.CylinderGeometry(0.17, 0.19, D0 - WY + 1.4, 10).translate(x, (D0 + WY - 1.4) / 2, z), woodD(), m);
+  for (let z = -PL + 0.4; z < 0; z += 2.6) box(b, m, -PW - 0.08, D0 - 0.5, z - 0.12, PW + 0.08, D0 - 0.28, z + 0.12, woodD());
+  for (const z of [-3, -8, -13, -17]) { b.add(new THREE.CylinderGeometry(0.16, 0.2, 0.5, 12).translate(PW - 0.32, D0 + 0.25, z), iron(), m); b.add(new THREE.CylinderGeometry(0.22, 0.22, 0.08, 12).translate(PW - 0.32, D0 + 0.52, z), iron(), m); }
+  // mooring ropes from the bollards to the ship
+  const rope = lam("rope", () => ({ color: "#c9a46a" }));
+  for (const [z0, z1] of [[-3, -5.5], [-17, -14]] as const) {
+    const a = V(PW - 0.32, D0 + 0.45, z0), c = V(3.4, D0 + 0.9, z1), len = a.distanceTo(c);
+    b.add(new THREE.CylinderGeometry(0.03, 0.03, len, 5), rope, m.clone().multiply(new THREE.Matrix4().compose(a.clone().add(c).multiplyScalar(0.5), new THREE.Quaternion().setFromUnitVectors(V(0, 1, 0), c.clone().sub(a).normalize()), V(1, 1, 1))));
+  }
+  // a gangplank to the moored ship
+  b.add(new THREE.BoxGeometry(0.8, 0.07, 2.2).rotateZ(-0.22).rotateY(Math.PI / 2).translate(PW + 0.95, D0 + 0.4, -8.6), wood(), m);
+  // a wooden crane at the quay
+  const cx = -4.6, cz = 1.4;
+  b.add(new THREE.CylinderGeometry(0.16, 0.2, 6, 10).translate(cx, D0 + 3, cz), woodD(), m);
+  b.add(new THREE.CylinderGeometry(0.1, 0.1, 4.4, 8).rotateZ(Math.PI / 2 - 0.5).translate(cx + 1.7, D0 + 5.4, cz - 0.4), woodD(), m);
+  b.add(new THREE.CylinderGeometry(0.02, 0.02, 2.4, 5).translate(cx + 3.6, D0 + 5.0, cz - 0.4), rope, m);
+  // barrels, crates, sacks along the quay
+  for (let i = 0; i < 16; i++) {
+    const x = -16 + r() * 32, z = 1.6 + r() * 5.5;
+    if (Math.abs(x) < PW + 1.2 && z < 4) continue;
+    if (i % 3) barrel(b, m, x, z, 0, 0.9 + r() * 0.2); else crate(b, m, x, z, 0, 0.55 + r() * 0.2, r() * 2);
+  }
+  for (const [x, z] of [[-2.0, -1.2], [1.8, -2.4], [-1.9, -15.6], [1.9, -16.2]] as const) barrel(b, m, x, z, 0, 0.9);
+  crate(b, m, 1.7, -12.2, 0, 0.62, 0.3); crate(b, m, 1.75, -12.25, 0.62, 0.5, 0.9);
+  // buildings behind the quay
+  if (style === "boston") {
+    for (const [x, z, w, h, si] of [[-14, 15, 8, 6.2, 7], [-5, 16, 8, 6.8, 2], [4.5, 15, 9, 6.4, 6], [14, 16, 8, 7.0, 7], [23, 15, 9, 6.0, 2], [-23, 16, 9, 6.6, 6], [-32, 15, 8, 6.0, 7], [32, 16, 8, 6.4, 6],
+      [-9, 26, 9, 7.4, 7], [9, 27, 9, 7.0, 2], [-20, 28, 8, 6.4, 6], [20, 28, 8, 6.8, 7]] as const)
+      house(b, P[0] + x, P[2] + z, Math.PI, w, 7, h, si);
+    warehouse(b, P[0] + 30, P[2] + 9.5, 14, 8, 6); warehouse(b, P[0] - 30, P[2] + 9.5, 12, 7, 6);
+    // a white steeple over the roofs
+    const sm = at([P[0] - 2, D0, P[2] + 40]), white = lam("steeple", () => ({ color: "#f2ece0" }));
+    box(b, sm, -3, 0, -3, 3, 11, 3, white); box(b, sm, -2, 11, -2, 2, 15, 2, white);
+    b.add(new THREE.ConeGeometry(1.7, 7, 8).translate(0, 18.5, 0), lam("steepleRoof", () => ({ color: "#5a6078" })), sm);
+    for (let i = 0; i < 30; i++) prop(b, kit, ["tree_oak", "tree_fat", "tree_default"][i % 3], P[0] - 60 + r() * 120, D0, P[2] + 34 + r() * 30, 5 + r() * 3, r() * 6);
+  } else {
+    const pal = style === "tropic" ? [0, 1, 4, 0, 1, 4] : [1, 4, 5, 6, 1, 5];
+    for (const [x, z, w, h, k] of [[-14, 14, 8, 5.2, 0], [-5, 15, 8, 6.0, 1], [5, 14, 9, 5.4, 2], [14, 15, 8, 5.8, 3], [23, 14, 9, 5.0, 4], [-23, 15, 9, 5.6, 5], [-32, 14, 8, 5.0, 0], [32, 15, 8, 5.4, 1]] as const)
+      house(b, P[0] + x, P[2] + z, Math.PI, w, 7, h, pal[k]);
+    if (style === "calcutta") { domed(b, P[0] - 6, P[2] + 30, 12, 7, 0); domed(b, P[0] + 16, P[2] + 34, 9, 6, 0.3); domed(b, P[0] + 40, P[2] + 28, 10, 6.5, 0); }
+    for (const [x, z, h] of [[-9.5, 7.2, 6.4], [8.8, 7.8, 7.2], [-19, 8.4, 6.8], [19.5, 7.4, 6.0], [-27, 9.6, 7.4], [27, 9.4, 6.8], [0.2, 24, 8], [-14, 24, 7.5], [13, 25, 7]] as const) palm(b, P[0] + x, D0, P[2] + z, h, seed + x * 7);
+    // green hills behind
+    const hill = new THREE.SphereGeometry(1, 28, 14, 0, TAU, 0, Math.PI / 2);
+    ([[-60, 160, 120, 34, 70], [60, 190, 140, 44, 80], [150, 150, 90, 28, 60], [-150, 170, 110, 36, 70]] as const).forEach(([x, z, sx, sy, sz], i) =>
+      b.add(hill, lam(i % 2 ? "hillTropA" : "hillTropB", () => ({ color: i % 2 ? "#5aa84a" : "#6fb84e" })), new THREE.Matrix4().compose(V(P[0] + x, D0 - 2, P[2] + z), new THREE.Quaternion(), V(sx, sy, sz))));
+  }
+  // other ships riding at anchor in the harbour
+  for (const [x, z, yaw, k] of [[-22, -34, 0.6, 1.1], [26, -40, -0.5, 1.2], [-48, -70, 1.1, 1.2], [44, -82, 2.4, 1.1]] as const) {
+    const s = makeShip().g; s.position.set(P[0] + x, WY, P[2] + z); s.rotation.y = yaw; s.scale.setScalar(k); root.add(s);
+  }
+};
+const buildHarbour = (root: THREE.Object3D, kit: Kit) => {
+  const b = new Batch(), r = rng(1806);
+  ribbon(root, X0, X1, 10, () => -1100, () => 0.3, WY, waterMat(), 1, 40);
+  // the quay wall and its coping all along the shore
+  wallStrip(root, X0, X1, 4, () => 0, WY - 0.8, D0 + 0.02, quayWall());
+  ribbon(root, X0, X1, 4, () => 0, () => 0.55, D0 + 0.03, coping(), 2.4);
+  const patch = (x: number, z: number) => 0.84 + 0.32 * fbm(x * 0.075, z * 0.075) + 0.1 * (vnoise(x * 0.5, z * 0.5) - 0.5);
+  // Boston: a cobbled quay and grass behind; the tropics and Calcutta: sand
+  ribbon(root, X0, 200, 4, () => 0.55, () => 12, D0, cobbleM(), 2.4);
+  ribbon(root, X0, 200, 4, () => 12, () => 300, D0 - 0.01, grassM(), 7, 30, patch);
+  ribbon(root, 200, X1, 4, () => 0.55, () => 300, D0, sandM(), 6, 40, patch);
+  wharf(b, root, kit, BOS, "boston", 1806);
+  wharf(b, root, kit, TROP, "tropic", 1815);
+  wharf(b, root, kit, CAL, "calcutta", 1833);
+  for (let i = 0; i < 40; i++) { const x = 220 + r() * 860; if (Math.abs(x - TROP[0]) < 30 || Math.abs(x - CAL[0]) < 30) continue; reeds(b, x, WY, -0.3, 0.6, 77 + i, "#7aa84a"); }
+  b.build(root, true);
+};
+
+// ---------------- the frozen pond ----------------
+const buildPond = (root: THREE.Object3D, kit: Kit) => {
+  const b = new Batch(), r = rng(1805), m = at(POND);
+  const snowTint = (x: number, z: number) => 0.93 + 0.07 * fbm(x * 0.05, z * 0.05);
+  const gg = new THREE.PlaneGeometry(700, 700, 40, 40).rotateX(-Math.PI / 2), gp = gg.attributes.position, col: number[] = [];
+  for (let i = 0; i < gp.count; i++) { const x = gp.getX(i), z = gp.getZ(i), d = Math.hypot(x / 18, z / 12); gp.setY(i, d < 1.15 ? -0.02 : 0.25 * Math.min(1, d - 1.15) + 1.2 * fbm(x * 0.02, z * 0.02) * Math.min(1, (d - 1.15) / 3)); const k = snowTint(x, z); col.push(k, k, k); }
+  gg.setAttribute("color", new THREE.Float32BufferAttribute(col, 3)); gg.computeVertexNormals();
+  const uv = gg.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * 40, uv.getY(i) * 40);
+  const ground = new THREE.Mesh(gg, snowM()); ground.position.set(POND[0], D0, POND[2]); ground.receiveShadow = true; root.add(ground);
+  const ice = new THREE.Mesh(new THREE.CircleGeometry(1, 48).rotateX(-Math.PI / 2).scale(18, 1, 12), lam("pondIce", () => ({ map: pondIceTex(), color: "#ffffff" })));
+  const iu = ice.geometry.attributes.uv; for (let i = 0; i < iu.count; i++) iu.setXY(i, iu.getX(i), iu.getY(i));
+  ice.position.set(POND[0], D0 - 0.01, POND[2]); ice.receiveShadow = true; root.add(ice);
+  // the open channel where the blocks came out
+  box(b, m, -1.6, -0.06, 1.25, 0.9, -0.03, 3.0, lam("openWater", () => ({ color: "#2f6f8a" })));
+  // a sled on the bank, an icehouse barn, fence, conifers
+  box(b, m, -6.1, 0.12, 4.15, -3.6, 0.22, 5.1, wood()); for (const z of [4.2, 5.05]) b.add(new THREE.CylinderGeometry(0.04, 0.04, 2.8, 6).rotateZ(Math.PI / 2).translate(-4.85, 0.06, z), iron(), m);
+  house(b, POND[0] - 16, POND[2] + 18, Math.PI * 0.85, 10, 8, 4.6, 2);
+  for (let x = -26; x <= 20; x += 2.2) box(b, m, x - 0.06, 0, 14.2, x + 0.06, 1.0, 14.32, lam("fenceW", () => ({ color: "#7a5a40" })));
+  box(b, m, -26, 0.6, 14.22, 20, 0.7, 14.3, lam("fenceW", () => ({ color: "#7a5a40" })));
+  for (let i = 0; i < 80; i++) { const a = r() * TAU, d = 24 + r() * 60; prop(b, kit, "tree_cone", POND[0] + Math.cos(a) * d, D0, POND[2] - Math.abs(Math.sin(a)) * d * 0.9 - 6, 5 + r() * 4, r() * 6); }
+  for (let i = 0; i < 20; i++) prop(b, kit, "tree_cone", POND[0] + 26 + r() * 30, D0, POND[2] + r() * 30, 4.5 + r() * 3, r() * 6);
+  // snow caps on the conifers: white cones over the tops
+  const hill = new THREE.SphereGeometry(1, 28, 14, 0, TAU, 0, Math.PI / 2);
+  ([[-200, -260, 190, 50, 120], [160, -300, 230, 60, 130], [320, -60, 160, 40, 120]] as const).forEach(([x, z, sx, sy, sz], i) => b.add(hill, lam("snowHill" + i, () => ({ color: i % 2 ? "#e8eef6" : "#dfe8f2" })), new THREE.Matrix4().compose(V(POND[0] + x, D0 - 2, POND[2] + z), new THREE.Quaternion(), V(sx, sy, sz))));
+  b.build(root, true);
+};
 
 // ---------------- interiors ----------------
-const wallpaper = (key: string, col: string) => ctex(key, 512, 512, (g, r) => {
+export const wallpaper = (key: string, col: string) => ctex(key, 512, 512, (g, r) => {
   g.fillStyle = col; g.fillRect(0, 0, 512, 512);
-  for (let x = 0; x < 512; x += 64) { g.fillStyle = "rgba(255,245,220,0.16)"; g.fillRect(x, 0, 28, 512); }
-  for (let i = 0; i < 400; i++) { g.fillStyle = r() < 0.5 ? "rgba(255,255,255,0.05)" : "rgba(0,0,0,0.06)"; g.fillRect(r() * 512, r() * 512, 10, 3); }
+  for (let i = 0; i < 700; i++) { g.fillStyle = r() < 0.5 ? "rgba(255,255,255,0.05)" : "rgba(0,0,0,0.07)"; g.fillRect(r() * 512, r() * 512, 14, 4); }
 });
 const skyView = () => ctex("roomSky", 512, 512, (g) => {
   const gr = g.createLinearGradient(0, 0, 0, 512); gr.addColorStop(0, "#7fa8dc"); gr.addColorStop(0.7, "#d6e2ee"); gr.addColorStop(1, "#e8e0cc");
   g.fillStyle = gr; g.fillRect(0, 0, 512, 512);
   g.fillStyle = "rgba(255,255,255,0.85)"; for (const [x, y, s] of [[120, 140, 50], [170, 130, 40], [360, 210, 60], [410, 200, 44]]) { g.beginPath(); g.arc(x, y, s, 0, TAU); g.fill(); }
-  g.fillStyle = "#7aa84e"; g.fillRect(0, 410, 512, 102); g.fillStyle = "#5f8a3a"; for (let x = 0; x < 512; x += 70) { g.beginPath(); g.arc(x, 410, 34, 0, TAU); g.fill(); }
 });
-/** the room's shell: floor, walls with a wainscot, a window right of centre, lamps; paper colour per room */
-const shell = (root: THREE.Object3D, b: Batch, o: V3, key: string, paperCol: string, floorCol: string) => {
+/** a room shell: floor, three walls, ceiling, a small lit window at the back right; wall material per room */
+const room = (root: THREE.Object3D, b: Batch, o: V3, wall: THREE.Material, floor: THREE.Material, X = 3.6, Z0 = -3.4, Z1 = 5.2, H = 3.4, win = true) => {
   const m = at(o);
-  const paper = lam(key, () => ({ map: rep(wallpaper(key, paperCol), 3, 1.2) })), wains = lam("wains", () => ({ map: rep(planksHD(), 1, 0.3), color: "#5a3a2a" }));
-  const floor = lam("floor" + key, () => ({ map: rep(planksHD(), 1.6, 1.6), color: floorCol }));
-  const trim = lam("roomTrim", () => ({ color: "#f4ecd8" }));
-  const X = 4.0, Z0 = -3.4, Z1 = 5.2, H = 4.2;
   b.add(boxGeo(V(-X, -0.1, Z0), V(X, 0, Z1)), floor, m);
-  b.add(quad(V(-X, H, Z1), V(X, H, Z1), V(X, H, Z0), V(-X, H, Z0)), lam("ceil", () => ({ color: "#efe6d0" })), m);
-  const back = (x0: number, x1: number, y0: number, y1: number) => b.add(quad(V(x0, y0, Z0), V(x1, y0, Z0), V(x1, y1, Z0), V(x0, y1, Z0), (x1 - x0) / 2.4, (y1 - y0) / 3), y1 <= 1.0 ? wains : paper, m);
-  back(-X, X, 1.0, H + 2.6); back(-X, X, 0, 1.0);
-  for (const s of [-1, 1]) {
-    const x = s * X;
-    b.add(s < 0 ? quad(V(x, 1.0, Z1), V(x, 1.0, Z0), V(x, H + 2.6, Z0), V(x, H + 2.6, Z1), 2.4, 1.8) : quad(V(x, 1.0, Z0), V(x, 1.0, Z1), V(x, H + 2.6, Z1), V(x, H + 2.6, Z0), 2.4, 1.8), paper, m);
-    b.add(s < 0 ? quad(V(x, 0, Z1), V(x, 0, Z0), V(x, 1.0, Z0), V(x, 1.0, Z1)) : quad(V(x, 0, Z0), V(x, 0, Z1), V(x, 1.0, Z1), V(x, 1.0, Z0)), wains, m);
-    box(b, m, s < 0 ? -X : X - 0.08, 0.96, Z0, s < 0 ? -X + 0.08 : X, 1.04, Z1, trim);
+  b.add(quad(V(-X, H, Z1), V(X, H, Z1), V(X, H, Z0), V(-X, H, Z0)), lam("ceilD", () => ({ color: "#5a4636" })), m);
+  b.add(quad(V(-X, 0, Z0), V(X, 0, Z0), V(X, H + 2, Z0), V(-X, H + 2, Z0), (2 * X) / 2.4, (H + 2) / 2.4), wall, m);
+  b.add(quad(V(-X, 0, Z1), V(-X, 0, Z0), V(-X, H + 2, Z0), V(-X, H + 2, Z1), 3.6, 2.4), wall, m);
+  b.add(quad(V(X, 0, Z0), V(X, 0, Z1), V(X, H + 2, Z1), V(X, H + 2, Z0), 3.6, 2.4), wall, m);
+  b.add(boxGeo(V(-X, 0, Z0 - 0.3), V(X, H + 2, Z0 - 0.05)), lam("roomOuter", () => ({ color: "#3a2e28" })), m);
+  if (win) {
+    const w = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 0.9).translate(1.6, 2.3, Z0 + 0.02), new THREE.MeshLambertMaterial({ color: "#000000", emissive: new THREE.Color(1.1, 1.1, 1.1), emissiveMap: skyView() }));
+    w.position.set(...o); root.add(w);
+    glowPlane(root, [o[0] + 1.6, o[1] + 1.2, o[2] - 1.0], 2.2, 2.2, false, 0.35);
   }
-  box(b, m, -X, 0.96, Z0, X, 1.04, Z0 + 0.08, trim);
-  b.add(boxGeo(V(-X, 0, Z0 - 0.3), V(X, H + 2.6, Z0 - 0.05)), lam("roomOuter", () => ({ color: "#5a4a40" })), m);
-  // a lit window on the back wall, right of centre
-  const win = new THREE.Mesh(new THREE.PlaneGeometry(1.35, 1.7).translate(1.75, 2.35, Z0 + 0.02), new THREE.MeshLambertMaterial({ color: "#000000", emissive: new THREE.Color(1.1, 1.1, 1.1), emissiveMap: skyView() }));
-  win.position.set(...o); root.add(win);
-  for (const [x0, x1, y0, y1] of [[1.0, 1.08, 1.44, 3.26], [2.42, 2.5, 1.44, 3.26], [1.0, 2.5, 3.2, 3.3], [0.95, 2.55, 1.4, 1.5], [1.72, 1.78, 1.5, 3.2], [1.07, 2.43, 2.34, 2.39]] as const) box(b, m, x0, y0, Z0, x1, y1, Z0 + 0.1, trim);
-  // a hanging lamp and two wall lamps
-  b.add(new THREE.CylinderGeometry(0.015, 0.015, 0.8, 6).translate(-0.9, H - 0.05, -1.2), iron(), m);
-  b.add(new THREE.SphereGeometry(0.2, 16, 12).translate(-0.9, H - 0.55, -1.2), glow("roomLamp", "#ffd9a0", 2.2), m);
-  glowPlane(root, [o[0] - 0.9, o[1] + H - 0.55, o[2] - 1.1], 1.8, 1.8, false, 0.55);
-  for (const lx of [-3.8, 3.8]) b.add(new THREE.SphereGeometry(0.13, 14, 10).translate(lx, 2.35, -1.0), glow("roomLamp", "#ffd9a0", 2.2), m);
-  glowPlane(root, [o[0] - 0.9, o[1] + 0.012, o[2] - 1.0], 3.6, 3.2, true, 0.25);
-  for (const lx of [-3.9, 3.9]) glowPlane(root, [o[0] + lx, o[1] + 2.35, o[2] - 1.0], 1.7, 1.7, false, 0.5, lx < 0 ? Math.PI / 2 : -Math.PI / 2);
   return m;
 };
-const books = (b: Batch, m: THREE.Matrix4, x0: number, x1: number, y: number, z: number, seed: number) => {
-  const r = rng(seed), cols = ["#8c3b4a", "#2f5f6a", "#c9983a", "#3a5a3a", "#5a3a6a", "#a8542e"];
-  box(b, m, x0 - 0.05, y - 0.05, z - 0.14, x1 + 0.05, y, z + 0.14, woodD());
-  for (let x = x0; x < x1; ) { const w = 0.05 + r() * 0.06, h = 0.24 + r() * 0.14, i = Math.floor(r() * 6); box(b, m, x, y, z - 0.11, x + w - 0.006, y + h, z + 0.1, lam("book" + i, () => ({ color: cols[i] }))); x += w; }
+const lantern = (root: THREE.Object3D, b: Batch, m: THREE.Matrix4, o: V3, x: number, y: number, z: number) => {
+  b.add(new THREE.CylinderGeometry(0.012, 0.012, 0.6, 6).translate(x, y + 0.45, z), iron(), m);
+  b.add(new THREE.CylinderGeometry(0.14, 0.16, 0.3, 8).translate(x, y, z), glow("lantern", "#ffcf88", 2.4), m);
+  b.add(new THREE.ConeGeometry(0.18, 0.14, 8).translate(x, y + 0.22, z), iron(), m);
+  glowPlane(root, [o[0] + x, o[1] + y, o[2] + z + 0.1], 2.6, 2.6, false, 0.6);
+  glowPlane(root, [o[0] + x, o[1] + 0.012, o[2] + z], 4.2, 4.2, true, 0.3);
 };
-
-// ---------------- the river country ----------------
-const cobbleM = () => lam("roadCob", () => ({ map: rep(cobbleHD(), 1, 1), color: "#d8ccbc", side: THREE.DoubleSide }));
-const brickM = () => lam("millBrick", () => ({ map: stoneHD("millBrickHD", ["#b8624a", "#a85440", "#c46e52", "#9c4c3c"], "#c8b8a8") }));
-const slateM = () => lam("millSlate", () => ({ color: "#5a6078" }));
-/** a cotton mill: a long brick block with rows of tall windows, a pitched slate roof and a tapering chimney */
-const mill = (b: Batch, x: number, z: number, w: number, h: number, d: number, chim: boolean, front = 1) => {
-  if (inTheWay(x - w / 2 - 1, x + w / 2 + 1, D0, D0 + h + 3, z - d / 2 - 1, z + d / 2 + 1)) return;
-  b.add(boxGeo(V(x - w / 2, D0, z - d / 2), V(x + w / 2, D0 + h, z + d / 2), 3), brickM());
-  const glass = lam("millWin", () => ({ color: "#39455e" })), sill = lam("millSill", () => ({ color: "#e6dccb" }));
-  const zf = z + (front * d) / 2;
-  for (let wx = x - w / 2 + 1.1; wx < x + w / 2 - 0.9; wx += 1.7) for (let wy = D0 + 1.1; wy < D0 + h - 1; wy += 1.9) {
-    b.add(boxGeo(V(wx - 0.38, wy, zf - 0.05), V(wx + 0.38, wy + 1.1, zf + 0.05)), glass);
-    b.add(boxGeo(V(wx - 0.46, wy - 0.12, zf - 0.09), V(wx + 0.46, wy, zf + 0.09)), sill);
-  }
-  b.add(new THREE.CylinderGeometry(d * 0.62, d * 0.62, w + 0.4, 3, 1).rotateZ(Math.PI / 2).rotateX(-Math.PI / 2).scale(1, 0.55, 1).translate(x, D0 + h + d * 0.16, z), slateM());
-  if (chim) {
-    b.add(new THREE.CylinderGeometry(0.75, 1.15, h + 11, 12).translate(x + w / 2 + 1.6, D0 + (h + 11) / 2, z), brickM());
-    b.add(new THREE.CylinderGeometry(0.95, 0.95, 0.6, 12).translate(x + w / 2 + 1.6, D0 + h + 10.8, z), sill);
-  }
-};
-const X0 = -300, X1 = 300;
-const buildRiver = (root: THREE.Object3D, kit: Kit) => {
-  const b = new Batch(), r = rng(1831), pick = <T,>(a: T[]) => a[Math.floor(r() * a.length) % a.length];
-  const flat = (v: number) => () => v;
-  ribbon(root, X0, X1, 4, flat(-HW), flat(HW), WY, waterMat(), 1, 8);
-  // stone embankments with a coping
-  for (const s of [-1, 1]) {
-    wallStrip(root, X0, X1, 4, flat(s * HW), WY - 0.7, D0 + 0.04, canalWall());
-    ribbon(root, X0, X1, 4, flat(s < 0 ? -HW - 0.55 : HW), flat(s < 0 ? -HW : HW + 0.55), D0 + 0.05, coping(), 2.4);
-  }
-  // meadows and the dirt riverside path
-  const patch = (x: number, z: number) => 0.82 + 0.38 * fbm(x * 0.075, z * 0.075) + 0.12 * (vnoise(x * 0.5, z * 0.5) - 0.5);
-  ribbon(root, X0, X1, 3, flat(-330), flat(-HW - 0.55), D0, grassM(), 7, 60, patch);
-  ribbon(root, X0, X1, 3, flat(HW + 0.55), flat(330), D0, grassM(), 7, 60, patch);
-  const dirt = lam("towpath", () => ({ map: dirtTex(), side: THREE.DoubleSide }));
-  for (const [a, c] of [[-120, -2.7], [2.7, 120]] as const) for (const s of [-1, 1])
-    ribbon(root, a, c, 4, flat(s < 0 ? -HW - 3.1 : HW + 0.55), flat(s < 0 ? -HW - 0.55 : HW + 3.1), D0 + 0.012, dirt, 4);
-  // the cobbled road that crosses the bridge, running away from both banks
-  for (const s of [-1, 1]) {
-    const g = new THREE.PlaneGeometry(5.4, 130, 1, 1).rotateX(-Math.PI / 2), uv = g.attributes.uv;
-    for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * 2, uv.getY(i) * 48);
-    const m = new THREE.Mesh(g, cobbleM()); m.position.set(0, D0 + 0.025, s * (L + 65 - 0.3)); m.receiveShadow = true; root.add(m);
-  }
-  // flowers, tufts and reeds along the banks
-  const fl = ["#f4f1ea", "#f2c230", "#e889a8"], tufts = new Batch();
-  for (let i = 0; i < 700; i++) {
-    const x = -70 + r() * 140, north = r() < 0.45, z = (north ? -1 : 1) * (HW + 3.3 + r() * 9);
-    if (Math.abs(x) < 3.2) continue;
-    if (i % 2 === 0) { const k = (i / 2) % 3; b.add(new THREE.SphereGeometry(0.055, 6, 5).translate(x, D0 + 0.12, z), lam("flower" + k, () => ({ color: fl[k] }))); }
-    else for (const d of [-0.09, 0, 0.1]) tufts.add(new THREE.ConeGeometry(0.035, 0.16 + r() * 0.14, 4).rotateZ(-d * 2.4).translate(x + d, D0 + 0.08, z + d * 0.4), lam("tuft" + ((i >> 1) % 2), () => ({ color: (i >> 1) % 2 ? "#8aa845" : "#a8bc55" })));
-  }
-  for (let i = 0; i < 90; i++) {
-    const x = -90 + r() * 180, z = (i % 2 ? -1 : 1) * (HW - 0.3);
-    if (Math.abs(x) < 8 || Math.abs(x - SB) < 5) continue;
-    if (inTheWay(x - 0.5, x + 0.5, WY, WY + 1.1, z - 0.3, z + 0.3, true)) continue;
-    reeds(b, x, WY, z, 0.65 + r() * 0.4, 31 + i);
-  }
-  // stones breaking the surface: the river is shallow
-  const rockM = lam("riverStone", () => ({ color: "#8f8a80" }));
-  for (let i = 0; i < 46; i++) {
-    const x = -22 + r() * 48, z = -HW + 1 + r() * (2 * HW - 2);
-    if (x > -3.5 && x < 8 && z > -3) continue;
-    b.add(new THREE.SphereGeometry(0.18 + r() * 0.3, 9, 6).scale(1.3, 0.45, 1).rotateY(r() * 3).translate(x, WY, z), rockM);
-  }
-  for (const [x, z, s] of [[7.9, 8.9, 0.32], [2.0, 10.1, 0.26], [8.6, 3.0, 0.3], [-3.4, 4.6, 0.34]] as const) b.add(new THREE.SphereGeometry(s, 9, 6).scale(1.3, 0.5, 1).translate(x, WY, z), rockM);
-  // the two bridge abutments, the ground anchors and the fixed iron posts
-  const st = lam("bridgeStone", () => ({ map: stoneHD("bridgeStoneHD", ["#d8cdb8", "#cdbfa8", "#e0d4bf", "#c7b9a2"]) }));
-  const post = lam("chainPost", () => ({ color: "#4f6f74" })), cap = lam("brass", () => ({ color: "#d9a441" }));
-  for (const sz of [-1, 1]) {
-    b.add(boxGeo(V(-3.2, WY - 0.7, sz < 0 ? -L - 0.7 : L - 0.15), V(3.2, D0 - 0.02, sz < 0 ? -L + 0.15 : L + 0.7), 1.5), st);
-    for (const sx of [-1, 1]) {
-      b.add(boxGeo(V(sx * 2.75 - 0.42, D0, sz * (L + 0.3) - 0.42), V(sx * 2.75 + 0.42, D0 + 0.5, sz * (L + 0.3) + 0.42), 1), st);
-      b.add(boxGeo(V(sx * 2.45 - 0.65, D0, sz * ANCH - 0.65), V(sx * 2.45 + 0.65, D0 + 0.42, sz * ANCH + 0.65), 1), st);
-      if (sx > 0 && sz > 0) continue; // the post that topples and its bolt are posed in hero.ts
-      b.add(new THREE.CylinderGeometry(0.17, 0.26, TOPY - D0, 12).translate(sx * 2.75, D0 + (TOPY - D0) / 2, sz * (L + 0.3)), post);
-      b.add(new THREE.SphereGeometry(0.28, 14, 10).translate(sx * 2.75, TOPY + 0.12, sz * (L + 0.3)), cap);
-      b.add(new THREE.CylinderGeometry(0.11, 0.11, 0.34, 10).translate(sx * 2.45, D0 + 0.56, sz * ANCH), iron());
-    }
-  }
-  // the old stone bridge downstream
-  for (const z of [-7.4, 0, 7.4]) b.add(boxGeo(V(SB - 2.5, WY - 0.7, z - 0.75), V(SB + 2.5, D0 - 0.3, z + 0.75), 1.5), st);
-  b.add(boxGeo(V(SB - 2.8, D0 - 0.42, -HW - 0.5), V(SB + 2.8, D0 + 0.04, HW + 0.5), 1.5), st);
-  for (const z of [-10.4, -3.7, 3.7, 10.4]) for (const sx of [-1, 1]) b.add(new THREE.TorusGeometry(2.9, 0.28, 4, 20, Math.PI).rotateY(Math.PI / 2).scale(1, 0.42, 1).translate(SB + sx * 2.72, WY - 0.15, z), st);
-  for (const sx of [-1, 1]) {
-    b.add(boxGeo(V(SB + sx * 2.65 - 0.17, D0, -HW - 0.5), V(SB + sx * 2.65 + 0.17, D0 + 0.55, HW + 0.5), 1.2), st);
-    b.add(boxGeo(V(SB + sx * 2.65 - 0.23, D0 + 0.55, -HW - 0.55), V(SB + sx * 2.65 + 0.23, D0 + 0.66, HW + 0.55)), coping());
-  }
-  for (const s of [-1, 1]) { const g = new THREE.PlaneGeometry(5.0, 30).rotateX(-Math.PI / 2), uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * 2, uv.getY(i) * 11); const m = new THREE.Mesh(g, cobbleM()); m.position.set(SB, D0 + 0.055, s * 15); m.receiveShadow = true; root.add(m); }
-  // Manchester: brick terraces along both banks, mills and chimneys behind
-  for (const [x, z, yaw, w, h, si] of [[-14, -25, 0, 8, 5.2, 0], [-24, -27, 0.1, 9, 5.8, 3], [11, -24, -0.05, 8, 5.4, 6], [21, -27, -0.15, 9, 6, 1], [33, -25, 0, 8, 5, 4], [-38, -24, 0, 9, 5.6, 7], [48, -28, -0.2, 9, 5.6, 0], [-66, -26, 0.1, 9, 5.8, 1],
-    [-9, -37, 0, 8, 6.2, 4], [9, -39, 0, 9, 6.6, 7],
-    [-13, 25, Math.PI, 8, 5.2, 3], [-25, 28, Math.PI + 0.1, 9, 5.6, 6], [16, 33, Math.PI - 0.15, 9, 5.8, 0], [29, 27, Math.PI, 8, 5.2, 1], [-40, 26, Math.PI, 9, 5.4, 4], [44, 30, Math.PI + 0.2, 9, 5.6, 7], [-12, 40, Math.PI, 9, 6, 1], [11, 47, Math.PI, 8, 6, 3], [-66, 27, Math.PI, 8, 5.2, 0],
-    [-12, 55, Math.PI / 2, 9, 6, 6], [12, 62, -Math.PI / 2, 9, 5.8, 4], [-11, -52, Math.PI / 2, 9, 6, 3], [11, -56, -Math.PI / 2, 9, 5.6, 1]] as const)
-    house(b, x, z, yaw, w, 7, h, si);
-  for (const [x, z, w, h, c] of [[-34, -48, 22, 11, true], [20, -50, 18, 13, true], [48, -46, 16, 9, true], [-72, -52, 20, 10, true], [-8, -76, 24, 12, true], [76, -60, 18, 11, true], [-120, -44, 22, 11, false], [118, -50, 22, 10, true]] as const)
-    mill(b, x, z, w, h, 9, c, 1);
-  for (const [x, z, w, h] of [[40, 56, 18, 10], [-50, 52, 20, 11], [-96, 46, 18, 9], [80, 48, 16, 9]] as const) mill(b, x, z, w, h, 9, true, -1);
-  mill(b, 2, -108, 34, 12, 10, true, 1);
-  // trees
-  for (let i = 0; i < 150; i++) {
-    const x = -150 + r() * 300, north = r() < 0.5, z = (north ? -1 : 1) * (HW + 4.5 + r() * 56);
-    if (Math.abs(x) < 6.5 || Math.abs(x - SB) < 6) continue;
-    prop(b, kit, pick(["tree_oak", "tree_fat", "tree_default", "tree_cone"]), x, D0, z, 3.6 + r() * 3.4, r() * 6);
-  }
-  for (const [x, z, h] of [[-8.5, -15.5, 4.6], [9.2, -16.5, 5.4], [-9.5, 17, 4.2], [-16, 15.5, 5.2], [17, -15, 4.4], [-30, -15.5, 5], [-58, 15, 5], [-44, 16, 4.4], [-60, -16, 5.6], [-43, -15, 4.6]] as const)
-    prop(b, kit, pick(["tree_oak", "tree_fat", "tree_default"]), x, D0, z, h, r() * 6);
-  // lanterns at the bridge ends
-  for (const [x, z] of [[-4.4, 18.9], [4.9, 21.5], [-4.2, -18.8], [4.2, -19.5]] as const) prop(b, kit, "lantern", x, D0, z, 2.6);
-  // far hills and a distant huddle of roofs
-  const hill = new THREE.SphereGeometry(1, 28, 14, 0, TAU, 0, Math.PI / 2);
-  const hm = [lam("hillA", () => ({ color: "#78b257" })), lam("hillB", () => ({ color: "#6aa24e" })), lam("hillC", () => ({ color: "#8bbf63" }))];
-  ([[-430, 270, 220, 50, 140], [150, 420, 270, 56, 150], [470, 140, 180, 42, 140], [-480, -190, 200, 40, 160], [-130, -430, 260, 52, 150],
-    [330, -370, 230, 58, 140], [560, -90, 180, 40, 130], [-580, 60, 210, 44, 150]] as const).forEach(([x, z, sx, sy, sz], i) =>
-    b.add(hill, hm[i % 3], new THREE.Matrix4().compose(V(x, D0 - 2, z), new THREE.Quaternion(), V(sx, sy, sz))));
-  const roofC = lam("farTown", () => ({ color: "#b8806a" }));
-  for (let i = 0; i < 60; i++) { const x = -190 + r() * 380, z = -95 - r() * 70, h = 4 + r() * 7; b.add(boxGeo(V(x, D0, z), V(x + 6, D0 + h, z + 6)), i % 3 ? roofC : brickM()); b.add(new THREE.ConeGeometry(4.6, 2.8, 4).rotateY(Math.PI / 4).translate(x + 3, D0 + h + 1.4, z + 3), slateM()); }
-  b.build(root, true);
-  const tg = new THREE.Group(); tufts.build(tg, false); tg.traverse((o) => o.layers.set(NOINK)); root.add(tg);
-};
-
-// ---------------- the garden with the swing ----------------
-const buildSwing = (root: THREE.Object3D, kit: Kit) => {
-  const b = new Batch(), r = rng(15), m = at(SWING);
-  const gg = new THREE.PlaneGeometry(700, 700).rotateX(-Math.PI / 2), uv = gg.attributes.uv;
-  for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * 100, uv.getY(i) * 100);
-  const ground = new THREE.Mesh(gg, lam("meadowFar", () => ({ map: grassHD(), color: "#b8d08a" }))); ground.position.set(SWING[0], SWING[1] - 0.01, SWING[2]); ground.receiveShadow = true; root.add(ground);
-  for (const sx of [-1, 1]) for (const sz of [-1, 1]) b.add(new THREE.CylinderGeometry(0.09, 0.13, 5.1, 10).translate(0, 2.55, 0).rotateX(-sz * 0.19).translate(sx * 2.3, 0, sz * 0.96), wood(), m);
-  b.add(new THREE.CylinderGeometry(0.13, 0.13, 5.0, 12).rotateZ(Math.PI / 2).translate(0, 4.93 - 0.01, 0), woodD(), m);
-  const patchM = lam("swingDirt", () => ({ color: "#c2a276" }));
-  b.add(new THREE.CylinderGeometry(1.7, 1.7, 0.02, 24).scale(1.4, 1, 0.8).translate(0, 0.012, 0), patchM, m);
-  for (let x = -14; x <= 14; x += 1.15) { b.add(boxGeo(V(x - 0.07, 0, -6.1), V(x + 0.07, 1.0, -5.98)), lam("picket", () => ({ color: "#f1ead8" })), m); }
-  b.add(boxGeo(V(-14, 0.62, -6.07), V(14, 0.72, -6.01)), lam("picket", () => ({ color: "#f1ead8" })), m);
-  const fl = ["#f4f1ea", "#f2c230", "#e889a8", "#d6323a"];
-  for (let i = 0; i < 240; i++) { const x = -13 + r() * 26, z = -5.6 + r() * 1.3 + (i % 3 === 0 ? 9.5 : 0), k = i % 4; if (Math.abs(x) < 2.4 && z > -2) continue; b.add(new THREE.SphereGeometry(0.07, 6, 5).translate(x, 0.13, z), lam("flower" + (k % 3), () => ({ color: fl[k % 3] })), m); }
-  for (const [x, z, h] of [[-5.6, -3.5, 5.6], [6.2, -4.2, 6.4], [-9, -10, 6], [10, -11, 5.4], [-3, -26, 6], [7.5, -24, 5]] as const) prop(b, kit, pick4(r), SWING[0] + x, SWING[1], SWING[2] + z, h, r() * 6);
-  for (let i = 0; i < 70; i++) prop(b, kit, pick4(r), SWING[0] - 70 + r() * 140, SWING[1], SWING[2] - 28 - r() * 90, 4 + r() * 5, r() * 6);
-  for (const [x, z, yaw, h, si] of [[-13, -16, 0.2, 5.4, 3], [3, -19, 0, 5.8, 0], [16, -15, -0.3, 5.2, 6], [-26, -22, 0.1, 5.6, 1]] as const) house(b, SWING[0] + x, SWING[2] + z, yaw, 8, 7, h, si, SWING[1]);
-  const hill = new THREE.SphereGeometry(1, 28, 14, 0, TAU, 0, Math.PI / 2);
-  ([[-250, -330, 190, 46, 130], [110, -430, 250, 62, 150], [340, -190, 180, 42, 130]] as const).forEach(([x, z, sx, sy, sz], i) => b.add(hill, lam("hillA", () => ({ color: "#78b257" })), new THREE.Matrix4().compose(V(SWING[0] + x, SWING[1] - 2 - i * 0.1, SWING[2] + z), new THREE.Quaternion(), V(sx, sy, sz))));
-  b.build(root, true);
-};
-const pick4 = (r: () => number) => ["tree_oak", "tree_fat", "tree_default", "tree_cone"][Math.floor(r() * 4) % 4];
-
-// ---------------- the study of the man who paid for the bridge ----------------
-const bridgeArt = () => ctex("bridgeArt", 640, 440, (g) => {
-  const p = new Pen(g);
-  g.fillStyle = "#b8d4ea"; g.fillRect(0, 0, 640, 440); g.fillStyle = "#7aa84e"; g.fillRect(0, 250, 640, 80); g.fillStyle = "#3a86a0"; g.fillRect(0, 320, 640, 120);
-  for (const x of [110, 530]) p.poly([[x - 16, 90], [x + 16, 90], [x + 22, 330], [x - 22, 330]], "#4f6f74", 7);
-  const chain: [number, number][] = []; for (let i = 0; i <= 30; i++) { const u = i / 30, x = 110 + 420 * u; chain.push([x, 255 - 160 * (2 * u - 1) ** 2]); }
-  p.line([[10, 300], [110, 95]], "#241726", 9, false); p.line([[630, 300], [530, 95]], "#241726", 9, false); p.line(chain, "#241726", 9, false);
-  for (let i = 3; i < 30; i += 3) p.line([chain[i], [chain[i][0], 278]], "#241726", 5, false);
-  p.poly([[60, 276], [580, 276], [580, 300], [60, 300]], "#b5805a", 7);
-});
-const portraitArt = () => ctex("sonArt", 256, 320, (g) => {
-  g.fillStyle = "#8a3f4a"; g.fillRect(0, 0, 256, 320);
-  g.save(); g.scale(0.68, 0.68); g.translate(-112, -18); bodyFront(new Pen(g), OFFICER, { mode: "stand", expr: "grin", seed: 2 }); g.restore();
-});
-const buildStudy = (root: THREE.Object3D) => {
-  const b = new Batch(), m = shell(root, b, STUDY, "studyPaper", "#7a8a72", "#8a5a3a");
-  const gold = lam("brass", () => ({ color: "#d9a441" }));
-  const frame = (x: number, y: number, w: number, h: number, tex: THREE.Texture, key: string) => {
-    box(b, m, x - w / 2 - 0.09, y - h / 2 - 0.09, -3.39, x + w / 2 + 0.09, y + h / 2 + 0.09, -3.31, gold);
-    const q2 = new THREE.Mesh(new THREE.PlaneGeometry(w, h), lam(key, () => ({ map: tex })));
-    q2.position.set(STUDY[0] + x, STUDY[1] + y, STUDY[2] - 3.29); root.add(q2);
-  };
-  frame(-1.95, 2.35, 1.45, 1.0, bridgeArt(), "bridgeArtM");
-  frame(0.2, 2.75, 0.82, 1.02, portraitArt(), "sonArtM");
-  books(b, m, 2.7, 3.8, 1.5, -3.22, 11); books(b, m, 2.7, 3.8, 2.1, -3.22, 13); books(b, m, -3.8, -2.9, 1.5, -3.22, 15);
-  box(b, m, -2.4, 0.82, -1.0, -1.1, 0.9, -0.2, woodD());
-  for (const x of [-2.32, -1.18]) box(b, m, x - 0.05, 0, -0.9, x + 0.05, 0.82, -0.3, woodD());
-  for (const [x, z] of [[-2.2, -0.7], [-1.75, -0.55]] as const) box(b, m, x, 0.9, z, x + 0.34, 0.915, z + 0.24, lam("plans", () => ({ color: "#f2e8cc" })));
-  b.add(new THREE.CylinderGeometry(0.03, 0.08, 0.25, 10).translate(-1.35, 1.03, -0.75), gold, m);
-  b.add(new THREE.SphereGeometry(0.045, 10, 8).translate(-1.35, 1.2, -0.75), glow("candle", "#ffc878", 3), m);
-  barrel(b, m, 2.9, -2.2, 0, 0.8);
+/** the ship's hold: plank walls with curved ribs, a hanging lantern, a hatch of daylight above */
+const buildHold = (root: THREE.Object3D) => {
+  const b = new Batch();
+  const wall = lam("holdWall", () => ({ map: rep(planksHD(), 0.8, 0.8), color: "#a87a52" })), floor = lam("holdFloor", () => ({ map: rep(planksHD(), 1.2, 1.2), color: "#9a6e4a" }));
+  const m = room(root, b, HOLD, wall, floor, 3.6, -3.4, 5.2, 3.2, false);
+  for (let z = -3.0; z < 5; z += 1.3) for (const s of [-1, 1]) box(b, m, s * 3.6 - 0.09, 0, z - 0.09, s * 3.6 + 0.09, 3.2, z + 0.09, woodD());
+  for (let z = -3.0; z < 5; z += 1.3) box(b, m, -3.6, 3.0, z - 0.1, 3.6, 3.2, z + 0.1, woodD());
+  lantern(root, b, m, HOLD, 1.4, 2.4, -0.6);
+  // a square of daylight falling through the hatch
+  const sq = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 1.4).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: "#fff1cc", transparent: true, opacity: 0.35, blending: THREE.AdditiveBlending, depthWrite: false }));
+  sq.position.set(HOLD[0] + 1.9, HOLD[1] + 0.02, HOLD[2] + 0.8); sq.layers.set(NOINK); root.add(sq);
+  // sawdust sacks and a shovel
+  for (const [x, z] of [[2.6, -2.6], [3.0, -1.9], [2.4, -1.6]] as const) b.add(new THREE.SphereGeometry(0.38, 12, 9).scale(1, 1.25, 0.9).translate(x, 0.42, z), lam("sack", () => ({ color: "#c9b48a" })), m);
+  b.add(new THREE.CylinderGeometry(0.03, 0.03, 1.3, 6).rotateZ(0.4).translate(1.6, 0.6, -2.8), wood(), m);
   b.build(root, false);
-  glowPlane(root, [STUDY[0] - 1.35, STUDY[1] + 0.918, STUDY[2] - 0.7], 1.0, 0.8, true, 0.55);
+};
+/** the debtors' prison: whitewashed stone, a barred window, a plank bench, a candle */
+const buildPrison = (root: THREE.Object3D) => {
+  const b = new Batch();
+  const wall = lam("cellWall", () => ({ map: stoneHD("cellHD", ["#cfc8bc", "#c4bcae", "#d8d2c6", "#bab2a4"], "#8a8478") })), floor = lam("cellFloor", () => ({ map: rep(planksHD(), 1, 1), color: "#7a6a5a" }));
+  const m = room(root, b, PRISON, wall, floor, 3.2, -3.0, 5.0, 3.4, true);
+  for (let k = 0; k < 5; k++) box(b, m, 1.6 - 0.36 + k * 0.18 - 0.02, 1.8, -2.98, 1.6 - 0.36 + k * 0.18 + 0.02, 2.8, -2.92, iron());
+  box(b, m, -2.4, 0.45, -2.6, 0.4, 0.55, -1.9, wood()); for (const x of [-2.2, 0.2]) box(b, m, x - 0.05, 0, -2.5, x + 0.05, 0.45, -2.0, woodD());
+  b.add(new THREE.CylinderGeometry(0.03, 0.035, 0.18, 8).translate(0.1, 0.64, -2.3), lam("candleW", () => ({ color: "#f4ecd8" })), m);
+  b.add(new THREE.SphereGeometry(0.04, 8, 6).translate(0.1, 0.77, -2.3), glow("candle", "#ffc878", 3), m);
+  glowPlane(root, [PRISON[0] + 0.1, PRISON[1] + 0.9, PRISON[2] - 2.2], 1.6, 1.6, false, 0.45);
+  // a cell door of bars at the side
+  for (let k = 0; k < 7; k++) box(b, m, -3.18, 0, 0.6 + k * 0.22, -3.12, 2.4, 0.64 + k * 0.22, iron());
+  b.build(root, false);
 };
 
 // ---------------- foreground framing props (story.ts FOREGROUND) ----------------
 export const fgProp = (name: string, s: number): THREE.Object3D | null => {
   const b = new Batch(), I = new THREE.Matrix4(), g = new THREE.Group();
   if (name === "barrels") { barrel(b, I, 0, 0); barrel(b, I, 0.66, 0.18, 0, 0.92); crate(b, I, -0.3, 0.7, 0, 0.62, 0.3); }
-  else if (name === "post") { b.add(new THREE.CylinderGeometry(0.09, 0.12, 1.1, 8).translate(0, 0.55, 0), woodD(), I); b.add(new THREE.TorusGeometry(0.11, 0.025, 6, 12).rotateX(Math.PI / 2).translate(0, 0.8, 0), lam("coil", () => ({ color: "#c9a46a" })), I); }
   else if (name === "crates") { crate(b, I, 0, 0, 0, 0.7, 0.2); crate(b, I, 0.3, 0.05, 0.7, 0.5, 0.9); }
-  else if (name === "reeds") { reeds(b, 0, 0, 0, 1.05, 3); reeds(b, 0.55, 0, 0.1, 0.8, 5); }
+  else if (name === "palmpot") { b.add(new THREE.CylinderGeometry(0.32, 0.24, 0.5, 14).translate(0, 0.25, 0), lam("pot", () => ({ color: "#c0603a" })), I); palm(b, 0, 0.45, 0, 1.6, 9); }
+  else if (name === "snowpost") { b.add(new THREE.CylinderGeometry(0.09, 0.12, 1.1, 8).translate(0, 0.55, 0), woodD(), I); b.add(new THREE.SphereGeometry(0.14, 10, 6, 0, TAU, 0, Math.PI / 2).scale(1, 0.6, 1).translate(0, 1.1, 0), lam("snowCap", () => ({ color: "#f6f9fc" })), I); }
   else return null;
   b.build(g, false);
   g.scale.setScalar(s);
@@ -384,13 +392,14 @@ export const fgProp = (name: string, s: number): THREE.Object3D | null => {
 // ---------------- the static world ----------------
 export const buildSets = (root: THREE.Object3D, kit: Kit, rays: Ray[]) => {
   setSight(rays);
-  buildRiver(root, kit);
+  buildHarbour(root, kit);
+  buildPond(root, kit);
   setSight([]);
-  buildSwing(root, kit);
-  buildStudy(root);
+  buildHold(root);
+  buildPrison(root);
 };
-/** chimney smoke columns: [top, puffs] (above the mill chimneys) */
-export const SMOKE: [V3, number][] = [[[-21.4, D0 + 22.4, -48], 4], [[30.6, D0 + 24.4, -50], 4], [[57.6, D0 + 20.4, -46], 3], [[60.6, D0 + 21.4, 56], 3]];
+/** chimney smoke columns: none in this short */
+export const SMOKE: [V3, number][] = [];
 
 // ---------------- posed props ----------------
 export class ShortProps {
@@ -399,3 +408,4 @@ export class ShortProps {
   constructor() { this.group.add(this.hero.group); }
   update(id: number, p: PropPose) { this.hero.update(id, p); }
 }
+void grassM; void reeds;
