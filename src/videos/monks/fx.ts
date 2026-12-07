@@ -70,8 +70,8 @@ export const fxFrizz = (p: Pen, col: string, t: number) => {
   }
   p.poly(pts, col, 9);
   for (let i = 0; i < 3; i++) {
-    const u = (t + i / 3) % 1, x = 150 + 50 * i + 20 * Math.sin(u * 6 + i), y = 90 - 80 * u;
-    p.ell(x, y, 22 + 18 * u, 18 + 14 * u, `rgba(110,110,120,${0.75 * (1 - u)})`, 0);
+    const u = (t + i / 3) % 1, x = 150 + 50 * i + 20 * Math.sin(u * 6 + i), y = 120 - 110 * u;
+    p.ell(x, y, 10 + 22 * u, 8 + 16 * u, `rgba(200,198,205,${0.45 * (1 - u) * u * 4})`, 0);
   }
 };
 /** a Leyden jar held in the hand (300 x 420): glass, water, cork, rod and ball; glow 0..1 lights the ball */

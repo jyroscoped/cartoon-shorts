@@ -54,11 +54,11 @@ const SUN_WORLD: Record<number, [number, number, number]> = {
 /** this short's light: a warm (not orange) afternoon with deeper cool shade, and a honey (not orange) golden hour */
 const OVR: Partial<Record<LightName, Partial<LightPreset>>> = {
   day: { lit: [1.62, 1.48, 1.24], shade: [0.27, 0.27, 0.37], charTint: [1.0, 0.95, 0.9], sunCol: "#fff0d8", fog: "#cdd6de" },
-  golden: { lit: [1.55, 1.06, 0.6], shade: [0.38, 0.28, 0.27], charTint: [1.0, 0.88, 0.74], sunCol: "#ffd7a8", fog: "#f0d6b4", sunDisc: "#ffe0b0" },
+  golden: { lit: [1.6, 1.1, 0.58], shade: [0.4, 0.3, 0.22], charTint: [1.0, 0.9, 0.74], sunCol: "#ffcf96", fog: "#f2cf9e", sunDisc: "#ffdca0" },
 };
 const SKY: Partial<Record<LightName, { c: string[]; e: number[] }>> = {
   day: { c: ["#d6dde4", "#bccfe4", "#94b6de", "#6c9ad6", "#5086cc"], e: [0, 3, 9, 18, 40] },
-  golden: { c: ["#f8dcae", "#efcaa4", "#d6b8b0", "#9eaccc", "#7290c4"], e: [0, 4, 10, 20, 40] },
+  golden: { c: ["#fbd497", "#f6c88e", "#ecbf8e", "#d3b89c", "#a3aebc"], e: [0, 4, 10, 20, 40] },
 };
 const smokeTex = () => ctex("smoke", 256, 256, (g) => {
   const p = new Pen(g);
@@ -214,6 +214,7 @@ export class World {
 
   update(id: number, f: number, cam: THREE.PerspectiveCamera, scene: THREE.Scene) {
     const t = f / FPS, s = SHOTS[id - 1], L: LightPreset = { ...LIGHTS[s.light], ...OVR[s.light] };
+    if (s.pool) { L.shade = [0.44, 0.34, 0.27]; L.lit = [1.66, 1.46, 1.16]; } // the lab by day: warm window light, warm (not navy) shade
     // ---- camera ----
     const c = camAt(id, f);
     cam.position.set(...c.pos); cam.up.set(0, 1, 0); cam.lookAt(...c.look); cam.rotateZ(c.roll);

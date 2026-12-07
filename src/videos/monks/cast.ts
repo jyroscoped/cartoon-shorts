@@ -307,9 +307,9 @@ const zap = (out: Stage, f: number, f0: number, at: V3, size = 0.9, seed = 1) =>
   fxAt(out, `zap${uu}|${seed}`, 500, 500, (p) => fxZap(p, uu, seed), at, size);
 };
 /** frizzled hair and smoke over someone's head (after a shock) */
-const frizz = (out: Stage, cam: CamInfo, at: V3, col: string, t: number, k = 1) => {
+const frizz = (out: Stage, cam: CamInfo, at: V3, col: string, t: number, k = 1, up = 1.8) => {
   const ph = q((t * 0.8) % 1, 16);
-  fxAt(out, `frizz${col}|${ph}`, 400, 300, (p) => fxFrizz(p, col, ph), off(cam, at, 0, 1.8 * k, 0.1), 0.72 * k, 0.54 * k);
+  fxAt(out, `frizz${col}|${ph}`, 400, 300, (p) => fxFrizz(p, col, ph), off(cam, at, 0, up * k, 0.1), 0.72 * k, 0.54 * k);
 };
 /** a jar in someone's hand (screen right of them), glow 0..1 */
 const heldJar = (out: Stage, cam: CamInfo, at: V3, glow = 0, side = 1, up = 1.0) => {
@@ -342,7 +342,7 @@ const guards = (out: Stage, cam: CamInfo, t: number, f: number, ex: (k: number, 
     const at: V3 = [x, gyAt(x, z) + leap * (0.8 + 0.4 * hh(k, 4)), z];
     if (slide > 0.05) { walker(out, cam, w, at, 1, 0, 1.4, t, ex(k, d)); continue; }
     add(out, cam, w, at, { mode: "stand", expr: ex(k, d), blink: d < 12 ? lidAt(t, w.i + k) : 0, look: 0, wave: leap > 0.05 ? 0.95 : 0.3 }, { noBlob: d > 30 });
-    if (frz && d < 9) frizz(out, cam, at, "#5a3b2a", t + k * 0.3, 0.9);
+    if (frz && d < 9) frizz(out, cam, at, "#5a3b2a", t + k * 0.3, 0.8, 2.45);
   }
 };
 /** the ring of monks round the meadow */
@@ -444,7 +444,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
         heldJar(out, cam, NOL_SQ, hit ? 0 : 1, 1, 1.1);
         guards(out, cam, t, f, (k) => (k === 0 && hit ? "shock" : "stern"), 0);
         zap(out, f, W.spark - 2, toCam(cam, [G0[0] - 0.4, D0 + 1.1, G0[2] + 0.3], 0.3), 1.0, 4);
-        if (hit) frizz(out, cam, G0, "#5a3b2a", t, 0.9);
+        if (hit) frizz(out, cam, G0, "#5a3b2a", t, 0.8, 2.45);
       } else {
         guards(out, cam, t, f, (k) => (leap > 0.02 ? "shock" : f >= W.together ? (k % 3 ? "dazed" : "shock") : "nervous"), leap, f >= W.leap);
         court(out, cam, t, f >= W.together ? "laugh" : "shock", (k) => (f >= W.together ? (k % 2 ? "laugh" : "grin") : "shock"), f >= W.together);

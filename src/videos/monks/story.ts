@@ -74,8 +74,8 @@ export const SHOTS: ShotDef[] = [
   { id: 7, a: 529, b: 655, light: "day", crowd: "court" },
   { id: 8, a: 655, b: 736, light: "day", crowd: "spark" },
   { id: 9, a: 736, b: 779, light: "day", crowd: "dazed" },
-  { id: 10, a: 779, b: 910, light: "day", crowd: "monastery" },
-  { id: 11, a: 910, b: 1029, light: "day", crowd: "ring" },
+  { id: 10, a: 779, b: 910, light: "golden", crowd: "monastery" },
+  { id: 11, a: 910, b: 1029, light: "golden", crowd: "ring" },
   { id: 12, a: 1029, b: 1125, light: "golden", crowd: "luckily" },
   { id: 13, a: 1125, b: 1165, light: "golden", crowd: "unluckily" },
   { id: 14, a: 1165, b: 1264, light: "day", crowd: "bucketcard" },
@@ -102,7 +102,7 @@ export const layersAt = (f: number): { id: number; alpha: number }[] => {
 
 // ---------------- moments ----------------
 /** a jump: height (m) of someone leaping at f0 (14 frames up and down) */
-export const jumpY = (f: number, f0: number) => { const u = (f - f0) / 14; return u < 0 || u > 1 ? 0 : 0.5 * Math.sin(Math.PI * u); };
+export const jumpY = (f: number, f0: number) => { const u = (f - f0) / 14; return u < 0 || u > 1 ? 0 : 0.85 * Math.sin(Math.PI * u); };
 /** frames when the whole ring (or the guard line) leaps, per shot */
 export const LEAPS: Record<number, number[]> = { 1: [W.jumped - 2], 8: [W.leap - 3], 11: [W.jumps - 2], 17: [W.circle2 - 2], 21: [W.instead - 2] };
 export const leapAt = (id: number, f: number) => Math.max(0, ...(LEAPS[id] ?? []).map((f0) => jumpY(f, f0)));
@@ -169,7 +169,7 @@ const CAMS: Record<number, Key[]> = {
   // 2 1746, Leiden: the laboratory wide, the professor cranking his glass globe
   2: [{ f: 72, s: cam(72, Lb([2.7, 1.95, 3.4]), Lb([-1.0, 1.2, -2.2]), 50, 0.03, 0.0024, 0.005) }],
   // 3 he stores electricity in a jar; cut to the jar, close
-  3: [{ f: 158, s: cam(158, Lb([0.7, 1.6, 1.3]), Lb([-1.6, 1.2, -2.4]), 42, -0.04) }, { f: W.glass - 3, cut: true, s: cam(W.glass - 3, Lb([0.15, 1.3, -1.25]), Lb([-0.6, 1.15, -2.7]), 36, 0.05, 0.003, 0.007) }],
+  3: [{ f: 158, s: cam(158, Lb([0.5, 1.6, 1.4]), Lb([-1.95, 1.35, -2.0]), 42, -0.04) }, { f: W.glass - 3, cut: true, s: cam(W.glass - 3, Lb([0.15, 1.3, -1.25]), Lb([-0.6, 1.15, -2.7]), 36, 0.05, 0.003, 0.007) }],
   // 4 then he touches it
   4: [{ f: 266, s: cam(266, Lb([0.6, 1.5, 0.7]), Lb([-0.9, 1.25, -2.2]), 40, -0.05, 0.003, 0.008) }],
   // 5 he writes to Paris by the window, frazzled; no second shock for all of France
@@ -185,7 +185,7 @@ const CAMS: Record<number, Key[]> = {
   // 10 the monastery: Nollet walks the ring of monks; crane up to see the whole circle
   10: [{ f: 773, s: cam(773, Mo([-15, 3.8, 42]), Mo([0, 1.2, 22]), 46, 0.03) }, { f: W.circle - 3, cut: true, s: crane(W.circle - 3, Mo([0, 22, 50]), Mo([0, 44, 40]), Mo([0, 0, -2]), 50, 50, 0.02) }],
   // 11 the jar to the first monk; the whole mile jumps (from above); at once (low)
-  11: [{ f: 906, s: cam(906, Mo([1.9, 1.6, 27.7]), Mo([-0.3, 1.3, 24.2]), 38, -0.05, 0.003, 0.008) }, { f: W.whole2 - 3, cut: true, s: cam(W.whole2 - 3, Mo([4, 7.5, 38]), Mo([-2, 0.8, 12]), 50, 0.02, 0.002, 0.004) },
+  11: [{ f: 906, s: cam(906, Mo([1.9, 1.6, 27.7]), Mo([-0.3, 1.3, 24.2]), 38, -0.05, 0.003, 0.008) }, { f: W.whole2 - 3, cut: true, s: cam(W.whole2 - 3, Mo([3, 3.2, 33]), Mo([-1, 1.5, 21]), 46, 0.02, 0.002, 0.004) },
     { f: W.at - 3, cut: true, s: cam(W.at - 3, Mo([-10, 0.9, 34]), Mo([4, 1.6, 18]), 44, 0.05, 0.003, 0.006) }],
   // 12 luckily: Nollet, golden, scribbling his discovery
   12: [{ f: 1025, s: cam(1025, Mo([1.7, 1.65, 29.4]), Mo([-0.4, 1.45, 25.6]), 40, 0.04) }],
@@ -195,7 +195,7 @@ const CAMS: Record<number, Key[]> = {
   15: [{ f: 1260, s: SC(1260) }],
   16: [{ f: 1340, s: SC(1340) }],
   // 17 the push goes round the whole circle at once: the ring from high above, golden
-  17: [{ f: 1465, s: crane(1465, Mo([-3, 5.5, 37]), Mo([-3, 11, 42]), Mo([0, 0.8, 8]), 50, 110, 0.02) }],
+  17: [{ f: 1465, s: crane(1465, Mo([-3, 5.5, 37]), Mo([-3, 17, 46]), Mo([0, 0.8, 6]), 50, 110, 0.02) }],
   // 18 Nollet names it, lamplight; cut to Leiden, the professor zapped again
   18: [{ f: 1575, s: cam(1575, St([1.1, 1.55, 1.9]), St([-0.5, 1.5, -1.2]), 40, 0.04) }, { f: W.zapped - 3, cut: true, s: cam(W.zapped - 3, Lb([0.6, 1.5, 0.7]), Lb([-0.9, 1.25, -2.2]), 40, -0.05, 0.003, 0.008) }],
   19: [{ f: 1672, s: SC(1672) }],
@@ -203,7 +203,7 @@ const CAMS: Record<number, Key[]> = {
   20: [{ f: 1782, s: cam(1782, Lb([2.9, 1.6, 1.8]), Lb([1.0, 1.45, -1.2]), 40, -0.04) }],
   // 21 the guards again, golden; Nollet hands one to the king's own guards; they leap, the camera rises off them
   21: [{ f: 1865, s: cam(1865, Sq([-11.2, 1.7, 5.4]), Sq([-14.6, 1.4, 0.2]), 42, 0.04, 0.0026, 0.006) },
-    { f: W.instead - 3, cut: true, s: crane(W.instead - 3, Sq([6, 3.2, 15]), Sq([9, 7.5, 22]), Sq([-3, 1.6, -4]), 48, 60, -0.03) }],
+    { f: W.instead - 3, cut: true, s: crane(W.instead - 3, Sq([4, 2.6, 4]), Sq([3, 4.6, 7]), Sq([0, 2.7, -12.5]), 40, 60, -0.03) }],
 };
 
 // impact kicks: image offset flips sign every frame, decays to 0 in 7 f

@@ -84,8 +84,8 @@ export class Hero {
     this.labJar.ballMat.emissive.setRGB(1.4 * c, 1.1 * c, 0.4 * c);
     for (const j of this.studyJars) j.ballMat.emissive.setRGB(id === 6 || id === 18 ? 0.5 : 0, id === 6 || id === 18 ? 0.4 : 0, id === 6 || id === 18 ? 0.15 : 0);
     const w = p.wire;
-    this.wireMat.emissive.setRGB(2.2 * w, 1.9 * w, 0.8 * w);
-    (this.wireGlow.material as THREE.MeshBasicMaterial).opacity = 0.7 * w;
+    this.wireMat.emissive.setRGB(3.0 * w, 2.4 * w, 0.9 * w);
+    (this.wireGlow.material as THREE.MeshBasicMaterial).opacity = 0.3 * w;
     this.wireGlow.visible = w > 0.01;
   }
 }
