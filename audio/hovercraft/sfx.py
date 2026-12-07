@@ -1,8 +1,8 @@
-# Every sound effect + ambience bed of "Out of Tune on Purpose" (1845: Buys Ballot's trumpet train tests Doppler's
-# idea) as a cue list timed to the picture (timeline.py), rendered into one stereo SFX stem with the shared rules of
-# audio/sfx.py (events placed SFX_DB = -6 dB under their naive level, beds not reduced). The train (chuffs, rail
-# clacks, whistle), the trumpets' chord with its Doppler glide, the hail, the siren, the radar and the cards are
-# synthesized here.
+# Every sound effect + ambience bed of "Is It a Boat or a Plane?" (1955-59: Christopher Cockerell's hovercraft) as a
+# cue list timed to the picture (timeline.py), rendered into one stereo SFX stem with the shared rules of
+# audio/sfx.py (events placed SFX_DB = -6 dB under their naive level, beds not reduced). The rowing boats, the tins
+# and scales, the ministry's stamp and drawer, the hovercraft's fan and spray, the sea and gulls and Bleriot's engine
+# are synthesized here.
 
 
 import os
@@ -451,136 +451,55 @@ def yelp_crowd(r, n=10, base=230):
     return out
 
 
-# ================================================================ the trumpet train
-def chuff(r, big=1.0):
-    """one steam exhaust beat: a breathy band-limited burst"""
-    n = ns(0.22)
+# ================================================================ the hovercraft
+def oar(r):
+    """one oar stroke: a dip and a soft wooden knock in the rowlock"""
+    return am(splash(r, 0.45, 2200) * 0.5, np.r_[np.zeros(ns(0.05)), knock(r) * 0.35])
+
+
+def coin(r, n=2):
+    """a couple of coins dropped into a nearly empty tin"""
+    out = np.zeros(ns(0.2 * n + 0.6))
+    for k in range(n):
+        c = ting(r, r.uniform(3000, 3600), 0.25, 0.5); i = ns(0.18 * k); out[i:i + len(c)] += c[: len(out) - i]
+    return out
+
+
+def tin(r):
+    """a tin can set down: a hollow clank"""
+    return modal(0.5, [(690.0, 1.0, 0.09), (1530.0, 0.6, 0.05), (2810.0, 0.35, 0.03)], r)
+
+
+def fan(dur, r, level=1.0, spray=0.6):
+    """the hovercraft: an aero engine's buzz, the big fan's blade throb, a roar of air and spray hiss"""
+    n = ns(dur)
     t = np.arange(n) / SR
-    y = bp(r.standard_normal(n), 250, 2600, 2) * np.exp(-t / 0.06) * (1 - np.exp(-t / 0.006))
-    y += lp(r.standard_normal(n), 180, 2) * np.exp(-t / 0.05) * 0.8 * big
-    return y
+    f0 = 52.0 * (1 + 0.01 * np.sin(2 * np.pi * 0.3 * t))
+    ph = 2 * np.pi * np.cumsum(f0) / SR
+    buzz = sum(np.sin(h * ph) / h ** 0.8 for h in range(1, 14)) * 0.25
+    roar = bp(r.standard_normal(n), 120, 1500, 2) * (0.75 + 0.25 * np.sin(2 * np.pi * 13.0 * t))
+    hissy = hp(r.standard_normal(n), 2500, 2) * spray * 0.35
+    return fades((buzz + roar + hissy) * level, 0.4, 0.5)
 
 
-def clack(r):
-    """a wheel over a rail joint: two quick metallic knocks"""
-    out = np.zeros(ns(0.3))
-    for k, dt in enumerate((0.0, 0.11)):
-        c = G.clink(r, 700 + 90 * k, 0.07, 0.5) * 0.6
-        c = c + lp(r.standard_normal(len(c)), 300, 2) * np.exp(-np.arange(len(c)) / ns(0.02)) * 0.6
-        i = ns(dt); out[i:i + len(c)] += c[: len(out) - i]
-    return out
-
-
-def train_run(dur, r, rate=4.0, rate1=None, clacks=1.2, rumble=0.5):
-    """a running locomotive: chuffs (rate per s, ramping to rate1), rail clacks and a low rumble"""
-    n = ns(dur)
-    out = np.zeros(n)
-    rate1 = rate if rate1 is None else rate1
-    t, k = 0.02, 0
-    while t < dur - 0.25:
-        c = chuff(r, 1.0 if k % 2 == 0 else 0.6) * (1.0 if k % 2 == 0 else 0.7) * r.uniform(0.85, 1.05)
-        i = ns(t); out[i:i + len(c)] += c[: n - i]
-        t += 1 / (rate + (rate1 - rate) * t / dur); k += 1
-    t = r.uniform(0, 0.4)
-    while clacks and t < dur - 0.3:
-        c = clack(r) * 0.5; i = ns(t); out[i:i + len(c)] += c[: n - i]
-        t += 1 / clacks * r.uniform(0.9, 1.1)
-    out += lp(r.standard_normal(n), 120, 2) * rumble * 0.5
-    return fades(out, 0.1, 0.3)
-
-
-def whistle(r, dur=1.1, bend=0.0):
-    """a steam whistle: a breathy three-pipe chord, optional pitch fall (semitones) across its length"""
+def drone(dur, r):
+    """Bleriot's little engine: a buzzing three-cylinder putter, passing by"""
     t = tt(dur)
-    k = 2 ** (-bend * t / dur / 12)
-    y = sum(np.sin(2 * np.pi * np.cumsum(f * k) / SR) * a for f, a in ((587.0, 1.0), (740.0, 0.8), (880.0, 0.6)))
-    y = y * (1 + 0.04 * np.sin(2 * np.pi * 5 * t)) + bp(r.standard_normal(len(t)), 500, 3000, 1) * 0.35
-    return fades(y, 0.06, 0.25)
-
-
-def blare(r, dur=1.4, cents0=0.0, cents1=0.0, root=72):
-    """the trumpets on the car: a held brassy F-major chord, pitch gliding from cents0 to cents1 (the Doppler shift)"""
-    t = tt(dur)
-    c = cents0 + (cents1 - cents0) / (1 + np.exp(-(t - dur / 2) / (dur * 0.06)))
-    k = 2 ** (c / 1200)
-    y = np.zeros(len(t))
-    for m, a in ((root, 1.0), (root + 4, 0.8), (root + 7, 0.7), (root - 12, 0.5)):
-        f = 440 * 2 ** ((m - 69) / 12)
-        ph = 2 * np.pi * np.cumsum(f * k) / SR
-        y += a * sum(np.sin(h * ph) / h ** 0.9 for h in range(1, 9))
-    y *= 1 + 0.05 * np.sin(2 * np.pi * 5.5 * t)
-    return fades(y, 0.05, 0.25)
-
-
-def sour(r, dur=0.9):
-    """frozen fingers: a cracked, wobbly trumpet squawk that sags"""
-    t = tt(dur)
-    f = 466 * 2 ** (-(t / dur) * 2.5 / 12) * (1 + 0.02 * np.sin(2 * np.pi * 9 * t))
+    f = 34.0 * 2 ** (-(1 / (1 + np.exp(-(t - dur / 2) / (dur * 0.1)))) * 1.2 / 12)
     ph = 2 * np.pi * np.cumsum(f) / SR
-    y = sum(np.sin(h * ph) / h for h in range(1, 10)) + bp(r.standard_normal(len(t)), 900, 4000, 1) * 0.3
-    return fades(y, 0.02, 0.2)
+    y = sum(np.sin(h * ph) / h ** 0.6 for h in range(1, 30)) * 0.15 + bp(r.standard_normal(len(t)), 300, 2500, 1) * 0.1
+    g = 1 / (1 + ((t - dur / 2) / (dur * 0.35)) ** 2)
+    return fades(y * (0.3 + 0.7 * g), 0.3, 0.4)
 
 
-def hail(dur, r, density=90.0):
-    """hailstones on planks, hats and brass: a dense patter of small clicks and tinks"""
-    n = ns(dur)
-    out = np.zeros(n)
-    for _ in range(int(dur * density)):
-        if r.uniform() < 0.15:
-            c = G.clink(r, r.uniform(2200, 4200), 0.04, 0.8) * r.uniform(0.2, 0.5)
-        else:
-            m = ns(0.02); c = hp(r.standard_normal(m), 1500, 2) * np.exp(-np.arange(m) / ns(0.003)) * r.uniform(0.2, 0.7)
-        i = int(r.uniform(0, n - 1)); out[i:i + len(c)] += c[: n - i]
-    return fades(out, 0.2, 0.3)
-
-
-def chatter(r, dur=0.8):
-    """teeth chattering"""
-    out = np.zeros(ns(dur))
-    t = 0.0
-    while t < dur - 0.05:
-        c = G.clink(r, 2600, 0.02, 0.4) * 0.4; i = ns(t); out[i:i + len(c)] += c[: len(out) - i]
-        t += 1 / 16
-    return out
-
-
-def siren(r, dur=2.4, drop=1.0):
-    """an ambulance siren wail (two tones), dropping `drop` semitones at its middle"""
-    t = tt(dur)
-    tone = np.where((t * 1.4) % 1 < 0.5, 960.0, 760.0)
-    tone = lp(tone, 25, 1)
-    k = 2 ** (-drop / 12 / (1 + np.exp(-(t - dur / 2) / 0.08)))
-    ph = 2 * np.pi * np.cumsum(tone * k) / SR
-    y = sum(np.sin(h * ph) / h ** 1.2 for h in range(1, 6))
-    g = 1 / (1 + ((t - dur / 2) / (dur * 0.3)) ** 2)
-    return fades(y * (0.3 + 0.7 * g), 0.1, 0.3)
-
-
-def ping(r, f=1300.0):
-    """a radar ping"""
-    t = tt(1.2)
-    y = np.sin(2 * np.pi * f * t) * np.exp(-t / 0.25) + np.sin(2 * np.pi * f * 1.5 * t) * np.exp(-t / 0.12) * 0.3
-    return fades(y, 0.002, 0.3)
-
-
-def toss(r):
-    """a ball thrown and caught: a short whoosh and a soft pat"""
-    return am(G.whoosh(0.35, r, 0.15, 400, 2000, 0.8, 0.12, 0.1), np.r_[np.zeros(ns(0.28)), G.clink(r, 260, 0.08, 0.2) * 0.8])
-
-
-def country_bed(dur, r, level=1.0):
-    """open Dutch fields: breeze, larks, a cow far off"""
-    return mx(st(G.breeze(dur, r, 0.5 * level, 0.12, 900)), st(G.bird_chirps(dur, r, 0.45, "sparrow")) * 0.3 * level)
-
-
-def winter_bed(dur, r):
-    """a February platform: gusty cold wind"""
-    return st(G.breeze(dur, r, 1.0, 0.35, 1400))
+def river_bed(dur, r):
+    """the Norfolk river: water lapping at the staithe, a breeze, birds in the reeds"""
+    return mx(lapping(dur, r, 0.8), st(G.breeze(dur, r, 0.4, 0.12, 900)), st(G.bird_chirps(dur, r, 0.4, "sparrow")) * 0.3)
 
 
 def cues():
     C = []
-    R = rng(1845)
+    R = rng(1955)
     rr = lambda: rng(int(R.integers(1 << 30)))
     add = C.append
     fr = T.fr
@@ -590,18 +509,15 @@ def cues():
 
     # ------------------------------------------------ beds (not reduced)
     beds = [
-        (0, S(2)[0] + 4, "amb_country", "the line in June (hook)", country_bed, -30),
-        (S(2)[0] - 4, S(3)[0] + 4, "amb_study", "Doppler's study at night (shot 2)", study_bed, -31),
-        (S(3)[0] - 4, S(4)[0] + 4, "amb_card", "the star card (shot 3)", card, -37),
-        (S(4)[0] - 4, S(6)[0] + 4, "amb_study", "Utrecht study (shots 4-5)", study_bed, -31),
-        (S(6)[0] - 4, S(8)[0] + 4, "amb_winter", "the February platform, wind (shots 6-7)", winter_bed, -28),
-        (S(8)[0] - 4, S(12)[0] + 4, "amb_country", "the line in June (shots 8-11)", country_bed, -30),
-        (S(12)[0] - 4, S(13)[0] + 4, "amb_study", "Doppler by lamplight (shot 12)", study_bed, -31),
-        (S(13)[0] - 4, S(14)[0] + 4, "amb_country", "the line (shot 13)", country_bed, -30),
-        (S(14)[0] - 4, S(18)[0] + 4, "amb_card", "the explainer cards (shots 14-17)", card, -37),
-        (S(18)[0] - 4, S(19)[0] + 4, "amb_golden", "the institute at golden hour (shot 18)", golden_square, -30),
-        (S(19)[0] - 4, S(20)[0] + 4, "amb_card", "the radar card (shot 19)", card, -37),
-        (S(20)[0] - 4, T.TOTAL, "amb_country", "the line, golden (shot 20)", country_bed, -30),
+        (0, S(5)[0] + 4, "amb_river", "the Norfolk river (shots 1-4)", river_bed, -29),
+        (S(5)[0] - 4, W["shows"], "amb_kitchen", "the kitchen (shots 5-8)", room, -33),
+        (W["shows"] - 4, S(13)[0] + 4, "amb_office", "the ministry office (shots 8-12)", study_bed, -31),
+        (S(13)[0] - 4, S(18)[0] + 4, "amb_card", "the explainer cards (shots 13-17)", card, -37),
+        (S(18)[0] - 4, W["full"], "amb_office", "the office in 1958 (shot 18)", study_bed, -31),
+        (W["full"] - 4, S(20)[0] + 4, "amb_river", "the river (shots 18-19)", river_bed, -30),
+        (S(20)[0] - 4, S(21)[0] + 4, "amb_sea", "the Channel (shot 20)", sea_bed, -28),
+        (S(21)[0] - 4, S(22)[0] + 4, "amb_card", "the Bleriot card (shot 21)", card, -37),
+        (S(22)[0] - 4, T.TOTAL, "amb_sea", "the beach under the cliffs (shot 22)", sea_bed, -29),
     ]
     for (a, b, name, desc, gen, lvl) in beds:
         a = max(0, a)
@@ -611,9 +527,9 @@ def cues():
     def ev(f, name, desc, gen, lvl, send=0.15, anchor=0.0, group=None):
         add(Cue(fr(f), name, desc, (lambda r=rr(), g=gen, an=anchor: (g(r), an)), lvl, send=send, group=group or name))
 
-    def run(f0, f1, name, desc, lvl, rate=4.0, rate1=None):
+    def craft(f0, f1, name, desc, lvl, spray=0.6):
         d = (f1 - f0) / T.FPS
-        ev(f0, name, desc, lambda r: train_run(d, r, rate, rate1), lvl, 0.1)
+        ev(f0, name, desc, lambda r: fan(d, r, 1.0, spray), lvl, 0.1)
 
     # ------------------------------------------------ cuts, crossfades, flash
     add(Cue(T.FLASH, "flash", "white flash out of the hook: whoosh + low boom", lambda: B._flash(rng(5)), -9, send=0.2))
@@ -622,72 +538,65 @@ def cues():
     for i in T.XFADE:
         ev(S(i)[0], "whoosh_xfade", f"crossfade into shot {i}", lambda r: G.whoosh(0.8, r, 0.32, 300, 1600, 0.9, 0.22, 0.1), -18, 0.15, 0.32)
 
-    # 1 hook: the train chuffs past, the trumpeters blare
-    run(0, S(1)[1], "train", "the trumpet train chuffs along", -19, 4.5)
-    ev(W["train"] - 2, "whistle", "the engine whistles", whistle, -18, 0.3)
-    ev(W["trumpeters"] - 2, "blare", "the trumpeters blare their chord", lambda r: blare(r, 1.6), -17, 0.2)
-    # 2 Doppler writes
-    ev(W["makes"] - 2, "scribble", "a quill scratching", lambda r: rub(r, 0.9, 9.0) * 0.6, -21, 0.1)
-    ev(W["bold"] - 2, "sparkle", "a bold claim: a sparkle", chime, -18, 0.35)
-    # 3 the star card
-    ev(S(3)[0] + 2, "pop", "the star card", pop, -17, 0.1, 0.0, "card_pop")
-    ev(W["rushing"] - 2, "swish", "the star rushes toward", lambda r: G.whoosh(0.7, r, 0.35, 500, 3000, 0.9, 0.2, 0.1), -19, 0.15, 0.35)
-    ev(W["bluer"] - 2, "chime", "bluer: a rising chime", chime, -18, 0.35)
-    ev(W["rushing2"] - 2, "swish", "the star rushes away", lambda r: G.whoosh(0.7, r, 0.2, 300, 1500, 0.9, 0.3, 0.1), -19, 0.15, 0.2)
-    ev(W["redder"] - 2, "slide", "redder: a falling whistle", lambda r: slide_down(r, 0.6, 700, 420) * 0.5, -19, 0.2)
-    # 4-5 Buys Ballot
-    ev(W["doesnt"] - 2, "pop", "no: a pop", pop, -18, 0.15)
-    ev(W["race"] - 2, "swish", "race a star", lambda r: G.whoosh(0.6, r, 0.25, 400, 2400, 0.8, 0.18, 0.1), -19, 0.15, 0.25)
-    ev(W["sound"] - 2, "sparkle", "race a sound: a sparkle", chime, -17, 0.35)
-    # 6 February: the platform, the plan
-    run(S(6)[0], S(7)[0], "train_idle", "the engine waits, panting", -25, 1.6)
-    for k in range(4):
-        ev(W["loads"] + 8 * k, "step", "musicians climb aboard", lambda r: G.stroll_step(r, 0.5), -21, 0.1, 0.0, "step")
-    ev(W["hold"] - 2, "blare", "one steady note", lambda r: blare(r, 1.4), -18, 0.2)
-    ev(W["rushes"] - 4, "whistle", "the whistle", lambda r: whistle(r, 0.8), -19, 0.3)
-    # 7 the hail
-    ev(W["hail"] - 4, "hail", "hail on planks and hats", lambda r: hail((S(7)[1] - W["hail"]) / T.FPS, r), -18, 0.1)
-    ev(W["have"] - 2, "sour", "a trumpet squawks", sour, -18, 0.2)
-    ev(W["frozen"] - 2, "chatter", "chattering teeth", chatter, -19, 0.1)
-    ev(W["fingers"] - 2, "squawk", "a frozen squawk", lambda r: sour(r, 0.6), -19, 0.2)
-    ev(W["cancelled"] - 2, "stamp", "CANCELLED: a thump", lambda r: G.boot(r, 1.0), -14, 0.2)
-    # 8 June: off they go
-    ev(S(8)[0] + 6, "whistle", "the whistle: off they go", lambda r: whistle(r, 1.2), -17, 0.3)
-    run(S(8)[0] + 6, S(9)[0], "train", "the train gathers speed", -19, 2.0, 5.0)
-    ev(W["rides"] - 2, "pop", "up front: a pop", lambda r: pop(r, 1200), -19, 0.15)
-    # 9 the pass: the chord blares and drops as it goes by
-    run(S(9)[0], S(10)[0], "train", "the train charges past", -17, 5.5)
-    ev(W["trumpets"] - 3, "blare", "trumpets blaring past: high, then low", lambda r: blare(r, (W["frown"] - W["trumpets"] + 8) / T.FPS, 100, -100), -16, 0.2)
-    ev(W["past2"] - 4, "whoosh", "the train passes", lambda r: G.whoosh(1.2, r, 0.5, 200, 1500, 1.0, 0.3, 0.1), -16, 0.15, 0.5)
-    # 10-11 too high, too low
-    run(S(10)[0], S(12)[0], "train", "the train in the distance", -23, 5.0)
-    ev(W["note3"] - 3, "blare", "the note coming closer: too high", lambda r: blare(r, (S(10)[1] - W["note3"]) / T.FPS, 100, 100), -19, 0.2)
-    ev(W["going"] - 3, "blare", "going away: too low", lambda r: blare(r, (S(11)[1] - W["going"]) / T.FPS, -100, -100), -20, 0.2)
-    # 12-13 luckily / unluckily
-    ev(W["agree"] - 2, "sparkle", "they agree: a sparkle", chime, -17, 0.35)
-    run(S(13)[0], S(14)[0], "train", "the train rolls on", -20, 4.5)
-    ev(W["unluckily"] - 2, "slide", "unluckily: a deflating whistle", lambda r: slide_down(r, 0.8, 800, 360) * 0.5, -17, 0.2)
-    # 14-17 the cards
-    ev(S(14)[0] + 2, "pop", "the wave card", pop, -17, 0.1, 0.0, "card_pop")
-    ev(W["squeezed"] - 2, "squeeze", "squeezed air", lambda r: G.whoosh(0.5, r, 0.2, 300, 1200, 0.8, 0.15, 0.1), -20, 0.1, 0.2)
-    ev(S(15)[0] + 2, "pop", "the ball card", pop, -17, 0.1, 0.0, "card_pop")
-    for f in range(W["throwing"], S(16)[0] - 10, 30):
-        ev(f, "toss", "a ball thrown and caught", toss, -20, 0.1, 0.0, "toss")
-    ev(S(16)[0] + 2, "pop", "the pitch card", pop, -17, 0.1, 0.0, "card_pop")
-    ev(W["higher"] - 2, "chime", "higher", chime, -18, 0.3)
-    ev(W["lower"] - 2, "slide", "lower", lambda r: slide_down(r, 0.5, 600, 380) * 0.5, -19, 0.2)
-    ev(S(17)[0] + 2, "pop", "the siren card", pop, -17, 0.1, 0.0, "card_pop")
-    ev(W["siren"] - 4, "siren", "an ambulance passes: the siren drops", lambda r: siren(r, (S(17)[1] - W["siren"]) / T.FPS, 1.5), -18, 0.2)
-    # 18 the institute
-    ev(W["institute"] - 2, "sparkle", "the weather institute", chime, -17, 0.35)
-    ev(W["measure"] - 2, "pop", "the radar card", pop, -17, 0.1, 0.0, "card_pop")
-    # 19 the radar
-    for k, f in enumerate([W["radar"], W["radar"] + 14]):
-        ev(f, "ping", "a radar ping", lambda r, k=k: ping(r, 1300 - 120 * k), -19, 0.25, 0.0, "ping")
-    # 20 the trumpet train once more
-    run(S(20)[0], T.TOTAL, "train", "the trumpet train, golden", -20, 4.5)
-    ev(W["trumpet"] - 3, "blare", "the trumpets once more", lambda r: blare(r, 1.4), -18, 0.2)
-    ev(W["train5"] + 2, "whistle", "a last whistle", lambda r: whistle(r, 0.9), -18, 0.3)
+    # 1 hook: the hire boats row slowly past; 'wrong'
+    for f in range(6, S(1)[1] - 10, 38):
+        ev(f, "oar", "an oar stroke", oar, -22, 0.15, 0.0, "oar")
+    ev(W["wrong"] - 2, "slide", "all wrong: a deflating whistle", lambda r: slide_down(r, 0.7, 760, 380) * 0.5, -19, 0.2)
+    # 2 the boatyard barely pays
+    ev(W["barely"] - 2, "coin", "two coins in an empty tin", lambda r: coin(r, 2), -17, 0.15)
+    # 3 slow: oars, the water drags
+    for f in range(S(3)[0] + 4, S(3)[1] - 10, 34):
+        ev(f, "oar", "an oar stroke", oar, -20, 0.15, 0.0, "oar")
+    ev(W["drags"] - 4, "drag", "water dragging on the hull", lambda r: trickle(r, 1.4), -19, 0.1)
+    # 4 floated above the water
+    ev(W["floated"] - 4, "swell", "floated: a rising swell", lambda r: swell(r, 1.0, 400, 1100) * 0.6, -20, 0.2)
+    ev(W["floated"] + 6, "sparkle", "the idea: a sparkle", chime, -19, 0.35)
+    # 5-7 the tins and the kitchen scales
+    ev(W["tin"] - 2, "tin", "the cat food tin clanks", tin, -18, 0.1, 0.0, "tin")
+    ev(W["tin2"] - 2, "tin", "into the coffee tin", lambda r: tin(r) * 0.8, -18, 0.1, 0.0, "tin")
+    ev(W["blows"] - 3, "blow", "air blown through the tins", lambda r: hiss(r, 1.6), -17, 0.1)
+    ev(W["sinks"] - 2, "sinks", "the pan sinks: a thump and the scale's bell", lambda r: am(thump(r), ting(r, 2200, 0.4, 0.5)), -15, 0.15)
+    ev(W["but"] - 2, "sparkle", "nothing but air", chime, -18, 0.35)
+    # 8 the balsa model, the patent, the forces
+    ev(W["model"] - 4, "whir", "the model's tiny fan", lambda r: whir(r, 1.4), -22, 0.1)
+    ev(W["patent"] - 2, "stamp", "patent: a small stamp", lambda r: G.boot(r, 0.6), -18, 0.15)
+    # 9 the Navy, the Air Force, the Army
+    ev(W["plane"] - 3, "swish", "a plane", lambda r: G.whoosh(0.7, r, 0.3, 600, 3200, 0.9, 0.2, 0.1), -19, 0.15, 0.3)
+    ev(W["boat3"] - 2, "splash", "a boat", lambda r: splash(r, 0.6, 2500) * 0.7, -20, 0.15)
+    ev(W["interested"] - 2, "slide", "not interested: a long low slide", lambda r: slide_down(r, 1.1, 420, 160) * 0.5, -20, 0.2)
+    # 10 the secret stamp
+    ev(W["secret"] - 1, "stamp", "SECRET: a heavy stamp", lambda r: G.boot(r, 1.3), -12, 0.2)
+    # 11-12 locked in a drawer
+    ev(W["safe"] - 3, "lock", "the padlock clicks shut", lambda r: am(G.clink(r, 1900, 0.06, 0.8), knock(r) * 0.4), -17, 0.15)
+    ev(W["safe"] + 4, "sparkle", "perfectly safe", chime, -19, 0.35)
+    ev(W["locked"] - 2, "slam", "the drawer slams", lambda r: am(thump(r), knock(r) * 0.8), -14, 0.2)
+    # 13-17 the cards
+    for i in range(13, 18):
+        ev(S(i)[0] + 2, "pop", f"card {i}", pop, -17, 0.1, 0.0, "card_pop")
+    ev(W["escapes"] - 3, "escape", "air escaping round the sides", lambda r: hiss(r, 1.0) * 0.7, -20, 0.1)
+    ev(W["ring"] - 3, "ring", "air through the ring", lambda r: hiss(r, 1.8), -20, 0.1)
+    ev(W["wall"] - 3, "swish", "a wall of air", lambda r: G.whoosh(0.8, r, 0.35, 300, 2000, 0.9, 0.25, 0.1), -18, 0.15, 0.35)
+    ev(W["pushes"] - 3, "swell", "the trapped air pushes up", lambda r: swell(r, 1.2, 300, 900) * 0.6, -20, 0.2)
+    ev(W["lifts"] - 3, "swell", "lifts a heavy load", lambda r: swell(r, 0.9, 500, 1300) * 0.6, -19, 0.2)
+    ev(W["puck"] - 3, "glide", "an air hockey puck glides", lambda r: am(G.whoosh(1.0, r, 0.2, 800, 4000, 0.8, 0.3, 0.2), knock(r) * 0.3), -19, 0.15, 0.2)
+    # 18 1958: the drawer opens; the full-size craft is built
+    ev(W["lifted"] - 6, "drawer", "the drawer slides open", lambda r: scrape(r, 0.6), -18, 0.1)
+    ev(W["lifted"] + 2, "sparkle", "the secret is lifted", chime, -18, 0.35)
+    for k in range(3):
+        ev(W["built"] - 10 + 7 * k, "hammer", "a hammer on the hull", lambda r: G.hammer_hit(r, 0.7), -20, 0.15, 0.0, "hammer")
+    # 19-20 the craft on the river and across the Channel
+    craft(S(19)[0], S(19)[1] + 4, "fan", "the hovercraft roars past on the river", -18, 0.5)
+    craft(S(20)[0], S(20)[1] + 4, "fan", "the hovercraft crossing the Channel", -19, 0.8)
+    for f in (S(20)[0] + 20, W["dover"] - 6, S(20)[1] - 16):
+        ev(f, "gull", "a gull", lambda r: gull(r, 1500 + 200 * r.uniform()), -24, 0.3, 0.0, "gull")
+    ev(W["dover"] - 2, "sparkle", "Dover", chime, -19, 0.35)
+    # 21 Bleriot's flight
+    ev(S(21)[0] + 2, "pop", "the Bleriot card", pop, -17, 0.1, 0.0, "card_pop")
+    ev(S(21)[0] + 6, "drone", "Bleriot's engine buzzes across", lambda r: drone((S(21)[1] - S(21)[0] - 8) / T.FPS, r), -21, 0.15)
+    # 22 the craft comes in from the sea
+    craft(S(22)[0], T.TOTAL, "fan", "the craft comes in, far off then nearer", -25, 0.6)
+    ev(S(22)[0] + 10, "gull", "a gull", gull, -24, 0.3, 0.0, "gull")
+    ev(W["sea"] - 2, "sparkle", "by sea", chime, -18, 0.35)
     return C
 
 
