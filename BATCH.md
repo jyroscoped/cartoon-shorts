@@ -28,3 +28,10 @@ Status: approved by score (FULL AUTO, auto mode) on 2026-12-06. Ready for BATCH 
 | # | name | title | composition | branch | status |
 |---|---|---|---|---|---|
 | 1 | tudor | The Man Who Sold Winter | TudorShort | short/tudor | done |
+
+## Run log (2026-12-06, FULL AUTO, count 1)
+| Short | Title | Length | Words/s | LUFS / true peak | Verifier r1 / r2 | QA | Video (private) | Branch |
+|---|---|---|---|---|---|---|---|---|
+| tudor | The Man Who Sold Winter | 65.8 s | 3.86 (voice 3.94) | -15.0 / -1.5 dBTP | 6.6 / not needed | black 0, white 0, frozen 0; all POPS planned (card pop-ins, crown swap) | https://youtube.com/shorts/_zV8hL_1e28 | short/tudor |
+
+Notes: uploaded private only; the user publishes by hand. thumbnail NOT set: frame 70, file `out/tudor/thumbnail.jpg`, set it in Studio: Content > Shorts > the short > Thumbnail > Upload file (Claude in Chrome was disconnected). Phase R review skipped for the same reason. Shared changes merged here: `src/engine/toon.ts` (iceblock and paper props), `scripts/tts_kokoro.py` (1806, 1815, 1833, Martinique), `scripts/align_words.py` (1806, 1815, 1833, martinique, tuscany, sawmills). Build leftovers outside `out/` (audio/pisa, voice/gimli_tts.log, scripts/__pycache__) were not touched or committed.
