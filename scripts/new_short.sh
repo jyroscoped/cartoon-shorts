@@ -12,7 +12,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 NAME=${1:?usage: new_short.sh <name> [prev]}; PREV=${2:-franklin}
 [[ "$NAME" =~ ^[a-z][a-z0-9]*$ ]] || { echo "name must be one lowercase word"; exit 1; }
-[ -e "src/videos/$NAME" ] && { echo "src/videos/$NAME already exists"; exit 1; }
+[ -n "$(ls -A "src/videos/$NAME" 2>/dev/null)" ] && { echo "src/videos/$NAME already exists"; exit 1; }
 CAP="$(tr '[:lower:]' '[:upper:]' <<< "${NAME:0:1}")${NAME:1}"; UP=$(tr '[:lower:]' '[:upper:]' <<< "$NAME")
 ENGINE="shade cardshade lensblur ink grade paint lights build toon"
 
@@ -21,7 +21,7 @@ if [ "$br" != "short/$NAME" ]; then git checkout -b "short/$NAME"; fi
 
 D=src/videos/$NAME A=audio/$NAME
 mkdir -p "$D" "$A"
-if [ -d "src/videos/$PREV" ]; then
+if ls src/videos/"$PREV"/*.ts >/dev/null 2>&1; then  # an empty leftover folder falls back to the branch
   cp src/videos/"$PREV"/*.ts "$D"/
   for f in music sfx mix; do [ -f "audio/$PREV/$f.py" ] && cp "audio/$PREV/$f.py" "$A/"; done
 else

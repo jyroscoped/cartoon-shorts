@@ -1,0 +1,31 @@
+{
+  "name": "pitch",
+  "title": "Slower Than Watching Paint Dry",
+  "title_words": 5,
+  "hook": "What's the slowest thing anyone has ever sat and watched?",
+  "hook_words": 10,
+  "ending": "And still, nobody has ever seen one fall.",
+  "lines": 22,
+  "script_words": 247,
+  "duration_s": 64.0,
+  "wps": null,
+  "verifier_r1": 5.5,
+  "verifier_r2": 4.9,
+  "video_id": "LJ9tK_eZabg",
+  "uploaded_at": "2026-12-07T22:18:08+00:00",
+  "labels": {
+    "hook_type": "question",
+    "title_style": "pun",
+    "ending_type": "callback-twist",
+    "year": 1927,
+    "place": "Australia",
+    "mechanism": "viscosity (flow)",
+    "danger_or_death": false,
+    "animal_character": false,
+    "thumb_source": "frame",
+    "thumb_subject": "character",
+    "thumb_face_emotion": "joy",
+    "thumb_text": "none",
+    "thumb_palette": "warm"
+  }
+}
