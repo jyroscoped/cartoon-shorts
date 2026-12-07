@@ -463,13 +463,13 @@ export class ShortProps {
     this.hero.update(id, p);
     // a sheet just in front of the lens: black for the power cut (shots 18-19), warm amber for golden hour (shot 26)
     const gold = id === 26 ? 1 : 0, vm = this.veil.material as THREE.MeshBasicMaterial;
-    this.veil.visible = p.dark > 0.01 || gold > 0;
+    this.veil.visible = p.dark > 0.01;
     if (this.veil.visible) {
       const c = camAt(id, p.f), d = new THREE.Vector3(c.look[0] - c.pos[0], c.look[1] - c.pos[1], c.look[2] - c.pos[2]).normalize();
       this.veil.position.set(c.pos[0] + d.x * 0.25, c.pos[1] + d.y * 0.25, c.pos[2] + d.z * 0.25);
       this.veil.lookAt(c.pos[0], c.pos[1], c.pos[2]);
       vm.color.set(gold ? "#ff9a3c" : "#02030a");
-      vm.opacity = gold ? 0.08 : 0.78 * p.dark;
+      vm.opacity = gold ? 0.0 : 0.78 * p.dark;
     }
     for (const g of GOLD) g.visible = gold > 0;
     const k = 1 - 0.97 * p.dark;
