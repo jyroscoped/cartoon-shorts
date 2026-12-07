@@ -11,8 +11,8 @@ const brass = () => lam("brassHero", () => ({ color: "#e0aa48" }));
 const iron = () => lam("ironHero", () => ({ color: "#3a3e48" }));
 const green = () => lam("locoGreen", () => ({ color: "#2f7a4a" }));
 const red = () => lam("locoRed", () => ({ color: "#c8382e" }));
-const wood = () => lam("heroWood", () => ({ map: rep(planksHD(), 0.4, 0.4), color: "#c99460" }));
-const woodD = () => lam("heroWoodD", () => ({ map: rep(planksHD(), 0.4, 0.4), color: "#94603a" }));
+const wood = () => lam("heroWood", () => ({ map: rep(planksHD(), 0.4, 0.4), color: "#d49a5a" }));
+const woodD = () => lam("heroWoodD", () => ({ map: rep(planksHD(), 0.4, 0.4), color: "#a5683a" }));
 const shadowAll = (g: THREE.Object3D) => g.traverse((o) => { const m = o as THREE.Mesh; if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
 
 /** a spoked wheel (radius r) in the x-y plane, axle along z */

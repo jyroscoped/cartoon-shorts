@@ -377,7 +377,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
     case "high": case "low": {
       const x = onTrain(out, cam, id, f, t);
       const hi = s.crowd === "high", at = R_L([hi ? 0.9 : -0.9, 0, 6.6]);
-      add(out, cam, EARS[hi ? 3 : 1], at, { mode: "stand", expr: hi ? (f >= W.high - 3 ? "pained" : "stern") : f >= W.low - 3 ? "dazed" : "pained", blink: lidAt(t, 1103), look: hi ? -1 : 1 }, { near: 1.6 });
+      add(out, cam, EARS[hi ? 0 : 1], at, { mode: "stand", expr: hi ? (f >= W.high - 3 ? "pained" : "stern") : f >= W.low - 3 ? "dazed" : "pained", blink: lidAt(t, 1103), look: hi ? -1 : 1 }, { near: 1.6 });
       carNotes(out, x, t, 2.0);
       break;
     }
