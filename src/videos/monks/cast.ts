@@ -338,10 +338,10 @@ const guards = (out: Stage, cam: CamInfo, t: number, f: number, ex: (k: number, 
   for (const z of GROWS) for (let i = 0; i < GN; i++, k++) {
     const x = -GX + (i * 2 * GX) / (GN - 1) - slide, w = GUARDS[(i * 5 + k) % GUARDS.length];
     const d = cam.pos.distanceTo(tmp.set(x, D0 + 1.2, z));
-    if (d < 2.6 || d > 90) continue;
+    if (d < 1.0 || d > 90) continue;
     const at: V3 = [x, gyAt(x, z) + leap * (0.8 + 0.4 * hh(k, 4)), z];
     if (slide > 0.05) { walker(out, cam, w, at, 1, 0, 1.4, t, ex(k, d)); continue; }
-    add(out, cam, w, at, { mode: "stand", expr: ex(k, d), blink: d < 12 ? lidAt(t, w.i + k) : 0, look: 0, wave: leap > 0.05 ? 0.95 : 0.3 }, { noBlob: d > 30 });
+    add(out, cam, w, at, { mode: "stand", expr: ex(k, d), blink: d < 12 ? lidAt(t, w.i + k) : 0, look: 0, wave: leap > 0.05 ? 0.95 : 0.3 }, { noBlob: d > 30, near: 0.9 });
   }
 };
 /** the ring of monks round the meadow */
