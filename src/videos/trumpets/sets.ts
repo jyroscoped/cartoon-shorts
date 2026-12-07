@@ -76,7 +76,7 @@ const square = (root: THREE.Object3D) => {
   const m = new THREE.Mesh(g, lam("squareCobble", () => ({ map: cobbleHD(), vertexColors: true })));
   m.receiveShadow = true; root.add(m);
   // meadow beyond the town
-  const gr = new THREE.Mesh(new THREE.PlaneGeometry(2400, 2400).rotateX(-Math.PI / 2), lam("meadow", () => ({ map: rep(grassHD(), 300, 300), color: "#b8d08a" })));
+  const gr = new THREE.Mesh(new THREE.PlaneGeometry(2400, 2400).rotateX(-Math.PI / 2), lam("meadow", () => ({ map: rep(grassHD(), 300, 300), color: "#a8bc84" })));
   gr.position.set(0, D0 - 0.06, 0); gr.receiveShadow = true; root.add(gr);
 };
 

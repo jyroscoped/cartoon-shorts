@@ -11,8 +11,8 @@ const brass = () => lam("brassHero", () => ({ color: "#e0aa48" }));
 const iron = () => lam("ironHero", () => ({ color: "#3a3e48" }));
 const green = () => lam("locoGreen", () => ({ color: "#2f7a4a" }));
 const red = () => lam("locoRed", () => ({ color: "#c8382e" }));
-const wood = () => lam("heroWood", () => ({ map: rep(planksHD(), 0.4, 0.4), color: "#b5875e" }));
-const woodD = () => lam("heroWoodD", () => ({ map: rep(planksHD(), 0.4, 0.4), color: "#7a5640" }));
+const wood = () => lam("heroWood", () => ({ map: rep(planksHD(), 0.4, 0.4), color: "#c99460" }));
+const woodD = () => lam("heroWoodD", () => ({ map: rep(planksHD(), 0.4, 0.4), color: "#94603a" }));
 const shadowAll = (g: THREE.Object3D) => g.traverse((o) => { const m = o as THREE.Mesh; if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
 
 /** a spoked wheel (radius r) in the x-y plane, axle along z */
@@ -43,7 +43,7 @@ const makeTrain = () => {
   b.add(new THREE.BoxGeometry(0.12, 1.5, 2.0).translate(-4.55, CAR_Y + 0.75, 0), green());
   for (const s of [-1, 1]) b.add(new THREE.CircleGeometry(0.2, 16).rotateY(Math.PI / 2).translate(-4.48, CAR_Y + 1.15, s * 0.5), lam("cabGlass", () => ({ color: "#bfe6f2" })));
   for (const [x, z] of [[-4.5, -1.0], [-4.5, 1.0], [-6.15, -1.0], [-6.15, 1.0]] as const) b.add(new THREE.BoxGeometry(0.08, 2.2, 0.08).translate(x, CAR_Y + 1.1, z), green());
-  b.add(new THREE.BoxGeometry(2.0, 0.1, 2.3).translate(-5.33, CAR_Y + 2.25, 0), red());
+  b.add(new THREE.BoxGeometry(2.0, 0.1, 2.3).translate(-5.33, CAR_Y + 2.25, 0), lam("cabRoof", () => ({ color: "#5e3b2c" })));
   // tender: a low box of coal
   b.add(new THREE.BoxGeometry(3.0, 1.0, 1.9).translate(-8.0, 1.1, 0), green());
   b.add(new THREE.BoxGeometry(2.8, 0.25, 1.7).translate(-8.0, 1.7, 0), lam("coal", () => ({ color: "#2a2830" })));
@@ -55,7 +55,7 @@ const makeTrain = () => {
   b.add(new THREE.BoxGeometry(7.4, 0.2, 1.6).translate(-13.8, 0.6, 0), iron());
   b.build(g, false);
   // wheels: big drivers on the locomotive, small ones under the tender and the car
-  const wr = lam("locoWheel", () => ({ color: "#c8382e" })), wi = iron();
+  const wr = lam("locoWheel", () => ({ color: "#9e2f28" })), wi = iron();
   for (const [x, r] of [[-1.2, 0.5], [-3.2, 0.85], [-5.0, 0.85], [-7.2, 0.45], [-8.8, 0.45], [-11.0, 0.45], [-16.6, 0.45]] as const)
     for (const s of [-1, 1]) { const w = wheel(r, r > 0.6 ? wr : wi); w.position.set(x, r, s * 0.82); g.add(w); wheels.push(w); }
   shadowAll(g);

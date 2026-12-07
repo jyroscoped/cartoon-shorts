@@ -172,7 +172,7 @@ const crane = (f0: number, p0: V3, p1: V3, look: V3, fov: number, dur: number, r
 /** cut keys: [frame, camera] */
 const CAMS: Record<number, Key[]> = {
   // 1 hook: low beside the track as the train charges at us; cut to the trumpeters blaring as the car rides past
-  1: [{ f: 0, s: cam(0, L([9, 1.1, 9]), L([-8, 1.7, 0]), 44, -0.03, 0.002, 0.004) }, { f: W.half - 3, cut: true, s: ride(1, [-12.6, 2.0, 4.6], [-13.4, 1.8, 0], 40, 0.03) }],
+  1: [{ f: 0, s: cam(0, L([9, 1.1, 9]), L([-8, 1.7, 0]), 44, -0.03, 0.002, 0.004) }, { f: W.half - 3, cut: true, s: ride(1, [-12.6, 2.75, 4.3], [-13.4, 2.45, 0], 38, 0.03) }],
   // 2 Doppler at his window at night, the telescope beside him
   2: [{ f: 109, s: cam(109, St([-0.6, 1.6, 2.3]), St([1.3, 1.5, -1.3]), 40, 0.03) }],
   3: [{ f: 193, s: SC(193) }],

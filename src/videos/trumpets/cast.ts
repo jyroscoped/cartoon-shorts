@@ -313,7 +313,7 @@ const shake = (f: number, f0: number, f1: number) => (f < f0 || f > f1 ? 0 : q(0
 /** a trumpet held to the lips (screen right of the face); blast 0..1, frozen */
 const horn = (out: Stage, cam: CamInfo, at: V3, t: number, blast = 1, frozen = false, k = 1) => {
   const ph = q((t * 2) % 1, 8), b = q(blast, 4);
-  fxAt(out, `tr${b}|${frozen}|${ph}`, 300, 200, (p) => fxTrumpet(p, b, frozen, ph), off(cam, at, 0.36 * k, 1.36 * k, 0.25), 0.42 * k, 0.28 * k);
+  fxAt(out, `tr${b}|${frozen}|${ph}`, 300, 200, (p) => fxTrumpet(p, b, frozen, ph), off(cam, at, 0.29 * k, 1.33 * k, 0.25), 0.42 * k, 0.28 * k);
 };
 /** the world y of the car floor and the footplate */
 const deckY = () => D0 + 0.32 + CAR_Y;
@@ -376,7 +376,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
     }
     case "high": case "low": {
       const x = onTrain(out, cam, id, f, t);
-      const hi = s.crowd === "high", at = R_L([hi ? 1.4 : -1.4, 0, 6.6]);
+      const hi = s.crowd === "high", at = R_L([hi ? 0.9 : -0.9, 0, 6.6]);
       add(out, cam, EARS[hi ? 3 : 1], at, { mode: "stand", expr: hi ? (f >= W.high - 3 ? "pained" : "stern") : f >= W.low - 3 ? "dazed" : "pained", blink: lidAt(t, 1103), look: hi ? -1 : 1 }, { near: 1.6 });
       carNotes(out, x, t, 2.0);
       break;

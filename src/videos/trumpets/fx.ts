@@ -73,9 +73,10 @@ export const fxNotes = (p: Pen, dir: number, u: number, col = "#2b2730") => {
 };
 /** snow (and with hail > 0, white pellets streaking down) across a 1000 x 1000 sheet near the lens; t in seconds */
 export const fxWeather = (p: Pen, t: number, hail: number) => {
-  for (let i = 0; i < 70; i++) {
-    const x = (hsh(i, 1) * 1000 + 40 * Math.sin(t * 1.3 + i)) % 1000, y = (hsh(i, 2) * 1000 + t * (90 + 60 * hsh(i, 3))) % 1000, r = 5 + 9 * hsh(i, 4);
-    p.ell(x, y, r, r, "rgba(255,255,255,0.9)", 0);
+  for (let i = 0; i < 140; i++) {
+    const near = hsh(i, 7) > 0.8, x = (hsh(i, 1) * 1000 + 40 * Math.sin(t * 1.3 + i)) % 1000, y = (hsh(i, 2) * 1000 + t * (near ? 140 : 60 + 40 * hsh(i, 3))) % 1000;
+    const r = near ? 4 + 3 * hsh(i, 4) : 1.6 + 2 * hsh(i, 4);
+    p.ell(x, y, r, r, near ? "rgba(255,255,255,0.8)" : "rgba(250,252,255,0.65)", 0);
   }
   if (hail > 0) for (let i = 0; i < Math.round(60 * hail); i++) {
     const x = (hsh(i, 5) * 1000 - t * 120) % 1000 + (t * 120 > 0 ? 1000 : 0), y = (hsh(i, 6) * 1000 + t * 900) % 1000;
