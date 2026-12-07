@@ -1,0 +1,31 @@
+{
+  "name": "tudor",
+  "title": "The Man Who Sold Winter",
+  "title_words": 5,
+  "hook": "Who would try to sell frozen pond water to people in the tropics?",
+  "hook_words": 13,
+  "ending": "Turns out it was right. It was no joke.",
+  "lines": 23,
+  "script_words": 254,
+  "duration_s": null,
+  "wps": null,
+  "verifier_r1": null,
+  "verifier_r2": null,
+  "video_id": "_zV8hL_1e28",
+  "uploaded_at": "2026-12-07T04:33:59+00:00",
+  "labels": {
+    "hook_type": "question",
+    "title_style": "character",
+    "ending_type": "callback-twist",
+    "year": 1806,
+    "place": "USA",
+    "mechanism": "insulation",
+    "danger_or_death": false,
+    "animal_character": false,
+    "thumb_source": "frame",
+    "thumb_subject": "face",
+    "thumb_face_emotion": "fear",
+    "thumb_text": "none",
+    "thumb_palette": "bright-contrast"
+  }
+}

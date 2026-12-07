@@ -27,4 +27,4 @@ Status: approved by score (FULL AUTO, auto mode) on 2026-12-06. Ready for BATCH 
 ## Queue
 | # | name | title | composition | branch | status |
 |---|---|---|---|---|---|
-| 1 | tudor | The Man Who Sold Winter | TudorShort | short/tudor | building |
+| 1 | tudor | The Man Who Sold Winter | TudorShort | short/tudor | done |
