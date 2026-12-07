@@ -1,126 +1,172 @@
-// The heroes of "Out of Tune on Purpose": our own cartoon steam train (a green locomotive with a tall flared chimney,
-// a brass dome and bands, red spoked wheels and an open-sided cab, a little tender, and the open car the trumpeters
-// stand in), Doppler's brass telescope on its tripod, Buys Ballot's cup wind gauge in the square, and the snow that
-// lies on the polder in February. Posed every frame from story.ts propPose (train position, gauge spin, snow).
+// The heroes of "Is It a Boat or a Plane?": our own cartoon hovercraft (an oval white hull with a red band, a big fan
+// in a round duct amidships, a small glazed cockpit at the bow, a guard rail; it hovers on its air with a ring of
+// spray), the hire rowing boats on the Norfolk river, the two tins and the kitchen scales (the pan sinks), the balsa
+// model (in the kitchen and on a stand in the ministry), and the steel filing cabinet whose top drawer swallows the
+// folder. Posed every frame from story.ts propPose.
 import * as THREE from "three";
 import { Batch, lam } from "../../engine/build";
-import { rep, planksHD, ctex } from "../../engine/paint";
-import { D0, ROOM2, LINE, SQ, STATION, CAR_Y, PropPose, V3 } from "./story";
+import { rep, planksHD } from "../../engine/paint";
+import { D0, ROOM, ROOM2, RIVER, BOAT_Z, boatX, SCALES, TINS, MODEL_K, CABINET, STAND, WATER_Y, PropPose, V3 } from "./story";
 
-const brass = () => lam("brassHero", () => ({ color: "#e0aa48" }));
 const iron = () => lam("ironHero", () => ({ color: "#3a3e48" }));
-const green = () => lam("locoGreen", () => ({ color: "#2f7a4a" }));
-const red = () => lam("locoRed", () => ({ color: "#c8382e" }));
+const white = () => lam("hullWhite", () => ({ color: "#eef0ee" }));
+const red = () => lam("hullRed", () => ({ color: "#c8382e" }));
+const grey = () => lam("hullGrey", () => ({ color: "#8a929c" }));
+const tinMat = () => lam("tinSilver", () => ({ color: "#c9ced6" }));
 const wood = () => lam("heroWood", () => ({ map: rep(planksHD(), 0.4, 0.4), color: "#d49a5a" }));
-const woodD = () => lam("heroWoodD", () => ({ map: rep(planksHD(), 0.4, 0.4), color: "#a5683a" }));
+const balsa = () => lam("balsa", () => ({ color: "#f0d9a8" }));
 const shadowAll = (g: THREE.Object3D) => g.traverse((o) => { const m = o as THREE.Mesh; if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
-
-/** a spoked wheel (radius r) in the x-y plane, axle along z */
-const wheel = (r: number, mat: THREE.Material) => {
-  const g = new THREE.Group(), b = new Batch();
-  b.add(new THREE.TorusGeometry(r, r * 0.12, 8, 28), mat);
-  b.add(new THREE.CylinderGeometry(r * 0.2, r * 0.2, 0.12, 12).rotateX(Math.PI / 2), mat);
-  for (let k = 0; k < 6; k++) b.add(new THREE.BoxGeometry(r * 1.9, r * 0.09, 0.05).rotateZ((k * Math.PI) / 6), mat);
-  b.build(g, false);
-  return g;
-};
-
-/** the train, front of the locomotive at local x = 0, track along x, rails at y = 0 (local) */
-const makeTrain = () => {
-  const g = new THREE.Group(), b = new Batch(), wheels: THREE.Group[] = [];
-  // locomotive: frame, boiler, smokebox, chimney, dome, cab
-  b.add(new THREE.BoxGeometry(6.0, 0.25, 1.9).translate(-3.0, 0.75, 0), iron());
-  b.add(new THREE.BoxGeometry(0.2, 0.5, 2.0).translate(-0.1, 0.62, 0), red());                  // buffer beam
-  for (const s of [-1, 1]) b.add(new THREE.CylinderGeometry(0.1, 0.1, 0.3, 10).rotateZ(Math.PI / 2).translate(0.15, 0.7, s * 0.7), iron());
-  b.add(new THREE.CylinderGeometry(0.72, 0.72, 4.2, 24).rotateZ(Math.PI / 2).translate(-2.6, 1.62, 0), green());
-  b.add(new THREE.CylinderGeometry(0.78, 0.78, 0.7, 24).rotateZ(Math.PI / 2).translate(-0.75, 1.62, 0), iron());
-  for (const x of [-1.4, -2.6, -3.8]) b.add(new THREE.TorusGeometry(0.73, 0.04, 6, 24).rotateY(Math.PI / 2).translate(x, 1.62, 0), brass());
-  b.add(new THREE.CylinderGeometry(0.2, 0.17, 1.3, 14).translate(-0.8, 2.85, 0), iron());
-  b.add(new THREE.CylinderGeometry(0.42, 0.2, 0.55, 14).translate(-0.8, 3.7, 0), iron());          // flared top
-  b.add(new THREE.SphereGeometry(0.34, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2).translate(-2.7, 2.28, 0), brass());
-  // open cab: floor, a front plate with round windows, four posts and a roof
-  b.add(new THREE.BoxGeometry(1.8, 0.12, 2.1).translate(-5.3, CAR_Y - 0.06, 0), woodD());
-  b.add(new THREE.BoxGeometry(0.12, 1.5, 2.0).translate(-4.55, CAR_Y + 0.75, 0), green());
-  for (const s of [-1, 1]) b.add(new THREE.CircleGeometry(0.2, 16).rotateY(Math.PI / 2).translate(-4.48, CAR_Y + 1.15, s * 0.5), lam("cabGlass", () => ({ color: "#bfe6f2" })));
-  for (const [x, z] of [[-4.5, -1.0], [-4.5, 1.0], [-6.15, -1.0], [-6.15, 1.0]] as const) b.add(new THREE.BoxGeometry(0.08, 2.2, 0.08).translate(x, CAR_Y + 1.1, z), green());
-  b.add(new THREE.BoxGeometry(2.0, 0.1, 2.3).translate(-5.33, CAR_Y + 2.25, 0), lam("cabRoof", () => ({ color: "#5e3b2c" })));
-  // tender: a low box of coal
-  b.add(new THREE.BoxGeometry(3.0, 1.0, 1.9).translate(-8.0, 1.1, 0), green());
-  b.add(new THREE.BoxGeometry(2.8, 0.25, 1.7).translate(-8.0, 1.7, 0), lam("coal", () => ({ color: "#2a2830" })));
-  b.add(new THREE.BoxGeometry(3.2, 0.25, 1.9).translate(-8.0, 0.55, 0), iron());
-  // the open car: a flat bed with low plank sides
-  b.add(new THREE.BoxGeometry(7.6, 0.3, 2.3).translate(-13.8, CAR_Y - 0.15, 0), wood());
-  for (const s of [-1, 1]) b.add(new THREE.BoxGeometry(7.6, 0.42, 0.08).translate(-13.8, CAR_Y + 0.21, s * 1.13), woodD());
-  for (const x of [-10.0, -17.6]) b.add(new THREE.BoxGeometry(0.08, 0.42, 2.3).translate(x, CAR_Y + 0.21, 0), woodD());
-  b.add(new THREE.BoxGeometry(7.4, 0.2, 1.6).translate(-13.8, 0.6, 0), iron());
-  b.build(g, false);
-  // wheels: big drivers on the locomotive, small ones under the tender and the car
-  const wr = lam("locoWheel", () => ({ color: "#9e2f28" })), wi = iron();
-  for (const [x, r] of [[-1.2, 0.5], [-3.2, 0.85], [-5.0, 0.85], [-7.2, 0.45], [-8.8, 0.45], [-11.0, 0.45], [-16.6, 0.45]] as const)
-    for (const s of [-1, 1]) { const w = wheel(r, r > 0.6 ? wr : wi); w.position.set(x, r, s * 0.82); g.add(w); wheels.push(w); }
-  shadowAll(g);
-  return { g, wheels };
-};
-
-/** Doppler's telescope on a wooden tripod, pointing out of the window */
-const makeScope = () => {
-  const g = new THREE.Group(), b = new Batch();
-  for (let k = 0; k < 3; k++) { const a = (k / 3) * Math.PI * 2; b.add(new THREE.CylinderGeometry(0.02, 0.025, 1.3, 6).translate(0, 0.62, 0).rotateZ(0.22).rotateY(a), wood()); }
-  const tube = new THREE.CylinderGeometry(0.06, 0.045, 1.0, 16).rotateZ(Math.PI / 2 - 0.45).translate(0, 1.38, 0);
-  b.add(tube, brass());
-  b.add(new THREE.CylinderGeometry(0.075, 0.075, 0.12, 16).rotateZ(Math.PI / 2 - 0.45).translate(0.44, 1.6, 0), brass());
-  b.build(g, false);
-  shadowAll(g);
-  return g;
-};
-
-/** the cup wind gauge on a post: four cups on a spinning cross */
-const makeGauge = () => {
-  const g = new THREE.Group(), b = new Batch();
-  b.add(new THREE.CylinderGeometry(0.05, 0.07, 2.6, 8).translate(0, 1.3, 0), woodD());
-  b.build(g, false);
-  const rot = new THREE.Group(); rot.position.y = 2.65;
-  const rb = new Batch();
-  for (let k = 0; k < 4; k++) {
-    const a = (k * Math.PI) / 2;
-    rb.add(new THREE.BoxGeometry(0.6, 0.025, 0.025).translate(0.3, 0, 0).rotateY(a), iron());
-    rb.add(new THREE.SphereGeometry(0.09, 12, 8, 0, Math.PI).rotateY(Math.PI / 2).translate(0.6, 0, 0.05).rotateY(a), brass());
-  }
-  rb.build(rot, false);
-  g.add(rot);
-  shadowAll(g);
-  return { g, rot };
-};
-
-const snowTex = () => ctex("snowGround", 512, 512, (g, r) => {
-  g.fillStyle = "#eef2f6"; g.fillRect(0, 0, 512, 512);
-  for (let i = 0; i < 900; i++) { g.fillStyle = r() < 0.5 ? "rgba(200,212,228,0.35)" : "rgba(255,255,255,0.6)"; g.beginPath(); g.ellipse(r() * 512, r() * 512, 4 + r() * 18, 2 + r() * 8, 0, 0, Math.PI * 2); g.fill(); }
-});
-
 const put = (o: THREE.Object3D, base: V3, d: V3, yaw = 0) => { o.position.set(base[0] + d[0], base[1] + d[1], base[2] + d[2]); o.rotation.y = yaw; };
+
+/** the craft: centre at local 0, bow toward -x, hull bottom at y = 0; deck at y = 0.9. Returns the fan rotor too */
+const makeCraft = (mini = false) => {
+  const g = new THREE.Group(), b = new Batch();
+  const hullW = mini ? balsa() : white(), band = mini ? lam("balsaD", () => ({ color: "#d8b77a" })) : red();
+  b.add(new THREE.CylinderGeometry(1, 1.06, 0.7, 48).scale(4.6, 1, 3.6).translate(0, 0.35, 0), hullW);
+  b.add(new THREE.CylinderGeometry(1.07, 1.07, 0.2, 48).scale(4.6, 1, 3.6).translate(0, 0.78, 0), band);
+  b.add(new THREE.CylinderGeometry(1, 1, 0.04, 48).scale(4.4, 1, 3.4).translate(0, 0.9, 0), mini ? balsa() : grey());
+  // the fan duct amidships (slightly aft), dark inside
+  b.add(new THREE.CylinderGeometry(1.25, 1.25, 1.3, 32, 1, true).translate(0.6, 1.5, 0), hullW);
+  b.add(new THREE.TorusGeometry(1.25, 0.08, 8, 32).rotateX(Math.PI / 2).translate(0.6, 2.15, 0), band);
+  b.add(new THREE.CircleGeometry(1.2, 32).rotateX(-Math.PI / 2).translate(0.6, 1.0, 0), iron());
+  // the cockpit at the bow: a low cabin with a glazed front
+  b.add(new THREE.BoxGeometry(1.4, 0.9, 1.8).translate(-3.0, 1.35, 0), hullW);
+  b.add(new THREE.BoxGeometry(0.06, 0.45, 1.6).translate(-3.72, 1.5, 0), lam("cockpitGlass", () => ({ color: "#9fd0e8" })));
+  for (const s of [-1, 1]) b.add(new THREE.BoxGeometry(1.0, 0.4, 0.06).translate(-3.0, 1.5, s * 0.92), lam("cockpitGlass", () => ({ color: "#9fd0e8" })));
+  // a guard rail round the deck edge
+  for (let k = 0; k < 20; k++) {
+    const a = (k / 20) * Math.PI * 2, x = Math.cos(a) * 4.3, z = Math.sin(a) * 3.3;
+    if (x < -2.2 && Math.abs(z) < 1.2) continue;
+    b.add(new THREE.CylinderGeometry(0.025, 0.025, 0.7, 6).translate(x, 1.25, z), iron());
+  }
+  b.add(new THREE.TorusGeometry(1, 0.025, 6, 64).rotateX(Math.PI / 2).scale(4.3, 1, 3.3).translate(0, 1.6, 0), iron());
+  b.build(g, false);
+  const rotor = new THREE.Group(); rotor.position.set(0.6, 1.45, 0);
+  const rb = new Batch();
+  for (let k = 0; k < 6; k++) rb.add(new THREE.BoxGeometry(2.2, 0.04, 0.32).rotateX(0.35).rotateY((k * Math.PI) / 3).translate(0, 0, 0), grey());
+  rb.add(new THREE.CylinderGeometry(0.25, 0.25, 0.3, 16), iron());
+  rb.build(rotor, false);
+  g.add(rotor);
+  shadowAll(g);
+  return { g, rotor };
+};
+
+/** a hire rowing boat: pointed bow toward -x, oars shipped */
+const makeBoat = (col: string) => {
+  const g = new THREE.Group(), b = new Batch();
+  const sh = new THREE.Shape();
+  sh.moveTo(-1.8, 0); sh.quadraticCurveTo(-0.6, 0.62, 1.4, 0.58); sh.lineTo(1.4, -0.58); sh.quadraticCurveTo(-0.6, -0.62, -1.8, 0);
+  const hull = new THREE.ExtrudeGeometry(sh, { depth: 0.5, bevelEnabled: false }).rotateX(Math.PI / 2).translate(0, 0.5, 0);
+  b.add(hull, lam("boat" + col, () => ({ color: col })));
+  const inner = new THREE.ExtrudeGeometry(sh, { depth: 0.05, bevelEnabled: false }).rotateX(Math.PI / 2).scale(0.9, 1, 0.85).translate(0, 0.3, 0);
+  b.add(inner, wood());
+  for (const x of [-0.3, 0.7]) b.add(new THREE.BoxGeometry(0.22, 0.05, 1.0).translate(x, 0.42, 0), wood());
+  for (const s of [-1, 1]) b.add(new THREE.BoxGeometry(2.4, 0.04, 0.08).rotateY(s * 0.08).translate(0.1, 0.5, s * 0.5), wood());
+  b.build(g, false);
+  shadowAll(g);
+  return g;
+};
+
+/** the kitchen scales: a base, a column and the pan (returned to sink) */
+const makeScales = () => {
+  const g = new THREE.Group(), b = new Batch();
+  b.add(new THREE.BoxGeometry(0.3, 0.06, 0.22).translate(0, 0.03, 0), lam("scaleBase", () => ({ color: "#d8443a" })));
+  b.add(new THREE.CylinderGeometry(0.03, 0.04, 0.16, 10).translate(0, 0.14, 0), iron());
+  b.add(new THREE.CylinderGeometry(0.075, 0.075, 0.02, 24).rotateX(Math.PI / 2).translate(0, 0.11, 0.115), lam("dialFace", () => ({ color: "#f6f1e2" })));
+  b.build(g, false);
+  const pan = new THREE.Group(), pb = new Batch();
+  pb.add(new THREE.CylinderGeometry(0.15, 0.11, 0.035, 28), lam("panBrass", () => ({ color: "#d9a441" })));
+  pb.build(pan, false);
+  pan.position.y = 0.24;
+  g.add(pan);
+  const needle = new THREE.Mesh(new THREE.BoxGeometry(0.006, 0.06, 0.004).translate(0, 0.03, 0), lam("needle", () => ({ color: "#2a2a3a" })));
+  needle.position.set(0, 0.11, 0.128); g.add(needle);
+  shadowAll(g);
+  return { g, pan, needle };
+};
+
+/** the two tins upside down on a wire stand over the pan, the cat food tin inside the coffee tin, a tube in the top */
+const makeTins = () => {
+  const g = new THREE.Group(), b = new Batch();
+  b.add(new THREE.CylinderGeometry(0.1, 0.1, 0.17, 24, 1, true).translate(0, 0.085, 0), tinMat());
+  b.add(new THREE.CylinderGeometry(0.101, 0.101, 0.06, 24, 1, true).translate(0, 0.09, 0), lam("coffeeLabel", () => ({ color: "#6a3a28" })));
+  b.add(new THREE.CircleGeometry(0.1, 24).rotateX(-Math.PI / 2).translate(0, 0.17, 0), tinMat());
+  b.add(new THREE.CylinderGeometry(0.07, 0.07, 0.06, 20).translate(0, 0.03, 0), lam("catLabel", () => ({ color: "#3a7ab8" })));
+  b.add(new THREE.CircleGeometry(0.07, 20).rotateX(Math.PI / 2).translate(0, -0.001, 0), tinMat());
+  b.add(new THREE.CylinderGeometry(0.018, 0.018, 0.22, 8).translate(0, 0.28, 0), lam("tube", () => ({ color: "#5a5a62" })));
+  b.add(new THREE.CylinderGeometry(0.018, 0.018, 0.5, 8).rotateZ(Math.PI / 2).translate(-0.25, 0.39, 0), lam("tube", () => ({ color: "#5a5a62" })));
+  for (const s of [-1, 1]) b.add(new THREE.CylinderGeometry(0.006, 0.006, 0.42, 6).translate(s * 0.11, -0.12, 0), iron());
+  b.build(g, false);
+  shadowAll(g);
+  return g;
+};
+
+/** a grey steel filing cabinet (3 drawers); the top drawer slides out along +z with a folder in it */
+const makeCabinet = () => {
+  const g = new THREE.Group(), b = new Batch(), st = lam("cabinetSteel", () => ({ color: "#7d8a86" }));
+  b.add(new THREE.BoxGeometry(0.62, 1.32, 0.66).translate(0, 0.66, 0), st);
+  for (const y of [0.25, 0.68]) { b.add(new THREE.BoxGeometry(0.56, 0.38, 0.02).translate(0, y, 0.335), st); b.add(new THREE.BoxGeometry(0.16, 0.03, 0.04).translate(0, y + 0.08, 0.35), iron()); }
+  b.build(g, false);
+  const dr = new THREE.Group(), db = new Batch();
+  db.add(new THREE.BoxGeometry(0.56, 0.38, 0.02).translate(0, 0, 0.335), st);
+  db.add(new THREE.BoxGeometry(0.16, 0.03, 0.04).translate(0, 0.08, 0.35), iron());
+  db.add(new THREE.BoxGeometry(0.54, 0.3, 0.6).translate(0, -0.02, 0.03), lam("drawerIn", () => ({ color: "#5d6864" })));
+  db.add(new THREE.BoxGeometry(0.46, 0.28, 0.03).rotateX(-0.15).translate(0, 0.08, 0.1), lam("folder", () => ({ color: "#e2c98a" })));
+  db.build(dr, false);
+  dr.position.y = 1.12;
+  g.add(dr);
+  shadowAll(g);
+  return { g, dr };
+};
+
+/** a spray ring under the craft: a flat translucent white ring at the waterline */
+const sprayRing = () => {
+  const m = new THREE.Mesh(new THREE.RingGeometry(0.9, 1.25, 48).rotateX(-Math.PI / 2).scale(4.6, 1, 3.6), new THREE.MeshBasicMaterial({ color: "#ffffff", transparent: true, opacity: 0.55, depthWrite: false }));
+  return m;
+};
 
 export class Hero {
   group = new THREE.Group();
-  private train = makeTrain();
-  private gauge = makeGauge();
-  private snow: THREE.Mesh;
+  private craft = makeCraft();
+  private spray = sprayRing();
+  private boats: THREE.Group[] = [];
+  private scales = makeScales();
+  private models = [makeCraft(true), makeCraft(true)];
+  private cab = makeCabinet();
   constructor() {
-    this.group.add(this.train.g);
-    const scope = makeScope(); put(scope, ROOM2, [1.9, 0, -1.9], -0.5); this.group.add(scope);
-    put(this.gauge.g, SQ, [-1.4, 0, 4.3]); this.group.add(this.gauge.g);
-    // snow over the station end of the line (shown only in the February shots)
-    this.snow = new THREE.Mesh(new THREE.PlaneGeometry(260, 200).rotateX(-Math.PI / 2), new THREE.MeshLambertMaterial({ map: rep(snowTex(), 26, 20) }));
-    this.snow.position.set(LINE[0] + STATION, D0 + 0.03, LINE[2] + 20); this.snow.receiveShadow = true;
-    this.group.add(this.snow);
+    this.group.add(this.craft.g, this.spray);
+    ["#2f6a9a", "#c8573a", "#3a7a5a", "#d9a441", "#7a4a8a"].forEach((c) => { const bt = makeBoat(c); this.boats.push(bt); this.group.add(bt); });
+    put(this.scales.g, ROOM, SCALES); this.group.add(this.scales.g);
+    const tins = makeTins(); put(tins, ROOM, [TINS[0] + 0.55, TINS[1] + 0.47, TINS[2]]); this.group.add(tins);
+    this.models.forEach((m) => { m.g.scale.setScalar(0.07); this.group.add(m.g); });
+    put(this.models[0].g, ROOM, MODEL_K);
+    // the ministry: a little stand for the model, and the cabinet
+    const stand = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.4, 0.85, 20).translate(0, 0.425, 0), wood());
+    put(stand, ROOM2, STAND); stand.castShadow = stand.receiveShadow = true; this.group.add(stand);
+    put(this.models[1].g, ROOM2, [STAND[0], 0.86, STAND[2]], 0.6);
+    put(this.cab.g, ROOM2, CABINET, 0.25); this.group.add(this.cab.g);
   }
   update(_id: number, p: PropPose) {
-    const on = Number.isFinite(p.train);
-    this.train.g.visible = on;
-    if (on) {
-      this.train.g.position.set(LINE[0] + p.train, D0 + 0.32, LINE[2]);
-      for (const w of this.train.wheels) w.rotation.z = -p.train / 0.6;
+    const c = p.craft;
+    this.craft.g.visible = this.spray.visible = !!c;
+    if (c) {
+      this.craft.g.position.set(c.at[0], c.at[1] + c.lift, c.at[2]);
+      this.craft.g.rotation.y = c.yaw;
+      this.craft.rotor.rotation.y = c.fan;
+      this.spray.visible = c.lift > 0.1;
+      this.spray.position.set(c.at[0], c.at[1] + 0.03, c.at[2]);
+      this.spray.rotation.y = c.yaw;
     }
-    this.gauge.rot.rotation.y = p.vane;
-    this.snow.visible = p.snow > 0;
+    const boatsOn = p.id <= 4;
+    this.boats.forEach((bt, k) => {
+      bt.visible = boatsOn;
+      bt.position.set(RIVER[0] + boatX(k, p.f), D0 + WATER_Y - 0.15 + 0.03 * Math.sin(p.t * 2 + k), RIVER[2] + BOAT_Z[k]);
+      bt.rotation.z = 0.02 * Math.sin(p.t * 1.7 + k);
+    });
+    this.scales.pan.position.y = 0.24 - 0.05 * p.pan;
+    this.scales.needle.rotation.z = -2.2 * p.pan;
+    this.models[0].g.position.y = ROOM[1] + MODEL_K[1] + p.model;
+    this.models[1].g.position.y = ROOM2[1] + 0.86 + (p.id === 8 || p.id === 9 ? 0.05 + 0.03 * Math.sin(p.t * 4) : 0);
+    this.cab.dr.position.z = 0.42 * p.drawer;
   }
 }

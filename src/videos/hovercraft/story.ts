@@ -1,11 +1,12 @@
-// Timeline of "Out of Tune on Purpose" (1845: Buys Ballot doubts Doppler, loads trumpeters onto an open train car, is
-// hailed off in February, tries again in June on the line from Utrecht to Maarssen and hears the note go half a tone
-// high coming and half a tone low going): shots timed to the voice words (voice/trumpets/words.json, frames = s x 30),
-// the train posed per frame, and the camera grammar of the earlier shorts: smootherstep glides, every hold creeps in,
+// Timeline of "Is It a Boat or a Plane?" (1955: Christopher Cockerell, who hires out boats on the Norfolk rivers, puts
+// a cat food tin inside a coffee tin, blows air through them onto kitchen scales, builds a balsa model, is passed
+// between the Navy, the Air Force and the Army, gets his idea stamped secret, and in July 1959 crosses the Channel on
+// the full-size craft): shots timed to the voice words (voice/hovercraft/words.json, frames = s x 30), the craft and
+// the boats posed per frame, and the camera grammar of the earlier shorts: smootherstep glides, every hold creeps in,
 // big reframes are cuts, impacts are 7-frame kicks.
 import type { LightName } from "../../engine/lights";
 export const FPS = 30;
-export const TOTAL = 2041;
+export const TOTAL = 1920;
 export const D0 = 0.2; // ground level (m)
 export type V3 = [number, number, number];
 
@@ -15,80 +16,82 @@ export const easeOut = (u: number) => 1 - (1 - clamp01(u)) ** 4;
 const T = (f: number) => f / FPS;
 const add3 = (a: V3, b: V3): V3 => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
 
-// ---------------- key word frames (voice/trumpets/words.json) ----------------
+// ---------------- key word frames (voice/hovercraft/words.json) ----------------
 export const W = {
-  steam: 3, train: 13, car: 29, trumpeters: 39, half: 66, note: 72, proved: 78, strange: 85, idea: 98,
-  y1842: 118, christian: 150, doppler: 159, makes: 169, bold: 176, claim: 185,
-  star: 200, rushing: 210, toward: 218, should: 227, look: 232, bluer: 236, rushing2: 256, away: 263, redder: 272,
-  utrecht: 312, young: 330, dutch: 336, scientist: 342, named: 359, buys: 365, ballot: 371, doesnt: 382, believe: 394,
-  nobody: 415, race: 428, star2: 434, but: 443, race2: 463, sound: 487,
-  february: 516, y1845: 530, loads: 551, musicians: 554, onto: 565, open: 575, train2: 582, car2: 585,
-  plan: 607, hold: 616, steady: 626, note2: 636, train3: 650, rushes: 655, past: 664, musicians2: 669, tracks: 693,
-  hail: 705, snow: 715, have: 723, other: 729, plans: 733,
-  frozen: 752, fingers: 761, experiment: 780, cancelled: 793,
-  june: 814, try: 827, again: 834, line: 858, utrecht2: 870, maarssen: 882,
-  buys2: 900, ballot2: 906, rides: 916, front: 926, locomotive: 947, itself: 960,
-  train4: 980, charges: 989, past2: 999, trumpets: 1018, blaring: 1026, listeners: 1043, frown: 1054,
-  coming: 1071, closer: 1077, note3: 1096, sounds: 1100, half2: 1108, tone: 1114, too: 1122, high: 1126,
-  going: 1139, away2: 1144, half3: 1153, tone2: 1160, too2: 1165, low: 1170,
-  luckily: 1183, doppler2: 1196, trumpets2: 1219, agree: 1229, him: 1240,
-  unluckily: 1251, buys3: 1268, ballot3: 1275, just: 1297, proved2: 1303, man: 1314, doubted: 1324,
-  see: 1342, sound2: 1348, travels: 1356, waves: 1370, squeezed: 1381, air: 1393,
-  imagine: 1406, friend: 1417, throwing: 1430, ball: 1449, second: 1466, walking: 1480, toward2: 1490,
-  ball2: 1512, shorter: 1524, trip: 1534, arrive: 1549, closer2: 1556, together: 1564, walk: 1586, away3: 1592, spread: 1609, out: 1616,
-  squashed: 1626, waves2: 1634, sound3: 1642, higher: 1649, stretched: 1666, waves3: 1674, sound4: 1683, lower: 1690,
-  why: 1709, siren: 1719, drops: 1728, pitch: 1737, ambulance: 1750, passes: 1764,
-  buys4: 1781, ballot4: 1787, went: 1801, found: 1813, dutch2: 1824, weather: 1831, institute: 1837,
-  measure: 1866, wind: 1874, inside: 1889, rain: 1901, showers: 1907, today: 1918,
-  doppler3: 1934, radar: 1943, same: 1966, trick: 1972, trumpet: 1986, train5: 1995,
-
+  y1955: 2, english: 40, boat: 50, man: 56, decides: 63, boats: 75, are: 83, doing: 86, all: 95, wrong: 101,
+  christopher: 115, cockerell: 125, rents: 136, out: 142, boats2: 146, norfolk: 156, barely: 180, pays: 190,
+  boats3: 209, are2: 215, slow: 216, because: 234, water: 241, drags: 249, every: 264, hull: 269,
+  he: 287, wonders: 289, boat2: 320, floated: 328, above: 343, water2: 350,
+  he2: 364, puts: 366, empty: 374, cat: 382, food: 388, tin: 395, inside: 409, coffee: 420, tin2: 430,
+  he3: 443, blows: 445, air: 455, through: 460, them: 467, onto: 472, kitchen: 477, scales: 485,
+  pan: 506, sinks: 513, under: 520, nothing: 524, but: 535, air2: 540,
+  he4: 553, builds: 555, balsa: 564, wood: 574, model: 579, files: 595, patent: 606, shows: 628, armed: 643, forces: 650,
+  navy: 671, says: 680, plane: 691, air3: 717, force: 721, says2: 731, boat3: 739, army: 758, isnt: 773, interested: 778,
+  government: 805, stamps: 814, secret: 824,
+  luckily: 840, his: 851, idea: 856, perfectly: 874, safe: 885,
+  unluckily: 902, because2: 926, locked: 936, drawer: 948,
+  you: 964, see: 966, air4: 978, blown: 982, open: 1000, box: 1007, escapes: 1022, sides: 1041,
+  but2: 1059, blow: 1062, through2: 1070, ring: 1076, around: 1083, edge: 1094, ring2: 1115, becomes: 1122, wall: 1131, air5: 1146,
+  air6: 1162, trapped: 1165, inside2: 1173, pushes: 1191, whole: 1205, floor: 1210, once: 1222,
+  gentle: 1238, push: 1246, over: 1253, big: 1259, floor2: 1264, lifts: 1274, heavy: 1282, load: 1289, like: 1310, air7: 1317, hockey: 1325, puck: 1334,
+  no: 1354, hull2: 1358, water3: 1369, almost: 1386, nothing2: 1395, drags2: 1402,
+  y1958: 1425, secret2: 1451, lifted: 1464, full: 1488, size: 1495, craft: 1505, built: 1516,
+  carries: 1529, four: 1536, men: 1541, twenty: 1554, eight: 1562, miles: 1564, hour: 1578,
+  july: 1594, y1959: 1604, crosses: 1642, channel: 1654, calais: 1667, dover: 1680, cockerell2: 1703, board: 1718,
+  fifty: 1733, years: 1739, day: 1752, after: 1764, bleriot: 1769, first: 1780, flew: 1787, across: 1792,
+  navys: 1816, plane2: 1824, finally: 1833, crossed: 1842, channel2: 1854, sea: 1878,
 };
 
 // ---------------- places ----------------
-/** the Utrecht square (our storybook square, reused from the earlier shorts): cobbles |x| < 40, |z| < 24, a canopied
- *  stand on the north side (front edge z = TRIB_Z, deck at TRIB_H) */
+/** a storybook square (kept from the earlier shorts, unused on screen here) */
 export const SQ: V3 = [0, D0, 0];
 export const TRIB_Z = -12.5, TRIB_H = 1.7, TRIB_W = 22;
-/** Buys Ballot's study in Utrecht (day) and Doppler's study (night): interiors, same plan */
+/** Cockerell's kitchen (day) and the ministry office: interiors, one plan */
 export const ROOM: V3 = [-900, D0, 300], ROOM2: V3 = [-900, D0, -300];
-/** the railway line through the polder: the track runs along x at z = LINE z; the station near rel. x = STATION */
-export const LINE: V3 = [700, D0, 700];
-export const STATION = -60, RAIL_Y = 0.32, CAR_Y = 1.12;
-/** the listeners beside the track (rel. to LINE): five musicians in a row on the camera side */
-export const LISTEN: V3[] = [[-3.4, 0, 4.6], [-1.6, 0, 5.2], [0.3, 0, 4.7], [2.1, 0, 5.3], [3.9, 0, 4.8]];
+/** the Norfolk river: water along x at RIVER z (|rel z| < RIVER_W / 2); the staithe (quay) on the camera side near rel. x = STAITHE */
+export const RIVER: V3 = [700, D0, 700];
+export const RIVER_W = 16, STAITHE = -60, WATER_Y = 0.05;
+/** the Channel: open sea round SEA; the white cliffs of Dover along rel. z = CLIFF_Z, a shingle beach in front */
+export const SEA: V3 = [-700, D0, 1400];
+export const CLIFF_Z = -250, BEACH_Z = -232;
 export const CARD_AT: V3 = [0, 150, 1500];
 export const CARD_CAM: V3 = [CARD_AT[0], CARD_AT[1], CARD_AT[2] + 7.6];
+/** kitchen props (rel. ROOM): the scales and tins on the bench; office props (rel. ROOM2) */
+export const SCALES: V3 = [-0.9, 0.95, -2.75], TINS: V3 = [-1.45, 0.95, -2.7], MODEL_K: V3 = [-2.4, 0.95, -2.75];
+export const CABINET: V3 = [-2.9, 0, -3.0], STAND: V3 = [-0.3, 0, 0.6];
 
 // ---------------- shots ----------------
 export type Light = LightName;
-export type Crowd = "hook" | "doppler" | "starcard" | "buys" | "race" | "load" | "hail" | "june" | "pass" | "high" | "low"
-  | "luckily" | "unluckily" | "wavecard" | "ballcard" | "pitchcard" | "sirencard" | "institute" | "radarcard" | "ending";
+export type Crowd = "hook" | "hire" | "slow" | "wonder" | "tins" | "blow" | "sinks" | "model" | "forces" | "stamp" | "luckily"
+  | "unluckily" | "boxcard" | "ringcard" | "trapcard" | "puckcard" | "dragcard" | "built" | "carries" | "channel" | "bleriot" | "ending";
 export type ShotDef = { id: number; a: number; b: number; light: Light; crowd: Crowd; sunAz?: number; sunEl?: number; pool?: number; snow?: number };
 export const SHOTS: ShotDef[] = [
-  { id: 1, a: 0, b: 113, light: "day", crowd: "hook" },
-  { id: 2, a: 113, b: 197, light: "lamp", crowd: "doppler" },
-  { id: 3, a: 197, b: 303, light: "day", crowd: "starcard" },
-  { id: 4, a: 303, b: 411, light: "day", crowd: "buys", pool: 0.35 },
-  { id: 5, a: 411, b: 505, light: "day", crowd: "race", pool: 0.35 },
-  { id: 6, a: 505, b: 700, light: "day", crowd: "load", snow: 0.6 },
-  { id: 7, a: 700, b: 805, light: "day", crowd: "hail", snow: 1 },
-  { id: 8, a: 805, b: 975, light: "day", crowd: "june" },
-  { id: 9, a: 975, b: 1067, light: "day", crowd: "pass" },
-  { id: 10, a: 1067, b: 1137, light: "day", crowd: "high" },
-  { id: 11, a: 1137, b: 1180, light: "day", crowd: "low" },
-  { id: 12, a: 1180, b: 1248, light: "lamp", crowd: "luckily" },
-  { id: 13, a: 1248, b: 1336, light: "day", crowd: "unluckily" },
-  { id: 14, a: 1336, b: 1402, light: "day", crowd: "wavecard" },
-  { id: 15, a: 1402, b: 1620, light: "day", crowd: "ballcard" },
-  { id: 16, a: 1620, b: 1700, light: "day", crowd: "pitchcard" },
-  { id: 17, a: 1700, b: 1777, light: "day", crowd: "sirencard" },
-  { id: 18, a: 1777, b: 1851, light: "golden", crowd: "institute" },
-  { id: 19, a: 1851, b: 1958, light: "day", crowd: "radarcard" },
-  { id: 20, a: 1958, b: TOTAL, light: "golden", crowd: "ending" },
+  { id: 1, a: 0, b: 112, light: "day", crowd: "hook" },
+  { id: 2, a: 112, b: 202, light: "day", crowd: "hire" },
+  { id: 3, a: 202, b: 282, light: "day", crowd: "slow" },
+  { id: 4, a: 282, b: 360, light: "day", crowd: "wonder" },
+  { id: 5, a: 360, b: 440, light: "day", crowd: "tins", pool: 0.35 },
+  { id: 6, a: 440, b: 500, light: "day", crowd: "blow", pool: 0.35 },
+  { id: 7, a: 500, b: 550, light: "day", crowd: "sinks", pool: 0.35 },
+  { id: 8, a: 550, b: 664, light: "day", crowd: "model", pool: 0.35 },
+  { id: 9, a: 664, b: 800, light: "day", crowd: "forces", pool: 0.35 },
+  { id: 10, a: 800, b: 838, light: "day", crowd: "stamp", pool: 0.35 },
+  { id: 11, a: 838, b: 898, light: "day", crowd: "luckily", pool: 0.35 },
+  { id: 12, a: 898, b: 960, light: "day", crowd: "unluckily", pool: 0.35 },
+  { id: 13, a: 960, b: 1056, light: "day", crowd: "boxcard" },
+  { id: 14, a: 1056, b: 1158, light: "day", crowd: "ringcard" },
+  { id: 15, a: 1158, b: 1234, light: "day", crowd: "trapcard" },
+  { id: 16, a: 1234, b: 1348, light: "day", crowd: "puckcard" },
+  { id: 17, a: 1348, b: 1418, light: "day", crowd: "dragcard" },
+  { id: 18, a: 1418, b: 1520, light: "day", crowd: "built" },
+  { id: 19, a: 1520, b: 1590, light: "day", crowd: "carries" },
+  { id: 20, a: 1590, b: 1728, light: "day", crowd: "channel" },
+  { id: 21, a: 1728, b: 1806, light: "day", crowd: "bleriot" },
+  { id: 22, a: 1806, b: TOTAL, light: "golden", crowd: "ending" },
 ];
 /** crossfades (frames) at place/time changes; a white 4-frame flash after the hook */
-export const XFADE: Record<number, number> = { 3: 8, 4: 10, 6: 12, 8: 14, 12: 10, 13: 10, 14: 8, 15: 8, 16: 8, 17: 8, 18: 10, 19: 8, 20: 12 };
-export const FLASH_AT = 113;
+export const XFADE: Record<number, number> = { 5: 12, 8: 0, 13: 8, 14: 8, 15: 8, 16: 8, 17: 8, 18: 10, 20: 12, 21: 8, 22: 12 };
+export const FLASH_AT = 112;
 
 export const shotAt = (f: number) => SHOTS.find((s) => f >= s.a && f < s.b) ?? SHOTS[SHOTS.length - 1];
 export const layersAt = (f: number): { id: number; alpha: number }[] => {
@@ -99,30 +102,32 @@ export const layersAt = (f: number): { id: number; alpha: number }[] => {
   return [{ id: shotAt(f).id, alpha: 1 }];
 };
 
-// ---------------- the train ----------------
-/** the front of the locomotive, metres along the track from LINE (NaN: no train in this shot) */
-export const trainX = (id: number, f: number): number => {
+// ---------------- the craft and the boats ----------------
+/** the full-size craft: [x, z] rel. to its place (RIVER for 18-19, SEA for 20 and 22), its hover lift (m) and heading
+ *  (0 = bow toward -x on the river, toward -z at sea); null when not in the shot */
+export type Craft = { at: V3; lift: number; yaw: number; fan: number } | null;
+export const craftAt = (id: number, f: number): Craft => {
+  const t = f / FPS;
   switch (id) {
-    case 1: return -30 + 0.5 * f;
-    case 6: case 7: return STATION + 5;
-    case 8: { const u = f - 810; return STATION + 5 + (u < 0 ? 0 : u < 100 ? 0.0025 * u * u : 25 + 0.5 * (u - 100)); }
-    case 9: return -28 + 0.5 * (f - 975);
-    case 10: return -34 + 0.45 * (f - 1067);
-    case 11: return 4 + 0.5 * (f - 1137);
-    case 13: return 60 + 0.5 * (f - 1248);
-    case 20: return -26 + 0.45 * (f - 1958);
-    default: return NaN;
+    case 18: return { at: [RIVER[0] + STAITHE + 12, D0 + 0.02, RIVER[2] + 12.5], lift: 0, yaw: 0, fan: 0 };
+    case 19: return { at: [RIVER[0] + 40 - 0.42 * (f - 1520), D0 + WATER_Y, RIVER[2]], lift: 0.55 + 0.05 * Math.sin(t * 3), yaw: 0, fan: t * 40 };
+    case 20: return { at: [SEA[0], D0 + WATER_Y, SEA[2] + 40 - 0.42 * (f - 1590)], lift: 0.55 + 0.08 * Math.sin(t * 2.2), yaw: -Math.PI / 2, fan: t * 40 };
+    case 22: return { at: [SEA[0] + 6, D0 + WATER_Y, SEA[2] + BEACH_Z + 70 - 0.3 * (f - 1806)], lift: 0.55 + 0.06 * Math.sin(t * 2.2), yaw: -Math.PI / 2, fan: t * 40 };
+    default: return null;
   }
 };
-/** where things sit on the train (rel. to the front): the open car's trumpeters, the footplate */
-export const TRUMP_DX = (i: number) => -16.9 + i * 0.95, TRUMP_DZ = (i: number) => (i % 2 ? -0.45 : 0.45), NTRUMP = 8;
-export const FOOT_DX = -5.0;
+/** the hire boats on the river (shots 1-4): x rel. to RIVER for boat k (they drift slowly toward -x) */
+export const boatX = (k: number, f: number) => STAITHE + [6, -14, 22, -30, 38][k] - 0.035 * f;
+export const BOAT_Z = [-2.5, 2.8, -3.6, 1.6, -1.2];
 
 // ---------------- the posed props ----------------
-export type PropPose = { t: number; id: number; f: number; train: number; vane: number; snow: number };
+export type PropPose = { t: number; id: number; f: number; craft: Craft; pan: number; drawer: number; stamp: number; model: number };
+const panAt = (id: number, f: number) => (id < 6 ? 0 : id === 6 ? 0 : id === 7 ? smooth((f - W.sinks + 6) / 10) : 1);
+const drawerAt = (id: number, f: number) => (id === 11 ? 1 : id === 12 ? 1 - smooth((f - W.locked + 8) / 10) : id === 18 ? smooth((f - W.lifted + 6) / 12) : 0);
 export const propPose = (id: number, f: number): PropPose => {
   const t = f / FPS;
-  return { t, id, f, train: trainX(id, f), vane: id === 18 ? t * 7 : t * 2, snow: SHOTS[id - 1].snow ?? 0 };
+  return { t, id, f, craft: craftAt(id, f), pan: panAt(id, f), drawer: drawerAt(id, f), stamp: id === 10 ? smooth((f - W.secret + 6) / 5) : id > 10 ? 1 : 0,
+    model: id === 8 ? 0.06 + 0.04 * Math.sin(t * 4) : 0 };
 };
 /** no aurora in this short (world.ts reads it for the sky shader) */
 export const aurAt = (_id: number, _f: number) => 0;
@@ -157,62 +162,70 @@ const dolly = (pos: V3, look: V3, k: number, rest: Partial<Cam> = {}): Shot =>
 const cam = (f0: number, pos: V3, look: V3, fov: number, roll = 0, rate = 0.0026, punch = 0.006) =>
   (f: number) => dolly(pos, look, pushK(f, f0, rate, punch), { fov, roll });
 const SC = (f0: number) => (f: number) => dolly(CARD_CAM, CARD_AT, pushK(f, f0, 0.0016), { fov: 40 });
-const Lb = (d: V3): V3 => add3(ROOM, d), St = (d: V3): V3 => add3(ROOM2, d), L = (d: V3): V3 => add3(LINE, d), Sq = (d: V3): V3 => add3(SQ, d);
-/** a camera riding with the train in shot id: offsets from the locomotive's front */
+const Lb = (d: V3): V3 => add3(ROOM, d), St = (d: V3): V3 => add3(ROOM2, d), L = (d: V3): V3 => add3(RIVER, d), Se = (d: V3): V3 => add3(SEA, d);
+/** a camera riding with the craft in shot id: offsets from its centre */
 const ride = (id: number, dp: V3, dl: V3, fov: number, roll = 0) => (f: number) => {
-  const x = trainX(id, f);
-  return { pos: L([x + dp[0], dp[1], dp[2]]), look: L([x + dl[0], dl[1], dl[2]]), fov, roll };
+  const c = craftAt(id, f)!;
+  return { pos: [c.at[0] + dp[0], dp[1] + D0, c.at[2] + dp[2]] as V3, look: [c.at[0] + dl[0], dl[1] + D0, c.at[2] + dl[2]] as V3, fov, roll };
 };
-/** a slow crane up and back over the ring (aerials) */
+/** a slow crane between two positions */
 const crane = (f0: number, p0: V3, p1: V3, look: V3, fov: number, dur: number, roll = 0) => (f: number) => {
   const u = glide((f - f0) / dur);
   return { pos: [p0[0] + (p1[0] - p0[0]) * u, p0[1] + (p1[1] - p0[1]) * u, p0[2] + (p1[2] - p0[2]) * u] as V3, look, fov, roll };
 };
+const S0 = STAITHE;
 
 /** cut keys: [frame, camera] */
 const CAMS: Record<number, Key[]> = {
-  // 1 hook: low beside the track as the train charges at us; cut to the trumpeters blaring as the car rides past
-  1: [{ f: 0, s: cam(0, L([9, 1.1, 9]), L([-8, 1.7, 0]), 44, -0.03, 0.002, 0.004) }, { f: W.half - 3, cut: true, s: ride(1, [-12.6, 2.75, 4.3], [-13.4, 2.45, 0], 38, 0.03) }],
-  // 2 Doppler at his window at night, the telescope beside him
-  2: [{ f: 109, s: cam(109, St([-0.6, 1.6, 2.3]), St([1.3, 1.5, -1.3]), 40, 0.03) }],
-  3: [{ f: 193, s: SC(193) }],
-  // 4 Utrecht: Buys Ballot at his bench; closer as he shakes his head
-  4: [{ f: 299, s: cam(299, Lb([0.9, 1.6, 1.4]), Lb([-1.0, 1.35, -2.0]), 40, -0.03) }, { f: W.doesnt - 3, cut: true, s: cam(W.doesnt - 3, Lb([-0.3, 1.62, 0.75]), Lb([-1.1, 1.5, -1.95]), 36, 0.03, 0.003, 0.007) }],
-  // 5 at the window: "but you can race a sound" - up comes the trumpet
-  5: [{ f: 407, s: cam(407, Lb([-0.1, 1.62, 1.75]), Lb([1.3, 1.5, -1.2]), 36, -0.03, 0.003, 0.007) }],
-  // 6 February: the snowy station, the musicians climbing aboard; along the car for the plan
-  6: [{ f: 501, s: cam(501, L([-40, 3.4, 15]), L([-60, 1.4, 0]), 46, 0.02) }, { f: W.plan - 3, cut: true, s: cam(W.plan - 3, L([-66.5, 1.9, 7.2]), L([-68.4, 1.75, 0]), 40, -0.03) }],
-  // 7 the hail: close on the trumpeters; one pair of frozen fingers; wide again for "cancelled"
-  7: [{ f: 696, s: cam(696, L([-68.6, 2.0, 5.0]), L([-69, 1.8, 0]), 38, 0.04, 0.003, 0.007) },
-    { f: W.frozen - 3, cut: true, s: cam(W.frozen - 3, L([-67.6, 2.65, 3.6]), L([-67.8, 2.5, 0.45]), 36, -0.04, 0.003, 0.008) },
-    { f: W.experiment - 3, cut: true, s: cam(W.experiment - 3, L([-40, 3.4, 15]), L([-60, 1.4, 0]), 46, 0.02) }],
-  // 8 June: the train pulls out across the green polder; ride on the footplate with Buys Ballot
-  8: [{ f: 801, s: cam(801, L([-28, 4.2, 22]), L([-52, 1.5, 0]), 46, 0.02, 0.0015, 0.003) }, { f: W.buys2 - 3, cut: true, s: ride(8, [-7.4, 3.1, 3.9], [-5.0, 2.7, 0.1], 40, 0.03) }],
-  // 9 the pass: low behind the listeners; the train thunders by; close on their frowns
-  9: [{ f: 971, s: cam(971, L([7, 1.0, 10.5]), L([-4, 2.0, 0.5]), 46, -0.03, 0.002, 0.004) }, { f: W.listeners - 3, cut: true, s: cam(W.listeners - 3, L([1.0, 1.65, 8.6]), L([0.5, 1.55, 4.8]), 36, 0.03, 0.003, 0.007) }],
-  // 10 coming closer: past a listener's shoulder down the track at the oncoming train
-  10: [{ f: 1063, s: cam(1063, L([5.4, 1.75, 9.6]), L([-12, 1.8, 0.5]), 44, 0.03, 0.0008, 0.0012) }],
-  // 11 going away: the other way, the car's back shrinking
-  11: [{ f: 1133, s: cam(1133, L([-5.4, 1.75, 9.6]), L([12, 1.8, 0.5]), 44, -0.03, 0.0008, 0.0012) }],
-  // 12 Doppler, smug, at night
-  12: [{ f: 1176, s: cam(1176, St([1.1, 1.55, 1.9]), St([-0.5, 1.5, -1.2]), 40, 0.04) }],
-  // 13 Buys Ballot on the footplate, defeated
-  13: [{ f: 1244, s: ride(13, [-7.2, 3.05, 3.6], [-5.0, 2.7, 0.2], 38, -0.04) }],
-  14: [{ f: 1332, s: SC(1332) }],
-  15: [{ f: 1398, s: SC(1398) }],
-  16: [{ f: 1616, s: SC(1616) }],
-  17: [{ f: 1696, s: SC(1696) }],
-  // 18 years later, golden: Buys Ballot in the square beside his wind gauge
-  18: [{ f: 1773, s: cam(1773, Sq([0.6, 1.7, 10.5]), Sq([-2.4, 1.9, 3.6]), 40, 0.03) }],
-  19: [{ f: 1847, s: SC(1847) }],
-  // 20 the same trick: the trumpet train at golden hour, listeners in the foreground; a slow crane up
-  20: [{ f: 1954, s: crane(1954, L([10, 1.3, 11.5]), L([14, 4.2, 17]), L([-3, 1.8, 0]), 46, 100, -0.02) }],
+  // 1 hook: low over the river as the hire boats crawl past; Cockerell on the staithe, arms folded; closer on "wrong"
+  1: [{ f: 0, s: cam(0, L([S0 + 5, 1.4, 11]), L([S0 + 2, 0.7, -2.5]), 44, -0.03, 0.002, 0.004) },
+    { f: W.all - 4, cut: true, s: cam(W.all - 4, L([S0 + 1.2, 1.75, 13.6]), L([S0 - 0.4, 1.55, 9.6]), 36, 0.03, 0.003, 0.008) }],
+  // 2 his boatyard: the hire boats tied up; Cockerell and his near-empty cash tin
+  2: [{ f: 108, s: cam(108, L([S0 - 7, 2.2, 17]), L([S0 - 12, 1.4, 9]), 42, 0.02) }, { f: W.barely - 4, cut: true, s: cam(W.barely - 4, L([S0 - 11.2, 1.6, 13.2]), L([S0 - 12.4, 1.45, 10.2]), 36, -0.03, 0.003, 0.008) }],
+  // 3 low on the water beside a rowing boat: the drag lines on its hull
+  3: [{ f: 198, s: cam(198, L([S0 + 1, 0.9, 4]), L([S0 - 3, 0.5, -2.5]), 40, -0.03, 0.0008, 0.0015) }],
+  // 4 Cockerell on the end of the staithe, the bubble of a boat above the water
+  4: [{ f: 278, s: cam(278, L([S0 + 3.2, 1.7, 15.2]), L([S0 + 0.6, 1.9, 9.8]), 40, 0.03) }],
+  // 5 the kitchen: the tins on the bench
+  5: [{ f: 356, s: cam(356, Lb([-2.6, 1.75, 0.3]), Lb([-1.3, 1.3, -2.6]), 46, -0.03) }],
+  // 6 the air goes in: close on the tins and the scales
+  6: [{ f: 436, s: cam(436, Lb([-0.6, 1.55, -0.9]), Lb([-0.9, 1.35, -2.75]), 42, 0.03, 0.002, 0.004) }],
+  // 7 the pan sinks: close on the scales, then Cockerell's face
+  7: [{ f: 496, s: cam(496, Lb([-0.7, 1.25, -1.7]), Lb([-0.9, 1.0, -2.75]), 34, -0.03, 0.003, 0.008) }, { f: W.but - 4, cut: true, s: cam(W.but - 4, Lb([-1.7, 1.5, -0.3]), Lb([-1.9, 1.3, -1.85]), 36, 0.03, 0.003, 0.008) }],
+  // 8 the balsa model hovers on the bench; then the office: three officers round it
+  8: [{ f: 546, s: cam(546, Lb([-1.6, 1.7, -0.2]), Lb([-2.4, 1.3, -2.7]), 44, 0.03) }, { f: W.shows - 4, cut: true, s: cam(W.shows - 4, St([0.2, 1.8, 4.2]), St([-0.4, 1.4, -0.6]), 44, -0.02) }],
+  // 9 the Navy, the Air Force, the Army, each in close-up
+  9: [{ f: 660, s: cam(660, St([-1.4, 1.35, 1.4]), St([-1.6, 1.15, -1.4]), 34, 0.03, 0.003, 0.006) },
+    { f: W.air3 - 4, cut: true, s: cam(W.air3 - 4, St([-0.3, 1.35, 1.4]), St([-0.4, 1.15, -1.4]), 34, -0.03, 0.003, 0.006) },
+    { f: W.army - 4, cut: true, s: cam(W.army - 4, St([0.9, 1.35, 1.4]), St([0.8, 1.15, -1.4]), 34, 0.03, 0.003, 0.006) }],
+  // 10 the clerk at his desk, the stamp coming down
+  10: [{ f: 796, s: cam(796, St([1.9, 1.45, 2.0]), St([2.3, 1.0, -0.8]), 40, -0.03, 0.003, 0.008) }],
+  // 11 the folder in the cabinet drawer, a padlock on it
+  11: [{ f: 834, s: cam(834, St([-1.9, 1.5, -0.6]), St([-2.9, 0.9, -2.6]), 38, 0.03) }],
+  // 12 the drawer slams; Cockerell's face falls
+  12: [{ f: 894, s: cam(894, St([-1.2, 1.55, 1.5]), St([-2.6, 1.2, -2.4]), 42, -0.03, 0.003, 0.006) }],
+  13: [{ f: 956, s: SC(956) }],
+  14: [{ f: 1052, s: SC(1052) }],
+  15: [{ f: 1154, s: SC(1154) }],
+  16: [{ f: 1230, s: SC(1230) }],
+  17: [{ f: 1344, s: SC(1344) }],
+  // 18 1958: the drawer opens; then the full-size craft on the slipway by the staithe, Cockerell beside it
+  18: [{ f: 1414, s: cam(1414, St([-1.9, 1.5, -0.6]), St([-2.9, 0.9, -2.6]), 38, 0.03) },
+    { f: W.full - 4, cut: true, s: crane(W.full - 4, L([S0 + 4, 1.4, 25]), L([S0 + 2, 4.0, 28]), L([S0 + 12, 1.6, 12.5]), 46, 40, -0.02) }],
+  // 19 the craft skims the river past us with four men aboard
+  19: [{ f: 1516, s: ride(19, [-12, 2.0, 7.5], [2, 1.4, 0], 46, -0.02) }],
+  // 20 the Channel: the craft out at sea, the white cliffs ahead; ride aboard with Cockerell
+  20: [{ f: 1586, s: ride(20, [14, 3.2, 12], [0, 1.6, -6], 46, 0.02) }, { f: W.cockerell2 - 4, cut: true, s: ride(20, [6, 3.4, 7], [0, 2.2, 0], 40, -0.03) }],
+  21: [{ f: 1724, s: SC(1724) }],
+  // 22 golden: the Navy officer on the beach under the cliffs as the craft comes in from the sea
+  22: [{ f: 1802, s: cam(1802, Se([-3.2, 1.6, BEACH_Z - 1.5]), Se([3, 1.4, BEACH_Z + 40]), 44, 0.02, 0.0003, 0.0005) },
+    { f: W.sea - 4, cut: true, s: cam(W.sea - 4, Se([-1.2, 1.7, BEACH_Z + 6.4]), Se([-2.2, 1.55, BEACH_Z + 2.2]), 36, -0.03, 0.003, 0.008) }],
 };
 
 // impact kicks: image offset flips sign every frame, decays to 0 in 7 f
-const KICKS: [number, number][] = [[T(W.note), 0.2], [T(W.bold), 0.15], [T(W.doesnt), 0.2], [T(W.sound), 0.25], [T(W.hail), 0.35],
-  [T(W.cancelled), 0.4], [T(W.charges), 0.3], [T(W.frown), 0.2], [T(W.high), 0.25], [T(W.low), 0.25], [T(W.agree), 0.2], [T(W.doubted), 0.3],
-  [T(W.radar), 0.3], [T(W.train5), 0.3]];
+const KICKS: [number, number][] = [[T(W.wrong), 0.25], [T(W.barely), 0.15], [T(W.drags), 0.2], [T(W.sinks), 0.35], [T(W.patent), 0.15],
+  [T(W.plane), 0.2], [T(W.boat3), 0.2], [T(W.interested), 0.2], [T(W.secret), 0.45], [T(W.locked), 0.35], [T(W.wall), 0.2], [T(W.lifts), 0.25],
+  [T(W.lifted), 0.25], [T(W.dover), 0.2], [T(W.sea), 0.3]];
 export const kickAt = (t: number) => {
   let a = 0;
   for (const [t0, g] of KICKS) {
@@ -233,14 +246,11 @@ export const camAt = (id: number, f: number): Cam => {
 // ---------------- lens ----------------
 export type Dof = { f: number; dur?: number; cInf: number; focus?: (f: number) => V3 };
 export const DOF: Dof[] = [
-  { f: 0, cInf: 3 }, { f: W.half - 3, cInf: 12 },
-  { f: 109, cInf: 12 }, { f: 193, cInf: 10 },
-  { f: 299, cInf: 10 }, { f: W.doesnt - 3, cInf: 14 }, { f: 407, cInf: 14 },
-  { f: 501, cInf: 3 }, { f: W.plan - 3, cInf: 11 }, { f: 696, cInf: 13 }, { f: W.frozen - 3, cInf: 16 }, { f: W.experiment - 3, cInf: 3 },
-  { f: 801, cInf: 2 }, { f: W.buys2 - 3, cInf: 11 },
-  { f: 971, cInf: 4 }, { f: W.listeners - 3, cInf: 14 }, { f: 1063, cInf: 2 }, { f: 1133, cInf: 2 },
-  { f: 1176, cInf: 12 }, { f: 1244, cInf: 11 },
-  { f: 1332, cInf: 10 }, { f: 1773, cInf: 11 }, { f: 1847, cInf: 10 }, { f: 1954, cInf: 4 },
+  { f: 0, cInf: 3 }, { f: W.all - 4, cInf: 12 }, { f: 108, cInf: 4 }, { f: W.barely - 4, cInf: 12 }, { f: 198, cInf: 6 }, { f: 278, cInf: 11 },
+  { f: 356, cInf: 10 }, { f: 436, cInf: 14 }, { f: 496, cInf: 16 }, { f: W.but - 4, cInf: 13 }, { f: 546, cInf: 13 }, { f: W.shows - 4, cInf: 8 },
+  { f: 660, cInf: 14 }, { f: 796, cInf: 13 }, { f: 834, cInf: 12 }, { f: 894, cInf: 11 },
+  { f: 956, cInf: 10 }, { f: 1414, cInf: 12 }, { f: W.full - 4, cInf: 4 }, { f: 1516, cInf: 3 }, { f: 1586, cInf: 3 }, { f: W.cockerell2 - 4, cInf: 10 },
+  { f: 1724, cInf: 10 }, { f: 1802, cInf: 4 }, { f: W.sea - 4, cInf: 12 },
 ];
 export const dofAt = (f: number) => {
   let i = 0; while (i + 1 < DOF.length && f >= DOF[i + 1].f) i++;
@@ -252,9 +262,9 @@ export const dofAt = (f: number) => {
 /** near framing objects (our own procedural props, sets.ts fgProp), visible while a <= f < b within one shot */
 export type Fg = { a: number; b: number; kit: string; pos: V3; s?: number; yaw?: number };
 export const FOREGROUND: Fg[] = [
-  { a: 299, b: W.doesnt - 3, kit: "crates", pos: Lb([2.3, 0, 1.6]), s: 0.6, yaw: 0.4 },
-  { a: 971, b: W.listeners - 3, kit: "post", pos: L([3.6, 0, 8.6]), s: 1.0 },
-  { a: 1773, b: 1851, kit: "barrels", pos: Sq([-6.2, 0, 7.8]), s: 0.8, yaw: 0.6 },
+  { a: 108, b: W.barely - 4, kit: "crates", pos: L([S0 - 5.2, 0, 15.0]), s: 0.7, yaw: 0.4 },
+  { a: 278, b: 360, kit: "post", pos: L([S0 + 2.0, 0, 13.0]), s: 1.0 },
+  { a: 356, b: 436, kit: "books", pos: Lb([-0.25, 0.95, -2.6]), s: 0.8, yaw: 0.3 },
 ];
-/** per-shot fog (near, far) override: haze layers for depth in the wides; snow closes it right in */
-export const FOG_SHOT: Record<number, [number, number]> = { 1: [60, 420], 6: [14, 130], 7: [8, 90], 8: [50, 420], 9: [50, 420], 20: [40, 320] };
+/** per-shot fog (near, far) override: haze layers for depth in the wides */
+export const FOG_SHOT: Record<number, [number, number]> = { 1: [60, 420], 2: [60, 420], 19: [50, 420], 20: [80, 700], 22: [80, 700] };

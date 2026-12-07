@@ -3,9 +3,9 @@
 // bright floor, side gradient toward the sun, painted crescent in the drawing); standing ones get a soft multiply contact
 // blob. Effects are unlit cards. Cards, effects and blobs live on the NOINK layer so the world ink pass never outlines them.
 import * as THREE from "three";
-import { Pen, bodyFront, bodySide, fxShadow, fxContact, fxBurst, SKINS, Outfit, Expr, FrontOpts, SideOpts, folk1783 } from "../../engine/toon";
-import { sparkle, fxBang, fxPuff, fxTrumpet, fxNotes, fxWeather, fxCross, fxStar, fxStarCard, fxWaveCard, fxBallCard, fxPitchCard, fxSirenCard, fxRadarCard } from "./fx";
-import { FPS, D0, SHOTS, V3, clamp01, W, CARD_AT, ROOM, ROOM2, SQ, LINE, LISTEN, CAR_Y, TRUMP_DX, TRUMP_DZ, NTRUMP, FOOT_DX, trainX } from "./story";
+import { Pen, bodyFront, bodySide, fxShadow, fxContact, fxBurst, SKINS, Outfit, Expr, FrontOpts, SideOpts } from "../../engine/toon";
+import { sparkle, fxBang, fxPuff, fxBubble, fxDrag, fxAir, fxSeal, fxLock, fxBoxCard, fxRingCard, fxTrapCard, fxPuckCard, fxDragCard, fxBleriotCard } from "./fx";
+import { FPS, D0, SHOTS, V3, clamp01, W, CARD_AT, ROOM, ROOM2, RIVER, RIVER_W, STAITHE, SEA, BEACH_Z, SCALES, TINS, MODEL_K, CABINET, STAND, boatX, BOAT_Z, craftAt } from "./story";
 import { hgt } from "./sets";
 import { NOINK } from "../../engine/ink";
 import type { LightName } from "../../engine/lights";
@@ -254,7 +254,7 @@ const gyAt = (x: number, z: number) => (x < -600 || x > 300 ? D0 : D0 + hgt(x, z
 /** a point offset from `at`: `r` metres toward screen right, `up` metres up, `fwd` metres toward the lens */
 const off = (cam: CamInfo, at: V3, r: number, up: number, fwd = 0.12): V3 => toCam(cam, [at[0] + cam.right.x * r, at[1] + up, at[2] + cam.right.z * r], fwd);
 /** a point in front of the lens: d metres ahead, r to the right, u up (screen space) */
-const lensAt = (cam: CamInfo, d: number, r: number, u: number): V3 => {
+export const lensAt = (cam: CamInfo, d: number, r: number, u: number): V3 => {
   const fw = cam.fwd ?? new THREE.Vector3(0, 0, -1), up = new THREE.Vector3().crossVectors(cam.right, fw).normalize();
   return [cam.pos.x + fw.x * d + cam.right.x * r + up.x * u, cam.pos.y + fw.y * d + cam.right.y * r + up.y * u, cam.pos.z + fw.z * d + cam.right.z * r + up.z * u];
 };
@@ -282,27 +282,23 @@ const profile = (out: Stage, cam: CamInfo, w: Who, at: V3, dx: number, dz: numbe
   return pl;
 };
 
-// ---------------- the cast of 1746 (our own caricatures, not likenesses) ----------------
+// ---------------- the cast of 1955 (our own caricatures, not likenesses) ----------------
 const who = (i: number, o: Outfit, okey: string): Who => ({ i, o, okey });
-// ---------------- the cast of 1845 (our own caricatures, not likenesses) ----------------
-/** Buys Ballot, young: a dark blue coat, a top hat */
-const BB = who(900, { jacket: "#2e3f5e", pants: "#5a5a62", boots: "#2b2730", hat: "tophat", hatCol: "#1d1b26", buttons: "#e8c45a", skin: SKINS[0] }, "bb");
-/** Buys Ballot, years later: grey whiskers */
-const BB_OLD = who(906, { jacket: "#2e3f5e", pants: "#5a5a62", boots: "#2b2730", hat: "tophat", hatCol: "#1d1b26", buttons: "#e8c45a", skin: SKINS[0], beard: "#cfcac0", build: "stout" }, "bbold");
-/** Doppler: a brown coat, spectacles */
-const DOPPLER = who(901, { jacket: "#6a4a32", pants: "#3a3040", boots: "#2b2730", hat: "hair", hair: "#5a4a3a", specs: true, buttons: "#e8c45a", skin: SKINS[1] }, "doppler");
-/** the driver on the footplate */
-const DRIVER = who(902, { jacket: "#3a4a5a", pants: "#3a4a5a", boots: "#2b2730", hat: "cap", cap: "#2b2730", beard: "#3a2a20", skin: SKINS[2] } as Outfit, "driver");
-/** the trumpeters: red band coats, shakos with white plumes */
-const TRUMPS: Who[] = Array.from({ length: 8 }, (_, v) => who(1000 + v, { jacket: "#c8382e", pants: "#2b2f3a", boots: "#2b2730", hat: "shako", hatCol: "#1d1b26", plume: "#f4f1ea",
-  belt: "#f4f1ea", buttons: "#e8c45a", skin: SKINS[v % 4], moustache: v % 3 === 1 ? ["#3a2a20", "#8a5a2a"][v % 2] : undefined, build: v % 4 === 2 ? "stout" : "adult" } as Outfit, `trump${v}`));
-/** the listeners beside the track: musicians in dark coats and hats */
-const EARS: Who[] = Array.from({ length: 5 }, (_, v) => who(1100 + v, { jacket: ["#3a3550", "#2f3a33", "#4a3a2a", "#2b2f3a", "#5a2f3a"][v], pants: ["#6b6458", "#5a5a62", "#4a4f5a"][v % 3], boots: "#2b2730",
-  hat: v % 2 ? "tophat" : "brim", hatCol: "#1d1b26", skin: SKINS[(v + 1) % 4], specs: v === 2, beard: v === 4 ? "#8a8a8a" : undefined } as Outfit, `ear${v}`));
-const TOWN: Who[] = Array.from({ length: 10 }, (_, v) => who(1200 + v, folk1783(v + 3), `town${v}`));
+/** Cockerell: a brown cardigan over a shirt, grey hair, spectacles, a moustache */
+const COCK = who(900, { jacket: "#8a5a3a", pants: "#4a4a52", boots: "#2b2730", hat: "hair", hair: "#a8a49c", specs: true, moustache: "#8a8478", buttons: "#d9c39a", skin: SKINS[0] } as Outfit, "cock");
+/** the three services: navy blue with a white-topped cap, air force blue-grey, army khaki with a brimmed hat */
+const NAVY = who(901, { jacket: "#1f2f5a", pants: "#1f2f5a", boots: "#1d1b26", hat: "cap", cap: "#f4f1ea", buttons: "#e8c45a", moustache: "#3a2a20", build: "stout", skin: SKINS[1] } as Outfit, "navy");
+const RAF = who(902, { jacket: "#5a7090", pants: "#5a7090", boots: "#1d1b26", hat: "cap", cap: "#4a5a78", buttons: "#e8c45a", skin: SKINS[2] } as Outfit, "raf");
+const ARMY = who(903, { jacket: "#7a7448", pants: "#7a7448", boots: "#4a3426", hat: "brim", hatCol: "#6a6440", buttons: "#c9a46a", moustache: "#5a4030", build: "stout", skin: SKINS[0] } as Outfit, "army");
+/** the ministry clerk: a dark suit and a bowler-like brim */
+const CLERK = who(904, { jacket: "#2b2f3a", pants: "#2b2f3a", boots: "#1d1b26", hat: "brim", hatCol: "#1d1b26", specs: true, skin: SKINS[3] } as Outfit, "clerk");
+/** the crew and the hire-boat customers */
+const CREW: Who[] = Array.from({ length: 3 }, (_, v) => who(1000 + v, { jacket: ["#d8d4c8", "#3a4a5a", "#c8573a"][v], pants: "#3a3a44", boots: "#2b2730", hat: v === 1 ? "cap" : "hair", cap: "#2b2730", hair: ["#5a3b2a", "#2b2730", "#8a5a2a"][v], skin: SKINS[(v + 1) % 4] } as Outfit, `crew${v}`));
+const FOLK: Who[] = Array.from({ length: 6 }, (_, v) => who(1100 + v, { jacket: ["#3a7ab8", "#c25a7a", "#5a8a4a", "#d9a441", "#7a4a8a", "#c8573a"][v], pants: ["#3b3f52", "#5a5a62", "#d8cfb8"][v % 3], boots: "#2b2730",
+  hat: v % 3 === 0 ? "brim" : v % 3 === 1 ? "cap" : "hair", hatCol: "#e8dcc0", cap: "#2b2730", hair: ["#5a3b2a", "#2b2730", "#c9a46a"][v % 3], skin: SKINS[v % 4] } as Outfit, `folk${v}`));
 
 // ---------------- moments ----------------
-const R_L = R_(LINE), SQ_ = R_(SQ);
+const R_RV = R_(RIVER), R_SE = R_(SEA);
 const sparkAt = (out: Stage, f: number, f0: number, at: V3, size = 0.35) => {
   const u = (f - f0) / 14;
   if (u < 0 || u >= 1) return;
@@ -310,53 +306,27 @@ const sparkAt = (out: Stage, f: number, f0: number, at: V3, size = 0.35) => {
   fxAt(out, `spk${pop}`, 200, 200, (p) => sparkle(p, 100, 100, 70 * pop + 2, "#fff3b0"), at, size);
 };
 const shake = (f: number, f0: number, f1: number) => (f < f0 || f > f1 ? 0 : q(0.14 * Math.sin((f - f0) * 0.75), 20));
-/** a trumpet held to the lips (screen right of the face); blast 0..1, frozen */
-const horn = (out: Stage, cam: CamInfo, at: V3, t: number, blast = 1, frozen = false, k = 1) => {
-  const ph = q((t * 2) % 1, 8), b = q(blast, 4);
-  fxAt(out, `tr${b}|${frozen}|${ph}`, 300, 200, (p) => fxTrumpet(p, b, frozen, ph), off(cam, at, 0.29 * k, 1.33 * k, 0.25), 0.42 * k, 0.28 * k);
+/** a thought bubble over someone's head, popping in at f0 */
+const bubble = (out: Stage, cam: CamInfo, at: V3, f: number, f0: number, kind: string, t: number, size = 0.9, f1 = 1e9) => {
+  if (f < f0 - 1 || f > f1) return;
+  const pop = q(easeO((f - f0) / 8), 16), ph = q(t % 4, 30);
+  fxAt(out, `bub${kind}|${pop}|${ph}`, 500, 420, (p) => fxBubble(p, pop, kind, ph), off(cam, at, 0.55 * size, 2.15 + 0.35 * size, 0.2), size, size * 0.84);
 };
-/** the world y of the car floor and the footplate */
-const deckY = () => D0 + 0.32 + CAR_Y;
-/** everyone on the train in shot id at frame f: trumpeters on the open car, the driver and Buys Ballot on the footplate */
-const onTrain = (out: Stage, cam: CamInfo, id: number, f: number, t: number, o: { ex?: (k: number) => Expr; blast?: number; frozen?: boolean; bbEx?: Expr; bbTilt?: number; shiver?: boolean; bbOff?: boolean } = {}) => {
-  const x = trainX(id, f);
-  if (!Number.isFinite(x)) return x;
-  const y = deckY();
-  for (let i = 0; i < NTRUMP; i++) {
-    const at: V3 = [LINE[0] + x + TRUMP_DX(i), y + (o.shiver ? 0.015 * Math.sin(t * 40 + i) : 0), LINE[2] + TRUMP_DZ(i)];
-    const d = cam.pos.distanceTo(tmp.set(at[0], at[1] + 1.1, at[2]));
-    if (d < 1.4 || d > 140) continue;
-    const w = TRUMPS[i];
-    add(out, cam, w, at, { mode: "stand", expr: o.ex ? o.ex(i) : "whistle", blink: d < 14 ? lidAt(t, w.i) : 0, look: 0 }, { noBlob: true, near: 1.2 });
-    if (d < 60) horn(out, cam, at, t + i * 0.13, o.blast ?? 1, o.frozen);
+/** the crew aboard the craft (deck at lift + 0.9) */
+const aboard = (out: Stage, cam: CamInfo, id: number, f: number, t: number, n: number, withCock: boolean) => {
+  const c = craftAt(id, f); if (!c) return;
+  const cs = Math.cos(c.yaw), sn = Math.sin(c.yaw), y = c.at[1] + c.lift + 0.9;
+  const spots: [number, number][] = [[-1.6, 1.6], [-1.6, -1.6], [1.6, 2.0], [2.6, -1.4]];
+  for (let k = 0; k < n; k++) {
+    const [lx, lz] = spots[k], at: V3 = [c.at[0] + lx * cs + lz * sn, y, c.at[2] - lx * sn + lz * cs];
+    const w = k === 0 && withCock ? COCK : CREW[k % 3];
+    add(out, cam, w, at, { mode: "stand", expr: k === 0 && withCock ? (f >= W.board - 3 ? "grin" : "smile") : "smile", blink: lidAt(t, w.i), look: 0, wave: k === 1 ? q(0.5 + 0.4 * Math.sin(t * 6), 20) : undefined }, { noBlob: true, near: 1.4 });
   }
-  if (!o.bbOff) {
-    const fy = y;
-    add(out, cam, DRIVER, [LINE[0] + x + FOOT_DX - 0.35, fy, LINE[2] - 0.45], { mode: "stand", expr: "smile_closed", blink: lidAt(t, DRIVER.i), look: 1 }, { noBlob: true, near: 1.2 });
-    add(out, cam, BB, [LINE[0] + x + FOOT_DX, fy, LINE[2] + 0.4], { mode: "stand", expr: o.bbEx ?? "grin", blink: lidAt(t, BB.i), look: -1, headTilt: o.bbTilt }, { noBlob: true, near: 1.2 });
+  // spray puffs streaming off the stern
+  for (let k = 0; k < 5; k++) {
+    const u = q(((t * 1.6 + k / 5) % 1), 20);
+    fxAt(out, `spr${u}`, 300, 300, (p) => fxPuff(p, u, "245,250,255"), [c.at[0] + (4.5 + u * 6) * cs, c.at[1] + 0.4 + u * 0.8, c.at[2] - (4.5 + u * 6) * sn + (k - 2) * 1.2], 1.6 + 2.4 * u, 1.2 + 1.6 * u, { soft: true });
   }
-  // chimney smoke streaming back
-  for (let k = 0; k < 6; k++) {
-    const u = q(((t * 1.4 + k / 6) % 1), 24), moving = id !== 6 && id !== 7;
-    fxAt(out, `smk${u}`, 300, 300, (p) => fxPuff(p, u, "236,236,240"), [LINE[0] + x - 0.8 - (moving ? u * 10 : u * 1.5), D0 + 4.4 + u * 3.2, LINE[2] + 0.3 * Math.sin(k)], 1.4 + 2.2 * u, 1.2 + 1.8 * u, { soft: true });
-  }
-  return x;
-};
-/** notes over the open car: up while it comes, down once it has passed the listeners (rel. x 0) */
-const carNotes = (out: Stage, x: number, t: number, size = 1.6, flat = false) => {
-  const cx = x - 13.8, dir = flat ? 0 : cx < 0 ? 1 : -1, u = q(0.5 + 0.5 * ((t * 0.9) % 1), 10);
-  fxAt(out, `notes${dir}|${u}`, 400, 400, (p) => fxNotes(p, dir, u, dir > 0 ? "#c8382e" : dir < 0 ? "#2f4f8a" : "#2b2730"), [LINE[0] + cx, deckY() + 3.0, LINE[2]], size);
-};
-/** the listeners by the track */
-const listeners = (out: Stage, cam: CamInfo, t: number, ex: (k: number) => Expr, tilt = 0) => {
-  LISTEN.forEach((d, k) => {
-    const w = EARS[k], at = R_L(d);
-    add(out, cam, w, at, { mode: "stand", expr: ex(k), blink: lidAt(t, w.i + k), look: -1, headTilt: tilt ? tilt * (k % 2 ? 1 : -1) : undefined }, { near: 1.6 });
-  });
-};
-const weather = (out: Stage, cam: CamInfo, t: number, hail: number) => {
-  const ph = q(t % 8, 30);
-  fxAt(out, `wx${hail}|${ph}`, 1000, 1000, (p) => fxWeather(p, ph, hail), lensAt(cam, 2.2, 0, 0), 1.8, 1.8);
 };
 
 // ---------------- crowd by shot ----------------
@@ -365,108 +335,126 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
   const s = SHOTS[id - 1], f = F_(t);
   LNAME = s.light;
   findSun(cam, SUN);
+  const quayY = 0.47, Q = (x: number, z: number): V3 => R_RV([STAITHE + x, quayY, z]);
   switch (s.crowd) {
-    case "hook": case "pass": case "ending": {
-      const x = onTrain(out, cam, id, f, t, { bbEx: "grin" });
-      const passed = x - 13.8 > 0;
-      const frown = s.crowd === "pass" ? f >= W.frown - 2 : passed;
-      listeners(out, cam, t, (k) => (frown ? (k % 2 ? "pained" : "stern") : s.crowd === "ending" ? "smile" : k % 2 ? "neutral" : "smile_closed"), frown && s.crowd === "pass" ? 0.1 : 0);
-      carNotes(out, x, t);
+    case "hook": case "wonder": {
+      const at = Q(-0.4, RIVER_W / 2 + 1.6), hook = s.crowd === "hook";
+      man(out, cam, COCK, at, t, hook ? (f >= W.wrong - 2 ? "stern" : "neutral") : f >= W.floated - 2 ? "grin" : "smile", { look: -1, headTilt: hook ? shake(f, W.wrong - 2, W.wrong + 14) : undefined }, [W.wrong, W.floated], 1.6);
+      // a rower in each moving boat
+      for (let k = 0; k < 3; k++) { const x = boatX(k, f); add(out, cam, FOLK[k], R_RV([x + 0.2, 0.15, BOAT_Z[k]]), { mode: "sit", expr: "nervous", blink: lidAt(t, FOLK[k].i), look: -1 }, { noBlob: true, near: 1.6 }); }
+      if (!hook) bubble(out, cam, at, f, W.boat2 - 4, "hover", t, 1.1);
       break;
     }
-    case "high": case "low": {
-      const x = onTrain(out, cam, id, f, t);
-      const hi = s.crowd === "high", at = R_L([hi ? 0.9 : -0.9, 0, 6.6]);
-      add(out, cam, EARS[hi ? 0 : 1], at, { mode: "stand", expr: hi ? (f >= W.high - 3 ? "pained" : "stern") : f >= W.low - 3 ? "dazed" : "pained", blink: lidAt(t, 1103), look: hi ? -1 : 1 }, { near: 1.6 });
-      carNotes(out, x, t, 2.0);
+    case "hire": {
+      const at = Q(-12.4, RIVER_W / 2 + 2.2);
+      man(out, cam, COCK, at, t, f >= W.barely - 2 ? "pained" : "smile", { look: 1 }, [W.barely], 1.6);
+      for (let k = 0; k < 2; k++) walker(out, cam, FOLK[3 + k], Q(-6 + k * 2.4 + ((t * 0.8 * (k ? 1 : -1)) % 3), RIVER_W / 2 + 2.8 + k * 0.6), k ? 1 : -1, 0, 0.8, t, "smile_closed");
+      bubble(out, cam, at, f, W.barely - 3, "coin", t, 0.7);
       break;
     }
-    case "load": case "hail": {
-      const hail = s.crowd === "hail", frozen = hail && f >= W.frozen - 2;
-      onTrain(out, cam, id, f, t, { ex: (k) => (hail ? (k % 2 ? "nervous" : "pained") : f >= W.hold - 3 ? "whistle" : k % 3 ? "smile_closed" : "smile"),
-        blast: hail ? (frozen ? 0 : 0.5) : f >= W.hold - 3 ? 1 : 0, frozen, shiver: hail, bbOff: true, bbEx: "nervous" });
-      // on the platform: Buys Ballot, and two musicians still climbing aboard
-      const px = LINE[0] - 60, pz = LINE[2] + 3.6, py = D0 + 0.9;
-      if (!hail || f >= W.experiment - 3) man(out, cam, hail ? BB : BB, [px - 4, py, pz + 0.6], t, hail ? "pained" : f >= W.plan - 3 ? "grin" : "smile", { look: 1 });
-      if (!hail && f < W.plan - 3) for (let k = 0; k < 2; k++) walker(out, cam, TRUMPS[6 + k], [px - 9 + 2 * k + 0.012 * (f - 505), py, pz + 0.4 * k], 1, 0, 0.8, t, "smile");
-      if (!hail && f >= W.plan - 3) carNotes(out, trainX(id, f), t, 1.4, true);
-      weather(out, cam, t, hail ? 1 : 0);
-      if (hail && f >= W.cancelled - 2) { const pop = q(easeO((f - W.cancelled + 2) / 6), 20); fxAt(out, `x${pop}`, 600, 600, (p) => fxCross(p, pop), lensAt(cam, 3, 0, 0.1), 1.3); }
+    case "slow": {
+      const x = boatX(0, f);
+      add(out, cam, FOLK[0], R_RV([x + 0.2, 0.15, BOAT_Z[0]]), { mode: "sit", expr: f >= W.drags - 3 ? "pained" : "nervous", blink: lidAt(t, FOLK[0].i), look: -1 }, { noBlob: true, near: 1.6 });
+      if (f >= W.water - 4) { const ph = q(t % 4, 30); fxAt(out, `drag${ph}`, 600, 300, (p) => fxDrag(p, ph), R_RV([x + 3.2, 0.25, BOAT_Z[0] + 0.7]), 2.4, 1.2); }
       break;
     }
-    case "june": {
-      onTrain(out, cam, id, f, t, { bbEx: f >= W.rides - 2 ? "grin" : "smile" });
-      if (f < W.buys2 - 3) listeners(out, cam, t, () => "smile_closed");
+    case "tins": case "blow": case "sinks": {
+      const at = LB_([-1.9, 0, -1.85]);
+      const ex: Expr = s.crowd === "tins" ? (f >= W.cat - 2 ? "grin" : "smile") : s.crowd === "blow" ? "whistle" : f >= W.but - 2 ? "laugh" : f >= W.sinks - 2 ? "shock" : "nervous";
+      man(out, cam, COCK, at, t, ex, { look: 1, wave: s.crowd === "tins" ? 0.6 : undefined }, [W.cat, W.sinks, W.but], 1.2);
+      if (s.crowd !== "tins") { const u = q(clamp01((f - W.blows + 4) / 12), 12), ph = q(t % 2, 20); fxAt(out, `air${u}|${ph}`, 300, 400, (p) => fxAir(p, u, ph), LB_([SCALES[0], SCALES[1] + 0.5, SCALES[2] + 0.15]), 0.18, 0.24); }
+      if (s.crowd === "sinks") sparkAt(out, f, W.sinks - 2, LB_([SCALES[0] + 0.15, SCALES[1] + 0.35, SCALES[2] + 0.2]), 0.18);
       break;
     }
-    case "unluckily": {
-      onTrain(out, cam, id, f, t, { bbEx: f >= W.doubted - 2 ? "pained" : "nervous", bbTilt: shake(f, W.proved2 - 2, W.doubted + 20), ex: () => "whistle" });
+    case "model": {
+      if (f < W.shows - 4) {
+        const at = LB_([-1.9, 0, -1.85]);
+        man(out, cam, COCK, at, t, f >= W.patent - 2 ? "grin" : "smile", { look: -1, prop: f >= W.files - 2 ? "paper" : undefined }, [W.files], 1.2);
+        sparkAt(out, f, W.model - 2, LB_([MODEL_K[0], MODEL_K[1] + 0.25, MODEL_K[2] + 0.2]), 0.22);
+      } else {
+        man(out, cam, COCK, ST_([1.6, 0, -0.6]), t, "grin", { look: -1, wave: 0.7 }, [], 1.6);
+        ([[NAVY, -1.6], [RAF, -0.4], [ARMY, 0.8]] as const).forEach(([w, x]) => man(out, cam, w, ST_([x, 0, -1.4]), t, "stern", { look: 0 }, [], 1.6));
+      }
       break;
     }
-    case "doppler": {
-      const at = ST_([1.3, 0, -1.25]);
-      man(out, cam, DOPPLER, at, t, f >= W.bold - 2 ? "grin" : "smile", { look: 1, wave: f >= W.claim - 3 ? 0.8 : undefined }, [W.bold]);
-      sparkAt(out, f, W.claim - 2, off(cam, at, 0.45, 2.05, 0.3), 0.32);
-      const tw = q(0.5 + 0.5 * Math.sin(t * 4), 8);
-      fxAt(out, `star${tw}`, 200, 200, (p) => fxStar(p, tw), ST_([2.6, 2.3, -2.9]), 0.32);
+    case "forces": {
+      const navy = f >= W.navy - 4, raf = f >= W.air3 - 4, army = f >= W.army - 4;
+      man(out, cam, NAVY, ST_([-1.6, 0, -1.4]), t, navy && !raf ? "grin" : "stern", { look: 1, wave: navy && !raf ? 0.8 : undefined }, [W.navy], 1.2);
+      man(out, cam, RAF, ST_([-0.4, 0, -1.4]), t, raf && !army ? "grin" : "stern", { look: -1, wave: raf && !army ? 0.8 : undefined }, [W.air3], 1.2);
+      man(out, cam, ARMY, ST_([0.8, 0, -1.4]), t, army ? (f >= W.interested - 3 ? "dazed" : "neutral") : "stern", { look: -1, headTilt: army ? 0.12 : undefined }, [W.army], 1.2);
+      if (navy && !raf) bubble(out, cam, ST_([-1.6, 0, -1.4]), f, W.plane - 4, "plane", t, 0.8);
+      if (raf && !army) bubble(out, cam, ST_([-0.4, 0, -1.4]), f, W.boat3 - 4, "boat", t, 0.8);
+      if (army) bubble(out, cam, ST_([0.8, 0, -1.4]), f, W.interested - 4, "zzz", t, 0.8);
+      break;
+    }
+    case "stamp": {
+      man(out, cam, CLERK, ST_([2.3, 0, -1.4]), t, f >= W.secret - 2 ? "grin" : "stern", { look: -1 }, [W.secret], 1.2);
+      const pop = q(easeO((f - W.secret + 2) / 4), 16);
+      if (f >= W.secret - 3) fxAt(out, `seal${pop}`, 500, 500, (p) => fxSeal(p, pop), ST_([2.25, 0.86, -0.45]), 0.42);
       break;
     }
     case "luckily": {
-      const at = ST_([-0.5, 0, -1.3]);
-      man(out, cam, DOPPLER, at, t, f >= W.agree - 2 ? "laugh" : "grin", { look: 1, prop: "paper", wave: q(0.4 + 0.2 * Math.sin(t * 10), 20) }, [W.agree]);
-      sparkAt(out, f, W.agree - 2, off(cam, at, 0.5, 2.0, 0.3), 0.34);
+      const pop = q(easeO((f - W.safe + 3) / 8), 16);
+      if (f >= W.safe - 4) fxAt(out, `lock${pop}`, 300, 300, (p) => fxLock(p, pop), ST_([CABINET[0], 1.5, CABINET[2] + 0.9]), 0.28);
+      sparkAt(out, f, W.perfectly - 2, ST_([CABINET[0] + 0.25, 1.45, CABINET[2] + 0.8]), 0.22);
       break;
     }
-    case "buys": {
-      const at = LB_([-1.1, 0, -1.95]);
-      man(out, cam, BB, at, t, f >= W.doesnt - 2 ? "stern" : f >= W.named - 2 ? "smile" : "neutral", { look: -1, prop: "paper", headTilt: shake(f, W.doesnt - 2, W.believe + 12) }, [W.doesnt], 1.6);
+    case "unluckily": {
+      man(out, cam, COCK, ST_([-1.85, 0, -1.3]), t, f >= W.locked - 2 ? "pained" : "nervous", { look: -1, headTilt: shake(f, W.locked - 2, W.drawer + 10) }, [W.locked], 1.4);
       break;
     }
-    case "race": {
-      const at = LB_([1.3, 0, -1.25]), up = f >= W.sound - 3;
-      man(out, cam, BB, at, t, up ? "grin" : f >= W.but - 2 ? "smile" : "nervous", { look: -1, wave: up ? 0.9 : undefined }, [W.but, W.sound]);
-      if (up) horn(out, cam, at, t, f >= W.sound + 4 ? 1 : 0);
-      sparkAt(out, f, W.sound - 2, off(cam, at, 0.6, 2.0, 0.3), 0.36);
+    case "built": {
+      if (f < W.full - 4) {
+        const pop = q(1 - easeO((f - W.lifted + 2) / 8), 16);
+        if (pop > 0.02) fxAt(out, `lock${pop}`, 300, 300, (p) => fxLock(p, pop), ST_([CABINET[0], 1.5, CABINET[2] + 0.9]), 0.28);
+        sparkAt(out, f, W.lifted - 2, ST_([CABINET[0] + 0.1, 1.5, CABINET[2] + 0.8]), 0.26);
+      } else {
+        man(out, cam, COCK, Q(7, RIVER_W / 2 + 9.5), t, f >= W.built - 2 ? "laugh" : "grin", { look: 1, wave: 0.8 }, [W.built], 1.6);
+        for (let k = 0; k < 3; k++) man(out, cam, CREW[k], Q(9.5 + 1.6 * k, RIVER_W / 2 + 9.0 - 0.5 * k), t, "smile", { look: -1 }, [], 1.6);
+      }
       break;
     }
-    case "institute": {
-      const at = SQ_([-2.6, 0, 3.6]);
-      man(out, cam, BB_OLD, at, t, f >= W.institute - 2 ? "grin" : "smile", { look: 1 }, [W.institute], 1.6);
-      for (let k = 0; k < 6; k++) { const x = -9 + 3.6 * k, z = -2 - 2 * (k % 3); walker(out, cam, TOWN[k], [x + ((t * 0.9 * (k % 2 ? 1 : -1)) % 6), gyAt(x, z), z], k % 2 ? 1 : -1, 0, 0.9, t, "smile_closed"); }
+    case "carries": aboard(out, cam, id, f, t, 4, true); break;
+    case "channel": aboard(out, cam, id, f, t, 4, true); break;
+    case "ending": {
+      aboard(out, cam, id, f, t, 3, true);
+      const at = R_SE([-2.2, 0.25, BEACH_Z + 2.2]);
+      man(out, cam, NAVY, at, t, f >= W.sea - 2 ? "dazed" : f >= W.finally - 2 ? "shock" : "stern", { look: 1, headTilt: f >= W.sea - 2 ? 0.14 : undefined }, [W.finally, W.sea], 1.6);
+      for (let k = 0; k < 4; k++) man(out, cam, FOLK[k], R_SE([3 + 2.4 * k, 0.25, BEACH_Z + 1.2 - 0.8 * (k % 2)]), t, "smile", { look: -1, wave: k % 2 ? q(Math.sin(t * 8 + k), 20) : undefined }, [], 1.6);
       break;
     }
-    case "starcard": {
-      const u = q(f < W.rushing2 - 3 ? 0.5 * smooth01((f - 200) / 30) : 0.5 + 0.5 * smooth01((f - W.rushing2 + 3) / 18), 30), ph = q(t % 20, 30);
-      card(out, `star${u}|${ph}`, (p) => fxStarCard(p, u, ph), f, 199);
+    case "boxcard": {
+      const u = q(clamp01((f - (W.escapes - 6)) / 24), 30), ph = q(t % 20, 30);
+      card(out, `box${u}|${ph}`, (p) => fxBoxCard(p, u, ph), f, 962);
       break;
     }
-    case "wavecard": {
-      const u = q(smooth01((f - (W.sound2 - 3)) / 40), 30), ph = q(t % 20, 30);
-      card(out, `wave${u}|${ph}`, (p) => fxWaveCard(p, u, ph), f, 1338);
+    case "ringcard": {
+      const u = q(clamp01((f - (W.ring - 4)) / 70), 40), ph = q(t % 20, 30);
+      card(out, `ring${u}|${ph}`, (p) => fxRingCard(p, u, ph), f, 1058);
       break;
     }
-    case "ballcard": {
-      const wk = q(clamp01((f - 1406) / (W.walk - 1406)), 60), bk = q(clamp01((f - W.walk + 3) / 30), 30), ph = q(t % 20, 30);
-      card(out, `ball${wk}|${bk}|${ph}`, (p) => fxBallCard(p, wk, bk, ph), f, 1404);
+    case "trapcard": {
+      const u = q(clamp01((f - (W.pushes - 6)) / 20), 30), ph = q(t % 20, 30);
+      card(out, `trap${u}|${ph}`, (p) => fxTrapCard(p, u, ph), f, 1160);
       break;
     }
-    case "pitchcard": {
-      const u = q(clamp01((f - 1622) / 70), 40), ph = q(t % 20, 30);
-      card(out, `pitch${u}|${ph}`, (p) => fxPitchCard(p, u, ph), f, 1622);
+    case "puckcard": {
+      const u = q(clamp01((f - (W.push - 2)) / 80), 60), ph = q(t % 20, 30);
+      card(out, `puck${u}|${ph}`, (p) => fxPuckCard(p, u, ph), f, 1236);
       break;
     }
-    case "sirencard": {
-      const x = q(clamp01((f - 1700) / 77), 60), ph = q(t % 20, 30);
-      card(out, `siren${x}|${ph}`, (p) => fxSirenCard(p, x, ph), f, 1702);
+    case "dragcard": {
+      const u = q(clamp01((f - 1350) / 60), 40), ph = q(t % 20, 30);
+      card(out, `dragc${u}|${ph}`, (p) => fxDragCard(p, u, ph), f, 1350);
       break;
     }
-    case "radarcard": {
-      const u = q(clamp01((f - (W.measure - 4)) / 80), 30), ph = q(t % 20, 30);
-      card(out, `radar${u}|${ph}`, (p) => fxRadarCard(p, u, ph), f, 1853);
+    case "bleriot": {
+      const u = q(clamp01((f - 1730) / 74), 60), ph = q(t % 20, 30);
+      card(out, `bler${u}|${ph}`, (p) => fxBleriotCard(p, u, ph), f, 1730);
       break;
     }
   }
   return out;
 };
 export { FPS };
-void after; void fxBang; void profile; void bodySide; void fxBurst; void burst; void ROOM; void CARD_AT; void cheerWave;
+void after; void fxBang; void profile; void bodySide; void fxBurst; void burst; void ROOM; void CARD_AT; void cheerWave; void TINS; void STAND; void gyAt; void smooth01;
