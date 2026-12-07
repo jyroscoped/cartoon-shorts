@@ -300,9 +300,10 @@ const buildRoom = (root: THREE.Object3D, o: V3, key: string, base: string, strip
   b.add(new THREE.CylinderGeometry(0.015, 0.015, 1.0, 6).translate(-0.8, H - 0.5, -1.0), iron(), m);
   b.add(new THREE.SphereGeometry(0.22, 16, 12).translate(-0.8, H - 1.1, -1.0), glow("roomHang" + gk, "#ffe0b0", dusk ? 2.0 : 0.2), m);
   // outer shell so nothing leaks
-  for (const s of [-1, 1]) b.add(boxGeo(V(s < 0 ? -X - 0.2 : X, 0, Z0 - 0.2), V(s < 0 ? -X : X + 0.2, H + 0.2, Z1 + 0.2)), lam("roomOuter", () => ({ color: "#5a4a40" })), m);
-  b.add(boxGeo(V(-X, 0, Z0 - 0.2), V(X, H + 0.2, Z0)), lam("roomOuter", () => ({ color: "#5a4a40" })), m);
-  b.add(boxGeo(V(-X, 0, Z1), V(X, H + 0.2, Z1 + 0.2)), lam("roomOuter", () => ({ color: "#5a4a40" })), m);
+  // (1 cm behind the papered faces, so they never z-fight with them in long-lens shots)
+  for (const s of [-1, 1]) b.add(boxGeo(V(s < 0 ? -X - 0.2 : X + 0.01, 0, Z0 - 0.2), V(s < 0 ? -X - 0.01 : X + 0.2, H + 0.2, Z1 + 0.2)), lam("roomOuter", () => ({ color: "#5a4a40" })), m);
+  b.add(boxGeo(V(-X, 0, Z0 - 0.2), V(X, H + 0.2, Z0 - 0.01)), lam("roomOuter", () => ({ color: "#5a4a40" })), m);
+  b.add(boxGeo(V(-X, 0, Z1 + 0.01), V(X, H + 0.2, Z1 + 0.2)), lam("roomOuter", () => ({ color: "#5a4a40" })), m);
   // a blackboard on the left wall of the lecture room, chalk squiggles (no words)
   if (board) {
     box(b, m, -X, 1.2, -1.6, -X + 0.06, 2.7, 1.6, lam("boardFrame", () => ({ color: "#6a4a34" })));
