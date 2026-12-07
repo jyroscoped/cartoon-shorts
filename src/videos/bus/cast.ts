@@ -286,7 +286,7 @@ const ALBH = who(900, { jacket: "#8a5a3a", pants: "#4a4a52", boots: "#5a3b2a", h
 /** the conductor: the same uniform, a ticket rack on a strap (buttons), younger, fair hair */
 const COND = who(901, { jacket: "#2f3a5a", pants: "#2b2f3a", boots: "#1d1b22", hat: "cap", cap: "#2b2f3a", hair: "#c9a46a", belt: "#6a4a34", buttons: "#d9c39a", skin: SKINS[0] } as Outfit, "cond");
 /** the watchman: a dark green bridge uniform, a peaked cap, a grey moustache */
-const WATCH = who(902, { jacket: "#2f4a3a", pants: "#2b2f3a", boots: "#1d1b22", hat: "cap", cap: "#24342a", hair: "#8a8a8a", moustache: "#9a9a9a", buttons: "#e8c45a", skin: SKINS[2], build: "stout" } as Outfit, "watch");
+const WATCH = who(902, { jacket: "#2f4a3a", pants: "#2b2f3a", boots: "#1d1b22", hat: "cap", cap: "#24342a", hair: "#8a8a8a", buttons: "#e8c45a", skin: SKINS[2], build: "stout" } as Outfit, "watch");
 /** the bosses: dark suits, one bald with spectacles, one grey with a moustache */
 const BOSS: Who[] = [
   who(903, { jacket: "#2b2730", pants: "#2b2730", boots: "#1d1b22", hat: "franklin", hair: "#c8c4bc", specs: true, buttons: "#c9ced6", skin: SKINS[1], build: "stout" } as Outfit, "boss0"),
@@ -436,7 +436,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
       break;
     }
     case "dayoff": {
-      const at = HM_([-0.35, 0, 0.35]);
+      const at = HM_([-0.35, 0, 0.42]);
       add(out, cam, ALBH, at, { mode: "sit", expr: f >= W.stay - 2 ? "smile_closed" : "smile", blink: lidAt(t, ALBH.i, [W.stay / FPS]), look: 1 }, { near: 1.4 });
       bubble(out, cam, at, f, W.day - 2, "sun", 0.8, W.stay - 4);
       bubble(out, cam, at, f, W.stay - 2, "bridge", 0.8);

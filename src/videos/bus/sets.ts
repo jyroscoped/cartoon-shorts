@@ -281,7 +281,7 @@ const buildRoom = (root: THREE.Object3D, o: V3, key: string, base: string, strip
   const trim = lam("roomTrim", () => ({ color: "#f4ecd8" }));
   const X = 4.0, Z0 = -3.6, Z1 = 4.0, H = 3.4;
   b.add(boxGeo(V(-X, -0.1, Z0), V(X, 0, Z1)), floor, m);
-  b.add(quad(V(-X, H, Z1), V(X, H, Z1), V(X, H, Z0), V(-X, H, Z0)), ceil, m);
+  b.add(quad(V(-X, H, Z0), V(X, H, Z0), V(X, H, Z1), V(-X, H, Z1)), ceil, m);
   // back wall (z = Z0) with a window right of centre
   const back = (x0: number, x1: number, y0: number, y1: number) => b.add(quad(V(x0, y0, Z0), V(x1, y0, Z0), V(x1, y1, Z0), V(x0, y1, Z0), (x1 - x0) / 2.4, (y1 - y0) / 3), y1 <= 1.0 ? wains : paper, m);
   back(-X, 1.4, 1.0, H); back(3.4, X, 1.0, H); back(1.4, 3.4, 3.0, H); back(-X, X, 0, 1.0);
@@ -316,7 +316,7 @@ const buildRoom = (root: THREE.Object3D, o: V3, key: string, base: string, strip
     box(b, m, -1.2, 1.5, Z0, -0.2, 2.3, Z0 + 0.05, lam("frameGold", () => ({ color: "#c9983a" })));
     box(b, m, -1.12, 1.58, Z0 + 0.05, -0.28, 2.22, Z0 + 0.07, lam("busPhoto", () => ({ map: photoTex() })));
     // Albert's armchair facing the room (+z), a side table with a teapot
-    const chair = lam("armchair", () => ({ color: "#5a7a5a" }));
+    const chair = lam("armchair", () => ({ map: rep(planksHD(), 0.4, 0.4), color: "#7fb07a" }));
     box(b, m, -0.85, 0.15, -0.45, 0.15, 0.5, 0.35, chair);
     box(b, m, -0.85, 0.15, -0.65, 0.15, 1.2, -0.42, chair);
     for (const x of [-0.95, 0.05]) box(b, m, x, 0.15, -0.6, x + 0.18, 0.75, 0.35, chair);

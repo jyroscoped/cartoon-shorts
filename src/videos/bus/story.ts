@@ -228,7 +228,7 @@ const Y = D0 + DECK;
 /** cut keys: [frame, camera] */
 const CAMS: Record<number, Key[]> = {
   // 1 hook: Tower Bridge from the south-west bank, then the middle opening a crack
-  1: [{ f: 0, s: crane(0, G([-46, 3, 30]), G([-40, 6, 26]), G([0, DECK + 10, 0]), 46, 110, -0.02) },
+  1: [{ f: 0, s: crane(0, G([-66, 4, 46]), G([-58, 7, 40]), G([0, DECK + 12, 0]), 46, 110, -0.02) },
     { f: W.opens - 8, cut: true, s: cam(W.opens - 8, G([-14, DECK + 2, 6]), G([0, DECK + 1.5, 0]), 40, 0.03, 0.002, 0.006) }],
   // 2 both leaves swing up, a tall ship sails through (low from the water)
   2: [{ f: 118, s: cam(118, G([-30, 2.5, 46]), G([0, DECK + 8, 0]), 48, 0.02, 0.0015, 0.003) }],
@@ -240,7 +240,7 @@ const CAMS: Record<number, Key[]> = {
   // 5 December 1952: the number 78 coming down the approach toward the lens
   5: [{ f: 356, s: (f) => { const b = busAt(5, f); return { pos: [LANE + 2.6, Y + 1.2, b.z + 16], look: [LANE - 0.4, Y + 2.0, b.z], fov: 40, roll: -0.02 }; } }],
   // 6 Albert at the wheel (through the open cab window), then the full bus with its passengers
-  6: [{ f: 409, s: onBus(6, [-4.4, 1.9, 2.6], [-0.9, 1.75, 3.0], 34, 0.02) },
+  6: [{ f: 409, s: onBus(6, [-3.9, 1.85, 3.3], [-0.6, 1.8, 3.2], 30, 0.02) },
     { f: W.twenty - 6, cut: true, s: onBus(6, [12.5, 2.6, 1.0], [0, 2.3, 0], 40, -0.02) }],
   // 7 he rolls onto the bridge (wide from the east bank)
   7: [{ f: 546, s: cam(546, G([34, DECK + 5, -30]), G([0, DECK + 3, -22]), 40, -0.02) }],
@@ -266,7 +266,7 @@ const CAMS: Record<number, Key[]> = {
   18: [{ f: 1260, s: SC(1260) }],
   19: [{ f: 1369, s: SC(1369) }],
   // 20 the jump: wide side from the west, the bus flies the gap and slams down; then close on the landing
-  20: [{ f: 1455, s: cam(1455, G([-30, DECK + 2.0, 0]), G([0, DECK + 2.5, 0]), 42, 0.02, 0.001, 0.002) },
+  20: [{ f: 1455, s: cam(1455, G([-30, DECK - 2.5, 0]), G([0, DECK + 3.5, 0]), 42, 0.05, 0.001, 0.002) },
     { f: W.slams - 2, cut: true, s: cam(W.slams - 2, G([-12, DECK + 1.4, 3]), G([LANE, DECK + 1.6, 8]), 40, -0.04, 0.003, 0.01) }],
   // 21 the aftermath on the south leaf: the conductor, the passengers, then the bus sagging on its wheels
   21: [{ f: 1535, s: cam(1535, G([-8, DECK + 1.8, 1]), G([0.5, DECK + 1.0, 8.5]), 40, 0.02) },
@@ -277,8 +277,8 @@ const CAMS: Record<number, Key[]> = {
   23: [{ f: 1750, s: cam(1750, A([2.6, 1.7, 4.6]), A([-0.2, 1.3, -0.4]), 44, 0.02) },
     { f: W.reward - 4, cut: true, s: cam(W.reward - 4, A([3.0, 1.6, 4.6]), A([-0.35, 1.3, -0.9]), 38, -0.03, 0.003, 0.008) }],
   // 24 golden: a day off at home; the thought of bridges
-  24: [{ f: 1827, s: cam(1827, B([2.3, 1.6, 3.8]), B([-0.3, 1.0, 0.3]), 42, -0.02, 0.0015, 0.003) },
-    { f: W.stay - 6, cut: true, s: cam(W.stay - 6, B([1.6, 1.3, 3.2]), B([-0.35, 1.05, 0.35]), 34, 0.03, 0.002, 0.006) }],
+  24: [{ f: 1827, s: cam(1827, B([2.3, 1.6, 3.8]), B([-0.3, 1.3, 0.3]), 44, -0.02, 0.0015, 0.003) },
+    { f: W.stay - 6, cut: true, s: cam(W.stay - 6, B([1.6, 1.2, 3.2]), B([-0.35, 0.85, 0.35]), 34, 0.03, 0.002, 0.006) }],
 };
 
 // impact kicks: image offset flips sign every frame, decays to 0 in 7 f
@@ -307,8 +307,8 @@ export const DOF: Dof[] = [
   { f: 0, cInf: 3 }, { f: W.opens - 8, cInf: 8 }, { f: 118, cInf: 3 }, { f: 232, cInf: 12 }, { f: W.traffic - 6, cInf: 8 }, { f: 332, cInf: 14 },
   { f: 356, cInf: 6 }, { f: 409, cInf: 14 }, { f: W.twenty - 6, cInf: 6 }, { f: 546, cInf: 4 }, { f: 581, cInf: 14 }, { f: 603, cInf: 5 },
   { f: 660, cInf: 4 }, { f: 737, cInf: 8 }, { f: W.road2 - 6, cInf: 6 }, { f: 832, cInf: 16 }, { f: 900, cInf: 6 }, { f: 939, cInf: 4 },
-  { f: 1023, cInf: 5 }, { f: 1116, cInf: 10 }, { f: 1455, cInf: 4 }, { f: W.slams - 2, cInf: 8 }, { f: 1535, cInf: 8 }, { f: W.suspension - 4, cInf: 12 },
-  { f: 1680, cInf: 5 }, { f: 1750, cInf: 8 }, { f: W.reward - 4, cInf: 12 }, { f: 1827, cInf: 8 }, { f: W.stay - 6, cInf: 14 },
+  { f: 1023, cInf: 5 }, { f: 1116, cInf: 10 }, { f: 1455, cInf: 4 }, { f: W.slams - 2, cInf: 8 }, { f: 1535, cInf: 3 }, { f: W.suspension - 4, cInf: 12 },
+  { f: 1680, cInf: 5 }, { f: 1750, cInf: 8 }, { f: W.reward - 4, cInf: 8, focus: () => A([0.7, 1.5, 0.7]) }, { f: 1827, cInf: 8 }, { f: W.stay - 6, cInf: 10, focus: () => B([-0.35, 1.0, 0.45]) },
 ];
 export const dofAt = (f: number) => {
   let i = 0; while (i + 1 < DOF.length && f >= DOF[i + 1].f) i++;

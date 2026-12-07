@@ -49,11 +49,11 @@ const SUN_SHOT: Record<number, { az?: number; el?: number }> = {};
 const SUN_WORLD: Record<number, [number, number, number]> = {};
 /** this short's light: a clear, crisp December day (cooler lit side, blue shade), and a honey (not orange) golden hour */
 const OVR: Partial<Record<LightName, Partial<LightPreset>>> = {
-  day: { lit: [1.58, 1.5, 1.36], shade: [0.28, 0.3, 0.4], charTint: [1.0, 0.96, 0.93], sunCol: "#fff4e4", fog: "#cfd8e2" },
-  golden: { lit: [1.56, 1.12, 0.64], shade: [0.34, 0.3, 0.38], charTint: [1.0, 0.9, 0.74], sunCol: "#ffcf96", fog: "#f2cf9e", sunDisc: "#ffdca0", fogNear: 70, fogFar: 700 },
+  day: { lit: [1.62, 1.5, 1.3], shade: [0.24, 0.27, 0.42], charTint: [1.0, 0.96, 0.93], sunCol: "#fff4e4", fog: "#c4d4e8" },
+  golden: { lit: [1.7, 1.1, 0.56], shade: [0.26, 0.25, 0.4], charTint: [1.0, 0.9, 0.74], sunCol: "#ffcf96", fog: "#f2cf9e", sunDisc: "#ffdca0", fogNear: 70, fogFar: 700 },
 };
 const SKY: Partial<Record<LightName, { c: string[]; e: number[] }>> = {
-  day: { c: ["#d6dde4", "#bccfe4", "#94b6de", "#6c9ad6", "#5086cc"], e: [0, 3, 9, 18, 40] },
+  day: { c: ["#cfdcea", "#a9c6e6", "#7aa8de", "#4f86d2", "#2f68c4"], e: [0, 3, 9, 18, 40] },
   golden: { c: ["#fbd497", "#f6c88e", "#ecbf8e", "#d3b89c", "#a3aebc"], e: [0, 4, 10, 20, 40] },
 };
 const smokeTex = () => ctex("smoke", 256, 256, (g) => {
