@@ -362,7 +362,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
       const at = LB_([-1.9, 0, -1.85]);
       const ex: Expr = s.crowd === "tins" ? (f >= W.cat - 2 ? "grin" : "smile") : s.crowd === "blow" ? "whistle" : f >= W.but - 2 ? "laugh" : f >= W.sinks - 2 ? "shock" : "nervous";
       man(out, cam, COCK, at, t, ex, { look: 1, wave: s.crowd === "tins" ? 0.6 : undefined }, [W.cat, W.sinks, W.but], 1.2);
-      if (s.crowd !== "tins") { const u = q(clamp01((f - W.blows + 4) / 12), 12), ph = q(t % 2, 20); fxAt(out, `air${u}|${ph}`, 300, 400, (p) => fxAir(p, u, ph), LB_([SCALES[0], SCALES[1] + 0.5, SCALES[2] + 0.15]), 0.18, 0.24); }
+      if (s.crowd !== "tins") { const u = q(clamp01((f - W.blows + 4) / 12), 12), ph = q(t % 2, 20); fxAt(out, `air${u}|${ph}`, 300, 400, (p) => fxAir(p, u, ph), LB_([SCALES[0], SCALES[1] + 0.42, SCALES[2] + 0.42]), 0.16, 0.21); }
       if (s.crowd === "sinks") sparkAt(out, f, W.sinks - 2, LB_([SCALES[0] + 0.15, SCALES[1] + 0.35, SCALES[2] + 0.2]), 0.18);
       break;
     }
@@ -409,8 +409,8 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
         if (pop > 0.02) fxAt(out, `lock${pop}`, 300, 300, (p) => fxLock(p, pop), ST_([CABINET[0], 1.5, CABINET[2] + 0.9]), 0.28);
         sparkAt(out, f, W.lifted - 2, ST_([CABINET[0] + 0.1, 1.5, CABINET[2] + 0.8]), 0.26);
       } else {
-        man(out, cam, COCK, Q(7, RIVER_W / 2 + 9.5), t, f >= W.built - 2 ? "laugh" : "grin", { look: 1, wave: 0.8 }, [W.built], 1.6);
-        for (let k = 0; k < 3; k++) man(out, cam, CREW[k], Q(9.5 + 1.6 * k, RIVER_W / 2 + 9.0 - 0.5 * k), t, "smile", { look: -1 }, [], 1.6);
+        man(out, cam, COCK, Q(8, RIVER_W / 2 + 12.0), t, f >= W.built - 2 ? "laugh" : "grin", { look: 1, wave: 0.8 }, [W.built], 1.6);
+        for (let k = 0; k < 3; k++) man(out, cam, CREW[k], Q(10.5 + 1.7 * k, RIVER_W / 2 + 12.2 - 0.3 * k), t, "smile", { look: -1 }, [], 1.6);
       }
       break;
     }
@@ -419,7 +419,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
     case "ending": {
       aboard(out, cam, id, f, t, 3, true);
       const at = R_SE([-2.2, 0.25, BEACH_Z + 2.2]);
-      man(out, cam, NAVY, at, t, f >= W.sea - 2 ? "dazed" : f >= W.finally - 2 ? "shock" : "stern", { look: 1, headTilt: f >= W.sea - 2 ? 0.14 : undefined }, [W.finally, W.sea], 1.6);
+      man(out, cam, NAVY, at, t, f >= W.sea - 2 ? "relief_open" : f >= W.finally - 2 ? "shock" : "stern", { look: 1, headTilt: f >= W.sea - 2 ? 0.1 : undefined }, [W.finally, W.sea], 1.6);
       for (let k = 0; k < 4; k++) man(out, cam, FOLK[k], R_SE([3 + 2.4 * k, 0.25, BEACH_Z + 1.2 - 0.8 * (k % 2)]), t, "smile", { look: -1, wave: k % 2 ? q(Math.sin(t * 8 + k), 20) : undefined }, [], 1.6);
       break;
     }

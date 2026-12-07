@@ -324,7 +324,7 @@ const windmill = (b: Batch, x: number, z: number, s: number, ang: number) => {
  *  boats' moorings, a slipway, drainage windmills over the flat marsh, alders and willows */
 const waterTop = () => lam("riverWater", () => ({ color: "#4f93bf" }));
 const waterGlint = () => {
-  const m = new THREE.MeshBasicMaterial({ map: rep(waterNear(), 60, 6), transparent: true, opacity: 0.45, depthWrite: false });
+  const m = new THREE.MeshBasicMaterial({ map: rep(waterNear(), 60, 6), transparent: true, opacity: 0.3, depthWrite: false });
   return m;
 };
 let glint: THREE.Mesh | null = null, seaGlint: THREE.Mesh | null = null;
@@ -372,7 +372,7 @@ const buildSea = (root: THREE.Object3D) => {
   }
   b.add(new THREE.BoxGeometry(620, 0.5, 26).translate(sx, D0 + 0.0, sz + BEACH_Z - 4), lam("shingle", () => ({ map: rep(cobbleHD(), 60, 3), color: "#c9bca0" })));
   b.build(root, true);
-  seaGlint = new THREE.Mesh(new THREE.PlaneGeometry(1200, 1200).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: rep(waterFar(), 140, 140), transparent: true, opacity: 0.35, depthWrite: false }));
+  seaGlint = new THREE.Mesh(new THREE.PlaneGeometry(1200, 1200).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: rep(waterFar(), 140, 140), transparent: true, opacity: 0.18, depthWrite: false }));
   seaGlint.position.set(sx, D0 + WATER_Y + 0.006, sz); seaGlint.layers.set(NOINK); root.add(seaGlint);
 };
 

@@ -219,7 +219,7 @@ const CAMS: Record<number, Key[]> = {
   21: [{ f: 1724, s: SC(1724) }],
   // 22 golden: the Navy officer on the beach under the cliffs as the craft comes in from the sea
   22: [{ f: 1802, s: cam(1802, Se([-3.2, 1.6, BEACH_Z - 1.5]), Se([3, 1.4, BEACH_Z + 40]), 44, 0.02, 0.0003, 0.0005) },
-    { f: W.sea - 4, cut: true, s: cam(W.sea - 4, Se([-1.2, 1.7, BEACH_Z + 6.4]), Se([-2.2, 1.55, BEACH_Z + 2.2]), 36, -0.03, 0.003, 0.008) }],
+    { f: W.sea - 4, cut: true, s: cam(W.sea - 4, Se([-1.7, 1.55, BEACH_Z - 1.2]), Se([-2.4, 1.4, BEACH_Z + 2.2]), 40, -0.03, 0.002, 0.004) }],
 };
 
 // impact kicks: image offset flips sign every frame, decays to 0 in 7 f
