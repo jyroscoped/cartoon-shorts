@@ -72,3 +72,4 @@ rules...), record the commit here, and set the status to `implemented`.
 | 2026-12-04 | 0 of 9 public | Batch 1 feed-tested trio flattened (bigben 1,181 / whale 1,148 / gimli 916, all 61-62 % stayed; avg % viewed 65 / 60 / 45). Six public shorts still not shown in the feed. Noted only; nothing on the ladder. See `reviews/2026-12-04.md`. |
 | 2026-12-05 | 0 of 13 public | Feed tested franklin (65.5 % stayed), chicago (56.2 %), honeymoon (51.0 %, 6 h) and wave (10 min). Nothing mature, nothing on the ladder. See `reviews/2026-12-05.md`. |
 | 2026-12-06 | - | Skipped: Chrome extension did not respond, Studio not read. See `reviews/2026-12-06.md`. |
+| 2026-12-07 | 0 of 16 public | Ten shorts feed-tested (~1,000 views each, 52-67 % stayed); six published in the same minute as others still at 2-9 views (publish timing, noted only). Nothing on the ladder. See `reviews/2026-12-07.md`. |
