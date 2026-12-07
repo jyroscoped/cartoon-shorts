@@ -15,7 +15,8 @@
 | fixes round 1 | crew and Cockerell moved in front of the craft on the slipway, the ending close-up turned so the officer stands against the sea with a look of awe (not dizzy), the air arrows moved clear of the tins, softer water glints (less colour fringing) |
 | verifier round 2 | composition 5, lighting/depth 4, character/acting 5, world detail 4, colour 6, storytelling 5, ref match 4; mean 4.7 |
 | not done (set or engine work, out of scope for one build) | sculpted chalk cliffs (they read as blocks), a dressed ministry office (it shares the kitchen shelf set), shingle beach, real oars and rowers, a British army cap, key/rim lighting, more gestures |
-| YouTube | (see below) |
+| YouTube | https://youtube.com/shorts/VfJmxjlJmUQ (private) |
+| thumbnail | thumbnail NOT set: frame 540, file `out/hovercraft/thumbnail.jpg`, set it in Studio: Content > Shorts > the short > Thumbnail > Upload file (Studio accepted the upload and said "Changes saved", but it still shows an auto-generated frame; custom thumbnails may need a verified channel) |
 | final video | `out/hovercraft/final.mp4` (not committed) |
 
 Notes: The SR.N1's speed and passenger count follow the script's sources. The Navy/Air Force/Army line is the well-known anecdote, told as Cockerell's story. Leftover build files outside `out/` (audio/pisa, voice/gimli_tts.log, scripts/__pycache__) were left alone and not committed.
