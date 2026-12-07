@@ -214,7 +214,7 @@ const CAMS: Record<number, Key[]> = {
   // 10 debtors' prison
   10: [{ f: 658, s: cam(658, Pr([1.9, 1.6, 3.6]), Pr([-0.4, 1.25, -1.4]), 44, -0.04, 0.003, 0.006) }],
   // 11 1815: sailing for Havana, sheriffs on his heels down the wharf
-  11: [{ f: 705, s: cam(705, Bo([-6.5, 2.4, 1.0]), Bo([1.5, 1.4, -10]), 46, 0.03) }, { f: W.sheriffs - 3, cut: true, s: (f) => { const z = chaseZ(f); return dolly(Bo([-5.8, 1.7, z + 0.8]), Bo([0.5, 1.3, z + 0.4]), pushK(f, W.sheriffs - 3, 0.002, 0.004), { fov: 48, roll: -0.05 }); } }],
+  11: [{ f: 705, s: cam(705, Bo([-6.5, 2.4, 1.0]), Bo([1.5, 1.4, -10]), 46, 0.03) }, { f: W.sheriffs - 3, cut: true, s: (f) => { const z = chaseZ(f); return dolly(Bo([-5.8, 1.7, z + 0.8]), Bo([0.5, 1.3, z + 0.4]), pushK(f, W.sheriffs - 3, 0.002, 0.004), { fov: 48, roll: -0.11 }); } }],
   // 12 fruit in ice and hay; it rots
   12: [{ f: 810, s: cam(810, Tr([-2.6, 1.9, -3.4]), Tr([0.8, 0.9, -6.6]), 42, 0.04) }, { f: W.nearly - 3, cut: true, s: cam(W.nearly - 3, Tr([-0.4, 1.35, -4.6]), Tr([0.9, 0.55, -6.5]), 40, -0.05, 0.003, 0.007) }],
   // 13 luckily, he never gives up
@@ -224,7 +224,7 @@ const CAMS: Record<number, Key[]> = {
   15: [{ f: 1025, s: SC(1025) }],
   16: [{ f: 1118, s: SC(1118) }],
   // 17 the hold: blocks stacked tight like bricks, buried in sawdust
-  17: [{ f: 1265, s: cam(1265, Ho([2.6, 2.0, 4.0]), Ho([0.0, 1.0, -1.0]), 50, -0.03) }, { f: W.buries - 3, cut: true, s: cam(W.buries - 3, Ho([2.0, 1.6, 2.8]), Ho([0.0, 0.8, -1.0]), 46, 0.05, 0.003, 0.007) }],
+  17: [{ f: 1265, s: cam(1265, Ho([2.6, 2.0, 4.0]), Ho([0.0, 1.0, -1.0]), 50, -0.03) }, { f: W.buries - 3, cut: true, s: cam(W.buries - 3, Ho([2.4, 1.7, 3.4]), Ho([0.2, 0.9, -0.8]), 48, 0.05, 0.003, 0.007) }],
   18: [{ f: 1386, s: SC(1386) }],
   // 19 1833: the Tuscany under full sail for Calcutta
   19: [{ f: 1483, s: onShip(19, 1483, [-17, 3.2, -14], [0, 4.2, 0], 44, -0.03) }, { f: W.calcutta - 3, cut: true, s: onShip(19, W.calcutta - 3, [16, 6.5, 12], [0, 3.6, -3], 48, 0.04) }],
@@ -236,7 +236,7 @@ const CAMS: Record<number, Key[]> = {
     { f: W.fool - 3, cut: true, s: cam(W.fool - 3, Ca([-2.0, 1.65, -0.4]), Ca([0.4, 1.7, -4.0]), 38, -0.05, 0.003, 0.007) }],
   23: [{ f: 1838, s: SC(1838) }],
   // 24 it was no joke: the Ice King with his ice, the wharf pulling back
-  24: [{ f: 1873, s: cam(1873, Ca([-2.2, 1.7, -0.6]), Ca([0.4, 1.7, -4.0]), 40, 0.04, 0.0028, 0.006) }, { f: W.it2 - 3, cut: true, s: (f) => { const u = glide((f - W.it2 + 3) / 60); return dolly(Ca([5 + 2 * u, 3.0 + 1.6 * u, 4 + 3 * u]), Ca([0.2, 1.5, -5]), pushK(f, W.it2 - 3, 0.0012, 0.003), { fov: 46, roll: -0.03 }); } }],
+  24: [{ f: 1873, s: cam(1873, Ca([-2.2, 1.7, -0.6]), Ca([0.4, 1.7, -4.0]), 40, 0.04, 0.0028, 0.006) }, { f: W.it2 - 3, cut: true, s: (f) => { const u = glide((f - W.it2 + 3) / 60); return dolly(Ca([4 + 1.5 * u, 2.6 + 0.6 * u, 4.5 + 2.5 * u]), Ca([1.6, 1.6, -5]), pushK(f, W.it2 - 3, 0.0012, 0.003), { fov: 46, roll: -0.03 }); } }],
 };
 /** Tudor running down the pier in shot 11, sheriffs behind (z of Tudor) */
 export const chaseZ = (f: number) => -1.0 - 11 * clamp01((f - 709) / 105);
@@ -307,5 +307,5 @@ export const FOREGROUND: Fg[] = [
 ];
 /** per-shot fog (near, far) override: haze layers for depth in the wides */
 export const FOG_SHOT: Record<number, [number, number]> = {
-  2: [30, 260], 3: [30, 240], 4: [30, 260], 5: [30, 260], 8: [40, 380], 19: [40, 380], 21: [30, 260], 22: [30, 260], 24: [30, 260],
+  2: [30, 260], 3: [30, 240], 4: [30, 260], 5: [30, 260], 8: [40, 380], 19: [40, 380], 21: [30, 260], 22: [60, 520], 24: [60, 520],
 };
