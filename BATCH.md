@@ -33,4 +33,4 @@ Status: approved by score (FULL AUTO, auto mode) on 2026-12-06. Ready for BATCH 
 |---|---|---|---|---|---|
 | 1 | monks | Two Hundred Monks Jumped at Once | MonksShort | short/monks | done |
 | 2 | trumpets | Out of Tune on Purpose | TrumpetsShort | short/trumpets | done |
-| 3 | hovercraft | Is It a Boat or a Plane? | HovercraftShort | short/hovercraft | todo |
+| 3 | hovercraft | Is It a Boat or a Plane? | HovercraftShort | short/hovercraft | building |
