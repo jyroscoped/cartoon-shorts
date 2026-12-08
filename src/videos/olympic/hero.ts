@@ -4,7 +4,7 @@
 // crumples, two funnels, turrets), the New York (a smaller liner, black funnels with white bands, moored with ropes that
 // snap), a rowing boat, and a dock crane swinging a propeller shaft. Posed every frame from story.ts propPose.
 import * as THREE from "three";
-import { Batch, lam } from "../../engine/build";
+import { Batch, lam, boxGeo } from "../../engine/build";
 import { rep, planksHD } from "../../engine/paint";
 import { D0, RIVER, STAITHE, RIVER_W, BERTH_Z, LL, LB, LDECK, LSUP, FUN_X, FUN_H, HL, HB, HDECK, NL, NB, NDECK, NY_X, NY_Z, LB as _LB, PropPose, ShipPose, shipPt, V3 } from "./story";
 void _LB;
@@ -15,7 +15,7 @@ const white = () => lam("hullWhite", () => ({ color: "#f2f0e8" }));
 const gold = () => lam("goldLine", () => ({ color: "#e8c45a" }));
 const buff = () => lam("funnelBuff", () => ({ color: "#e0a24a" }));
 const black = () => lam("funnelTop", () => ({ color: "#22232a" }));
-const deckWood = () => lam("deckWood", () => ({ map: rep(planksHD(), 0.25, 0.25), color: "#d8a868" }));
+const deckWood = () => lam("deckWood", () => ({ map: rep(planksHD(), 0.6, 0.6), color: "#c99860" }));
 const glass = () => lam("heroGlass", () => ({ color: "#3a5a7a" }));
 const porthole = () => lam("porthole", () => ({ color: "#f2d27a" }));
 const grey = () => lam("navyGrey", () => ({ color: "#8e97a2" }));
@@ -55,12 +55,15 @@ const makeLiner = () => {
   b.add(slab(sh, LDECK - 1.5, LDECK - 1.15, 1.006), gold());
   b.add(slab(plan(LL - 1.2, LB - 0.8, 0.3), LDECK - 0.1, LDECK + 0.05), deckWood());
   // portholes: two rows along both sides
-  for (const y of [3.8, 5.8]) for (let x = -44; x <= 48; x += 3.2) for (const s of [-1, 1]) b.add(cyl(0.3, 0.3, 0.08, 10).rotateX(Math.PI / 2).translate(x, y, s * (LB / 2 + 0.03)), porthole());
+  for (const y of [3.8, 5.8]) for (let x = -52; x <= 55; x += 3.2) for (const s of [-1, 1]) b.add(cyl(0.3, 0.3, 0.08, 10).rotateX(Math.PI / 2).translate(x, y, s * (LB / 2 + 0.03)), porthole());
   // the white decks: a long house, a shorter boat-deck house, the bridge with wings
   b.add(new THREE.BoxGeometry(84, LSUP - LDECK, LB - 1.6).translate(-2, (LDECK + LSUP) / 2, 0), white());
   b.add(new THREE.BoxGeometry(70, 2.4, LB - 5).translate(-4, LSUP + 1.2, 0), white());
   b.add(new THREE.BoxGeometry(4, 2.6, LB + 3).translate(-40, LSUP + 1.3, 0), white());
   b.add(new THREE.BoxGeometry(4.2, 0.3, LB + 3.2).translate(-40, LSUP + 2.75, 0), brown());
+  b.add(boxGeo(new THREE.Vector3(-42.1, LSUP + 2.9, -LB / 2 - 1.6), new THREE.Vector3(-37.9, LSUP + 2.93, LB / 2 + 1.6), 1.6), deckWood());
+  // hull plate seams down both sides
+  for (let x = -54; x <= 56; x += 5.5) for (const s of [-1, 1]) b.add(new THREE.BoxGeometry(0.07, LDECK - 2.2, 0.04).translate(x, (LDECK - 1.5 + 0.7) / 2, s * (LB / 2 + 0.02)), lam("seam", () => ({ color: "#4a505e" })));
   for (const s of [-1, 1]) {
     // window rows on the white decks
     for (const y of [LDECK + 1.6, LDECK + 3.8]) b.add(new THREE.BoxGeometry(80, 0.8, 0.06).translate(-2, y, s * (LB / 2 - 0.77)), glass());

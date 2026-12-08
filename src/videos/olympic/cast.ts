@@ -465,7 +465,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
     }
     case "ending": {
       const r = P.row;
-      onShip(out, cam, ROWER, r, [0.6, 0.15, 0], t, f >= W.again - 2 ? "dazed" : f >= W.trick - 2 ? "nervous" : f >= W.olympic4 - 2 ? "smile_closed" : "smile", { mode: "sit", look: -1, headTilt: f >= W.again - 2 ? 0.12 : undefined }, [W.olympic4, W.trick, W.again], 1.2);
+      onShip(out, cam, ROWER, r, [0.6, 0.15, 0], t, f >= W.again - 2 ? "dazed" : f >= W.trick - 2 ? "nervous" : f >= W.olympic4 - 2 ? "smile_closed" : "smile", { mode: "sit", look: -1, headTilt: f >= W.again - 2 ? 0.12 : undefined }, [W.olympic4, W.trick, W.again], 1.5);
       if (r && f >= W.again - 3) { const pop = q(easeO((f - W.again + 3) / 7), 16); fxAt(out, `bub${pop}`, 500, 420, (p) => fxBubble(p, pop, "boat", t % 4), off(cam, shipPt(r, [0.6, 0.15, 0]), 0.7, 2.5, 0.3), 1.2, 1.0); }
       break;
     }

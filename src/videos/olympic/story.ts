@@ -48,7 +48,7 @@ export const W = {
 export const SQ: V3 = [0, D0, 0];
 export const TRIB_Z = -12.5, TRIB_H = 1.7, TRIB_W = 22;
 /** the courtroom (ROOM) and a spare interior (ROOM2, unused) */
-export const ROOM: V3 = [-900, D0, 300], ROOM2: V3 = [-900, D0, -300];
+export const ROOM: V3 = [-900, D0, -700], ROOM2: V3 = [-900, D0, -300];
 /** Southampton docks: water along x round RIVER, |rel z| < RIVER_W / 2; the quay on the camera side (rel z = +HW),
  *  sheds and cranes behind it; STAITHE is the rel. x of the main berth */
 export const RIVER: V3 = [700, D0, 700];
@@ -257,7 +257,7 @@ const CAMS: Record<number, Key[]> = {
   // 8 from the liner's after deck: the Hawke's bow turning in toward the lens
   8: [{ f: 646, s: rideAt(8, [56, LDECK + 5, 2], (f) => hk(8, f, [-HL / 2 + 2, HDECK + 1, 0]), 52, -0.04) }],
   // 9 crunch: wide on the impact, then at "two" close on the holes in her side with the ram in them
-  9: [{ f: 698, s: (f: number) => { const s = solent(f).liner!; return { pos: [s.at[0] + 60, 8, s.at[2] + 70], look: [s.at[0] + 38, 6, s.at[2] + 8], fov: 46, roll: -0.03 }; } },
+  9: [{ f: 698, s: (f: number) => { const s = solent(f).liner!; return { pos: [s.at[0] + 54, 3.2, s.at[2] + 44], look: [s.at[0] + 38, 7, s.at[2] + 8], fov: 40, roll: -0.03 }; } },
     { f: W.two2 - 4, cut: true, s: (f: number) => { const s = solent(f).liner!; return { pos: [s.at[0] + 52, 5, s.at[2] + 30], look: [s.at[0] + 38, 4.5, s.at[2] + 7], fov: 44, roll: 0.03 }; } }],
   // 10 luckily: both afloat, wide and low
   10: [{ f: 785, s: (f: number) => { const s = solent(f).liner!; return { pos: [s.at[0] - 20, 4, s.at[2] + 120], look: [s.at[0] + 30, 9, s.at[2] + 10], fov: 46, roll: 0.02 }; } }],
@@ -282,7 +282,7 @@ const CAMS: Record<number, Key[]> = {
   // 22 missed by a metre: straight down the narrow gap between the two hulls
   22: [{ f: 1815, s: cam(1815, L([NY_X + 52, 7, TT_Z + LB / 2 + 0.9]), L([NY_X + 20, 4, TT_Z + LB / 2 + 2.6]), 50, 0.05, 0.0014, 0.004) }],
   // 23 golden: the Olympic steams by, the rowing boat drawn in again; the rower shrugs
-  23: [{ f: 1854, s: cam(1854, L([-4, 1.5, CHAN_Z + 28]), L([8, 5.0, CHAN_Z + 6]), 50, -0.03, 0.0012, 0.003) }],
+  23: [{ f: 1854, s: cam(1854, L([-1, 1.3, CHAN_Z + 21]), L([5.5, 3.0, CHAN_Z + 9]), 44, -0.03, 0.0012, 0.003) }],
 };
 
 // impact kicks: image offset flips sign every frame, decays to 0 in 7 f
@@ -311,8 +311,8 @@ export type Dof = { f: number; dur?: number; cInf: number; focus?: (f: number) =
 export const DOF: Dof[] = [
   { f: 0, cInf: 6 }, { f: 72, cInf: 3 }, { f: W.biggest - 4, cInf: 4 }, { f: 188, cInf: 13 }, { f: W.steamed - 4, cInf: 3 }, { f: 295, cInf: 3 },
   { f: W.hawke - 4, cInf: 12 }, { f: 410, cInf: 2 }, { f: 492, cInf: 12 }, { f: 566, cInf: 2 }, { f: 646, cInf: 5 }, { f: 698, cInf: 3 },
-  { f: 785, cInf: 3 }, { f: 831, cInf: 6, focus: (f) => hk(11, f, [-12.2, HDECK + 4.5, 3]) }, { f: 947, cInf: 10 }, { f: 1371, cInf: 9 }, { f: 1449, cInf: 3 }, { f: 1553, cInf: 10 }, { f: 1605, cInf: 5 },
-  { f: 1686, cInf: 2 }, { f: W.ropes - 4, cInf: 8 }, { f: W.swung2 - 6, cInf: 2 }, { f: 1815, cInf: 4 }, { f: 1854, cInf: 7 },
+  { f: 785, cInf: 3 }, { f: 831, cInf: 6, focus: (f) => hk(11, f, [-12.2, HDECK + 4.5, 3]) }, { f: 947, cInf: 10 }, { f: 1371, cInf: 9 }, { f: 1449, cInf: 3 }, { f: 1553, cInf: 10 }, { f: 1605, cInf: 4, focus: () => L([101, 1.4, QZ + 1.5]) },
+  { f: 1686, cInf: 2 }, { f: W.ropes - 4, cInf: 8 }, { f: W.swung2 - 6, cInf: 2 }, { f: 1815, cInf: 4 }, { f: 1854, cInf: 4, focus: (f) => shipPt(posesAt(23, f).row!, [0.6, 1.0, 0]) },
 ];
 export const dofAt = (f: number) => {
   let i = 0; while (i + 1 < DOF.length && f >= DOF[i + 1].f) i++;
