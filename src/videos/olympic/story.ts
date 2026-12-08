@@ -282,7 +282,7 @@ const CAMS: Record<number, Key[]> = {
   // 22 missed by a metre: straight down the narrow gap between the two hulls
   22: [{ f: 1815, s: cam(1815, L([NY_X + 52, 7, TT_Z + LB / 2 + 0.9]), L([NY_X + 20, 4, TT_Z + LB / 2 + 2.6]), 50, 0.05, 0.0014, 0.004) }],
   // 23 golden: the Olympic steams by, the rowing boat drawn in again; the rower shrugs
-  23: [{ f: 1854, s: cam(1854, L([-1, 1.3, CHAN_Z + 21]), L([5.5, 3.0, CHAN_Z + 9]), 44, -0.03, 0.0012, 0.003) }],
+  23: [{ f: 1854, s: cam(1854, L([-0.8, 1.3, CHAN_Z + 19]), L([3.0, 2.6, CHAN_Z + 10.5]), 44, -0.03, 0.0012, 0.003) }],
 };
 
 // impact kicks: image offset flips sign every frame, decays to 0 in 7 f

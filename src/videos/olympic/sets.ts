@@ -254,7 +254,7 @@ const buildRoom = (root: THREE.Object3D, o: V3, key: string, base: string, strip
   const trim = lam("roomTrim", () => ({ color: "#f4ecd8" })), beam = lam("roomBeam", () => ({ map: rep(planksHD(), 0.3, 2), color: "#6a4a34" }));
   const X = 4.0, Z0 = -3.6, Z1 = 4.0, H = 4.0;
   b.add(boxGeo(V(-X, -0.1, Z0), V(X, 0, Z1)), floor, m);
-  b.add(boxGeo(V(-X, H, Z0), V(X, H + 0.06, Z1)), ceil, m);
+  b.add(boxGeo(V(-X, H, Z0), V(X, H + 0.06, Z1), 0, true), ceil, m);
   for (let z = Z0 + 0.8; z < Z1; z += 1.6) box(b, m, -X, H - 0.22, z - 0.11, X, H, z + 0.11, beam);
   // back wall (z = Z0, facing +z) with a tall window right of centre
   const back = (x0: number, x1: number, y0: number, y1: number) => b.add(quad(V(x0, y0, Z0), V(x1, y0, Z0), V(x1, y1, Z0), V(x0, y1, Z0), (x1 - x0) / 2.4, (y1 - y0) / 3), y1 <= 1.0 ? wains : paper, m);
