@@ -1,0 +1,31 @@
+{
+  "name": "rotor",
+  "title": "Can a Chimney Sail a Ship?",
+  "title_words": 6,
+  "hook": "In 1924, a German engineer took the sails off a sailing ship.",
+  "hook_words": 12,
+  "ending": "Flettner took the sails off a ship. Now ships are putting his chimneys on.",
+  "lines": 22,
+  "script_words": 248,
+  "duration_s": 69.333,
+  "wps": null,
+  "verifier_r1": 5.1,
+  "verifier_r2": 5.5,
+  "video_id": "DFldYRYXKz0",
+  "uploaded_at": "2026-12-08T07:12:49+00:00",
+  "labels": {
+    "hook_type": "year-opener",
+    "title_style": "question",
+    "ending_type": "callback-twist",
+    "year": 1924,
+    "place": "Germany",
+    "mechanism": "Magnus effect",
+    "danger_or_death": false,
+    "animal_character": false,
+    "thumb_source": "frame",
+    "thumb_subject": "character",
+    "thumb_face_emotion": "joy",
+    "thumb_text": "none",
+    "thumb_palette": "warm"
+  }
+}
