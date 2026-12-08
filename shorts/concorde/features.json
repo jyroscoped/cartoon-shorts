@@ -1,0 +1,31 @@
+{
+  "name": "concorde",
+  "title": "Concorde Ate Their Hats",
+  "title_words": 4,
+  "hook": "Thirty centimetres. That's how much Concorde could grow in the middle of a flight.",
+  "hook_words": 14,
+  "ending": "Thirty centimetres longer, and one hat richer.",
+  "lines": 22,
+  "script_words": 239,
+  "duration_s": 65.667,
+  "wps": null,
+  "verifier_r1": 4.3,
+  "verifier_r2": 4.6,
+  "video_id": "XqC4CUvX1hY",
+  "uploaded_at": "2026-12-08T05:34:48+00:00",
+  "labels": {
+    "hook_type": "number",
+    "title_style": "statement",
+    "ending_type": "callback-twist",
+    "year": 2003,
+    "place": "England",
+    "mechanism": "thermal expansion",
+    "danger_or_death": false,
+    "animal_character": false,
+    "thumb_source": "frame",
+    "thumb_subject": "character",
+    "thumb_face_emotion": "joy",
+    "thumb_text": "none",
+    "thumb_palette": "cool"
+  }
+}
