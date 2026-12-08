@@ -1,0 +1,31 @@
+{
+  "name": "olympic",
+  "title": "A Liner That Really Sucked",
+  "title_words": 5,
+  "hook": "The Titanic had a big sister with a very rude habit.",
+  "hook_words": 11,
+  "ending": "The Olympic had shown everyone the trick. Her little sister just did it again.",
+  "lines": 22,
+  "script_words": 251,
+  "duration_s": 67.0,
+  "wps": null,
+  "verifier_r1": 4.9,
+  "verifier_r2": 5.1,
+  "video_id": "XHNjy6Au_s4",
+  "uploaded_at": "2026-12-08T17:10:46+00:00",
+  "labels": {
+    "hook_type": "famous-thing-flaw",
+    "title_style": "pun",
+    "ending_type": "callback-twist",
+    "year": 1911,
+    "place": "England",
+    "mechanism": "Bernoulli effect (ship suction)",
+    "danger_or_death": false,
+    "animal_character": false,
+    "thumb_source": "frame",
+    "thumb_subject": "character",
+    "thumb_face_emotion": "shock",
+    "thumb_text": "none",
+    "thumb_palette": "bright-contrast"
+  }
+}
