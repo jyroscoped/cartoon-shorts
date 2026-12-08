@@ -189,7 +189,7 @@ void Sp;
 /** cut keys: [frame, camera] */
 const CAMS: Record<number, Key[]> = {
   // 1 hook: from along the quay, Flettner in the foreground, the schooner beyond with her sails up; the sails come down
-  1: [{ f: 0, s: cam(0, L([S0 + 21, 1.7, HW + 8]), L([S0 + 2, 8, 4]), 50, -0.02, 0.0016, 0.003) }],
+  1: [{ f: 0, s: cam(0, L([S0 + 21, 1.7, HW + 8]), L([S0 + 2, 5.5, 4]), 50, -0.02, 0.0016, 0.003) }],
   // 2 the two towers rise out of the deck and start to spin: low from the far end of the quay
   2: [{ f: 113, s: crane(113, L([S0 + 40, 2, HW + 30]), L([S0 + 34, 4, HW + 34]), L([S0 - 4, 9, 2]), 46, 60, 0.02) }],
   // 3 Flettner on the quay, proud; cut to the stern three-quarter with both towers spinning
