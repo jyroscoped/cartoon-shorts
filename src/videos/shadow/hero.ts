@@ -30,7 +30,9 @@ export class Hero {
     this.shadow.renderOrder = 0.6; this.shadow.layers.set(NOINK);
     this.group.add(this.stick, this.shadow);
   }
-  update(_id: number, p: PropPose) {
+  update(id: number, p: PropPose) {
+    // golden hour (21): the low sun stands behind the stick, so its long shadow runs toward the lens
+    this.shadow.rotation.y = id === 21 ? Math.atan2(-0.83, 0.55) : Math.atan2(-SHADOW_DIR.z, SHADOW_DIR.x);
     this.stick.visible = p.stick > 0;
     this.stick.position.y = STICK[1] + 0.35 * (1 - p.stick);
     this.shadow.visible = p.stick >= 1 && p.shadow > 0.01;

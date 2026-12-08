@@ -281,13 +281,16 @@ const skyView = (key: string, dusk: boolean) => ctex("roomSky" + key, 512, 512, 
   for (let x = 0; x < 512; x += 60) { g.fillStyle = dusk ? "#4a4560" : "#b8a890"; g.fillRect(x, 380 - (x % 120 ? 20 : 50), 50, 140); g.beginPath(); g.moveTo(x, 380 - (x % 120 ? 20 : 50)); g.lineTo(x + 25, 350 - (x % 120 ? 20 : 50)); g.lineTo(x + 50, 380 - (x % 120 ? 20 : 50)); g.fill(); }
   if (dusk) for (let i = 0; i < 9; i++) { g.fillStyle = "#ffd98a"; g.fillRect(20 + i * 55, 420, 8, 10); }
 });
+/** a shelf of rolled scrolls lying in stacks (pale papyrus with red and blue tags) */
 const bottles = (b: Batch, m: THREE.Matrix4, x0: number, x1: number, y: number, z: number, seed: number) => {
-  const r = rng(seed), cols = ["#4a8a6a", "#8a4a3a", "#3a5a8a", "#c9a46a", "#6a4a7a", "#e0e0d0"];
-  for (let x = x0; x < x1; x += 0.14 + r() * 0.12) {
-    const h = 0.14 + r() * 0.16, rr = 0.035 + r() * 0.03, c = cols[Math.floor(r() * cols.length)];
-    if (r() < 0.25) { box(b, m, x - 0.05, y, z - 0.09, x + 0.05, y + 0.22, z + 0.09, lam("book" + c, () => ({ color: c }))); continue; }
-    b.add(new THREE.CylinderGeometry(rr, rr, h, 10).translate(x, y + h / 2, z), lam("bottle" + c, () => ({ color: c })), m);
-    b.add(new THREE.CylinderGeometry(rr * 0.4, rr * 0.5, 0.05, 8).translate(x, y + h + 0.025, z), lam("bottle" + c, () => ({ color: c })), m);
+  const r = rng(seed), paper = ["#efe2c0", "#e6d4a8", "#f4ead0", "#dcc89a"], tags = ["#b8483a", "#3a5a8a", "#c9a46a"];
+  for (let x = x0; x < x1 - 0.06; x += 0.13 + r() * 0.05) {
+    const n = 1 + Math.floor(r() * 3), c = paper[Math.floor(r() * paper.length)], tg = tags[Math.floor(r() * tags.length)];
+    for (let k = 0; k < n; k++) {
+      const rr = 0.045 + r() * 0.01, yy = y + rr + k * rr * 1.9, len = 0.3 + r() * 0.08;
+      b.add(new THREE.CylinderGeometry(rr, rr, len, 10).rotateX(Math.PI / 2).translate(x, yy, z), lam("scroll" + c, () => ({ color: c })), m);
+      b.add(new THREE.CylinderGeometry(rr * 1.06, rr * 1.06, 0.03, 10).rotateX(Math.PI / 2).translate(x, yy, z + len * 0.32), lam("tag" + tg, () => ({ color: tg })), m);
+    }
   }
 };
 const buildRoom = (root: THREE.Object3D, o: V3, key: string, base: string, stripe: string, dusk: boolean, H = 4.0, floorKind: "parquet" | "marble" | "stone" = "parquet", stoneWalls = false) => {
@@ -488,7 +491,6 @@ const buildWell = (root: THREE.Object3D) => {
     b.add(new THREE.BoxGeometry(0.9, 1.8, 0.06).translate(0, 0.9, d / 2 + 0.02), lam("winDark", () => ({ color: "#3a3046" })), mm);
   }
   for (const [x, z] of [[-4, -3], [4.5, -4], [-11, -9], [12, -3], [-6, 8], [7, 9], [-16, 4], [16, 7]] as const) palm(b, WELL[0] + x, WELL[2] + z, 6 + 2 * r(), x * z);
-  b.add(new THREE.PlaneGeometry(120, 3).rotateX(-Math.PI / 2).translate(0, 0.012, 3.5), lam("road", () => ({ map: rep(sandTex(), 30, 1), color: "#d9bf8a" })), m);
   b.build(root, true);
   glowPlane(root, [WELL[0], WELL[1] - WELL_D + 0.02, WELL[2]], WELL_R * 1.6, WELL_R * 1.6, true, 0.6);
 };

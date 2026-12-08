@@ -285,7 +285,7 @@ const profile = (out: Stage, cam: CamInfo, w: Who, at: V3, dx: number, dz: numbe
 // ---------------- the cast of Alexandria (our own caricatures, not likenesses) ----------------
 const who = (i: number, o: Outfit, okey: string): Who => ({ i, o, okey });
 /** Eratosthenes: white hair and beard, a white robe under a blue mantle, sandals; with and without his stick */
-const ERA_O = { jacket: "#2f6f8f", pants: "#e8dcc4", boots: "#8a5a34", hat: "hair", hair: "#ece8e0", beard: "#ece8e0", dress: "#f4f0e6", skin: SKINS[1] } as Outfit;
+const ERA_O = { jacket: "#2f6f8f", pants: "#e8dcc4", boots: "#8a5a34", hat: "hair", hair: "#ece8e0", beard: "#ece8e0", dress: "#f4f0e6", belt: "#c8573a", skin: SKINS[1] } as Outfit;
 const ERA = who(900, ERA_O, "era");
 const ERA_STICK = who(900, { ...ERA_O, cane: true } as Outfit, "era_stick");
 /** the traveller from the south: a sun hat and a dusty ochre robe */
@@ -424,7 +424,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
     case "beta": {
       const at = Rm([-0.9, 0, -0.6]);
       man(out, cam, ERA, at, t, f >= W.second - 2 ? "pained" : f >= W.beta - 2 ? "shock" : "smile", { look: 1 }, [W.beta, W.second], 1.2);
-      [[-2.4, -1.2], [0.5, -1.5], [1.3, -0.3], [-2.9, 0.2]].forEach(([x, z], k) =>
+      [[-2.0, -1.3], [0.5, -1.5], [1.2, -0.4], [-1.7, -2.1]].forEach(([x, z], k) =>
         man(out, cam, SCHOLARS[k + 2], Rm([x, 0, z]), t, f >= W.nicknamed - 2 + 2 * k ? (k % 2 ? "laugh" : "grin") : "smile_closed", { look: x > -0.9 ? -1 : 1, wave: f >= W.beta - 2 && k % 2 === 0 ? 0.9 : undefined }, [W.nicknamed], 1.2));
       if (f >= W.beta - 2 && f < W.second - 2) { const pop = q(easeO((f - W.beta + 2) / 7), 12); fxAt(out, `beta${pop}`, 400, 400, (p) => fxBeta(p, pop), off(cam, at, 0.0, 2.25, 0.3), 0.6); }
       medalOn(out, cam, f, W.second, at, 0.36);

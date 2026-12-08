@@ -238,6 +238,8 @@ export const dofAt = (f: number) => {
 /** near framing objects (our own procedural props, sets.ts fgProp), visible while a <= f < b within one shot */
 export type Fg = { a: number; b: number; kit: string; pos: V3; s?: number; yaw?: number };
 export const FOREGROUND: Fg[] = [
+  { a: 412, b: 490, kit: "barrels", pos: Wl([3.1, 0, 3.4]), s: 0.9, yaw: 0.5 },
+  { a: 674, b: 728, kit: "barrels", pos: St([-1.9, 0, 2.7]), s: 0.8, yaw: 0.3 },
   { a: 1584, b: 1722, kit: "barrels", pos: St([-1.6, 0, 3.6]), s: 0.9, yaw: 0.8 },
 ];
 /** per-shot fog (near, far) override: haze layers for depth in the wides */
