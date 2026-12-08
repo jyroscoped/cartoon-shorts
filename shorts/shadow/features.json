@@ -1,0 +1,31 @@
+{
+  "name": "shadow",
+  "title": "The Librarian Who Measured the World",
+  "title_words": 6,
+  "hook": "Over two thousand years ago, a librarian measured the whole Earth. With a stick.",
+  "hook_words": 14,
+  "ending": "Second best. At measuring the planet. With a stick.",
+  "lines": 22,
+  "script_words": 253,
+  "duration_s": 64.833,
+  "wps": 4.0,
+  "verifier_r1": 5.0,
+  "verifier_r2": 5.5,
+  "video_id": "eAH1kmDJ_5k",
+  "uploaded_at": "2026-12-08T19:53:49+00:00",
+  "labels": {
+    "hook_type": "surprising-claim",
+    "title_style": "character",
+    "ending_type": "callback-twist",
+    "year": -240,
+    "place": "Egypt",
+    "mechanism": "shadow angle (Earth's curvature)",
+    "danger_or_death": false,
+    "animal_character": false,
+    "thumb_source": "frame",
+    "thumb_subject": "character",
+    "thumb_face_emotion": "shock",
+    "thumb_text": "none",
+    "thumb_palette": "warm"
+  }
+}
