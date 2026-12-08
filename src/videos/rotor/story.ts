@@ -80,7 +80,7 @@ export const shipAt = (id: number, f: number): ShipPose => {
 export const tankAt = (id: number, f: number): TankPose => {
   const t = f / FPS, spin = t * 3.2;
   if (id === 21) return { at: [SEA[0] + 70 - 0.12 * (f - 1793), D0 + WATER_Y, SEA[2] - 60], yaw: 0, rise: smooth((f - W.put2 + 6) / 30), spin };
-  if (id === 22) return { at: [SEA[0] + 40 - 0.1 * (f - 1948), D0 + WATER_Y, SEA[2] + BEACH_Z + 110], yaw: 0, rise: 1, spin };
+  if (id === 22) return { at: [SEA[0] + 42 - 0.1 * (f - 1948), D0 + WATER_Y, SEA[2] + BEACH_Z + 190], yaw: 0, rise: 1, spin };
   return null;
 };
 /** a point in the ship's frame (x toward the stern, y up from the waterline, z to starboard) in world space */
@@ -189,14 +189,14 @@ void Sp;
 /** cut keys: [frame, camera] */
 const CAMS: Record<number, Key[]> = {
   // 1 hook: from along the quay, Flettner in the foreground, the schooner beyond with her sails up; the sails come down
-  1: [{ f: 0, s: cam(0, L([S0 + 21, 2.0, HW + 8]), L([S0 + 2, 7, 4]), 50, -0.02, 0.0016, 0.003) }],
+  1: [{ f: 0, s: cam(0, L([S0 + 21, 1.7, HW + 8]), L([S0 + 2, 8, 4]), 50, -0.02, 0.0016, 0.003) }],
   // 2 the two towers rise out of the deck and start to spin: low from the far end of the quay
   2: [{ f: 113, s: crane(113, L([S0 + 40, 2, HW + 30]), L([S0 + 34, 4, HW + 34]), L([S0 - 4, 9, 2]), 46, 60, 0.02) }],
   // 3 Flettner on the quay, proud; cut to the stern three-quarter with both towers spinning
-  3: [{ f: 177, s: cam(177, L([S0 - 1.0, 2.35, HW + 7.6]), L([S0 - 2.4, 2.15, HW + 3.6]), 38, 0.03, 0.003, 0.008) },
+  3: [{ f: 177, s: cam(177, L([S0 - 1.8, 2.2, HW + 7.6]), L([S0 - 2.7, 2.4, HW + 3.6]), 42, 0.03, 0.003, 0.008) },
     { f: W.ship2 - 4, cut: true, s: cam(W.ship2 - 4, L([S0 + 34, 4.0, HW + 16]), L([S0 - 4, 7.5, 2]), 44, -0.02) }],
   // 4 up at a tower beside the boathouse (taller than a house); cut to the deck at the tower's foot, the little motor
-  4: [{ f: 267, s: cam(267, L([S0 - 34, 2.2, 72]), L([S0 - 10, 11, 4]), 44, 0.03, 0.0008, 0.002) },
+  4: [{ f: 267, s: cam(267, L([S0 - 34, 1.6, 72]), L([S0 - 10, 9.5, 4]), 44, 0.03, 0.0008, 0.002) },
     { f: W.little - 4, cut: true, s: ride(4, [-0.5, DECK + 2.4, 7.0], [-8.4, DECK + 1.6, 0.6], 46, -0.02) }],
   // 5 no sails, no oars: side-on, the bare deck and the two towers
   5: [{ f: 399, s: cam(399, L([S0 + 20, 3, HW + 46]), L([S0 - 4, 9, 2]), 46, 0.02) }],
@@ -228,8 +228,8 @@ const CAMS: Record<number, Key[]> = {
   21: [{ f: 1789, s: cam(1789, Se([-20, 14, 50]), Se([50, 16, -60]), 50, -0.02, 0.0006, 0.001) },
     { f: W.thirty - 4, cut: true, s: rideT(21, [-6, TDECK + 1.8, 12], [-28, TDECK + 11, 0], 62, 0.03) }],
   // 22 golden: Flettner on the beach, the tanker sailing past behind him
-  22: [{ f: 1944, s: cam(1944, Se([-1.0, 1.9, BEACH_Z + 0.8]), Se([12, 6, BEACH_Z + 100]), 46, 0.02, 0.0002, 0.0005) },
-    { f: W.now - 4, cut: true, s: cam(W.now - 4, Se([-0.2, 2.3, BEACH_Z + 3.0]), Se([0.6, 2.15, BEACH_Z + 7]), 38, -0.03, 0.003, 0.008) }],
+  22: [{ f: 1944, s: cam(1944, Se([-1.0, 1.7, BEACH_Z + 0.8]), Se([16, 7, BEACH_Z + 100]), 50, 0.02, 0.0002, 0.0005) },
+    { f: W.now - 4, cut: true, s: cam(W.now - 4, Se([-0.2, 2.1, BEACH_Z + 2.4]), Se([0.7, 2.4, BEACH_Z + 7]), 44, -0.03, 0.003, 0.008) }],
 };
 
 // impact kicks: image offset flips sign every frame, decays to 0 in 7 f
@@ -273,6 +273,7 @@ export type Fg = { a: number; b: number; kit: string; pos: V3; s?: number; yaw?:
 export const FOREGROUND: Fg[] = [
   { a: 0, b: 117, kit: "crates", pos: L([S0 + 17.5, 0.47, HW + 2.6]), s: 0.9, yaw: 0.4 },
   { a: 548, b: 594, kit: "post", pos: L([S0 + 18.5, 0.47, HW + 3.6]), s: 1.0 },
+  { a: 0, b: 117, kit: "barrels", pos: L([S0 + 12.5, 0.47, HW + 2.6]), s: 0.9, yaw: 0.8 },
 ];
 /** per-shot fog (near, far) override: haze layers for depth in the wides */
-export const FOG_SHOT: Record<number, [number, number]> = { 1: [60, 420], 2: [60, 420], 3: [60, 420], 5: [60, 420], 7: [60, 420], 8: [80, 700], 9: [80, 900], 10: [80, 700], 11: [80, 700], 17: [80, 700], 19: [60, 420], 20: [60, 420], 21: [80, 800], 22: [80, 800] };
+export const FOG_SHOT: Record<number, [number, number]> = { 1: [60, 420], 2: [60, 420], 3: [60, 420], 5: [60, 420], 7: [60, 420], 8: [80, 700], 9: [60, 620], 10: [80, 700], 11: [80, 700], 17: [80, 700], 19: [60, 420], 20: [60, 420], 21: [80, 800], 22: [80, 800] };

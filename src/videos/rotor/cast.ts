@@ -390,7 +390,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
       const xs = [-2, 0.4, 2.6, 4.6, 6.8, 9, 11.2, 13.2];
       xs.forEach((x, k) => {
         const z = HW + 2.6 + (k % 2) * 1.4, react = f >= W.stared - 2 + (k % 3) * 2;
-        man(out, cam, FOLK[k], Q(x, z), t, react ? (k % 3 === 2 ? "dazed" : "shock") : f >= W.stopped - 2 ? "neutral" : "smile", { look: 0, headTilt: react ? shake(f, W.stared - 2, W.stared + 12) : undefined }, [W.stopped, W.stared], 1.6);
+        man(out, cam, FOLK[k], Q(x, z), t, react ? (k % 3 === 2 ? "relief_open" : "shock") : f >= W.stopped - 2 ? "neutral" : "smile", { look: k < 4 ? 1 : -1, headTilt: react ? 0.1 + shake(f, W.stared - 2, W.stared + 12) : undefined, wave: react && k === 3 ? 0.9 : undefined }, [W.stopped, W.stared], 1.6);
       });
       if (f >= W.stared - 3) { const pop = q(easeO((f - W.stared + 3) / 6), 16); fxAt(out, `bang${pop}`, 400, 400, (p) => fxBang(p, pop), off(cam, Q(4.6, HW + 2.6), 0.6, 2.6, 0.3), 0.9); }
       break;

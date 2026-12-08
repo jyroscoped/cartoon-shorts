@@ -411,7 +411,7 @@ export const buildSets = (root: THREE.Object3D, kit: Kit, rays: Ray[]) => {
   buildRoom(root, ROOM2, "office", "#9fb0a2", "rgba(240,240,220,0.14)", false);
 };
 /** chimney smoke columns: [top, puffs] */
-export const SMOKE: [V3, number][] = [[[-26, D0 + 16, -31], 5], [[12, D0 + 16.5, -31], 4], [[-30, D0 + 15, 37], 4], [[28, D0 + 15, 37], 4], [[RIVER[0] + STAITHE - 14, D0 + 8.5, RIVER[2] + 19], 2]];
+export const SMOKE: [V3, number][] = [[[-26, D0 + 16, -31], 5], [[12, D0 + 16.5, -31], 4], [[-30, D0 + 15, 37], 4], [[28, D0 + 15, 37], 4]];
 
 // ---------------- posed props ----------------
 export class ShortProps {
