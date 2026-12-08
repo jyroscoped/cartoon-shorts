@@ -35,3 +35,12 @@ Status: approved by score (FULL AUTO, auto mode) on 2026-12-08. Ready for BATCH 
 | 1 | olympic | A Liner That Really Sucked | OlympicShort | short/olympic | done |
 | 2 | pendulum | The Pendulum That Never Turned | PendulumShort | short/pendulum | done |
 | 3 | shadow | The Librarian Who Measured the World | ShadowShort | short/shadow | done |
+
+## Run summary (FULL AUTO, 2026-12-08)
+| Short | Title | Length | Words/s | Loudness / true peak | Verifier overall (R1 / R2) | QA | Video | Branch |
+|---|---|---|---|---|---|---|---|---|
+| olympic | A Liner That Really Sucked | 67.0 s | 3.83 | -15.0 LUFS / -1.1 dBFS | 4.9 / 5.1 | pass; 8 pops, all planned | https://youtube.com/shorts/XHNjy6Au_s4 (private) | short/olympic |
+| pendulum | The Pendulum That Never Turned | 68.0 s | 3.77 | -15.0 LUFS / -1.4 dBFS | 4.4 / 4.9 | pass; 6 pops, all planned (a museum flicker fixed) | https://youtube.com/shorts/p70sveXUeMw (private) | short/pendulum |
+| shadow | The Librarian Who Measured the World | 64.8 s | 4.00 | -15.0 LUFS / -1.4 dBFS | 5.0 / 5.5 | pass; 12 pops, all planned (two early card switches fixed) | https://youtube.com/shorts/eAH1kmDJ_5k (private) | short/shadow |
+
+All three are private, with a chosen thumbnail set in Studio and checked after a reload. None reached the verifier's 6 overall in two rounds. The weakest area every time was golden-hour colour (2-5), then flat day lighting and depth. That gap is in the shared engine (no bloom/AO, a pale golden grade), not in a single short.
