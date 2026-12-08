@@ -1,0 +1,31 @@
+{
+  "name": "pendulum",
+  "title": "The Pendulum That Never Turned",
+  "title_words": 5,
+  "hook": "How do you prove the floor under your feet is spinning?",
+  "hook_words": 11,
+  "ending": "A hundred and fifty years of proving the floor was moving. And in the end, the floor won.",
+  "lines": 22,
+  "script_words": 251,
+  "duration_s": 68.0,
+  "wps": 3.77,
+  "verifier_r1": 4.4,
+  "verifier_r2": 4.9,
+  "video_id": "p70sveXUeMw",
+  "uploaded_at": "2026-12-08T18:45:29+00:00",
+  "labels": {
+    "hook_type": "question",
+    "title_style": "paradox",
+    "ending_type": "callback-twist",
+    "year": 1851,
+    "place": "France",
+    "mechanism": "Foucault pendulum (Earth rotation)",
+    "danger_or_death": false,
+    "animal_character": false,
+    "thumb_source": "frame",
+    "thumb_subject": "character",
+    "thumb_face_emotion": "shock",
+    "thumb_text": "none",
+    "thumb_palette": "muted"
+  }
+}
