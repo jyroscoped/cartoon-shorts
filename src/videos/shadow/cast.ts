@@ -399,11 +399,11 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
       lensPop(out, cam, f, W.measure - 2, 732, "check", (pop) => (p) => fxCheck(p, pop), 3.2, -0.45, 0.55, 0.6);
       break;
     }
-    case "twocard": { const u = q(clamp01((f - W.unluckily) / 40) * 0.49 + (f >= W.unless - 2 ? 0.5 + 0.5 * clamp01((f - W.unless + 2) / 40) : 0), 40); card(out, `two${u}|${q(t % 20, 30)}`, (p) => fxTwoCard(p, u, t % 20), f, 728); break; }
+    case "twocard": { const u = q(clamp01((f - W.unluckily) / 40) * 0.45 + (f >= W.unless - 2 ? 0.5 + 0.5 * clamp01((f - W.unless + 2) / 40) : 0), 40); card(out, `two${u}|${q(t % 20, 30)}`, (p) => fxTwoCard(p, u, t % 20), f, 728); break; }
     case "rayscard": { const u = q(clamp01((f - W.rays + 10) / 40), 40); card(out, `rays${u}|${q(t % 20, 30)}`, (p) => fxRaysCard(p, u, t % 20), f, 832); break; }
     case "pencilcard": { const u = q(clamp01((f - W.pencils) / 70), 40); card(out, `pen${u}`, (p) => fxPencilCard(p, u), f, 928); break; }
     case "orangecard": { const u = q(clamp01((f - W.orange) / 30) * 0.4 + 0.22 * clamp01((f - W.lean + 4) / 12) + 0.38 * clamp01((f - W.earth2 + 4) / 14), 40); card(out, `orange${u}|${q(t % 20, 30)}`, (p) => fxOrangeCard(p, u, t % 20), f, 1016); break; }
-    case "anglecard": { const u = q((f < W.fiftieth - 4 ? 0.49 * clamp01((f - W.shadow5) / 30) : 0.5 + 0.5 * clamp01((f - W.fiftieth + 4) / 24)), 40); card(out, `angle${u}|${q(t % 20, 30)}`, (p) => fxAngleCard(p, u, t % 20), f, 1116); break; }
+    case "anglecard": { const u = q((f < W.fiftieth - 4 ? 0.45 * clamp01((f - W.shadow5) / 30) : 0.5 + 0.5 * clamp01((f - W.fiftieth + 4) / 24)), 40); card(out, `angle${u}|${q(t % 20, 30)}`, (p) => fxAngleCard(p, u, t % 20), f, 1116); break; }
     case "tripcard": { const u = q(clamp01((f - W.alexandria3) / 60) * 0.5 + 0.5 * clamp01((f - W.fiftieth2) / 40), 40); card(out, `trip${u}|${q(t % 20, 30)}`, (p) => fxTripCard(p, u, t % 20), f, 1216); break; }
     case "surveyors": {
       const t0 = 1334 / FPS;
