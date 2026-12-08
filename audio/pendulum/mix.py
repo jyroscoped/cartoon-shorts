@@ -1,4 +1,4 @@
-# Final mix of "A Liner That Really Sucked" (olympic): the voice (gain only) + original F major score
+# Final mix of "The Pendulum That Never Turned" (pendulum): the voice (gain only) + original G major score
 # (ducked under speech, per-section level automation relative to the voice) + synthesized SFX stem. Master gain to -15
 # LUFS integrated, own 4x-oversampled look-ahead limiter for <= -1 dBTP, exactly T.DUR s / 48 kHz / stereo / 24-bit.
 # Writes mix.wav + stem_voice/music/sfx.wav (at mix gain, pre-limiter), cues.md (every SFX event, music map,
@@ -27,13 +27,13 @@ DUCK_DB = -3.0                   # music dip while the voice speaks (key = words
 
 # music level per section, LU relative to the voice in that section (after ducking); "+3 dB music" standard
 # (user standard: bed -10; the science cards sit softer so the explanations stay clear)
-MUSIC_TARGET = {"hook": -10.5, "docks": -10.0, "solent": -10.5, "crunch": -11.0, "explain": -12.0, "court": -11.0,
-                "april": -10.5, "ending": -10.0}
+MUSIC_TARGET = {"hook": -10.5, "setup": -11.0, "invite": -10.5, "turn": -11.0, "explain": -12.0, "watch": -10.5,
+                "museum": -10.5, "ending": -10.0}
 DIPS = []
 _s = T.shot_t
-REPORT = [("hook (1)", 0.0, _s(1)[1]), ("docks (2-3)", _s(2)[0], _s(3)[1]), ("solent (4-8)", _s(4)[0], _s(8)[1]),
-          ("crunch (9-11)", _s(9)[0], _s(11)[1]), ("cards (12-16)", _s(12)[0], _s(16)[1]), ("court (17-19)", _s(17)[0], _s(19)[1]),
-          ("april (20-22)", _s(20)[0], _s(22)[1]), ("end (23)", _s(23)[0], _s(23)[1])]
+REPORT = [("hook (1)", 0.0, _s(1)[1]), ("setup (2-7)", _s(2)[0], _s(7)[1]), ("invite (8-11)", _s(8)[0], _s(11)[1]),
+          ("turn (12-13)", _s(12)[0], _s(13)[1]), ("explain (14-18)", _s(14)[0], _s(18)[1]), ("watch (19)", _s(19)[0], _s(19)[1]),
+          ("museum (20-21)", _s(20)[0], _s(21)[1]), ("ending (22)", _s(22)[0], T.DUR)]
 
 
 def log(*a):
