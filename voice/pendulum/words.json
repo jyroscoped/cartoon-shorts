@@ -1,0 +1,1508 @@
+[
+ {
+  "word": "How",
+  "start": 0.0,
+  "end": 0.12,
+  "line": 1
+ },
+ {
+  "word": "do",
+  "start": 0.12,
+  "end": 0.19,
+  "line": 1
+ },
+ {
+  "word": "you",
+  "start": 0.19,
+  "end": 0.32,
+  "line": 1
+ },
+ {
+  "word": "prove",
+  "start": 0.32,
+  "end": 0.58,
+  "line": 1
+ },
+ {
+  "word": "the",
+  "start": 0.58,
+  "end": 0.64,
+  "line": 1
+ },
+ {
+  "word": "floor",
+  "start": 0.64,
+  "end": 1.0,
+  "line": 1
+ },
+ {
+  "word": "under",
+  "start": 1.0,
+  "end": 1.13,
+  "line": 1
+ },
+ {
+  "word": "your",
+  "start": 1.13,
+  "end": 1.22,
+  "line": 1
+ },
+ {
+  "word": "feet",
+  "start": 1.22,
+  "end": 1.45,
+  "line": 1
+ },
+ {
+  "word": "is",
+  "start": 1.45,
+  "end": 1.51,
+  "line": 1
+ },
+ {
+  "word": "spinning",
+  "start": 1.51,
+  "end": 1.93,
+  "line": 1
+ },
+ {
+  "word": "In",
+  "start": 2.07,
+  "end": 2.15,
+  "line": 2
+ },
+ {
+  "word": "1851",
+  "start": 2.15,
+  "end": 2.96,
+  "line": 2
+ },
+ {
+  "word": "a",
+  "start": 3.23,
+  "end": 3.28,
+  "line": 2
+ },
+ {
+  "word": "French",
+  "start": 3.28,
+  "end": 3.54,
+  "line": 2
+ },
+ {
+  "word": "physicist",
+  "start": 3.54,
+  "end": 3.97,
+  "line": 2
+ },
+ {
+  "word": "named",
+  "start": 3.97,
+  "end": 4.14,
+  "line": 2
+ },
+ {
+  "word": "Leon",
+  "start": 4.14,
+  "end": 4.46,
+  "line": 2
+ },
+ {
+  "word": "Foucault",
+  "start": 4.46,
+  "end": 5.0,
+  "line": 2
+ },
+ {
+  "word": "had",
+  "start": 5.0,
+  "end": 5.16,
+  "line": 2
+ },
+ {
+  "word": "an",
+  "start": 5.16,
+  "end": 5.26,
+  "line": 2
+ },
+ {
+  "word": "idea",
+  "start": 5.26,
+  "end": 5.69,
+  "line": 2
+ },
+ {
+  "word": "Hang",
+  "start": 5.84,
+  "end": 5.97,
+  "line": 3
+ },
+ {
+  "word": "a",
+  "start": 5.97,
+  "end": 6.0,
+  "line": 3
+ },
+ {
+  "word": "heavy",
+  "start": 6.0,
+  "end": 6.26,
+  "line": 3
+ },
+ {
+  "word": "ball",
+  "start": 6.26,
+  "end": 6.59,
+  "line": 3
+ },
+ {
+  "word": "on",
+  "start": 6.59,
+  "end": 6.67,
+  "line": 3
+ },
+ {
+  "word": "a",
+  "start": 6.67,
+  "end": 6.7,
+  "line": 3
+ },
+ {
+  "word": "long",
+  "start": 6.7,
+  "end": 7.02,
+  "line": 3
+ },
+ {
+  "word": "wire",
+  "start": 7.02,
+  "end": 7.39,
+  "line": 3
+ },
+ {
+  "word": "and",
+  "start": 7.59,
+  "end": 7.71,
+  "line": 3
+ },
+ {
+  "word": "let",
+  "start": 7.71,
+  "end": 7.81,
+  "line": 3
+ },
+ {
+  "word": "it",
+  "start": 7.81,
+  "end": 7.9,
+  "line": 3
+ },
+ {
+  "word": "swing",
+  "start": 7.9,
+  "end": 8.26,
+  "line": 3
+ },
+ {
+  "word": "First",
+  "start": 8.4,
+  "end": 8.66,
+  "line": 4
+ },
+ {
+  "word": "he",
+  "start": 8.66,
+  "end": 8.74,
+  "line": 4
+ },
+ {
+  "word": "tried",
+  "start": 8.74,
+  "end": 9.05,
+  "line": 4
+ },
+ {
+  "word": "it",
+  "start": 9.05,
+  "end": 9.12,
+  "line": 4
+ },
+ {
+  "word": "in",
+  "start": 9.12,
+  "end": 9.19,
+  "line": 4
+ },
+ {
+  "word": "his",
+  "start": 9.19,
+  "end": 9.28,
+  "line": 4
+ },
+ {
+  "word": "cellar",
+  "start": 9.28,
+  "end": 9.7,
+  "line": 4
+ },
+ {
+  "word": "Then",
+  "start": 10.0,
+  "end": 10.24,
+  "line": 4
+ },
+ {
+  "word": "at",
+  "start": 10.24,
+  "end": 10.34,
+  "line": 4
+ },
+ {
+  "word": "the",
+  "start": 10.34,
+  "end": 10.42,
+  "line": 4
+ },
+ {
+  "word": "Paris",
+  "start": 10.42,
+  "end": 10.77,
+  "line": 4
+ },
+ {
+  "word": "Observatory",
+  "start": 10.77,
+  "end": 11.53,
+  "line": 4
+ },
+ {
+  "word": "Then",
+  "start": 11.66,
+  "end": 11.75,
+  "line": 5
+ },
+ {
+  "word": "he",
+  "start": 11.75,
+  "end": 11.83,
+  "line": 5
+ },
+ {
+  "word": "went",
+  "start": 11.83,
+  "end": 12.02,
+  "line": 5
+ },
+ {
+  "word": "big",
+  "start": 12.02,
+  "end": 12.3,
+  "line": 5
+ },
+ {
+  "word": "the",
+  "start": 12.3,
+  "end": 12.62,
+  "line": 5
+ },
+ {
+  "word": "Pantheon",
+  "start": 12.62,
+  "end": 13.13,
+  "line": 5
+ },
+ {
+  "word": "a",
+  "start": 13.13,
+  "end": 13.24,
+  "line": 5
+ },
+ {
+  "word": "giant",
+  "start": 13.24,
+  "end": 13.64,
+  "line": 5
+ },
+ {
+  "word": "domed",
+  "start": 13.64,
+  "end": 13.93,
+  "line": 5
+ },
+ {
+  "word": "building",
+  "start": 13.93,
+  "end": 14.24,
+  "line": 5
+ },
+ {
+  "word": "in",
+  "start": 14.24,
+  "end": 14.33,
+  "line": 5
+ },
+ {
+  "word": "Paris",
+  "start": 14.33,
+  "end": 14.78,
+  "line": 5
+ },
+ {
+  "word": "A",
+  "start": 14.96,
+  "end": 14.99,
+  "line": 6
+ },
+ {
+  "word": "wire",
+  "start": 14.99,
+  "end": 15.34,
+  "line": 6
+ },
+ {
+  "word": "sixty-seven",
+  "start": 15.34,
+  "end": 15.96,
+  "line": 6
+ },
+ {
+  "word": "metres",
+  "start": 15.96,
+  "end": 16.25,
+  "line": 6
+ },
+ {
+  "word": "long",
+  "start": 16.25,
+  "end": 16.59,
+  "line": 6
+ },
+ {
+  "word": "and",
+  "start": 16.87,
+  "end": 17.0,
+  "line": 6
+ },
+ {
+  "word": "a",
+  "start": 17.0,
+  "end": 17.04,
+  "line": 6
+ },
+ {
+  "word": "twenty-eight",
+  "start": 17.04,
+  "end": 17.48,
+  "line": 6
+ },
+ {
+  "word": "kilo",
+  "start": 17.48,
+  "end": 17.82,
+  "line": 6
+ },
+ {
+  "word": "ball",
+  "start": 17.82,
+  "end": 18.13,
+  "line": 6
+ },
+ {
+  "word": "with",
+  "start": 18.13,
+  "end": 18.25,
+  "line": 6
+ },
+ {
+  "word": "a",
+  "start": 18.25,
+  "end": 18.28,
+  "line": 6
+ },
+ {
+  "word": "pin",
+  "start": 18.28,
+  "end": 18.54,
+  "line": 6
+ },
+ {
+  "word": "underneath",
+  "start": 18.54,
+  "end": 19.04,
+  "line": 6
+ },
+ {
+  "word": "He",
+  "start": 19.19,
+  "end": 19.25,
+  "line": 7
+ },
+ {
+  "word": "sent",
+  "start": 19.25,
+  "end": 19.45,
+  "line": 7
+ },
+ {
+  "word": "out",
+  "start": 19.45,
+  "end": 19.65,
+  "line": 7
+ },
+ {
+  "word": "invitations",
+  "start": 19.65,
+  "end": 20.4,
+  "line": 7
+ },
+ {
+  "word": "you",
+  "start": 20.64,
+  "end": 20.81,
+  "line": 7
+ },
+ {
+  "word": "are",
+  "start": 20.81,
+  "end": 20.92,
+  "line": 7
+ },
+ {
+  "word": "invited",
+  "start": 20.92,
+  "end": 21.37,
+  "line": 7
+ },
+ {
+  "word": "to",
+  "start": 21.37,
+  "end": 21.43,
+  "line": 7
+ },
+ {
+  "word": "see",
+  "start": 21.43,
+  "end": 21.59,
+  "line": 7
+ },
+ {
+  "word": "the",
+  "start": 21.59,
+  "end": 21.73,
+  "line": 7
+ },
+ {
+  "word": "Earth",
+  "start": 21.73,
+  "end": 21.94,
+  "line": 7
+ },
+ {
+  "word": "turn",
+  "start": 21.94,
+  "end": 22.28,
+  "line": 7
+ },
+ {
+  "word": "Under",
+  "start": 22.43,
+  "end": 22.55,
+  "line": 8
+ },
+ {
+  "word": "the",
+  "start": 22.55,
+  "end": 22.61,
+  "line": 8
+ },
+ {
+  "word": "ball",
+  "start": 22.61,
+  "end": 22.91,
+  "line": 8
+ },
+ {
+  "word": "sat",
+  "start": 22.91,
+  "end": 23.11,
+  "line": 8
+ },
+ {
+  "word": "a",
+  "start": 23.11,
+  "end": 23.14,
+  "line": 8
+ },
+ {
+  "word": "ring",
+  "start": 23.14,
+  "end": 23.36,
+  "line": 8
+ },
+ {
+  "word": "of",
+  "start": 23.36,
+  "end": 23.44,
+  "line": 8
+ },
+ {
+  "word": "sand",
+  "start": 23.44,
+  "end": 23.88,
+  "line": 8
+ },
+ {
+  "word": "Each",
+  "start": 24.17,
+  "end": 24.35,
+  "line": 8
+ },
+ {
+  "word": "swing",
+  "start": 24.35,
+  "end": 24.66,
+  "line": 8
+ },
+ {
+  "word": "the",
+  "start": 24.66,
+  "end": 24.73,
+  "line": 8
+ },
+ {
+  "word": "pin",
+  "start": 24.73,
+  "end": 24.98,
+  "line": 8
+ },
+ {
+  "word": "scratched",
+  "start": 24.98,
+  "end": 25.39,
+  "line": 8
+ },
+ {
+  "word": "a",
+  "start": 25.39,
+  "end": 25.42,
+  "line": 8
+ },
+ {
+  "word": "line",
+  "start": 25.42,
+  "end": 25.79,
+  "line": 8
+ },
+ {
+  "word": "But",
+  "start": 25.94,
+  "end": 26.05,
+  "line": 9
+ },
+ {
+  "word": "each",
+  "start": 26.05,
+  "end": 26.29,
+  "line": 9
+ },
+ {
+  "word": "new",
+  "start": 26.29,
+  "end": 26.43,
+  "line": 9
+ },
+ {
+  "word": "line",
+  "start": 26.43,
+  "end": 26.84,
+  "line": 9
+ },
+ {
+  "word": "landed",
+  "start": 27.0,
+  "end": 27.28,
+  "line": 9
+ },
+ {
+  "word": "a",
+  "start": 27.28,
+  "end": 27.33,
+  "line": 9
+ },
+ {
+  "word": "tiny",
+  "start": 27.33,
+  "end": 27.7,
+  "line": 9
+ },
+ {
+  "word": "bit",
+  "start": 27.7,
+  "end": 27.9,
+  "line": 9
+ },
+ {
+  "word": "to",
+  "start": 27.9,
+  "end": 28.0,
+  "line": 9
+ },
+ {
+  "word": "the",
+  "start": 28.0,
+  "end": 28.07,
+  "line": 9
+ },
+ {
+  "word": "right",
+  "start": 28.07,
+  "end": 28.28,
+  "line": 9
+ },
+ {
+  "word": "of",
+  "start": 28.28,
+  "end": 28.35,
+  "line": 9
+ },
+ {
+  "word": "the",
+  "start": 28.35,
+  "end": 28.41,
+  "line": 9
+ },
+ {
+  "word": "last",
+  "start": 28.41,
+  "end": 28.87,
+  "line": 9
+ },
+ {
+  "word": "Nobody",
+  "start": 29.04,
+  "end": 29.43,
+  "line": 10
+ },
+ {
+  "word": "touched",
+  "start": 29.43,
+  "end": 29.77,
+  "line": 10
+ },
+ {
+  "word": "it",
+  "start": 29.77,
+  "end": 30.06,
+  "line": 10
+ },
+ {
+  "word": "It",
+  "start": 30.06,
+  "end": 30.16,
+  "line": 10
+ },
+ {
+  "word": "just",
+  "start": 30.16,
+  "end": 30.33,
+  "line": 10
+ },
+ {
+  "word": "kept",
+  "start": 30.33,
+  "end": 30.55,
+  "line": 10
+ },
+ {
+  "word": "turning",
+  "start": 30.55,
+  "end": 30.96,
+  "line": 10
+ },
+ {
+  "word": "Luckily",
+  "start": 31.12,
+  "end": 31.53,
+  "line": 11
+ },
+ {
+  "word": "the",
+  "start": 31.53,
+  "end": 31.66,
+  "line": 11
+ },
+ {
+  "word": "pendulum",
+  "start": 31.66,
+  "end": 32.16,
+  "line": 11
+ },
+ {
+  "word": "was",
+  "start": 32.16,
+  "end": 32.3,
+  "line": 11
+ },
+ {
+  "word": "doing",
+  "start": 32.3,
+  "end": 32.67,
+  "line": 11
+ },
+ {
+  "word": "exactly",
+  "start": 32.67,
+  "end": 33.21,
+  "line": 11
+ },
+ {
+  "word": "what",
+  "start": 33.21,
+  "end": 33.41,
+  "line": 11
+ },
+ {
+  "word": "pendulums",
+  "start": 33.41,
+  "end": 34.0,
+  "line": 11
+ },
+ {
+  "word": "do",
+  "start": 34.0,
+  "end": 34.23,
+  "line": 11
+ },
+ {
+  "word": "Unluckily",
+  "start": 34.4,
+  "end": 34.91,
+  "line": 12
+ },
+ {
+  "word": "that",
+  "start": 34.91,
+  "end": 35.22,
+  "line": 12
+ },
+ {
+  "word": "meant",
+  "start": 35.22,
+  "end": 35.42,
+  "line": 12
+ },
+ {
+  "word": "everyone",
+  "start": 35.42,
+  "end": 35.77,
+  "line": 12
+ },
+ {
+  "word": "watching",
+  "start": 35.77,
+  "end": 36.18,
+  "line": 12
+ },
+ {
+  "word": "was",
+  "start": 36.18,
+  "end": 36.32,
+  "line": 12
+ },
+ {
+  "word": "the",
+  "start": 36.32,
+  "end": 36.39,
+  "line": 12
+ },
+ {
+  "word": "one",
+  "start": 36.39,
+  "end": 36.64,
+  "line": 12
+ },
+ {
+  "word": "doing",
+  "start": 36.64,
+  "end": 36.87,
+  "line": 12
+ },
+ {
+  "word": "the",
+  "start": 36.87,
+  "end": 36.94,
+  "line": 12
+ },
+ {
+  "word": "turning",
+  "start": 36.94,
+  "end": 37.32,
+  "line": 12
+ },
+ {
+  "word": "You",
+  "start": 37.45,
+  "end": 37.52,
+  "line": 13
+ },
+ {
+  "word": "see",
+  "start": 37.52,
+  "end": 37.73,
+  "line": 13
+ },
+ {
+  "word": "once",
+  "start": 37.73,
+  "end": 37.94,
+  "line": 13
+ },
+ {
+  "word": "something",
+  "start": 37.94,
+  "end": 38.23,
+  "line": 13
+ },
+ {
+  "word": "starts",
+  "start": 38.23,
+  "end": 38.53,
+  "line": 13
+ },
+ {
+  "word": "swinging",
+  "start": 38.53,
+  "end": 38.94,
+  "line": 13
+ },
+ {
+  "word": "it",
+  "start": 39.19,
+  "end": 39.28,
+  "line": 13
+ },
+ {
+  "word": "keeps",
+  "start": 39.28,
+  "end": 39.49,
+  "line": 13
+ },
+ {
+  "word": "swinging",
+  "start": 39.49,
+  "end": 39.77,
+  "line": 13
+ },
+ {
+  "word": "the",
+  "start": 39.77,
+  "end": 39.84,
+  "line": 13
+ },
+ {
+  "word": "same",
+  "start": 39.84,
+  "end": 40.17,
+  "line": 13
+ },
+ {
+  "word": "way",
+  "start": 40.17,
+  "end": 40.4,
+  "line": 13
+ },
+ {
+  "word": "Spin",
+  "start": 40.51,
+  "end": 40.66,
+  "line": 14
+ },
+ {
+  "word": "slowly",
+  "start": 40.66,
+  "end": 41.09,
+  "line": 14
+ },
+ {
+  "word": "on",
+  "start": 41.09,
+  "end": 41.18,
+  "line": 14
+ },
+ {
+  "word": "an",
+  "start": 41.18,
+  "end": 41.27,
+  "line": 14
+ },
+ {
+  "word": "office",
+  "start": 41.27,
+  "end": 41.58,
+  "line": 14
+ },
+ {
+  "word": "chair",
+  "start": 41.58,
+  "end": 41.88,
+  "line": 14
+ },
+ {
+  "word": "while",
+  "start": 41.88,
+  "end": 42.17,
+  "line": 14
+ },
+ {
+  "word": "holding",
+  "start": 42.17,
+  "end": 42.51,
+  "line": 14
+ },
+ {
+  "word": "a",
+  "start": 42.51,
+  "end": 42.54,
+  "line": 14
+ },
+ {
+  "word": "swinging",
+  "start": 42.54,
+  "end": 42.93,
+  "line": 14
+ },
+ {
+  "word": "yo-yo",
+  "start": 42.93,
+  "end": 43.4,
+  "line": 14
+ },
+ {
+  "word": "The",
+  "start": 43.57,
+  "end": 43.64,
+  "line": 15
+ },
+ {
+  "word": "yo-yo",
+  "start": 43.64,
+  "end": 44.03,
+  "line": 15
+ },
+ {
+  "word": "keeps",
+  "start": 44.03,
+  "end": 44.27,
+  "line": 15
+ },
+ {
+  "word": "its",
+  "start": 44.27,
+  "end": 44.38,
+  "line": 15
+ },
+ {
+  "word": "swing",
+  "start": 44.38,
+  "end": 44.76,
+  "line": 15
+ },
+ {
+  "word": "It's",
+  "start": 45.02,
+  "end": 45.19,
+  "line": 15
+ },
+ {
+  "word": "you",
+  "start": 45.19,
+  "end": 45.51,
+  "line": 15
+ },
+ {
+  "word": "and",
+  "start": 45.51,
+  "end": 45.62,
+  "line": 15
+ },
+ {
+  "word": "the",
+  "start": 45.62,
+  "end": 45.68,
+  "line": 15
+ },
+ {
+  "word": "chair",
+  "start": 45.68,
+  "end": 45.95,
+  "line": 15
+ },
+ {
+  "word": "going",
+  "start": 45.95,
+  "end": 46.27,
+  "line": 15
+ },
+ {
+  "word": "round",
+  "start": 46.27,
+  "end": 46.62,
+  "line": 15
+ },
+ {
+  "word": "The",
+  "start": 46.77,
+  "end": 46.83,
+  "line": 16
+ },
+ {
+  "word": "Pantheon",
+  "start": 46.83,
+  "end": 47.28,
+  "line": 16
+ },
+ {
+  "word": "was",
+  "start": 47.28,
+  "end": 47.4,
+  "line": 16
+ },
+ {
+  "word": "the",
+  "start": 47.4,
+  "end": 47.47,
+  "line": 16
+ },
+ {
+  "word": "chair",
+  "start": 47.47,
+  "end": 47.87,
+  "line": 16
+ },
+ {
+  "word": "And",
+  "start": 48.09,
+  "end": 48.21,
+  "line": 16
+ },
+ {
+  "word": "the",
+  "start": 48.21,
+  "end": 48.27,
+  "line": 16
+ },
+ {
+  "word": "chair",
+  "start": 48.27,
+  "end": 48.51,
+  "line": 16
+ },
+ {
+  "word": "was",
+  "start": 48.51,
+  "end": 48.67,
+  "line": 16
+ },
+ {
+  "word": "Paris",
+  "start": 48.67,
+  "end": 49.12,
+  "line": 16
+ },
+ {
+  "word": "In",
+  "start": 49.3,
+  "end": 49.37,
+  "line": 17
+ },
+ {
+  "word": "Paris",
+  "start": 49.37,
+  "end": 49.84,
+  "line": 17
+ },
+ {
+  "word": "the",
+  "start": 49.84,
+  "end": 49.95,
+  "line": 17
+ },
+ {
+  "word": "line",
+  "start": 49.95,
+  "end": 50.25,
+  "line": 17
+ },
+ {
+  "word": "goes",
+  "start": 50.25,
+  "end": 50.44,
+  "line": 17
+ },
+ {
+  "word": "all",
+  "start": 50.44,
+  "end": 50.66,
+  "line": 17
+ },
+ {
+  "word": "the",
+  "start": 50.66,
+  "end": 50.73,
+  "line": 17
+ },
+ {
+  "word": "way",
+  "start": 50.73,
+  "end": 50.92,
+  "line": 17
+ },
+ {
+  "word": "round",
+  "start": 50.92,
+  "end": 51.24,
+  "line": 17
+ },
+ {
+  "word": "in",
+  "start": 51.24,
+  "end": 51.31,
+  "line": 17
+ },
+ {
+  "word": "about",
+  "start": 51.31,
+  "end": 51.52,
+  "line": 17
+ },
+ {
+  "word": "thirty-two",
+  "start": 51.52,
+  "end": 52.1,
+  "line": 17
+ },
+ {
+  "word": "hours",
+  "start": 52.1,
+  "end": 52.49,
+  "line": 17
+ },
+ {
+  "word": "People",
+  "start": 52.65,
+  "end": 52.96,
+  "line": 18
+ },
+ {
+  "word": "had",
+  "start": 52.96,
+  "end": 53.08,
+  "line": 18
+ },
+ {
+  "word": "been",
+  "start": 53.08,
+  "end": 53.23,
+  "line": 18
+ },
+ {
+  "word": "told",
+  "start": 53.23,
+  "end": 53.43,
+  "line": 18
+ },
+ {
+  "word": "the",
+  "start": 53.43,
+  "end": 53.55,
+  "line": 18
+ },
+ {
+  "word": "Earth",
+  "start": 53.55,
+  "end": 53.72,
+  "line": 18
+ },
+ {
+  "word": "spins",
+  "start": 53.72,
+  "end": 54.21,
+  "line": 18
+ },
+ {
+  "word": "Now",
+  "start": 54.39,
+  "end": 54.56,
+  "line": 19
+ },
+ {
+  "word": "they",
+  "start": 54.56,
+  "end": 54.65,
+  "line": 19
+ },
+ {
+  "word": "could",
+  "start": 54.65,
+  "end": 54.77,
+  "line": 19
+ },
+ {
+  "word": "watch",
+  "start": 54.77,
+  "end": 55.04,
+  "line": 19
+ },
+ {
+  "word": "it",
+  "start": 55.04,
+  "end": 55.18,
+  "line": 19
+ },
+ {
+  "word": "scratch",
+  "start": 55.18,
+  "end": 55.66,
+  "line": 19
+ },
+ {
+  "word": "by",
+  "start": 55.66,
+  "end": 55.81,
+  "line": 19
+ },
+ {
+  "word": "scratch",
+  "start": 55.81,
+  "end": 56.3,
+  "line": 19
+ },
+ {
+  "word": "The",
+  "start": 56.45,
+  "end": 56.55,
+  "line": 20
+ },
+ {
+  "word": "original",
+  "start": 56.55,
+  "end": 56.91,
+  "line": 20
+ },
+ {
+  "word": "ball",
+  "start": 56.91,
+  "end": 57.34,
+  "line": 20
+ },
+ {
+  "word": "retired",
+  "start": 57.44,
+  "end": 57.87,
+  "line": 20
+ },
+ {
+  "word": "to",
+  "start": 57.87,
+  "end": 57.95,
+  "line": 20
+ },
+ {
+  "word": "a",
+  "start": 57.95,
+  "end": 57.98,
+  "line": 20
+ },
+ {
+  "word": "museum",
+  "start": 57.98,
+  "end": 58.44,
+  "line": 20
+ },
+ {
+  "word": "Then",
+  "start": 58.59,
+  "end": 58.78,
+  "line": 21
+ },
+ {
+  "word": "in",
+  "start": 58.78,
+  "end": 58.89,
+  "line": 21
+ },
+ {
+  "word": "2010",
+  "start": 58.89,
+  "end": 59.58,
+  "line": 21
+ },
+ {
+  "word": "its",
+  "start": 59.62,
+  "end": 59.76,
+  "line": 21
+ },
+ {
+  "word": "wire",
+  "start": 59.76,
+  "end": 60.09,
+  "line": 21
+ },
+ {
+  "word": "snapped",
+  "start": 60.09,
+  "end": 60.53,
+  "line": 21
+ },
+ {
+  "word": "and",
+  "start": 60.72,
+  "end": 60.86,
+  "line": 21
+ },
+ {
+  "word": "it",
+  "start": 60.86,
+  "end": 60.93,
+  "line": 21
+ },
+ {
+  "word": "crashed",
+  "start": 60.93,
+  "end": 61.33,
+  "line": 21
+ },
+ {
+  "word": "into",
+  "start": 61.33,
+  "end": 61.47,
+  "line": 21
+ },
+ {
+  "word": "the",
+  "start": 61.47,
+  "end": 61.54,
+  "line": 21
+ },
+ {
+  "word": "marble",
+  "start": 61.54,
+  "end": 61.85,
+  "line": 21
+ },
+ {
+  "word": "floor",
+  "start": 61.85,
+  "end": 62.2,
+  "line": 21
+ },
+ {
+  "word": "A",
+  "start": 62.36,
+  "end": 62.39,
+  "line": 22
+ },
+ {
+  "word": "hundred",
+  "start": 62.39,
+  "end": 62.79,
+  "line": 22
+ },
+ {
+  "word": "and",
+  "start": 62.79,
+  "end": 62.9,
+  "line": 22
+ },
+ {
+  "word": "fifty",
+  "start": 62.9,
+  "end": 63.21,
+  "line": 22
+ },
+ {
+  "word": "years",
+  "start": 63.21,
+  "end": 63.53,
+  "line": 22
+ },
+ {
+  "word": "of",
+  "start": 63.53,
+  "end": 63.59,
+  "line": 22
+ },
+ {
+  "word": "proving",
+  "start": 63.59,
+  "end": 63.98,
+  "line": 22
+ },
+ {
+  "word": "the",
+  "start": 63.98,
+  "end": 64.04,
+  "line": 22
+ },
+ {
+  "word": "floor",
+  "start": 64.04,
+  "end": 64.33,
+  "line": 22
+ },
+ {
+  "word": "was",
+  "start": 64.33,
+  "end": 64.48,
+  "line": 22
+ },
+ {
+  "word": "moving",
+  "start": 64.48,
+  "end": 64.87,
+  "line": 22
+ },
+ {
+  "word": "And",
+  "start": 65.15,
+  "end": 65.29,
+  "line": 22
+ },
+ {
+  "word": "in",
+  "start": 65.29,
+  "end": 65.35,
+  "line": 22
+ },
+ {
+  "word": "the",
+  "start": 65.35,
+  "end": 65.51,
+  "line": 22
+ },
+ {
+  "word": "end",
+  "start": 65.51,
+  "end": 65.78,
+  "line": 22
+ },
+ {
+  "word": "the",
+  "start": 65.78,
+  "end": 65.92,
+  "line": 22
+ },
+ {
+  "word": "floor",
+  "start": 65.92,
+  "end": 66.26,
+  "line": 22
+ },
+ {
+  "word": "won",
+  "start": 66.26,
+  "end": 66.53,
+  "line": 22
+ }
+]
