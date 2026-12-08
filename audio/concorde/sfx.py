@@ -1,7 +1,8 @@
-# Every sound effect + ambience bed of "Albert Didn't Brake" (the number 78 bus jumps Tower Bridge, 1952) as a cue
-# list timed to the picture (timeline.py), rendered into one stereo SFX stem with the shared rules of audio/sfx.py (events
-# placed SFX_DB = -6 dB under their naive level, beds not reduced). The river, the bascule machinery, the bell, the cars,
-# the bus engine, the jump and the slam, the office and the front room are synthesized here.
+# Every sound effect + ambience bed of "Concorde Ate Their Hats" (Concorde grows up to 30 cm in flight; the flight
+# engineers' caps get wedged in the cockpit gap) as a cue list timed to the picture (timeline.py), rendered into one stereo
+# SFX stem with the shared rules of audio/sfx.py (events placed SFX_DB = -6 dB under their naive level, beds not reduced).
+# The engines, the rushing air, the cabin and flight deck, the apron, the sonic boom, the hull groan, the paint rollers,
+# the champagne and the clunk of the closing gap are synthesized here.
 
 
 import os
@@ -634,28 +635,142 @@ def home_bed(dur, r):
     return mx(st(crackle(r, dur, 9, 2200)[: ns(dur)] * 0.12), day_room(dur, r), st(G.bird_chirps(dur, r, 0.25, "sparrow")) * 0.2)
 
 
+# ================================================================ Concorde
+HULL = [(140, 22, 1.0), (310, 26, 0.9), (620, 30, 0.7), (1040, 34, 0.5), (1700, 40, 0.3)]
+
+
+def jet_ext(dur, r, level=1.0, bright=1.0):
+    """outside at Mach 2: a deep steady engine roar and the rushing air, swelling slowly"""
+    t = tt(dur)
+    roar = lp(colored(len(t), r, 1.0), 260, 2) * (0.8 + 0.2 * smooth_noise(len(t), r, 0.6))
+    rush = bp(r.standard_normal(len(t)), 500, 2600 * bright, 1) * (0.2 + 0.1 * smooth_noise(len(t), r, 0.9))
+    return fades(st((roar + rush) * level), 0.3, 0.4)
+
+
+def cabin_bed(dur, r):
+    """the cabin: a muffled engine drone, the air conditioning, quiet chatter, a glass now and then"""
+    t = tt(dur)
+    drone = lp(colored(len(t), r, 1.0), 220, 2) * 0.7 + np.sin(2 * np.pi * 118 * t) * 0.02
+    y = np.zeros(len(t))
+    k = r.uniform(0.6, 1.6)
+    while k < dur - 0.3:
+        c = G.clink(r, r.uniform(2400, 3200), 0.05, 0.7) * 0.12; i = ns(k); y[i:i + len(c)] += c[: len(y) - i]
+        k += r.uniform(1.5, 3.5)
+    return mx(st(drone), st(G.breeze(dur, r, 0.3, 0.03, 1500)), B._murmur(dur, r, 5) * 0.22, st(y))
+
+
+def cockpit_bed(dur, r, warm=False):
+    """the flight deck: the drone, the air hiss, soft relay clicks and a quiet instrument tick"""
+    t = tt(dur)
+    drone = lp(colored(len(t), r, 1.0), 240, 2) * 0.6
+    y = np.zeros(len(t))
+    k = r.uniform(0.3, 1.0)
+    while k < dur - 0.2:
+        c = G.clink(r, r.uniform(1800, 2600), 0.02, 0.6) * (0.08 if warm else 0.1); i = ns(k); y[i:i + len(c)] += c[: len(y) - i]
+        k += r.uniform(0.8, 2.4)
+    return mx(st(drone), st(G.breeze(dur, r, 0.35, 0.03, 2200)), st(y))
+
+
+def airport_bed(dur, r):
+    """the apron: a breeze, a distant jet whine rising and falling, a far tug engine"""
+    t = tt(dur)
+    whine = np.sin(2 * np.pi * np.cumsum(1650 + 120 * smooth_noise(len(t), r, 0.2)) / SR) * 0.012 * (0.5 + 0.5 * smooth_noise(len(t), r, 0.15))
+    rumble = lp(colored(len(t), r, 1.0), 300, 2) * 0.25
+    return mx(st(G.breeze(dur, r, 0.6, 0.15, 1000)), st(whine + rumble), st(G.bird_chirps(dur, r, 0.12, "sparrow")) * 0.1)
+
+
+def card_bed(dur, r):
+    return st(G.breeze(dur, r, 0.3, 0.04, 600))
+
+
+def sonic_boom(r):
+    """the double crack of a sonic boom, then a rolling rumble"""
+    t = tt(2.0)
+    out = np.zeros(len(t))
+    for d, g in ((0.0, 1.0), (0.14, 0.8)):
+        i = ns(d)
+        L = len(t) - i
+        b = lp(r.standard_normal(L), 900, 2) * np.exp(-tt(L / SR) / 0.05) * 1.6 * g
+        b += lp(r.standard_normal(L), 90, 2) * np.exp(-tt(L / SR) / 0.5) * 0.9 * g
+        out[i:] += b
+    return fades(out, 0.001, 0.4)
+
+
+def sizzle(r, dur=1.4):
+    """the skin heating: a hissing sizzle with little snaps"""
+    t = tt(dur)
+    y = hp(r.standard_normal(len(t)), 3000, 2) * 0.25 * np.interp(t, [0, 0.3, dur], [0, 1, 0.6])
+    return fades(y + crackle(r, dur, 40, 3000)[: len(t)] * 0.6, 0.05, 0.3)
+
+
+def stretch(r, dur=1.0, up=True):
+    """the hull stretching (a low metal groan rising) or shrinking back (falling)"""
+    lo, hi = (40, 90) if up else (90, 40)
+    return G.creak(dur, r, lo, hi, HULL, scale=1.0) * 0.9
+
+
+def clunk(r):
+    """a panel meeting its frame: a heavy metal clunk"""
+    t = tt(0.6)
+    y = modal(0.6, [(160.0, 1.0, 0.12), (390.0, 0.6, 0.08), (820.0, 0.35, 0.05)], r) + lp(r.standard_normal(len(t)), 200, 2) * np.exp(-t / 0.03) * 0.8
+    return fades(y, 0.0005, 0.2)
+
+
+def cork(r):
+    """a champagne cork pops and the glass fizzes"""
+    p = G.clink(r, 700, 0.08, 0.5) + am(lp(r.standard_normal(ns(0.04)), 1200, 2) * 0.8)[0]
+    fizz = G.bubbles(1.2, r, 60, 2500, 7000, (0.002, 0.008)) * 0.35
+    return am(p, np.r_[np.zeros(ns(0.15)), fizz])
+
+
+def roller(r, dur=2.0):
+    """paint rollers: a soft sticky swish going back and forth"""
+    t = tt(dur)
+    y = bp(r.standard_normal(len(t)), 300, 1800, 1) * (0.25 + 0.75 * np.abs(np.sin(np.pi * 1.6 * t)))
+    y += bp(r.standard_normal(len(t)), 2000, 6000, 1) * 0.08 * (np.sin(2 * np.pi * 23 * t) > 0.6)
+    return fades(y * 0.6, 0.1, 0.2)
+
+
+def steps(r, n=6, gap=0.32):
+    out = np.zeros(ns(gap * n + 0.4))
+    for k in range(n):
+        c = G.clink(r, r.uniform(500, 650), 0.06, 0.4) * 0.6; i = ns(gap * k + r.uniform(-0.02, 0.02)); i = max(0, i); out[i:i + len(c)] += c[: len(out) - i]
+    return out
+
+
 def cues():
     C = []
-    R = rng(1952)
+    R = rng(1976)
     rr = lambda: rng(int(R.integers(1 << 30)))
     add = C.append
     fr = T.fr
     W = T.W
     S = lambda i: T.SHOTS[i]
-    card = lambda d, r: st(G.breeze(d, r, 0.3, 0.04, 600))
 
-    # ------------------------------------------------ beds (not reduced)
-    beds = [
-        (0, S(16)[0] + 4, "amb_river", "the river under the bridge (shots 1-15)", river_bed2, -31),
-        (S(16)[0] - 4, S(20)[0] + 4, "amb_card", "the explainer cards (shots 16-19)", card, -37),
-        (S(20)[0] - 4, S(23)[0] + 4, "amb_river", "the river after the jump (shots 20-22)", river_bed2, -31),
-        (S(23)[0] - 4, S(24)[0] + 4, "amb_office", "the London Transport office (shot 23)", office_bed, -33),
-        (S(24)[0] - 4, T.TOTAL, "amb_home", "Albert's front room at golden hour (shot 24)", home_bed, -33),
-    ]
-    for (a, b, name, desc, gen, lvl) in beds:
-        a = max(0, a)
-        d = fr(b) - fr(a)
-        add(Cue(fr(a), name, desc, B._cut((lambda d=d, g=gen, r=rr(): (g(d, r), 0.0)), d, 0.25, 0.35), lvl, "bed", send=0.0, group=name))
+    # ------------------------------------------------ beds (not reduced): one bed per place, merged across shots
+    sky = lambda d, r: jet_ext(d, r, 1.0)
+    gold = lambda d, r: jet_ext(d, r, 0.8, 0.7)
+    PLACE = {1: "sky", 2: "airport", 3: "sky", 4: "cabin", 5: "sky", 6: "sky", 7: "sky", 8: "card", 9: "airport", 10: "sky",
+             11: "cabin", 12: "cockpit", 13: "card", 14: "card", 15: "card", 16: "card", 17: "gold", 18: "cockpit", 19: "cockpit",
+             20: "cockpit", 21: "cockpit", 22: "gold"}
+    GEN = {"sky": (sky, -30, "outside: the engines and the rushing air"), "gold": (gold, -32, "outside at golden hour"),
+           "airport": (airport_bed, -32, "the apron"), "cabin": (cabin_bed, -31, "the passenger cabin"),
+           "cockpit": (cockpit_bed, -32, "the flight deck"), "card": (card_bed, -37, "the explainer cards")}
+    spans = []
+    for i in sorted(PLACE):
+        a, b = S(i)[0], S(i)[1]
+        if spans and spans[-1][2] == PLACE[i]:
+            spans[-1][1] = b
+        else:
+            spans.append([a, b, PLACE[i]])
+    # the last shot cuts into the cockpit for the cap
+    spans[-1][1] = W["one"] - 4
+    spans.append([W["one"] - 4, T.TOTAL, "cockpit"])
+    for (a, b, kind) in spans:
+        gen, lvl, desc = GEN[kind]
+        a0, b0 = max(0, a - 4), min(T.TOTAL, b + 4)
+        d = fr(b0) - fr(a0)
+        add(Cue(fr(a0), "amb_" + kind, desc, B._cut((lambda d=d, g=gen, r=rr(): (g(d, r), 0.0)), d, 0.25, 0.35), lvl, "bed", send=0.0, group="amb_" + kind))
 
     def ev(f, name, desc, gen, lvl, send=0.15, anchor=0.0, group=None):
         add(Cue(fr(f), name, desc, (lambda r=rr(), g=gen, an=anchor: (g(r), an)), lvl, send=send, group=group or name))
@@ -671,49 +786,57 @@ def cues():
     for i in T.XFADE:
         ev(S(i)[0], "whoosh_xfade", f"crossfade into shot {i}", lambda r: G.whoosh(0.8, r, 0.32, 300, 1600, 0.9, 0.22, 0.1), -18, 0.15, 0.32)
 
-    # 1-2 the bridge opens in the middle, the leaves swing up, a tall ship passes
-    span(W["opens"] - 6, S(1)[1], "machinery", "the leaves start to lift", lambda d, r: machinery(d, r, 0.8), -25)
-    span(S(2)[0], S(2)[1], "machinery", "both leaves swing up", lambda d, r: machinery(d, r, 1.0), -23)
-    ev(W["ships"] - 4, "ship_horn", "the tall ship's horn", ship_horn, -21, 0.3)
-    # 3 the watchman rings the bell, the traffic stops
-    ev(W["rings"] - 3, "bell", "the warning bell, rung five times", lambda r: bell(r, 5, 0.3), -15, 0.25)
-    span(S(3)[0], W["traffic"] + 4, "car_engine", "cars approaching", lambda d, r: engine(d, r, 0.5, 1.4, 1.2), -27)
-    ev(W["stops"] - 6, "brakes", "the cars stop at the barrier", lambda r: brakes(r, 0.7), -21, 0.15)
-    ev(W["traffic"] - 4, "barrier", "the barrier arm comes down", lambda r: G.creak(0.6, r, 160, 240, scale=0.8) * 0.6, -22, 0.15)
-    # 5-8 December 1952: the number 78 rolls up and onto the bridge
-    span(S(5)[0], S(9)[0], "bus_engine", "the number 78 driving", lambda d, r: engine(d, r, 0.9, 1.3, 1.1), -22)
-    ev(W["passengers"] - 4, "bus_bell", "the conductor's ding-ding", lambda r: am(ting(r, 1760, 0.4, 0.5), np.r_[np.zeros(ns(0.22)), ting(r, 1760, 0.4, 0.5)]), -20, 0.15)
-    ev(W["no"] - 3, "silence_tick", "no bell: one hollow tick", lambda r: G.clink(r, 900, 0.08, 0.4) * 0.6, -24, 0.3)
-    # 9-15 the road tilts, the bridge opens with the bus on it, the gap widens
-    span(S(9)[0], W["so"], "bus_idle", "the bus slowing on the rising leaf", lambda d, r: engine(d, r, 0.7, 1.0, 0.9), -24)
-    span(W["starts"] - 6, S(16)[0] + 2, "machinery", "the north leaf rising under the bus", lambda d, r: machinery(d, r, 1.0), -22)
-    ev(W["tilt"] - 2, "creak", "the leaf lurches", lambda r: G.creak(0.9, r, 60, 100, scale=1.0) * 0.8, -18, 0.2)
-    ev(W["steeper"] - 4, "groan", "the bus tilting back: its body creaks", lambda r: G.creak(0.8, r, 90, 140, scale=0.9) * 0.7, -21, 0.2)
-    ev(W["foot"] - 4, "rev", "foot down: the engine roars up", lambda r: rev_up(r, 1.8), -15, 0.2)
-    span(W["down"] + 20, S(16)[0] + 2, "bus_climb", "the bus climbing the leaf flat out", lambda d, r: engine(d, r, 0.9, 2.2, 2.4), -21)
-    ev(W["gap2"] - 4, "wind", "open air: wind over the gap", lambda r: G.whoosh(1.6, r, 0.9, 200, 900, 1.0, 0.4, 0.4), -22, 0.3)
-    # 16-19 the cards
-    for i in (16, 17, 18, 19):
-        ev(S(i)[0] + 2, "pop", f"card {i}", pop, -17, 0.1, 0.0, "card_pop")
-    ev(W["kerb"] - 2, "bike_bell", "a bicycle bell", lambda r: ting(r, 2900, 0.25, 0.5), -21, 0.15)
-    ev(W["drop"] - 2, "drop_whoosh", "off the kerb", lambda r: G.whoosh(0.5, r, 0.2, 500, 1800, 0.8, 0.1, 0.1), -21, 0.1)
-    ev(W["land"] - 4, "thud", "landing further along", lambda r: G.clink(r, 160, 0.2, 0.3), -19, 0.1)
-    ev(W["land2"] - 6, "splash", "the slow bus drops into the water", lambda r: splash(r, 0.7), -21, 0.2)
-    # 20 the jump
-    span(S(20)[0], W["slams"], "bus_flat_out", "the engine flat out", lambda d, r: engine(d, r, 1.0, 2.4, 2.8), -18)
-    ev(W["leaps"] - 4, "leap_whoosh", "the bus leaves the tip", lambda r: G.whoosh(0.9, r, 0.6, 250, 1400, 1.0, 0.2, 0.3), -17, 0.25)
-    ev(W["slams"] - 1, "slam", "the bus slams down on the far leaf", slam, -10, 0.35)
-    ev(W["slams"] + 8, "boing", "a spring breaks", boing, -19, 0.2)
-    # 21-22 the aftermath
-    ev(W["conductor"] + 4, "oof", "the conductor: ow", lambda r: G.oof(r, "oof", 150), -20, 0.2)
-    ev(W["bumps"] - 4, "groans", "passengers groaning", lambda r: yelp_crowd(r, 6, 200), -22, 0.2)
-    ev(W["wrecked"] - 4, "hiss", "a tyre sighs flat", lambda r: hiss(r, 1.2), -22, 0.2)
-    ev(W["across"] - 6, "cheer", "everyone made it", lambda r: G.applause(1.8, r, 14), -22, 0.25)
-    # 23 the bosses
-    ev(W["hero"] - 4, "applause", "the bosses applaud", lambda r: G.applause(1.6, r, 8), -21, 0.25)
-    ev(W["reward"] - 2, "ting", "the medal", lambda r: ting(r, 2637, 0.45, 0.5), -20, 0.3)
-    # 24 home
-    ev(W["stay"] - 2, "pop", "the bridge thought", pop, -20, 0.1)
+    # 1 the hook: the plane stretches
+    ev(W["grow"] - 3, "stretch", "the plane grows: a hull groan rising", lambda r: stretch(r, 1.1, True), -18, 0.2)
+    # 2 the airport: passengers up the steps
+    ev(S(2)[0] + 8, "tannoy", "a departure chime", lambda r: chime(r, (1046.0, 1318.0, 1568.0), 0.18), -25, 0.3)
+    ev(W["passengers"] - 4, "steps", "feet on the boarding steps", lambda r: steps(r, 7, 0.3), -24, 0.1)
+    # 3 twice the speed of sound
+    ev(S(3)[0], "flyby", "the jet tears past", lambda r: G.whoosh(1.3, r, 0.5, 200, 2600, 1.0, 0.4, 0.4), -15, 0.25, 0.5)
+    ev(W["sound"] - 2, "boom", "a sonic boom", sonic_boom, -13, 0.35)
+    # 4 the cabin
+    ev(W["champagne"] - 3, "cork", "a cork pops, the glass fizzes", cork, -18, 0.15)
+    ev(W["champagne"] + 14, "clink", "two glasses clink", lambda r: am(G.clink(r, 3100, 0.12, 1.0), np.r_[np.zeros(ns(0.05)), G.clink(r, 3400, 0.12, 1.0)]), -20, 0.15)
+    ev(W["windows"] - 2, "tap", "a finger taps the tiny window", lambda r: G.clink(r, 1900, 0.06, 0.6), -22, 0.1)
+    # 5 over two thousand km/h
+    ev(W["over"] - 6, "roar", "the engines swell", lambda r: G.whoosh(1.6, r, 0.8, 150, 1200, 1.0, 0.4, 0.4), -17, 0.2)
+    # 6-7 the air piles up, squashes and rubs; the plane heats
+    ev(W["way"] - 10, "air_pile", "the air piling up ahead of the nose", lambda r: G.whoosh(1.8, r, 1.2, 250, 1600, 1.0, 0.3, 0.6), -19, 0.2)
+    ev(W["squashes"] - 3, "squash", "squashed against the nose", lambda r: squelch(r, 0.5), -19, 0.15)
+    ev(W["rubs"] - 3, "rub", "rubbing along the skin", lambda r: rub(r, 1.0, 4.0), -21, 0.1)
+    ev(W["heats"] - 4, "sizzle", "the skin heats up", lambda r: sizzle(r, 1.6), -20, 0.15)
+    # 8 the boiling card
+    ev(S(8)[0] + 2, "pop", "card", pop, -18, 0.1, 0.0, "card_pop")
+    ev(W["boiling"] - 2, "boil", "boiling water bubbling", lambda r: G.bubbles(1.0, r, 40, 300, 1400), -21, 0.1)
+    # 9 the painters
+    span(W["painted"] - 4, W["just"], "roller", "paint rollers on the fuselage", lambda d, r: roller(r, d), -24)
+    ev(W["white"] - 2, "ting", "bright white", lambda r: ting(r, 2637, 0.45, 0.5), -21, 0.3)
+    ev(W["cooler"] - 2, "slide", "the thermometer drops a little", lambda r: slide_down(r, 0.5, 900, 600), -23, 0.2)
+    # 10 it still grew
+    ev(W["grew"] - 3, "stretch", "the hull stretches again", lambda r: stretch(r, 0.9, True), -16, 0.2)
+    # 11 the passengers felt nothing
+    ev(W["nothing"] - 6, "chuckle", "passengers chuckling", lambda r: laugh(1.2, r, 5), -27, 0.2)
+    # 12 the gap opens in the cockpit
+    ev(W["gap"] - 4, "groan", "the hull groans and the bulkhead slides", lambda r: stretch(r, 1.4, True), -15, 0.25)
+    ev(W["opened"] - 2, "slide", "the panel slides back", lambda r: scrape(r, 0.7), -21, 0.15)
+    ev(W["engineer"] - 2, "gulp", "the engineer gulps", lambda r: G.oof(r, "oof", 170), -24, 0.15)
+    # 13-16 the cards
+    for i in (13, 14, 15, 16):
+        ev(S(i)[0] + 2, "pop", f"card {i}", pop, -18, 0.1, 0.0, "card_pop")
+    ev(W["budge"] - 3, "strain", "the lid won't budge", lambda r: tap_squeak(r), -21, 0.15)
+    ev(W["run"] - 2, "tap_water", "hot water from the tap", lambda r: trickle(r, 1.2), -22, 0.1)
+    ev(W["twists"] - 2, "twist", "the lid twists off", lambda r: am(tap_squeak(r), np.r_[np.zeros(ns(0.25)), pop(r, 1200)]), -19, 0.15)
+    ev(W["every"] - 2, "ticks", "a tick for every metre", lambda r: press_ticks(r, 10, 0.07), -22, 0.1)
+    # 17-18 it shrinks back, the gap closes
+    ev(W["shrank"] - 3, "shrink", "the hull shrinking back", lambda r: stretch(r, 1.0, False), -18, 0.2)
+    ev(W["closed"] - 2, "clunk", "the bulkhead meets the console", clunk, -16, 0.2)
+    # 19-21 the caps
+    ev(W["idea"] - 2, "ting", "the idea", lambda r: ting(r, 2349, 0.4, 0.5), -21, 0.3)
+    ev(W["tucked"] - 2, "tuck", "a cap slid into the gap", lambda r: rub(r, 0.4, 3.0), -21, 0.1)
+    ev(W["closed2"] - 3, "clunk", "the gap closes on the cap", lambda r: am(clunk(r), squelch(r, 0.35) * 0.6), -15, 0.2)
+    ev(W["stuck"] - 2, "tug", "tugging at the stuck cap", lambda r: am(rub(r, 0.8, 6.0), G.creak(0.8, r, 70, 110, HULL, scale=0.6) * 0.5), -20, 0.15)
+    # 22 one hat richer
+    ev(W["hat"] - 2, "pop", "the hat", pop, -21, 0.1)
     return C
 
 

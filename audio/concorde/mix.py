@@ -1,4 +1,4 @@
-# Final mix of "Albert Didn't Brake" (bus): the voice (gain only) + original D major score
+# Final mix of "Concorde Ate Their Hats" (concorde): the voice (gain only) + original D major score
 # (ducked under speech, per-section level automation relative to the voice) + synthesized SFX stem. Master gain to -15
 # LUFS integrated, own 4x-oversampled look-ahead limiter for <= -1 dBTP, exactly T.DUR s / 48 kHz / stereo / 24-bit.
 # Writes mix.wav + stem_voice/music/sfx.wav (at mix gain, pre-limiter), cues.md (every SFX event, music map,
@@ -27,13 +27,13 @@ DUCK_DB = -3.0                   # music dip while the voice speaks (key = words
 
 # music level per section, LU relative to the voice in that section (after ducking); "+3 dB music" standard
 # (user standard: bed -10; the science cards sit softer so the explanations stay clear)
-MUSIC_TARGET = {"hook": -10.5, "bridge": -10.5, "journey": -10.5, "tilt": -11.0, "explain": -12.0, "jump": -9.5,
-                "after": -10.5, "hero": -10.0, "finale": -10.0}
+MUSIC_TARGET = {"hook": -10.5, "jetset": -10.5, "heat": -11.0, "paint": -10.5, "gap": -11.0, "explain": -12.0,
+                "shrink": -11.0, "caps": -10.5, "finale": -10.0}
 DIPS = []
 _s = lambda i: T.shot_t(i)
-REPORT = [("hook (1)", 0.0, _s(1)[1]), ("the bridge (2-4)", _s(2)[0], _s(4)[1]), ("1952 (5-8)", _s(5)[0], _s(8)[1]),
-          ("tilt (9-15)", _s(9)[0], _s(15)[1]), ("cards (16-19)", _s(16)[0], _s(19)[1]), ("jump (20)", *_s(20)),
-          ("after (21-22)", _s(21)[0], _s(22)[1]), ("hero (23)", *_s(23)), ("home (24)", *_s(24))]
+REPORT = [("hook (1)", 0.0, _s(1)[1]), ("jet set (2-5)", _s(2)[0], _s(5)[1]), ("heat (6-8)", _s(6)[0], _s(8)[1]),
+          ("paint (9-11)", _s(9)[0], _s(11)[1]), ("gap (12)", *_s(12)), ("cards (13-16)", _s(13)[0], _s(16)[1]),
+          ("shrink (17-18)", _s(17)[0], _s(18)[1]), ("caps (19-21)", _s(19)[0], _s(21)[1]), ("end (22)", *_s(22))]
 
 
 def log(*a):
