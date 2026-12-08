@@ -1,0 +1,1490 @@
+[
+ {
+  "word": "In",
+  "start": 0.0,
+  "end": 0.06,
+  "line": 1
+ },
+ {
+  "word": "1924",
+  "start": 0.06,
+  "end": 1.08,
+  "line": 1
+ },
+ {
+  "word": "a",
+  "start": 1.35,
+  "end": 1.42,
+  "line": 1
+ },
+ {
+  "word": "German",
+  "start": 1.42,
+  "end": 1.81,
+  "line": 1
+ },
+ {
+  "word": "engineer",
+  "start": 1.81,
+  "end": 2.26,
+  "line": 1
+ },
+ {
+  "word": "took",
+  "start": 2.26,
+  "end": 2.48,
+  "line": 1
+ },
+ {
+  "word": "the",
+  "start": 2.48,
+  "end": 2.56,
+  "line": 1
+ },
+ {
+  "word": "sails",
+  "start": 2.56,
+  "end": 2.96,
+  "line": 1
+ },
+ {
+  "word": "off",
+  "start": 2.96,
+  "end": 3.12,
+  "line": 1
+ },
+ {
+  "word": "a",
+  "start": 3.12,
+  "end": 3.15,
+  "line": 1
+ },
+ {
+  "word": "sailing",
+  "start": 3.15,
+  "end": 3.56,
+  "line": 1
+ },
+ {
+  "word": "ship",
+  "start": 3.56,
+  "end": 3.79,
+  "line": 1
+ },
+ {
+  "word": "And",
+  "start": 3.93,
+  "end": 4.02,
+  "line": 2
+ },
+ {
+  "word": "put",
+  "start": 4.02,
+  "end": 4.14,
+  "line": 2
+ },
+ {
+  "word": "up",
+  "start": 4.14,
+  "end": 4.25,
+  "line": 2
+ },
+ {
+  "word": "two",
+  "start": 4.25,
+  "end": 4.48,
+  "line": 2
+ },
+ {
+  "word": "giant",
+  "start": 4.48,
+  "end": 4.84,
+  "line": 2
+ },
+ {
+  "word": "spinning",
+  "start": 4.84,
+  "end": 5.14,
+  "line": 2
+ },
+ {
+  "word": "chimneys",
+  "start": 5.14,
+  "end": 5.54,
+  "line": 2
+ },
+ {
+  "word": "instead",
+  "start": 5.54,
+  "end": 5.88,
+  "line": 2
+ },
+ {
+  "word": "His",
+  "start": 6.11,
+  "end": 6.25,
+  "line": 3
+ },
+ {
+  "word": "name",
+  "start": 6.25,
+  "end": 6.48,
+  "line": 3
+ },
+ {
+  "word": "was",
+  "start": 6.48,
+  "end": 6.65,
+  "line": 3
+ },
+ {
+  "word": "Anton",
+  "start": 6.65,
+  "end": 7.06,
+  "line": 3
+ },
+ {
+  "word": "Flettner",
+  "start": 7.06,
+  "end": 7.53,
+  "line": 3
+ },
+ {
+  "word": "The",
+  "start": 7.72,
+  "end": 7.81,
+  "line": 3
+ },
+ {
+  "word": "ship",
+  "start": 7.81,
+  "end": 8.1,
+  "line": 3
+ },
+ {
+  "word": "was",
+  "start": 8.1,
+  "end": 8.22,
+  "line": 3
+ },
+ {
+  "word": "called",
+  "start": 8.22,
+  "end": 8.44,
+  "line": 3
+ },
+ {
+  "word": "the",
+  "start": 8.44,
+  "end": 8.5,
+  "line": 3
+ },
+ {
+  "word": "Buckau",
+  "start": 8.5,
+  "end": 8.94,
+  "line": 3
+ },
+ {
+  "word": "Each",
+  "start": 9.09,
+  "end": 9.27,
+  "line": 4
+ },
+ {
+  "word": "tower",
+  "start": 9.27,
+  "end": 9.56,
+  "line": 4
+ },
+ {
+  "word": "was",
+  "start": 9.56,
+  "end": 9.73,
+  "line": 4
+ },
+ {
+  "word": "taller",
+  "start": 9.73,
+  "end": 10.03,
+  "line": 4
+ },
+ {
+  "word": "than",
+  "start": 10.03,
+  "end": 10.18,
+  "line": 4
+ },
+ {
+  "word": "a",
+  "start": 10.18,
+  "end": 10.22,
+  "line": 4
+ },
+ {
+  "word": "house",
+  "start": 10.22,
+  "end": 10.64,
+  "line": 4
+ },
+ {
+  "word": "and",
+  "start": 10.9,
+  "end": 11.04,
+  "line": 4
+ },
+ {
+  "word": "little",
+  "start": 11.04,
+  "end": 11.26,
+  "line": 4
+ },
+ {
+  "word": "electric",
+  "start": 11.26,
+  "end": 11.68,
+  "line": 4
+ },
+ {
+  "word": "motors",
+  "start": 11.68,
+  "end": 12.09,
+  "line": 4
+ },
+ {
+  "word": "spun",
+  "start": 12.09,
+  "end": 12.43,
+  "line": 4
+ },
+ {
+  "word": "them",
+  "start": 12.43,
+  "end": 12.6,
+  "line": 4
+ },
+ {
+  "word": "round",
+  "start": 12.6,
+  "end": 12.92,
+  "line": 4
+ },
+ {
+  "word": "and",
+  "start": 12.92,
+  "end": 13.04,
+  "line": 4
+ },
+ {
+  "word": "round",
+  "start": 13.04,
+  "end": 13.26,
+  "line": 4
+ },
+ {
+  "word": "No",
+  "start": 13.51,
+  "end": 13.67,
+  "line": 5
+ },
+ {
+  "word": "sails",
+  "start": 13.67,
+  "end": 14.1,
+  "line": 5
+ },
+ {
+  "word": "No",
+  "start": 14.1,
+  "end": 14.36,
+  "line": 5
+ },
+ {
+  "word": "oars",
+  "start": 14.36,
+  "end": 14.71,
+  "line": 5
+ },
+ {
+  "word": "Just",
+  "start": 14.77,
+  "end": 14.96,
+  "line": 5
+ },
+ {
+  "word": "two",
+  "start": 14.96,
+  "end": 15.1,
+  "line": 5
+ },
+ {
+  "word": "spinning",
+  "start": 15.1,
+  "end": 15.43,
+  "line": 5
+ },
+ {
+  "word": "towers",
+  "start": 15.43,
+  "end": 15.92,
+  "line": 5
+ },
+ {
+  "word": "In",
+  "start": 16.09,
+  "end": 16.16,
+  "line": 6
+ },
+ {
+  "word": "the",
+  "start": 16.16,
+  "end": 16.24,
+  "line": 6
+ },
+ {
+  "word": "harbour",
+  "start": 16.24,
+  "end": 16.6,
+  "line": 6
+ },
+ {
+  "word": "at",
+  "start": 16.6,
+  "end": 16.66,
+  "line": 6
+ },
+ {
+  "word": "Kiel",
+  "start": 16.66,
+  "end": 17.09,
+  "line": 6
+ },
+ {
+  "word": "people",
+  "start": 17.15,
+  "end": 17.4,
+  "line": 6
+ },
+ {
+  "word": "stopped",
+  "start": 17.4,
+  "end": 17.79,
+  "line": 6
+ },
+ {
+  "word": "and",
+  "start": 17.79,
+  "end": 17.89,
+  "line": 6
+ },
+ {
+  "word": "stared",
+  "start": 17.89,
+  "end": 18.32,
+  "line": 6
+ },
+ {
+  "word": "Then",
+  "start": 18.47,
+  "end": 18.58,
+  "line": 7
+ },
+ {
+  "word": "the",
+  "start": 18.58,
+  "end": 18.64,
+  "line": 7
+ },
+ {
+  "word": "Buckau",
+  "start": 18.64,
+  "end": 19.0,
+  "line": 7
+ },
+ {
+  "word": "sailed",
+  "start": 19.0,
+  "end": 19.36,
+  "line": 7
+ },
+ {
+  "word": "away",
+  "start": 19.36,
+  "end": 19.7,
+  "line": 7
+ },
+ {
+  "word": "Next",
+  "start": 19.86,
+  "end": 20.11,
+  "line": 8
+ },
+ {
+  "word": "it",
+  "start": 20.11,
+  "end": 20.2,
+  "line": 8
+ },
+ {
+  "word": "crossed",
+  "start": 20.2,
+  "end": 20.48,
+  "line": 8
+ },
+ {
+  "word": "the",
+  "start": 20.48,
+  "end": 20.55,
+  "line": 8
+ },
+ {
+  "word": "North",
+  "start": 20.55,
+  "end": 20.81,
+  "line": 8
+ },
+ {
+  "word": "Sea",
+  "start": 20.81,
+  "end": 21.04,
+  "line": 8
+ },
+ {
+  "word": "to",
+  "start": 21.04,
+  "end": 21.12,
+  "line": 8
+ },
+ {
+  "word": "Scotland",
+  "start": 21.12,
+  "end": 21.69,
+  "line": 8
+ },
+ {
+  "word": "Then",
+  "start": 21.84,
+  "end": 22.04,
+  "line": 9
+ },
+ {
+  "word": "renamed",
+  "start": 22.04,
+  "end": 22.4,
+  "line": 9
+ },
+ {
+  "word": "the",
+  "start": 22.4,
+  "end": 22.46,
+  "line": 9
+ },
+ {
+  "word": "Baden-Baden",
+  "start": 22.46,
+  "end": 23.3,
+  "line": 9
+ },
+ {
+  "word": "it",
+  "start": 23.56,
+  "end": 23.66,
+  "line": 9
+ },
+ {
+  "word": "crossed",
+  "start": 23.66,
+  "end": 23.98,
+  "line": 9
+ },
+ {
+  "word": "the",
+  "start": 23.98,
+  "end": 24.04,
+  "line": 9
+ },
+ {
+  "word": "whole",
+  "start": 24.04,
+  "end": 24.35,
+  "line": 9
+ },
+ {
+  "word": "Atlantic",
+  "start": 24.35,
+  "end": 24.79,
+  "line": 9
+ },
+ {
+  "word": "to",
+  "start": 24.79,
+  "end": 24.91,
+  "line": 9
+ },
+ {
+  "word": "New",
+  "start": 24.91,
+  "end": 25.06,
+  "line": 9
+ },
+ {
+  "word": "York",
+  "start": 25.06,
+  "end": 25.46,
+  "line": 9
+ },
+ {
+  "word": "Luckily",
+  "start": 25.61,
+  "end": 26.01,
+  "line": 10
+ },
+ {
+  "word": "the",
+  "start": 26.01,
+  "end": 26.1,
+  "line": 10
+ },
+ {
+  "word": "wind",
+  "start": 26.1,
+  "end": 26.51,
+  "line": 10
+ },
+ {
+  "word": "did",
+  "start": 26.51,
+  "end": 26.68,
+  "line": 10
+ },
+ {
+  "word": "most",
+  "start": 26.68,
+  "end": 26.97,
+  "line": 10
+ },
+ {
+  "word": "of",
+  "start": 26.97,
+  "end": 27.03,
+  "line": 10
+ },
+ {
+  "word": "the",
+  "start": 27.03,
+  "end": 27.09,
+  "line": 10
+ },
+ {
+  "word": "work",
+  "start": 27.09,
+  "end": 27.45,
+  "line": 10
+ },
+ {
+  "word": "Unluckily",
+  "start": 27.61,
+  "end": 28.07,
+  "line": 11
+ },
+ {
+  "word": "the",
+  "start": 28.07,
+  "end": 28.14,
+  "line": 11
+ },
+ {
+  "word": "motors",
+  "start": 28.14,
+  "end": 28.55,
+  "line": 11
+ },
+ {
+  "word": "only",
+  "start": 28.55,
+  "end": 28.77,
+  "line": 11
+ },
+ {
+  "word": "spin",
+  "start": 28.77,
+  "end": 29.03,
+  "line": 11
+ },
+ {
+  "word": "the",
+  "start": 29.03,
+  "end": 29.1,
+  "line": 11
+ },
+ {
+  "word": "towers",
+  "start": 29.1,
+  "end": 29.66,
+  "line": 11
+ },
+ {
+  "word": "They",
+  "start": 29.91,
+  "end": 30.01,
+  "line": 11
+ },
+ {
+  "word": "don't",
+  "start": 30.01,
+  "end": 30.19,
+  "line": 11
+ },
+ {
+  "word": "push",
+  "start": 30.19,
+  "end": 30.45,
+  "line": 11
+ },
+ {
+  "word": "the",
+  "start": 30.45,
+  "end": 30.52,
+  "line": 11
+ },
+ {
+  "word": "ship",
+  "start": 30.52,
+  "end": 30.8,
+  "line": 11
+ },
+ {
+  "word": "You",
+  "start": 30.94,
+  "end": 31.0,
+  "line": 12
+ },
+ {
+  "word": "see",
+  "start": 31.0,
+  "end": 31.31,
+  "line": 12
+ },
+ {
+  "word": "anything",
+  "start": 31.31,
+  "end": 31.63,
+  "line": 12
+ },
+ {
+  "word": "spinning",
+  "start": 31.63,
+  "end": 31.92,
+  "line": 12
+ },
+ {
+  "word": "in",
+  "start": 31.92,
+  "end": 32.0,
+  "line": 12
+ },
+ {
+  "word": "the",
+  "start": 32.0,
+  "end": 32.06,
+  "line": 12
+ },
+ {
+  "word": "wind",
+  "start": 32.06,
+  "end": 32.31,
+  "line": 12
+ },
+ {
+  "word": "gets",
+  "start": 32.31,
+  "end": 32.49,
+  "line": 12
+ },
+ {
+  "word": "shoved",
+  "start": 32.49,
+  "end": 32.78,
+  "line": 12
+ },
+ {
+  "word": "sideways",
+  "start": 32.78,
+  "end": 33.32,
+  "line": 12
+ },
+ {
+  "word": "Kick",
+  "start": 33.55,
+  "end": 33.68,
+  "line": 13
+ },
+ {
+  "word": "a",
+  "start": 33.68,
+  "end": 33.72,
+  "line": 13
+ },
+ {
+  "word": "football",
+  "start": 33.72,
+  "end": 34.05,
+  "line": 13
+ },
+ {
+  "word": "with",
+  "start": 34.05,
+  "end": 34.17,
+  "line": 13
+ },
+ {
+  "word": "spin",
+  "start": 34.17,
+  "end": 34.53,
+  "line": 13
+ },
+ {
+  "word": "and",
+  "start": 34.53,
+  "end": 34.63,
+  "line": 13
+ },
+ {
+  "word": "it",
+  "start": 34.63,
+  "end": 34.71,
+  "line": 13
+ },
+ {
+  "word": "curves",
+  "start": 34.71,
+  "end": 35.19,
+  "line": 13
+ },
+ {
+  "word": "One",
+  "start": 35.36,
+  "end": 35.51,
+  "line": 14
+ },
+ {
+  "word": "side",
+  "start": 35.51,
+  "end": 35.78,
+  "line": 14
+ },
+ {
+  "word": "of",
+  "start": 35.78,
+  "end": 35.85,
+  "line": 14
+ },
+ {
+  "word": "the",
+  "start": 35.85,
+  "end": 35.91,
+  "line": 14
+ },
+ {
+  "word": "ball",
+  "start": 35.91,
+  "end": 36.23,
+  "line": 14
+ },
+ {
+  "word": "sweeps",
+  "start": 36.23,
+  "end": 36.61,
+  "line": 14
+ },
+ {
+  "word": "the",
+  "start": 36.61,
+  "end": 36.77,
+  "line": 14
+ },
+ {
+  "word": "air",
+  "start": 36.77,
+  "end": 36.95,
+  "line": 14
+ },
+ {
+  "word": "along",
+  "start": 36.95,
+  "end": 37.25,
+  "line": 14
+ },
+ {
+  "word": "with",
+  "start": 37.25,
+  "end": 37.38,
+  "line": 14
+ },
+ {
+  "word": "it",
+  "start": 37.38,
+  "end": 37.5,
+  "line": 14
+ },
+ {
+  "word": "The",
+  "start": 37.85,
+  "end": 37.96,
+  "line": 14
+ },
+ {
+  "word": "other",
+  "start": 37.96,
+  "end": 38.15,
+  "line": 14
+ },
+ {
+  "word": "side",
+  "start": 38.15,
+  "end": 38.52,
+  "line": 14
+ },
+ {
+  "word": "pushes",
+  "start": 38.52,
+  "end": 38.84,
+  "line": 14
+ },
+ {
+  "word": "against",
+  "start": 38.84,
+  "end": 39.19,
+  "line": 14
+ },
+ {
+  "word": "it",
+  "start": 39.19,
+  "end": 39.26,
+  "line": 14
+ },
+ {
+  "word": "So",
+  "start": 39.43,
+  "end": 39.53,
+  "line": 15
+ },
+ {
+  "word": "the",
+  "start": 39.53,
+  "end": 39.73,
+  "line": 15
+ },
+ {
+  "word": "air",
+  "start": 39.73,
+  "end": 39.83,
+  "line": 15
+ },
+ {
+  "word": "rushes",
+  "start": 39.83,
+  "end": 40.17,
+  "line": 15
+ },
+ {
+  "word": "past",
+  "start": 40.17,
+  "end": 40.49,
+  "line": 15
+ },
+ {
+  "word": "one",
+  "start": 40.49,
+  "end": 40.71,
+  "line": 15
+ },
+ {
+  "word": "side",
+  "start": 40.71,
+  "end": 41.01,
+  "line": 15
+ },
+ {
+  "word": "faster",
+  "start": 41.01,
+  "end": 41.51,
+  "line": 15
+ },
+ {
+  "word": "and",
+  "start": 41.72,
+  "end": 41.85,
+  "line": 15
+ },
+ {
+  "word": "the",
+  "start": 41.85,
+  "end": 41.91,
+  "line": 15
+ },
+ {
+  "word": "ball",
+  "start": 41.91,
+  "end": 42.2,
+  "line": 15
+ },
+ {
+  "word": "gets",
+  "start": 42.2,
+  "end": 42.43,
+  "line": 15
+ },
+ {
+  "word": "shoved",
+  "start": 42.43,
+  "end": 42.73,
+  "line": 15
+ },
+ {
+  "word": "toward",
+  "start": 42.73,
+  "end": 43.07,
+  "line": 15
+ },
+ {
+  "word": "it",
+  "start": 43.07,
+  "end": 43.13,
+  "line": 15
+ },
+ {
+  "word": "Flettner's",
+  "start": 43.28,
+  "end": 43.55,
+  "line": 16
+ },
+ {
+  "word": "towers",
+  "start": 43.55,
+  "end": 43.97,
+  "line": 16
+ },
+ {
+  "word": "were",
+  "start": 43.97,
+  "end": 44.05,
+  "line": 16
+ },
+ {
+  "word": "footballs",
+  "start": 44.05,
+  "end": 44.62,
+  "line": 16
+ },
+ {
+  "word": "as",
+  "start": 44.62,
+  "end": 44.77,
+  "line": 16
+ },
+ {
+  "word": "tall",
+  "start": 44.77,
+  "end": 45.06,
+  "line": 16
+ },
+ {
+  "word": "as",
+  "start": 45.06,
+  "end": 45.12,
+  "line": 16
+ },
+ {
+  "word": "a",
+  "start": 45.12,
+  "end": 45.16,
+  "line": 16
+ },
+ {
+  "word": "house",
+  "start": 45.16,
+  "end": 45.57,
+  "line": 16
+ },
+ {
+  "word": "Wind",
+  "start": 45.75,
+  "end": 45.99,
+  "line": 17
+ },
+ {
+  "word": "blew",
+  "start": 45.99,
+  "end": 46.23,
+  "line": 17
+ },
+ {
+  "word": "across",
+  "start": 46.23,
+  "end": 46.59,
+  "line": 17
+ },
+ {
+  "word": "them",
+  "start": 46.59,
+  "end": 46.83,
+  "line": 17
+ },
+ {
+  "word": "and",
+  "start": 47.02,
+  "end": 47.15,
+  "line": 17
+ },
+ {
+  "word": "they",
+  "start": 47.15,
+  "end": 47.23,
+  "line": 17
+ },
+ {
+  "word": "shoved",
+  "start": 47.23,
+  "end": 47.53,
+  "line": 17
+ },
+ {
+  "word": "the",
+  "start": 47.53,
+  "end": 47.61,
+  "line": 17
+ },
+ {
+  "word": "ship",
+  "start": 47.61,
+  "end": 47.82,
+  "line": 17
+ },
+ {
+  "word": "forward",
+  "start": 47.82,
+  "end": 48.28,
+  "line": 17
+ },
+ {
+  "word": "On",
+  "start": 48.43,
+  "end": 48.52,
+  "line": 18
+ },
+ {
+  "word": "that",
+  "start": 48.52,
+  "end": 48.63,
+  "line": 18
+ },
+ {
+  "word": "Atlantic",
+  "start": 48.63,
+  "end": 49.02,
+  "line": 18
+ },
+ {
+  "word": "crossing",
+  "start": 49.02,
+  "end": 49.49,
+  "line": 18
+ },
+ {
+  "word": "it",
+  "start": 49.68,
+  "end": 49.79,
+  "line": 18
+ },
+ {
+  "word": "burned",
+  "start": 49.79,
+  "end": 50.09,
+  "line": 18
+ },
+ {
+  "word": "twelve",
+  "start": 50.09,
+  "end": 50.39,
+  "line": 18
+ },
+ {
+  "word": "tons",
+  "start": 50.39,
+  "end": 50.68,
+  "line": 18
+ },
+ {
+  "word": "of",
+  "start": 50.68,
+  "end": 50.74,
+  "line": 18
+ },
+ {
+  "word": "fuel",
+  "start": 50.74,
+  "end": 51.19,
+  "line": 18
+ },
+ {
+  "word": "A",
+  "start": 51.55,
+  "end": 51.61,
+  "line": 18
+ },
+ {
+  "word": "normal",
+  "start": 51.61,
+  "end": 51.97,
+  "line": 18
+ },
+ {
+  "word": "ship",
+  "start": 51.97,
+  "end": 52.24,
+  "line": 18
+ },
+ {
+  "word": "that",
+  "start": 52.24,
+  "end": 52.41,
+  "line": 18
+ },
+ {
+  "word": "size",
+  "start": 52.41,
+  "end": 52.81,
+  "line": 18
+ },
+ {
+  "word": "would",
+  "start": 52.81,
+  "end": 52.92,
+  "line": 18
+ },
+ {
+  "word": "burn",
+  "start": 52.92,
+  "end": 53.24,
+  "line": 18
+ },
+ {
+  "word": "forty-five",
+  "start": 53.24,
+  "end": 53.92,
+  "line": 18
+ },
+ {
+  "word": "Then",
+  "start": 54.1,
+  "end": 54.22,
+  "line": 19
+ },
+ {
+  "word": "fuel",
+  "start": 54.22,
+  "end": 54.54,
+  "line": 19
+ },
+ {
+  "word": "got",
+  "start": 54.54,
+  "end": 54.76,
+  "line": 19
+ },
+ {
+  "word": "cheap",
+  "start": 54.76,
+  "end": 55.09,
+  "line": 19
+ },
+ {
+  "word": "the",
+  "start": 55.09,
+  "end": 55.36,
+  "line": 19
+ },
+ {
+  "word": "chimneys",
+  "start": 55.36,
+  "end": 55.77,
+  "line": 19
+ },
+ {
+  "word": "came",
+  "start": 55.77,
+  "end": 56.04,
+  "line": 19
+ },
+ {
+  "word": "down",
+  "start": 56.04,
+  "end": 56.46,
+  "line": 19
+ },
+ {
+  "word": "and",
+  "start": 56.46,
+  "end": 56.56,
+  "line": 19
+ },
+ {
+  "word": "the",
+  "start": 56.56,
+  "end": 56.62,
+  "line": 19
+ },
+ {
+  "word": "ship",
+  "start": 56.62,
+  "end": 56.89,
+  "line": 19
+ },
+ {
+  "word": "got",
+  "start": 56.89,
+  "end": 57.06,
+  "line": 19
+ },
+ {
+  "word": "its",
+  "start": 57.06,
+  "end": 57.2,
+  "line": 19
+ },
+ {
+  "word": "sails",
+  "start": 57.2,
+  "end": 57.5,
+  "line": 19
+ },
+ {
+  "word": "back",
+  "start": 57.5,
+  "end": 57.74,
+  "line": 19
+ },
+ {
+  "word": "For",
+  "start": 57.92,
+  "end": 58.03,
+  "line": 20
+ },
+ {
+  "word": "almost",
+  "start": 58.03,
+  "end": 58.4,
+  "line": 20
+ },
+ {
+  "word": "a",
+  "start": 58.4,
+  "end": 58.43,
+  "line": 20
+ },
+ {
+  "word": "century",
+  "start": 58.43,
+  "end": 59.05,
+  "line": 20
+ },
+ {
+  "word": "that",
+  "start": 59.05,
+  "end": 59.25,
+  "line": 20
+ },
+ {
+  "word": "was",
+  "start": 59.25,
+  "end": 59.43,
+  "line": 20
+ },
+ {
+  "word": "that",
+  "start": 59.43,
+  "end": 59.61,
+  "line": 20
+ },
+ {
+  "word": "Then",
+  "start": 59.84,
+  "end": 60.01,
+  "line": 21
+ },
+ {
+  "word": "in",
+  "start": 60.01,
+  "end": 60.12,
+  "line": 21
+ },
+ {
+  "word": "2018",
+  "start": 60.12,
+  "end": 60.86,
+  "line": 21
+ },
+ {
+  "word": "a",
+  "start": 61.12,
+  "end": 61.19,
+  "line": 21
+ },
+ {
+  "word": "giant",
+  "start": 61.19,
+  "end": 61.6,
+  "line": 21
+ },
+ {
+  "word": "oil",
+  "start": 61.6,
+  "end": 61.82,
+  "line": 21
+ },
+ {
+  "word": "tanker",
+  "start": 61.82,
+  "end": 62.13,
+  "line": 21
+ },
+ {
+  "word": "put",
+  "start": 62.13,
+  "end": 62.29,
+  "line": 21
+ },
+ {
+  "word": "up",
+  "start": 62.29,
+  "end": 62.4,
+  "line": 21
+ },
+ {
+  "word": "two",
+  "start": 62.4,
+  "end": 62.58,
+  "line": 21
+ },
+ {
+  "word": "spinning",
+  "start": 62.58,
+  "end": 62.9,
+  "line": 21
+ },
+ {
+  "word": "towers",
+  "start": 62.9,
+  "end": 63.41,
+  "line": 21
+ },
+ {
+  "word": "each",
+  "start": 63.65,
+  "end": 63.9,
+  "line": 21
+ },
+ {
+  "word": "thirty",
+  "start": 63.9,
+  "end": 64.16,
+  "line": 21
+ },
+ {
+  "word": "metres",
+  "start": 64.16,
+  "end": 64.51,
+  "line": 21
+ },
+ {
+  "word": "tall",
+  "start": 64.51,
+  "end": 64.86,
+  "line": 21
+ },
+ {
+  "word": "Flettner",
+  "start": 65.0,
+  "end": 65.28,
+  "line": 22
+ },
+ {
+  "word": "took",
+  "start": 65.28,
+  "end": 65.48,
+  "line": 22
+ },
+ {
+  "word": "the",
+  "start": 65.48,
+  "end": 65.56,
+  "line": 22
+ },
+ {
+  "word": "sails",
+  "start": 65.56,
+  "end": 65.93,
+  "line": 22
+ },
+ {
+  "word": "off",
+  "start": 65.93,
+  "end": 66.08,
+  "line": 22
+ },
+ {
+  "word": "a",
+  "start": 66.08,
+  "end": 66.12,
+  "line": 22
+ },
+ {
+  "word": "ship",
+  "start": 66.12,
+  "end": 66.47,
+  "line": 22
+ },
+ {
+  "word": "Now",
+  "start": 66.74,
+  "end": 66.93,
+  "line": 22
+ },
+ {
+  "word": "ships",
+  "start": 66.93,
+  "end": 67.24,
+  "line": 22
+ },
+ {
+  "word": "are",
+  "start": 67.24,
+  "end": 67.32,
+  "line": 22
+ },
+ {
+  "word": "putting",
+  "start": 67.32,
+  "end": 67.59,
+  "line": 22
+ },
+ {
+  "word": "his",
+  "start": 67.59,
+  "end": 67.73,
+  "line": 22
+ },
+ {
+  "word": "chimneys",
+  "start": 67.73,
+  "end": 68.13,
+  "line": 22
+ },
+ {
+  "word": "on",
+  "start": 68.13,
+  "end": 68.4,
+  "line": 22
+ }
+]
