@@ -368,9 +368,10 @@ const buildRoom = (root: THREE.Object3D, o: V3, key: string, base: string, strip
   b.add(new THREE.CylinderGeometry(0.015, 0.015, 1.0, 6).translate(-0.8, H - 0.5, -1.0), iron(), m);
   b.add(new THREE.SphereGeometry(0.22, 16, 12).translate(-0.8, H - 1.1, -1.0), glow("roomHang", "#ffe0b0", 2.0), m);
   // outer shell so nothing leaks
-  for (const s of [-1, 1]) b.add(boxGeo(V(s < 0 ? -X - 0.2 : X, 0, Z0 - 0.2), V(s < 0 ? -X : X + 0.2, H + 0.2, Z1 + 0.2)), lam("roomOuter", () => ({ color: "#5a4a40" })), m);
-  b.add(boxGeo(V(-X, 0, Z0 - 0.2), V(X, H + 0.2, Z0)), lam("roomOuter", () => ({ color: "#5a4a40" })), m);
-  b.add(boxGeo(V(-X, 0, Z1), V(X, H + 0.2, Z1 + 0.2)), lam("roomOuter", () => ({ color: "#5a4a40" })), m);
+  // (set 5 cm off the inner walls so the two never z-fight)
+  for (const s of [-1, 1]) b.add(boxGeo(V(s < 0 ? -X - 0.25 : X + 0.05, 0, Z0 - 0.25), V(s < 0 ? -X - 0.05 : X + 0.25, H + 0.2, Z1 + 0.25)), lam("roomOuter", () => ({ color: "#5a4a40" })), m);
+  b.add(boxGeo(V(-X, 0, Z0 - 0.25), V(X, H + 0.2, Z0 - 0.05)), lam("roomOuter", () => ({ color: "#5a4a40" })), m);
+  b.add(boxGeo(V(-X, 0, Z1 + 0.05), V(X, H + 0.2, Z1 + 0.25)), lam("roomOuter", () => ({ color: "#5a4a40" })), m);
   b.build(root, false);
   // warm light pools: under the hanging lamp, by the wall lamps, the window patch on the floor, the candle on the desk
   glowPlane(root, [o[0] - 0.8, o[1] + 0.012, o[2] - 1.0], 3.4, 3.0, true, dusk ? 0.35 : 0.22);
