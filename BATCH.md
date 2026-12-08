@@ -30,4 +30,10 @@ Status: approved by score (FULL AUTO, auto mode) on 2026-12-07. Ready for BATCH 
 | # | name | title | composition | branch | status |
 |---|---|---|---|---|---|
 | 1 | pitch | Slower Than Watching Paint Dry | PitchShort | short/pitch | done |
-| 2 | bus | Albert Didn't Brake | BusShort | short/bus | building |
+| 2 | bus | Albert Didn't Brake | BusShort | short/bus | done |
+
+## Run summary (2026-12-07, FULL AUTO, count 2)
+| short | duration | words/s | LUFS | true peak | QA | verifier R1 / R2 | YouTube (private) | thumbnail |
+|---|---|---|---|---|---|---|---|---|
+| pitch | 64.0 s | 3.97 | -15.0 | -1.4 dBFS | clean; 9 pops, all planned | 5.5 / 4.9 | https://youtube.com/shorts/LJ9tK_eZabg | NOT set (frame 1560, `out/pitch/thumbnail.jpg`; Studio kept the auto frame) |
+| bus | 65.3 s | 3.75 | -15.0 | -1.4 dBFS | clean; 37 pops, all planned | 5.0 / 5.7 | https://youtube.com/shorts/wyPs5Ev_PIg | set in Studio (frame 1810) |

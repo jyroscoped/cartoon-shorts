@@ -1,0 +1,31 @@
+{
+  "name": "bus",
+  "title": "Albert Didn't Brake",
+  "title_words": 3,
+  "hook": "London's most famous bridge has one small design problem: it opens in the middle.",
+  "hook_words": 14,
+  "ending": "A day off. Presumably to stay away from bridges.",
+  "lines": 21,
+  "script_words": 238,
+  "duration_s": 65.333,
+  "wps": null,
+  "verifier_r1": 5.0,
+  "verifier_r2": 5.7,
+  "video_id": "wyPs5Ev_PIg",
+  "uploaded_at": "2026-12-08T02:14:02+00:00",
+  "labels": {
+    "hook_type": "famous-thing-flaw",
+    "title_style": "character",
+    "ending_type": "callback-twist",
+    "year": 1952,
+    "place": "England",
+    "mechanism": "momentum (projectile motion)",
+    "danger_or_death": true,
+    "animal_character": false,
+    "thumb_source": "frame",
+    "thumb_subject": "character",
+    "thumb_face_emotion": "joy",
+    "thumb_text": "none",
+    "thumb_palette": "warm"
+  }
+}
