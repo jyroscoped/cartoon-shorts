@@ -168,8 +168,8 @@ export class Hero {
       for (const s of pl.segs) {
         const painted = s.x >= xp;
         s.m.material = painted ? s.white : s.metal;
-        const k = P.heat * Math.max(0, (s.x + 8) / (H + 8)) ** 1.3;
-        s.white.emissive.setRGB(1.0 * k * 0.9, 0.36 * k * 0.9, 0.08 * k * 0.9);
+        const k = P.heat * Math.max(0, (s.x + 8) / (H + 8)) ** 0.9;
+        s.white.emissive.setRGB(1.0 * k * 1.25, 0.4 * k * 1.25, 0.08 * k * 1.25);
       }
     }
     // the bulkhead slides back with the gap

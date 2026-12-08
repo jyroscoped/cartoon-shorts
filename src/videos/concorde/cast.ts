@@ -352,7 +352,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
         const sa = C_([0.05, 0, -1.7]);
         man(out, cam, STEW, sa, t, f >= W.champagne - 2 ? "grin" : "smile", { look: -1 }, [W.champagne], 1.4);
         fxAt(out, "tray", 400, 300, (p) => fxTray(p), off(cam, sa, 0.32, 1.05, 0.2), 0.42, 0.32);
-        sparkAt(out, f, W.champagne - 2, off(cam, sa, 0.42, 1.3, 0.25), 0.2);
+        sparkAt(out, f, W.champagne - 2, off(cam, sa, 0.36, 1.12, 0.25), 0.12);
       } else {
         // the tiny window: a passenger leans to it, delighted
         sitter(out, cam, PAX[4], C_([-0.95, 0.5, -1.17]), t, f >= W.windows - 2 ? "laugh" : "grin", { look: -1 }, [W.windows], 0.8);

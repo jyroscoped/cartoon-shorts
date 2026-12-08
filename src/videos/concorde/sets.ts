@@ -146,7 +146,7 @@ const dialTex = () => ctex("speedDial", 256, 256, (g) => {
 });
 /** a panel of gauges and switches (512 x 256) */
 const gaugeTex = (key: string, seed: number) => ctex("gauges" + key, 512, 256, (g, r) => {
-  g.fillStyle = "#3a4048"; g.fillRect(0, 0, 512, 256);
+  g.fillStyle = "#6a7a68"; g.fillRect(0, 0, 512, 256);
   void seed;
   for (let y = 30; y < 256; y += 62) for (let x = 30; x < 512; x += 62) {
     if (r() < 0.25) { for (let k = 0; k < 4; k++) { g.fillStyle = r() < 0.5 ? "#e9e4d6" : "#c9ced6"; g.fillRect(x - 20 + k * 11, y - 10, 6, 22); } continue; }

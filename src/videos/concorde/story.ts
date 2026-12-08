@@ -250,7 +250,7 @@ const CAMS: Record<number, Key[]> = {
   22: [{ f: 1870, s: withPlane(22, crane(1870, G([75, 4, 30]), G([85, 7, 36]), G([2, 2, 0]), 40, 60, -0.02)) },
   ],
   // 23 the cap in the wall, 3/4 from the front: the brim, the badge and the dark slit
-  23: [{ f: W.one - 4, s: cam(W.one - 4, K([0.72, 1.2, 0.55]), K([1.42, 1.02, 1.1]), 40, 0.03, 0.003, 0.008) }],
+  23: [{ f: W.one - 4, s: cam(W.one - 4, K([0.55, 1.18, 0.45]), K([1.36, 1.02, 1.06]), 44, 0.03, 0.003, 0.008) }],
 };
 
 // impact kicks: image offset flips sign every frame, decays to 0 in 7 f
