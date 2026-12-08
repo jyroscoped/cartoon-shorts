@@ -1,8 +1,8 @@
-# Every sound effect + ambience bed of "Concorde Ate Their Hats" (Concorde grows up to 30 cm in flight; the flight
-# engineers' caps get wedged in the cockpit gap) as a cue list timed to the picture (timeline.py), rendered into one stereo
-# SFX stem with the shared rules of audio/sfx.py (events placed SFX_DB = -6 dB under their naive level, beds not reduced).
-# The engines, the rushing air, the cabin and flight deck, the apron, the sonic boom, the hull groan, the paint rollers,
-# the champagne and the clunk of the closing gap are synthesized here.
+# Every sound effect + ambience bed of "Can a Chimney Sail a Ship?" (1924: Flettner's schooner swaps its sails for two
+# spinning towers) as a cue list timed to the picture (timeline.py), rendered into one stereo SFX stem with the shared
+# rules of audio/sfx.py (events placed SFX_DB = -6 dB under their naive level, beds not reduced). The harbour, the open
+# sea and the deck, the canvas coming down, the towers rising and humming round, the crowd, the ships' horns, the
+# football and the fuel drums are synthesized here.
 
 
 import os
@@ -635,112 +635,86 @@ def home_bed(dur, r):
     return mx(st(crackle(r, dur, 9, 2200)[: ns(dur)] * 0.12), day_room(dur, r), st(G.bird_chirps(dur, r, 0.25, "sparrow")) * 0.2)
 
 
-# ================================================================ Concorde
+# ================================================================ the rotor ship
 HULL = [(140, 22, 1.0), (310, 26, 0.9), (620, 30, 0.7), (1040, 34, 0.5), (1700, 40, 0.3)]
 
 
-def jet_ext(dur, r, level=1.0, bright=1.0):
-    """outside at Mach 2: a deep steady engine roar and the rushing air, swelling slowly"""
-    t = tt(dur)
-    roar = lp(colored(len(t), r, 1.0), 260, 2) * (0.8 + 0.2 * smooth_noise(len(t), r, 0.6))
-    rush = bp(r.standard_normal(len(t)), 500, 2600 * bright, 1) * (0.2 + 0.1 * smooth_noise(len(t), r, 0.9))
-    return fades(st((roar + rush) * level), 0.3, 0.4)
-
-
-def cabin_bed(dur, r):
-    """the cabin: a muffled engine drone, the air conditioning, quiet chatter, a glass now and then"""
-    t = tt(dur)
-    drone = lp(colored(len(t), r, 1.0), 220, 2) * 0.7 + np.sin(2 * np.pi * 118 * t) * 0.02
-    y = np.zeros(len(t))
-    k = r.uniform(0.6, 1.6)
+def harbour_bed(dur, r, level=1.0):
+    """Kiel harbour: water lapping at the quay, a breeze, gulls now and then, a far hammer in a yard"""
+    y = np.zeros(ns(dur))
+    k = r.uniform(0.3, 1.2)
+    while k < dur - 0.5:
+        c = gull(r, r.uniform(1300, 1900)) * r.uniform(0.04, 0.1); i = ns(k); y[i:i + len(c)] += c[: len(y) - i]
+        k += r.uniform(1.4, 3.2)
+    h = np.zeros(ns(dur))
+    k = r.uniform(0.5, 1.5)
     while k < dur - 0.3:
-        c = G.clink(r, r.uniform(2400, 3200), 0.05, 0.7) * 0.12; i = ns(k); y[i:i + len(c)] += c[: len(y) - i]
-        k += r.uniform(1.5, 3.5)
-    return mx(st(drone), st(G.breeze(dur, r, 0.3, 0.03, 1500)), B._murmur(dur, r, 5) * 0.22, st(y))
+        c = G.clink(r, r.uniform(700, 900), 0.05, 0.4) * 0.04; i = ns(k); h[i:i + len(c)] += c[: len(h) - i]
+        k += r.uniform(0.5, 0.7) if r.uniform() < 0.7 else r.uniform(2.0, 4.0)
+    return mx(lapping(dur, r, 0.8 * level), st(G.breeze(dur, r, 0.5, 0.15, 1000)), st(y), st(lp(h, 2500, 1)))
 
 
-def cockpit_bed(dur, r, warm=False):
-    """the flight deck: the drone, the air hiss, soft relay clicks and a quiet instrument tick"""
+def rotor_hum(dur, r, level=1.0):
+    """the towers turning: a low electric motor hum and an airy whoosh pulsing with the spin"""
     t = tt(dur)
-    drone = lp(colored(len(t), r, 1.0), 240, 2) * 0.6
-    y = np.zeros(len(t))
-    k = r.uniform(0.3, 1.0)
-    while k < dur - 0.2:
-        c = G.clink(r, r.uniform(1800, 2600), 0.02, 0.6) * (0.08 if warm else 0.1); i = ns(k); y[i:i + len(c)] += c[: len(y) - i]
-        k += r.uniform(0.8, 2.4)
-    return mx(st(drone), st(G.breeze(dur, r, 0.35, 0.03, 2200)), st(y))
+    hum = (np.sin(2 * np.pi * 50 * t) + 0.5 * np.sin(2 * np.pi * 100 * t) + 0.25 * np.sin(2 * np.pi * 150 * t)) * 0.06
+    air = bp(r.standard_normal(len(t)), 250, 1400, 1) * (0.5 + 0.5 * np.sin(2 * np.pi * 1.6 * t) ** 2) * 0.35
+    whine = np.sin(2 * np.pi * np.cumsum(620 + 6 * np.sin(2 * np.pi * 0.4 * t)) / SR) * 0.012
+    return fades(st((hum + air + whine) * level), 0.3, 0.4)
 
 
-def airport_bed(dur, r):
-    """the apron: a breeze, a distant jet whine rising and falling, a far tug engine"""
+def deck_bed(dur, r):
+    """on deck at sea: the swell, the wind in the rigging and the towers humming round"""
+    return mx(sea_bed(dur, r), rotor_hum(dur, r, 0.8))
+
+
+def beach_bed(dur, r):
+    """the beach at golden hour: waves breaking on shingle, a gull, a soft breeze"""
     t = tt(dur)
-    whine = np.sin(2 * np.pi * np.cumsum(1650 + 120 * smooth_noise(len(t), r, 0.2)) / SR) * 0.012 * (0.5 + 0.5 * smooth_noise(len(t), r, 0.15))
-    rumble = lp(colored(len(t), r, 1.0), 300, 2) * 0.25
-    return mx(st(G.breeze(dur, r, 0.6, 0.15, 1000)), st(whine + rumble), st(G.bird_chirps(dur, r, 0.12, "sparrow")) * 0.1)
+    surf = lp(colored(len(t), r, 1.0), 1400, 2) * (0.35 + 0.65 * np.clip(np.sin(2 * np.pi * t / 5.5), 0, 1) ** 2)
+    rattle = hp(r.standard_normal(len(t)), 3000, 2) * 0.08 * np.clip(np.sin(2 * np.pi * (t - 0.8) / 5.5), 0, 1) ** 3
+    return mx(st(surf * 0.6 + rattle), st(G.breeze(dur, r, 0.35, 0.05, 700)))
 
 
 def card_bed(dur, r):
     return st(G.breeze(dur, r, 0.3, 0.04, 600))
 
 
-def sonic_boom(r):
-    """the double crack of a sonic boom, then a rolling rumble"""
-    t = tt(2.0)
-    out = np.zeros(len(t))
-    for d, g in ((0.0, 1.0), (0.14, 0.8)):
-        i = ns(d)
-        L = len(t) - i
-        b = lp(r.standard_normal(L), 900, 2) * np.exp(-tt(L / SR) / 0.05) * 1.6 * g
-        b += lp(r.standard_normal(L), 90, 2) * np.exp(-tt(L / SR) / 0.5) * 0.9 * g
-        out[i:] += b
-    return fades(out, 0.001, 0.4)
-
-
-def sizzle(r, dur=1.4):
-    """the skin heating: a hissing sizzle with little snaps"""
+def canvas(r, dur=1.0):
+    """sails coming down: canvas flapping and a rope running through a block"""
     t = tt(dur)
-    y = hp(r.standard_normal(len(t)), 3000, 2) * 0.25 * np.interp(t, [0, 0.3, dur], [0, 1, 0.6])
-    return fades(y + crackle(r, dur, 40, 3000)[: len(t)] * 0.6, 0.05, 0.3)
+    flap = bp(r.standard_normal(len(t)), 200, 2400, 1) * np.abs(np.sin(2 * np.pi * 3.2 * t + r.uniform(0, 6))) ** 3
+    rope = hp(r.standard_normal(len(t)), 1800, 2) * 0.12 * np.interp(t, [0, 0.1, dur * 0.7, dur], [0, 1, 0.6, 0])
+    return fades(flap * 0.7 + rope, 0.02, 0.2)
 
 
-def stretch(r, dur=1.0, up=True):
-    """the hull stretching (a low metal groan rising) or shrinking back (falling)"""
-    lo, hi = (40, 90) if up else (90, 40)
-    return G.creak(dur, r, lo, hi, HULL, scale=1.0) * 0.9
+def rise(r, dur=1.4, up=True):
+    """the towers going up out of the deck (or down): a rising metal groan over a motor whir"""
+    lo, hi = (40, 95) if up else (95, 40)
+    g = G.creak(dur, r, lo, hi, HULL, scale=1.0) * 0.8
+    t = tt(len(g) / SR)
+    f = np.interp(t, [0, t[-1]], [180, 420] if up else [420, 160])
+    w = np.sin(2 * np.pi * np.cumsum(f) / SR) * 0.08 * np.sin(np.pi * t / t[-1])
+    return g + w
 
 
-def clunk(r):
-    """a panel meeting its frame: a heavy metal clunk"""
-    t = tt(0.6)
-    y = modal(0.6, [(160.0, 1.0, 0.12), (390.0, 0.6, 0.08), (820.0, 0.35, 0.05)], r) + lp(r.standard_normal(len(t)), 200, 2) * np.exp(-t / 0.03) * 0.8
-    return fades(y, 0.0005, 0.2)
+def drum_clunk(r):
+    """an empty fuel drum set down: a hollow steel clunk"""
+    return modal(0.5, [(210.0, 1.0, 0.14), (520.0, 0.55, 0.08), (1130.0, 0.3, 0.05)], r)
 
 
-def cork(r):
-    """a champagne cork pops and the glass fizzes"""
-    p = G.clink(r, 700, 0.08, 0.5) + am(lp(r.standard_normal(ns(0.04)), 1200, 2) * 0.8)[0]
-    fizz = G.bubbles(1.2, r, 60, 2500, 7000, (0.002, 0.008)) * 0.35
-    return am(p, np.r_[np.zeros(ns(0.15)), fizz])
+def kick(r):
+    """a boot kicking a football: a thud and a smack"""
+    return am(thump(r) * 0.8, G.clink(r, 900, 0.03, 0.8) * 0.6)
 
 
-def roller(r, dur=2.0):
-    """paint rollers: a soft sticky swish going back and forth"""
-    t = tt(dur)
-    y = bp(r.standard_normal(len(t)), 300, 1800, 1) * (0.25 + 0.75 * np.abs(np.sin(np.pi * 1.6 * t)))
-    y += bp(r.standard_normal(len(t)), 2000, 6000, 1) * 0.08 * (np.sin(2 * np.pi * 23 * t) > 0.6)
-    return fades(y * 0.6, 0.1, 0.2)
-
-
-def steps(r, n=6, gap=0.32):
-    out = np.zeros(ns(gap * n + 0.4))
-    for k in range(n):
-        c = G.clink(r, r.uniform(500, 650), 0.06, 0.4) * 0.6; i = ns(gap * k + r.uniform(-0.02, 0.02)); i = max(0, i); out[i:i + len(c)] += c[: len(out) - i]
-    return out
+def swish(r, dur=0.7, lo=500, hi=2600):
+    return G.whoosh(dur, r, dur * 0.45, lo, hi, 0.9, dur * 0.3, 0.2)
 
 
 def cues():
     C = []
-    R = rng(1976)
+    R = rng(1924)
     rr = lambda: rng(int(R.integers(1 << 30)))
     add = C.append
     fr = T.fr
@@ -748,14 +722,12 @@ def cues():
     S = lambda i: T.SHOTS[i]
 
     # ------------------------------------------------ beds (not reduced): one bed per place, merged across shots
-    sky = lambda d, r: jet_ext(d, r, 1.0)
-    gold = lambda d, r: jet_ext(d, r, 0.8, 0.7)
-    PLACE = {1: "sky", 2: "airport", 3: "sky", 4: "cabin", 5: "sky", 6: "sky", 7: "sky", 8: "card", 9: "airport", 10: "sky",
-             11: "cabin", 12: "cockpit", 13: "card", 14: "card", 15: "card", 16: "card", 17: "gold", 18: "cockpit", 19: "cockpit",
-             20: "cockpit", 21: "cockpit", 22: "gold", 23: "cockpit"}
-    GEN = {"sky": (sky, -30, "outside: the engines and the rushing air"), "gold": (gold, -32, "outside at golden hour"),
-           "airport": (airport_bed, -32, "the apron"), "cabin": (cabin_bed, -31, "the passenger cabin"),
-           "cockpit": (cockpit_bed, -32, "the flight deck"), "card": (card_bed, -37, "the explainer cards")}
+    PLACE = {1: "harbour", 2: "harbour", 3: "harbour", 4: "harbour", 5: "harbour", 6: "harbour", 7: "harbour", 8: "sea", 9: "sea",
+             10: "deck", 11: "deck", 12: "card", 13: "card", 14: "card", 15: "card", 16: "card", 17: "sea", 18: "card", 19: "harbour",
+             20: "golden", 21: "sea", 22: "beach"}
+    GEN = {"harbour": (harbour_bed, -31, "Kiel harbour: lapping, gulls, a breeze"), "sea": (sea_bed, -30, "the open sea"),
+           "deck": (deck_bed, -30, "on deck: the swell and the towers humming"), "card": (card_bed, -37, "the explainer cards"),
+           "golden": (golden_bed, -33, "the quay at golden hour"), "beach": (beach_bed, -31, "the beach at golden hour")}
     spans = []
     for i in sorted(PLACE):
         a, b = S(i)[0], S(i)[1]
@@ -783,57 +755,76 @@ def cues():
     for i in T.XFADE:
         ev(S(i)[0], "whoosh_xfade", f"crossfade into shot {i}", lambda r: G.whoosh(0.8, r, 0.32, 300, 1600, 0.9, 0.22, 0.1), -18, 0.15, 0.32)
 
-    # 1 the hook: the plane stretches
-    ev(W["grow"] - 3, "stretch", "the plane grows: a hull groan rising", lambda r: stretch(r, 1.1, True), -18, 0.2)
-    # 2 the airport: passengers up the steps
-    ev(S(2)[0] + 8, "tannoy", "a departure chime", lambda r: chime(r, (1046.0, 1318.0, 1568.0), 0.18), -25, 0.3)
-    ev(W["passengers"] - 4, "steps", "feet on the boarding steps", lambda r: steps(r, 7, 0.3), -24, 0.1)
-    # 3 twice the speed of sound
-    ev(S(3)[0], "flyby", "the jet tears past", lambda r: G.whoosh(1.3, r, 0.5, 200, 2600, 1.0, 0.4, 0.4), -15, 0.25, 0.5)
-    ev(W["sound"] - 2, "boom", "a sonic boom", sonic_boom, -13, 0.35)
-    # 4 the cabin
-    ev(W["champagne"] - 3, "cork", "a cork pops, the glass fizzes", cork, -18, 0.15)
-    ev(W["champagne"] + 14, "clink", "two glasses clink", lambda r: am(G.clink(r, 3100, 0.12, 1.0), np.r_[np.zeros(ns(0.05)), G.clink(r, 3400, 0.12, 1.0)]), -20, 0.15)
-    ev(W["windows"] - 2, "tap", "a finger taps the tiny window", lambda r: G.clink(r, 1900, 0.06, 0.6), -22, 0.1)
-    # 5 over two thousand km/h
-    ev(W["over"] - 6, "roar", "the engines swell", lambda r: G.whoosh(1.6, r, 0.8, 150, 1200, 1.0, 0.4, 0.4), -17, 0.2)
-    # 6-7 the air piles up, squashes and rubs; the plane heats
-    ev(W["way"] - 10, "air_pile", "the air piling up ahead of the nose", lambda r: G.whoosh(1.8, r, 1.2, 250, 1600, 1.0, 0.3, 0.6), -19, 0.2)
-    ev(W["squashes"] - 3, "squash", "squashed against the nose", lambda r: squelch(r, 0.5), -19, 0.15)
-    ev(W["rubs"] - 3, "rub", "rubbing along the skin", lambda r: rub(r, 1.0, 4.0), -21, 0.1)
-    ev(W["heats"] - 4, "sizzle", "the skin heats up", lambda r: sizzle(r, 1.6), -20, 0.15)
-    # 8 the boiling card
-    ev(S(8)[0] + 2, "pop", "card", pop, -18, 0.1, 0.0, "card_pop")
-    ev(W["boiling"] - 2, "boil", "boiling water bubbling", lambda r: G.bubbles(1.0, r, 40, 300, 1400), -21, 0.1)
-    # 9 the painters
-    span(W["painted"] - 4, W["just"], "roller", "paint rollers on the fuselage", lambda d, r: roller(r, d), -24)
-    ev(W["white"] - 2, "ting", "bright white", lambda r: ting(r, 2637, 0.45, 0.5), -21, 0.3)
-    ev(W["cooler"] - 2, "slide", "the thermometer drops a little", lambda r: slide_down(r, 0.5, 900, 600), -23, 0.2)
-    # 10 it still grew
-    ev(W["grew"] - 3, "stretch", "the hull stretches again", lambda r: stretch(r, 0.9, True), -16, 0.2)
-    # 11 the passengers felt nothing
-    ev(W["nothing"] - 6, "chuckle", "passengers chuckling", lambda r: laugh(1.2, r, 5), -27, 0.2)
-    # 12 the gap opens in the cockpit
-    ev(W["gap"] - 4, "groan", "the hull groans and the bulkhead slides", lambda r: stretch(r, 1.4, True), -15, 0.25)
-    ev(W["opened"] - 2, "slide", "the panel slides back", lambda r: scrape(r, 0.7), -21, 0.15)
-    ev(W["engineer"] - 2, "gulp", "the engineer gulps", lambda r: G.oof(r, "oof", 170), -24, 0.15)
-    # 13-16 the cards
-    for i in (13, 14, 15, 16):
+    # 1 the hook: the sails come down
+    ev(10, "gull", "a gull over the harbour", lambda r: gull(r, 1650), -24, 0.3)
+    ev(W["sails"] - 4, "canvas", "the sails come down: canvas flapping, a rope running out", lambda r: canvas(r, 1.2), -17, 0.2)
+    ev(W["off"] - 2, "thump", "the gaff lands on deck", thump, -19, 0.15)
+    # 2 the towers rise and start to spin
+    ev(W["spinning"] - 6, "rise", "the towers rise out of the deck", lambda r: rise(r, 1.4, True), -16, 0.2)
+    ev(W["chimneys"] - 2, "clank", "the towers lock in place", lambda r: am(drum_clunk(r), thump(r) * 0.6), -17, 0.2)
+    span(W["chimneys"] + 4, S(3)[0] + 6, "hum", "the towers start humming round", lambda d, r: rotor_hum(d, r, 1.0), -25)
+    # 3 the name
+    ev(W["buckau"] - 3, "bell", "the ship's bell", lambda r: bell(r, 2, 0.4), -22, 0.3)
+    span(W["ship2"] - 4, S(3)[1], "hum", "the towers humming", lambda d, r: rotor_hum(d, r, 1.0), -24)
+    # 4 taller than a house; the little electric motors
+    span(W["little"] - 4, S(4)[1], "motor", "the little electric motor whirring at the tower's foot", lambda d, r: am(whir(r, d) * 0.6, rotor_hum(d, r, 1.2)[0]), -21)
+    ev(W["spun"] - 2, "swish", "the tower swishing round", lambda r: swish(r, 0.6), -22, 0.15)
+    ev(W["round"] - 2, "swish", "and round", lambda r: swish(r, 0.6), -23, 0.15)
+    # 5 no sails, no oars
+    ev(W["no"] - 2, "pop", "the struck-out sail pops up", lambda r: pop(r, 1200), -18, 0.1, 0.0, "pop_icon")
+    ev(W["no2"] - 2, "pop", "the struck-out oar pops up", lambda r: pop(r, 1000), -18, 0.1, 0.0, "pop_icon")
+    span(S(5)[0], S(5)[1], "hum", "the towers humming", lambda d, r: rotor_hum(d, r, 0.8), -26)
+    # 6 people stopped and stared
+    span(S(6)[0], W["stared"] - 2, "murmur", "the quay crowd chattering", lambda d, r: B._murmur(d, r, 6), -27)
+    ev(W["stared"] - 4, "gasp", "the crowd gasps", lambda r: gasp(1.1, r), -18, 0.2)
+    # 7 sailed away
+    ev(W["sailed"] - 6, "horn", "the ship's horn", lambda r: ship_horn(r, 1.4), -19, 0.35)
+    ev(W["away"] - 6, "cheer", "the crowd cheers her off", lambda r: B._cheer(1.6, r), -21, 0.2)
+    # 8-9 the North Sea, the Atlantic, New York
+    ev(S(8)[0] + 10, "bow_wave", "the bow cutting a wave", lambda r: splash(r, 1.0, 3000), -21, 0.15)
+    ev(W["crossed2"] - 6, "swell", "a big Atlantic swell", lambda r: swell(r, 1.4, 380, 1100), -19, 0.2)
+    ev(W["atlantic"] + 6, "splash", "spray over the bow", lambda r: splash(r, 0.9, 3500), -21, 0.15)
+    ev(W["newyork"] - 4, "horn", "a harbour horn far off", lambda r: ship_horn(r, 1.6) * 0.8, -22, 0.4)
+    # 10 the wind does the work
+    ev(W["wind"] - 6, "gust", "a gust across the deck", lambda r: G.whoosh(1.4, r, 0.6, 300, 1500, 1.0, 0.4, 0.5), -20, 0.15)
+    # 11 the motors only spin the towers; they don't push
+    ev(W["motors2"] - 2, "motor", "the motor whirring", lambda r: whir(r, 1.8), -22, 0.1)
+    ev(W["dont"] - 2, "boing", "the arrow is struck out", lambda r: am(pop(r, 900), boing(r, 0.7) * 0.6), -18, 0.15)
+    # 12-16 the cards
+    for i in (12, 13, 14, 15, 16):
         ev(S(i)[0] + 2, "pop", f"card {i}", pop, -18, 0.1, 0.0, "card_pop")
-    ev(W["budge"] - 3, "strain", "the lid won't budge", lambda r: tap_squeak(r), -21, 0.15)
-    ev(W["run"] - 2, "tap_water", "hot water from the tap", lambda r: trickle(r, 1.2), -22, 0.1)
-    ev(W["twists"] - 2, "twist", "the lid twists off", lambda r: am(tap_squeak(r), np.r_[np.zeros(ns(0.25)), pop(r, 1200)]), -19, 0.15)
-    ev(W["every"] - 2, "ticks", "a tick for every metre", lambda r: press_ticks(r, 10, 0.07), -22, 0.1)
-    # 17-18 it shrinks back, the gap closes
-    ev(W["shrank"] - 3, "shrink", "the hull shrinking back", lambda r: stretch(r, 1.0, False), -18, 0.2)
-    ev(W["closed"] - 2, "clunk", "the bulkhead meets the console", clunk, -16, 0.2)
-    # 19-21 the caps
-    ev(W["idea"] - 2, "ting", "the idea", lambda r: ting(r, 2349, 0.4, 0.5), -21, 0.3)
-    ev(W["tucked"] - 2, "tuck", "a cap slid into the gap", lambda r: rub(r, 0.4, 3.0), -21, 0.1)
-    ev(W["closed2"] - 3, "clunk", "the gap closes on the cap", lambda r: am(clunk(r), squelch(r, 0.35) * 0.6), -15, 0.2)
-    ev(W["stuck"] - 2, "tug", "tugging at the stuck cap", lambda r: am(rub(r, 0.8, 6.0), G.creak(0.8, r, 70, 110, HULL, scale=0.6) * 0.5), -20, 0.15)
-    # 22 one hat richer
-    ev(W["hat"] - 2, "pop", "the hat", pop, -21, 0.1)
+    ev(W["wind2"] - 2, "wind", "the wind arrows", lambda r: swish(r, 0.9, 300, 1500), -22, 0.1)
+    ev(W["sideways"] - 3, "shove", "the tower shoved sideways", lambda r: am(swish(r, 0.5, 700, 3000), thump(r) * 0.5), -19, 0.15)
+    ev(W["kick"] - 2, "kick", "the boot kicks the ball", kick, -17, 0.15)
+    ev(W["curves"] - 6, "curve", "the ball curving through the air", lambda r: swish(r, 1.0, 500, 3000), -20, 0.15)
+    ev(W["sweeps"] - 3, "sweep", "the air swept along", lambda r: swish(r, 0.9, 400, 2200), -21, 0.1)
+    ev(W["pushes"] - 3, "bump", "the air pushing against the ball", lambda r: am(rub(r, 0.6, 7.0), thump(r) * 0.3), -22, 0.1)
+    ev(W["rushes"] - 4, "rush", "the air rushing past", lambda r: G.whoosh(1.2, r, 0.5, 600, 3200, 1.0, 0.3, 0.4), -20, 0.1)
+    ev(W["shoved2"] - 3, "shove", "the ball shoved toward it", lambda r: am(swish(r, 0.5, 700, 3000), pop(r, 800)), -19, 0.15)
+    ev(W["footballs"] - 4, "stretch", "the ball stretches into a tower", lambda r: rise(r, 1.1, True), -19, 0.15)
+    # 17 the wind blows across and shoves her forward
+    ev(W["blew"] - 4, "gust", "the wind across the towers", lambda r: G.whoosh(1.8, r, 0.8, 250, 1400, 1.0, 0.5, 0.6), -18, 0.2)
+    ev(W["forward"] - 4, "surge", "she surges forward: a whoosh and a bow wave", lambda r: am(G.whoosh(1.0, r, 0.4, 200, 2000, 1.0, 0.3, 0.3), splash(r, 0.9, 3000) * 0.6), -16, 0.2)
+    span(S(17)[0], S(17)[1], "hum", "the towers humming", lambda d, r: rotor_hum(d, r, 0.9), -25)
+    # 18 the fuel card: three drums, then ten
+    ev(S(18)[0] + 2, "pop", "card 18", pop, -18, 0.1, 0.0, "card_pop")
+    for k in range(3):
+        ev(W["twelve"] - 4 + 12 * k, "drum", "a fuel drum", drum_clunk, -21, 0.15, 0.0, "drum")
+    for k in range(10):
+        ev(W["normal"] + 4 + 8 * k, "drum", "a fuel drum", drum_clunk, -22, 0.15, 0.0, "drum")
+    # 19 the towers come down, the sails go back up
+    ev(W["came"] - 6, "lower", "the towers lowering into the deck", lambda r: rise(r, 1.2, False), -17, 0.2)
+    ev(W["down"] - 2, "thump", "the towers bottom out", thump, -18, 0.15)
+    ev(W["sails3"] - 8, "canvas", "the sails hauled back up", lambda r: canvas(r, 1.0), -19, 0.2)
+    # 20 almost a century: a soft bell and a gull
+    ev(W["century"] - 4, "bell", "a slow harbour bell", lambda r: bell(r, 1, 0.5), -25, 0.4)
+    ev(W["that"] + 4, "gull", "a gull", lambda r: gull(r, 1500), -26, 0.3)
+    # 21 2018: the tanker, its towers going up
+    ev(W["tanker"] - 6, "horn", "the tanker's deep horn", lambda r: lp(ship_horn(r, 1.8), 600, 2), -18, 0.4)
+    ev(W["put2"] - 4, "rise", "the tanker's towers rise", lambda r: rise(r, 1.6, True) * 1.0, -16, 0.25)
+    span(W["towers4"], S(21)[1], "hum", "the big towers humming round", lambda d, r: rotor_hum(d, r, 1.0), -24)
+    # 22 Flettner on the beach
+    ev(S(22)[0] + 20, "gull", "a gull", lambda r: gull(r, 1400), -25, 0.3)
     return C
 
 
