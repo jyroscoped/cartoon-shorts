@@ -1,6 +1,5 @@
-// The whole film as one three.js scene: sky, the sets (sets.ts: the Thames, the bridge towers, walkways and side spans,
-// the banks, the office and Albert's front room), the leaves, the bus, the ship and the cars posed every frame from the
-// story (hero.ts), chimney smoke, clouds and the cast.
+// The whole film as one three.js scene: sky, the sets (sets.ts: the cloud deck, the airport apron, the cabin and the
+// cockpit), the plane, the cockpit bulkhead and the cap posed every frame from the story (hero.ts), clouds and the cast.
 // update(id, f, camera) poses everything for shot `id` at frame f (pure function of id + f).
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
@@ -12,11 +11,11 @@ import { LIGHTS, LOOK, LightPreset, LightName } from "../../engine/lights";
 import { TONE, CHAR, untone } from "../../engine/shade";
 import { NOINK } from "../../engine/ink";
 import { Pool, Actor, Fx, stage } from "./cast";
-import { FPS, SHOTS, camAt, V3, FOREGROUND, ShotDef, propPose, FOG_SHOT, aurAt } from "./story";
+import { FPS, SHOTS, camAt, V3, FOREGROUND, ShotDef, propPose, FOG_SHOT, aurAt, DECK_Y, AP } from "./story";
 import { ShortProps, buildSets, fgProp, SMOKE } from "./sets";
 
 // ---------------- assets ----------------
-const KENNEY = ["lantern", "stall-red", "stall-green", "cart", "banner-red", "banner-green", "tree_oak", "tree_fat", "tree_default", "tree_cone"];
+const KENNEY = ["tree_oak", "tree_fat", "tree_default", "tree_cone"];
 let kitP: Promise<Kit> | null = null;
 export const loadKit = () => {
   if (!kitP) {
@@ -47,14 +46,15 @@ const SUN_SHOT: Record<number, { az?: number; el?: number }> = {};
  *  side (+z), so faces turned to the camera are lit at a rake from screen left, the stand's front is in light, and the
  *  horses throw their contact shadows to the right; golden: low from the west for long shadows and rim light */
 const SUN_WORLD: Record<number, [number, number, number]> = {};
-/** this short's light: a clear, crisp December day (cooler lit side, blue shade), and a honey (not orange) golden hour */
+/** this short's light: the bright, hard sun of high altitude (cool shade), and a warm sunset for the last flights */
 const OVR: Partial<Record<LightName, Partial<LightPreset>>> = {
-  day: { lit: [1.62, 1.5, 1.3], shade: [0.24, 0.27, 0.42], charTint: [1.0, 0.96, 0.93], sunCol: "#fff4e4", fog: "#c4d4e8" },
-  golden: { lit: [1.7, 1.1, 0.56], shade: [0.26, 0.25, 0.4], charTint: [1.0, 0.9, 0.74], sunCol: "#ffcf96", fog: "#f2cf9e", sunDisc: "#ffdca0", fogNear: 70, fogFar: 700 },
+  day: { lit: [1.66, 1.56, 1.36], shade: [0.24, 0.28, 0.46], charTint: [1.0, 0.97, 0.94], sunCol: "#fff6e8", fog: "#d4e2f2" },
+  golden: { lit: [1.72, 1.1, 0.6], shade: [0.3, 0.24, 0.42], charTint: [1.0, 0.9, 0.76], sunCol: "#ffc890", fog: "#f2c6a6", sunDisc: "#ffd8a0", fogNear: 70, fogFar: 900 },
 };
+/** the sky: a deep blue overhead (high altitude), pale at the horizon; golden: orange low, violet high */
 const SKY: Partial<Record<LightName, { c: string[]; e: number[] }>> = {
-  day: { c: ["#cfdcea", "#a9c6e6", "#7aa8de", "#4f86d2", "#2f68c4"], e: [0, 3, 9, 18, 40] },
-  golden: { c: ["#fbd497", "#f6c88e", "#ecbf8e", "#d3b89c", "#a3aebc"], e: [0, 4, 10, 20, 40] },
+  day: { c: ["#e2ecf6", "#a8c8ec", "#6c9ee0", "#3f74cc", "#224fae"], e: [0, 3, 9, 18, 40] },
+  golden: { c: ["#ffc98e", "#f6b088", "#d99a98", "#a98fb4", "#6f78ac"], e: [0, 4, 10, 20, 40] },
 };
 const smokeTex = () => ctex("smoke", 256, 256, (g) => {
   const p = new Pen(g);
@@ -148,16 +148,20 @@ export class World {
     R.add(this.hemi, this.sun, this.sun.target, this.fill, this.fill.target);
     const nightC = [0, 1, 2, 3].map((k) => cloudHD(k, LOOK.night.cloud));
     this.cloudMaps = { day: [0, 1, 2, 3].map((k) => cloudHD(k, LOOK.day.cloud)), golden: [0, 1, 2, 3].map((k) => cloudHD(k, LOOK.golden.cloud)), night: nightC, lamp: nightC };
-    for (let i = 0; i < 9; i++) {
-      const a = (i / 9) * Math.PI * 2 + 0.3, d = 620 + (i % 3) * 60;
+    // cloud towers rising from the deck around the cruising plane (they sit below it), and fair-weather clouds high
+    // over the airport
+    for (let i = 0; i < 15; i++) {
+      const sky = i < 9, a = (i / (sky ? 9 : 6)) * Math.PI * 2 + 0.3, d = sky ? 520 + (i % 3) * 160 : 640 + (i % 3) * 60;
       const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: this.cloudMaps.day[i % 4], color: new THREE.Color(1.1, 1.1, 1.1), transparent: true, depthWrite: false, fog: false }));
-      const w = 130 + (i % 4) * 30;
-      m.position.set(Math.cos(a) * d, 120 + (i % 4) * 38, Math.sin(a) * d); m.scale.set(w, w / 2, 1);
+      const w = sky ? 220 + (i % 4) * 60 : 130 + (i % 4) * 30;
+      if (sky) m.position.set(Math.cos(a) * d, DECK_Y + w * 0.18, Math.sin(a) * d);
+      else m.position.set(AP[0] + Math.cos(a) * d, 120 + (i % 4) * 38, AP[2] + Math.sin(a) * d);
+      m.scale.set(w, w / 2, 1);
       m.layers.set(NOINK);
       this.clouds.push(m); R.add(m);
     }
 
-    // ---- the common, street, rooms and deck (static batches) ----
+    // ---- the cloud deck, the airport, the cabin and the cockpit (static batches) ----
     buildSets(R, kit, sightLines());
 
     // chimney smoke
@@ -169,7 +173,7 @@ export class World {
         m.layers.set(NOINK);
         this.smoke.push({ m, mat, top, k: k / n }); R.add(m);
       }
-    // the ball, its table, the pump, the chains
+    // the plane, the bulkhead, the cap
     R.add(this.props.group);
     // the CAM agent's near framing objects: built once, never passed through the sight-line filter, toggled per frame
     for (const fg of FOREGROUND) {

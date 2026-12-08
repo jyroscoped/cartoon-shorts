@@ -1,13 +1,13 @@
-// Effect drawings for "Albert Didn't Brake" (flat ink cards, no words or numerals): the bell's ring lines, a "!" bubble,
-// sweat, dizzy stars, thought bubbles (a crossed-out bridge, a deck chair in the sun), a medal, and the explainer cards
-// (a moving bus keeps moving; a bike off a kerb does not drop straight down; forward and down make an arc; faster
-// means further).
+// Effect drawings for "Concorde Ate Their Hats" (flat ink cards, no words or numerals): stretch and shrink arrows,
+// speed lines, the air piling up ahead of the nose, heat shimmer, a tray of champagne, a paint roller, a light bulb,
+// a little thermometer, sweat, dizzy stars, and the explainer cards (hotter than boiling water; heat makes a bar
+// stretch; a stuck jam jar under the hot tap; the lid grows more than the glass and twists off; sixty metres of tiny
+// stretches add up to a gap).
 import { Pen, INK } from "../../engine/toon";
 type P2 = [number, number];
 const TAU = Math.PI * 2;
-const PAPER = "#f6eedb", RED = "#d6323a", BRASS = "#e8b04a", BLUE = "#3f6fb5", BUSRED = "#c8262e", CREAM = "#efe3c2", GLASS = "#bcd6e4", GREEN = "#4a8a4a";
+const PAPER = "#f6eedb", RED = "#d6323a", BLUE = "#3f6fb5", YEL = "#f2b630", GLASS = "#bcd6e4", METAL = "#a9b2be", ORANGE = "#f08a2c";
 const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
-export const hsh = (i: number, s: number) => { const v = Math.sin(i * 127.1 + s * 311.7) * 43758.5453; return v - Math.floor(v); };
 
 export const sparkle = (p: Pen, x: number, y: number, r: number, col = "#fff3b0") => {
   const pts: P2[] = [];
@@ -28,7 +28,6 @@ const popIn = (p: Pen, pop: number, cx: number, cy: number, draw: () => void) =>
   if (pop < 0.02) return;
   const g = p.g; g.save(); g.translate(cx, cy); g.scale(pop, pop); g.translate(-cx, -cy); draw(); g.restore();
 };
-/** dashed polyline */
 const dashes = (p: Pen, pts: P2[], w: number, col: string, on = 26, gap = 18) => {
   let acc = 0, draw = true, cur: P2[] = [pts[0]];
   for (let i = 1; i < pts.length; i++) {
@@ -44,29 +43,87 @@ const dashes = (p: Pen, pts: P2[], w: number, col: string, on = 26, gap = 18) =>
   }
   if (draw && cur.length > 1) p.line(cur, col, w);
 };
+/** our Concorde in side view (about 700 x 160 at k = 1, origin = its middle), nose to the right */
+export const planeIcon = (p: Pen, x: number, y: number, k: number, col = "#f7f6f2", hot = 0) => {
+  const g = p.g; g.save(); g.translate(x, y); g.scale(k, k);
+  p.poly([[-330, -10], [-300, -100], [-250, -100], [-220, -20]], col, 7);                         // fin
+  p.poly([[-340, 0], [-300, -24], [250, -24], [330, 6], [250, 20], [-300, 20]], col, 8);           // body and nose
+  p.poly([[-250, 16], [60, 10], [-40, 40], [-280, 44]], col, 7);                                   // wing
+  p.poly([[-250, 40], [-120, 40], [-120, 64], [-250, 64]], "#e9eaee", 6);                          // nacelle
+  for (let i = 0; i < 18; i++) p.ell(-200 + i * 22, -6, 4, 5, "#2c3446", 0);
+  if (hot > 0) p.poly([[180, -22], [250, -24], [330, 6], [250, 20], [180, 18]], `rgba(255,110,40,${0.85 * hot})`, 0);
+  g.restore();
+};
+
+// ---------------- small world fx ----------------
+/** a double-headed stretch arrow (600 x 200), pop 0..1 */
+export const fxStretch = (p: Pen, pop: number, col = YEL) => popIn(p, pop, 300, 100, () => {
+  arrow(p, 300, 100, 560, 100, 50, col, 7); arrow(p, 300, 100, 40, 100, 50, col, 7);
+});
+/** two arrows pointing in (600 x 200): shrinking */
+export const fxShrink = (p: Pen, pop: number, col = "#8fd0ff") => popIn(p, pop, 300, 100, () => {
+  arrow(p, 30, 100, 260, 100, 46, col, 7); arrow(p, 570, 100, 340, 100, 46, col, 7);
+});
 /** a soft puff (300 x 300), u = age 0..1, tinted */
 export const fxPuff = (p: Pen, u: number, col = "255,255,255") => {
   const r = 50 + 80 * u, a = 0.85 * (1 - u);
   for (const [dx, dy, k] of [[-40, 10, 0.8], [30, -10, 1], [0, -40, 0.7]] as const) p.ell(150 + dx * (0.6 + u), 150 + dy * (0.6 + u), r * k, r * k * 0.85, `rgba(${col},${a})`, 0);
 };
-/** a little side-view double-decker (about 300 x 200 at k = 1, origin = its bottom middle), facing right */
-export const busIcon = (p: Pen, x: number, y: number, k: number, tilt = 0) => {
-  const g = p.g; g.save(); g.translate(x, y); g.rotate(tilt); g.scale(k, k);
-  p.poly([[-150, -10], [150, -10], [150, -200], [-140, -200], [-150, -190]], BUSRED, 8);
-  p.poly([[-150, -102], [150, -102], [150, -114], [-150, -114]], CREAM, 0);
-  for (let i = 0; i < 5; i++) { p.poly([[-130 + i * 54, -180], [-86 + i * 54, -180], [-86 + i * 54, -128], [-130 + i * 54, -128]], GLASS, 5); p.poly([[-130 + i * 54, -88], [-86 + i * 54, -88], [-86 + i * 54, -40], [-130 + i * 54, -40]], GLASS, 5); }
-  for (const wx of [-90, 95]) { p.ell(wx, -8, 30, 30, "#2a2a30", 7); p.ell(wx, -8, 12, 12, "#c9ced6", 0); }
-  g.restore();
+/** speed streaks (600 x 200), ph shifts them */
+export const fxSpeed = (p: Pen, ph = 0) => {
+  for (let k = 0; k < 5; k++) { const o = ((ph * 600 + k * 137) % 200); p.line([[20 + o, 20 + 40 * k], [420 + o, 20 + 40 * k]], "rgba(255,255,255,0.75)", 7, false); }
 };
-
-// ---------------- small world fx ----------------
-/** the bell ringing: curved ring lines either side (400 x 300), ph animates them outward */
-export const fxRing = (p: Pen, ph: number) => {
-  for (let k = 0; k < 3; k++) {
-    const r = 40 + 40 * k + 30 * ph, a = 0.95 * (1 - (k + ph) / 3.2);
-    for (const s of [-1, 1]) p.arc(200, 150, r, r, s < 0 ? 140 : -40, s < 0 ? 220 : 40, 8, `rgba(255,243,176,${Math.max(0, a)})`);
+/** air piling up ahead of the nose (600 x 600): nested arcs bowing around a point at the right edge, squeezing in */
+export const fxAirPile = (p: Pen, ph: number, k: number) => {
+  for (let i = 0; i < 5; i++) {
+    const r = 50 + i * (62 - 26 * k) + 26 * ((ph + i * 0.2) % 1), a = 0.95 - i * 0.16;
+    p.arc(40, 300, r, r * 1.3, -62, 62, 13 - i * 1.5, `rgba(70,130,215,${Math.max(0.12, a)})`);
+  }
+  for (let i = 0; i < 4; i++) { const y = 150 + i * 100, o = 300 - ((ph * 300 + i * 90) % 300); p.line([[260 + o, y], [380 + o, y]], "rgba(70,130,215,0.6)", 7, false); }
+};
+/** heat shimmer: orange wavy lines rising (300 x 400), ph animates */
+export const fxHeat = (p: Pen, ph: number, k = 1) => {
+  for (let i = 0; i < 3; i++) {
+    const x0 = 70 + i * 80, pts: P2[] = [];
+    for (let s = 0; s <= 16; s++) { const y = 380 - s * 22 - ph * 40; pts.push([x0 + 18 * Math.sin(s * 0.9 + ph * TAU + i), y]); }
+    p.line(pts, `rgba(255,${150 + 30 * i},70,${0.75 * k})`, 9, false);
   }
 };
+/** a silver tray with two champagne flutes (400 x 300) */
+export const fxTray = (p: Pen) => {
+  for (const x of [140, 260]) {
+    p.poly([[x - 26, 40], [x + 26, 40], [x + 14, 150], [x - 14, 150]], "rgba(240,248,255,0.9)", 6);
+    p.poly([[x - 22, 70], [x + 22, 70], [x + 14, 145], [x - 14, 145]], "#f6d36a", 0);
+    for (let k = 0; k < 4; k++) p.ell(x - 8 + k * 6, 90 + k * 13, 3, 3, "#fff7d0", 0);
+    p.line([[x, 150], [x, 220]], INK, 6); p.ell(x, 225, 26, 7, "rgba(240,248,255,0.9)", 5);
+  }
+  p.ell(200, 240, 170, 34, "#d8dde4", 8); p.ell(200, 236, 150, 24, "#eef1f5", 0);
+};
+/** a paint roller on a handle (200 x 400), white roller dripping */
+export const fxRoller = (p: Pen) => {
+  p.poly([[30, 40], [170, 40], [170, 120], [30, 120]], "#f7f6f2", 7);
+  p.line([[100, 120], [100, 170], [130, 200], [130, 380]], INK, 9);
+  p.poly([[118, 260], [142, 260], [142, 380], [118, 380]], "#8a5a3a", 6);
+  p.ell(60, 140, 8, 14, "#f7f6f2", 4);
+};
+/** a light bulb popping in over a head (300 x 400) */
+export const fxBulb = (p: Pen, pop: number) => popIn(p, pop, 150, 220, () => {
+  for (let k = 0; k < 8; k++) { const a = (k * TAU) / 8 - Math.PI / 2; p.line([[150 + Math.cos(a) * 120, 160 + Math.sin(a) * 120], [150 + Math.cos(a) * 145, 160 + Math.sin(a) * 145]], YEL, 9); }
+  p.ell(150, 160, 85, 85, "#fff3b0", 9);
+  p.poly([[115, 235], [185, 235], [180, 300], [120, 300]], METAL, 7);
+  p.line([[125, 260], [175, 260]], INK, 5); p.line([[125, 280], [175, 280]], INK, 5);
+  p.line([[130, 170], [150, 130], [170, 170]], ORANGE, 6);
+});
+/** a thermometer (200 x 500), level 0..1 */
+export const fxThermo = (p: Pen, level: number) => {
+  p.poly([[70, 40], [130, 40], [130, 380], [70, 380]], "#ffffff", 7);
+  p.ell(100, 420, 55, 55, RED, 8);
+  const top = 380 - 320 * clamp01(level);
+  p.poly([[84, top], [116, top], [116, 400], [84, 400]], RED, 0);
+  for (let k = 0; k < 6; k++) p.line([[130, 80 + k * 55], [150, 80 + k * 55]], INK, 5);
+};
+/** sweat drop (200 x 200) */
+export const fxSweat = (p: Pen) => { p.poly([[100, 30], [130, 110], [100, 140], [70, 110]], "#bfe3f5", 6); };
 /** a "!" in a round bubble, popping in (400 x 400) */
 export const fxBang = (p: Pen, pop: number) => popIn(p, pop, 200, 200, () => {
   p.ell(200, 190, 150, 150, "#fff3b0", 10);
@@ -74,119 +131,126 @@ export const fxBang = (p: Pen, pop: number) => popIn(p, pop, 200, 200, () => {
   p.poly([[176, 90], [224, 90], [214, 225], [186, 225]], RED, 7);
   p.ell(200, 270, 24, 24, RED, 7);
 });
-/** sweat drop (200 x 200) */
-export const fxSweat = (p: Pen) => { p.poly([[100, 30], [130, 110], [100, 140], [70, 110]], "#bfe3f5", 6); };
-/** dizzy stars circling (400 x 200), ph 0..1 */
-export const fxStars = (p: Pen, ph: number) => {
-  for (let k = 0; k < 3; k++) { const a = ph * TAU + (k * TAU) / 3; sparkle(p, 200 + 140 * Math.cos(a), 100 + 50 * Math.sin(a), 30, "#ffd34a"); }
+/** tug lines either side of something stuck (400 x 200), ph shakes them */
+export const fxTug = (p: Pen, ph: number) => {
+  const o = 8 * Math.sin(ph * TAU);
+  for (const s of [-1, 1]) for (let k = 0; k < 3; k++) p.line([[200 + s * (70 + k * 35) + o, 60 + k * 30], [200 + s * (100 + k * 35) + o, 50 + k * 30]], "rgba(255,243,176,0.95)", 8, false);
 };
-/** a speed streak behind something fast (600 x 200) */
-export const fxSpeed = (p: Pen) => { for (let k = 0; k < 4; k++) p.line([[40 + 40 * (k % 2), 40 + 40 * k], [560, 40 + 40 * k]], "rgba(255,255,255,0.85)", 10); };
-/** a round gold medal on a red ribbon (300 x 400), popping in */
-export const fxMedal = (p: Pen, pop: number) => popIn(p, pop, 150, 260, () => {
-  p.poly([[90, 20], [140, 20], [170, 200], [120, 200]], RED, 7); p.poly([[210, 20], [160, 20], [130, 200], [180, 200]], BLUE, 7);
-  p.ell(150, 270, 100, 100, BRASS, 9); p.ell(150, 270, 66, 66, null, 5);
-  sparkle(p, 150, 270, 40, "#fff3b0"); sparkle(p, 250, 170, 22);
-});
-/** a thought bubble (500 x 420) popping in: "bridge" (the two towers with a red cross over them) or "sun" (a deck
- *  chair under a sun) */
-export const fxBubble = (p: Pen, pop: number, kind: string) => popIn(p, pop, 250, 380, () => {
-  p.ell(110, 380, 18, 16, "#ffffff", 6); p.ell(150, 340, 26, 22, "#ffffff", 6);
-  p.ell(260, 180, 220, 150, "#ffffff", 9);
-  if (kind === "bridge") {
-    for (const x of [175, 345]) { p.poly([[x - 32, 270], [x + 32, 270], [x + 32, 130], [x, 95], [x - 32, 130]], "#d8cfbc", 6); p.poly([[x - 12, 270], [x + 12, 270], [x + 12, 230], [x, 215], [x - 12, 230]], "#3a4458", 0); }
-    p.poly([[205, 140], [315, 140], [315, 152], [205, 152]], "#7f9fb8", 5);
-    p.poly([[205, 225], [262, 225], [262, 235], [205, 235]], "#7f9fb8", 5);
-    p.poly([[258, 225], [315, 196], [318, 206], [262, 236]], "#7f9fb8", 5);
-    p.line([[140, 90], [380, 280]], RED, 22); p.line([[380, 90], [140, 280]], RED, 22);
-  } else {
-    p.ell(360, 110, 40, 40, "#ffd34a", 7);
-    for (let k = 0; k < 8; k++) { const a = (k * TAU) / 8; p.line([[360 + Math.cos(a) * 52, 110 + Math.sin(a) * 52], [360 + Math.cos(a) * 68, 110 + Math.sin(a) * 68]], "#f2b630", 7); }
-    p.poly([[150, 260], [300, 260], [230, 150], [200, 150]], "#3f8ac8", 7);
-    p.line([[160, 280], [240, 150]], "#8a5a3a", 9); p.line([[290, 280], [210, 150]], "#8a5a3a", 9);
-  }
-});
 
 // ---------------- the explainer cards (900 x 1400) ----------------
-/** "if you're moving in a bus, you keep moving": a bus rolling right with speed lines, a passenger inside sliding
- *  forward when it stops, the arrow of motion. u: 0..1 */
-export const fxMoveCard = (p: Pen, u: number, t: number) => {
-  card(p, "#eef3f6");
-  p.poly([[60, 900], [840, 900], [840, 1340], [60, 1340]], "#9a9aa4", 0);
-  for (let x = ((t * 400) % 160) - 160; x < 900; x += 160) p.poly([[x, 1000], [x + 80, 1000], [x + 80, 1016], [x, 1016]], "#f4f1e6", 0);
-  const bx = 250 + 350 * clamp01(u);
-  for (let k = 0; k < 3; k++) p.line([[bx - 330 - 40 * k, 760 + 50 * k], [bx - 190, 760 + 50 * k]], "rgba(63,111,181,0.7)", 12);
-  busIcon(p, bx, 910, 1.15);
-  arrow(p, 160, 420, 740, 420, 50, BLUE, 7);
-  // the passenger inside the bus keeps going too: a little figure leaning forward with its own arrow
-  const px = bx + 20;
-  p.ell(px, 700, 22, 22, "#ffe2c2", 5);
-  arrow(p, px + 20, 640, px + 140, 640, 20, RED, 5);
-};
-/** "ride a bike off a kerb, you don't drop straight down": a kerb step, the rider leaving it, the real path curving
- *  forward and down, a crossed-out straight-down path. u: 0..1 the ride */
-export const fxKerbCard = (p: Pen, u: number, t: number) => {
-  card(p, "#eef3f6");
-  // pavement (high, left) and road (low)
-  p.poly([[60, 760], [380, 760], [380, 1340], [60, 1340]], "#c9c2b0", 8);
-  p.poly([[380, 1000], [840, 1000], [840, 1340], [380, 1340]], "#8a8a94", 8);
-  // the true path: forward and down (parabola from the kerb edge)
-  const path: P2[] = [];
-  for (let i = 0; i <= 24; i++) { const s = i / 24; path.push([380 + 360 * s, 700 + 240 * s * s]); }
-  dashes(p, path, 9, BLUE);
-  // the wrong path: straight down from the kerb, crossed out
-  dashes(p, [[390, 700], [390, 960]], 9, "#9aa0aa");
-  p.line([[340, 790], [440, 890]], RED, 16); p.line([[440, 790], [340, 890]], RED, 16);
-  // the rider: a bike (two wheels, a frame) and a body, moving along the path
-  const s = clamp01(u * 1.2), x = s < 0.3 ? 120 + (380 - 120) * (s / 0.3) : 380 + 360 * ((s - 0.3) / 0.7), y = s < 0.3 ? 700 : 700 + 240 * ((s - 0.3) / 0.7) ** 2;
-  const g = p.g; g.save(); g.translate(x, y); g.rotate(s < 0.3 ? 0 : 0.35 * ((s - 0.3) / 0.7));
-  for (const wx of [-55, 55]) { p.ell(wx, 30, 36, 36, null, 8); p.ell(wx, 30, 6, 6, INK, 0); }
-  p.line([[-55, 30], [0, -10], [55, 30], [-10, 30], [-55, 30]], GREEN, 9);
-  p.line([[0, -10], [-20, -90]], "#f08a2c", 26);
-  p.ell(-24, -130, 30, 30, "#ffe2c2", 6);
-  p.line([[-20, -80], [45, -30]], INK, 9);
+/** "the nose gets hotter than boiling water": a kettle boiling with its thermometer, the plane's nose with a taller
+ *  one that keeps rising past it. u: 0..1 */
+export const fxBoilCard = (p: Pen, u: number, t: number) => {
+  card(p, "#f6efe2");
+  // the kettle on a little stove (left), steam puffs
+  p.poly([[110, 1180], [400, 1180], [400, 1240], [110, 1240]], "#5a5f6a", 8);
+  p.ell(255, 1080, 120, 95, "#c9ced6", 9);
+  p.poly([[340, 1040], [450, 960], [460, 985], [370, 1075]], "#c9ced6", 8);
+  p.poly([[205, 970], [305, 970], [290, 995], [220, 995]], INK, 0);
+  for (let k = 0; k < 3; k++) { const ph = (t * 0.9 + k / 3) % 1; p.ell(470 + 30 * ph, 930 - 160 * ph, 28 + 40 * ph, 24 + 32 * ph, `rgba(255,255,255,${0.9 * (1 - ph)})`, 0); }
+  // the nose (right), glowing
+  const g = p.g; g.save(); g.translate(560, 1090); g.rotate(-0.2);
+  p.poly([[-40, -60], [180, -40], [300, 10], [180, 40], [-40, 60]], "#f7f6f2", 9);
+  p.poly([[160, -42], [180, -40], [300, 10], [180, 40], [160, 40]], `rgba(255,110,40,${0.5 + 0.4 * clamp01(u)})`, 0);
   g.restore();
-  void t;
+  // two thermometers: the kettle's stops, the nose's keeps going higher
+  const th = (x: number, lv: number, col: string) => {
+    p.poly([[x - 30, 200], [x + 30, 200], [x + 30, 760], [x - 30, 760]], "#ffffff", 8);
+    p.ell(x, 810, 60, 60, col, 9);
+    const top = 760 - 540 * lv; p.poly([[x - 16, top], [x + 16, top], [x + 16, 790], [x - 16, 790]], col, 0);
+  };
+  th(255, 0.55 * clamp01(u * 2), RED);
+  th(640, 0.55 * clamp01(u * 2) + 0.35 * clamp01(u * 2 - 0.9), "#ff6a28");
+  dashes(p, [[220, 760 - 540 * 0.55], [690, 760 - 540 * 0.55]], 7, "#9aa0aa");
+  if (u > 0.85) { arrow(p, 720, 560, 720, 300, 34, ORANGE, 6); sparkle(p, 760, 260, 36 + 5 * Math.sin(t * 8)); }
 };
-/** "you keep going forward while gravity pulls you down": a ball with a forward arrow and a down arrow, and the arc
- *  they make together, landing further along. u: 0..1 */
-export const fxArcCard = (p: Pen, u: number, t: number) => {
+/** "heat makes things stretch": a metal bar on two stands over little flames; it grows past its dashed outline. u: 0..1 */
+export const fxBarCard = (p: Pen, u: number, t: number) => {
   card(p, "#eef3f6");
-  const k = clamp01(u * 1.25), x0 = 140, y0 = 420;
-  // forward arrow, gravity arrow
-  arrow(p, x0, y0 - 140, x0 + 360, y0 - 140, 40, BLUE, 7);
-  arrow(p, 790, 300, 790, 600, 40, RED, 7);
-  // the arc traced so far
-  const pts: P2[] = [];
-  for (let i = 0; i <= 30 * k; i++) { const s = i / 30; pts.push([x0 + 600 * s, y0 + 700 * s * s]); }
-  if (pts.length > 1) p.line(pts, "#f2b630", 14);
-  const s = k, bx = x0 + 600 * s, by = y0 + 700 * s * s;
-  p.ell(bx, by, 46, 46, BUSRED, 8);
-  p.ell(bx - 14, by - 14, 12, 12, "rgba(255,255,255,0.7)", 0);
-  // the ground and the landing mark
-  p.poly([[60, 1180], [840, 1180], [840, 1340], [60, 1340]], "#a8bc84", 8);
-  if (k >= 0.99) { p.line([[690, 1150], [790, 1210]], RED, 12); p.line([[790, 1150], [690, 1210]], RED, 12); sparkle(p, 740, 1110, 40 + 6 * Math.sin(t * 8)); }
+  const grow = 70 * clamp01(u * 1.2), y = 620;
+  dashes(p, [[180, y - 40], [720, y - 40], [720, y + 40], [180, y + 40], [180, y - 40]], 6, "#9aa0aa");
+  p.poly([[180 - grow, y - 40], [720 + grow, y - 40], [720 + grow, y + 40], [180 - grow, y + 40]], METAL, 9);
+  p.poly([[180 - grow, y - 40], [720 + grow, y - 40], [720 + grow, y - 20], [180 - grow, y - 20]], "rgba(255,255,255,0.45)", 0);
+  if (u > 0.3) p.poly([[180 - grow, y - 40], [720 + grow, y - 40], [720 + grow, y + 40], [180 - grow, y + 40]], `rgba(255,120,50,${0.35 * clamp01(u * 1.5 - 0.3)})`, 0);
+  for (const x of [300, 600]) { p.poly([[x - 20, y + 40], [x + 20, y + 40], [x + 40, 1100], [x - 40, 1100]], "#6a707a", 7); }
+  for (const x of [330, 450, 570]) for (let k = 0; k < 2; k++) {
+    const f = 0.8 + 0.2 * Math.sin(t * 14 + x + k), hgt = (110 - 40 * k) * f;
+    p.poly([[x - 40 + 15 * k, 900], [x, 900 - hgt - 40], [x + 40 - 15 * k, 900]], k ? YEL : ORANGE, k ? 0 : 7);
+  }
+  p.poly([[260, 900], [640, 900], [640, 930], [260, 930]], "#5a5f6a", 7);
+  if (u > 0.5) { arrow(p, 200 - grow, 420, 60, 420, 40, RED, 6); arrow(p, 700 + grow, 420, 840, 420, 40, RED, 6); }
 };
-/** "the faster you go, the further you fly": two buses leave the same ledge over a gap, the slow one drops short into
- *  the gap, the fast one reaches the far side. u: 0..1 */
-export const fxFastCard = (p: Pen, u: number, t: number) => {
+/** "a jam jar lid that won't budge? Run it under hot water": the jar shaking with stuck lines, then a hot tap
+ *  pouring over the lid, steam rising. u: 0..1 */
+export const fxJarCard = (p: Pen, u: number, t: number) => {
+  card(p, "#f6efe2");
+  const shake = u < 0.45 ? 8 * Math.sin(t * 40) : 0;
+  const g = p.g; g.save(); g.translate(shake, 0);
+  // jar of red jam, the lid on top
+  p.poly([[290, 760], [610, 760], [640, 820], [640, 1230], [260, 1230], [260, 820]], "rgba(200,230,245,0.85)", 9);
+  p.poly([[280, 860], [620, 860], [620, 1210], [280, 1210]], "#c8263a", 0);
+  for (let k = 0; k < 6; k++) p.ell(330 + k * 50, 900 + (k % 3) * 80, 14, 10, "#e85060", 0);
+  p.poly([[300, 300 + 400], [600, 700], [600, 780], [300, 780]], METAL, 9);
+  for (let x = 320; x < 600; x += 28) p.line([[x, 712], [x, 768]], "#7f8894", 5);
+  g.restore();
+  if (u < 0.45) for (const s of [-1, 1]) for (let k = 0; k < 3; k++) p.line([[450 + s * (190 + k * 30), 700 + k * 30], [450 + s * (225 + k * 30), 690 + k * 30]], RED, 9);
+  // the hot tap
+  p.poly([[380, 100], [700, 100], [700, 170], [460, 170], [460, 260], [380, 260]], "#c9ced6", 9);
+  p.ell(700, 135, 26, 44, RED, 7);
+  if (u >= 0.5) {
+    const k = clamp01((u - 0.5) * 4);
+    const pts: P2[] = []; for (let s = 0; s <= 10; s++) pts.push([420 + 10 * Math.sin(s + t * 12), 260 + 44 * s * k]);
+    p.line(pts, "rgba(120,190,240,0.9)", 34);
+    if (k >= 1) for (let i = 0; i < 6; i++) { const a = (i / 6) * Math.PI; p.line([[420, 700], [420 + Math.cos(a) * 170, 700 - Math.sin(a) * 50 + 40]], "rgba(120,190,240,0.8)", 10); }
+    for (let i = 0; i < 3; i++) { const ph = (t * 0.8 + i / 3) % 1; p.ell(330 + i * 110, 640 - 220 * ph, 30 + 30 * ph, 26 + 24 * ph, `rgba(255,255,255,${0.9 * (1 - ph)})`, 0); }
+  }
+};
+/** "the metal lid grows a tiny bit more than the glass, and twists right off": the jar rim and lid from above; the
+ *  lid ring grows away from the glass, a gap shows, then it turns and lifts off. u: 0..1 */
+export const fxLidCard = (p: Pen, u: number, t: number) => {
   card(p, "#eef3f6");
-  // two ledges with water between them
-  p.poly([[60, 760], [330, 760], [330, 1340], [60, 1340]], "#9a9aa4", 8);
-  p.poly([[600, 900], [840, 900], [840, 1340], [600, 1340]], "#9a9aa4", 8);
-  p.poly([[330, 1180], [600, 1180], [600, 1340], [330, 1340]], "#5f9fc8", 0);
-  for (let i = 0; i < 4; i++) p.arc(380 + 60 * i, 1210, 22, 10, 200, 340, 5, "#e8f4fa");
-  const k = clamp01(u * 1.2);
-  // slow: short arc into the water
-  const slow: P2[] = [], fast: P2[] = [];
-  for (let i = 0; i <= 20; i++) { const s = i / 20; slow.push([330 + 120 * s, 740 + 420 * s * s]); fast.push([330 + 330 * s, 740 + 150 * s * s]); }
-  dashes(p, slow, 8, "#9aa0aa"); dashes(p, fast, 10, "#f2b630");
-  const ss = Math.min(1, k * 1.1), fs = k;
-  busIcon(p, 330 + 120 * ss, 740 + 420 * ss * ss, 0.45, 0.6 * ss);
-  if (ss >= 1) { p.ell(450, 1180, 60 + 10 * Math.sin(t * 6), 24, "rgba(255,255,255,0.85)", 0); }
-  busIcon(p, 330 + 330 * fs, 740 + 150 * fs * fs, 0.55, 0.15 * fs);
-  arrow(p, 130, 520, 330, 520, 24, "#9aa0aa", 5);
-  arrow(p, 130, 400, 560, 400, 40, BLUE, 7);
-  if (fs >= 1) sparkle(p, 700, 820, 44);
+  const cx = 450, cy = 760, grow = 40 * clamp01(u * 2.2), turn = clamp01((u - 0.55) * 3), lift = clamp01((u - 0.78) * 5);
+  // the glass rim (barely grows)
+  p.ell(cx, cy, 250 + grow * 0.15, 250 + grow * 0.15, "rgba(188,214,228,0.9)", 9);
+  p.ell(cx, cy, 225, 225, "#c8263a", 0);
+  // the lid: grows, a gap ring appears, then it rotates and rises
+  const g = p.g; g.save(); g.translate(cx, cy - 260 * lift); g.rotate(turn * 1.4); const s = 1 - 0.15 * lift; g.scale(s, s);
+  const R = 258 + grow;
+  if (grow > 4 && lift < 0.2) p.ell(0, 0, R + 4, R + 4, "rgba(255,243,176,0.0)", 0);
+  p.ell(0, 0, R, R, METAL, 10);
+  for (let k = 0; k < 24; k++) { const a = (k / 24) * TAU; p.line([[Math.cos(a) * (R - 6), Math.sin(a) * (R - 6)], [Math.cos(a) * (R - 30), Math.sin(a) * (R - 30)]], "#7f8894", 6); }
+  p.ell(0, 0, R - 60, R - 60, "#c3cad4", 5);
+  p.ell(-60, -60, 40, 22, "rgba(255,255,255,0.6)", 0);
+  g.restore();
+  if (grow > 6 && lift < 0.3) { // the gap: a yellow ring between glass and lid with little arrows outward
+    p.ell(cx, cy, 252 + grow * 0.6, 252 + grow * 0.6, null, 6);
+    for (let k = 0; k < 4; k++) { const a = (k / 4) * TAU + 0.4; arrow(p, cx + Math.cos(a) * 300, cy + Math.sin(a) * 300, cx + Math.cos(a) * (360 + grow), cy + Math.sin(a) * (360 + grow), 26, YEL, 5); }
+  }
+  if (turn > 0.05) p.arc(cx, cy - 260 * lift, 340, 340, 200, 300, 14, BLUE);
+  if (lift > 0.6) sparkle(p, 700, 300, 46 + 6 * Math.sin(t * 8));
 };
-void RED; void BRASS; void INK;
+/** "a plane sixty metres long: a tiny stretch in every metre adds up to a gap you can see": the plane over a ruler of
+ *  60 ticks; each tick gains a tiny red sliver in turn, and they slide together into one big red gap with an eye. */
+export const fxRulerCard = (p: Pen, u: number, t: number) => {
+  card(p, "#eef3f6");
+  planeIcon(p, 450, 380, 1.12, "#f7f6f2", 0.6);
+  const x0 = 110, x1 = 790, n = 60, y = 640, k = clamp01(u * 1.6), sum = clamp01((u - 0.62) * 3.2);
+  p.poly([[x0 - 10, y - 30], [x1 + 10, y - 30], [x1 + 10, y + 30], [x0 - 10, y + 30]], "#f4e3a8", 7);
+  for (let i = 0; i <= n; i++) { const x = x0 + ((x1 - x0) * i) / n; p.line([[x, y - 30], [x, y - (i % 10 ? 8 : 0)]], INK, i % 10 ? 3 : 5); }
+  // the slivers: one per metre, lit in turn
+  const lit = Math.floor(k * n);
+  for (let i = 0; i < n; i++) {
+    if (i >= lit) break;
+    const x = x0 + ((x1 - x0) * (i + 0.5)) / n;
+    const tx = x1 + 14 + (i % 12) * 2.6, xx = x + (tx - x) * sum, yy = y + 52 + (i / n) * 0 - 10 * sum;
+    p.poly([[xx - 2, yy], [xx + 2, yy], [xx + 2, yy + 24], [xx - 2, yy + 24]], RED, 0);
+  }
+  if (sum > 0.95) {
+    // the slivers stacked: one big red gap at the end, and an eye looking at it
+    p.poly([[x1 + 14, 700], [x1 + 46, 700], [x1 + 46, 760], [x1 + 14, 760]], RED, 6);
+    arrow(p, 660, 960, x1 + 26, 790, 30, BLUE, 6);
+    p.ell(560, 1020, 110, 66, "#ffffff", 9); p.ell(580, 1020, 42, 42, "#3a6ab0", 0); p.ell(590, 1020, 20, 20, INK, 0); p.ell(570, 1006, 10, 10, "#ffffff", 0);
+    sparkle(p, x1 + 30, 660, 34 + 5 * Math.sin(t * 8));
+  }
+};
+void GLASS;

@@ -4,8 +4,8 @@
 // blob. Effects are unlit cards. Cards, effects and blobs live on the NOINK layer so the world ink pass never outlines them.
 import * as THREE from "three";
 import { Pen, bodyFront, bodySide, fxShadow, fxContact, fxBurst, SKINS, Outfit, Expr, FrontOpts, SideOpts } from "../../engine/toon";
-import { sparkle, fxPuff, fxRing, fxBang, fxSweat, fxStars, fxSpeed, fxMedal, fxBubble, fxMoveCard, fxKerbCard, fxArcCard, fxFastCard } from "./fx";
-import { FPS, D0, SHOTS, V3, clamp01, W, CARD_AT, ROOM, ROOM2, BR, DECK, HUT, LANE, BUS_HALF, busAt } from "./story";
+import { sparkle, fxPuff, fxBang, fxSweat, fxSpeed, fxStretch, fxShrink, fxAirPile, fxHeat, fxTray, fxRoller, fxBulb, fxThermo, fxTug, fxBoilCard, fxBarCard, fxJarCard, fxLidCard, fxRulerCard } from "./fx";
+import { FPS, D0, SHOTS, V3, clamp01, W, CARD_AT, CAB, CK, AP, CK_X, CON_Z1, PARK_Y, FR, LEN, planeAt } from "./story";
 import { NOINK } from "../../engine/ink";
 import type { LightName } from "../../engine/lights";
 import { cardShade, blobMaterial, CARD_K } from "../../engine/cardshade";
@@ -245,7 +245,7 @@ const smooth01 = (x: number) => { const u = clamp01(x); return u * u * (3 - 2 * 
 
 // ---------------- places ----------------
 const R_ = (o: V3) => (d: V3): V3 => [o[0] + d[0], D0 + d[1], o[2] + d[2]];
-const OF_ = R_(ROOM), HM_ = R_(ROOM2), BR_ = R_(BR);
+const C_ = R_(CAB), K_ = R_(CK), A_ = R_(AP);
 /** a point offset from `at`: `r` metres toward screen right, `up` metres up, `fwd` metres toward the lens */
 const off = (cam: CamInfo, at: V3, r: number, up: number, fwd = 0.12): V3 => toCam(cam, [at[0] + cam.right.x * r, at[1] + up, at[2] + cam.right.z * r], fwd);
 /** a point in front of the lens: d metres ahead, r to the right, u up (screen space) */
@@ -261,41 +261,39 @@ const card = (out: Stage, key: string, draw: (p: Pen) => void, f: number, f0: nu
 /** someone standing (front view), with blinks across expression swaps */
 const man = (out: Stage, cam: CamInfo, w: Who, at: V3, t: number, expr: Expr, more: Partial<FrontOpts> = {}, swaps: number[] = [], near = 2.2) =>
   add(out, cam, w, at, { mode: "stand", expr, blink: lidAt(t, w.i, swaps.map((s) => s / FPS)), look: 0, ...more }, { near });
+/** someone sitting (front view) */
+const sitter = (out: Stage, cam: CamInfo, w: Who, at: V3, t: number, expr: Expr, more: Partial<FrontOpts> = {}, swaps: number[] = [], near = 1.4) =>
+  add(out, cam, w, at, { mode: "sit", expr, blink: lidAt(t, w.i, swaps.map((s) => s / FPS)), look: 0, ...more }, { near, noBlob: true });
 /** someone walking along (dx, dz) at `speed` m/s: side view across the lens, front view toward it */
 const walker = (out: Stage, cam: CamInfo, w: Who, at: V3, dx: number, dz: number, speed: number, t: number, expr: Expr = "neutral") => {
   const stride = 0.75, phase = q((((speed * t) / (1.6 * stride) + hh(w.i, 3)) % 1 + 1) % 1, 24), blink = lidAt(t, w.i);
   add(out, cam, w, at, { mode: "stroll", phase, expr, blink, look: dx * cam.right.x + dz * cam.right.z > 0 ? 1 : -1 },
-    { side: { dx, dz, so: { mode: "march", phase, stride, expr, blink } } });
+    { side: { dx, dz, so: { mode: "march", phase, stride, expr, blink } }, near: 3 });
 };
-/** a figure in side view facing along (dx, dz) whatever the angle (to someone, a bar, a shovel) */
-const profile = (out: Stage, cam: CamInfo, w: Who, at: V3, dx: number, dz: number, so: SideOpts, tool?: (p: Pen) => void) => {
-  if (cam.pos.distanceTo(tmp.set(at[0], at[1] + 1.1, at[2])) < 1.8) return null;
-  const pl = person(cam, w, at[0], at[1], at[2], { side: true, mirror: dx * cam.right.x + dz * cam.right.z < 0 }, {}, so);
-  if (tool) { const d0 = pl.draw; pl.key += "|tool"; pl.draw = (p) => { d0(p); tool(p); }; }
-  out.places.push(pl);
-  blob(out, at[0], at[1], at[2]);
-  return pl;
+/** a point on the plane in its own frame (x along the body, stretched like the body) */
+const onPlane = (id: number, f: number, v: V3): V3 => {
+  const p = planeAt(id, f), sx = 1 + 0.05 * p.stretch;
+  return [p.pos[0] + v[0] * sx, p.pos[1] + v[1], p.pos[2] + v[2]];
 };
 
 // ---------------- the cast (our own caricatures, not likenesses) ----------------
 const who = (i: number, o: Outfit, okey: string): Who => ({ i, o, okey });
-/** Albert, the driver: a navy London Transport jacket and cap, a brown moustache */
-const ALB = who(900, { jacket: "#2f3a5a", pants: "#2b2f3a", boots: "#1d1b22", hat: "cap", cap: "#2b2f3a", hair: "#5a3b2a", moustache: "#5a3b2a", buttons: "#d9c39a", skin: SKINS[1] } as Outfit, "alb");
-/** Albert at home: a cardigan, no cap */
-const ALBH = who(900, { jacket: "#8a5a3a", pants: "#4a4a52", boots: "#5a3b2a", hat: "hair", hair: "#5a3b2a", moustache: "#5a3b2a", buttons: "#d9c39a", skin: SKINS[1] } as Outfit, "albh");
-/** the conductor: the same uniform, a ticket rack on a strap (buttons), younger, fair hair */
-const COND = who(901, { jacket: "#2f3a5a", pants: "#2b2f3a", boots: "#1d1b22", hat: "cap", cap: "#2b2f3a", hair: "#c9a46a", belt: "#6a4a34", buttons: "#d9c39a", skin: SKINS[0] } as Outfit, "cond");
-/** the watchman: a dark green bridge uniform, a peaked cap, a grey moustache */
-const WATCH = who(902, { jacket: "#2f4a3a", pants: "#2b2f3a", boots: "#1d1b22", hat: "cap", cap: "#24342a", hair: "#8a8a8a", buttons: "#e8c45a", skin: SKINS[2], build: "stout" } as Outfit, "watch");
-/** the bosses: dark suits, one bald with spectacles, one grey with a moustache */
-const BOSS: Who[] = [
-  who(903, { jacket: "#2b2730", pants: "#2b2730", boots: "#1d1b22", hat: "franklin", hair: "#c8c4bc", specs: true, buttons: "#c9ced6", skin: SKINS[1], build: "stout" } as Outfit, "boss0"),
-  who(904, { jacket: "#3a3e4a", pants: "#3a3e4a", boots: "#1d1b22", hat: "hair", hair: "#9a9a9a", moustache: "#9a9a9a", buttons: "#c9ced6", skin: SKINS[0] } as Outfit, "boss1"),
-];
-/** the passengers of December 1952: overcoats, hats, headscarves */
-const PAX: Who[] = Array.from({ length: 6 }, (_, v) => who(1000 + v, { jacket: ["#6a4a3a", "#3a4a6a", "#7a3a4a", "#4a5a4a", "#8a7a5a", "#5a4a6a"][v], pants: ["#3b3f52", "#5a5a62", "#4a4038"][v % 3], boots: "#2b2730",
-  hat: ["brim", "hair", "cap", "brim", "hair", "hair"][v], hatCol: ["#4a4038", "", "", "#2b2730", "", ""][v], cap: "#5a4a3a", hair: ["#5a3b2a", "#c9a46a", "#2b2730", "#8a8a8a", "#8a4a2a", "#e8e4dc"][v],
-  dress: v === 1 || v === 4 ? ["", "#3a4a6a", "", "", "#8a7a5a"][v] : undefined, specs: v === 3, skin: SKINS[v % 4] } as Outfit, `pax${v}`));
+/** the flight engineer: navy uniform, a peaked cap with a gold band, a brown moustache */
+const ENGO = { jacket: "#26314f", pants: "#26314f", boots: "#1d1b22", hat: "cap", cap: "#26314f", hair: "#7a5a3a", moustache: "#7a5a3a", buttons: "#e0b24a", skin: SKINS[1], build: "stout" } as Outfit;
+const ENG = who(900, ENGO, "eng");
+/** the engineer after the cap has gone into the wall */
+const ENGB = who(900, { ...ENGO, hat: "hair" } as Outfit, "engb");
+/** the cabin crew member: navy dress, fair hair */
+const STEW = who(901, { jacket: "#2b3a6a", pants: "#2b3a6a", boots: "#1d1b22", dress: "#2b3a6a", hat: "hair", hair: "#c9a46a", buttons: "#e0b24a", skin: SKINS[2] } as Outfit, "stew");
+/** two painters in white overalls and blue caps */
+const PAINT: Who[] = [0, 1].map((v) => who(910 + v, { jacket: "#f1efe6", pants: "#f1efe6", boots: "#5a5a62", hat: "cap", cap: v ? "#3f6fb5" : "#c8323a", hair: v ? "#2b2730" : "#c9a46a", skin: SKINS[v ? 3 : 0], buttons: "#c9ced6" } as Outfit, `paint${v}`));
+/** the passengers: suits, a dress, spectacles, smart hats */
+const PAX: Who[] = Array.from({ length: 8 }, (_, v) => who(1000 + v, {
+  jacket: ["#2b2f3a", "#6a3a4a", "#3a4a6a", "#8a7a5a", "#4a5a4a", "#2b2730", "#7a5a8a", "#5a4a3a"][v], pants: ["#2b2f3a", "#5a5a62", "#3b3f52", "#4a4038"][v % 4], boots: "#2b2730",
+  hat: ["hair", "hair", "brim", "hair", "hair", "tophat", "hair", "hair"][v], hatCol: v === 2 ? "#4a4038" : v === 5 ? "#1d1b22" : undefined,
+  hair: ["#5a3b2a", "#c9a46a", "#2b2730", "#8a8a8a", "#8a4a2a", "#e8e4dc", "#2b2730", "#c9a46a"][v],
+  dress: v === 1 || v === 6 ? ["", "#6a3a4a", "", "", "", "", "#7a5a8a"][v] : undefined, specs: v === 3 || v === 7, moustache: v === 0 || v === 5 ? "#5a3b2a" : undefined, skin: SKINS[v % 4],
+} as Outfit, `pax${v}`));
 
 // ---------------- moments ----------------
 const sparkAt = (out: Stage, f: number, f0: number, at: V3, size = 0.35) => {
@@ -304,30 +302,21 @@ const sparkAt = (out: Stage, f: number, f0: number, at: V3, size = 0.35) => {
   const pop = q(Math.sin(Math.PI * u), 12);
   fxAt(out, `spk${pop}`, 200, 200, (p) => sparkle(p, 100, 100, 70 * pop + 2, "#fff3b0"), at, size);
 };
-/** a thought bubble over someone's head, popping in at f0 */
-const bubble = (out: Stage, cam: CamInfo, at: V3, f: number, f0: number, kind: string, size = 0.9, f1 = 1e9) => {
-  if (f < f0 - 1 || f > f1) return;
-  const pop = q(easeO((f - f0) / 8), 16);
-  fxAt(out, `bub${kind}|${pop}`, 500, 420, (p) => fxBubble(p, pop, kind), off(cam, at, 0.55 * size, 2.0 + 0.35 * size, 0.2), size, size * 0.84);
+const popAt = (f: number, f0: number, n = 8) => q(easeO((f - f0) / n), 16);
+/** the seated passengers of the cabin: [seat x, row z, who, expression] */
+const CABIN_SEATS: [number, number, number][] = [[-0.95, -2.1, 0], [0.47, -2.1, 1], [0.95, -1.15, 2], [-0.47, -1.15, 3], [-0.95, -0.2, 4], [0.95, 0.75, 5], [-0.47, 0.75, 6], [0.47, 1.7, 7], [-0.95, 1.7, 0], [0.95, 2.65, 3]];
+const cabinPax = (out: Stage, cam: CamInfo, t: number, f: number, mood: (k: number) => Expr, near = 1.4) => {
+  CABIN_SEATS.forEach(([x, z, k], i) => sitter(out, cam, PAX[k], C_([x, 0.5, z - 0.02]), t, mood(i), { look: x < 0 ? -1 : 1, headTilt: i % 3 ? 0 : 0.05 }, [], near));
+  void f;
 };
-/** a point on the bus (its own frame: x right of the road centre line toward -x = the off side, y up from the road,
- *  z forward), following its pitch and the sag of the body */
-const onBus = (id: number, f: number, v: V3): V3 => {
-  const b = busAt(id, f), c = Math.cos(b.pitch), s = Math.sin(b.pitch), y = v[1] - b.sag;
-  return [LANE + v[0], D0 + b.y + y * c + v[2] * s, b.z - y * s + v[2] * c];
-};
-/** Albert in his cab, seated at the wheel */
-const driver = (out: Stage, cam: CamInfo, id: number, t: number, f: number, expr: Expr, swaps: number[] = [], more: Partial<FrontOpts> = {}) => {
-  const at = onBus(id, f, [-0.66, 0.72, BUS_HALF - 0.85]);
-  add(out, cam, ALB, at, { mode: "sit", expr, blink: lidAt(t, ALB.i, swaps.map((s) => s / FPS)), look: 1, ...more }, { noBlob: true, near: 1.2, scale: 0.92 });
+/** the cockpit: the engineer on his swivel seat, turned toward the room */
+const ENG_AT: V3 = [0.6, 0.54, 0.38];
+const engineer = (out: Stage, cam: CamInfo, t: number, w: Who, expr: Expr, swaps: number[] = [], more: Partial<FrontOpts> = {}) => {
+  const at = K_(ENG_AT);
+  sitter(out, cam, w, at, t, expr, { look: 1, ...more }, swaps, 0.9);
   return at;
 };
-/** the bell: ring lines while it swings */
-const ringing = (out: Stage, f: number, f0: number, f1: number) => {
-  if (f < f0 || f >= f1) return;
-  const ph = q(((f - f0) / 12) % 1, 12);
-  fxAt(out, `ring${ph}`, 400, 300, (p) => fxRing(p, ph), [HUT[0] + 0.9, HUT[1] + 2.55, HUT[2] + 1.05], 0.9, 0.68);
-};
+const GAP_AT = (): V3 => K_([CK_X - 0.05, 1.02, CON_Z1 + 0.1]);
 
 // ---------------- crowd by shot ----------------
 export const stage = (id: number, t: number, cam: CamInfo): Stage => {
@@ -335,115 +324,134 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
   const s = SHOTS[id - 1], f = F_(t);
   LNAME = s.light;
   findSun(cam, SUN);
-  const hut = (d: V3): V3 => [HUT[0] + d[0], HUT[1] + d[1], HUT[2] + d[2]];
+  const ph = q((t * 1.6) % 1, 16);
   switch (s.crowd) {
-    case "hook": case "splits": {
-      // a few people on the footways, watching the leaves
-      for (let k = 0; k < 4; k++) man(out, cam, PAX[k], BR_([-4.4 + 0.8 * (k % 2), DECK, -31 - 2.2 * k]), t, "neutral", { look: 1 }, [], 3);
+    case "hook": {
+      if (f >= W.grow - 2) fxAt(out, `stretch${popAt(f, W.grow - 2)}`, 600, 200, (p) => fxStretch(p, popAt(f, W.grow - 2)), onPlane(id, f, [0, 6.5, 0]), 52, 17);
+      fxAt(out, `speed${ph}`, 600, 200, (p) => fxSpeed(p, ph), onPlane(id, f, [-40, 0.5, 4]), 22, 7, { soft: true });
       break;
     }
-    case "bell": {
-      const ring = f >= W.rings - 3 && f < W.stops + 10;
-      man(out, cam, WATCH, hut([1.35, 0, 0.55]), t, ring ? "grin" : "smile", { look: 1, wave: ring ? q(0.5 + 0.45 * Math.sin(t * 14), 20) : undefined }, [W.rings], 1.4);
-      ringing(out, f, W.rings - 3, W.stops + 10);
-      break;
-    }
-    case "plan": man(out, cam, WATCH, hut([1.35, 0, 0.55]), t, "laugh", { look: 1, wave: 0.8 }, [], 1.4); break;
-    case "approach": break;
-    case "driver": {
-      if (f < W.twenty - 6) driver(out, cam, id, t, f, f >= W.driving - 2 ? "whistle" : "smile", [W.driving]);
-      else {
-        driver(out, cam, id, t, f, "smile");
-        man(out, cam, COND, onBus(id, f, [0.85, 0.42, -BUS_HALF + 0.45]), t, "grin", { look: -1 }, [], 1.6);
-      }
-      break;
-    }
-    case "rolls": break;
-    case "nobell": {
-      // the hut with nobody at the window and the bell hanging still: a little puff of steam from a forgotten cup
-      const ph = q((t * 0.8) % 1, 10);
-      fxAt(out, `steam${ph}`, 300, 300, (p) => fxPuff(p, ph, "255,255,255"), hut([0.85, 1.55, 0.0]), 0.35);
-      break;
-    }
-    case "tilt": case "opening": case "gap": case "luckily": case "unluckily": break;
-    case "decides": {
-      const ex: Expr = f >= W.option - 2 ? "stern" : f >= W.braking - 2 ? "nervous" : f >= W.decides - 2 ? "stern" : "shock";
-      const at = driver(out, cam, id, t, f, ex, [W.decides, W.braking, W.option], { headTilt: f >= W.braking - 2 && f < W.option - 2 ? q(0.08 * Math.sin(t * 12), 20) : undefined });
-      if (f < W.decides) fxAt(out, "sweat", 200, 200, (p) => fxSweat(p), off(cam, at, 0.22, 1.45, 0.25), 0.1);
-      break;
-    }
-    case "foot": {
-      const u = q((f - W.foot) / 12, 12);
-      if (u >= 0 && u < 1) fxAt(out, `puff${u}`, 300, 300, (p) => fxPuff(p, u, "120,120,130"), onBus(id, f, [0.9, 0.4, -BUS_HALF - 0.5]), 1.4);
-      break;
-    }
-    case "momentum": { const u = q(clamp01((f - 1124) / 50), 40), ph = q(t % 20, 30); card(out, `move${u}|${ph}`, (p) => fxMoveCard(p, u, ph), f, 1120); break; }
-    case "kerb": { const u = q(clamp01((f - W.bike) / 70), 50); card(out, `kerb${u}`, (p) => fxKerbCard(p, u, 0), f, 1182); break; }
-    case "arc": { const u = q(clamp01((f - W.keep2 - 4) / 80), 50), ph = q(t % 20, 30); card(out, `arc${u}|${ph}`, (p) => fxArcCard(p, u, ph), f, 1264); break; }
-    case "faster": { const u = q(clamp01((f - W.faster) / 70), 50), ph = q(t % 20, 30); card(out, `fast${u}|${ph}`, (p) => fxFastCard(p, u, ph), f, 1373); break; }
-    case "jump": {
-      if (f < W.slams - 2) {
-        if (f >= W.leaps - 4) fxAt(out, "speed", 600, 200, (p) => fxSpeed(p), onBus(id, f, [0, 2.2, -BUS_HALF - 2.6]), 4.5, 1.5);
-        driver(out, cam, id, t, f, "shock");
-      } else {
-        const k = f - W.slams;
-        if (k >= 0 && k < 16) { const b = q(k / 16, 16); fxAt(out, `burst${b}`, 500, 500, (p) => fxBurst(p, b, "#fff3b0"), onBus(id, f, [0, 0.6, 0]), 6); }
-        for (const [dz, sx] of [[-3.2, 1], [3.0, -1]] as const) {
-          const u = q(clamp01(k / 24), 12);
-          if (k >= 0 && u < 1) fxAt(out, `dust${u}|${sx}`, 300, 300, (p) => fxPuff(p, u, "220,210,190"), onBus(id, f, [sx * 1.6, 0.4, dz]), 2.2);
-        }
-        driver(out, cam, id, t, f, k < 20 ? "dazed" : "relief_open");
-      }
-      break;
-    }
-    case "after": {
-      const ph = q((t * 0.7) % 1, 16);
-      if (f < W.suspension - 4) {
-        // the conductor sitting on the road holding his leg; passengers out on the road, dazed, rubbing their heads
-        const ca = BR_([LANE + 0.6, DECK, 3.9]);
-        add(out, cam, COND, ca, { mode: "sit", expr: "pained", blink: lidAt(t, COND.i), look: 1 }, { near: 1.4 });
-        if (f >= W.leg - 4) fxAt(out, `stars${ph}`, 400, 200, (p) => fxStars(p, ph), off(cam, ca, 0, 1.55), 0.55, 0.28);
-        const spots: V3[] = [[-1.4, DECK, 6.0], [-2.3, DECK, 8.6], [-1.2, DECK, 11.0], [-3.0, DECK, 5.0], [-2.6, DECK, 12.6]];
-        spots.forEach((sp, k) => {
-          const at = BR_(sp), ex: Expr = f >= W.bumps - 2 ? (k % 2 ? "dazed" : "pained") : "shock";
-          if (f >= W.dozen - 4) man(out, cam, PAX[k], at, t, ex, { look: 1, headTilt: k % 2 ? 0.06 : -0.05 }, [W.bumps], 1.6);
-          if (f >= W.bumps - 2 && k % 2 === 0) fxAt(out, `stars${ph}|${k}`, 400, 200, (p) => fxStars(p, (ph + k * 0.3) % 1), off(cam, at, 0, 2.15), 0.5, 0.25);
-        });
-      } else {
-        // the bus sagging on its broken springs: a last puff from the wheel arch
-        const u = q(clamp01((f - W.suspension + 4) / 20), 12);
-        if (u < 1) fxAt(out, `puffw${u}`, 300, 300, (p) => fxPuff(p, u, "200,200,205"), onBus(id, f, [-1.3, 0.6, BUS_HALF - 1.1]), 1.3);
-      }
-      break;
-    }
-    case "across": {
-      // everyone walking off the bridge through the south arch, toward the lens, waving; Albert at the cab door
+    case "board": {
+      // passengers walk from the terminal to the steps; one already climbing; the crew member waits at the door
+      const sill = PARK_Y - 0.75, z0 = FR + 0.3, L = 5.6;
       for (let k = 0; k < 5; k++) {
-        const z = 15 + 2.6 * k + 1.2 * (t - 1684 / FPS) * (k % 2 ? 1 : 0.8);
-        man(out, cam, PAX[k], BR_([-2.4 + 1.2 * (k % 4), DECK, z]), t, k % 2 ? "laugh" : "grin", { look: k % 2 ? 1 : -1, wave: f >= W.across - 4 && k % 2 === 0 ? q(0.5 + 0.4 * Math.sin(t * 9 + k), 20) : undefined }, [], 3);
+        const z = 40 - 2.2 * (t - 109 / FPS) * 1.0 - 3.4 * k;
+        if (z > z0 + L + 0.8) walker(out, cam, PAX[k], A_([17.2 + (k % 2 ? 0.7 : -0.5), 0, z]), 0, -1, 1.2, t, k % 2 ? "smile" : "grin");
       }
-      man(out, cam, ALB, BR_([LANE - 2.0, DECK, 12.3]), t, "relief_open", { look: 1 }, [], 3);
-      add(out, cam, COND, BR_([LANE + 0.6, DECK, 3.9]), { mode: "sit", expr: "smile_closed", blink: lidAt(t, COND.i), look: 1 }, { near: 3 });
+      for (const [i, k] of [[0.35, 5], [0.7, 6]] as const) man(out, cam, PAX[k], A_([17.2, sill * (1 - i), z0 + L * i]), t, "smile", { look: -1 }, [], 3);
+      man(out, cam, STEW, A_([17.2, sill, z0 - 0.05]), t, "smile", { look: 1, wave: f >= W.passengers - 4 ? q(0.5 + 0.4 * Math.sin(t * 9), 20) : undefined }, [], 3);
       break;
     }
-    case "hero": {
-      const ex: Expr = f >= W.reward - 2 ? "grin" : "smile";
-      man(out, cam, ALB, OF_([0.7, 0, 0.7]), t, f >= W.hero - 2 ? "laugh" : "smile", { look: -1 }, [W.hero], 1.4);
-      man(out, cam, BOSS[0], OF_([-1.0, 0, -1.9]), t, ex, { look: 1, wave: f >= W.hero - 2 && f < W.reward - 4 ? q(0.5 + 0.4 * Math.sin(t * 10), 20) : undefined }, [W.reward], 1.4);
-      man(out, cam, BOSS[1], OF_([0.15, 0, -2.1]), t, f >= W.bosses - 2 ? "smile_closed" : "smile", { look: 1 }, [W.bosses], 1.4);
-      if (f >= W.reward - 2) { const pop = q(easeO((f - W.reward + 2) / 8), 16); fxAt(out, `medal${pop}`, 300, 400, (p) => fxMedal(p, pop), off(cam, OF_([0.7, 0, 0.7]), 0.0, 0.95, 0.3), 0.22, 0.29); }
-      sparkAt(out, f, W.hero - 2, off(cam, OF_([0.7, 0, 0.7]), 0.35, 2.1, 0.3), 0.3);
+    case "streak": {
+      for (const [dz, dy] of [[5, -0.5], [-5, -0.5], [0, 4]] as const) fxAt(out, `speed${ph}|${dz}`, 600, 200, (p) => fxSpeed(p, (ph + dz * 0.1 + 1) % 1), onPlane(id, f, [-36, dy, dz]), 20, 6.5, { soft: true });
       break;
     }
-    case "dayoff": {
-      const at = HM_([-0.35, 0.5, 0.05]);
-      add(out, cam, ALBH, at, { mode: "sit", expr: f >= W.stay - 2 ? "smile_closed" : "smile", blink: lidAt(t, ALBH.i, [W.stay / FPS]), look: 1 }, { near: 1.4 });
-      bubble(out, cam, at, f, W.day - 2, "sun", 0.8, W.stay - 4);
-      bubble(out, cam, at, f, W.stay - 2, "bridge", 0.8);
+    case "cabin": {
+      if (f < W.tiny - 4) {
+        cabinPax(out, cam, t, f, (k) => (k % 3 === 0 ? "grin" : k % 3 === 1 ? "smile" : "smile_closed"));
+        const sa = C_([0.05, 0, -1.7]);
+        man(out, cam, STEW, sa, t, f >= W.champagne - 2 ? "grin" : "smile", { look: -1 }, [W.champagne], 1.4);
+        fxAt(out, "tray", 400, 300, (p) => fxTray(p), off(cam, sa, 0.32, 1.05, 0.2), 0.42, 0.32);
+        sparkAt(out, f, W.champagne - 2, off(cam, sa, 0.42, 1.3, 0.25), 0.2);
+      } else {
+        // the tiny window: a passenger leans to it, delighted
+        sitter(out, cam, PAX[4], C_([-0.95, 0.5, -1.17]), t, f >= W.windows - 2 ? "laugh" : "grin", { look: -1 }, [W.windows], 0.8);
+        sparkAt(out, f, W.windows - 2, C_([-1.3, 1.3, -1.05]), 0.12);
+      }
+      break;
+    }
+    case "fast": {
+      if (f < W.but - 4) fxAt(out, `speed${ph}`, 600, 200, (p) => fxSpeed(p, ph), onPlane(id, f, [-38, 0, 2]), 26, 8.5, { soft: true });
+      else if (f >= W.effect - 2) fxAt(out, `heat${ph}|s`, 300, 400, (p) => fxHeat(p, ph, 0.6), onPlane(id, f, [27, 2.6, 0]), 2.4, 3.2, { soft: true });
+      break;
+    }
+    case "air": {
+      const k = q(clamp01((f - W.air) / 40), 12);
+      fxAt(out, `air${ph}|${k}`, 600, 600, (p) => fxAirPile(p, ph, k), onPlane(id, f, [34.9, 0.2, 0]), 7, 7, { soft: true });
+      break;
+    }
+    case "squash": {
+      if (f < W.rubs) fxAt(out, `air${ph}|1`, 600, 600, (p) => fxAirPile(p, ph, 1), onPlane(id, f, [34.9, 0.2, 0]), 7, 7, { soft: true });
+      else if (f < W.whole - 4) for (const [x, y] of [[18, 1.9], [8, 1.7], [-2, 1.7]] as const) fxAt(out, `speed${ph}|${x}`, 600, 200, (p) => fxSpeed(p, (ph + x * 0.07) % 1), onPlane(id, f, [x, y, 1.0]), 9, 3, { soft: true });
+      if (f >= W.heats - 6) {
+        const k = q(clamp01((f - W.heats + 6) / 20), 10);
+        for (const [x, y, z, w] of [[26, 2.2, 0, 4], [12, 2.6, 0, 5], [-8, 2.6, 0, 6], [-14, -0.2, 9, 6]] as const)
+          fxAt(out, `heat${ph}|${x}|${k}`, 300, 400, (p) => fxHeat(p, (ph + x * 0.03) % 1, k), onPlane(id, f, [x, y + w * 0.5, z]), w, w * 1.33, { soft: true });
+      }
+      break;
+    }
+    case "boil": { const u = q(clamp01((f - 640) / 45), 40), ph2 = q(t % 20, 30); card(out, `boil${u}|${ph2}`, (p) => fxBoilCard(p, u, ph2), f, 634); break; }
+    case "paint": {
+      // the painters on the lift, rolling; a thermometer pops on "cooler" and dips
+      const ly = PARK_Y - 0.6, lz = FR + 1.15;
+      PAINT.forEach((w, k) => {
+        const at = A_([-3.0 + 2.2 * k, ly, lz + 0.1]);
+        man(out, cam, w, at, t, f >= W.white - 2 ? "grin" : "smile", { look: -1, wave: q(0.55 + 0.35 * Math.sin(t * 7 + k * 2), 20) }, [W.white], 3);
+        fxAt(out, `roller${k}`, 200, 400, (p) => fxRoller(p), off(cam, at, -0.45, 2.15 + 0.12 * Math.sin(t * 7 + k * 2), 0.3), 0.45, 0.9);
+      });
+      if (f >= W.just - 4) {
+        const lv = q(0.75 - 0.18 * clamp01((f - W.cooler + 2) / 12), 30), pop = popAt(f, W.just - 4);
+        fxAt(out, `thermo${lv}|${pop}`, 200, 500, (p) => { const g = p.g; g.save(); g.translate(100, 250); g.scale(pop, pop); g.translate(-100, -250); fxThermo(p, lv); g.restore(); }, A_([8, 9.5, 6]), 1.4, 3.5);
+      }
+      break;
+    }
+    case "grew": {
+      const pop = popAt(f, W.grew - 3, 6);
+      fxAt(out, `stretch${pop}|big`, 600, 200, (p) => fxStretch(p, pop), onPlane(id, f, [0, 11, 0]), 44, 15);
+      break;
+    }
+    case "felt": {
+      cabinPax(out, cam, t, f, (k) => (f >= W.nothing - 2 ? (k % 2 ? "smile_closed" : "relief") : k % 2 ? "smile" : "grin"), 1.4);
+      man(out, cam, STEW, C_([0.05, 0, -1.6]), t, "smile", { look: 1 }, [], 1.4);
+      break;
+    }
+    case "gapopen": {
+      const ex: Expr = f >= W.engineer - 2 ? "nervous" : f >= W.gap - 2 ? "shock" : "neutral";
+      const at = engineer(out, cam, t, ENG, ex, [W.gap, W.engineer]);
+      if (f >= W.gap - 2 && f < W.engineer + 10) { const pop = popAt(f, W.gap - 2); fxAt(out, `bang${pop}`, 400, 400, (p) => fxBang(p, pop), off(cam, at, 0.25, 1.65, 0.2), 0.32); }
+      if (f >= W.engineer - 2) fxAt(out, "sweat", 200, 200, (p) => fxSweat(p), off(cam, at, 0.18, 1.2, 0.25), 0.08);
+      if (f >= W.gap) sparkAt(out, f, W.opened - 2, GAP_AT(), 0.12);
+      break;
+    }
+    case "stretch": { const u = q(clamp01((f - W.heat) / 30), 40), ph2 = q(t % 20, 30); card(out, `bar${u}|${ph2}`, (p) => fxBarCard(p, u, ph2), f, 1034); break; }
+    case "jar": { const u = q(clamp01((f - W.jam) / 85), 40), ph2 = q(t % 20, 30); card(out, `jar${u}|${ph2}`, (p) => fxJarCard(p, u, ph2), f, 1083); break; }
+    case "lid": { const u = q(clamp01((f - W.metal) / 118), 50), ph2 = q(t % 20, 30); card(out, `lid${u}|${ph2}`, (p) => fxLidCard(p, u, ph2), f, 1183); break; }
+    case "ruler": { const u = q(clamp01((f - W.plane2) / 128), 60), ph2 = q(t % 20, 30); card(out, `ruler${u}|${ph2}`, (p) => fxRulerCard(p, u, ph2), f, 1312); break; }
+    case "shrink": {
+      if (f >= W.shrank - 4) { const pop = popAt(f, W.shrank - 4, 6); fxAt(out, `shrink${pop}`, 600, 200, (p) => fxShrink(p, pop), onPlane(id, f, [0, 7, 0]), 56, 18); }
+      break;
+    }
+    case "gapclose": {
+      engineer(out, cam, t, ENG, f >= W.closed - 2 ? "relief_open" : "nervous", [W.closed]);
+      sparkAt(out, f, W.closed, GAP_AT(), 0.12);
+      break;
+    }
+    case "idea": {
+      const ex: Expr = f >= W.idea - 2 ? "grin" : f >= W.engineers2 - 2 ? "smile" : "neutral";
+      const at = engineer(out, cam, t, ENG, ex, [W.engineers2, W.idea]);
+      if (f >= W.idea - 2) { const pop = popAt(f, W.idea - 2); fxAt(out, `bulb${pop}`, 300, 400, (p) => fxBulb(p, pop), off(cam, at, 0.05, 1.55, 0.2), 0.3, 0.4); }
+      break;
+    }
+    case "tuck": {
+      engineer(out, cam, t, f >= W.tucked - 2 ? ENGB : ENG, f >= W.caps - 2 ? "laugh" : "grin", [W.tucked, W.caps]);
+      break;
+    }
+    case "stuck": {
+      if (f < W.stuck - 4) {
+        if (f >= W.closed2 - 4) { const u = q(clamp01((f - W.closed2 + 4) / 16), 12); if (u < 1) fxAt(out, `puff${u}`, 300, 300, (p) => fxPuff(p, u, "230,225,215"), GAP_AT(), 0.25); }
+      } else {
+        const at = engineer(out, cam, t, ENGB, f >= W.wall - 2 ? "laugh" : "shock", [W.stuck, W.wall]);
+        fxAt(out, `tug${ph}`, 400, 200, (p) => fxTug(p, ph), GAP_AT(), 0.3, 0.15);
+        void at;
+      }
+      break;
+    }
+    case "end": {
+      if (f >= W.one - 4) { sparkAt(out, f, W.hat - 2, GAP_AT(), 0.1); sparkAt(out, f, W.richer, K_([CK_X - 0.05, 1.12, CON_Z1 + 0.02]), 0.08); }
       break;
     }
   }
   return out;
 };
 export { FPS };
-void after; void fxBang; void profile; void bodySide; void burst; void CARD_AT; void cheerWave; void smooth01; void walker; void lensAt; void ROOM; void ROOM2;
+void after; void fxBang; void bodySide; void fxBurst; void CARD_AT; void cheerWave; void smooth01; void lensAt; void LEN; void burst;
