@@ -4,8 +4,8 @@
 // blob. Effects are unlit cards. Cards, effects and blobs live on the NOINK layer so the world ink pass never outlines them.
 import * as THREE from "three";
 import { Pen, bodyFront, bodySide, fxShadow, fxContact, fxBurst, SKINS, Outfit, Expr, FrontOpts, SideOpts } from "../../engine/toon";
-import { sparkle, fxBang, fxPuff, fxBubble, fxCross, fxWind, fxRope, fxSwirl, fxGavel, fxMoney, fxGap, fxGapCard, fxHoseCard, fxLessCard, fxShipsCard, fxBiggerCard, fxCalCard } from "./fx";
-import { FPS, D0, SHOTS, V3, clamp01, W, CARD_AT, ROOM, ROOM2, RIVER, RIVER_W, STAITHE, LDECK, LSUP, LB, FUN_X, FUN_H, HDECK, HL, NB, NDECK, NL, posesAt, shipPt, ShipPose } from "./story";
+import { sparkle, fxBang, fxPuff, fxBubble, fxCross, fxTurn, fxInvite, fxDizzy, fxNoHand, fxCrash, fxKeepCard, fxChairCard, fxParisCard, fxHoursCard } from "./fx";
+import { FPS, D0, SHOTS, V3, clamp01, W, CARD_AT, ROOM, ROOM2, ROOM3, ROOM4, PAN, SQ, PZ, RAIL, PIVOT_Y, posesAt, ballOf, fallOf } from "./story";
 import { hgt } from "./sets";
 import { NOINK } from "../../engine/ink";
 import type { LightName } from "../../engine/lights";
@@ -248,7 +248,7 @@ const smooth01 = (x: number) => { const u = clamp01(x); return u * u * (3 - 2 * 
 
 // ---------------- places ----------------
 const R_ = (o: V3) => (d: V3): V3 => [o[0] + d[0], D0 + d[1], o[2] + d[2]];
-const LB_ = R_(ROOM), ST_ = R_(ROOM2);
+const Rm = R_(ROOM), Ro = R_(ROOM2), Ru = R_(ROOM3), Rf = R_(ROOM4), Pn = R_(PAN), Sq = R_(SQ);
 /** ground height under (x, z): the courtyard follows sets.ts hgt; the rooms and the meadow are flat */
 const gyAt = (x: number, z: number) => (x < -600 || x > 300 ? D0 : D0 + hgt(x, z));
 /** a point offset from `at`: `r` metres toward screen right, `up` metres up, `fwd` metres toward the lens */
@@ -282,27 +282,19 @@ const profile = (out: Stage, cam: CamInfo, w: Who, at: V3, dx: number, dz: numbe
   return pl;
 };
 
-// ---------------- the cast of 1911 (our own caricatures, not likenesses) ----------------
+// ---------------- the cast of 1851 (our own caricatures, not likenesses) ----------------
 const who = (i: number, o: Outfit, okey: string): Who => ({ i, o, okey });
-/** Captain Smith: navy coat, white cap, a white beard */
-const SMITH = who(900, { jacket: "#1f2f5a", pants: "#1f2f5a", boots: "#1d1b26", hat: "cap", cap: "#f4f1ea", buttons: "#e8c45a", beard: "#f1ede4", build: "stout", skin: SKINS[1] } as Outfit, "smith");
-/** the Hawke's commander: dark navy coat, a dark cap, a ginger moustache */
-const BLUNT = who(901, { jacket: "#1a2440", pants: "#1a2440", boots: "#1d1b26", hat: "cap", cap: "#23242c", buttons: "#e8c45a", moustache: "#b8643a", skin: SKINS[0] } as Outfit, "blunt");
-/** the helmsman: white jumper, navy cap */
-const HELM = who(902, { jacket: "#eceae2", pants: "#24304e", boots: "#1d1b26", hat: "cap", cap: "#24304e", skin: SKINS[2] } as Outfit, "helm");
-/** the judge: black robe, a white wig, spectacles */
-const JUDGE = who(903, { jacket: "#1d1b26", pants: "#1d1b26", boots: "#1d1b26", hat: "hair", hair: "#f4f1ea", specs: true, build: "stout", skin: SKINS[1] } as Outfit, "judge");
-/** the shipowner: grey suit, top hat, moustache */
-const OWNER = who(904, { jacket: "#4a4e5a", pants: "#3a3a44", boots: "#1d1b26", hat: "tophat", hatCol: "#1d1b26", moustache: "#5a4a3a", buttons: "#c9a46a", skin: SKINS[0] } as Outfit, "owner");
-/** the rower: a red jumper, a straw-coloured cap */
-const ROWER = who(905, { jacket: "#c8573a", pants: "#3a3a44", boots: "#2b2730", hat: "cap", cap: "#e8c45a", skin: SKINS[3] } as Outfit, "rower");
-/** the New York's deckhand */
-const DECKY = who(906, { jacket: "#2f4a6a", pants: "#2b2f3a", boots: "#2b2730", hat: "cap", cap: "#f4f1ea", skin: SKINS[2] } as Outfit, "decky");
-const FOLK: Who[] = Array.from({ length: 10 }, (_, v) => who(1100 + v, { jacket: ["#3a7ab8", "#c25a7a", "#5a8a4a", "#d9a441", "#7a4a8a", "#c8573a", "#4a8a8a", "#b8864a", "#8a3a3a", "#3a5a8a"][v], pants: ["#3b3f52", "#5a5a62", "#d8cfb8"][v % 3], boots: "#2b2730",
-  hat: v % 3 === 0 ? "brim" : v % 3 === 1 ? "cap" : "hair", hatCol: "#e8dcc0", cap: "#2b2730", hair: ["#5a3b2a", "#2b2730", "#c9a46a"][v % 3], dress: v % 4 === 1 ? ["#c25a7a", "#7a4a8a"][v % 2] : undefined, skin: SKINS[v % 4] } as Outfit, `folk${v}`));
+/** Foucault: a dark frock coat, brown hair and a full brown beard */
+const FOUC = who(900, { jacket: "#2b2f3a", pants: "#3a3a44", boots: "#1d1b26", hat: "hair", hair: "#5a3b2a", beard: "#5a3b2a", buttons: "#c9a46a", skin: SKINS[0] } as Outfit, "foucault");
+/** the museum curator: a grey coat, spectacles, grey hair */
+const CURATOR = who(901, { jacket: "#5a5e6a", pants: "#3a3a44", boots: "#1d1b26", hat: "hair", hair: "#c8c4bc", specs: true, build: "stout", skin: SKINS[1] } as Outfit, "curator");
+/** the boy on the office chair */
+const BOY = who(902, { jacket: "#f08a2c", pants: "#3b5b9a", boots: "#f4f1ea", hat: "cap", cap: "#e2453c", build: "kid", skin: SKINS[2] } as Outfit, "boy");
+/** Parisians of 1851: gentlemen in top hats, ladies in bonnets */
+const FOLK: Who[] = Array.from({ length: 10 }, (_, v) => who(1100 + v, { jacket: ["#3a5a8a", "#7a4a8a", "#4a6a4a", "#8a3a3a", "#5a4a3a", "#3a7ab8", "#6a5a7a", "#b8864a", "#2b2f3a", "#4a8a8a"][v], pants: ["#3b3f52", "#5a5a62", "#d8cfb8"][v % 3], boots: "#2b2730",
+  hat: v % 3 === 1 ? "bonnet" : v % 3 === 0 ? "tophat" : "hair", hatCol: "#1d1b26", hair: ["#5a3b2a", "#2b2730", "#c9a46a"][v % 3], moustache: v % 3 === 0 ? "#4a3a2a" : undefined, dress: v % 3 === 1 ? ["#c25a7a", "#5a8fc2", "#d9a441"][v % 3 === 1 ? (v >> 1) % 3 : 0] : undefined, skin: SKINS[v % 4] } as Outfit, `folk${v}`));
 
 // ---------------- moments ----------------
-const R_RV = R_(RIVER);
 const sparkAt = (out: Stage, f: number, f0: number, at: V3, size = 0.35) => {
   const u = (f - f0) / 14;
   if (u < 0 || u >= 1) return;
@@ -317,30 +309,27 @@ const lensPop = (out: Stage, cam: CamInfo, f: number, f0: number, f1: number, ke
   if (pop < 0.02) return;
   fxAt(out, `${key}${pop}`, 400, 400, draw(pop), lensAt(cam, d, r, u), size);
 };
-/** smoke from a liner's funnels (or the Hawke's), puffs drifting aft and up */
-const smokeOf = (out: Stage, s: ShipPose, t: number, xs: number[], top: number, k = 1, n = 3) => {
-  if (!s) return;
-  xs.forEach((x, j) => {
-    for (let i = 0; i < n; i++) {
-      const u = q(((t * 0.35 + i / n + j * 0.17) % 1), 24), at = shipPt(s, [x + 2 + 16 * u * k, top + 2 + 9 * u * k, 0]);
-      fxAt(out, `puff|${u}`, 300, 300, (p) => fxPuff(p, u, "120,118,128"), at, (5 + 7 * u) * k, (5 + 7 * u) * k, { soft: true });
-    }
-  });
+/** a thought bubble over someone, popping in at f0 */
+const bubble = (out: Stage, cam: CamInfo, f: number, f0: number, at: V3, kind: string, t: number, size = 1.0) => {
+  if (f < f0 - 3) return;
+  const pop = q(easeO((f - f0 + 3) / 7), 16);
+  fxAt(out, `bub${kind}${pop}|${q(t % 2, 12)}`, 500, 420, (p) => fxBubble(p, pop, kind, t % 2), off(cam, at, 0.55, 2.3, 0.3), size * 1.2, size);
 };
-const linerSmoke = (out: Stage, s: ShipPose, t: number) => smokeOf(out, s, t, FUN_X.slice(0, Math.round(4 * (s?.funnels ?? 1))), LSUP + 2.2 + FUN_H);
-/** people standing on a ship's deck (local coords), no contact blob */
-const onShip = (out: Stage, cam: CamInfo, w: Who, s: ShipPose, d: V3, t: number, expr: Expr, more: Partial<FrontOpts> = {}, swaps: number[] = [], near = 1.4) => {
-  if (!s) return;
-  add(out, cam, w, shipPt(s, d), { mode: "stand", expr, blink: lidAt(t, w.i, swaps.map((x) => x / FPS)), look: 0, ...more }, { noBlob: true, near });
-};
-/** the quay crowd: n folk along the quay edge from rel x x0 spaced dx */
-const quayCrowd = (out: Stage, cam: CamInfo, t: number, f: number, n: number, x0: number, dx: number, react: number, rexpr: Expr, wave = false, look = -1) => {
-  const HW = RIVER_W / 2;
+/** people round the rail in the Pantheon: n folk at angles a0..a1 (rad, 0 = +x, toward the lens is +z = pi/2) */
+const railCrowd = (out: Stage, cam: CamInfo, t: number, f: number, n: number, a0: number, a1: number, react: number, rexpr: Expr, more: (k: number) => Partial<FrontOpts> = () => ({}), r = RAIL + 0.55) => {
   for (let k = 0; k < n; k++) {
-    const at = R_RV([x0 + k * dx + 0.4 * hh(k, 3), 0.47, HW + 2.2 + (k % 2) * 1.3]);
-    const r = f >= react - 2 + (k % 3) * 2;
-    man(out, cam, FOLK[k % FOLK.length], at, t, r ? (k % 4 === 3 ? "relief_open" : rexpr) : "smile", { look, wave: wave && k % 3 !== 2 ? q(Math.sin(t * 9 + k * 1.3), 30) : r && k % 3 === 0 ? 0.8 : undefined }, [react], 1.6);
+    const a = a0 + ((a1 - a0) * (k + 0.5)) / n, at = Pn([r * Math.cos(a) + 0.2 * hh(k, 4), 0, r * Math.sin(a) + 0.4 * (k % 2)]);
+    const on = f >= react - 2 + (k % 3) * 2;
+    man(out, cam, FOLK[k % FOLK.length], at, t, on ? (k % 4 === 3 ? "grin" : rexpr) : "neutral", { look: Math.cos(a) > 0 ? -1 : 1, ...more(k) }, [react], 1.6);
   }
+};
+/** people standing about the square in front of the Pantheon */
+const squareCrowd = (out: Stage, cam: CamInfo, t: number, f: number, react: number, rexpr: Expr) => {
+  const spots: [number, number][] = [[-6, -18], [-3.4, -16.5], [3.8, -17.4], [6.2, -15.8], [-8.6, -13], [9, -12.4], [0.6, -14.2], [-1.8, -11.6]];
+  spots.forEach(([x, z], k) => {
+    const on = f >= react - 2 + (k % 3) * 2;
+    man(out, cam, FOLK[k % FOLK.length], Sq([x, 0, z]), t, on ? rexpr : "smile", { look: x > 0 ? -1 : 1, wave: on && k % 3 === 0 ? 0.8 : undefined }, [react], 2.0);
+  });
 };
 
 // ---------------- crowd by shot ----------------
@@ -349,128 +338,114 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
   const s = SHOTS[id - 1], f = F_(t), P = posesAt(id, f);
   LNAME = s.light;
   findSun(cam, SUN);
-  const HW = RIVER_W / 2;
-  linerSmoke(out, P.liner, t); linerSmoke(out, P.twin, t);
-  if (P.hawke) smokeOf(out, P.hawke, t, [-4, 5], HDECK + 8, 0.6);
   switch (s.crowd) {
     case "hook": {
-      // the rower, drawn toward the passing liner at "rude habit"
-      const r = P.row;
-      onShip(out, cam, ROWER, r, [0.6, 0.15, 0], t, f >= W.rude - 2 ? "shock" : f >= W.titanic - 2 ? "smile_closed" : "neutral", { mode: "sit", look: -1, headTilt: shake(f, W.rude - 2, W.rude + 14) }, [W.rude], 1.2);
-      if (f >= W.rude - 3 && r) { const pop = q(easeO((f - W.rude + 3) / 6), 16); fxAt(out, `bang${pop}`, 400, 400, (p) => fxBang(p, pop), off(cam, shipPt(r, [0.6, 0.15, 0]), 0.6, 2.2, 0.3), 0.9); }
+      const at = Pn([5.0, 0, 4.0]);
+      man(out, cam, FOUC, at, t, f >= W.spinning - 2 ? "dazed" : f >= W.feet - 2 ? "nervous" : "neutral", { look: 0, headTilt: f >= W.spinning - 2 ? q(0.1 * Math.sin(t * 6), 20) : undefined }, [W.feet, W.spinning], 1.2);
+      if (f >= W.spinning - 2) fxAt(out, `dizzy${q(t % 2, 30)}`, 300, 200, (p) => fxDizzy(p, t), off(cam, at, 0, 2.25, 0.3), 0.9, 0.6);
       break;
     }
-    case "biggest": {
-      if (f < W.biggest - 4) quayCrowd(out, cam, t, f, 8, STAITHE + 8, 2.6, W.olympic, "grin", true);
-      else {
-        quayCrowd(out, cam, t, f, 4, STAITHE + 6, 2.2, W.biggest, "shock", false, 1);
-        sparkAt(out, f, W.world - 6, toCam(cam, shipPt(P.liner!, [FUN_X[1], LSUP + FUN_H + 1, 0]), 6), 4);
+    case "idea": {
+      const at = Rm([-1.5, 0, -1.4]);
+      man(out, cam, FOUC, at, t, f >= W.idea - 2 ? "grin" : f >= W.foucault - 2 ? "smile_closed" : "neutral", { look: 1, wave: f >= W.idea - 2 && f < W.idea + 24 ? 0.9 : undefined }, [W.foucault, W.idea], 1.2);
+      bubble(out, cam, f, W.idea, at, "pend", t, 0.8);
+      sparkAt(out, f, W.idea - 2, off(cam, at, -0.4, 2.0, 0.3), 0.3);
+      break;
+    }
+    case "hang": {
+      man(out, cam, FOUC, Rm([0.9, 0, -0.3]), t, f >= W.swing - 2 ? "grin" : f >= W.heavy - 2 ? "smile" : "smile_closed", { look: -1, wave: f >= W.hang - 2 && f < W.swing - 2 ? 0.7 : undefined }, [W.heavy, W.swing], 1.2);
+      break;
+    }
+    case "cellar": man(out, cam, FOUC, Rm([1.3, 0, -0.1]), t, f >= W.cellar - 2 ? "smile" : "smile_closed", { look: -1 }, [W.cellar], 1.2); break;
+    case "obs": {
+      man(out, cam, FOUC, Ro([1.3, 0, 0.2]), t, "grin", { look: -1 }, [], 1.2);
+      man(out, cam, FOLK[0], Ro([-1.5, 0, -0.5]), t, f >= W.observatory - 2 ? "shock" : "neutral", { look: 1 }, [W.observatory], 1.2);
+      break;
+    }
+    case "outside": {
+      squareCrowd(out, cam, t, f, W.big, "shock");
+      sparkAt(out, f, W.domed - 2, toCam(cam, Sq([0, 52, PZ - 26]), 8), 5);
+      break;
+    }
+    case "wire": {
+      if (f < W.pin - 4) railCrowd(out, cam, t, f, 8, -Math.PI + 0.3, -0.3, W.sixtyseven, "shock");
+      else sparkAt(out, f, W.pin - 2, toCam(cam, ballOf(P.big!).map((v, i) => v - (i === 1 ? 0.7 : 0)) as V3, 0.3), 0.25);
+      break;
+    }
+    case "invite": {
+      man(out, cam, FOUC, Sq([1.0, 0, -27]), t, f >= W.invited - 2 ? "grin" : "smile", { look: 1, prop: f >= W.sent - 2 ? "paper" : undefined }, [W.invited], 1.6);
+      man(out, cam, FOLK[0], Sq([2.8, 0, -26.4]), t, f >= W.turn - 2 ? "shock" : "neutral", { look: -1, prop: f >= W.invitations ? "paper" : undefined }, [W.turn], 1.6);
+      man(out, cam, FOLK[1], Sq([4.2, 0, -27.6]), t, f >= W.earth - 2 ? "nervous" : "smile_closed", { look: -1 }, [W.earth], 1.6);
+      man(out, cam, FOLK[2], Sq([-1.2, 0, -28.2]), t, f >= W.see - 2 ? "grin" : "neutral", { look: 1 }, [W.see], 1.6);
+      lensPop(out, cam, f, W.invited - 2, 680, "invite", (pop) => (p) => fxInvite(p, pop, t % 2), 4, 0, 0.5, 1.1);
+      break;
+    }
+    case "ring": {
+      if (P.big && f >= W.scratched - 4) sparkAt(out, f, W.scratched - 2, [ballOf(P.big)[0], D0 + 0.4, ballOf(P.big)[2]], 0.5);
+      break;
+    }
+    case "right": {
+      lensPop(out, cam, f, W.right - 2, 870, "turn", (pop) => (p) => fxTurn(p, pop), 3, 0.35, 0.55, 0.9);
+      break;
+    }
+    case "nobody": {
+      railCrowd(out, cam, t, f, 7, -Math.PI / 2 - 1.0, -Math.PI / 2 + 1.0, W.nobody, "nervous", (k) => ({ wave: f >= W.nobody - 2 && k % 2 === 0 ? 1 : undefined }));
+      lensPop(out, cam, f, W.touched - 2, 930, "nohand", (pop) => (p) => fxNoHand(p, pop), 4, -0.6, 0.7, 0.8);
+      break;
+    }
+    case "luckily": {
+      const at = Pn([1.9, 0, 5.9]);
+      man(out, cam, FOUC, at, t, f >= W.exactly - 2 ? "laugh" : f >= W.luckily - 2 ? "grin" : "smile", { look: -1 }, [W.luckily, W.exactly], 1.2);
+      sparkAt(out, f, W.exactly - 2, off(cam, at, -0.5, 2.1, 0.3), 0.35);
+      sparkAt(out, f, W.pendulums - 2, off(cam, at, 0.5, 2.2, 0.3), 0.3);
+      break;
+    }
+    case "unluckily": {
+      railCrowd(out, cam, t, f, 12, 0, Math.PI * 2, W.unluckily, "dazed", () => ({}), RAIL + 0.7);
+      if (f >= W.turning2 - 2) for (let k = 0; k < 3; k++) { const a = (k / 3) * Math.PI * 2 + 0.4; fxAt(out, `dizzy${k}${q(t % 2, 30)}`, 300, 200, (p) => fxDizzy(p, t + k * 0.3), Pn([(RAIL + 0.7) * Math.cos(a), 2.6, (RAIL + 0.7) * Math.sin(a)]), 1.0, 0.66); }
+      break;
+    }
+    case "keepcard": { const u = q(clamp01((f - W.starts) / 80), 40), ph = q(t % 20, 30); card(out, `keep${u}|${ph}`, (p) => fxKeepCard(p, u, ph), f, 1120); break; }
+    case "chair": {
+      const a = (f - 1212) * 0.012;
+      man(out, cam, BOY, Rf([0.05 * Math.sin(a), 0.08, 0.05 * Math.cos(a)]), t, f >= W.yoyo - 2 ? "grin" : f >= W.spin - 2 ? "dazed" : "smile", { mode: "sit", look: Math.sin(a) > 0 ? 1 : -1 }, [W.spin, W.yoyo], 1.2);
+      break;
+    }
+    case "chaircard": { const u = q(clamp01((f - W.yoyo2 + 6) / 90), 40), ph = q(t % 20, 30); card(out, `chair${u}|${ph}`, (p) => fxChairCard(p, u, ph), f, 1300); break; }
+    case "pariscard": { const u = q(clamp01((f - W.pantheon2 + 6) / 60), 40), ph = q(t % 20, 30); card(out, `paris${u}|${ph}`, (p) => fxParisCard(p, u, ph), f, 1400); break; }
+    case "hourscard": { const u = q(clamp01((f - W.line3) / 80), 60), ph = q(t % 20, 30); card(out, `hours${u}|${ph}`, (p) => fxHoursCard(p, u, ph), f, 1477); break; }
+    case "watch": {
+      if (f < W.scratch - 4) railCrowd(out, cam, t, f, 7, -Math.PI / 2 - 1.0, -Math.PI / 2 + 1.0, W.watch, "shock", (k) => ({ wave: f >= W.spins - 2 && k % 3 === 0 ? 0.8 : undefined }));
+      else if (P.big) sparkAt(out, f, W.scratch2 - 2, [ballOf(P.big)[0], D0 + 0.35, ballOf(P.big)[2]], 0.3);
+      break;
+    }
+    case "museum": {
+      const at = Ru([1.1, 0, 0.3]);
+      man(out, cam, CURATOR, at, t, f >= W.retired - 2 ? "smile_closed" : "smile", { look: -1, wave: q(0.5 + 0.3 * Math.sin(t * 8), 20) }, [W.retired], 1.4);
+      sparkAt(out, f, W.museum - 2, toCam(cam, ballOf(P.small!), 0.5), 0.4);
+      break;
+    }
+    case "snap": {
+      const at = Ru([1.3, 0, 0.6]);
+      man(out, cam, CURATOR, at, t, f >= W.crashed - 2 ? "shock" : f >= W.snapped - 2 ? "nervous" : "smile", { look: -1, headTilt: shake(f, W.crashed - 2, W.crashed + 14) }, [W.snapped, W.crashed], 1.4);
+      const sp = P.small!, top: V3 = [sp.pivot[0], sp.pivot[1] - sp.len * 0.3, sp.pivot[2]];
+      sparkAt(out, f, W.snapped - 1, toCam(cam, top, 0.3), 0.6);
+      if (f >= W.crashed - 2) {
+        const hit = fallOf(sp, W.crashed - W.snapped), u = q(clamp01((f - W.crashed + 2) / 24), 24);
+        if (u < 1) fxAt(out, `crash${u}`, 400, 400, (p) => fxCrash(p, u), toCam(cam, [hit[0], D0 + 0.3, hit[2]], 0.3), 1.3);
+        for (let i = 0; i < 3; i++) { const v = q(clamp01((f - W.crashed - 2 * i) / 36), 24); if (v > 0 && v < 1) fxAt(out, `dust${i}|${v}`, 300, 300, (p) => fxPuff(p, v, "236,228,214"), toCam(cam, [hit[0] + 0.5 * Math.sin(i * 2), D0 + 0.3 + 0.8 * v, hit[2]], 0.4), 0.8 + 1.4 * v, 0.8 + 1.4 * v, { soft: true }); }
       }
-      break;
-    }
-    case "smith": {
-      if (f < W.steamed - 4) {
-        const at: V3 = [-40, LSUP + 2.9, LB / 2 + 0.8];
-        onShip(out, cam, SMITH, P.liner, at, t, f >= W.smith - 2 ? "grin" : f >= W.captain - 2 ? "smile" : "smile_closed", { look: 1, wave: f >= W.smith - 2 && f < W.smith + 20 ? 0.6 : undefined }, [W.captain, W.smith], 1.2);
-        sparkAt(out, f, W.smith - 2, off(cam, shipPt(P.liner!, at), 0.5, 2.3, 0.3), 0.3);
-      } else quayCrowd(out, cam, t, f, 9, STAITHE + 40, 2.4, W.steamed, "grin", true, -1);
-      break;
-    }
-    case "hawke": {
-      if (f >= W.hawke - 4) {
-        onShip(out, cam, BLUNT, P.hawke, [-12.2, HDECK + 3.45, 3.0], t, f >= W.same - 2 ? "smile_closed" : "stern", { look: -1 }, [W.same], 1.2);
-        onShip(out, cam, HELM, P.hawke, [-12.6, HDECK + 3.45, 0.6], t, "neutral", { look: -1 }, [], 1.2);
-      }
-      break;
-    }
-    case "closer": break;
-    case "wheel": {
-      const hs = P.hawke;
-      onShip(out, cam, HELM, hs, [-12.4, HDECK + 3.45, 0.6], t, f >= W.didnt - 2 ? "shock" : f >= W.steered - 2 ? "pained" : "neutral", { look: 1, headTilt: f >= W.steered - 2 && f < W.didnt - 2 ? q(0.08 * Math.sin(t * 12), 20) : undefined }, [W.steered, W.didnt], 1.2);
-      onShip(out, cam, BLUNT, hs, [-12.0, HDECK + 3.45, 3.0], t, f >= W.didnt - 2 ? "dazed" : f >= W.hard - 2 ? "nervous" : "stern", { look: -1, wave: f >= W.steered - 2 && f < W.didnt - 2 ? 0.9 : undefined, headTilt: shake(f, W.didnt - 2, W.didnt + 14) }, [W.hard, W.didnt], 1.2);
-      lensPop(out, cam, f, W.didnt - 1, 2000, "cross", (pop) => (p) => fxCross(p, pop), 6, 0.4, 1.0, 1.2);
-      break;
-    }
-    case "slid": {
-      const L = P.liner!, H = P.hawke!;
-      if (f >= W.invisible - 4) {
-        const a = shipPt(L, [40, 6, LB / 2]), b = shipPt(H, [-HL / 2 + 6, HDECK, 0]), m: V3 = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2 + 2, (a[2] + b[2]) / 2];
-        const u = q(clamp01((f - W.invisible + 4) / 16), 16), ph = q(t % 2, 30), w = Math.hypot(a[0] - b[0], a[2] - b[2]);
-        fxAt(out, `rope${u}|${ph}`, 600, 200, (p) => fxRope(p, u, ph), m, w * 1.1, w * 0.37);
-      }
-      break;
-    }
-    case "swung": {
-      const L = P.liner!, H = P.hawke!, bow = shipPt(H, [-HL / 2, HDECK, 0]);
-      ([[FOLK[0], [47, LDECK + 0.05, 5.6]], [FOLK[1], [50, LDECK + 0.05, 4.8]], [FOLK[2], [45, LDECK + 0.05, 4.4]]] as const).forEach(([w, d], k) => {
-        const at = shipPt(L, d as V3), react = f >= W.straight - 2 + 2 * k;
-        profile(out, cam, w, at, bow[0] - at[0], bow[2] - at[2], { mode: "stand", expr: react ? "shock" : "neutral", blink: lidAt(t, w.i, [W.straight / FPS]) });
-      });
-      break;
-    }
-    case "crunch": {
-      const L = P.liner!, hit = shipPt(L, [39, 4.6, LB / 2 + 0.5]);
-      burst(out, f, W.crunch - 1, 12, toCam(cam, hit, 4), 14);
-      for (let i = 0; i < 4; i++) { const u = q(clamp01((f - W.crunch - 2 * i) / 40), 24); if (u > 0 && u < 1) fxAt(out, `dust${i}|${u}`, 300, 300, (p) => fxPuff(p, u, "200,196,190"), toCam(cam, [hit[0] + 3 * Math.sin(i * 2), hit[1] + 2 + 5 * u, hit[2] + 2 + i], 3), 4 + 6 * u, 4 + 6 * u, { soft: true }); }
-      if (f < W.two2 - 4 && f >= W.crunch - 3) { const pop = q(easeO((f - W.crunch + 3) / 6), 16); fxAt(out, `bang${pop}`, 400, 400, (p) => fxBang(p, pop), toCam(cam, [hit[0], hit[1] + 12, hit[2]], 8), 7); }
-      if (f >= W.two2 - 4) { sparkAt(out, f, W.two2 - 2, toCam(cam, shipPt(L, [36, 4.2, LB / 2]), 2), 2.2); sparkAt(out, f, W.huge - 2, toCam(cam, shipPt(L, [42.5, 5.2, LB / 2]), 2), 2.2); }
-      break;
-    }
-    case "afloat": {
-      sparkAt(out, f, W.stayed - 2, toCam(cam, shipPt(P.liner!, [0, LSUP + FUN_H + 4, 0]), 10), 8);
-      break;
-    }
-    case "blamed": {
-      const at: V3 = [-12.2, HDECK + 3.45, 3.0];
-      onShip(out, cam, BLUNT, P.hawke, at, t, f >= W.sucked - 2 ? "laugh" : f >= W.blamed - 2 ? "stern" : "nervous", { look: -1, wave: f >= W.blamed - 2 ? 1 : undefined, headTilt: f >= W.big2 - 2 && f < W.sucked ? 0.1 : undefined }, [W.blamed, W.sucked], 1.2);
-      if (f >= W.sucked - 3) { const pop = q(easeO((f - W.sucked + 3) / 7), 16), ph = q(t % 3, 30); fxAt(out, `swirl${pop}|${ph}`, 400, 400, (p) => fxSwirl(p, pop, ph), toCam(cam, shipPt(P.liner!, [-10, LDECK, -LB / 2 + 2]), 30), 9); }
-      break;
-    }
-    case "gapcard": { const u = q(clamp01((f - (W.squeezes - 10)) / 60), 40), ph = q(t % 20, 30); card(out, `gap${u}|${ph}`, (p) => fxGapCard(p, u, ph), f, 951); break; }
-    case "hosecard": { const u = q(clamp01((f - (W.put)) / 80), 40), ph = q(t % 20, 30); card(out, `hose${u}|${ph}`, (p) => fxHoseCard(p, u, ph), f, 1044); break; }
-    case "lesscard": { const u = q(clamp01((f - (W.fast - 4)) / 60), 40), ph = q(t % 20, 30); card(out, `less${u}|${ph}`, (p) => fxLessCard(p, u, ph), f, 1121); break; }
-    case "shipscard": { const u = q(clamp01((f - (W.between - 4)) / 120), 60), ph = q(t % 20, 30); card(out, `ships${u}|${ph}`, (p) => fxShipsCard(p, u, ph), f, 1198); break; }
-    case "biggercard": { const u = q(clamp01((f - (W.bigger - 4)) / 40), 40), ph = q(t % 20, 30); card(out, `bigger${u}|${ph}`, (p) => fxBiggerCard(p, u, ph), f, 1323); break; }
-    case "court": {
-      const Rm = R_(ROOM);
-      man(out, cam, JUDGE, Rm([2.3, 0, -1.6]), t, f >= W.pay - 2 ? "stern" : f >= W.agreed - 2 ? "smile_closed" : "neutral", { look: -1 }, [W.agreed, W.pay], 1.6);
-      man(out, cam, OWNER, Rm([0.9, 0, 0.4]), t, f >= W.pay - 2 ? "pained" : f >= W.owners - 2 ? "nervous" : "neutral", { look: 1, prop: "paper" }, [W.owners, W.pay], 1.6);
-      man(out, cam, BLUNT, Rm([0.6, 0, -1.0]), t, f >= W.agreed - 2 ? "grin" : "stern", { look: 1 }, [W.agreed], 1.6);
-      const ga = f >= W.pay - 4 && f < W.pay ? 1 : f >= W.agreed - 4 && f < W.agreed ? 1 : f >= W.agreed + 6 && f < W.pay - 4 ? 0.6 : 0;
-      fxAt(out, `gavel${q(ga, 10)}`, 300, 300, (p) => fxGavel(p, ga), Rm([1.9, 1.05, -0.6]), 0.55);
-      if (f >= W.pay - 1) { const pop = q(easeO((f - W.pay + 1) / 7), 16); fxAt(out, `money${pop}`, 300, 300, (p) => fxMoney(p, pop), Rm([1.2, 0.95, -0.3]), 0.5); }
-      break;
-    }
-    case "shaft": {
-      quayCrowd(out, cam, t, f, 4, STAITHE + 18, 3, W.borrowed, "grin", false, -1);
-      sparkAt(out, f, W.shaft - 2, toCam(cam, R_RV([STAITHE + 10, 14, HW - 22]), 6), 4);
-      break;
-    }
-    case "calcard": { const u = q(clamp01((f - (W.delaying - 4)) / 40), 40), ph = q(t % 20, 30); card(out, `cal${u}|${ph}`, (p) => fxCalCard(p, u, ph), f, 1557); break; }
-    case "april": quayCrowd(out, cam, t, f, 6, 101, 1.5, W.titanic2, "grin", true, 1); break;
-    case "ropes": {
-      if (f >= W.ropes - 4 && f < W.swung2 - 6) {
-        man(out, cam, FOLK[3], R_RV([-40 + 30, 0.47, HW + 3.4]), t, f >= W.snapped - 2 ? "shock" : "smile", { look: -1, headTilt: shake(f, W.snapped - 2, W.snapped + 14) }, [W.snapped], 1.4);
-        for (const lx of [NL / 2 - 10, NL / 2 - 4]) burst(out, f, W.snapped - 1, 10, toCam(cam, R_RV([-40 + lx + 6, 0.9, HW + 1.0]), 1), 1.6);
-      } else if (f >= W.swung2 - 6) {
-        quayCrowd(out, cam, t, f, 6, -40 + 10, 3, W.swung2, "shock", false, -1);
-        onShip(out, cam, DECKY, P.ny, [NL / 2 - 6, NDECK + 0.05, -NB / 2 + 1.0], t, f >= W.right - 2 ? "shock" : "nervous", { look: -1 }, [W.right], 1.6);
-      } else quayCrowd(out, cam, t, f, 6, -40 + 10, 3, W.passed, "smile", true, -1);
-      break;
-    }
-    case "missed": {
-      onShip(out, cam, DECKY, P.ny, [NL / 2 - 7, NDECK + 0.05, -NB / 2 + 1.2], t, f >= W.metre - 2 ? "relief_open" : "shock", { look: 1 }, [W.metre], 1.6);
-      lensPop(out, cam, f, W.metre - 3, 2000, "gap", (pop) => (p) => fxGap(p, pop), 6, 0, -0.6, 1.4);
       break;
     }
     case "ending": {
-      const r = P.row;
-      onShip(out, cam, ROWER, r, [0.6, 0.15, 0], t, f >= W.again - 2 ? "dazed" : f >= W.trick - 2 ? "nervous" : f >= W.olympic4 - 2 ? "smile_closed" : "smile", { mode: "sit", look: -1, headTilt: f >= W.again - 2 ? 0.12 : undefined }, [W.olympic4, W.trick, W.again], 1.5);
-      if (r && f >= W.again - 3) { const pop = q(easeO((f - W.again + 3) / 7), 16); fxAt(out, `bub${pop}`, 500, 420, (p) => fxBubble(p, pop, "boat", t % 4), off(cam, shipPt(r, [0.6, 0.15, 0]), 0.7, 2.5, 0.3), 1.2, 1.0); }
+      const at = Ru([1.2, 0, 0.2]);
+      man(out, cam, CURATOR, at, t, f >= W.won - 2 ? "dazed" : f >= W.end - 2 ? "nervous" : "pained", { mode: "sit", look: -1, headTilt: f >= W.won - 2 ? 0.12 : undefined }, [W.end, W.won], 1.4);
+      bubble(out, cam, f, W.won, at, "earth", t, 0.8);
+      if (f >= W.won - 2) { const u = q(clamp01((f - W.won + 2) / 20), 20); if (u < 1) fxAt(out, `crash${u}`, 400, 400, (p) => fxCrash(p, u), Ru([-0.6, 0.05, 0.6]), 1.6, 1.6, { flat: true }); }
       break;
     }
   }
   return out;
 };
 export { FPS };
-void after; void bodySide; void fxBurst; void ROOM2; void CARD_AT; void cheerWave; void gyAt; void smooth01; void LB_; void ST_; void walker; void fxWind; void NB; void D0;
+void after; void bodySide; void fxBurst; void CARD_AT; void cheerWave; void gyAt; void smooth01; void walker; void profile; void D0; void Ro; void PIVOT_Y; void fxBang; void fxCross; void burst; void blank;
