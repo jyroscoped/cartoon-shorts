@@ -1,13 +1,13 @@
-// Timeline of "Concorde Ate Their Hats" (Concorde cruising at twice the speed of sound heats up, its fuselage grows by
-// up to 30 cm, a gap opens in the cockpit beside the flight engineer's console and closes again as the plane cools; on
-// some of the last supersonic flights the flight engineers tucked their caps into it and the caps were wedged in):
-// shots timed to the voice words (voice/concorde/words.json, frames = s x 30), the plane posed per frame, the cockpit
-// gap and the cap, and the camera grammar of the earlier shorts: smootherstep glides, every hold creeps in, big
+// Timeline of "Can a Chimney Sail a Ship?" (1924: Anton Flettner takes the sails off the schooner Buckau at Kiel and
+// puts up two spinning towers; she crosses the North Sea to Scotland and, renamed the Baden-Baden, the Atlantic to New
+// York; the Magnus effect explained with a football; the towers come down when fuel gets cheap; in 2018 a tanker puts up
+// two 30 m rotors): shots timed to the voice words (voice/rotor/words.json, frames = s x 30), the ship and the tanker
+// posed per frame, and the camera grammar of the earlier shorts: smootherstep glides, every hold creeps in, big
 // reframes are cuts, impacts are 7-frame kicks.
 import type { LightName } from "../../engine/lights";
 export const FPS = 30;
-export const TOTAL = 1970;
-export const D0 = 0; // the airport ground; the sky shots fly around the origin, far above the cloud deck
+export const TOTAL = 2080;
+export const D0 = 0.2; // ground level (m)
 export type V3 = [number, number, number];
 
 export const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
@@ -16,82 +16,116 @@ export const easeOut = (u: number) => 1 - (1 - clamp01(u)) ** 4;
 const T = (f: number) => f / FPS;
 const add3 = (a: V3, b: V3): V3 => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
 
-// ---------------- key word frames (voice/concorde/words.json) ----------------
+// ---------------- key word frames (voice/rotor/words.json) ----------------
 export const W = {
-  thirty: 0, grow: 73, middle: 88, flight: 99,
-  concorde2: 115, jet: 136, passengers: 161, london: 184, paris: 198, newyork: 222, twice: 243, sound: 270,
-  champagne: 285, tiny: 301, windows: 314, over: 338, thousand: 350, hour: 380,
-  but: 394, fast: 413, side: 429, effect: 439,
-  air: 459, way: 484, time: 496,
-  squashes: 513, nose: 538, rubs: 554, skin: 572, whole: 598, plane: 605, heats: 615,
-  nose2: 636, hotter: 652, boiling: 666, water: 678,
-  so: 692, engineers: 699, painted: 715, white: 751, just: 770, cooler: 808,
-  still: 827, grew: 835,
-  luckily: 851, felt: 884, nothing: 891,
-  unluckily: 906, cockpit: 934, gap: 959, opened: 970, engineer: 1003, desk: 1018,
-  you: 1034, heat: 1043, stretch: 1065,
-  jam: 1088, lid: 1108, budge: 1128, run: 1149, hot: 1161, water2: 1170,
-  metal: 1184, grows: 1200, glass: 1240, suddenly: 1267, twists: 1282, off: 1299,
-  now: 1312, plane2: 1329, sixty: 1339, long: 1360, tiny2: 1375, every: 1399, adds: 1425, gap2: 1442, see: 1457,
-  when: 1470, slowed: 1487, cooled: 1510, shrank: 1539, normal: 1559,
-  and: 1576, gap3: 1580, closed: 1588,
-  so2: 1614, last: 1633, supersonic: 1643, engineers2: 1692, idea: 1717,
-  they: 1736, tucked: 1738, caps: 1750, gap4: 1768,
-  plane3: 1782, cooled2: 1792, closed2: 1814, stuck: 1847, wall: 1859,
-  thirty2: 1874, longer: 1897, one: 1920, hat: 1925, richer: 1933,
+  y1924: 2, german: 43, engineer: 54, sails: 77, off: 89, ship: 107, put: 121, two: 128, giant: 134, spinning: 145, chimneys: 154, instead: 166,
+  his: 183, anton: 200, flettner: 212, ship2: 234, buckau: 255, each: 273, tower: 278, taller: 292, house: 307, little: 331, electric: 338,
+  motors: 350, spun: 363, round: 378, no: 405, sails2: 410, no2: 423, oars: 431, just: 443, two2: 449, spinning2: 453, towers: 463,
+  harbour: 487, kiel: 500, people: 514, stopped: 522, stared: 537, then: 554, buckau2: 559, sailed: 570, away: 581,
+  next: 596, crossed: 606, north: 616, sea: 624, scotland: 634, then2: 655, renamed: 661, baden: 674, crossed2: 710, whole: 721, atlantic: 730, newyork: 747,
+  luckily: 768, wind: 783, most: 800, work: 813, unluckily: 828, motors2: 844, only: 856, spin: 863, towers2: 873, they: 897, dont: 900, push: 906, ship3: 916,
+  you: 928, anything: 939, spinning3: 949, wind2: 962, shoved: 975, sideways: 983, kick: 1006, football: 1012, spin2: 1025, curves: 1041,
+  one: 1061, side: 1065, ball: 1077, sweeps: 1087, air: 1103, along: 1108, other: 1139, pushes: 1156, against: 1165,
+  so: 1183, air2: 1192, rushes: 1195, past: 1205, faster: 1230, ball2: 1257, shoved2: 1273, toward: 1282,
+  flettners: 1298, towers3: 1306, footballs: 1322, tall: 1343, house2: 1355, wind3: 1372, blew: 1380, across: 1387, shoved3: 1417, forward: 1435,
+  on: 1453, atlantic2: 1459, burned: 1494, twelve: 1503, tons: 1512, fuel: 1522, normal: 1548, ship4: 1559, size: 1572, burn: 1588, fortyfive: 1597,
+  then3: 1623, fuel2: 1627, cheap: 1643, chimneys2: 1661, came: 1673, down: 1681, sails3: 1716, back: 1725, for: 1738, century: 1753, that: 1772,
+  then4: 1795, y2018: 1804, giant2: 1836, oil: 1848, tanker: 1855, put2: 1864, towers4: 1887, thirty: 1917, metres: 1925, tall2: 1935,
+  flettner2: 1950, took: 1958, sails4: 1967, off2: 1978, now: 2002, ships: 2008, putting: 2020, chimneys3: 2032, on2: 2044,
 };
 
 // ---------------- places ----------------
-/** the sky: the plane cruises at the origin (nose +x), the cloud deck far below; the clouds scroll past */
-export const SKYP: V3 = [0, 0, 0];
-export const DECK_Y = -90;
-/** the airport apron: the plane parked nose +x on its tall gear, the terminal along +z */
-export const AP: V3 = [8000, 0, 0];
-export const PARK_Y = 4.6;
-/** the interiors: the passenger cabin (aisle along z, the front at -z) and the cockpit (windscreen at -z) */
-export const CAB: V3 = [-9000, 0, 300], CK: V3 = [-9000, 0, -300];
-export const ROOMS: V3[] = [CAB, CK];
-export const CARD_AT: V3 = [-9000, 600, 9000];
+/** a storybook square (kept from the earlier shorts, unused on screen here) */
+export const SQ: V3 = [0, D0, 0];
+export const TRIB_Z = -12.5, TRIB_H = 1.7, TRIB_W = 22;
+/** two interiors kept from the earlier shorts (unused on screen) */
+export const ROOM: V3 = [-900, D0, 300], ROOM2: V3 = [-900, D0, -300];
+/** Kiel harbour: water along x at RIVER z (|rel z| < RIVER_W / 2); the quay on the camera side near rel. x = STAITHE */
+export const RIVER: V3 = [700, D0, 700];
+export const RIVER_W = 16, STAITHE = -60, WATER_Y = 0.05;
+/** open sea round SEA; the cliffs of the Scottish coast along rel. z = CLIFF_Z, a beach in front; New York's towers far
+ *  off at rel. z = CITY_Z */
+export const SEA: V3 = [-700, D0, 1400];
+export const CLIFF_Z = -250, BEACH_Z = -232, CITY_Z = 520;
+export const CARD_AT: V3 = [0, 150, 1500];
 export const CARD_CAM: V3 = [CARD_AT[0], CARD_AT[1], CARD_AT[2] + 7.6];
-/** the cockpit: the flight engineer's console on the right wall (x = CK_X) ends at z = CON_Z1; the bulkhead panel
- *  behind it moves back by the gap when the fuselage stretches */
-export const CK_X = 1.45, CON_Z1 = 1.0, GAP_MAX = 0.22;
-/** the plane: length, fuselage radius */
-export const LEN = 62, FR = 1.45;
+
+// ---------------- the ship and the tanker ----------------
+/** the Buckau: 40 m long, bow toward local -x, the deck 2.4 m above the water; two towers (or masts) at ROT_X */
+export const SHIP_L = 40, BEAM = 7.6, DECK = 2.4, ROT_X = [-9, 3], ROT_R = 1.4, ROT_H = 15.6, MAST_H = 19;
+/** the 2018 tanker: 96 m, deck 7 m up, two 30 m rotors */
+export const TANK_L = 96, TANK_B = 16, TDECK = 7, TROT_X = [-30, -8], TROT_R = 2.6, TROT_H = 30;
+export type ShipPose = { at: V3; yaw: number; rise: number; sails: number; spin: number; pitch: number; roll: number } | null;
+export type TankPose = { at: V3; yaw: number; rise: number; spin: number } | null;
+/** moored at the quay (centre rel. RIVER) */
+const QUAY_X = STAITHE - 4, QUAY_Z = 2.4;
+export const shipAt = (id: number, f: number): ShipPose => {
+  const t = f / FPS, spin = t * 5.5, sway = (a: number, w: number) => a * Math.sin(t * w);
+  const moored = (rise: number, sails: number, sp = spin): ShipPose => ({ at: [RIVER[0] + QUAY_X, D0 + WATER_Y, RIVER[2] + QUAY_Z], yaw: 0, rise, sails, spin: sp, pitch: sway(0.004, 0.9), roll: sway(0.008, 1.1) });
+  const atSea = (x: number, z: number, yaw: number, k = 1): ShipPose => ({ at: [SEA[0] + x, D0 + WATER_Y, SEA[2] + z], yaw, rise: 1, sails: 0, spin, pitch: sway(0.02 * k, 0.8), roll: sway(0.035 * k, 0.6) });
+  switch (id) {
+    case 1: return moored(0, 1 - smooth((f - W.sails + 2) / 14), 0);
+    case 2: return moored(smooth((f - W.spinning) / 26), 0, t * 5.5 * smooth((f - W.chimneys) / 20));
+    case 3: case 4: case 5: case 6: return moored(1, 0);
+    case 7: { const u = Math.max(0, f - 552); return { ...moored(1, 0)!, at: [RIVER[0] + QUAY_X - 0.0035 * u * u, D0 + WATER_Y, RIVER[2] + QUAY_Z - 1.6 * smooth(u / 40)] }; }
+    case 8: return atSea(0, 80 - 0.16 * (f - 594), -Math.PI / 2);
+    case 9: return f < W.newyork - 6 ? atSea(0, 0 + 0.16 * (f - 653), Math.PI / 2, 1.8) : atSea(0, 220 + 0.16 * (f - 741), Math.PI / 2, 1.0);
+    case 10: case 11: return atSea(0, 40 - 0.12 * (f - 766), -Math.PI / 2);
+    case 17: return atSea(0, 60 - 0.12 * (f - 1370) - 0.004 * Math.max(0, f - W.shoved3) ** 2, -Math.PI / 2);
+    case 19: return moored(1 - smooth((f - W.came + 4) / 24), smooth((f - W.sails3 + 8) / 18), spin * (1 - smooth((f - W.came) / 20)));
+    case 20: return moored(0, 1, 0);
+    default: return null;
+  }
+};
+export const tankAt = (id: number, f: number): TankPose => {
+  const t = f / FPS, spin = t * 3.2;
+  if (id === 21) return { at: [SEA[0] + 70 - 0.12 * (f - 1793), D0 + WATER_Y, SEA[2] - 60], yaw: 0, rise: smooth((f - W.put2 + 6) / 30), spin };
+  if (id === 22) return { at: [SEA[0] + 40 - 0.1 * (f - 1948), D0 + WATER_Y, SEA[2] + BEACH_Z + 110], yaw: 0, rise: 1, spin };
+  return null;
+};
+/** a point in the ship's frame (x toward the stern, y up from the waterline, z to starboard) in world space */
+export const shipPt = (id: number, f: number, d: V3, steady = false): V3 => {
+  const s = shipAt(id, f)!;
+  const c = Math.cos(s.yaw), sn = Math.sin(s.yaw), y = d[1] + (steady ? 0 : d[2] * Math.sin(s.roll) - d[0] * Math.sin(s.pitch));
+  return [s.at[0] + d[0] * c + d[2] * sn, s.at[1] + y, s.at[2] - d[0] * sn + d[2] * c];
+};
+export const tankPt = (id: number, f: number, d: V3): V3 => {
+  const s = tankAt(id, f)!, c = Math.cos(s.yaw), sn = Math.sin(s.yaw);
+  return [s.at[0] + d[0] * c + d[2] * sn, s.at[1] + d[1], s.at[2] - d[0] * sn + d[2] * c];
+};
 
 // ---------------- shots ----------------
 export type Light = LightName;
-export type Crowd = "hook" | "board" | "streak" | "cabin" | "fast" | "air" | "squash" | "boil" | "paint" | "grew" | "felt" | "gapopen"
-  | "stretch" | "jar" | "lid" | "ruler" | "shrink" | "gapclose" | "idea" | "tuck" | "stuck" | "end";
+export type Crowd = "hook" | "chimneys" | "name" | "tall" | "nosail" | "stare" | "away" | "north" | "atlantic" | "luckily" | "unluckily"
+  | "spincard" | "kickcard" | "sweepcard" | "fastcard" | "towercard" | "forward" | "fuelcard" | "down" | "century" | "tanker" | "ending";
 export type ShotDef = { id: number; a: number; b: number; light: Light; crowd: Crowd; sunAz?: number; sunEl?: number; pool?: number; snow?: number };
 export const SHOTS: ShotDef[] = [
-  { id: 1, a: 0, b: 113, light: "day", crowd: "hook" },
-  { id: 2, a: 113, b: 240, light: "day", crowd: "board" },
-  { id: 3, a: 240, b: 283, light: "day", crowd: "streak" },
-  { id: 4, a: 283, b: 334, light: "day", crowd: "cabin", pool: 0.3 },
-  { id: 5, a: 334, b: 455, light: "day", crowd: "fast" },
-  { id: 6, a: 455, b: 511, light: "day", crowd: "air" },
-  { id: 7, a: 511, b: 634, light: "day", crowd: "squash" },
-  { id: 8, a: 634, b: 692, light: "day", crowd: "boil" },
-  { id: 9, a: 692, b: 824, light: "day", crowd: "paint" },
-  { id: 10, a: 824, b: 851, light: "day", crowd: "grew" },
-  { id: 11, a: 851, b: 906, light: "day", crowd: "felt", pool: 0.3 },
-  { id: 12, a: 906, b: 1034, light: "day", crowd: "gapopen", pool: 0.35 },
-  { id: 13, a: 1034, b: 1083, light: "day", crowd: "stretch" },
-  { id: 14, a: 1083, b: 1183, light: "day", crowd: "jar" },
-  { id: 15, a: 1183, b: 1312, light: "day", crowd: "lid" },
-  { id: 16, a: 1312, b: 1470, light: "day", crowd: "ruler" },
-  { id: 17, a: 1470, b: 1576, light: "golden", crowd: "shrink" },
-  { id: 18, a: 1576, b: 1614, light: "day", crowd: "gapclose", pool: 0.5 },
-  { id: 19, a: 1614, b: 1736, light: "day", crowd: "idea", pool: 0.5 },
-  { id: 20, a: 1736, b: 1780, light: "day", crowd: "tuck", pool: 0.5 },
-  { id: 21, a: 1780, b: 1874, light: "day", crowd: "stuck", pool: 0.5 },
-  { id: 22, a: 1874, b: 1916, light: "golden", crowd: "end" },
-  { id: 23, a: 1916, b: TOTAL, light: "day", crowd: "end", pool: 0.5 },
+  { id: 1, a: 0, b: 117, light: "day", crowd: "hook" },
+  { id: 2, a: 117, b: 181, light: "day", crowd: "chimneys" },
+  { id: 3, a: 181, b: 271, light: "day", crowd: "name" },
+  { id: 4, a: 271, b: 403, light: "day", crowd: "tall" },
+  { id: 5, a: 403, b: 481, light: "day", crowd: "nosail" },
+  { id: 6, a: 481, b: 552, light: "day", crowd: "stare" },
+  { id: 7, a: 552, b: 594, light: "day", crowd: "away" },
+  { id: 8, a: 594, b: 653, light: "day", crowd: "north" },
+  { id: 9, a: 653, b: 766, light: "day", crowd: "atlantic" },
+  { id: 10, a: 766, b: 826, light: "day", crowd: "luckily" },
+  { id: 11, a: 826, b: 926, light: "day", crowd: "unluckily" },
+  { id: 12, a: 926, b: 1004, light: "day", crowd: "spincard" },
+  { id: 13, a: 1004, b: 1059, light: "day", crowd: "kickcard" },
+  { id: 14, a: 1059, b: 1181, light: "day", crowd: "sweepcard" },
+  { id: 15, a: 1181, b: 1296, light: "day", crowd: "fastcard" },
+  { id: 16, a: 1296, b: 1370, light: "day", crowd: "towercard" },
+  { id: 17, a: 1370, b: 1451, light: "day", crowd: "forward" },
+  { id: 18, a: 1451, b: 1621, light: "day", crowd: "fuelcard" },
+  { id: 19, a: 1621, b: 1736, light: "day", crowd: "down" },
+  { id: 20, a: 1736, b: 1793, light: "golden", crowd: "century" },
+  { id: 21, a: 1793, b: 1948, light: "day", crowd: "tanker" },
+  { id: 22, a: 1948, b: TOTAL, light: "golden", crowd: "ending" },
 ];
 /** crossfades (frames) at place/time changes; a white 4-frame flash after the hook */
-export const XFADE: Record<number, number> = { 3: 10, 4: 12, 5: 10, 8: 8, 9: 12, 10: 8, 11: 10, 12: 10, 13: 8, 14: 8, 15: 8, 16: 8, 17: 14, 18: 10, 22: 12 };
-export const FLASH_AT = 113;
+export const XFADE: Record<number, number> = { 8: 12, 9: 10, 12: 8, 13: 8, 14: 8, 15: 8, 16: 8, 17: 10, 18: 8, 19: 12, 20: 12, 21: 12, 22: 12 };
+export const FLASH_AT = 117;
 
 export const shotAt = (f: number) => SHOTS.find((s) => f >= s.a && f < s.b) ?? SHOTS[SHOTS.length - 1];
 export const layersAt = (f: number): { id: number; alpha: number }[] => {
@@ -101,59 +135,12 @@ export const layersAt = (f: number): { id: number; alpha: number }[] => {
   }
   return [{ id: shotAt(f).id, alpha: 1 }];
 };
-/** which room a shot plays in (0 cabin, 1 cockpit), -1 outside */
-export const roomOf = (id: number) => (id === 4 || id === 11 ? 0 : id === 12 || (id >= 18 && id <= 21) || id === 23 ? 1 : -1);
-export const SKY_SHOTS = [1, 3, 5, 6, 7, 10, 17, 22];
-
-// ---------------- the plane ----------------
-/** where the plane is and how it looks: stretch 0..1 (shown x6 exaggerated), heat 0..1 (nose glow), paint 0..1 (white
- *  from the nose back; the rest bare metal), droop (nose down, rad), gear 0 up .. 1 down */
-export type PlanePose = { show: boolean; pos: V3; yaw: number; pitch: number; roll: number; stretch: number; heat: number; paint: number; droop: number; gear: number; clouds: number };
-export const planeAt = (id: number, f: number): PlanePose => {
-  const t = f / FPS;
-  const fly: PlanePose = { show: true, pos: [0, 0.25 * Math.sin(t * 0.9), 0], yaw: 0, pitch: 0.012 * Math.sin(t * 0.7), roll: 0.01 * Math.sin(t * 0.5), stretch: 1, heat: 0, paint: 1, droop: 0, gear: 0, clouds: t * 24 };
-  const park: PlanePose = { show: true, pos: add3(AP, [0, PARK_Y, 0]), yaw: 0, pitch: 0, roll: 0, stretch: 0, heat: 0, paint: 1, droop: 0.2, gear: 1, clouds: 0 };
-  switch (id) {
-    case 1: return { ...fly, stretch: smooth((f - W.grow + 2) / 16) };
-    case 2: return park;
-    case 3: return { ...fly, stretch: 0.6, heat: 0.1, clouds: t * 60 };
-    case 5: return { ...fly, stretch: 0.6, heat: 0.1 + 0.2 * smooth((f - W.effect) / 20), clouds: t * 60 };
-    case 6: return { ...fly, stretch: 0.3, heat: 0.25 + 0.25 * smooth((f - W.air) / 60) };
-    case 7: return { ...fly, stretch: 0.4 + 0.4 * smooth((f - W.heats) / 20), heat: 0.55 + 0.45 * smooth((f - W.whole) / 30) };
-    case 9: return { ...park, paint: 0.04 + 0.96 * smooth((f - W.painted + 10) / 90) };
-    case 10: return { ...fly, stretch: smooth((f - W.grew + 3) / 8), heat: 0.9 };
-    case 17: return { ...fly, pitch: -0.05 + 0.006 * Math.sin(t), stretch: 1 - smooth((f - W.shrank + 2) / 14), heat: 0.9 - 0.85 * smooth((f - W.cooled) / 40), clouds: t * 14 };
-    case 22: return { ...fly, stretch: 0, heat: 0, pitch: 0.02 };
-    default: return { ...fly, show: SKY_SHOTS.includes(id) };
-  }
-};
-
-// ---------------- the cockpit gap and the cap ----------------
-/** the gap 0 shut .. 1 wide open */
-export const gapAt = (id: number, f: number) => {
-  if (id === 12) return smooth((f - W.gap + 4) / 40);
-  if (id === 18) return 1 - smooth((f - W.closed + 6) / 16);
-  if (id === 19 || id === 20) return 1;
-  if (id === 21) return 1 - smooth((f - W.closed2 + 8) / 18);
-  return 0;
-};
-/** the cap: on the engineer's head (0), travelling from his hand into the gap (0..1 as u), squeezed by the closing
- *  gap (squash 0..1) */
-export type CapPose = { show: boolean; u: number; squash: number };
-export const capAt = (id: number, f: number): CapPose => {
-  if (id === 20) return { show: f >= W.tucked - 2, u: smooth((f - W.tucked + 2) / 14), squash: 0 };
-  if (id === 21) return { show: true, u: 1, squash: 1 - gapAt(21, f) };
-  if (id === 23) return { show: true, u: 1, squash: 1 };
-  return { show: false, u: 0, squash: 0 };
-};
 
 // ---------------- the posed props ----------------
-export type PropPose = { t: number; id: number; f: number; room: number; plane: PlanePose; gap: number; cap: CapPose; golden: boolean };
-export const propPose = (id: number, f: number): PropPose =>
-  ({ t: f / FPS, id, f, room: roomOf(id), plane: planeAt(id, f), gap: gapAt(id, f), cap: capAt(id, f), golden: SHOTS[id - 1].light === "golden" || id >= 18 });
+export type PropPose = { t: number; id: number; f: number; ship: ShipPose; tank: TankPose };
+export const propPose = (id: number, f: number): PropPose => ({ t: f / FPS, id, f, ship: shipAt(id, f), tank: tankAt(id, f) });
 /** no aurora in this short (world.ts reads it for the sky shader) */
 export const aurAt = (_id: number, _f: number) => 0;
-
 // ---------------- camera ----------------
 export type Cam = { pos: V3; look: V3; fov: number; roll: number };
 type Shot = Partial<Cam> & { pos: V3; look: V3 };
@@ -185,77 +172,70 @@ const dolly = (pos: V3, look: V3, k: number, rest: Partial<Cam> = {}): Shot =>
 const cam = (f0: number, pos: V3, look: V3, fov: number, roll = 0, rate = 0.0026, punch = 0.006) =>
   (f: number) => dolly(pos, look, pushK(f, f0, rate, punch), { fov, roll });
 const SC = (f0: number) => (f: number) => dolly(CARD_CAM, CARD_AT, pushK(f, f0, 0.0016), { fov: 40 });
-const Rm = (o: V3) => (d: V3): V3 => add3(o, d);
-const C = Rm(CAB), K = Rm(CK), A = Rm(AP);
+const L = (d: V3): V3 => add3(RIVER, d), Se = (d: V3): V3 => add3(SEA, d);
+/** a camera riding with the ship in shot id: offsets in the ship's own frame (x toward the stern, z to starboard) */
+const ride = (id: number, dp: V3, dl: V3, fov: number, roll = 0) => (f: number) => ({ pos: shipPt(id, f, dp, true), look: shipPt(id, f, dl, true), fov, roll });
+/** a camera riding with the tanker */
+const rideT = (id: number, dp: V3, dl: V3, fov: number, roll = 0) => (f: number) => ({ pos: tankPt(id, f, dp), look: tankPt(id, f, dl), fov, roll });
 /** a slow crane between two positions */
 const crane = (f0: number, p0: V3, p1: V3, look: V3, fov: number, dur: number, roll = 0) => (f: number) => {
   const u = glide((f - f0) / dur);
   return { pos: [p0[0] + (p1[0] - p0[0]) * u, p0[1] + (p1[1] - p0[1]) * u, p0[2] + (p1[2] - p0[2]) * u] as V3, look, fov, roll };
 };
-/** a camera that flies with the plane (it bobs; the lens rides along so the plane holds steady in frame) */
-const withPlane = (id: number, s: (f: number) => Shot) => (f: number): Shot => {
-  const p = planeAt(id, f).pos, c = s(f);
-  return { ...c, pos: add3(c.pos, [0, p[1] * 0.85, 0]), look: add3(c.look, [0, p[1], 0]) };
-};
-const G = Rm(SKYP);
+const S0 = STAITHE, HW = RIVER_W / 2;
+const Sp = (id: number, d: V3) => (f: number) => shipPt(id, f, d, true);
+void Sp;
 
 /** cut keys: [frame, camera] */
 const CAMS: Record<number, Key[]> = {
-  // 1 hook: Concorde above the clouds, from ahead and below its wing; cut closer as it grows
-  1: [{ f: 0, s: withPlane(1, crane(0, G([95, -16, 70]), G([80, -12, 58]), G([0, 2, 0]), 40, 110, -0.03)) },
-    { f: W.grow - 6, cut: true, s: withPlane(1, cam(W.grow - 6, G([58, -3, 44]), G([-2, 1, 0]), 42, 0.04, 0.002, 0.006)) }],
-  // 2 the airport: passengers walk out to the steps at the nose; the plane parked with its nose drooped
-  2: [{ f: 109, s: cam(109, A([27, 1.5, 12]), A([16.5, 3.4, 2]), 44, 0.02, 0.0015, 0.004) },
-    { f: W.newyork - 6, cut: true, s: cam(W.newyork - 6, A([-30, 2.0, 40]), A([6, 6, 0]), 44, -0.03, 0.002, 0.005) }],
-  // 3 twice the speed of sound: low behind the wing, the clouds racing back
-  3: [{ f: 236, s: withPlane(3, cam(236, G([-46, -7, 26]), G([14, 0, 0]), 44, 0.06, 0.003, 0.008)) }],
-  // 4 the cabin: champagne down the aisle; then the tiny window
-  4: [{ f: 279, s: cam(279, C([0.2, 1.7, -5.0]), C([0, 0.6, 2.2]), 52, 0.02) },
-    { f: W.tiny - 4, cut: true, s: cam(W.tiny - 4, C([0.45, 1.55, -0.5]), C([-1.2, 1.1, -1.2]), 50, -0.03, 0.003, 0.008) }],
-  // 5 over two thousand km/h: a low pass from ahead; cut to the nose 3/4 for "a side effect"
-  5: [{ f: 330, s: withPlane(5, crane(330, G([96, -9, 32]), G([62, -4, 20]), G([2, 1, 0]), 40, 64, -0.05)) },
-    { f: W.but - 4, cut: true, s: withPlane(5, cam(W.but - 4, G([52, 3, 18]), G([18, 0.5, 0]), 38, 0.03, 0.002, 0.005)) }],
-  // 6 the air can't get out of the way: close on the nose, air piling up ahead of it
-  6: [{ f: 451, s: withPlane(6, cam(451, G([46, 1.2, 9]), G([31.5, 0.3, 0]), 40, -0.03, 0.003, 0.008)) }],
-  // 7 it squashes against the nose and rubs along the skin (the lens slides back along the body); wide as it heats
-  7: [{ f: 507, s: withPlane(7, crane(507, G([40, 2.6, 6.5]), G([14, 3.4, 8.5]), G([4, 0.4, 0]), 40, 80, 0.03)) },
-    { f: W.whole - 4, cut: true, s: withPlane(7, cam(W.whole - 4, G([55, -8, 40]), G([0, 1, 0]), 40, -0.03, 0.002, 0.006)) }],
-  8: [{ f: 630, s: SC(630) }],
-  // 9 the paint: two painters on a lift rolling white over the bare metal (on the apron)
-  9: [{ f: 688, s: cam(688, A([7, 5.4, 13]), A([-2.5, 5.0, 0.5]), 40, -0.02, 0.0016, 0.004) }],
-  // 10 it still grew: from behind and below, the whole plane
-  10: [{ f: 820, s: withPlane(10, cam(820, G([-72, -12, 26]), G([8, 0, 0]), 42, -0.04, 0.002, 0.006)) }],
-  // 11 the passengers felt nothing (cabin, the aisle)
-  11: [{ f: 847, s: cam(847, C([-0.2, 1.5, -4.4]), C([0.1, 1.0, 1.2]), 44, -0.02) }],
-  // 12 unluckily, in the cockpit: the engineer at his console; cut square-on to the gap opening beside it
-  12: [{ f: 902, s: cam(902, K([-1.1, 1.5, -0.45]), K([1.0, 1.0, 0.6]), 50, 0.02) },
-    { f: W.gap - 6, cut: true, s: cam(W.gap - 6, K([-0.7, 1.25, 0.8]), K([1.45, 1.0, 1.1]), 44, -0.03, 0.003, 0.008) }],
-  13: [{ f: 1030, s: SC(1030) }],
-  14: [{ f: 1079, s: SC(1079) }],
-  15: [{ f: 1179, s: SC(1179) }],
-  16: [{ f: 1308, s: SC(1308) }],
-  // 17 golden: slowing and cooling, it shrinks back (from ahead and below)
-  17: [{ f: 1466, s: withPlane(17, crane(1466, G([84, -14, 58]), G([72, -9, 50]), G([0, 1, 0]), 40, 100, 0.03)) }],
-  // 18 the gap closes again
-  18: [{ f: 1572, s: cam(1572, K([-0.7, 1.25, 0.8]), K([1.45, 1.0, 1.1]), 44, 0.02, 0.003, 0.008) }],
-  // 19 the last flights: the engineer at his console, an idea
-  19: [{ f: 1610, s: cam(1610, K([-1.1, 1.5, -0.45]), K([0.9, 1.0, 0.5]), 50, -0.02) },
-    { f: W.engineers2 - 6, cut: true, s: cam(W.engineers2 - 6, K([-1.0, 1.5, -1.3]), K([0.6, 1.12, 0.4]), 44, 0.03, 0.003, 0.008) }],
-  // 20 he tucks his cap into the gap
-  20: [{ f: 1732, s: cam(1732, K([-0.75, 1.4, -0.95]), K([1.1, 0.95, 0.8]), 46, -0.02, 0.003, 0.008) }],
-  // 21 the plane cools, the gap closes on the cap (square-on); cut wide: he tugs, it's stuck
-  21: [{ f: 1776, s: cam(1776, K([0.0, 1.15, 0.95]), K([1.45, 1.0, 1.1]), 40, 0.02, 0.003, 0.008) },
-    { f: W.stuck - 4, cut: true, s: cam(W.stuck - 4, K([-0.9, 1.45, -1.2]), K([0.9, 0.95, 0.7]), 44, -0.03, 0.003, 0.008) }],
-  // 22 golden, the end: Concorde into the sunset; cut to the cap in the wall
-  22: [{ f: 1870, s: withPlane(22, crane(1870, G([75, 4, 30]), G([85, 7, 36]), G([2, 2, 0]), 40, 60, -0.02)) },
-  ],
-  // 23 the cap in the wall, 3/4 from the front: the brim, the badge and the dark slit
-  23: [{ f: W.one - 4, s: cam(W.one - 4, K([0.55, 1.18, 0.45]), K([1.36, 1.02, 1.06]), 44, 0.03, 0.003, 0.008) }],
+  // 1 hook: from along the quay, Flettner in the foreground, the schooner beyond with her sails up; the sails come down
+  1: [{ f: 0, s: cam(0, L([S0 + 21, 2.0, HW + 8]), L([S0 + 2, 7, 4]), 50, -0.02, 0.0016, 0.003) }],
+  // 2 the two towers rise out of the deck and start to spin: low from the far end of the quay
+  2: [{ f: 113, s: crane(113, L([S0 + 40, 2, HW + 30]), L([S0 + 34, 4, HW + 34]), L([S0 - 4, 9, 2]), 46, 60, 0.02) }],
+  // 3 Flettner on the quay, proud; cut to the stern three-quarter with both towers spinning
+  3: [{ f: 177, s: cam(177, L([S0 - 1.0, 2.35, HW + 7.6]), L([S0 - 2.4, 2.15, HW + 3.6]), 38, 0.03, 0.003, 0.008) },
+    { f: W.ship2 - 4, cut: true, s: cam(W.ship2 - 4, L([S0 + 34, 4.0, HW + 16]), L([S0 - 4, 7.5, 2]), 44, -0.02) }],
+  // 4 up at a tower beside the boathouse (taller than a house); cut to the deck at the tower's foot, the little motor
+  4: [{ f: 267, s: cam(267, L([S0 - 34, 2.2, 72]), L([S0 - 10, 11, 4]), 44, 0.03, 0.0008, 0.002) },
+    { f: W.little - 4, cut: true, s: ride(4, [-0.5, DECK + 2.4, 7.0], [-8.4, DECK + 1.6, 0.6], 46, -0.02) }],
+  // 5 no sails, no oars: side-on, the bare deck and the two towers
+  5: [{ f: 399, s: cam(399, L([S0 + 20, 3, HW + 46]), L([S0 - 4, 9, 2]), 46, 0.02) }],
+  // 6 the people of Kiel on the quay, staring up (from the deck)
+  6: [{ f: 477, s: cam(477, L([S0 + 18, 1.9, HW + 9]), L([S0 + 4, 2.6, HW + 3]), 44, -0.02, 0.0016, 0.003) }],
+  // 7 she sails away down the harbour: from the quay end, the crowd waving
+  7: [{ f: 548, s: cam(548, L([S0 + 22, 1.8, HW + 6]), L([S0 - 30, 5, 2]), 46, 0.02, 0.0015, 0.003) }],
+  // 8 the North Sea: riding off her quarter, the Scottish cliffs ahead
+  8: [{ f: 590, s: ride(8, [60, 12, 40], [-20, 7, 0], 46, 0.02) }],
+  // 9 the Atlantic: big seas, side-on; cut behind her as New York's towers come up ahead
+  9: [{ f: 649, s: ride(9, [8, 3.5, 36], [-4, 6, 0], 46, -0.03) }, { f: W.newyork - 6, cut: true, s: ride(9, [44, 9, 10], [-60, 9, 0], 44, 0.02) }],
+  // 10 luckily: the captain at ease on deck, the wind doing the work
+  10: [{ f: 762, s: ride(10, [14, DECK + 1.8, 4.6], [8, DECK + 1.6, 2.2], 40, 0.02) }],
+  // 11 unluckily: the motor at the foot of the tower; the captain scratches his head
+  11: [{ f: 822, s: ride(11, [-0.5, DECK + 2.4, 7.0], [-8.4, DECK + 1.6, 0.6], 46, -0.02) }],
+  12: [{ f: 922, s: SC(922) }],
+  13: [{ f: 1000, s: SC(1000) }],
+  14: [{ f: 1055, s: SC(1055) }],
+  15: [{ f: 1177, s: SC(1177) }],
+  16: [{ f: 1292, s: SC(1292) }],
+  // 17 the wind blows across the towers and shoves her forward: wide from abeam
+  17: [{ f: 1366, s: ride(17, [6, 5, 46], [-4, 7, 0], 46, 0.02) }],
+  18: [{ f: 1447, s: SC(1447) }],
+  // 19 back in harbour: the towers come down, the masts and sails go back up
+  19: [{ f: 1617, s: cam(1617, L([S0 + 26, 2.6, HW + 24]), L([S0 - 4, 8.0, 2]), 46, 0.02, 0.0012, 0.002) }],
+  // 20 golden: a schooner again at the quay, nearly a century goes by
+  20: [{ f: 1732, s: crane(1732, L([S0 + 20, 2.0, HW + 16]), L([S0 + 14, 4.5, HW + 22]), L([S0 - 4, 8, 2]), 46, 60, -0.02) }],
+  // 21 2018: a big tanker at sea; the rotors rise; cut low at the foot of a rotor, a sailor tiny beside it
+  21: [{ f: 1789, s: cam(1789, Se([-20, 14, 50]), Se([50, 16, -60]), 50, -0.02, 0.0006, 0.001) },
+    { f: W.thirty - 4, cut: true, s: rideT(21, [-6, TDECK + 1.8, 12], [-28, TDECK + 11, 0], 62, 0.03) }],
+  // 22 golden: Flettner on the beach, the tanker sailing past behind him
+  22: [{ f: 1944, s: cam(1944, Se([-1.0, 1.9, BEACH_Z + 0.8]), Se([12, 6, BEACH_Z + 100]), 46, 0.02, 0.0002, 0.0005) },
+    { f: W.now - 4, cut: true, s: cam(W.now - 4, Se([-0.2, 2.3, BEACH_Z + 3.0]), Se([0.6, 2.15, BEACH_Z + 7]), 38, -0.03, 0.003, 0.008) }],
 };
 
 // impact kicks: image offset flips sign every frame, decays to 0 in 7 f
-const KICKS: [number, number][] = [[T(W.grow), 0.2], [T(W.twice), 0.15], [T(W.squashes), 0.2], [T(W.heats), 0.25], [T(W.grew), 0.3],
-  [T(W.gap), 0.2], [T(W.shrank), 0.15], [T(W.closed2), 0.25], [T(W.stuck), 0.3], [T(W.hat), 0.15]];
+const KICKS: [number, number][] = [[T(W.off), 0.25], [T(W.chimneys), 0.25], [T(W.stared), 0.3], [T(W.newyork), 0.2], [T(W.dont), 0.3],
+  [T(W.sideways), 0.25], [T(W.curves), 0.2], [T(W.shoved2), 0.25], [T(W.forward), 0.3], [T(W.fortyfive), 0.25], [T(W.down), 0.3],
+  [T(W.tall2), 0.25], [T(W.on2), 0.3]];
 export const kickAt = (t: number) => {
   let a = 0;
   for (const [t0, g] of KICKS) {
@@ -276,12 +256,10 @@ export const camAt = (id: number, f: number): Cam => {
 // ---------------- lens ----------------
 export type Dof = { f: number; dur?: number; cInf: number; focus?: (f: number) => V3 };
 export const DOF: Dof[] = [
-  { f: 0, cInf: 3 }, { f: W.grow - 6, cInf: 4 }, { f: 109, cInf: 4 }, { f: W.newyork - 6, cInf: 3 }, { f: 236, cInf: 4 },
-  { f: 279, cInf: 8, focus: () => C([0.05, 1.2, -1.7]) }, { f: W.tiny - 4, cInf: 14 }, { f: 330, cInf: 3 }, { f: W.but - 4, cInf: 6 }, { f: 451, cInf: 8 },
-  { f: 507, cInf: 8 }, { f: W.whole - 4, cInf: 3 }, { f: 630, cInf: 10 }, { f: 688, cInf: 5 }, { f: 820, cInf: 3 },
-  { f: 847, cInf: 10 }, { f: 902, cInf: 10 }, { f: W.gap - 6, cInf: 14 }, { f: 1030, cInf: 10 }, { f: 1466, cInf: 3 },
-  { f: 1572, cInf: 14 }, { f: 1610, cInf: 10 }, { f: W.engineers2 - 6, cInf: 12 }, { f: 1732, cInf: 14 }, { f: 1776, cInf: 16 },
-  { f: W.stuck - 4, cInf: 10 }, { f: 1870, cInf: 3 }, { f: W.one - 4, cInf: 16 },
+  { f: 0, cInf: 5, focus: () => L([S0 + 15, 1.5, HW + 3.6]) }, { f: 113, cInf: 3 }, { f: 177, cInf: 13 }, { f: W.ship2 - 4, cInf: 3 },
+  { f: 267, cInf: 4 }, { f: W.little - 4, cInf: 12 }, { f: 399, cInf: 3 }, { f: 477, cInf: 5 }, { f: 548, cInf: 4 }, { f: 590, cInf: 3 },
+  { f: 762, cInf: 10 }, { f: 822, cInf: 12 }, { f: 922, cInf: 10 }, { f: 1366, cInf: 3 }, { f: 1447, cInf: 10 }, { f: 1617, cInf: 3 },
+  { f: 1732, cInf: 3 }, { f: 1789, cInf: 3 }, { f: W.thirty - 4, cInf: 6 }, { f: 1944, cInf: 6, focus: () => Se([0.6, 1.8, BEACH_Z + 7]) }, { f: W.now - 4, cInf: 13 },
 ];
 export const dofAt = (f: number) => {
   let i = 0; while (i + 1 < DOF.length && f >= DOF[i + 1].f) i++;
@@ -293,8 +271,8 @@ export const dofAt = (f: number) => {
 /** near framing objects (our own procedural props, sets.ts fgProp), visible while a <= f < b within one shot */
 export type Fg = { a: number; b: number; kit: string; pos: V3; s?: number; yaw?: number };
 export const FOREGROUND: Fg[] = [
-  { a: 1610, b: W.engineers2 - 6, kit: "seat", pos: K([-0.55, 0, -0.55]), s: 1.0, yaw: Math.PI },
-  { a: 688, b: 824, kit: "cones", pos: A([12, 0, 20]), s: 1.0, yaw: 0.4 },
+  { a: 0, b: 117, kit: "crates", pos: L([S0 + 17.5, 0.47, HW + 2.6]), s: 0.9, yaw: 0.4 },
+  { a: 548, b: 594, kit: "post", pos: L([S0 + 18.5, 0.47, HW + 3.6]), s: 1.0 },
 ];
-/** per-shot fog (near, far) override: the sky shots see far over the cloud deck */
-export const FOG_SHOT: Record<number, [number, number]> = { 1: [300, 2600], 3: [300, 2600], 5: [300, 2600], 6: [300, 2600], 7: [300, 2600], 10: [300, 2600], 17: [300, 2400], 22: [300, 2400], 2: [120, 900], 9: [120, 900] };
+/** per-shot fog (near, far) override: haze layers for depth in the wides */
+export const FOG_SHOT: Record<number, [number, number]> = { 1: [60, 420], 2: [60, 420], 3: [60, 420], 5: [60, 420], 7: [60, 420], 8: [80, 700], 9: [80, 900], 10: [80, 700], 11: [80, 700], 17: [80, 700], 19: [60, 420], 20: [60, 420], 21: [80, 800], 22: [80, 800] };
