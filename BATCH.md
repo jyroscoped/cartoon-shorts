@@ -31,3 +31,9 @@ Status: approved by score (FULL AUTO, auto mode) on 2026-12-07. Ready for BATCH 
 |---|---|---|---|---|---|
 | 1 | concorde | Concorde Ate Their Hats | ConcordeShort | short/concorde | done |
 | 2 | rotor | Can a Chimney Sail a Ship? | RotorShort | short/rotor | done |
+
+## Run summary (2026-12-07b, FULL AUTO, count 2)
+| short | duration | words/s | LUFS | true peak | QA | verifier R1 / R2 | YouTube (private) | thumbnail |
+|---|---|---|---|---|---|---|---|---|
+| concorde | 65.7 s | 3.69 | -15.0 | -1.4 dBFS | clean; 20 pops, all planned; 62 held frames (card holds) | 4.3 / 4.6 | https://youtube.com/shorts/XqC4CUvX1hY | set in Studio (frame 1765) |
+| rotor | 69.3 s | 3.62 | -15.0 | -1.4 dBFS | clean; 16 pops, all planned or benign | 5.1 / 5.5 | https://youtube.com/shorts/DFldYRYXKz0 | set in Studio (frame 2058) |
