@@ -1,13 +1,13 @@
-// The sets of "The Pendulum That Never Turned", our own storybook versions: a Paris square with the Pantheon's
-// portico, drum and dome on its north side; the Pantheon inside (a round hall under a coffered dome, the sand ring and
-// its rail in the middle of the floor); four rooms on one plan with different dressing (Foucault's stone cellar, the
-// tall Observatory hall, an office, the museum gallery with a marble floor). The pendulums, the scratch lines, the
-// crack and the office chair are hero.ts, posed per frame.
+// The sets of "The Librarian Who Measured the World", our own storybook versions: an Alexandria courtyard with
+// whitewashed flat-roofed houses, palms and market stalls round it and the Library's columned portico on its north
+// side, desert dunes beyond; the Library reading room (one room plan, scrolls on the shelves); Syene, a desert village
+// with a deep stone well whose water holds the noon sun. Eratosthenes' stick and its shadow are hero.ts, posed per
+// frame.
 import * as THREE from "three";
 import { Batch, V, lam, boxGeo, quad, tri, Kit, Ray, setSight, inTheWay, prop, house } from "../../engine/build";
 import { ctex, rng, planksHD, rep, jit, cobbleHD, grassHD, stoneHD, roofHD, waterNear, waterFar } from "../../engine/paint";
 import { NOINK } from "../../engine/ink";
-import { D0, ROOM, ROOM2, ROOM3, ROOM4, ROOM_H, OBS_H, MUS_H, PAN, PR, PWH, RING, RAIL, PZ, PropPose, V3 } from "./story";
+import { D0, ROOM, ROOM_H, PZ, WELL, WELL_R, WELL_D, PropPose, V3 } from "./story";
 const TRIB_Z = -12.5, TRIB_H = 1.7, TRIB_W = 22, RIVER: V3 = [700, D0, 700], RIVER_W = 96, WATER_Y = 0.05, SEA: V3 = [-700, D0, 1400], CLIFF_Z = -330, BEACH_Z = -312;
 import { Hero } from "./hero";
 
@@ -64,7 +64,7 @@ const square = (root: THREE.Object3D) => {
     // a worn sandy patch round the middle where the crowd stands, a cooler damp edge by the house fronts
     c.lerp(new THREE.Color("#f4e2c0"), 0.35 * (1 - sstep(8, 16, Math.hypot(x * 0.7, z))));
     const edge = Math.max(sstep(18, 24, -z), sstep(26, 30, z), sstep(38, 44, Math.abs(x)));
-    c.lerp(new THREE.Color("#c4c0c8"), 0.3 * edge);
+    c.lerp(new THREE.Color("#d8c4a0"), 0.3 * edge);
     cl.set([c.r, c.g, c.b], k * 3);
     uv.set([x / 4, z / 4], k * 2);
   }
@@ -73,10 +73,10 @@ const square = (root: THREE.Object3D) => {
   const g = new THREE.BufferGeometry();
   g.setAttribute("position", new THREE.BufferAttribute(pos, 3)); g.setAttribute("color", new THREE.BufferAttribute(cl, 3)); g.setAttribute("uv", new THREE.BufferAttribute(uv, 2));
   g.setIndex(idx); g.computeVertexNormals();
-  const m = new THREE.Mesh(g, lam("squareCobble", () => ({ map: cobbleHD(), vertexColors: true })));
+  const m = new THREE.Mesh(g, lam("squareCobble", () => ({ map: cobbleHD(), vertexColors: true, color: "#f2dfbc" })));
   m.receiveShadow = true; root.add(m);
   // meadow beyond the town
-  const gr = new THREE.Mesh(new THREE.PlaneGeometry(2400, 2400).rotateX(-Math.PI / 2), lam("meadow", () => ({ map: rep(grassHD(), 300, 300), color: "#a8bc84" })));
+  const gr = new THREE.Mesh(new THREE.PlaneGeometry(2400, 2400).rotateX(-Math.PI / 2), lam("desert", () => ({ map: rep(sandTex(), 300, 300), color: "#f0d9a8" })));
   gr.position.set(0, D0 - 0.06, 0); gr.receiveShadow = true; root.add(gr);
 };
 
@@ -156,7 +156,7 @@ const column = (b: Batch, x: number, y: number, z: number, h: number, r: number,
 };
 /** outside on the square's north side: steps, a portico of columns under a pediment, the main block, the drum ringed
  *  by columns, the dome and its lantern */
-const buildPantheonOut = (b: Batch) => {
+const buildLibrary = (b: Batch) => {
   const z0 = PZ, st = panStone();
   for (let k = 0; k < 4; k++) b.add(boxGeo(V(-17 + k * 0.5, D0, z0 + 6 - k * 0.6), V(17 - k * 0.5, D0 + 0.3 * (k + 1), z0 + 8 - k * 0.6)), st);
   const top = D0 + 1.2;
@@ -169,26 +169,13 @@ const buildPantheonOut = (b: Batch) => {
   b.add(quad(V(0, top + 25, z0 + 6.2), V(16.5, top + 18, z0 + 6.2), V(16.5, top + 18, z0 - 6), V(0, top + 25, z0 - 6)), domeLead());
   // the main block behind, the drum and the dome
   b.add(boxGeo(V(-22, D0, z0 - 46), V(22, D0 + 24, z0 - 6), 6), st);
-  const dc = z0 - 26, dy = D0 + 24;
-  b.add(new THREE.CylinderGeometry(13, 13, 3, 40).translate(0, dy + 1.5, dc), st);
-  b.add(new THREE.CylinderGeometry(10.5, 10.5, 11, 40).translate(0, dy + 3 + 5.5, dc), panPale());
-  for (let k = 0; k < 20; k++) { const a = (k / 20) * Math.PI * 2; column(b, 12 * Math.cos(a), dy + 3, dc + 12 * Math.sin(a), 10, 0.55); }
-  b.add(new THREE.CylinderGeometry(13, 13, 1.4, 40).translate(0, dy + 13.7, dc), st);
-  b.add(new THREE.SphereGeometry(10.8, 40, 16, 0, Math.PI * 2, 0, Math.PI / 2).scale(1, 1.08, 1).translate(0, dy + 14.4, dc), domeLead());
-  b.add(new THREE.CylinderGeometry(1.6, 1.8, 4, 16).translate(0, dy + 14.4 + 11.7 + 2, dc), panPale());
-  b.add(new THREE.SphereGeometry(1.8, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2).translate(0, dy + 14.4 + 15.7, dc), domeLead());
-  b.add(new THREE.ConeGeometry(0.3, 2.4, 8).translate(0, dy + 14.4 + 18.6, dc), lam("gold", () => ({ color: "#e3b23c" })));
-  // windows of the drum
-  for (let k = 0; k < 20; k++) { const a = ((k + 0.5) / 20) * Math.PI * 2; b.add(new THREE.BoxGeometry(1.2, 4, 0.2).rotateY(-a + Math.PI / 2).translate(10.55 * Math.cos(a), dy + 8, dc + 10.55 * Math.sin(a)), lam("lancet", () => ({ color: "#3a3550" }))); }
+  // a flat roof with a low parapet and a gilded acroterion on each corner of the pediment
+  b.add(boxGeo(V(-22.4, D0 + 24, z0 - 46.4), V(22.4, D0 + 25.2, z0 - 5.6)), panPale());
+  for (const x of [-16.5, 16.5]) b.add(new THREE.SphereGeometry(0.9, 12, 8).translate(x, top + 18.6, z0 + 6.2), lam("gold", () => ({ color: "#e3b23c" })));
+  b.add(new THREE.SphereGeometry(1.1, 12, 8).translate(0, top + 25.6, z0 + 6.2), lam("gold", () => ({ color: "#e3b23c" })));
+  // banners of the Library between the columns
+  for (const x of [-10, 10]) b.add(new THREE.PlaneGeometry(2.4, 8).translate(x, top + 9, z0 + 4.0), lam("libBanner", () => ({ color: "#2f6f8f", side: THREE.DoubleSide })));
 };
-const coffers = () => ctex("coffers", 512, 512, (g) => {
-  g.fillStyle = "#e9dfca"; g.fillRect(0, 0, 512, 512);
-  for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) {
-    const x = i * 128 + 14, y = j * 128 + 14;
-    g.fillStyle = "#cdbf9f"; g.fillRect(x, y, 100, 100); g.fillStyle = "#d9cdb0"; g.fillRect(x + 14, y + 14, 72, 72);
-    g.fillStyle = "#e3b23c"; g.beginPath(); g.arc(x + 50, y + 50, 7, 0, Math.PI * 2); g.fill();
-  }
-});
 const marble = (key: string, a: string, c: string) => ctex("marble" + key, 512, 512, (g, r) => {
   for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { g.fillStyle = (i + j) % 2 ? a : c; g.fillRect(i * 128, j * 128, 128, 128); }
   g.strokeStyle = "rgba(90,80,90,0.18)"; g.lineWidth = 2;
@@ -198,33 +185,34 @@ const sandTex = () => ctex("sand", 512, 512, (g, r) => {
   g.fillStyle = "#e8cf98"; g.fillRect(0, 0, 512, 512);
   for (let k = 0; k < 3000; k++) { g.fillStyle = r() < 0.5 ? "rgba(180,140,80,0.25)" : "rgba(255,240,200,0.3)"; g.fillRect(r() * 512, r() * 512, 2, 2); }
 });
-/** the hall: floor, walls with pilasters and high windows, the coffered dome, the sand ring and the rail */
-const buildPantheonIn = (root: THREE.Object3D) => {
-  const b = new Batch(), m = at(PAN);
-  b.add(new THREE.CircleGeometry(PR, 64).rotateX(-Math.PI / 2), lam("panFloor", () => ({ map: rep(marble("pan", "#e8dcc6", "#b9aa94"), 12, 12) })), m);
-  b.add(new THREE.CylinderGeometry(PR, PR, PWH, 64, 1, true), lam("panWall", () => ({ map: rep(stoneHD("panWallHD", ["#efe4cd", "#e6dac0", "#f2e8d4", "#e0d2b6"]), 16, 4), side: THREE.BackSide })), new THREE.Matrix4().makeTranslation(PAN[0], PAN[1] + PWH / 2, PAN[2]));
-  b.add(new THREE.SphereGeometry(PR, 64, 24, 0, Math.PI * 2, 0, Math.PI / 2), lam("panCoffer", () => ({ map: rep(coffers(), 16, 6), side: THREE.BackSide })), new THREE.Matrix4().makeTranslation(PAN[0], PAN[1] + PWH, PAN[2]));
-  for (let k = 0; k < 24; k++) {
-    const a = (k / 24) * Math.PI * 2, x = (PR - 0.6) * Math.cos(a), z = (PR - 0.6) * Math.sin(a);
-    column(b, x, 0, z, PWH - 3, 0.6, m);
-  }
-  b.add(new THREE.TorusGeometry(PR - 0.4, 0.5, 6, 64).rotateX(Math.PI / 2).translate(0, PWH - 1.2, 0), panPale(), m);
-  b.add(new THREE.TorusGeometry(PR - 0.3, 0.35, 6, 64).rotateX(Math.PI / 2).translate(0, PWH, 0), lam("gold", () => ({ color: "#e3b23c" })), m);
-  // high windows (emissive) and a few doors at floor level
-  for (let k = 0; k < 12; k++) {
-    const a = ((k + 0.5) / 12) * Math.PI * 2, x = (PR - 0.05) * Math.cos(a), z = (PR - 0.05) * Math.sin(a);
-    b.add(new THREE.PlaneGeometry(3, 6).rotateY(-a - Math.PI / 2).translate(x, PWH - 7, z), glow("panWin", "#fff4dc", 1.2), m);
-    if (k % 3 === 0) b.add(new THREE.PlaneGeometry(3, 5).rotateY(-a - Math.PI / 2).translate(x, 2.5, z), lam("panDoor", () => ({ color: "#5a3a2a" })), m);
-  }
-  // the sand ring: a low wooden rim, the sand; the rail round it on turned posts
-  b.add(new THREE.CylinderGeometry(RING, RING, 0.2, 48, 1, true).translate(0, 0.1, 0), lam("ringRim", () => ({ color: "#7a5236", side: THREE.DoubleSide })), m);
-  b.add(new THREE.TorusGeometry(RING, 0.06, 6, 48).rotateX(Math.PI / 2).translate(0, 0.2, 0), lam("ringRim", () => ({ color: "#7a5236", side: THREE.DoubleSide })), m);
-  b.add(new THREE.CircleGeometry(RING, 48).rotateX(-Math.PI / 2).translate(0, 0.195, 0), lam("sandTop", () => ({ map: rep(sandTex(), 2, 2) })), m);
-  for (let k = 0; k < 28; k++) { const a = (k / 28) * Math.PI * 2; b.add(new THREE.CylinderGeometry(0.05, 0.07, 1.0, 8).translate(RAIL * Math.cos(a), 0.5, RAIL * Math.sin(a)), woodD(), m); }
-  b.add(new THREE.TorusGeometry(RAIL, 0.05, 6, 64).rotateX(Math.PI / 2).translate(0, 1.0, 0), lam("railBrass", () => ({ color: "#c9983a" })), m);
-  b.build(root, true);
+// ---------------- the courtyard ----------------
+const WASH = ["#f4ecdc", "#efe2c6", "#f2e6d0", "#e9d6b4", "#f6efe2", "#e4cfa8"];
+const DOOR = ["#2f6f8f", "#8a4a2a", "#4a7a5a", "#b8863a"];
+/** a whitewashed flat-roofed house facing yaw: a block, a parapet, a door and dark windows, an awning now and then */
+const flatHouse = (b: Batch, x: number, z: number, yaw: number, w: number, d: number, h: number, si: number) => {
+  const across = Math.abs(Math.sin(yaw)) > 0.5, hx = (across ? d : w) / 2 + 0.6, hz = (across ? w : d) / 2 + 0.6;
+  if (inTheWay(x - hx, x + hx, D0, D0 + h + 1.2, z - hz, z + hz)) return;
+  const m = new THREE.Matrix4().compose(V(x, D0, z), new THREE.Quaternion().setFromAxisAngle(V(0, 1, 0), yaw), V(1, 1, 1));
+  const hh = h * 0.62, wall = lam("wash" + (si % 6), () => ({ map: stoneHD("washHD", ["#f6efe2", "#efe6d4", "#f8f2e6", "#ebe0cc"]), color: WASH[si % 6] }));
+  b.add(boxGeo(V(-w / 2, 0, -d / 2), V(w / 2, hh, d / 2), 4), wall, m);
+  b.add(boxGeo(V(-w / 2 - 0.1, hh, -d / 2 - 0.1), V(w / 2 + 0.1, hh + 0.5, d / 2 + 0.1)), wall, m);
+  const dark = lam("winDark", () => ({ color: "#3a3046" })), door = lam("door" + (si % 4), () => ({ color: DOOR[si % 4] }));
+  b.add(new THREE.BoxGeometry(1.1, 2.1, 0.08).translate(-w * 0.2, 1.05, d / 2 + 0.02), door, m);
+  for (const fx of [-0.3, 0.25]) b.add(new THREE.BoxGeometry(0.7, 0.9, 0.06).translate(w * fx + 0.6, hh * 0.68, d / 2 + 0.02), dark, m);
+  if (si % 3 === 0) b.add(new THREE.BoxGeometry(w * 0.6, 0.06, 1.2).rotateX(0.25).translate(w * 0.1, 2.6, d / 2 + 0.55), lam("awning" + (si % 4), () => ({ color: DOOR[(si + 1) % 4] })), m);
 };
-
+/** a date palm: a leaning ringed trunk and a crown of drooping fronds */
+const palm = (b: Batch, x: number, z: number, h: number, seed: number) => {
+  const lean = 0.12 * Math.sin(seed * 3.1), dir = seed * 1.7, trunk = lam("palmTrunk", () => ({ color: "#9a7a52" })), leaf = lam("palmLeaf", () => ({ color: "#4f9a4a", side: THREE.DoubleSide }));
+  const m = new THREE.Matrix4().compose(V(x, D0, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(lean * Math.cos(dir), 0, lean * Math.sin(dir))), V(1, 1, 1));
+  b.add(new THREE.CylinderGeometry(0.22, 0.32, h, 8).translate(0, h / 2, 0), trunk, m);
+  for (let k = 0; k < 4; k++) b.add(new THREE.TorusGeometry(0.27, 0.04, 4, 10).rotateX(Math.PI / 2).translate(0, h * (0.2 + 0.2 * k), 0), trunk, m);
+  for (let k = 0; k < 9; k++) {
+    const a = (k / 9) * TAU + seed, L = 2.6 + 0.5 * Math.sin(k + seed);
+    const g = new THREE.PlaneGeometry(L, 0.5).translate(L / 2, 0, 0).rotateZ(-0.45 - 0.15 * Math.sin(k * 2.3)).rotateY(a).translate(0, h, 0);
+    b.add(g, leaf, m);
+  }
+};
 // ---------------- the square ----------------
 const buildSquare = (root: THREE.Object3D, kit: Kit) => {
   square(root);
@@ -238,16 +226,16 @@ const buildSquare = (root: THREE.Object3D, kit: Kit) => {
       x += w + 0.25;
     }
   };
-  row(-44, 44, (cx, w, h, si) => house(b, cx, -24 - 4.5, 0, w, 9, h, si), [[-21, 21]]);
-  row(-44, 44, (cx, w, h, si) => house(b, cx, 30 + 4.5, Math.PI, w, 9, h, si), [[-6, -1]]);
-  row(-30, 34, (cz, w, h, si) => house(b, -44 - 4.5, cz, Math.PI / 2, w, 9, h, si), [[-4, 2]]);
-  row(-30, 34, (cz, w, h, si) => house(b, 44 + 4.5, cz, -Math.PI / 2, w, 9, h, si), [[-2, 4]]);
+  row(-44, 44, (cx, w, h, si) => flatHouse(b, cx, -24 - 4.5, 0, w, 9, h, si), [[-21, 21]]);
+  row(-44, 44, (cx, w, h, si) => flatHouse(b, cx, 30 + 4.5, Math.PI, w, 9, h, si), [[-6, -1]]);
+  row(-30, 34, (cz, w, h, si) => flatHouse(b, -44 - 4.5, cz, Math.PI / 2, w, 9, h, si), [[-4, 2]]);
+  row(-30, 34, (cz, w, h, si) => flatHouse(b, 44 + 4.5, cz, -Math.PI / 2, w, 9, h, si), [[-2, 4]]);
   // the next rows of roofs behind (seen from the crane)
-  row(-80, 80, (cx, w, h, si) => house(b, cx, -42 - r() * 3, 0, w, 9, h + 1.4, si), [[-34, 34]]);
-  row(-80, 80, (cx, w, h, si) => house(b, cx, 48 + r() * 3, Math.PI, w, 9, h, si), []);
-  row(-40, 44, (cz, w, h, si) => house(b, -64 - r() * 3, cz, Math.PI / 2, w, 9, h, si), []);
-  row(-40, 44, (cz, w, h, si) => house(b, 64 + r() * 3, cz, -Math.PI / 2, w, 9, h, si), []);
-  buildPantheonOut(b);
+  row(-80, 80, (cx, w, h, si) => flatHouse(b, cx, -42 - r() * 3, 0, w, 9, h + 1.4, si), [[-34, 34]]);
+  row(-80, 80, (cx, w, h, si) => flatHouse(b, cx, 48 + r() * 3, Math.PI, w, 9, h, si), []);
+  row(-40, 44, (cz, w, h, si) => flatHouse(b, -64 - r() * 3, cz, Math.PI / 2, w, 9, h, si), []);
+  row(-40, 44, (cz, w, h, si) => flatHouse(b, 64 + r() * 3, cz, -Math.PI / 2, w, 9, h, si), []);
+  buildLibrary(b);
   // stalls, barrels, crates and carts by the houses; lime trees at the corners; banners on the stand
   const I = new THREE.Matrix4();
   for (const [x, z, yaw, n] of [[-30, 22, Math.PI, "stall-red"], [-22, 23, Math.PI, "stall-green"], [26, 22, Math.PI, "stall-green"], [33, 21, Math.PI, "stall-red"], [-34, -17, 0, "stall-green"], [32, -17, 0, "stall-red"]] as const) prop(b, kit, n, x, D0, z, 3.2, yaw);
@@ -258,14 +246,14 @@ const buildSquare = (root: THREE.Object3D, kit: Kit) => {
     const k = r();
     if (k < 0.4) barrel(b, I, x, z, D0); else if (k < 0.7) { crate(b, I, x, z, D0, 0.6, r()); crate(b, I, x + 0.2, z, D0 + 0.6, 0.45, r()); } else prop(b, kit, "cart", x, D0, z, 2.0, r() * 6);
   }
-  for (const [x, z] of [[-36, -16], [36, -15], [-38, 22], [38, 23], [-24, -19], [22, -20]] as const) prop(b, kit, pick(["tree_oak", "tree_fat", "tree_default"]), x, D0, z, 9 + r() * 2, r() * 6);
+  for (const [x, z] of [[-36, -16], [36, -15], [-38, 22], [38, 23], [-24, -19], [22, -20], [-14, -20], [14, -21]] as const) if (!inTheWay(x - 1, x + 1, D0, D0 + 8, z - 1, z + 1, true)) palm(b, x, z, 7 + r() * 2, x + z);
   // hills and woods beyond the roofs
   const hill = new THREE.SphereGeometry(1, 28, 14, 0, TAU, 0, Math.PI / 2);
-  const hm = [lam("hillA", () => ({ color: "#78b257" })), lam("hillB", () => ({ color: "#6aa24e" })), lam("hillC", () => ({ color: "#8bbf63" }))];
+  const hm = [lam("duneA", () => ({ color: "#e8c88e" })), lam("duneB", () => ({ color: "#ddb97c" })), lam("duneC", () => ({ color: "#f0d39c" }))];
   ([[-360, 250, 190, 52, 120], [140, 380, 240, 64, 140], [430, 150, 170, 48, 130], [-440, -130, 190, 44, 150], [-90, -390, 250, 58, 140],
     [320, -330, 210, 54, 130], [520, -60, 160, 40, 120], [-560, 60, 200, 46, 140]] as const).forEach(([x, z, sx, sy, sz], i) =>
     b.add(hill, hm[i % 3], new THREE.Matrix4().compose(V(x, D0 - 2, z), new THREE.Quaternion(), V(sx, sy, sz))));
-  for (let i = 0; i < 90; i++) { const a = r() * TAU, d = 110 + r() * 160; prop(b, kit, pick(["tree_cone", "tree_default", "tree_oak", "tree_fat"]), Math.cos(a) * d * 1.3, D0, Math.sin(a) * d, 10 + r() * 6, r() * 6); }
+  for (let i = 0; i < 60; i++) { const a = r() * TAU, d = 100 + r() * 160; palm(b, Math.cos(a) * d * 1.3, Math.sin(a) * d, 8 + r() * 4, i); }
   b.build(root, true);
 };
 
@@ -478,20 +466,44 @@ export const fgProp = (name: string, s: number): THREE.Object3D | null => {
   return g;
 };
 
+// ---------------- Syene: the desert village and its well ----------------
+const buildWell = (root: THREE.Object3D) => {
+  const b = new Batch(), m = at(WELL), r = rng(240);
+  const stone = lam("wellStone", () => ({ map: stoneHD("wellStoneHD", ["#e2cfa8", "#d6c098", "#ead8b4", "#ccb48a"]) }));
+  // the well: a ring wall a metre high, the shaft (seen from inside), dark water with the sun in it
+  b.add(new THREE.CylinderGeometry(WELL_R + 0.3, WELL_R + 0.35, 1.0, 28, 1, true).translate(0, 0.5, 0), stone, m);
+  b.add(new THREE.CylinderGeometry(WELL_R, WELL_R, WELL_D + 1.0, 28, 1, true).translate(0, 1.0 - (WELL_D + 1.0) / 2, 0), lam("wellShaft", () => ({ map: stoneHD("wellStoneHD", ["#e2cfa8", "#d6c098", "#ead8b4", "#ccb48a"]), color: "#a89878", side: THREE.BackSide })), m);
+  b.add(new THREE.RingGeometry(WELL_R, WELL_R + 0.3, 28).rotateX(-Math.PI / 2).translate(0, 1.0, 0), stone, m);
+  b.add(new THREE.CircleGeometry(WELL_R, 28).rotateX(-Math.PI / 2).translate(0, -WELL_D, 0), lam("wellWater", () => ({ color: "#2f5f7f" })), m);
+  b.add(new THREE.CircleGeometry(WELL_R * 0.45, 24).rotateX(-Math.PI / 2).translate(0.05, -WELL_D + 0.01, 0.02), glow("wellSun", "#fff2b0", 2.2), m);
+  for (const s of [-1, 1]) b.add(new THREE.BoxGeometry(0.12, 1.9, 0.12).translate(s * (WELL_R + 0.15), 1.9, 0), woodD(), m);
+  b.add(new THREE.BoxGeometry(2 * WELL_R + 0.6, 0.12, 0.14).translate(0, 2.85, 0), woodD(), m);
+  b.add(new THREE.CylinderGeometry(0.16, 0.13, 0.26, 10).translate(-0.6, 1.15, 0.9), lam("barrel", () => ({ color: "#c08a5a" })), m);
+  // mud-brick houses round a dusty yard, palms, a road running east to west south of the well
+  const mud = ["#d9b47e", "#cfa66e", "#e2c08c"];
+  for (const [x, z, w, d, h, yaw] of [[-7, -6, 5, 4, 3.2, 0.2], [-1, -9, 6, 4, 3.6, 0], [6, -7, 5, 5, 3.0, -0.3], [9, 1, 4, 4, 2.8, -1.2], [-10.5, -2.6, 4, 4, 3.0, 1.3]] as const) {
+    const mm = new THREE.Matrix4().compose(V(WELL[0] + x, D0, WELL[2] + z), new THREE.Quaternion().setFromAxisAngle(V(0, 1, 0), yaw), V(1, 1, 1));
+    const wall = lam("mud" + (Math.abs(x) % 3), () => ({ map: stoneHD("mudHD", ["#f0dcb4", "#e8d2a6", "#f4e2c0", "#e2caa0"]), color: mud[Math.abs(x) % 3] }));
+    b.add(boxGeo(V(-w / 2, 0, -d / 2), V(w / 2, h, d / 2), 3), wall, mm);
+    b.add(new THREE.BoxGeometry(0.9, 1.8, 0.06).translate(0, 0.9, d / 2 + 0.02), lam("winDark", () => ({ color: "#3a3046" })), mm);
+  }
+  for (const [x, z] of [[-4, -3], [4.5, -4], [-11, -9], [12, -3], [-6, 8], [7, 9], [-16, 4], [16, 7]] as const) palm(b, WELL[0] + x, WELL[2] + z, 6 + 2 * r(), x * z);
+  b.add(new THREE.PlaneGeometry(120, 3).rotateX(-Math.PI / 2).translate(0, 0.012, 3.5), lam("road", () => ({ map: rep(sandTex(), 30, 1), color: "#d9bf8a" })), m);
+  b.build(root, true);
+  glowPlane(root, [WELL[0], WELL[1] - WELL_D + 0.02, WELL[2]], WELL_R * 1.6, WELL_R * 1.6, true, 0.6);
+};
+
 // ---------------- the static world ----------------
 export const buildSets = (root: THREE.Object3D, kit: Kit, rays: Ray[]) => {
   setSight(rays);
   buildSquare(root, kit);
   setSight([]);
-  buildPantheonIn(root);
-  buildRoom(root, ROOM, "cellar", "#b8aa94", "rgba(80,70,60,0.12)", false, ROOM_H, "stone", true);
-  buildRoom(root, ROOM2, "obs", "#c9c2a8", "rgba(250,245,225,0.16)", false, OBS_H, "parquet");
-  buildRoom(root, ROOM4, "office", "#9fb0a2", "rgba(240,240,220,0.14)", false, ROOM_H, "parquet");
-  buildRoom(root, ROOM3, "museum", "#a8b89a", "rgba(250,245,225,0.18)", true, MUS_H, "marble");
+  buildRoom(root, ROOM, "library", "#d9c49a", "rgba(120,90,50,0.12)", false, ROOM_H, "stone", true);
+  buildWell(root);
 };
 void buildRiver; void buildSea; void buildStand; void buildCathedral; void TRIB_W; void CLIFF_Z; void BEACH_Z; void RIVER_W; void WATER_Y; void SEA; void RIVER;
 /** chimney smoke columns: [top, puffs] */
-export const SMOKE: [V3, number][] = [[[-26, D0 + 16, -31], 5], [[12, D0 + 16.5, -31], 4], [[-30, D0 + 15, 37], 4], [[28, D0 + 15, 37], 4]];
+export const SMOKE: [V3, number][] = [];
 
 // ---------------- posed props ----------------
 export class ShortProps {

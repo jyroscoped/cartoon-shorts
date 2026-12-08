@@ -1,12 +1,12 @@
-// Timeline of "The Pendulum That Never Turned" (1851: Leon Foucault hangs a ball on a wire in his cellar, then at the
-// Paris Observatory, then from the dome of the Pantheon; a pin scratches the sand ring and each new line lands a little
-// to the right; the yo-yo on an office chair; the line goes round in about 32 hours in Paris; in 2010 the original
-// ball's wire snaps in the museum and it crashes into the marble floor): shots timed to the voice words
-// (voice/pendulum/words.json, frames = s x 30), the pendulums posed per frame, and the camera grammar of the earlier
-// shorts: smootherstep glides, every hold creeps in, big reframes are cuts, impacts are 7-frame kicks.
 import type { LightName } from "../../engine/lights";
+// Timeline of "The Librarian Who Measured the World" (about 240 BC: Eratosthenes, chief librarian at Alexandria, hears
+// that at noon on the longest day the sun shines straight down a well at Syene; on that day at noon a stick in
+// Alexandria casts a small shadow, about one fiftieth of a circle; the surveyors' 5,000 stadia times 50 gives the
+// Earth's girth; his colleagues nickname him Beta): shots timed to the voice words (voice/shadow/words.json, frames =
+// s x 30), the stick and its shadow posed per frame, and the camera grammar of the earlier shorts: smootherstep glides,
+// every hold creeps in, big reframes are cuts, impacts are 7-frame kicks.
 export const FPS = 30;
-export const TOTAL = 2040;
+export const TOTAL = 1945;
 export const D0 = 0.2; // ground level (m)
 export type V3 = [number, number, number];
 
@@ -16,130 +16,94 @@ export const easeOut = (u: number) => 1 - (1 - clamp01(u)) ** 4;
 const T = (f: number) => f / FPS;
 const add3 = (a: V3, b: V3): V3 => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
 
-// ---------------- key word frames (voice/pendulum/words.json) ----------------
+// ---------------- key word frames (voice/shadow/words.json) ----------------
 export const W = {
-  how: 0, prove: 10, floor: 19, feet: 37, spinning: 45,
-  y1851: 64, french: 98, physicist: 106, leon: 124, foucault: 134, idea: 158,
-  hang: 175, heavy: 180, ball: 188, wire: 211, swing: 237,
-  first: 252, tried: 262, cellar: 278, then: 300, paris: 313, observatory: 323,
-  then2: 350, went: 355, big: 361, pantheon: 379, giant: 397, domed: 409, building: 418, paris2: 430,
-  wire2: 450, sixtyseven: 460, metres: 479, long: 488, twentyeight: 511, kilo: 524, ball2: 535, pin: 548, underneath: 556,
-  sent: 578, invitations: 590, invited: 628, see: 643, earth: 652, turn: 658,
-  under: 673, ball3: 678, ring: 694, sand: 703, each: 725, swing2: 730, pin2: 742, scratched: 749, line: 763,
-  but: 778, new: 789, line2: 793, landed: 810, tiny: 820, bit: 831, right: 842, last: 852,
-  nobody: 871, touched: 883, just: 905, kept: 910, turning: 916,
-  luckily: 934, pendulum: 950, exactly: 980, pendulums: 1002, do: 1020,
-  unluckily: 1032, meant: 1057, everyone: 1063, watching: 1073, one: 1092, turning2: 1108,
-  you: 1124, once: 1132, starts: 1147, swinging: 1156, keeps: 1178, swinging2: 1185, same: 1195, way: 1205,
-  spin: 1215, slowly: 1220, office: 1238, chair: 1247, holding: 1265, swinging3: 1276, yoyo: 1288,
-  yoyo2: 1309, keeps2: 1321, swing3: 1331, its: 1351, you2: 1356, chair2: 1370, going: 1378, round: 1388,
-  pantheon2: 1405, chair3: 1424, and2: 1443, chair4: 1448, paris3: 1460,
-  paris4: 1481, line3: 1498, round2: 1528, about: 1539, thirtytwo: 1546, hours: 1563,
-  people: 1580, told: 1597, earth2: 1606, spins: 1612, now: 1632, watch: 1643, scratch: 1655, scratch2: 1674,
-  original: 1696, ball4: 1707, retired: 1723, museum: 1739,
-  then3: 1758, y2010: 1767, wire3: 1793, snapped: 1803, crashed: 1828, marble: 1846, floor2: 1856,
-  hundred: 1872, fifty: 1887, years: 1896, proving: 1908, floor3: 1921, moving: 1934, end: 1965, floor4: 1978, won: 1988,
+  over: 0, librarian: 35, measured: 51, whole: 60, earth: 68, with: 85, stick: 91,
+  name: 110, eratosthenes: 121, ran: 161, great: 170, library: 176, alexandria: 193, egypt: 218,
+  day: 241, heard: 250, strange: 256, story: 267, south: 281,
+  syene: 299, noon: 322, longest: 333, year: 351, sunlight: 368, straight: 385, down: 393, deep: 399, well: 406,
+  no: 418, shadow: 421, all: 434, sun: 451, directly: 463, overhead: 473,
+  so: 491, same: 502, noon2: 516, eratosthenes2: 536, stood: 556, stick2: 562, alexandria2: 574,
+  cast: 601, shadow2: 610, small: 628, but: 644, definitely: 649, shadow3: 662,
+  luckily: 680, easy: 704, measure: 714,
+  unluckily: 729, sun2: 746, two2: 765, different: 769, shadows: 776, unless: 798, ground: 806, curved: 818,
+  see: 837, sun3: 847, far: 859, away: 866, rays: 880, arrive: 896, side: 904, side2: 916,
+  push: 932, pencils: 941, flat: 958, table: 965, both: 989, stand: 995, straight2: 1003, up2: 1011,
+  push2: 1019, orange: 1036, lean: 1063, apart: 1068, earth2: 1087, orange2: 1099,
+  shadow5: 1120, leaned: 1127, seven: 1140, degrees: 1147, fiftieth: 1181, full: 1196, circle: 1202,
+  trip: 1223, alexandria3: 1234, syene2: 1255, fiftieth2: 1288, way: 1303, round: 1310, whole2: 1318, world: 1325,
+  surveyors: 1341, walking: 1354, perfectly: 1368, even: 1387, steps: 1392, paced: 1404, five: 1430, stadia: 1452,
+  fifty: 1469, times: 1476, five2: 1485, two4: 1514, hundred: 1518, thousand4: 1536, stadia2: 1545, round2: 1574,
+  nobody: 1591, knows: 1606, exactly: 1611, long: 1631, stadium: 1641, guesses: 1671, remarkably: 1696, close: 1716,
+  other: 1738, scholars: 1742, thank: 1755, nicknamed: 1772, beta: 1786, second: 1801, best: 1809, everything: 1819,
+  second2: 1836, best2: 1842, measuring: 1858, planet: 1869, stick3: 1885,
 };
 
 // ---------------- places ----------------
-/** a Paris square (houses round it, the Pantheon's portico and dome on its north side at z = PZ) */
+/** Alexandria: a courtyard (white houses round it, the Library's portico on its north side at z = PZ) */
 export const SQ: V3 = [0, D0, 0];
 export const PZ = -40;
-/** the Pantheon inside: a round hall of radius PR, walls to PWH, a hemispherical dome on them; the pendulum hangs from
- *  the crown, the sand ring (radius RING) and its rail (RAIL) in the middle of the floor */
-export const PAN: V3 = [400, D0, -800];
-export const PR = 26, PWH = 34, RING = 3.0, RAIL = 5.4;
-export const PIVOT_Y = PWH + PR - 1.5;
-/** interiors (one plan, different dressing): the cellar, the Observatory hall, the office, the museum */
-export const ROOM: V3 = [-900, D0, -700], ROOM2: V3 = [-900, D0, -300], ROOM3: V3 = [-900, D0, -1100], ROOM4: V3 = [-900, D0, -1500];
-export const ROOM_H = 4, OBS_H = 9, MUS_H = 8;
+/** where Eratosthenes plants his stick in the courtyard (stick STICK_H m tall) */
+export const STICK: V3 = [3, D0, -12];
+export const STICK_H = 1.5;
+/** Syene: a desert village with a deep well (radius WELL_R, WELL_D deep); the surveyors' road runs past it */
+export const WELL: V3 = [600, D0, 400];
+export const WELL_R = 0.9, WELL_D = 4.0;
+/** the Library reading room (one room plan, scrolls on the shelves) */
+export const ROOM: V3 = [-900, D0, -700];
+export const ROOM_H = 4.4;
 export const CARD_AT: V3 = [0, 150, 1500];
 export const CARD_CAM: V3 = [CARD_AT[0], CARD_AT[1], CARD_AT[2] + 7.6];
 
-// ---------------- the pendulums ----------------
-/** a pendulum: pivot, wire length, swing angle (rad), plane direction angle (rad, about y), ball radius */
-export type Pend = { pivot: V3; len: number; phi: number; theta: number; r: number; fall?: number } | null;
-export type Poses = { big: Pend; small: Pend; lines: number; chair: number; yoyo: number; spin: number; crack: number };
-const NOP: Poses = { big: null, small: null, lines: 0, chair: 0, yoyo: 0, spin: 0, crack: 0 };
-/** the Pantheon pendulum: a cartoon 4 s swing (the real one took 16 s), amplitude ~2.6 m at the floor; the plane turns
- *  clockwise seen from above (theta falls) one notch per half-swing from W.ring */
-export const BIG_T = 4.0, BIG_LEN = PIVOT_Y - 1.0, BIG_A = 2.6 / BIG_LEN, NOTCH = 0.06;
-export const THETA0 = 0.25;
-const SWING0 = W.ring - 30;
-export const bigTheta = (f: number) => THETA0 - NOTCH * Math.max(0, Math.floor((f - SWING0) / (BIG_T * FPS / 2)));
-/** scratch lines in the sand: one per half-swing since SWING0 (the ring is swept clean before) */
-export const linesAt = (f: number) => (f < SWING0 ? 0 : 1 + Math.floor((f - SWING0) / (BIG_T * FPS / 2)));
-const bigAt = (f: number, amp = 1): Pend => ({ pivot: [PAN[0], D0 + PIVOT_Y, PAN[2]], len: BIG_LEN, phi: amp * BIG_A * Math.sin((2 * Math.PI * f) / (BIG_T * FPS)), theta: bigTheta(f), r: 0.42 });
-/** the room pendulums: cellar (2.6 m), observatory (8 m), museum (5 m) */
-const smallAt = (o: V3, h: number, len: number, f: number, f0: number, amp: number, per: number, r = 0.22): Pend => {
-  const a = amp * smooth((f - f0) / 20);
-  return { pivot: [o[0], D0 + h - 0.05, o[2] - 0.6], len, phi: a * Math.sin((2 * Math.PI * Math.max(0, f - f0)) / (per * FPS)), theta: 0.5, r };
-};
+// ---------------- the stick ----------------
+/** stick: 0 = none, 0..1 = being pushed into the ground, 1 = standing; shadow: its length on the ground (m, drawn away
+ *  from the camera's sun); sun: the bright disc at the bottom of the well (0..1) */
+export type Poses = { stick: number; shadow: number; sun: number; held: boolean };
+const NOP: Poses = { stick: 0, shadow: 0, sun: 0, held: false };
+/** a cartoon noon shadow: the real one at 7.2 degrees is 0.19 m on a 1.5 m stick; drawn a touch longer so it reads */
+export const NOON_SHADOW = 0.34;
 export const posesAt = (id: number, f: number): Poses => {
   switch (id) {
-    case 1: return { ...NOP, big: bigAt(f, 0), lines: 0 };
-    case 2: return NOP;
-    case 3: return { ...NOP, small: smallAt(ROOM, ROOM_H, 2.6, f, W.swing - 6, 0.5, 2.4) };
-    case 4: return { ...NOP, small: smallAt(ROOM, ROOM_H, 2.6, f, 150, 0.5, 2.4) };
-    case 5: return { ...NOP, small: smallAt(ROOM2, OBS_H, 7.6, f, 200, 0.28, 3.4, 0.3) };
-    case 6: return NOP;
-    case 7: case 8: return { ...NOP, big: bigAt(f), lines: 0 };
-    case 9: case 10: case 11: case 12: case 13: case 19: return { ...NOP, big: bigAt(f), lines: linesAt(f), spin: id === 13 ? smooth((f - 1030) / 90) : 0 };
-    case 15: return { ...NOP, chair: (f - 1212) * 0.012, yoyo: 1 };
-    case 20: return { ...NOP, small: smallAt(ROOM3, MUS_H, 5.2, f, 0, 0.06, 3.0, 0.42) };
-    case 21: {
-      const p = smallAt(ROOM3, MUS_H, 5.2, f, 0, 0.06, 3.0, 0.42)!;
-      return { ...NOP, small: { ...p, fall: Math.max(0, f - W.snapped) }, crack: f >= W.crashed - 2 ? 1 : 0 };
-    }
-    case 22: return { ...NOP, small: { ...smallAt(ROOM3, MUS_H, 5.2, f, 0, 0, 3.0, 0.42)!, fall: 999 }, crack: f >= W.won - 2 ? 2 : 1 };
+    case 6: case 7: return { ...NOP, sun: 1 };
+    case 8: return { ...NOP, stick: f < W.stick2 - 8 ? 0 : smooth((f - (W.stick2 - 8)) / 10), shadow: 0 };
+    case 9: return { ...NOP, stick: 1, shadow: NOON_SHADOW * easeOut((f - (W.shadow2 - 4)) / 14) };
+    case 10: case 19: return { ...NOP, stick: 1, shadow: NOON_SHADOW };
+    case 21: return { ...NOP, stick: 1, shadow: 2.6 };
     default: return NOP;
   }
-};
-/** the ball's centre (and the pin's tip below it) */
-export const ballOf = (p: NonNullable<Pend>): V3 => {
-  const s = Math.sin(p.phi), c = Math.cos(p.phi);
-  return [p.pivot[0] + p.len * s * Math.cos(p.theta), p.pivot[1] - p.len * c, p.pivot[2] - p.len * s * Math.sin(p.theta)];
-};
-/** where a falling museum ball is (fall = frames since the snap): drops to the floor by W.crashed, a small bounce */
-export const fallOf = (p: NonNullable<Pend>, n: number): V3 => {
-  const b = ballOf({ ...p, phi: 0 }), h0 = b[1] - (D0 + p.r), tHit = W.crashed - W.snapped;
-  if (n <= tHit) return [b[0], b[1] - h0 * (n / tHit) ** 2, b[2]];
-  const k = n - tHit, bounce = k < 12 ? 0.35 * Math.sin((Math.PI * k) / 12) : 0, roll = 0.6 * smooth(k / 40);
-  return [b[0] + roll, D0 + p.r + bounce, b[2] + 0.2 * roll];
 };
 
 // ---------------- shots ----------------
 export type Light = LightName;
-export type Crowd = "hook" | "idea" | "hang" | "cellar" | "obs" | "outside" | "wire" | "invite" | "ring" | "right" | "nobody" | "luckily"
-  | "unluckily" | "keepcard" | "chair" | "chaircard" | "pariscard" | "hourscard" | "watch" | "museum" | "snap" | "ending";
+export type Crowd = "hook" | "name" | "libext" | "heard" | "syene" | "well" | "noshadow" | "plant" | "shadow" | "luckily"
+  | "twocard" | "rayscard" | "pencilcard" | "orangecard" | "anglecard" | "tripcard" | "surveyors" | "fiftycard" | "nobody" | "beta" | "ending";
 export type ShotDef = { id: number; a: number; b: number; light: Light; crowd: Crowd; sunAz?: number; sunEl?: number; pool?: number; snow?: number };
 export const SHOTS: ShotDef[] = [
-  { id: 1, a: 0, b: 62, light: "day", crowd: "hook", pool: 0.3 },
-  { id: 2, a: 62, b: 170, light: "day", crowd: "idea", pool: 0.3 },
-  { id: 3, a: 170, b: 250, light: "day", crowd: "hang", pool: 0.3 },
-  { id: 4, a: 250, b: 298, light: "day", crowd: "cellar", pool: 0.3 },
-  { id: 5, a: 298, b: 345, light: "day", crowd: "obs", pool: 0.3 },
-  { id: 6, a: 345, b: 445, light: "day", crowd: "outside" },
-  { id: 7, a: 445, b: 575, light: "day", crowd: "wire", pool: 0.3 },
-  { id: 8, a: 575, b: 670, light: "day", crowd: "invite" },
-  { id: 9, a: 670, b: 775, light: "day", crowd: "ring", pool: 0.3 },
-  { id: 10, a: 775, b: 865, light: "day", crowd: "right", pool: 0.3 },
-  { id: 11, a: 865, b: 930, light: "day", crowd: "nobody", pool: 0.3 },
-  { id: 12, a: 930, b: 1028, light: "day", crowd: "luckily", pool: 0.3 },
-  { id: 13, a: 1028, b: 1120, light: "day", crowd: "unluckily", pool: 0.3 },
-  { id: 14, a: 1120, b: 1212, light: "day", crowd: "keepcard" },
-  { id: 15, a: 1212, b: 1300, light: "day", crowd: "chair", pool: 0.3 },
-  { id: 16, a: 1300, b: 1400, light: "day", crowd: "chaircard" },
-  { id: 17, a: 1400, b: 1477, light: "day", crowd: "pariscard" },
-  { id: 18, a: 1477, b: 1578, light: "day", crowd: "hourscard" },
-  { id: 19, a: 1578, b: 1690, light: "day", crowd: "watch", pool: 0.3 },
-  { id: 20, a: 1690, b: 1755, light: "day", crowd: "museum", pool: 0.3 },
-  { id: 21, a: 1755, b: 1866, light: "day", crowd: "snap", pool: 0.3 },
-  { id: 22, a: 1866, b: TOTAL, light: "golden", crowd: "ending", pool: 0.3 },
+  { id: 1, a: 0, b: 104, light: "day", crowd: "hook" },
+  { id: 2, a: 104, b: 176, light: "day", crowd: "name", pool: 0.3 },
+  { id: 3, a: 176, b: 236, light: "day", crowd: "libext" },
+  { id: 4, a: 236, b: 296, light: "day", crowd: "heard", pool: 0.3 },
+  { id: 5, a: 296, b: 388, light: "day", crowd: "syene" },
+  { id: 6, a: 388, b: 416, light: "day", crowd: "well" },
+  { id: 7, a: 416, b: 490, light: "day", crowd: "noshadow" },
+  { id: 8, a: 490, b: 594, light: "day", crowd: "plant" },
+  { id: 9, a: 594, b: 678, light: "day", crowd: "shadow" },
+  { id: 10, a: 678, b: 728, light: "day", crowd: "luckily" },
+  { id: 11, a: 728, b: 832, light: "day", crowd: "twocard" },
+  { id: 12, a: 832, b: 928, light: "day", crowd: "rayscard" },
+  { id: 13, a: 928, b: 1016, light: "day", crowd: "pencilcard" },
+  { id: 14, a: 1016, b: 1116, light: "day", crowd: "orangecard" },
+  { id: 15, a: 1116, b: 1216, light: "day", crowd: "anglecard" },
+  { id: 16, a: 1216, b: 1338, light: "day", crowd: "tripcard" },
+  { id: 17, a: 1338, b: 1466, light: "day", crowd: "surveyors" },
+  { id: 18, a: 1466, b: 1588, light: "day", crowd: "fiftycard" },
+  { id: 19, a: 1588, b: 1722, light: "day", crowd: "nobody" },
+  { id: 20, a: 1722, b: 1834, light: "day", crowd: "beta", pool: 0.3 },
+  { id: 21, a: 1834, b: TOTAL, light: "golden", crowd: "ending" },
 ];
 /** crossfades (frames) at place/time changes; a white 4-frame flash after the hook */
-export const XFADE: Record<number, number> = { 3: 8, 5: 10, 6: 12, 7: 12, 8: 10, 9: 10, 14: 10, 15: 10, 16: 8, 17: 8, 18: 8, 19: 10, 20: 14, 22: 16 };
-export const FLASH_AT = 62;
+export const XFADE: Record<number, number> = { 3: 10, 4: 10, 5: 14, 8: 14, 11: 10, 12: 8, 13: 8, 14: 8, 15: 8, 16: 8, 17: 10, 18: 10, 19: 10, 20: 12, 21: 16 };
+export const FLASH_AT = 104;
 
 export const shotAt = (f: number) => SHOTS.find((s) => f >= s.a && f < s.b) ?? SHOTS[SHOTS.length - 1];
 export const layersAt = (f: number): { id: number; alpha: number }[] => {
@@ -188,66 +152,58 @@ const cam = (f0: number, pos: V3, look: V3, fov: number, roll = 0, rate = 0.0026
   (f: number) => dolly(pos, look, pushK(f, f0, rate, punch), { fov, roll });
 const SC = (f0: number) => (f: number) => dolly(CARD_CAM, CARD_AT, pushK(f, f0, 0.0016), { fov: 40 });
 const R = (o: V3) => (d: V3): V3 => add3(o, d);
-const Rm = R(ROOM), Ro = R(ROOM2), Ru = R(ROOM3), Rf = R(ROOM4), Pn = R(PAN), Sq = R(SQ);
+const Rm = R(ROOM), Wl = R(WELL), Sq = R(SQ), St = R(STICK);
 /** a slow crane between two positions */
 const crane = (f0: number, p0: V3, p1: V3, look0: V3, look1: V3, fov: number, dur: number, roll = 0) => (f: number) => {
   const u = glide((f - f0) / dur), L = (a: V3, b: V3): V3 => [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u];
   return { pos: L(p0, p1), look: L(look0, look1), fov, roll };
 };
-/** straight down on the sand ring, turning slowly about the view axis (roll) */
-const topDown = (f0: number, h: number, fov: number, roll0: number, droll: number) => (f: number) =>
-  ({ pos: Pn([0.001, h * pushK(f, f0, 0.0012) + 1, 0.01]) as V3, look: Pn([0, 0, 0]), fov, roll: roll0 + droll * (f - f0) });
-
 /** cut keys: [frame, camera] */
 const CAMS: Record<number, Key[]> = {
-  // 1 hook: straight down on Foucault standing on the Pantheon floor, the picture slowly turning about him
-  1: [{ f: 0, s: (f) => ({ pos: Pn([5.4, 1.5, 7.4 - 0.012 * f]), look: Pn([3.2, 1.5, 2.4]), fov: 50, roll: -0.08 + 0.003 * f }) }],
-  // 2 the cellar: Foucault at his bench by candlelight; the idea
-  2: [{ f: 58, s: cam(58, Rm([-1.2, 1.5, 2.6]), Rm([-1.6, 1.2, -1.6]), 46, 0.03, 0.002, 0.005) }],
-  // 3 he hangs a ball from the beam and lets it go
-  3: [{ f: 166, s: cam(166, Rm([1.4, 1.6, 2.8]), Rm([0.45, 1.4, -0.5]), 50, -0.03, 0.002, 0.004) }],
-  // 4 wide in the cellar, the ball swinging past him
-  4: [{ f: 246, s: cam(246, Rm([-2.6, 1.2, 3.2]), Rm([0.4, 1.4, -0.8]), 50, 0.02, 0.0018, 0.004) }],
-  // 5 the Observatory hall: a taller wire
-  5: [{ f: 294, s: cam(294, Ro([2.4, 1.4, 3.7]), Ro([-0.1, 3.0, -0.9]), 62, -0.03, 0.0018, 0.004) }],
-  // 6 the Pantheon from the square: a crane up from the crowd to the dome
-  6: [{ f: 341, s: crane(341, Sq([6, 1.6, 30]), Sq([2, 8, 48]), Sq([0, 6, PZ]), Sq([0, 24, PZ - 20]), 54, 96, 0.02) }],
-  // 7 inside: down the wire from the crown to the ball; cut at "pin" to the ball and its pin over the sand
-  7: [{ f: 441, s: crane(441, Pn([11, 27, 19]), Pn([6, 5, 12]), Pn([0, 1, 0]), Pn([0, 1.5, 0]), 50, 90, 0.03) },
-    { f: W.pin - 4, cut: true, s: (f) => { const b = ballOf(posesAt(7, f).big!); return { pos: [b[0] * 0.5 + PAN[0] * 0.5 + 0.6, D0 + 0.8, PAN[2] + 3.4] as V3, look: [b[0], b[1] - 0.25, b[2]] as V3, fov: 44, roll: -0.03 }; } }],
-  // 8 the square: Foucault hands out invitations to gentlemen in top hats
-  8: [{ f: 571, s: cam(571, Sq([-3.5, 1.5, -18]), Sq([1.2, 1.4, -27]), 46, 0.03, 0.002, 0.005) }],
-  // 9 the ring from above: the pin scratches a line on each swing
-  9: [{ f: 666, s: topDown(666, 9, 46, 0.0, 0.0) }],
-  // 10 closer from above: the lines fan clockwise
-  10: [{ f: 771, s: cam(771, Pn([1.4, 6.0, 5.2]), Pn([0, 0.2, -0.6]), 52, 0.02, 0.0016, 0.004) }],
-  // 11 the crowd at the rail, nobody touching
-  11: [{ f: 861, s: cam(861, Pn([0.5, 1.6, 9.0]), Pn([0, 1.2, -4.0]), 50, 0.02, 0.002, 0.004) }],
-  // 12 Foucault beaming beside the rail, the ball sweeping past
-  12: [{ f: 926, s: cam(926, Pn([3.4, 1.0, 9.6]), Pn([1.8, 1.7, 5.6]), 44, -0.03, 0.0018, 0.004) }],
-  // 13 unluckily: high over the floor, the whole hall with its crowd turning under the swing
-  13: [{ f: 1024, s: (f) => { const a = 0.9 * smooth((f - 1030) / 90), d = 17 - 0.02 * (f - 1024); return { pos: Pn([d * Math.sin(a), 12, d * Math.cos(a)]), look: Pn([0, 1.0, 0]), fov: 50, roll: 0.04 }; } }],
-  14: [{ f: 1116, s: SC(1116) }],
-  // 15 the office: a boy on a spinning office chair with a swinging yo-yo
-  15: [{ f: 1208, s: cam(1208, Rf([0.6, 1.3, 3.4]), Rf([0, 1.0, 0]), 46, 0.02, 0.0018, 0.004) }],
-  16: [{ f: 1296, s: SC(1296) }],
-  17: [{ f: 1396, s: SC(1396) }],
-  18: [{ f: 1473, s: SC(1473) }],
-  // 19 people watching at the rail; cut at "scratch" to the pin on the sand
-  19: [{ f: 1574, s: cam(1574, Pn([-1.2, 1.5, 8.6]), Pn([0.3, 1.2, -4.0]), 48, 0.03, 0.002, 0.004) },
-    { f: W.scratch - 4, cut: true, s: cam(W.scratch - 4, Pn([2.2, 0.55, 2.2]), Pn([0, 0.15, 0]), 44, 0.03, 0.002, 0.004) }],
-  // 20 the museum: the ball hangs over the marble; the curator dusts
-  20: [{ f: 1686, s: cam(1686, Ru([2.6, 1.4, 3.4]), Ru([0, 2.0, -0.6]), 50, -0.02, 0.0018, 0.004) }],
-  // 21 the wire snaps: low by the floor as it drops
-  21: [{ f: 1751, s: cam(1751, Ru([-2.0, 0.9, 3.2]), Ru([0, 1.6, -0.6]), 52, 0.03, 0.0016, 0.004) }],
-  // 22 golden: the ball in its dent, the curator kneeling; the crack runs on "won"
-  22: [{ f: 1862, s: cam(1862, Ru([2.4, 1.5, 3.8]), Ru([0.4, 0.7, -0.3]), 52, -0.03, 0.0012, 0.003) }],
+  // 1 hook: Eratosthenes in the courtyard holding up his stick, the Library behind; push in on "stick"
+  1: [{ f: 0, s: cam(0, Sq([4.2, 1.5, -7.0]), Sq([2.2, 1.7, -12.6]), 46, -0.04, 0.0022, 0.006) },
+    { f: W.with - 4, dur: 18, s: cam(W.with - 4, Sq([3.6, 1.6, -9.0]), Sq([2.4, 1.6, -12.6]), 42, -0.03, 0.002, 0.004) }],
+  // 2 the reading room: Eratosthenes with a scroll among the shelves
+  2: [{ f: 100, s: cam(100, Rm([1.4, 1.5, 2.8]), Rm([-0.8, 1.4, -1.6]), 48, 0.03, 0.002, 0.005) }],
+  // 3 the Library from the courtyard: a crane up its portico
+  3: [{ f: 172, s: crane(172, Sq([6, 1.6, 6]), Sq([2, 7, 16]), Sq([0, 6, PZ]), Sq([0, 14, PZ]), 54, 64, 0.02) }],
+  // 4 a traveller whispers the story from the south
+  4: [{ f: 232, s: cam(232, Rm([0.4, 1.4, 3.3]), Rm([-0.45, 1.5, -0.85]), 46, -0.03, 0.002, 0.005) }],
+  // 5 Syene: the well in the desert village at noon
+  5: [{ f: 292, s: cam(292, Wl([3.6, 1.8, 7.2]), Wl([0, 1.0, 0]), 50, 0.03, 0.0018, 0.004) }],
+  // 6 straight down the well: the sun in the water at the bottom
+  6: [{ f: 388, cut: true, s: (f) => ({ pos: Wl([0.05, 2.6 - 0.006 * (f - 388), 0.35]), look: Wl([0, -WELL_D + 0.2, 0]), fov: 50, roll: 0.02 * (f - 388) / 28 }) }],
+  // 7 a villager by the well at noon: no shadow at all; the sun overhead
+  7: [{ f: 412, s: cam(412, Wl([2.6, 1.2, 4.4]), Wl([1.4, 1.4, 1.2]), 48, -0.03, 0.002, 0.005) }],
+  // 8 Alexandria at noon: Eratosthenes pushes his stick into the ground
+  8: [{ f: 486, s: cam(486, St([2.4, 1.5, 4.8]), St([0.2, 1.2, 0]), 48, 0.03, 0.002, 0.005) }],
+  // 9 low by the stick's foot: a small shadow grows out of it
+  9: [{ f: 590, cut: true, s: cam(590, St([0.5, 1.25, 2.3]), St([-0.3, 0.3, -0.1]), 46, -0.03, 0.0018, 0.004) },
+    { f: W.small - 4, dur: 18, s: cam(W.small - 4, St([0.25, 0.95, 1.4]), St([-0.22, 0.05, -0.1]), 42, -0.03, 0.0016, 0.004) }],
+  // 10 Eratosthenes measures it, beaming
+  10: [{ f: 674, s: cam(674, St([-1.6, 1.3, 3.6]), St([0.2, 0.9, -0.2]), 46, -0.03, 0.0018, 0.005) }],
+  11: [{ f: 724, s: SC(724) }],
+  12: [{ f: 828, s: SC(828) }],
+  13: [{ f: 924, s: SC(924) }],
+  14: [{ f: 1012, s: SC(1012) }],
+  15: [{ f: 1112, s: SC(1112) }],
+  16: [{ f: 1212, s: SC(1212) }],
+  // 17 the surveyors pacing the desert road in step
+  17: [{ f: 1334, s: (f) => ({ pos: Wl([-14 + 0.045 * (f - 1334), 1.4, 9.0]), look: Wl([-12 + 0.05 * (f - 1334), 1.1, 2.0]), fov: 50, roll: 0.03 }) }],
+  18: [{ f: 1462, s: SC(1462) }],
+  // 19 the courtyard: Eratosthenes and the scholars at the stick, a shrug
+  19: [{ f: 1584, s: cam(1584, St([1.6, 1.5, 5.6]), St([-0.35, 1.3, 0]), 50, 0.03, 0.002, 0.005) }],
+  // 20 the reading room: the scholars give him his nickname
+  20: [{ f: 1718, s: cam(1718, Rm([2.0, 1.5, 3.6]), Rm([-0.4, 1.3, -0.4]), 50, -0.03, 0.002, 0.005) },
+    { f: W.beta - 4, dur: 16, s: cam(W.beta - 4, Rm([0.4, 1.5, 2.6]), Rm([-0.9, 1.5, -0.6]), 44, -0.03, 0.002, 0.004) }],
+  // 21 golden: Eratosthenes by his stick, a long evening shadow, the medal on his chest
+  21: [{ f: 1830, s: cam(1830, St([2.6, 1.4, 4.2]), St([-0.5, 1.1, -0.6]), 50, -0.03, 0.0014, 0.004) }],
 };
 
 // impact kicks: image offset flips sign every frame, decays to 0 in 7 f
-const KICKS: [number, number][] = [[T(W.spinning), 0.2], [T(W.idea), 0.25], [T(W.big), 0.35], [T(W.pin), 0.2], [T(W.invited), 0.2],
-  [T(W.right), 0.3], [T(W.touched), 0.2], [T(W.unluckily), 0.25], [T(W.chair4), 0.2], [T(W.hours), 0.2], [T(W.spins), 0.2],
-  [T(W.snapped), 0.35], [T(W.crashed), 0.7], [T(W.won), 0.35]];
+const KICKS: [number, number][] = [[T(W.stick), 0.3], [T(W.library), 0.25], [T(W.strange), 0.2], [T(W.down), 0.2], [T(W.overhead), 0.2],
+  [T(W.stick2), 0.35], [T(W.definitely), 0.25], [T(W.unluckily), 0.25], [T(W.curved), 0.25], [T(W.apart), 0.2], [T(W.fiftieth), 0.2],
+  [T(W.steps), 0.2], [T(W.round2), 0.25], [T(W.close), 0.2], [T(W.beta), 0.35], [T(W.second), 0.25], [T(W.stick3), 0.35]];
 export const kickAt = (t: number) => {
   let a = 0;
   for (const [t0, g] of KICKS) {
@@ -268,10 +224,9 @@ export const camAt = (id: number, f: number): Cam => {
 // ---------------- lens ----------------
 export type Dof = { f: number; dur?: number; cInf: number; focus?: (f: number) => V3 };
 export const DOF: Dof[] = [
-  { f: 0, cInf: 3 }, { f: 58, cInf: 8 }, { f: 166, cInf: 8 }, { f: 246, cInf: 5 }, { f: 294, cInf: 5 }, { f: 341, cInf: 2 },
-  { f: 441, cInf: 3 }, { f: W.pin - 4, cInf: 12 }, { f: 571, cInf: 7 }, { f: 666, cInf: 2 }, { f: 771, cInf: 2 }, { f: 861, cInf: 6 },
-  { f: 926, cInf: 8 }, { f: 1024, cInf: 2 }, { f: 1116, cInf: 10 }, { f: 1208, cInf: 8 }, { f: 1296, cInf: 10 }, { f: 1574, cInf: 6 },
-  { f: W.scratch - 4, cInf: 10 }, { f: 1686, cInf: 6 }, { f: 1751, cInf: 6 }, { f: 1862, cInf: 8 },
+  { f: 0, cInf: 6 }, { f: 100, cInf: 8 }, { f: 172, cInf: 2 }, { f: 232, cInf: 8 }, { f: 292, cInf: 4 }, { f: 388, cInf: 3 },
+  { f: 412, cInf: 6 }, { f: 486, cInf: 6 }, { f: 590, cInf: 12 }, { f: 674, cInf: 7 }, { f: 724, cInf: 10 }, { f: 1334, cInf: 4 },
+  { f: 1462, cInf: 10 }, { f: 1584, cInf: 6 }, { f: 1718, cInf: 8 }, { f: 1830, cInf: 7 },
 ];
 export const dofAt = (f: number) => {
   let i = 0; while (i + 1 < DOF.length && f >= DOF[i + 1].f) i++;
@@ -283,8 +238,7 @@ export const dofAt = (f: number) => {
 /** near framing objects (our own procedural props, sets.ts fgProp), visible while a <= f < b within one shot */
 export type Fg = { a: number; b: number; kit: string; pos: V3; s?: number; yaw?: number };
 export const FOREGROUND: Fg[] = [
-  { a: 58, b: 170, kit: "books", pos: Rm([-0.6, 0.95, 1.5]), s: 0.8, yaw: 0.4 },
-  { a: 571, b: 670, kit: "barrels", pos: Sq([-2.2, 0, -20]), s: 1.0, yaw: 0.8 },
+  { a: 1584, b: 1722, kit: "barrels", pos: St([-1.6, 0, 3.6]), s: 0.9, yaw: 0.8 },
 ];
 /** per-shot fog (near, far) override: haze layers for depth in the wides */
-export const FOG_SHOT: Record<number, [number, number]> = { 6: [80, 600], 8: [80, 600], 1: [200, 2000], 7: [200, 2000], 9: [200, 2000], 10: [200, 2000], 11: [200, 2000], 12: [200, 2000], 13: [200, 2000], 19: [200, 2000] };
+export const FOG_SHOT: Record<number, [number, number]> = { 3: [80, 600], 5: [60, 500], 17: [60, 500] };

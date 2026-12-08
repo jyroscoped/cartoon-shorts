@@ -1,6 +1,6 @@
-// The whole film as one three.js scene: sky, the sets (sets.ts: the market square of Regensburg in 1654 with its stand,
-// houses and cathedral towers, and the museum room), the ball, its pump and the chains posed every frame from the story
-// (hero.ts), chimney smoke, clouds and the cast.
+// The whole film as one three.js scene: sky, the sets (sets.ts: the courtyard before the Library of Alexandria, the
+// Library room and the well at Syene), the stick and its drawn noon shadow posed every frame from the story (hero.ts),
+// smoke, clouds and the cast.
 // update(id, f, camera) poses everything for shot `id` at frame f (pure function of id + f).
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
@@ -42,14 +42,13 @@ const haloTex = () => ctex("sunHalo", 256, 256, (g) => {
   g.putImageData(im, 0, 0);
 });
 /** per-shot sun override (camera-relative: az = degrees from the view direction toward screen right, el = elevation) */
-const SUN_SHOT: Record<number, { az?: number; el?: number }> = {
-  22: { az: 30, el: 10 },
-};
-/** world-fixed sun for the square: [x, z] toward the sun, elevation (deg). From the south-west, behind the usual lens
- *  side (+z), so faces turned to the camera are lit at a rake from screen left, the stand's front is in light, and the
- *  horses throw their contact shadows to the right; golden: low from the west for long shadows and rim light */
+const SUN_SHOT: Record<number, { az?: number; el?: number }> = {};
+/** world-fixed sun: [x, z] toward the sun, elevation (deg). The stick's drawn shadow falls along (-1, 0, -0.3), so the sun
+ *  stands at +x, +0.3z: high at Alexandria's noon, straight overhead at Syene (no shadows), low and golden at the end */
 const SUN_WORLD: Record<number, [number, number, number]> = {
-  6: [-0.5, 0.8, 42], 8: [-0.5, 0.8, 42],
+  8: [0.96, 0.29, 58], 9: [0.96, 0.29, 58], 10: [0.96, 0.29, 58], 19: [0.96, 0.29, 58],
+  5: [0.6, 0.4, 87], 6: [0.6, 0.4, 88], 7: [0.6, 0.4, 87],
+  21: [0.96, 0.29, 16],
 };
 /** this short's light: a warm (not orange) afternoon with deeper cool shade, and a honey (not orange) golden hour */
 const OVR: Partial<Record<LightName, Partial<LightPreset>>> = {

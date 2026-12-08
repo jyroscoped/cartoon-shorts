@@ -1,8 +1,9 @@
-// Effect drawings for "The Pendulum That Never Turned" (flat ink cards, no words or numerals): thought bubbles (a
-// pendulum, the Earth), a red cross, a clockwise arrow, an invitation card, dizzy swirls, a crack burst, and the
-// explainer cards (a swinging ball keeps its swing while the turntable under it turns; a boy on an office chair from
-// above, the yo-yo's swing staying put while the chair goes round; the Pantheon on a chair, then the chair is Paris on
-// the turning Earth; the sand ring's line sweeping all the way round while the sun and moon go over).
+// Effect drawings for "The Librarian Who Measured the World" (flat ink cards, no words or numerals): thought bubbles (a
+// sunlit well, the Earth), a sun, a green tick, a question mark, the Greek letter beta on a badge and a silver medal,
+// and the explainer cards (two sticks and two shadows on flat then curved ground; the far sun's rays arriving side by
+// side; two pencils standing straight up on a table, then leaning apart in an orange that turns into the Earth; the
+// shadow's small angle as one slice of fifty; the slice between Alexandria and Syene on the Earth; fifty steps of the
+// surveyors' distance going all the way round).
 import { Pen, INK } from "../../engine/toon";
 type P2 = [number, number];
 const TAU = Math.PI * 2;
@@ -81,7 +82,8 @@ export const fxBubble = (p: Pen, pop: number, kind: string, t = 0) => popIn(p, p
     for (const x of [200, 260, 320]) arrow(p, x, y + 70, x, y + 40, 12, "#bfe3f5", 4);
   } else if (kind === "plane") planeIcon(p, 260, 175, 1.1);
   else if (kind === "boat") { waves(p, 100, 420, 240, 10, 90); boatIcon(p, 260, 200, 1.1); }
-  else if (kind === "pend") { p.line([[260, 60], [300 + 40 * Math.sin(t * TAU), 230]], INK, 8); p.ell(300 + 40 * Math.sin(t * TAU), 250, 34, 34, BRASS, 7); p.line([[200, 300], [400, 300]], "#c9a46a", 10); }
+  else if (kind === "well") { sunIcon(p, 330, 95, 0.45, t); p.poly([[200, 200], [320, 200], [320, 300], [200, 300]], "#d9c49a", 7); p.ell(260, 200, 60, 16, "#2f5f7f", 6); for (const x of [235, 260, 285]) arrow(p, x + 40, 110, x, 190, 9, "#fff3b0", 4); }
+  else if (kind === "question") { p.arc(260, 150, 55, 55, 200, 400, 26, RED); p.line([[312, 168], [262, 215], [262, 250]], RED, 26); p.ell(262, 292, 16, 16, RED, 5); }
   else if (kind === "earth") earthIcon(p, 260, 185, 0.9, t);
   else if (kind === "coin") { p.ell(260, 190, 46, 46, BRASS, 8); p.ell(260, 190, 28, 28, null, 4); }
   else for (let i = 0; i < 3; i++) { const x = 150 + i * 100, y = 230 - i * 50, k = 0.6 + 0.25 * i; p.line([[x - 30 * k, y - 30 * k], [x + 30 * k, y - 30 * k], [x - 30 * k, y + 30 * k], [x + 30 * k, y + 30 * k]], BLUE, 12 * k); }
@@ -141,69 +143,131 @@ export const fxCrash = (p: Pen, u: number) => {
   }
 };
 
+// ---------------- shadow world fx ----------------
+const SAND = "#e8cf98", WOOD = "#a8743e", SHADE = "#5a5070", SILVER = "#c9ccd6", GREEN = "#4aa04a";
+/** a cartoon sun: disc and turning rays */
+export const sunIcon = (p: Pen, x: number, y: number, k: number, t = 0) => {
+  for (let i = 0; i < 10; i++) { const a = (i / 10) * TAU + t * 0.5; p.line([[x + 120 * k * Math.cos(a), y + 120 * k * Math.sin(a)], [x + 175 * k * Math.cos(a), y + 175 * k * Math.sin(a)]], "#ffc23a", 18 * k); }
+  p.ell(x, y, 95 * k, 95 * k, "#ffd54a", 9 * k);
+};
+/** the sun popping in (400 x 400) */
+export const fxSun = (p: Pen, pop: number, t: number) => popIn(p, pop, 200, 200, () => sunIcon(p, 200, 200, 0.95, t));
+/** a green tick (400 x 400) */
+export const fxCheck = (p: Pen, pop: number) => popIn(p, pop, 200, 200, () => p.line([[90, 210], [170, 290], [320, 110]], GREEN, 46));
+/** the letter beta on a round blue badge (400 x 400) */
+export const fxBeta = (p: Pen, pop: number) => popIn(p, pop, 200, 200, () => {
+  p.ell(200, 200, 170, 170, "#3f6fb5", 10); p.ell(200, 200, 140, 140, null, 5);
+  p.line([[160, 330], [160, 130]], "#ffffff", 30, false);
+  const g = p.g; g.save(); g.lineWidth = 30; g.strokeStyle = "#ffffff"; g.lineCap = "round"; g.beginPath();
+  g.moveTo(160, 130); g.bezierCurveTo(160, 70, 255, 70, 255, 130); g.bezierCurveTo(255, 175, 200, 190, 175, 192);
+  g.bezierCurveTo(270, 190, 275, 265, 245, 285); g.bezierCurveTo(215, 305, 170, 295, 160, 275); g.stroke(); g.restore();
+});
+/** a silver medal on a striped ribbon (400 x 400) */
+export const fxMedal = (p: Pen, pop: number) => popIn(p, pop, 200, 230, () => {
+  p.poly([[130, 30], [190, 30], [215, 190], [165, 200]], "#3f6fb5", 7); p.poly([[270, 30], [210, 30], [185, 190], [235, 200]], RED, 7);
+  p.ell(200, 270, 95, 95, SILVER, 9); p.ell(200, 270, 65, 65, "#e4e6ee", 5);
+  sparkle(p, 170, 240, 22, "#ffffff");
+});
+
 // ---------------- the explainer cards (900 x 1400) ----------------
-/** a turntable seen from above at (cx, cy) radius r turned by angle a, with a marker so the turn reads */
-const turntable = (p: Pen, cx: number, cy: number, r: number, a: number, col = "#c9a46a") => {
-  p.ell(cx, cy, r, r, col, 10);
-  p.ell(cx, cy, r * 0.12, r * 0.12, "#8a6a3e", 5);
-  for (let k = 0; k < 4; k++) { const b = a + (k * TAU) / 4; p.line([[cx + r * 0.2 * Math.cos(b), cy + r * 0.2 * Math.sin(b)], [cx + r * 0.9 * Math.cos(b), cy + r * 0.9 * Math.sin(b)]], "#a8844e", 8, false); }
-  p.ell(cx + r * 0.75 * Math.cos(a), cy + r * 0.75 * Math.sin(a), 30, 30, RED, 6);
+/** a stick standing on the ground at (x, y) tilted by a (rad, from vertical) with its shadow of length s along the ground */
+const stickAt = (p: Pen, x: number, y: number, a: number, h: number, s: number, gAng = 0) => {
+  if (s > 2) p.line([[x, y], [x - s * Math.cos(gAng), y + s * Math.sin(gAng)]], SHADE, 22, false);
+  p.line([[x, y], [x + h * Math.sin(a), y - h * Math.cos(a)]], WOOD, 16);
+  p.ell(x + h * Math.sin(a), y - h * Math.cos(a), 12, 12, "#6a4a2a", 4);
 };
-/** line 13: a ball swinging over a turning table (seen from above): its swing stays one line */
-export const fxKeepCard = (p: Pen, u: number, t: number) => {
-  card(p, "#eef3f6");
-  const cx = 450, cy = 760, r = 330, a = 0.9 * u;
-  turntable(p, cx, cy, r, a);
-  p.line([[cx - 300, cy - 120], [cx + 300, cy + 120]], "rgba(43,39,48,0.35)", 10, false);
-  const s = Math.sin(t * TAU * 0.7), bx = cx + 280 * s * Math.cos(0.38), by = cy + 280 * s * Math.sin(0.38);
-  p.ell(bx + 14, by + 18, 54, 44, "rgba(43,39,48,0.25)", 0);
-  p.ell(bx, by, 56, 56, BRASS, 8);
-  if (u > 0.3) { const k = clamp01((u - 0.3) * 3); arrow(p, cx - 150, 280, cx + 150 * (2 * k - 1), 280, 40 * k, ORANGE, 6); }
-};
-/** line 15: a boy on an office chair from above, turning; the yo-yo's swing line stays put */
-export const fxChairCard = (p: Pen, u: number, t: number) => {
-  card(p, "#f3efe6");
-  const cx = 450, cy = 720, a = -1.2 * u;
-  const g = p.g; g.save(); g.translate(cx, cy); g.rotate(a);
-  p.poly([[-150, -130], [150, -130], [150, 130], [-150, 130]], "#3f6fb5", 10);
-  p.poly([[-140, 130], [140, 130], [140, 190], [-140, 190]], "#2f5a98", 9);
-  p.ell(0, -10, 95, 95, "#f08a2c", 8); p.ell(0, -10, 70, 70, "#f5c9a0", 6); p.ell(0, -40, 72, 44, "#e2453c", 6);
-  p.line([[60, 40], [150, -160]], "#f08a2c", 26); p.ell(150, -170, 22, 22, "#f5c9a0", 5);
-  g.restore();
-  const hx = cx + 220 * Math.cos(a - 1.2), hy = cy + 220 * Math.sin(a - 1.2);
-  p.line([[hx - 230, hy], [hx + 230, hy]], "rgba(214,50,58,0.35)", 12, false);
-  const s = Math.sin(t * TAU * 0.7);
-  p.ell(hx + 200 * s, hy, 34, 34, RED, 7);
-  p.line([[hx, hy], [hx + 200 * s, hy]], "#ffffff", 5, false);
-  if (u > 0.4) { const pts: P2[] = []; for (let i = 0; i <= 16; i++) { const b = -0.4 - i * 0.12; pts.push([cx + 300 * Math.cos(b), cy + 300 * Math.sin(b)]); } p.line(pts, ORANGE, 18); }
-};
-/** line 16: the Pantheon sits on a chair; then the chair becomes Paris on the turning Earth */
-export const fxParisCard = (p: Pen, u: number, t: number) => {
-  card(p, "#eaf1f8");
+/** 11: one sun, two sticks. Flat ground: two different shadows is impossible (cross); curved ground: it works (tick) */
+export const fxTwoCard = (p: Pen, u: number, t: number) => {
+  card(p);
+  sunIcon(p, 450, 230, 0.7, t);
+  for (let i = 0; i < 5; i++) arrow(p, 250 + i * 100, 360, 250 + i * 100, 520, 12, "#ffc23a", 4);
   if (u < 0.5) {
-    p.poly([[300, 1060], [600, 1060], [600, 1110], [300, 1110]], "#3f6fb5", 9);
-    p.line([[450, 1110], [450, 1240]], "#2b2d36", 18); p.line([[340, 1260], [560, 1260]], "#2b2d36", 16);
-    p.poly([[320, 1060], [580, 1060], [580, 900], [320, 900]], "#f3ead8", 8);
-    for (let k = 0; k < 5; k++) p.poly([[335 + k * 52, 900], [355 + k * 52, 900], [355 + k * 52, 1060], [335 + k * 52, 1060]], "#e6dbc4", 4);
-    p.poly([[310, 900], [590, 900], [450, 840]], "#f3ead8", 7);
-    p.ell(450, 800, 80, 70, "#9aa6b8", 7);
-    turntable(p, 450, 1260, 0, 0);
+    p.poly([[100, 900], [800, 900], [800, 1000], [100, 1000]], SAND, 8);
+    stickAt(p, 300, 900, 0, 240, 30); stickAt(p, 600, 900, 0, 240, 150);
+    if (u > 0.25) cross(p, 450, 760, 0.9);
   } else {
-    const k = clamp01((u - 0.5) * 3);
-    earthIcon(p, 450, 720, 2.6 * k + 0.01, t * 0.5);
-    if (k > 0.6) { p.ell(470, 560, 22, 22, RED, 7); const pts: P2[] = []; for (let i = 0; i <= 18; i++) { const a = -2.8 + i * 0.16; pts.push([450 + 340 * Math.cos(a), 720 + 340 * Math.sin(a) * 0.35 - 200]); } p.line(pts, ORANGE, 16); }
+    const cx = 450, cy = 1500, R = 700, k = clamp01((u - 0.5) * 4);
+    p.ell(cx, cy, R, R, SAND, 8);
+    for (const [a, sl] of [[-0.18, 30], [0.18, 150]] as const) {
+      const x = cx + R * Math.sin(a), y = cy - R * Math.cos(a);
+      stickAt(p, x, y, a, 240, 30 + (sl - 30) * k * (a > 0 ? 1 : 0), -a);
+    }
+    if (u > 0.75) p.line([[360, 700], [420, 760], [540, 620]], GREEN, 30);
   }
 };
-/** line 17: the sand ring from above, its line sweeping all the way round while the sun and moon cross the sky */
-export const fxHoursCard = (p: Pen, u: number, t: number) => {
-  card(p, "#f6eedb");
-  const cx = 450, cy = 820, r = 300, a = -u * TAU;
-  p.ell(cx, cy, r + 20, r + 20, "#7a5236", 9); p.ell(cx, cy, r, r, "#e8cf98", 0);
-  const n = Math.floor(u * 40);
-  for (let k = 0; k <= n; k++) { const b = -(k / 40) * TAU; p.line([[cx - (r - 20) * Math.cos(b), cy - (r - 20) * Math.sin(b)], [cx + (r - 20) * Math.cos(b), cy + (r - 20) * Math.sin(b)]], "rgba(138,106,62,0.6)", 5, false); }
-  p.line([[cx - r * Math.cos(a), cy - r * Math.sin(a)], [cx + r * Math.cos(a), cy + r * Math.sin(a)]], "#8a6a3e", 10, false);
-  const sky = u * 1.35 * TAU;
-  for (const [ph, col] of [[0, "#ffd24a"], [Math.PI, "#e8ecf4"]] as const) { const b = sky + ph; if (Math.sin(b) > -0.1) p.ell(450 - 330 * Math.cos(b), 400 - 220 * Math.sin(b), 54, 54, col, 7); }
-  void t;
+/** 12: a far sun, its rays arriving side by side on the ground */
+export const fxRaysCard = (p: Pen, u: number, t: number) => {
+  card(p, "#eaf1f8");
+  sunIcon(p, 450, 170, 0.45 + 0.1 * (1 - u), t);
+  p.poly([[100, 1150], [800, 1150], [800, 1250], [100, 1250]], SAND, 8);
+  const k = clamp01(u * 1.6);
+  for (let i = 0; i < 6; i++) { const x = 170 + i * 112, y1 = 330 + (1120 - 330) * clamp01(k * 1.2 - i * 0.04); arrow(p, x, 330, x, Math.max(360, y1), 18, "#ffc23a", 5); }
 };
-void hsh; void boatIcon; void planeIcon; void waves;
+/** 13: a table seen from the front-above with two pencils standing straight up */
+const pencil = (p: Pen, x: number, y: number, a: number, L = 300) => {
+  const dx = Math.sin(a), dy = -Math.cos(a), nx = -dy * 18, ny = dx * 18;
+  p.poly([[x - nx, y - ny], [x + nx, y + ny], [x + nx + dx * L, y + ny + dy * L], [x - nx + dx * L, y - ny + dy * L]], "#f2c230", 6);
+  p.poly([[x + dx * L - nx, y + dy * L - ny], [x + dx * L + nx, y + dy * L + ny], [x + dx * (L + 40), y + dy * (L + 40)]], "#e8b48a", 5);
+  p.poly([[x - nx, y - ny], [x + nx, y + ny], [x + nx - dx * 24, y + ny - dy * 24], [x - nx - dx * 24, y - ny - dy * 24]], "#e2453c", 5);
+};
+export const fxPencilCard = (p: Pen, u: number) => {
+  card(p);
+  p.poly([[110, 860], [790, 860], [840, 1010], [60, 1010]], "#b8864a", 8);
+  p.poly([[60, 1010], [840, 1010], [840, 1060], [60, 1060]], "#8a5a34", 7);
+  const k = clamp01(u * 2.5);
+  if (k > 0) { pencil(p, 320, 930, 0, 320 * k); pencil(p, 580, 930, 0, 320 * k); }
+  if (u > 0.6) for (const x of [320, 580]) { p.line([[x - 60, 520], [x - 60, 600]], GREEN, 10); }
+};
+/** 14: the same two pencils pushed into an orange lean apart; the orange turns into the Earth */
+export const fxOrangeCard = (p: Pen, u: number, t: number) => {
+  card(p);
+  const cx = 450, cy = 880, R = 260, e = clamp01((u - 0.62) * 4);
+  if (e < 1) { p.ell(cx, cy, R, R, "#f39a2c", 9); p.ell(cx, cy - R + 20, 20, 12, "#5a8a3a", 4); for (let k = 0; k < 18; k++) p.dot(cx + 0.8 * R * Math.cos(k * 2.4), cy + 0.8 * R * Math.sin(k * 3.1), 4, "#e0822a"); }
+  if (e > 0) { const g = p.g; g.save(); g.globalAlpha = e; earthIcon(p, cx, cy, R / 110, t * 0.2); g.restore(); }
+  const k = clamp01(u * 3);
+  for (const a of [-0.38, 0.38]) pencil(p, cx + R * Math.sin(a), cy - R * Math.cos(a), a * k, 300);
+};
+/** 15: the stick and the sun's ray with the small angle between them, then that angle as one slice of fifty */
+export const fxAngleCard = (p: Pen, u: number, t: number) => {
+  card(p);
+  if (u < 0.5) {
+    p.poly([[100, 1100], [800, 1100], [800, 1180], [100, 1180]], SAND, 8);
+    const x = 450, y = 1100, a = 0.2;
+    p.poly([[x, y - 640], [x, y], [x - 640 * Math.tan(a) * 0 - 130, y]], "rgba(255,194,58,0.35)", 0);
+    p.line([[x + 640 * Math.sin(a), y - 640 * Math.cos(a)], [x - 130, y]], "#ffc23a", 14);
+    stickAt(p, x, y, 0, 560, 130);
+    p.arc(x, y - 560, 120, 120, 90, 90 + 11.5, 12, RED);
+    sunIcon(p, x + 700 * Math.sin(a), y - 700 * Math.cos(a) - 40, 0.4, t);
+  } else {
+    const cx = 450, cy = 760, R = 300, n = 50, k = clamp01((u - 0.5) * 3);
+    for (let i = 0; i < n; i++) {
+      const a0 = -Math.PI / 2 + (i / n) * TAU, a1 = a0 + TAU / n;
+      p.poly([[cx, cy], [cx + R * Math.cos(a0), cy + R * Math.sin(a0)], [cx + R * Math.cos(a1), cy + R * Math.sin(a1)]], i === 0 ? RED : i / n < k ? "#f6d98a" : "#fbf3e0", 2);
+    }
+    p.ell(cx, cy, R, R, null, 8);
+  }
+};
+/** 16: the Earth with Alexandria and Syene, parallel rays, the slice between them from the centre, a walking path */
+export const fxTripCard = (p: Pen, u: number, t: number) => {
+  card(p, "#eaf1f8");
+  const cx = 450, cy = 820, R = 300;
+  earthIcon(p, cx, cy, R / 110, t * 0.1);
+  const aA = -0.2, aS = 0.0, P = (a: number, r = R): P2 => [cx + r * Math.sin(a), cy - r * Math.cos(a)];
+  const k = clamp01(u * 2);
+  if (k > 0) p.poly([[cx, cy], P(aA, R * k + 1), P(aS, R * k + 1)], "rgba(214,50,58,0.55)", 5);
+  for (let i = 0; i < 4; i++) arrow(p, 330 + i * 80, 180, 330 + i * 80, 420, 12, "#ffc23a", 4);
+  for (const a of [aA, aS]) { const [x, y] = P(a); const [x2, y2] = P(a, R + 120); p.line([[x, y], [x2, y2]], WOOD, 14); }
+  if (u > 0.5) { const n = Math.floor((u - 0.5) * 2 * 12); for (let i = 0; i < n; i++) { const a = aA + ((aS - aA) * (i + 0.5)) / 12; const [x, y] = P(a, R + 30); p.ell(x, y, 9, 6, INK, 0); } }
+};
+/** 18: fifty copies of the surveyors' distance laid round the whole circle, filling one by one */
+export const fxFiftyCard = (p: Pen, u: number, t: number) => {
+  card(p);
+  const cx = 450, cy = 760, R = 320, n = 50, k = clamp01(u * 1.15);
+  earthIcon(p, cx, cy, 2.2, t * 0.1);
+  for (let i = 0; i < n; i++) {
+    const a0 = -Math.PI / 2 + (i / n) * TAU, a1 = a0 + TAU / n - 0.02, on = i / n < k;
+    const pts: P2[] = [[cx + R * Math.cos(a0), cy + R * Math.sin(a0)], [cx + (R + 60) * Math.cos(a0), cy + (R + 60) * Math.sin(a0)], [cx + (R + 60) * Math.cos(a1), cy + (R + 60) * Math.sin(a1)], [cx + R * Math.cos(a1), cy + R * Math.sin(a1)]];
+    p.poly(pts, on ? (i === 0 ? RED : "#f6d98a") : "#fbf3e0", 3);
+  }
+  if (u > 0.95) sparkle(p, cx, cy - R - 120, 60);
+};
