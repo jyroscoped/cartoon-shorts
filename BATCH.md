@@ -29,5 +29,5 @@ Status: approved by score (FULL AUTO, auto mode) on 2026-12-07. Ready for BATCH 
 ## Queue
 | # | name | title | composition | branch | status |
 |---|---|---|---|---|---|
-| 1 | concorde | Concorde Ate Their Hats | ConcordeShort | short/concorde | todo |
+| 1 | concorde | Concorde Ate Their Hats | ConcordeShort | short/concorde | building |
 | 2 | rotor | Can a Chimney Sail a Ship? | RotorShort | short/rotor | todo |
