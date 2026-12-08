@@ -752,7 +752,7 @@ def cues():
     gold = lambda d, r: jet_ext(d, r, 0.8, 0.7)
     PLACE = {1: "sky", 2: "airport", 3: "sky", 4: "cabin", 5: "sky", 6: "sky", 7: "sky", 8: "card", 9: "airport", 10: "sky",
              11: "cabin", 12: "cockpit", 13: "card", 14: "card", 15: "card", 16: "card", 17: "gold", 18: "cockpit", 19: "cockpit",
-             20: "cockpit", 21: "cockpit", 22: "gold"}
+             20: "cockpit", 21: "cockpit", 22: "gold", 23: "cockpit"}
     GEN = {"sky": (sky, -30, "outside: the engines and the rushing air"), "gold": (gold, -32, "outside at golden hour"),
            "airport": (airport_bed, -32, "the apron"), "cabin": (cabin_bed, -31, "the passenger cabin"),
            "cockpit": (cockpit_bed, -32, "the flight deck"), "card": (card_bed, -37, "the explainer cards")}
@@ -763,9 +763,6 @@ def cues():
             spans[-1][1] = b
         else:
             spans.append([a, b, PLACE[i]])
-    # the last shot cuts into the cockpit for the cap
-    spans[-1][1] = W["one"] - 4
-    spans.append([W["one"] - 4, T.TOTAL, "cockpit"])
     for (a, b, kind) in spans:
         gen, lvl, desc = GEN[kind]
         a0, b0 = max(0, a - 4), min(T.TOTAL, b + 4)

@@ -82,11 +82,12 @@ export const SHOTS: ShotDef[] = [
   { id: 15, a: 1183, b: 1312, light: "day", crowd: "lid" },
   { id: 16, a: 1312, b: 1470, light: "day", crowd: "ruler" },
   { id: 17, a: 1470, b: 1576, light: "golden", crowd: "shrink" },
-  { id: 18, a: 1576, b: 1614, light: "golden", crowd: "gapclose", pool: 0.35 },
-  { id: 19, a: 1614, b: 1736, light: "golden", crowd: "idea", pool: 0.35 },
-  { id: 20, a: 1736, b: 1780, light: "golden", crowd: "tuck", pool: 0.35 },
-  { id: 21, a: 1780, b: 1874, light: "golden", crowd: "stuck", pool: 0.35 },
-  { id: 22, a: 1874, b: TOTAL, light: "golden", crowd: "end", pool: 0.3 },
+  { id: 18, a: 1576, b: 1614, light: "day", crowd: "gapclose", pool: 0.5 },
+  { id: 19, a: 1614, b: 1736, light: "day", crowd: "idea", pool: 0.5 },
+  { id: 20, a: 1736, b: 1780, light: "day", crowd: "tuck", pool: 0.5 },
+  { id: 21, a: 1780, b: 1874, light: "day", crowd: "stuck", pool: 0.5 },
+  { id: 22, a: 1874, b: 1916, light: "golden", crowd: "end" },
+  { id: 23, a: 1916, b: TOTAL, light: "day", crowd: "end", pool: 0.5 },
 ];
 /** crossfades (frames) at place/time changes; a white 4-frame flash after the hook */
 export const XFADE: Record<number, number> = { 3: 10, 4: 12, 5: 10, 8: 8, 9: 12, 10: 8, 11: 10, 12: 10, 13: 8, 14: 8, 15: 8, 16: 8, 17: 14, 18: 10, 22: 12 };
@@ -101,7 +102,7 @@ export const layersAt = (f: number): { id: number; alpha: number }[] => {
   return [{ id: shotAt(f).id, alpha: 1 }];
 };
 /** which room a shot plays in (0 cabin, 1 cockpit), -1 outside */
-export const roomOf = (id: number) => (id === 4 || id === 11 ? 0 : id === 12 || (id >= 18 && id <= 21) ? 1 : -1);
+export const roomOf = (id: number) => (id === 4 || id === 11 ? 0 : id === 12 || (id >= 18 && id <= 21) || id === 23 ? 1 : -1);
 export const SKY_SHOTS = [1, 3, 5, 6, 7, 10, 17, 22];
 
 // ---------------- the plane ----------------
@@ -142,14 +143,14 @@ export type CapPose = { show: boolean; u: number; squash: number };
 export const capAt = (id: number, f: number): CapPose => {
   if (id === 20) return { show: f >= W.tucked - 2, u: smooth((f - W.tucked + 2) / 14), squash: 0 };
   if (id === 21) return { show: true, u: 1, squash: 1 - gapAt(21, f) };
-  if (id === 22) return { show: true, u: 1, squash: 1 };
+  if (id === 23) return { show: true, u: 1, squash: 1 };
   return { show: false, u: 0, squash: 0 };
 };
 
 // ---------------- the posed props ----------------
 export type PropPose = { t: number; id: number; f: number; room: number; plane: PlanePose; gap: number; cap: CapPose; golden: boolean };
 export const propPose = (id: number, f: number): PropPose =>
-  ({ t: f / FPS, id, f, room: roomOf(id), plane: planeAt(id, f), gap: gapAt(id, f), cap: capAt(id, f), golden: SHOTS[id - 1].light === "golden" });
+  ({ t: f / FPS, id, f, room: roomOf(id), plane: planeAt(id, f), gap: gapAt(id, f), cap: capAt(id, f), golden: SHOTS[id - 1].light === "golden" || id >= 18 });
 /** no aurora in this short (world.ts reads it for the sky shader) */
 export const aurAt = (_id: number, _f: number) => 0;
 
@@ -204,12 +205,12 @@ const CAMS: Record<number, Key[]> = {
   1: [{ f: 0, s: withPlane(1, crane(0, G([95, -16, 70]), G([80, -12, 58]), G([0, 2, 0]), 40, 110, -0.03)) },
     { f: W.grow - 6, cut: true, s: withPlane(1, cam(W.grow - 6, G([58, -3, 44]), G([-2, 1, 0]), 42, 0.04, 0.002, 0.006)) }],
   // 2 the airport: passengers walk out to the steps at the nose; the plane parked with its nose drooped
-  2: [{ f: 109, s: cam(109, A([46, 1.7, 30]), A([14, 4.2, 2]), 42, 0.02, 0.0015, 0.004) },
+  2: [{ f: 109, s: cam(109, A([27, 1.5, 12]), A([16.5, 3.4, 2]), 44, 0.02, 0.0015, 0.004) },
     { f: W.newyork - 6, cut: true, s: cam(W.newyork - 6, A([-30, 2.0, 40]), A([6, 6, 0]), 44, -0.03, 0.002, 0.005) }],
   // 3 twice the speed of sound: low behind the wing, the clouds racing back
   3: [{ f: 236, s: withPlane(3, cam(236, G([-46, -7, 26]), G([14, 0, 0]), 44, 0.06, 0.003, 0.008)) }],
   // 4 the cabin: champagne down the aisle; then the tiny window
-  4: [{ f: 279, s: cam(279, C([0.2, 1.8, -5.0]), C([0, 0.85, 2.2]), 52, 0.02) },
+  4: [{ f: 279, s: cam(279, C([0.2, 1.7, -5.0]), C([0, 0.6, 2.2]), 52, 0.02) },
     { f: W.tiny - 4, cut: true, s: cam(W.tiny - 4, C([0.45, 1.55, -0.5]), C([-1.2, 1.1, -1.2]), 50, -0.03, 0.003, 0.008) }],
   // 5 over two thousand km/h: a low pass from ahead; cut to the nose 3/4 for "a side effect"
   5: [{ f: 330, s: withPlane(5, crane(330, G([96, -9, 32]), G([62, -4, 20]), G([2, 1, 0]), 40, 64, -0.05)) },
@@ -218,7 +219,7 @@ const CAMS: Record<number, Key[]> = {
   6: [{ f: 451, s: withPlane(6, cam(451, G([46, 1.2, 9]), G([31.5, 0.3, 0]), 40, -0.03, 0.003, 0.008)) }],
   // 7 it squashes against the nose and rubs along the skin (the lens slides back along the body); wide as it heats
   7: [{ f: 507, s: withPlane(7, crane(507, G([40, 2.6, 6.5]), G([14, 3.4, 8.5]), G([4, 0.4, 0]), 40, 80, 0.03)) },
-    { f: W.whole - 4, cut: true, s: withPlane(7, cam(W.whole - 4, G([62, 16, 44]), G([0, 0, 0]), 40, -0.03, 0.002, 0.006)) }],
+    { f: W.whole - 4, cut: true, s: withPlane(7, cam(W.whole - 4, G([55, -8, 40]), G([0, 1, 0]), 40, -0.03, 0.002, 0.006)) }],
   8: [{ f: 630, s: SC(630) }],
   // 9 the paint: two painters on a lift rolling white over the bare metal (on the apron)
   9: [{ f: 688, s: cam(688, A([7, 5.4, 13]), A([-2.5, 5.0, 0.5]), 40, -0.02, 0.0016, 0.004) }],
@@ -239,15 +240,17 @@ const CAMS: Record<number, Key[]> = {
   18: [{ f: 1572, s: cam(1572, K([-0.7, 1.25, 0.8]), K([1.45, 1.0, 1.1]), 44, 0.02, 0.003, 0.008) }],
   // 19 the last flights: the engineer at his console, an idea
   19: [{ f: 1610, s: cam(1610, K([-1.1, 1.5, -0.45]), K([0.9, 1.0, 0.5]), 50, -0.02) },
-    { f: W.engineers2 - 6, cut: true, s: cam(W.engineers2 - 6, K([-0.9, 1.45, -1.2]), K([0.6, 0.95, 0.4]), 42, 0.03, 0.003, 0.008) }],
+    { f: W.engineers2 - 6, cut: true, s: cam(W.engineers2 - 6, K([-1.0, 1.5, -1.3]), K([0.6, 1.12, 0.4]), 44, 0.03, 0.003, 0.008) }],
   // 20 he tucks his cap into the gap
   20: [{ f: 1732, s: cam(1732, K([-0.75, 1.4, -0.95]), K([1.1, 0.95, 0.8]), 46, -0.02, 0.003, 0.008) }],
   // 21 the plane cools, the gap closes on the cap (square-on); cut wide: he tugs, it's stuck
   21: [{ f: 1776, s: cam(1776, K([0.0, 1.15, 0.95]), K([1.45, 1.0, 1.1]), 40, 0.02, 0.003, 0.008) },
     { f: W.stuck - 4, cut: true, s: cam(W.stuck - 4, K([-0.9, 1.45, -1.2]), K([0.9, 0.95, 0.7]), 44, -0.03, 0.003, 0.008) }],
   // 22 golden, the end: Concorde into the sunset; cut to the cap in the wall
-  22: [{ f: 1870, s: withPlane(22, crane(1870, G([50, 3, 40]), G([58, 6, 50]), G([0, 2, 0]), 40, 60, -0.02)) },
-    { f: W.one - 4, cut: true, s: cam(W.one - 4, K([0.2, 1.12, 0.95]), K([1.45, 1.0, 1.1]), 38, 0.03, 0.003, 0.008) }],
+  22: [{ f: 1870, s: withPlane(22, crane(1870, G([75, 4, 30]), G([85, 7, 36]), G([2, 2, 0]), 40, 60, -0.02)) },
+  ],
+  // 23 the cap in the wall, 3/4 from the front: the brim, the badge and the dark slit
+  23: [{ f: W.one - 4, s: cam(W.one - 4, K([0.72, 1.2, 0.55]), K([1.42, 1.02, 1.1]), 40, 0.03, 0.003, 0.008) }],
 };
 
 // impact kicks: image offset flips sign every frame, decays to 0 in 7 f
@@ -274,7 +277,7 @@ export const camAt = (id: number, f: number): Cam => {
 export type Dof = { f: number; dur?: number; cInf: number; focus?: (f: number) => V3 };
 export const DOF: Dof[] = [
   { f: 0, cInf: 3 }, { f: W.grow - 6, cInf: 4 }, { f: 109, cInf: 4 }, { f: W.newyork - 6, cInf: 3 }, { f: 236, cInf: 4 },
-  { f: 279, cInf: 10 }, { f: W.tiny - 4, cInf: 14 }, { f: 330, cInf: 3 }, { f: W.but - 4, cInf: 6 }, { f: 451, cInf: 8 },
+  { f: 279, cInf: 8, focus: () => C([0.05, 1.2, -1.7]) }, { f: W.tiny - 4, cInf: 14 }, { f: 330, cInf: 3 }, { f: W.but - 4, cInf: 6 }, { f: 451, cInf: 8 },
   { f: 507, cInf: 8 }, { f: W.whole - 4, cInf: 3 }, { f: 630, cInf: 10 }, { f: 688, cInf: 5 }, { f: 820, cInf: 3 },
   { f: 847, cInf: 10 }, { f: 902, cInf: 10 }, { f: W.gap - 6, cInf: 14 }, { f: 1030, cInf: 10 }, { f: 1466, cInf: 3 },
   { f: 1572, cInf: 14 }, { f: 1610, cInf: 10 }, { f: W.engineers2 - 6, cInf: 12 }, { f: 1732, cInf: 14 }, { f: 1776, cInf: 16 },

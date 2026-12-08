@@ -12,7 +12,7 @@ Voice = `voice/concorde/voice.wav`, gain only (no EQ, no compression, no pitch).
 ## Master loudness (own BS.1770-4 meter)
 - Integrated **-15.0 LUFS**, true peak **-1.5 dBTP**, LRA 1.5 LU, max momentary -10.4 LUFS, max short-term -13.8 LUFS
 - Stems: voice -14.7 LUFS, music -25.6 LUFS, sfx -40.5 LUFS (voice gain +6.15 dB, same gain on every stem)
-- Master limiter (4x oversampled look-ahead, ceiling -1.5 dBTP): max gain reduction 5.99 dB, active (>0.1 dB) on 19.66 % of samples, >0.5 dB on 9.08 %
+- Master limiter (4x oversampled look-ahead, ceiling -1.5 dBTP): max gain reduction 6.04 dB, active (>0.1 dB) on 19.70 % of samples, >0.5 dB on 9.12 %
 
 ffmpeg ebur128 cross-check:
 ```
@@ -34,15 +34,15 @@ bed = music + sfx. margin = voice - bed (integrated over the section). speech me
 
 | section (shots) | time s | voice | music | sfx | bed | margin LU | speech median LU | speech p10 LU |
 |---|---|---|---|---|---|---|---|---|
-| hook (1) | 0.00-3.77 | -14.3 | -24.8 | -40.9 | -24.7 | 10.4 | 9.2 | 5.2 |
+| hook (1) | 0.00-3.77 | -14.3 | -24.8 | -40.9 | -24.7 | 10.4 | 9.2 | 5.1 |
 | jet set (2-5) | 3.77-15.17 | -15.1 | -25.6 | -39.3 | -25.4 | 10.3 | 9.9 | 6.8 |
 | heat (6-8) | 15.17-23.07 | -14.7 | -25.7 | -40.7 | -25.6 | 10.9 | 10.7 | 6.1 |
 | paint (9-11) | 23.07-30.20 | -14.4 | -24.9 | -41.2 | -24.8 | 10.4 | 10.4 | 5.1 |
-| gap (12) | 30.20-34.47 | -14.9 | -25.9 | -39.5 | -25.7 | 10.8 | 11.2 | 6.8 |
-| cards (13-16) | 34.47-49.00 | -14.8 | -26.8 | -43.2 | -26.7 | 11.9 | 11.7 | 7.5 |
+| gap (12) | 30.20-34.47 | -14.9 | -25.9 | -39.5 | -25.7 | 10.8 | 11.3 | 6.8 |
+| cards (13-16) | 34.47-49.00 | -14.8 | -26.8 | -43.3 | -26.7 | 11.9 | 11.7 | 7.5 |
 | shrink (17-18) | 49.00-53.80 | -13.9 | -24.9 | -41.1 | -24.9 | 11.0 | 10.3 | 6.1 |
 | caps (19-21) | 53.80-62.47 | -14.8 | -25.3 | -42.1 | -25.2 | 10.4 | 10.4 | 5.8 |
-| end (22) | 62.47-65.67 | -14.6 | -23.8 | -42.7 | -23.7 | 9.1 | 10.4 | 6.9 |
+| end (22-23) | 62.47-65.67 | -14.7 | -23.8 | -44.6 | -23.7 | 9.1 | 10.5 | 6.9 |
 
 ## Music map (original tune, D major, 112 bpm)
 Music target per section, LU under the voice (after a -3 dB speech duck keyed from words.json): hook -10.5, jetset -10.5, heat -11.0, paint -10.5, gap -11.0, explain -12.0, shrink -11.0, caps -10.5, finale -10.0. Applied section gains (dB): hook -10.2, jetset -11.5, heat -11.5, paint -9.8, gap -10.2, explain -11.9, shrink -8.1, caps -8.4, finale -12.0.
@@ -142,5 +142,4 @@ Level convention: every EVENT has a naive level (LU vs the voice stem, as the ev
 | 74 | 62.333 | 1870.0 | amb_gold (bed, integrated) | outside at golden hour | -32 | -32.0 | -46.7 | +0.00 |
 | 75 | 62.467 | 1874.0 | whoosh_xfade | crossfade into shot 22 | -18 | -24.0 | -38.7 | +0.00 |
 | 76 | 63.733 | 1912.0 | amb_cockpit (bed, integrated) | the flight deck | -32 | -32.0 | -46.7 | +0.00 |
-| 77 | 63.867 | 1916.0 | whoosh_cut | camera cut accent | -18 | -24.0 | -38.7 | +0.00 |
-| 78 | 64.100 | 1923.0 | pop | the hat | -21 | -27.0 | -41.7 | +0.00 |
+| 77 | 64.100 | 1923.0 | pop | the hat | -21 | -27.0 | -41.7 | +0.00 |

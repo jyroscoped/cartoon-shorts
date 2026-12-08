@@ -73,7 +73,7 @@ const makePlane = () => {
     sh.moveTo(LE[0][0], s * LE[0][1]);
     for (const [x, z] of LE.slice(1)) sh.lineTo(x, s * z);
     sh.lineTo(-28.6, s * 12.5); sh.lineTo(-28.6, s * 1.2); sh.closePath();
-    return new THREE.ExtrudeGeometry(sh, { depth: 0.42, bevelEnabled: false, curveSegments: 4 }).rotateX(Math.PI / 2).translate(0, WING_Y + 0.42, 0);
+    return new THREE.ExtrudeGeometry(sh, { depth: 0.42, bevelEnabled: true, bevelSegments: 1, bevelSize: 0, bevelThickness: 0.01, curveSegments: 4 }).rotateX(Math.PI / 2).translate(0, WING_Y + 0.42, 0);
   };
   const wingMat = lam("cdWing", () => ({ color: WHITE }));
   const w = new Batch();
@@ -95,7 +95,7 @@ const makePlane = () => {
   // the fin: tall and swept, its own segment so the paint reaches it last
   const fs = new THREE.Shape();
   fs.moveTo(-16.5, FR * 0.6); fs.lineTo(-26.6, 8.4); fs.lineTo(-29.6, 8.4); fs.lineTo(-31.2, FR * 0.3); fs.closePath();
-  const finGeo = new THREE.ExtrudeGeometry(fs, { depth: 0.36, bevelEnabled: false }).translate(0, 0, -0.18);
+  const finGeo = new THREE.ExtrudeGeometry(fs, { depth: 0.36, bevelEnabled: true, bevelSegments: 1, bevelSize: 0, bevelThickness: 0.01 }).translate(0, 0, -0.18);
   const finW = twoTone(new THREE.MeshLambertMaterial({ color: WHITE })), finM = twoTone(new THREE.MeshLambertMaterial({ map: metalTex(), color: "#ffffff" }));
   const fin = new THREE.Mesh(finGeo, finW);
   body.add(fin);
