@@ -33,5 +33,5 @@ Status: approved by score (FULL AUTO, auto mode) on 2026-12-08. Ready for BATCH 
 | # | name | title | composition | branch | status |
 |---|---|---|---|---|---|
 | 1 | olympic | A Liner That Really Sucked | OlympicShort | short/olympic | done |
-| 2 | pendulum | The Pendulum That Never Turned | PendulumShort | short/pendulum | todo |
+| 2 | pendulum | The Pendulum That Never Turned | PendulumShort | short/pendulum | building |
 | 3 | shadow | The Librarian Who Measured the World | ShadowShort | short/shadow | todo |
