@@ -1,51 +1,28 @@
-// The heroes of "Can a Chimney Sail a Ship?": our own cartoon schooner (a dark hull with a red boot-top and a white
-// sheer line, a planked deck, a white wheelhouse aft, three masts with cream gaff sails that drop and come back) that
-// grows two tall striped spinning towers out of its deck; the 2018 tanker (a long navy hull, white superstructure aft,
-// two 30 m white towers); and a far-off city skyline over the sea, seen only in the Atlantic shot. Posed every frame
-// from story.ts propPose.
+// The heroes of "A Liner That Really Sucked", our own cartoon ships (no plans or liveries copied): the liner (a long
+// black hull with a red boot-top and a gold line, white decks, rows of portholes, four raked buff funnels with black
+// tops, lifeboats, two masts; the same model is her twin sister), HMS Hawke (a grey cruiser with a ram bow that
+// crumples, two funnels, turrets), the New York (a smaller liner, black funnels with white bands, moored with ropes that
+// snap), a rowing boat, and a dock crane swinging a propeller shaft. Posed every frame from story.ts propPose.
 import * as THREE from "three";
 import { Batch, lam } from "../../engine/build";
 import { rep, planksHD } from "../../engine/paint";
-import { SEA, CITY_Z, D0, SHIP_L, BEAM, DECK, ROT_X, ROT_R, ROT_H, MAST_H, TANK_L, TANK_B, TDECK, TROT_X, TROT_R, TROT_H, PropPose } from "./story";
+import { D0, RIVER, STAITHE, RIVER_W, BERTH_Z, LL, LB, LDECK, LSUP, FUN_X, FUN_H, HL, HB, HDECK, NL, NB, NDECK, NY_X, NY_Z, LB as _LB, PropPose, ShipPose, shipPt, V3 } from "./story";
+void _LB;
 
-const iron = () => lam("ironHero", () => ({ color: "#3a3e48" }));
-const hullDark = () => lam("hullDark", () => ({ color: "#2e3440" }));
+const hullBlack = () => lam("linerBlack", () => ({ color: "#262a34" }));
 const hullRed = () => lam("hullRed", () => ({ color: "#c8382e" }));
-const white = () => lam("hullWhite", () => ({ color: "#eef0ee" }));
+const white = () => lam("hullWhite", () => ({ color: "#f2f0e8" }));
+const gold = () => lam("goldLine", () => ({ color: "#e8c45a" }));
+const buff = () => lam("funnelBuff", () => ({ color: "#e0a24a" }));
+const black = () => lam("funnelTop", () => ({ color: "#22232a" }));
 const deckWood = () => lam("deckWood", () => ({ map: rep(planksHD(), 0.25, 0.25), color: "#d8a868" }));
-const brown = () => lam("heroBrown", () => ({ color: "#7a4a2a" }));
 const glass = () => lam("heroGlass", () => ({ color: "#3a5a7a" }));
-const sailMat = () => lam("sailCream", () => ({ color: "#f6ecd4", emissive: "#6e6250", side: THREE.DoubleSide }));
-const navy = () => lam("tankNavy", () => ({ color: "#24344e" }));
-const tankDeck = () => lam("tankDeck", () => ({ color: "#5e8a5a" }));
+const porthole = () => lam("porthole", () => ({ color: "#f2d27a" }));
+const grey = () => lam("navyGrey", () => ({ color: "#8e97a2" }));
+const greyD = () => lam("navyGreyD", () => ({ color: "#5e6670" }));
+const brown = () => lam("heroBrown", () => ({ color: "#7a4a2a" }));
+const rope = () => lam("rope", () => ({ color: "#6a5236" }));
 const shadowAll = (g: THREE.Object3D) => g.traverse((o) => { const m = o as THREE.Mesh; if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
-
-/** red and cream vertical stripes, so the spin reads */
-let stripeTex: THREE.CanvasTexture | null = null;
-const stripes = () => {
-  if (stripeTex) return stripeTex;
-  const c = document.createElement("canvas"); c.width = 256; c.height = 64;
-  const g = c.getContext("2d")!;
-  for (let i = 0; i < 8; i++) { g.fillStyle = i % 2 ? "#d6323a" : "#f4f1ea"; g.fillRect(i * 32, 0, 32, 64); }
-  stripeTex = new THREE.CanvasTexture(c); stripeTex.colorSpace = THREE.SRGBColorSpace; stripeTex.wrapS = stripeTex.wrapT = THREE.RepeatWrapping;
-  return stripeTex;
-};
-const rotorMat = () => lam("rotorStripe", () => ({ map: stripes() }));
-/** white with faint panels and blue bands near the top (the tanker's towers) */
-let bandTex: THREE.CanvasTexture | null = null;
-const bands = () => {
-  if (bandTex) return bandTex;
-  const c = document.createElement("canvas"); c.width = 256; c.height = 256;
-  const g = c.getContext("2d")!;
-  g.fillStyle = "#f2f2ee"; g.fillRect(0, 0, 256, 256);
-  for (let i = 0; i < 8; i++) { g.fillStyle = i % 2 ? "#dcdcd4" : "#f2f2ee"; g.fillRect(i * 32, 0, 32, 256); }
-  g.fillStyle = "#2f6a9a"; g.fillRect(0, 20, 256, 22); g.fillRect(0, 56, 256, 10);
-  g.fillStyle = "#c4c4bc"; for (let y = 84; y < 256; y += 26) g.fillRect(0, y, 256, 2);
-  for (let x = 16; x < 256; x += 64) g.fillRect(x, 80, 2, 176);
-  bandTex = new THREE.CanvasTexture(c); bandTex.colorSpace = THREE.SRGBColorSpace;
-  return bandTex;
-};
-const tRotorMat = () => lam("tRotorBand", () => ({ map: bands() }));
 
 /** a plan outline (top view): pointed bow at -L/2, rounded stern at +L/2, beam B */
 const plan = (L: number, B: number, bluff = 0.5) => {
@@ -63,151 +40,241 @@ const plan = (L: number, B: number, bluff = 0.5) => {
 const slab = (sh: THREE.Shape, y0: number, y1: number, k = 1) =>
   new THREE.ExtrudeGeometry(sh, { depth: y1 - y0, bevelEnabled: true, bevelSegments: 1, bevelSize: 0, bevelThickness: 0.01, curveSegments: 24 })
     .rotateX(-Math.PI / 2).scale(k, 1, k).translate(0, y0, 0);
+const cyl = (r0: number, r1: number, h: number, n = 24) => new THREE.CylinderGeometry(r0, r1, h, n);
+const foamOf = (L: number, B: number) => {
+  const m = new THREE.Mesh(new THREE.ShapeGeometry(plan(L + 4, B + 3, 0.35), 24).rotateX(-Math.PI / 2).translate(0, 0.07, 0), lam("foam", () => ({ color: "#f4f8fa" })));
+  m.castShadow = false;
+  return m;
+};
 
-/** a striped tower: a group at the deck whose y-scale is the rise and y-rotation the spin */
-const makeTower = (r: number, h: number, mat: THREE.Material, plateK = 1.5) => {
+/** the liner: bow toward local -x, waterline y 0 */
+const makeLiner = () => {
+  const g = new THREE.Group(), b = new Batch(), sh = plan(LL, LB, 0.3);
+  b.add(slab(sh, -5, LDECK), hullBlack());
+  b.add(slab(sh, -0.5, 0.7, 1.008), hullRed());
+  b.add(slab(sh, LDECK - 1.5, LDECK - 1.15, 1.006), gold());
+  b.add(slab(plan(LL - 1.2, LB - 0.8, 0.3), LDECK - 0.1, LDECK + 0.05), deckWood());
+  // portholes: two rows along both sides
+  for (const y of [3.8, 5.8]) for (let x = -44; x <= 48; x += 3.2) for (const s of [-1, 1]) b.add(cyl(0.3, 0.3, 0.08, 10).rotateX(Math.PI / 2).translate(x, y, s * (LB / 2 + 0.03)), porthole());
+  // the white decks: a long house, a shorter boat-deck house, the bridge with wings
+  b.add(new THREE.BoxGeometry(84, LSUP - LDECK, LB - 1.6).translate(-2, (LDECK + LSUP) / 2, 0), white());
+  b.add(new THREE.BoxGeometry(70, 2.4, LB - 5).translate(-4, LSUP + 1.2, 0), white());
+  b.add(new THREE.BoxGeometry(4, 2.6, LB + 3).translate(-40, LSUP + 1.3, 0), white());
+  b.add(new THREE.BoxGeometry(4.2, 0.3, LB + 3.2).translate(-40, LSUP + 2.75, 0), brown());
+  for (const s of [-1, 1]) {
+    // window rows on the white decks
+    for (const y of [LDECK + 1.6, LDECK + 3.8]) b.add(new THREE.BoxGeometry(80, 0.8, 0.06).translate(-2, y, s * (LB / 2 - 0.77)), glass());
+    b.add(new THREE.BoxGeometry(3.4, 0.9, 0.06).translate(-40, LSUP + 1.6, s * (LB / 2 + 1.53)), glass());
+    // lifeboats along the boat deck
+    for (let x = -34; x <= 30; x += 8) if (Math.abs(x - 6) > 3 && Math.abs(x + 12) > 3) {
+      b.add(new THREE.CapsuleGeometry(0.7, 3.4, 4, 10).rotateZ(Math.PI / 2).scale(1, 0.8, 1).translate(x, LSUP + 0.9, s * (LB / 2 - 1.2)), white());
+      b.add(new THREE.BoxGeometry(4.6, 0.12, 1.2).translate(x, LSUP + 1.3, s * (LB / 2 - 1.2)), lam("boatCover", () => ({ color: "#c8c0a8" })));
+    }
+    // a rail along the main deck edge
+    b.add(new THREE.BoxGeometry(LL * 0.78, 0.08, 0.08).translate(0, LDECK + 1.0, s * (LB / 2 - 0.3)), white());
+  }
+  // masts and a forecastle deckhouse
+  b.add(cyl(0.25, 0.4, 30, 10).translate(-50, LDECK + 15, 0), brown());
+  b.add(cyl(0.25, 0.4, 26, 10).translate(48, LDECK + 13, 0), brown());
+  b.add(new THREE.BoxGeometry(8, 1.8, 6).translate(-50, LDECK + 0.9, 0), white());
+  b.build(g, true);
+  // the funnels (each a group, so an unfinished sister can show fewer)
+  const funnels = FUN_X.map((x) => {
+    const f = new THREE.Group(), fb = new Batch();
+    fb.add(cyl(2.0, 2.2, FUN_H, 24).scale(1.25, 1, 1).translate(0, FUN_H / 2, 0), buff());
+    fb.add(cyl(2.02, 2.02, 2.6, 24).scale(1.25, 1, 1).translate(0, FUN_H - 1.3, 0), black());
+    fb.build(f, true); f.position.set(x, LSUP + 2.2, 0); f.rotation.z = -0.1; g.add(f); return f;
+  });
+  // two holes torn in the starboard quarter (shown after the crunch)
+  const holes = new THREE.Group();
+  const holeShape = (cx: number, cy: number, w: number, h: number, seed: number) => {
+    const s = new THREE.Shape(), n = 11;
+    for (let i = 0; i <= n; i++) { const a = (i / n) * Math.PI * 2, r = 0.7 + 0.3 * Math.abs(Math.sin(a * 3 + seed)); const p: [number, number] = [cx + Math.cos(a) * w * r, cy + Math.sin(a) * h * r]; if (i) s.lineTo(...p); else s.moveTo(...p); }
+    return s;
+  };
+  for (const [x, y, w, h, sd] of [[36, 4.2, 2.6, 2.4, 1], [42.5, 5.2, 2.0, 2.9, 4]] as const) {
+    const m = new THREE.Mesh(new THREE.ShapeGeometry(holeShape(x, y, w, h, sd)), lam("hole", () => ({ color: "#0e0f14", side: THREE.DoubleSide })));
+    m.position.z = LB / 2 + 0.06; holes.add(m);
+    const rim = new THREE.Mesh(new THREE.ShapeGeometry(holeShape(x, y, w * 1.25, h * 1.2, sd + 0.3)), lam("holeRim", () => ({ color: "#6a5a54", side: THREE.DoubleSide })));
+    rim.position.z = LB / 2 + 0.04; holes.add(rim);
+  }
+  g.add(holes);
+  const foam = foamOf(LL, LB); g.add(foam);
+  shadowAll(g); foam.castShadow = false; holes.traverse((o) => { o.castShadow = false; });
+  return { g, funnels, holes, foam };
+};
+
+/** HMS Hawke: bow toward local -x; the ram bow is its own group (crumples) */
+const makeHawke = () => {
   const g = new THREE.Group(), b = new Batch();
-  b.add(new THREE.CylinderGeometry(r, r, h, 40, 1, true).translate(0, h / 2, 0), mat);
-  b.add(new THREE.CylinderGeometry(r * plateK, r * plateK, 0.25, 40).translate(0, h + 0.12, 0), white());
-  b.add(new THREE.CylinderGeometry(r * 0.98, r * 0.98, 0.1, 40).translate(0, h - 0.02, 0), white());
+  const BX = -HL / 2 + 8, w = HB / 2;
+  // the hull behind the bow: square shoulders at BX, a rounded stern
+  const sh = new THREE.Shape();
+  sh.moveTo(BX, -w); sh.lineTo(HL / 2 - HB * 0.6, -w); sh.quadraticCurveTo(HL / 2, -w, HL / 2, 0); sh.quadraticCurveTo(HL / 2, w, HL / 2 - HB * 0.6, w); sh.lineTo(BX, w); sh.lineTo(BX, -w);
+  b.add(slab(sh, -3, HDECK), grey());
+  b.add(slab(sh, -0.4, 0.4, 1.01), hullRed());
+  b.add(slab(sh, HDECK - 0.05, HDECK + 0.06, 0.98), deckWood());
+  // superstructure: the bridge, two funnels, masts, two turrets with guns
+  b.add(new THREE.BoxGeometry(3.6, 3.2, 5.8).translate(-13, HDECK + 1.6, 0), greyD());
+  // the open bridge: a platform over the house, a weather screen along its front, the wheel pedestal
+  b.add(new THREE.BoxGeometry(5.0, 0.3, HB + 1.2).translate(-13, HDECK + 3.3, 0), grey());
+  b.add(new THREE.BoxGeometry(0.4, 1.1, HB + 1.2).translate(-15.3, HDECK + 4.0, 0), grey());
+  for (const s of [-1, 1]) b.add(new THREE.BoxGeometry(5.0, 0.9, 0.12).translate(-13, HDECK + 3.9, s * (HB / 2 + 0.55)), greyD());
+  b.add(cyl(0.15, 0.2, 1.0, 8).translate(-14.2, HDECK + 3.95, 0.6), brown());
+  for (const x of [-4, 5]) { b.add(cyl(1.3, 1.4, 8, 18).translate(x, HDECK + 4, 0), grey()); b.add(cyl(1.32, 1.32, 1.2, 18).translate(x, HDECK + 7.4, 0), black()); }
+  b.add(cyl(0.2, 0.3, 16, 8).translate(-16, HDECK + 8, 0), greyD());
+  b.add(cyl(0.2, 0.3, 14, 8).translate(15, HDECK + 7, 0), greyD());
+  for (const [x, d] of [[-19, -1], [20, 1]] as const) {
+    b.add(cyl(1.6, 1.8, 1.4, 16).translate(x, HDECK + 0.7, 0), greyD());
+    b.add(cyl(0.18, 0.2, 5, 8).rotateZ(Math.PI / 2).translate(x + d * 3.2, HDECK + 1.0, 0), greyD());
+  }
+  for (let x = -10; x < 22; x += 4) for (const s of [-1, 1]) b.add(cyl(0.3, 0.3, 0.08, 10).rotateX(Math.PI / 2).translate(x, 2.2, s * (w + 0.03)), porthole());
+  // a white ensign staff aft
+  b.add(cyl(0.05, 0.05, 3.5, 6).translate(HL / 2 - 1, HDECK + 1.7, 0), white());
+  b.build(g, true);
+  // the ram bow: a wedge from BX forward to the stem, the ram jutting under the waterline
+  const bow = new THREE.Group(), bb = new Batch(), bs = new THREE.Shape();
+  bs.moveTo(BX + 0.05, -w); bs.quadraticCurveTo(-HL / 2 + 2, -w * 0.8, -HL / 2, 0); bs.quadraticCurveTo(-HL / 2 + 2, w * 0.8, BX + 0.05, w); bs.lineTo(BX + 0.05, -w);
+  bb.add(slab(bs, -3, HDECK), grey());
+  bb.add(slab(bs, -0.4, 0.4, 1.01), hullRed());
+  const ram = new THREE.Shape(); ram.moveTo(BX, -1.4); ram.lineTo(-HL / 2 - 3, 0); ram.lineTo(BX, 1.4); ram.lineTo(BX, -1.4);
+  bb.add(slab(ram, -2.0, -0.6), greyD());
+  bb.build(bow, true);
+  // the crumpled bow: folded plates, dents and a tangle of bent rails
+  const crushed = new THREE.Group(), cb = new Batch();
+  for (let i = 0; i < 9; i++) {
+    const a = i * 1.7, x = -HL / 2 + 4 + (i % 3) * 1.6, y = -1 + (i % 4) * 1.4, z = (i % 2 ? 1 : -1) * (0.6 + (i % 3) * 0.9);
+    cb.add(new THREE.BoxGeometry(2.4, 1.6, 0.25).rotateY(a).rotateX(a * 0.7).translate(x, y, z), i % 3 ? greyD() : grey());
+  }
+  cb.add(new THREE.SphereGeometry(2.2, 8, 6).scale(1.2, 1.4, 1.4).translate(-HL / 2 + 6, 1.4, 0), lam("crushDark", () => ({ color: "#4a5058", flatShading: true })));
+  cb.build(crushed, true);
+  g.add(bow, crushed);
+  const foam = foamOf(HL, HB); g.add(foam);
+  shadowAll(g); foam.castShadow = false;
+  return { g, bow, crushed, foam };
+};
+
+/** the New York: bow toward local -x; two black funnels with white bands */
+const makeNY = () => {
+  const g = new THREE.Group(), b = new Batch(), sh = plan(NL, NB, 0.35);
+  b.add(slab(sh, -4, NDECK), hullBlack());
+  b.add(slab(sh, -0.4, 0.5, 1.008), hullRed());
+  b.add(slab(plan(NL - 1, NB - 0.6, 0.35), NDECK - 0.1, NDECK + 0.05), deckWood());
+  b.add(new THREE.BoxGeometry(40, 3.2, NB - 1.6).translate(-2, NDECK + 1.6, 0), white());
+  b.add(new THREE.BoxGeometry(3, 2, NB + 1.6).translate(-20, NDECK + 4.2, 0), white());
+  for (const s of [-1, 1]) {
+    b.add(new THREE.BoxGeometry(38, 0.7, 0.06).translate(-2, NDECK + 1.8, s * (NB / 2 - 0.77)), glass());
+    for (let x = -28; x <= 30; x += 3) b.add(cyl(0.26, 0.26, 0.08, 10).rotateX(Math.PI / 2).translate(x, 4.0, s * (NB / 2 + 0.03)), porthole());
+  }
+  for (const x of [-6, 6]) { b.add(cyl(1.5, 1.6, 9, 18).translate(x, NDECK + 3.2 + 4.5, 0), black()); b.add(cyl(1.52, 1.52, 1.0, 18).translate(x, NDECK + 3.2 + 6.4, 0), white()); }
+  b.add(cyl(0.2, 0.3, 20, 8).translate(-28, NDECK + 10, 0), brown());
+  b.add(cyl(0.2, 0.3, 18, 8).translate(28, NDECK + 9, 0), brown());
+  b.build(g, true);
+  shadowAll(g);
+  return { g };
+};
+
+/** a rowing boat, 4.2 m, bow toward local -x */
+const makeRow = () => {
+  const g = new THREE.Group(), b = new Batch(), sh = plan(4.2, 1.5, 0.6);
+  b.add(slab(sh, -0.25, 0.55), lam("rowHull", () => ({ color: "#2f6a9a" })));
+  b.add(slab(sh, 0.45, 0.6, 1.02), white());
+  b.add(slab(plan(3.8, 1.2, 0.6), 0.12, 0.2), deckWood());
+  b.add(new THREE.BoxGeometry(0.35, 0.08, 1.3).translate(0.2, 0.42, 0), deckWood());
+  for (const s of [-1, 1]) b.add(cyl(0.035, 0.035, 2.6, 6).rotateX(Math.PI / 2 - s * 0.5).rotateZ(-0.25).translate(0.2, 0.42, s * 1.15), brown());
   b.build(g, true);
   shadowAll(g);
   return g;
 };
 
-/** the schooner: bow toward local -x, waterline at y 0, deck at DECK */
-const makeShip = () => {
-  const g = new THREE.Group(), b = new Batch(), sh = plan(SHIP_L, BEAM);
-  b.add(slab(sh, -1.6, DECK - 0.35), hullDark());
-  b.add(slab(sh, -0.25, 0.35, 1.012), hullRed());
-  b.add(slab(sh, DECK - 0.35, DECK + 0.55, 1.0), white());
-  b.add(slab(plan(SHIP_L - 1.0, BEAM - 0.8), DECK - 0.1, DECK + 0.02), deckWood());
-  // a cap rail on the bulwark
-  b.add(slab(sh, DECK + 0.55, DECK + 0.68, 1.01), brown());
-  // the wheelhouse aft and a small deckhouse forward
-  b.add(new THREE.BoxGeometry(5.2, 2.6, 4.6).translate(14, DECK + 1.3, 0), white());
-  b.add(new THREE.BoxGeometry(5.8, 0.25, 5.2).translate(14, DECK + 2.72, 0), brown());
-  for (const s of [-1, 1]) b.add(new THREE.BoxGeometry(3.8, 0.9, 0.06).translate(14, DECK + 1.75, s * 2.32), glass());
-  b.add(new THREE.BoxGeometry(0.06, 0.9, 3.6).translate(11.38, DECK + 1.75, 0), glass());
-  b.add(new THREE.BoxGeometry(3.6, 1.3, 3.0).translate(-15, DECK + 0.65, 0), white());
-  b.add(new THREE.BoxGeometry(4.0, 0.2, 3.4).translate(-15, DECK + 1.36, 0), brown());
-  // bowsprit and a little hatch amidships
-  b.add(new THREE.CylinderGeometry(0.18, 0.26, 8, 10).rotateZ(Math.PI / 2 - 0.18).translate(-SHIP_L / 2 - 2.6, DECK + 1.4, 0), brown());
-  b.add(new THREE.BoxGeometry(2.4, 0.5, 2.0).translate(-3, DECK + 0.25, 0), brown());
-  // portholes along the hull
-  for (let i = 0; i < 9; i++) for (const s of [-1, 1]) b.add(new THREE.CylinderGeometry(0.28, 0.28, 0.08, 12).rotateX(Math.PI / 2).translate(-12 + 3 * i, 1.3, s * (BEAM / 2 + 0.02)), lam("porthole", () => ({ color: "#e8c45a" })));
-  // lifebuoys on the bulwark
-  for (const x of [-7, 7]) for (const s of [-1, 1]) {
-    const k = new THREE.TorusGeometry(0.42, 0.12, 8, 20);
-    b.add(k.clone().translate(x, DECK + 0.15, s * (BEAM / 2 + 0.06)), lam("buoyRed", () => ({ color: "#d6323a" })));
-  }
+/** a dock crane at the berth (shot 18) and the shaft it swings */
+const makeCrane = () => {
+  const g = new THREE.Group(), b = new Batch(), m = lam("craneRed", () => ({ color: "#b8483a" }));
+  for (const [x, z] of [[-2, -2], [2, -2], [-2, 2], [2, 2]] as const) b.add(new THREE.BoxGeometry(0.5, 30, 0.5).translate(x, 15, z), m);
+  for (let y = 3; y < 30; y += 4) { b.add(new THREE.BoxGeometry(4.5, 0.3, 0.3).translate(0, y, -2), m); b.add(new THREE.BoxGeometry(4.5, 0.3, 0.3).translate(0, y, 2), m); b.add(new THREE.BoxGeometry(0.3, 0.3, 4.5).translate(-2, y, 0), m); b.add(new THREE.BoxGeometry(0.3, 0.3, 4.5).translate(2, y, 0), m); }
+  b.add(new THREE.BoxGeometry(5, 3, 5).translate(0, 31.5, 0), lam("craneCab", () => ({ color: "#e8d6ae" })));
   b.build(g, true);
-  // standing rigging: forestay to the bowsprit, a backstay, stays between the mast heads (thin lines)
-  const rig = new Batch(), rope = lam("rope", () => ({ color: "#4a3a2a" }));
-  const line = (a: THREE.Vector3, c: THREE.Vector3) => { const d = c.clone().sub(a), L = d.length(); rig.add(new THREE.CylinderGeometry(0.04, 0.04, L, 5).translate(0, L / 2, 0).applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize())).translate(a.x, a.y, a.z), rope); };
-  const top = (x: number) => new THREE.Vector3(x, DECK + MAST_H - 0.5, 0);
-  line(new THREE.Vector3(-SHIP_L / 2 - 6, DECK + 2.2, 0), top(-12)); line(top(-12), top(-1.5)); line(top(-1.5), top(9)); line(top(9), new THREE.Vector3(SHIP_L / 2 - 1, DECK + 0.7, 0));
-  for (const mx of [-12, -1.5, 9]) for (const s of [-1, 1]) line(new THREE.Vector3(mx + 0.8, DECK + 0.6, s * (BEAM / 2 - 0.1)), top(mx));
-  const rigging = new THREE.Group(); rig.build(rigging, false); g.add(rigging);
-  // masts with gaff sails (three, as the schooner had), each a group scaled from the deck
-  const masts: THREE.Group[] = [], sails: THREE.Group[] = [];
-  for (const mx of [-12, -1.5, 9]) {
-    const m = new THREE.Group(), mb = new Batch();
-    mb.add(new THREE.CylinderGeometry(0.16, 0.28, MAST_H, 10).translate(0, MAST_H / 2, 0), brown());
-    mb.add(new THREE.CylinderGeometry(0.1, 0.1, 9.5, 8).rotateZ(Math.PI / 2).translate(4.6, 2.4, 0), brown());
-    mb.build(m, true); m.position.set(mx, DECK, 0); g.add(m); masts.push(m);
-    const s = new THREE.Group(), sg = new THREE.Shape();
-    sg.moveTo(0.3, 0); sg.lineTo(9.2, 0); sg.lineTo(7.6, MAST_H - 6.5); sg.lineTo(0.3, MAST_H - 4.4); sg.lineTo(0.3, 0);
-    const sail = new THREE.Mesh(new THREE.ShapeGeometry(sg), sailMat());
-    sail.position.y = 2.5; s.add(sail);
-    const jib = new THREE.Mesh(new THREE.ShapeGeometry(new THREE.Shape([new THREE.Vector2(0, 0), new THREE.Vector2(-7.5, 0), new THREE.Vector2(0, MAST_H - 5)])), sailMat());
-    jib.position.set(-0.4, 2.6, 0.05); jib.visible = mx < -10; s.add(jib);
-    s.position.set(mx, DECK, 0); shadowAll(s); g.add(s); sails.push(s);
-  }
-  const towers = ROT_X.map((x) => { const t = makeTower(ROT_R, ROT_H, rotorMat()); t.position.set(x, DECK, 0); g.add(t); return t; });
-  // round motor housings at the towers' feet
-  const hb = new Batch();
-  for (const x of ROT_X) hb.add(new THREE.CylinderGeometry(ROT_R * 1.35, ROT_R * 1.45, 0.9, 32).translate(x, DECK + 0.45, 0), lam("motorHouse", () => ({ color: "#4a6a8a" })));
-  const houses = new THREE.Group(); hb.build(houses, true); g.add(houses);
-  // a foam collar round the hull at sea
-  const foam = new THREE.Mesh(new THREE.ShapeGeometry(plan(SHIP_L + 3, BEAM + 2.4), 24).rotateX(-Math.PI / 2).translate(0, 0.06, 0), lam("foam", () => ({ color: "#f4f8fa" })));
-  g.add(foam);
-  shadowAll(g); foam.castShadow = false;
-  return { g, masts, sails, towers, houses, foam, rigging };
+  const jib = new THREE.Group(), jb = new Batch();
+  jb.add(new THREE.BoxGeometry(1.0, 1.0, 46).translate(0, 0, -20), m);
+  jb.add(new THREE.BoxGeometry(2, 2, 4).translate(0, 0, 4), lam("craneWeight", () => ({ color: "#3a3e48" })));
+  jb.build(jib, true); jib.position.y = 33; g.add(jib);
+  const shaft = new THREE.Group(), sb = new Batch();
+  sb.add(cyl(0.6, 0.6, 18, 16).rotateZ(Math.PI / 2), lam("shaftSteel", () => ({ color: "#b4bcc6" })));
+  for (const x of [-9, 9]) sb.add(cyl(1.1, 1.1, 0.6, 16).rotateZ(Math.PI / 2).translate(x, 0, 0), lam("shaftSteel", () => ({ color: "#b4bcc6" })));
+  for (const x of [-6, 6]) sb.add(cyl(0.03, 0.03, 6, 4).rotateZ(x > 0 ? 0.45 : -0.45).translate(x * 0.75, 2.7, 0), rope());
+  sb.add(cyl(0.05, 0.05, 30, 4).translate(0, 5.4 + 15, 0), rope());
+  sb.build(shaft, true); g.add(shaft);
+  shadowAll(g);
+  return { g, jib, shaft };
 };
 
-/** the tanker: bow toward local -x, waterline y 0, deck at TDECK */
-const makeTanker = () => {
-  const g = new THREE.Group(), b = new Batch(), sh = plan(TANK_L, TANK_B, 0.35);
-  b.add(slab(sh, -4, TDECK), navy());
-  b.add(slab(sh, -0.4, 0.8, 1.006), hullRed());
-  b.add(slab(plan(TANK_L - 1, TANK_B - 0.6, 0.35), TDECK - 0.1, TDECK + 0.05), tankDeck());
-  // the white superstructure aft, a funnel, bridge wings
-  b.add(new THREE.BoxGeometry(12, 13, 14).translate(TANK_L / 2 - 10, TDECK + 6.5, 0), white());
-  b.add(new THREE.BoxGeometry(4, 1.2, 22).translate(TANK_L / 2 - 14, TDECK + 12.4, 0), white());
-  for (let i = 0; i < 4; i++) b.add(new THREE.BoxGeometry(0.1, 0.9, 12).translate(TANK_L / 2 - 16.05, TDECK + 3 + 2.6 * i, 0), glass());
-  b.add(new THREE.BoxGeometry(4, 6, 4.4).translate(TANK_L / 2 - 6, TDECK + 15, 0), lam("funnel", () => ({ color: "#c8573a" })));
-  b.add(new THREE.BoxGeometry(4.1, 1.0, 4.5).translate(TANK_L / 2 - 6, TDECK + 17.6, 0), iron());
-  // pipes and a catwalk along the deck
-  for (const z of [-2.5, 0, 2.5]) b.add(new THREE.CylinderGeometry(0.35, 0.35, TANK_L * 0.62, 10).rotateZ(Math.PI / 2).translate(-6, TDECK + 0.6, z), lam("pipeGreen", () => ({ color: "#4a7a5a" })));
-  for (let x = -TANK_L / 2 + 10; x < TANK_L / 2 - 18; x += 3) for (const s of [-1, 1]) b.add(new THREE.CylinderGeometry(0.05, 0.05, 1.1, 6).translate(x, TDECK + 0.55, s * (TANK_B / 2 - 0.5)), lam("rail", () => ({ color: "#e8e8e0" })));
-  for (const s of [-1, 1]) b.add(new THREE.BoxGeometry(TANK_L - 28, 0.08, 0.08).translate(-4, TDECK + 1.1, s * (TANK_B / 2 - 0.5)), lam("rail", () => ({ color: "#e8e8e0" })));
-  b.add(new THREE.BoxGeometry(5, 3, 6).translate(-TANK_L / 2 + 6, TDECK + 1.5, 0), white());
-  b.build(g, true);
-  const towers = TROT_X.map((x) => { const t = makeTower(TROT_R, TROT_H, tRotorMat(), 1.4); t.position.set(x, TDECK, 0); g.add(t); return t; });
-  const foam = new THREE.Mesh(new THREE.ShapeGeometry(plan(TANK_L + 6, TANK_B + 4, 0.35), 24).rotateX(-Math.PI / 2).translate(0, 0.06, 0), lam("foam", () => ({ color: "#f4f8fa" })));
-  g.add(foam);
-  shadowAll(g); foam.castShadow = false;
-  return { g, towers };
-};
-
-/** a far skyline across the sea: tall stepped blocks with a spire or two (our own, no landmark copies) */
-const makeCity = () => {
-  const g = new THREE.Group(), b = new Batch();
-  const cols = ["#a8bcd4", "#b4c4d8", "#9cb0cc", "#bcc8da", "#a4b6d0"];
-  let seed = 7; const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
-  for (let i = 0; i < 34; i++) {
-    const x = -140 + 280 * rnd(), z = 30 * rnd(), w = 10 + 14 * rnd(), d = 10 + 10 * rnd();
-    const h = 25 + 110 * rnd() * (1 - Math.abs(x) / 200);
-    const m = lam("city" + (i % 5), () => ({ color: cols[i % 5] }));
-    b.add(new THREE.BoxGeometry(w, h, d).translate(x, h / 2, z), m);
-    if (h > 70) { b.add(new THREE.BoxGeometry(w * 0.6, h * 0.18, d * 0.6).translate(x, h + h * 0.09, z), m); b.add(new THREE.ConeGeometry(w * 0.12, h * 0.25, 8).translate(x, h * 1.18 + h * 0.125, z), m); }
-  }
-  b.add(new THREE.BoxGeometry(320, 3, 50).translate(0, 1.5, 15), lam("cityShore", () => ({ color: "#6a7a6a" })));
-  b.build(g, false);
-  return g;
+type LinerParts = ReturnType<typeof makeLiner>;
+const poseShip = (g: THREE.Object3D, s: NonNullable<ShipPose>) => { g.position.set(s.at[0], s.at[1], s.at[2]); g.rotation.set(s.roll, s.yaw, s.pitch, "YXZ"); };
+const poseLiner = (L: LinerParts, s: ShipPose, id: number) => {
+  L.g.visible = !!s;
+  if (!s) return;
+  poseShip(L.g, s);
+  L.holes.visible = (s.holes ?? 0) > 0.5;
+  const nf = Math.round(4 * (s.funnels ?? 1));
+  L.funnels.forEach((f, k) => { f.visible = k < nf; });
+  L.foam.visible = id !== 2 && id !== 18;
 };
 
 export class Hero {
   group = new THREE.Group();
-  private ship = makeShip();
-  private tank = makeTanker();
-  private city = makeCity();
+  private liner = makeLiner();
+  private twin = makeLiner();
+  private hawke = makeHawke();
+  private ny = makeNY();
+  private row = makeRow();
+  private crane = makeCrane();
+  private ropes = new THREE.Group();
+  private stubs = new THREE.Group();
   constructor() {
-    this.group.add(this.ship.g, this.tank.g, this.city);
-    this.city.position.set(SEA[0], D0, SEA[2] + CITY_Z);
+    this.group.add(this.liner.g, this.twin.g, this.hawke.g, this.ny.g, this.row, this.crane.g, this.ropes, this.stubs);
+    this.crane.g.position.set(RIVER[0] + STAITHE + 10, D0 + 0.47, RIVER[2] + RIVER_W / 2 + 4);
+    // the New York's mooring ropes: from quay bollards to her bow and stern (built once: she only moves after they snap)
+    const nyS: NonNullable<ShipPose> = { at: [RIVER[0] + NY_X, D0, RIVER[2] + NY_Z], yaw: 0, pitch: 0, roll: 0 };
+    const rb = new Batch(), sb = new Batch(), r = rope();
+    const line = (bt: Batch, a: THREE.Vector3, c: THREE.Vector3, w = 0.09) => { const d = c.clone().sub(a), L = d.length(); bt.add(new THREE.CylinderGeometry(w, w, L, 6).translate(0, L / 2, 0).applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize())).translate(a.x, a.y, a.z), r); };
+    for (const lx of [-NL / 2 + 4, -NL / 2 + 10, NL / 2 - 10, NL / 2 - 4]) {
+      const ship = new THREE.Vector3(...shipPt(nyS, [lx, NDECK - 0.5, NB / 2])), quay = new THREE.Vector3(RIVER[0] + NY_X + lx + (lx < 0 ? -6 : 6), D0 + 0.8, RIVER[2] + RIVER_W / 2 + 1.0);
+      line(rb, quay, ship);
+      // after the snap: the quay end dangles in the water, the ship end hangs down her side
+      line(sb, quay, quay.clone().add(new THREE.Vector3(lx < 0 ? 2 : -2, -0.8, -2.6)));
+    }
+    rb.build(this.ropes, false); sb.build(this.stubs, false);
+    for (const b of [rb, sb]) void b;
+    for (const L of [this.liner, this.twin]) shadowAll(L.g);
+    void BERTH_Z; void LL;
   }
-  update(_id: number, p: PropPose) {
-    const s = p.ship, S = this.ship;
-    S.g.visible = !!s;
-    if (s) {
-      S.g.position.set(s.at[0], s.at[1], s.at[2]);
-      S.g.rotation.set(s.roll, s.yaw, s.pitch, "YXZ");
-      const sail = Math.max(0, Math.min(1, s.sails * 1.6 - 0.6)), mast = Math.max(0, Math.min(1, s.sails * 2.5));
-      S.sails.forEach((g) => { g.visible = sail > 0.01; g.scale.set(1, Math.max(0.01, sail), 1); });
-      S.masts.forEach((g) => { g.visible = mast > 0.01; g.scale.set(1, Math.max(0.01, mast), 1); });
-      S.rigging.visible = mast > 0.98;
-      S.towers.forEach((g, k) => { g.visible = s.rise > 0.01; g.scale.set(1, Math.max(0.01, s.rise), 1); g.rotation.y = s.spin + k * 1.3; });
-      S.houses.visible = s.rise > 0.01 || s.sails < 0.5;
-      S.foam.visible = p.id >= 7 && p.id <= 17;
+  update(id: number, p: PropPose) {
+    poseLiner(this.liner, p.liner, id);
+    poseLiner(this.twin, p.twin, id);
+    const h = p.hawke, H = this.hawke;
+    H.g.visible = !!h;
+    if (h) { poseShip(H.g, h); const c = (h.crumple ?? 0) > 0.5; H.bow.visible = !c; H.crushed.visible = c; }
+    this.ny.g.visible = !!p.ny;
+    if (p.ny) {
+      // she pivots about her bow (local x = -NL/2 + 6)
+      const s = p.ny, px = -NL / 2 + 6, c = Math.cos(s.yaw), sn = Math.sin(s.yaw);
+      this.ny.g.position.set(s.at[0] + px - (px * c), s.at[1], s.at[2] - (-px * sn));
+      this.ny.g.rotation.set(s.roll, s.yaw, 0, "YXZ");
     }
-    const t = p.tank, T = this.tank;
-    T.g.visible = !!t;
-    if (t) {
-      T.g.position.set(t.at[0], t.at[1], t.at[2]);
-      T.g.rotation.set(0.01 * Math.sin(p.t * 0.7), t.yaw, 0.005 * Math.sin(p.t * 0.5), "YXZ");
-      T.towers.forEach((g, k) => { g.visible = t.rise > 0.01; g.scale.set(1, Math.max(0.01, t.rise), 1); g.rotation.y = t.spin + k; });
+    this.ropes.visible = !!p.ny && p.ropes > 0.5;
+    this.stubs.visible = !!p.ny && p.ropes <= 0.5;
+    const r = p.row;
+    this.row.visible = !!r;
+    if (r) poseShip(this.row, r);
+    this.crane.g.visible = id === 18;
+    if (id === 18) {
+      // the jib swings from over the sister (outboard, -z) to over the Olympic's stern; the shaft hangs under its tip
+      const u = p.shaft, a = 0.25 - 0.5 * u;
+      this.crane.jib.rotation.y = a;
+      const tipZ = -40 + 16 * u, tip = new THREE.Vector3(Math.sin(a) * tipZ, 33, Math.cos(a) * tipZ);
+      this.crane.shaft.position.set(tip.x, 33 - 22 + 6 * Math.sin(Math.PI * u), tip.z);
+      this.crane.shaft.rotation.y = a;
     }
-    this.city.visible = p.id === 9;
   }
 }
+export type { V3 };

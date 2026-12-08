@@ -1,9 +1,8 @@
-// Effect drawings for "Can a Chimney Sail a Ship?" (flat ink cards, no words or numerals): thought bubbles, a sail
-// and an oar struck out in red, a big red cross, a little electric motor with spin arrows, wind streaks, a fat forward
-// arrow, and the explainer cards (a spinning tower in the wind shoved sideways; a football kicked with spin curving;
-// one side of the ball sweeping the air along, the other pushing against it; the air rushing past one side faster and
-// the ball shoved toward it; a football stretching into a striped tower as tall as a house; a small fuel pile beside a
-// big one).
+// Effect drawings for "A Liner That Really Sucked" (flat ink cards, no words or numerals): thought bubbles, a red cross,
+// wind streaks, a fat arrow, an invisible-rope dash line, swirl arrows, a gavel, a money bag, a tiny gap gauge, and the
+// explainer cards (water squeezing through a narrow gap speeds up; a thumb on a garden hose; fast water pushes less;
+// two ships from above with the water racing between and the sea shoving the small one in; a small ship and a big
+// ship pulling; a calendar losing pages).
 import { Pen, INK } from "../../engine/toon";
 type P2 = [number, number];
 const TAU = Math.PI * 2;
@@ -77,57 +76,12 @@ export const fxBubble = (p: Pen, pop: number, kind: string, t = 0) => popIn(p, p
   else if (kind === "coin") { p.ell(260, 190, 46, 46, BRASS, 8); p.ell(260, 190, 28, 28, null, 4); }
   else for (let i = 0; i < 3; i++) { const x = 150 + i * 100, y = 230 - i * 50, k = 0.6 + 0.25 * i; p.line([[x - 30 * k, y - 30 * k], [x + 30 * k, y - 30 * k], [x - 30 * k, y + 30 * k], [x + 30 * k, y + 30 * k]], BLUE, 12 * k); }
 });
-// ---------------- rotor fx ----------------
-const STRIPE = ["#f4f1ea", "#d6323a"];
-/** a striped cylinder seen side-on, x centre, y0 base, h tall, r radius, spin phase ph (stripes slide) */
-const tower = (p: Pen, x: number, y0: number, h: number, r: number, ph: number) => {
-  const n = 6, band = h / n, off = ((ph % 1) + 1) % 1;
-  p.poly([[x - r, y0], [x + r, y0], [x + r, y0 - h], [x - r, y0 - h]], STRIPE[0], 8);
-  const g = p.g; g.save(); g.beginPath(); g.rect(x - r, y0 - h, 2 * r, h); g.clip();
-  for (let i = -1; i < n + 1; i++) { const yb = y0 - (i + off) * band; if (i % 2 === 0) p.poly([[x - r, yb], [x + r, yb - band * 0.35], [x + r, yb - band * 0.85], [x - r, yb - band * 0.5]], STRIPE[1], 0); }
-  g.restore();
-  p.poly([[x - r, y0], [x + r, y0], [x + r, y0 - h], [x - r, y0 - h]], null, 8);
-  p.ell(x, y0 - h, r * 1.5, r * 0.32, "#e8e4da", 7);
-};
 /** a red cross over whatever (centred cx, cy, size k) */
 const cross = (p: Pen, cx: number, cy: number, k: number) => {
   for (const s of [-1, 1]) p.poly([[cx - 120 * k, cy - s * 140 * k + s * 30 * k], [cx - 90 * k, cy - s * 140 * k], [cx + 120 * k, cy + s * 140 * k - s * 30 * k], [cx + 90 * k, cy + s * 140 * k]], RED, 6);
 };
-/** a sail struck out (400 x 400), popping in */
-export const fxNoSail = (p: Pen, pop: number) => popIn(p, pop, 200, 200, () => {
-  p.ell(200, 200, 180, 180, "#ffffff", 9);
-  p.line([[200, 60], [200, 330]], "#7a5a3a", 14);
-  p.poly([[210, 80], [320, 290], [210, 290]], "#f4ecd8", 7);
-  p.poly([[190, 110], [100, 280], [190, 280]], "#f4ecd8", 7);
-  p.poly([[110, 300], [300, 300], [270, 340], [130, 340]], "#8a5a3a", 7);
-  cross(p, 200, 200, 0.95);
-});
-/** an oar struck out (400 x 400), popping in */
-export const fxNoOar = (p: Pen, pop: number) => popIn(p, pop, 200, 200, () => {
-  p.ell(200, 200, 180, 180, "#ffffff", 9);
-  p.line([[90, 90], [270, 270]], "#9a6a3a", 18);
-  p.poly([[250, 230], [330, 290], [310, 330], [230, 270]], "#b8844a", 7);
-  p.ell(85, 85, 16, 16, "#7a5a3a", 6);
-  cross(p, 200, 200, 0.95);
-});
 /** a big red cross (400 x 400), popping in */
 export const fxCross = (p: Pen, pop: number) => popIn(p, pop, 200, 200, () => cross(p, 200, 200, 1.2));
-/** a little electric motor (300 x 300) with a spark and curling spin arrows round it; t animates */
-export const fxMotor = (p: Pen, t: number) => {
-  p.poly([[70, 120], [230, 120], [230, 230], [70, 230]], "#4a6a8a", 8);
-  for (let i = 0; i < 4; i++) p.line([[95 + 36 * i, 130], [95 + 36 * i, 220]], "#2e4a66", 6);
-  p.ell(150, 120, 50, 18, "#8a9aaa", 6);
-  const a = t * 7;
-  for (let k = 0; k < 2; k++) {
-    const b = a + k * Math.PI, pts: P2[] = [];
-    for (let i = 0; i <= 12; i++) { const c = b + i * 0.12; pts.push([150 + 110 * Math.cos(c), 80 + 34 * Math.sin(c)]); }
-    p.line(pts, "#ffd23a", 10);
-    const e = pts[pts.length - 1], d = pts[pts.length - 2];
-    arrow(p, d[0], d[1], e[0] + (e[0] - d[0]) * 2, e[1] + (e[1] - d[1]) * 2, 10, "#ffd23a", 4);
-  }
-  const fl = (Math.floor(t * 12) % 2) * 0.3 + 0.7;
-  p.poly([[150, 150 - 30 * fl], [170, 175], [155, 175], [165, 205 + 10 * fl], [130, 168], [146, 168]], "#fff3b0", 5);
-};
 /** wind streaks (600 x 300) blowing left to right, t animates, u 0..1 fades in */
 export const fxWind = (p: Pen, t: number, u = 1) => {
   for (let i = 0; i < 5; i++) {
@@ -141,145 +95,153 @@ export const fxWind = (p: Pen, t: number, u = 1) => {
 /** a fat orange forward arrow (600 x 300), popping in */
 export const fxFwd = (p: Pen, pop: number) => popIn(p, pop, 300, 150, () => arrow(p, 60, 150, 560, 150, 110, ORANGE, 9));
 
-// ---------------- the explainer cards (900 x 1400) ----------------
-const ball = (p: Pen, x: number, y: number, r: number, rot: number) => {
-  p.ell(x, y, r, r, "#ffffff", 9);
-  for (let k = 0; k < 5; k++) {
-    const a = rot + (k * TAU) / 5, cx = x + r * 0.62 * Math.cos(a), cy = y + r * 0.62 * Math.sin(a), pts: P2[] = [];
-    for (let j = 0; j < 5; j++) { const b = a + (j * TAU) / 5; pts.push([cx + r * 0.2 * Math.cos(b), cy + r * 0.2 * Math.sin(b)]); }
-    p.poly(pts, INK, 0);
-  }
-  const pts: P2[] = [];
-  for (let j = 0; j < 5; j++) { const b = rot + Math.PI / 5 + (j * TAU) / 5; pts.push([x + r * 0.26 * Math.cos(b), y + r * 0.26 * Math.sin(b)]); }
-  p.poly(pts, INK, 0);
+// ---------------- olympic world fx ----------------
+/** a dashed "invisible rope" (600 x 200) drawn from left to right as u grows, with a hook at the end; t wiggles it */
+export const fxRope = (p: Pen, u: number, t: number) => {
+  const n = 18, pts: P2[] = [];
+  for (let i = 0; i <= n * clamp01(u); i++) { const x = 40 + (520 * i) / n; pts.push([x, 100 + 26 * Math.sin(i * 0.7 + t * 6) * Math.sin((Math.PI * i) / n)]); }
+  for (let i = 0; i + 1 < pts.length; i += 2) p.line([pts[i], pts[i + 1]], "#fff3b0", 14);
+  if (u > 0.95) { const [x, y] = pts[pts.length - 1]; p.line([[x, y], [x + 26, y], [x + 30, y + 30], [x + 10, y + 40]], "#fff3b0", 12); }
 };
-/** curling spin arrows round a circle at x, y radius r (clockwise when cw) */
-const spinArrows = (p: Pen, x: number, y: number, r: number, t: number, cw = true, col = "#ffd23a") => {
-  for (let k = 0; k < 2; k++) {
-    const b = (cw ? 1 : -1) * t * 5 + k * Math.PI, pts: P2[] = [];
-    for (let i = 0; i <= 14; i++) { const c = b + (cw ? 1 : -1) * i * 0.1; pts.push([x + r * Math.cos(c), y + r * Math.sin(c)]); }
-    p.line(pts, col, 12);
+/** swirl arrows (400 x 400) pulling inward, t turns them */
+export const fxSwirl = (p: Pen, pop: number, t: number) => popIn(p, pop, 200, 200, () => {
+  for (let k = 0; k < 3; k++) {
+    const pts: P2[] = [], b = t * 4 + (k * TAU) / 3;
+    for (let i = 0; i <= 20; i++) { const a = b + i * 0.22, r = 170 - i * 6.5; pts.push([200 + r * Math.cos(a), 200 + r * Math.sin(a)]); }
+    p.line(pts, "#bfe3f5", 14);
     const e = pts[pts.length - 1], d = pts[pts.length - 2];
-    arrow(p, d[0], d[1], e[0] + (e[0] - d[0]) * 2.2, e[1] + (e[1] - d[1]) * 2.2, 12, col, 4);
+    arrow(p, d[0], d[1], e[0] + (e[0] - d[0]) * 2.4, e[1] + (e[1] - d[1]) * 2.4, 14, "#bfe3f5", 5);
   }
+});
+/** a judge's gavel (300 x 300), raised (a = 1) or struck (a = 0) */
+export const fxGavel = (p: Pen, a: number) => {
+  const g = p.g; g.save(); g.translate(170, 230); g.rotate(-0.9 * a);
+  p.poly([[-12, 0], [12, 0], [12, -150], [-12, -150]], "#8a5a3a", 6);
+  p.poly([[-60, -150], [60, -150], [60, -210], [-60, -210]], "#6a3a22", 7);
+  g.restore();
+  p.poly([[60, 250], [260, 250], [250, 280], [70, 280]], "#6a3a22", 6);
 };
-/** wind arrows streaming left to right across a band of rows */
-const windRows = (p: Pen, ys: number[], t: number, x0 = 90, x1 = 330, col = BLUE) => {
-  ys.forEach((y, i) => { const d = 40 * ((t * 1.2 + i * 0.3) % 1); arrow(p, x0 + d, y, x1 + d, y, 22, col, 5); });
-};
-/** line 12: a spinning striped tower (from above: a circle) in the wind, shoved sideways */
-export const fxSpinCard = (p: Pen, u: number, t: number) => {
-  card(p, "#eef3f6");
-  const y = 620 - 260 * clamp01(u * 1.3 - 0.3);
-  windRows(p, [440, 560, 680, 800], t);
-  p.ell(560, y, 120, 120, STRIPE[0], 10);
-  for (let k = 0; k < 4; k++) { const a = t * 5 + (k * TAU) / 4; p.poly([[560, y], [560 + 118 * Math.cos(a), y + 118 * Math.sin(a)], [560 + 118 * Math.cos(a + 0.6), y + 118 * Math.sin(a + 0.6)]], STRIPE[1], 0); }
-  p.ell(560, y, 120, 120, null, 10);
-  spinArrows(p, 560, y, 170, t, true);
-  if (u > 0.3) arrow(p, 560, y - 190, 560, y - 190 - 200 * clamp01(u * 2 - 0.6), 40, ORANGE, 7);
-};
-/** line 13: a boot kicks a football with spin; it flies off curving */
-export const fxKickCard = (p: Pen, u: number, t: number) => {
-  card(p, "#e6f2e0");
-  p.poly([[60, 1100], [840, 1100], [844, 1340], [56, 1344]], "#7ab85a", 0);
-  p.poly([[700, 260], [840, 250], [840, 520], [700, 520]], null, 8);
-  for (let i = 0; i < 4; i++) p.line([[700, 300 + 60 * i], [840, 290 + 60 * i]], "#bbbbbb", 3);
-  const k = clamp01(u);
-  const path = (s: number): P2 => [200 + 520 * s, 1000 - 650 * s + 260 * Math.sin(Math.PI * s) * s];
-  const pts: P2[] = []; for (let i = 0; i <= 30; i++) pts.push(path((i / 30) * k));
-  if (k > 0.02) for (let i = 0; i < pts.length - 1; i += 2) p.line([pts[i], pts[i + 1]], "rgba(63,111,181,0.8)", 10);
-  const [bx, by] = path(k);
-  ball(p, bx, by, 60, t * 6);
-  spinArrows(p, bx, by, 90, t, false);
-  const kick = clamp01(1 - u * 6);
-  p.poly([[60 + 60 * kick, 980], [170 + 40 * kick, 960], [190 + 40 * kick, 1020], [60 + 50 * kick, 1040]], "#2b2730", 7);
-  p.poly([[40, 820], [110 + 30 * kick, 820], [150 + 40 * kick, 980], [70 + 40 * kick, 990]], "#3a5a9a", 7);
-};
-/** line 14: the ball from above, spinning; on one side the air swept along with it, on the other pushing against it */
-export const fxSweepCard = (p: Pen, u: number, t: number) => {
-  card(p, "#eef3f6");
-  const cx = 450, cy = 700;
-  ball(p, cx, cy, 140, t * 4);
-  spinArrows(p, cx, cy, 190, t, true);
-  const k1 = clamp01(u * 2), k2 = clamp01(u * 2 - 1);
-  // top: air carried round with the spin (clockwise: the top moves right) - smooth arrows following
-  if (k1 > 0.02) for (let i = 0; i < 3; i++) {
-    const ph = (t * 0.8 + i / 3) % 1, x0 = 120 + 560 * ph * k1;
-    arrow(p, x0, 420 - 30 * i, x0 + 160, 420 - 30 * i, 24, "#3f8fd0", 5);
-  }
-  // bottom: air bumping into the ball's surface coming the other way - short crumpled arrows that stop
-  if (k2 > 0.02) for (let i = 0; i < 4; i++) {
-    const x = 160 + 170 * i, y = 990 + 20 * Math.sin(t * 9 + i);
-    arrow(p, x, y, x + 90 * k2, y, 22, "#9aa6b4", 5);
-    p.line([[x + 120 * k2, y - 30], [x + 108 * k2, y], [x + 124 * k2, y + 30]], RED, 8);
-  }
-};
-/** line 15: wind from the left; the streamlines crowd over the top (fast), the ball gets shoved up toward them */
-export const fxFastCard = (p: Pen, u: number, t: number) => {
-  card(p, "#eef3f6");
-  const k = clamp01(u * 1.4), cx = 450, cy = 760 - 200 * clamp01(u * 1.6 - 0.6);
-  for (let i = 0; i < 7; i++) {
-    const y0 = 420 + 110 * i, above = y0 < 760, pts: P2[] = [];
-    for (let x = 80; x <= 820; x += 20) {
-      const d = (x - cx) / 230, bump = Math.exp(-d * d * 2.2);
-      const y = y0 + (above ? -1 : 1) * (above ? 120 : 60) * bump * (1 - Math.abs(y0 - 760) / 520);
-      pts.push([x, y]);
+/** a money bag with coins (300 x 300), popping in */
+export const fxMoney = (p: Pen, pop: number) => popIn(p, pop, 150, 200, () => {
+  p.poly([[90, 120], [210, 120], [250, 230], [230, 270], [70, 270], [50, 230]], "#c9a46a", 8);
+  p.poly([[110, 90], [190, 90], [170, 125], [130, 125]], "#b8904a", 7);
+  p.ell(150, 205, 34, 34, BRASS, 6); p.ell(150, 205, 20, 20, null, 3);
+  for (const [x, y] of [[60, 280], [100, 286], [220, 282]] as const) p.ell(x, y, 22, 10, BRASS, 5);
+});
+/** a tiny gap gauge (400 x 200): two hull edges and a double arrow between them, popping in */
+export const fxGap = (p: Pen, pop: number) => popIn(p, pop, 200, 100, () => {
+  p.poly([[30, 20], [150, 20], [150, 180], [30, 180]], "#262a34", 7);
+  p.poly([[250, 20], [370, 20], [370, 180], [250, 180]], "#262a34", 7);
+  arrow(p, 200, 100, 155, 100, 16, "#fff3b0", 4); arrow(p, 200, 100, 245, 100, 16, "#fff3b0", 4);
+});
+
+// ---------------- the explainer cards (900 x 1400) ----------------
+const WATER = "#4f93bf", FOAM = "#d8eef8";
+/** water streaks flowing left to right between y0 and y1; speed k, phase t */
+const streaks = (p: Pen, x0: number, x1: number, ys: number[], t: number, k: number, len = 60, col = FOAM) => {
+  ys.forEach((y, i) => {
+    for (let j = 0; j < 8; j++) {
+      const x = x0 + (((j / 8 + t * 0.35 * k + i * 0.13) % 1) * (x1 - x0));
+      p.line([[x, y], [Math.min(x1, x + len * k), y]], col, 10, false);
     }
-    p.line(pts, above ? "rgba(63,143,208,0.95)" : "rgba(154,166,180,0.8)", above ? 11 : 7);
-    const sp = above ? 1.8 : 0.7, ph = (t * sp + i * 0.21) % 1, idx = Math.min(pts.length - 2, Math.floor(ph * (pts.length - 1)));
-    arrow(p, pts[idx][0], pts[idx][1], pts[idx + 1][0] + (pts[idx + 1][0] - pts[idx][0]) * 2, pts[idx + 1][1], above ? 16 : 12, above ? "#3f8fd0" : "#9aa6b4", 4);
+  });
+};
+/** line 12: a channel that narrows: the water speeds up through the narrow part */
+export const fxGapCard = (p: Pen, u: number, t: number) => {
+  card(p, "#eef3f6");
+  const top = (x: number) => 380 + 210 * Math.exp(-(((x - 450) / 150) ** 2)) * clamp01(u * 1.6);
+  const bot = (x: number) => 1020 - 210 * Math.exp(-(((x - 450) / 150) ** 2)) * clamp01(u * 1.6);
+  const tp: P2[] = [], bp: P2[] = [];
+  for (let x = 60; x <= 840; x += 20) { tp.push([x, top(x)]); bp.push([x, bot(x)]); }
+  p.poly([...tp, [840, 380], [840, 260], [60, 260], [60, 380]], "#9aa6b4", 8);
+  p.poly([...bp, [840, 1020], [840, 1140], [60, 1140], [60, 1020]], "#9aa6b4", 8);
+  p.poly([...tp, ...bp.slice().reverse()], WATER, 0);
+  for (let i = 0; i < 6; i++) {
+    const v = (i + 0.5) / 6;
+    for (let j = 0; j < 10; j++) {
+      const s = ((j / 10 + t * 0.25) % 1), x = 60 + s * 780, h = bot(x) - top(x), w = 1 + 1.6 * (1 - h / 640) * clamp01(u * 1.6);
+      const y = top(x) + v * h;
+      p.line([[x, y], [Math.min(840, x + 40 * w), y]], FOAM, 9, false);
+    }
   }
-  ball(p, cx, cy, 120, t * 4);
-  spinArrows(p, cx, cy, 165, t, true);
-  if (u > 0.45) arrow(p, cx, cy - 180, cx, cy - 180 - 170 * clamp01(u * 2.5 - 1.1), 36, ORANGE, 7);
-  void k;
+  if (u > 0.55) arrow(p, 330, 700, 330 + 260 * clamp01((u - 0.55) * 3), 700, 50, ORANGE, 7);
 };
-/** line 16: a football stretches up into a striped tower, as tall as the little house beside it */
-export const fxTowerCard = (p: Pen, u: number, t: number) => {
-  card(p, "#eaf3fb");
-  p.poly([[60, 1150], [840, 1150], [844, 1340], [56, 1344]], "#8ab85a", 0);
-  // a house on the right
-  p.poly([[560, 1150], [800, 1150], [800, 900], [560, 900]], "#e8c49a", 8);
-  p.poly([[540, 905], [680, 760], [820, 905]], "#c8573a", 8);
-  p.poly([[600, 1150], [660, 1150], [660, 1040], [600, 1040]], "#7a4a2a", 6);
-  p.poly([[700, 1000], [760, 1000], [760, 950], [700, 950]], "#bfe3f5", 6);
-  const k = clamp01(u * 1.3), h = 120 + 330 * k;
-  if (k < 0.15) ball(p, 290, 1150 - 70, 70, t * 4);
-  else tower(p, 290, 1150, h + 60, 70, t * 1.2);
-  spinArrows(p, 290, 1150 - (k < 0.15 ? 70 : (h + 60) * 0.55), 110, t, true);
-  if (u > 0.85) p.line([[200, 1150 - h - 60], [820, 1150 - h - 60]], "rgba(43,39,48,0.5)", 6);
-};
-/** line 18: the rotor ship and its small fuel pile, then a plain ship and its big one */
-const barrel = (p: Pen, x: number, y: number, k = 1) => {
-  p.poly([[x - 34 * k, y], [x + 34 * k, y], [x + 30 * k, y - 84 * k], [x - 30 * k, y - 84 * k]], "#3a3a44", 7);
-  p.line([[x - 33 * k, y - 28 * k], [x + 33 * k, y - 28 * k]], "#e8b04a", 6); p.line([[x - 31 * k, y - 58 * k], [x + 31 * k, y - 58 * k]], "#e8b04a", 6);
-};
-const pile = (p: Pen, x: number, y: number, n: number) => {
-  let i = 0;
-  for (let row = 0; i < n; row++) { const w = Math.max(1, 4 - row); for (let c = 0; c < w && i < n; c++, i++) barrel(p, x + (c - (w - 1) / 2) * 74, y - row * 86); }
-};
-export const fxFuelCard = (p: Pen, u: number, t: number) => {
-  card(p, "#f3efe4");
-  waves(p, 80, 820, 560, 8, 110, SEA_C, 12, t * 0.5);
-  waves(p, 80, 820, 1220, 8, 110, SEA_C, 12, t * 0.5);
-  // top: the rotor ship and its three barrels
-  p.poly([[130, 520], [420, 520], [390, 570], [150, 570]], "#2e3440", 7);
-  tower(p, 220, 520, 200, 26, t); tower(p, 330, 520, 200, 26, t);
-  const k1 = clamp01(u * 3);
-  pile(p, 640, 560, Math.round(3 * k1));
-  // bottom: a plain ship with a funnel and its big pile
-  if (u > 0.4) {
-    const k2 = clamp01((u - 0.4) * 2.2);
-    p.poly([[130, 1180], [420, 1180], [390, 1230], [150, 1230]], "#2e3440", 7);
-    p.poly([[250, 1180], [310, 1180], [300, 1060], [260, 1060]], "#c8573a", 7);
-    for (let i = 0; i < 3; i++) { const v = (t * 0.7 + i / 3) % 1; p.ell(285 + 40 * v, 1030 - 120 * v, 26 + 30 * v, 22 + 24 * v, `rgba(90,90,98,${(0.8 * (1 - v)).toFixed(2)})`, 0); }
-    pile(p, 640, 1220, Math.round(10 * k2));
+/** line 13: a garden hose: the water flops out, then a thumb over the end and it shoots far */
+export const fxHoseCard = (p: Pen, u: number, t: number) => {
+  card(p, "#e6f2e0");
+  p.poly([[60, 1080], [840, 1080], [844, 1340], [56, 1344]], "#7ab85a", 0);
+  const pts: P2[] = [[60, 980], [180, 1000], [250, 900], [200, 760], [290, 700]];
+  p.line(pts, "#3a8a4a", 40);
+  p.poly([[280, 680], [350, 680], [350, 720], [280, 720]], BRASS, 7);
+  const thumb = u > 0.35;
+  if (!thumb) {
+    // a lazy arc that falls close by
+    const arc: P2[] = []; for (let i = 0; i <= 14; i++) { const s = i / 14; arc.push([350 + 160 * s, 700 + 380 * s * s]); }
+    for (let k = 0; k < 3; k++) p.line(arc.map(([x, y], i) => [x + k * 6, y + Math.sin(t * 20 + i + k) * 4] as P2), "#7ec8f0", 14, false);
+  } else {
+    const r = clamp01((u - 0.35) * 4);
+    const arc: P2[] = []; for (let i = 0; i <= 20; i++) { const s = i / 20; arc.push([350 + 480 * s * r, 700 - 60 * s * r + 260 * (s * r) ** 2]); }
+    p.line(arc, "#7ec8f0", 12, false);
+    for (let k = 0; k < 4; k++) { const s = ((t * 2 + k / 4) % 1) * r; p.line([[350 + 480 * s, 700 - 60 * s + 260 * s * s], [380 + 480 * s, 700 - 60 * s + 260 * s * s]], "#ffffff", 6, false); }
+    p.ell(338, 676, 34, 26, "#f5c9a0", 7);
+    p.poly([[300, 680], [372, 680], [372, 640], [300, 640]], "#f5c9a0", 7);
   }
 };
-export const person = (p: Pen, x: number, y: number, col: string, face = 1, arm = 0) => {
-  p.poly([[x - 40, y + 30], [x + 40, y + 30], [x + 36, y + 170], [x - 36, y + 170]], col, 8);
-  p.ell(x, y, 50, 50, "#ffe2c2", 8);
-  p.ell(x + 16 * face, y - 6, 6, 6, INK, 0);
-  p.line([[x - 18, y + 170], [x - 22, y + 250]], INK, 10); p.line([[x + 18, y + 170], [x + 22, y + 250]], INK, 10);
-  p.line([[x + 30 * face, y + 60], [x + face * (60 + 20 * arm), y + 40 - 50 * arm]], INK, 10);
+/** line 14: a block with slow water on one side and fast water on the other: the slow side pushes harder */
+export const fxLessCard = (p: Pen, u: number, t: number) => {
+  card(p, "#eef3f6");
+  p.poly([[60, 300], [380, 300], [380, 1100], [60, 1100]], WATER, 0);
+  p.poly([[520, 300], [840, 300], [840, 1100], [520, 1100]], WATER, 0);
+  const dx = 40 * clamp01((u - 0.5) * 3);
+  streaks(p, 70, 370, [380, 560, 740, 920], t, 0.4, 40);
+  streaks(p, 530, 830, [360, 470, 580, 690, 800, 910, 1020], t, 2.4, 70);
+  p.poly([[390 + dx, 280], [510 + dx, 280], [510 + dx, 1120], [390 + dx, 1120]], "#8e97a2", 9);
+  for (const y of [480, 700, 920]) arrow(p, 240, y, 380 + dx, y, 46 * clamp01(u * 2), RED, 6);
+  for (const y of [480, 700, 920]) arrow(p, 700, y, 520 + dx, y, 14 * clamp01(u * 2), RED, 4);
+};
+/** a ship from above: a long rounded shape, pointing right */
+const shipTop = (p: Pen, x: number, y: number, L: number, B: number, col: string, rot = 0) => {
+  const g = p.g; g.save(); g.translate(x, y); g.rotate(rot);
+  p.poly([[-L / 2, -B / 2], [L / 2 - B, -B / 2], [L / 2, 0], [L / 2 - B, B / 2], [-L / 2, B / 2]], col, 8);
+  g.restore();
+};
+/** line 15: two ships from above, the water racing between them, the sea shoving the small one in */
+export const fxShipsCard = (p: Pen, u: number, t: number) => {
+  card(p, "#eef3f6");
+  p.poly([[60, 60], [840, 56], [844, 1340], [56, 1344]], WATER, 0);
+  const gy = 620 - 120 * clamp01((u - 0.55) * 2.2);
+  shipTop(p, 450, 420, 700, 150, "#262a34");
+  const g0 = 505, g1 = gy + 85;
+  streaks(p, 70, 830, [0.25, 0.5, 0.75].map((k) => g0 + (g1 - g0) * k), t, 2.6, 80);
+  streaks(p, 70, 830, [1120, 1240], t, 0.4, 40);
+  shipTop(p, 520, gy + 140, 380, 90, "#8e97a2", -0.25 * clamp01((u - 0.55) * 2.2));
+  if (u > 0.5) for (const x of [380, 560, 720]) arrow(p, x, 1260, x, gy + 220, 54 * clamp01((u - 0.5) * 4), RED, 7);
+};
+/** line 16: a small ship with a small pull, then a big ship with a big one */
+export const fxBiggerCard = (p: Pen, u: number, t: number) => {
+  card(p, "#eef3f6");
+  p.poly([[60, 60], [840, 56], [844, 1340], [56, 1344]], WATER, 0);
+  streaks(p, 70, 830, [300, 900], t, 0.8, 40);
+  shipTop(p, 450, 420, 360, 80, "#262a34");
+  if (u > 0.05) arrow(p, 450, 560, 450, 480, 30 * clamp01(u * 4), ORANGE, 5);
+  if (u > 0.45) {
+    shipTop(p, 450, 1060, 760, 200, "#262a34");
+    arrow(p, 450, 760, 450, 940, 90 * clamp01((u - 0.45) * 4), ORANGE, 8);
+  }
+};
+/** line 18: a wall calendar losing pages (no numerals: blank grids) */
+export const fxCalCard = (p: Pen, u: number, t: number) => {
+  card(p, "#f6eedb");
+  const n = Math.floor(clamp01(u) * 3.99);
+  const page = (x: number, y: number, rot: number, a = 1) => {
+    const g = p.g; g.save(); g.globalAlpha = a; g.translate(x, y); g.rotate(rot);
+    p.poly([[-260, -320], [260, -320], [260, 320], [-260, 320]], "#ffffff", 9);
+    p.poly([[-260, -320], [260, -320], [260, -200], [-260, -200]], RED, 9);
+    for (let i = 0; i < 5; i++) for (let j = 0; j < 4; j++) p.poly([[-220 + i * 90, -170 + j * 115], [-150 + i * 90, -170 + j * 115], [-150 + i * 90, -90 + j * 115], [-220 + i * 90, -90 + j * 115]], "#f0ece0", 3);
+    g.restore();
+  };
+  page(450, 720, 0);
+  p.ell(330, 380, 16, 16, INK, 0); p.ell(570, 380, 16, 16, INK, 0);
+  for (let k = 0; k < n; k++) { const s = (t * 1.5 + k * 0.3) % 1; page(450 + 300 * s + k * 40, 720 + 500 * s * s, 0.6 * s + k * 0.2, 1 - s); }
+  void hsh;
 };

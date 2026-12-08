@@ -7,7 +7,7 @@ import * as THREE from "three";
 import { Batch, V, lam, boxGeo, quad, tri, Kit, Ray, setSight, inTheWay, prop, house } from "../../engine/build";
 import { ctex, rng, planksHD, rep, jit, cobbleHD, grassHD, stoneHD, roofHD, waterNear, waterFar } from "../../engine/paint";
 import { NOINK } from "../../engine/ink";
-import { D0, TRIB_Z, TRIB_H, TRIB_W, ROOM, ROOM2, RIVER, RIVER_W, STAITHE, WATER_Y, SEA, CLIFF_Z, BEACH_Z, PropPose, V3 } from "./story";
+import { D0, TRIB_Z, TRIB_H, TRIB_W, ROOM, ROOM2, RIVER, RIVER_W, WATER_Y, SEA, CLIFF_Z, BEACH_Z, PropPose, V3 } from "./story";
 import { Hero } from "./hero";
 
 const TAU = Math.PI * 2;
@@ -336,25 +336,30 @@ const buildRiver = (root: THREE.Object3D, kit: Kit) => {
   const reed = lam("reeds", () => ({ color: "#8aa65a" })), reedD = lam("reedsD", () => ({ color: "#6a8a48" }));
   for (const s of [-1, 1]) b.add(new THREE.BoxGeometry(X1 - X0, 0.18, 1.2).translate((X0 + X1) / 2, D0 + 0.02, lz + s * (hw + 0.4)), reedD);
   for (let x = X0; x < X1; x += 1.6 + r() * 2.5) for (const s of [-1, 1]) {
-    if (s > 0 && Math.abs(x - (lx + STAITHE)) < 30) continue;
+    if (s > 0) continue; // the camera bank is the docks
     const h = 0.8 + r() * 0.9;
     b.add(new THREE.ConeGeometry(0.35 + r() * 0.3, h, 5).translate(x, D0 + h / 2, lz + s * (hw + 0.2 + r() * 0.8)), r() < 0.5 ? reed : reedD);
   }
-  // the staithe: a timber quay along the camera bank, mooring posts, the boathouse, a slipway of planks
-  const sx = lx + STAITHE;
-  b.add(new THREE.BoxGeometry(46, 0.25, 4.2).translate(sx - 4, D0 + 0.35, lz + hw + 2.0), lam("quay", () => ({ map: rep(planksHD(), 6, 0.6), color: "#b8865a" })));
-  for (let x = sx - 26; x <= sx + 18; x += 4) b.add(new THREE.CylinderGeometry(0.13, 0.15, 1.3, 8).translate(x, D0 + 0.3, lz + hw + 0.05), woodD());
-  // (the boathouse is built after the sight lines are cleared: shot 4 looks past it at the towers)
-  b.add(new THREE.BoxGeometry(12, 0.12, 9).translate(sx + 12, D0 + 0.0, lz + 12.5), lam("slip", () => ({ map: rep(planksHD(), 2, 2), color: "#a8784e" })));
+  // Southampton's docks along the camera bank: a long stone-edged quay with bollards, a paved apron behind it
+  const qx = lx - 20, qz = lz + hw + 3.0;
+  b.add(new THREE.BoxGeometry(320, 0.25, 6).translate(qx, D0 + 0.35, qz), lam("quay", () => ({ map: rep(planksHD(), 30, 0.8), color: "#b8865a" })));
+  b.add(new THREE.BoxGeometry(320, 2.2, 0.6).translate(qx, D0 - 0.7, lz + hw - 0.1), lam("quayWall", () => ({ map: stoneHD("quayStoneHD", ["#b8b0a0", "#a8a090", "#c4bcac", "#9c9484"]), color: "#ffffff" })));
+  b.add(new THREE.BoxGeometry(320, 0.25, 50).translate(qx, D0 + 0.35, qz + 28), lam("apron", () => ({ map: rep(cobbleHD(), 40, 6), color: "#d8ccb4" })));
+  for (let x = qx - 150; x <= qx + 150; x += 8) { b.add(new THREE.CylinderGeometry(0.22, 0.28, 0.7, 10).translate(x, D0 + 0.82, lz + hw + 0.6), iron()); b.add(new THREE.CylinderGeometry(0.3, 0.3, 0.08, 10).translate(x, D0 + 1.18, lz + hw + 0.6), iron()); }
+  // railway lines and a few carts along the apron
+  for (const z of [qz + 9, qz + 10.4]) b.add(new THREE.BoxGeometry(320, 0.06, 0.1).translate(qx, D0 + 0.5, z), iron());
   // the marsh beyond: drainage ditches, fences, a few farms
   const ditch = lam("ditch", () => ({ color: "#5b8fae" }));
-  for (const z of [lz + 34, lz - 24, lz - 52]) b.add(new THREE.BoxGeometry(X1 - X0, 0.04, 1.6).translate((X0 + X1) / 2, D0 + 0.01, z), ditch);
-  for (let x = X0; x < X1; x += 3) b.add(new THREE.BoxGeometry(0.1, 1.0, 0.1).translate(x, D0 + 0.5, lz - 15), woodD());
-  for (const yy of [0.45, 0.85]) b.add(new THREE.BoxGeometry(X1 - X0, 0.06, 0.05).translate((X0 + X1) / 2, D0 + yy, lz - 15), wood());
-  for (let i = 0; i < 50; i++) { const x = X0 + 17 * i; prop(b, kit, i % 3 ? "tree_oak" : "tree_fat", x, D0, lz - 30 + (i % 2) * 3, 7 + r() * 3, r() * 6); }
-  for (const [x, z] of [[-120, 60], [80, 70], [210, -70], [-260, -80], [320, 90]] as const) house(b, lx + x, lz + z, r() * 6, 9, 7, 8, 3 + (Math.abs(x) % 3));
-  ([[-90, -60, 1.0, 0.3], [40, -90, 0.9, 0.9], [150, -110, 1.1, 0.1], [-200, 80, 1.0, 0.6], [30, 110, 0.9, 0.4]] as const).forEach(([x, z, sc, a]) => windmill(b, lx + x, lz + z, sc, a));
-  for (let i = 0; i < 90; i++) { const a = r() * TAU, d = 170 + r() * 160; prop(b, kit, ["tree_default", "tree_oak", "tree_fat"][i % 3], lx + Math.cos(a) * d, D0, lz + Math.sin(a) * d, 8 + r() * 5, r() * 6); }
+  for (const z of [lz - hw - 24, lz - hw - 52]) b.add(new THREE.BoxGeometry(X1 - X0, 0.04, 1.6).translate((X0 + X1) / 2, D0 + 0.01, z), ditch);
+  for (let x = X0; x < X1; x += 3) b.add(new THREE.BoxGeometry(0.1, 1.0, 0.1).translate(x, D0 + 0.5, lz - hw - 15), woodD());
+  for (const yy of [0.45, 0.85]) b.add(new THREE.BoxGeometry(X1 - X0, 0.06, 0.05).translate((X0 + X1) / 2, D0 + yy, lz - hw - 15), wood());
+  for (let i = 0; i < 50; i++) { const x = X0 + 17 * i; prop(b, kit, i % 3 ? "tree_oak" : "tree_fat", x, D0, lz - hw - 30 + (i % 2) * 3, 7 + r() * 3, r() * 6); }
+  // dock sheds and warehouses behind the apron; a town of roofs beyond
+  for (let x = -160; x <= 120; x += 22) house(b, lx + x + 6 * r(), lz + hw + 30 + 4 * r(), Math.PI, 16 + 4 * r(), 12, 9 + 4 * r(), 1 + Math.floor(r() * 3));
+  for (let i = 0; i < 24; i++) house(b, lx - 200 + 18 * i + 6 * r(), lz + hw + 60 + 20 * r(), Math.PI + 0.3 * (r() - 0.5), 9, 8, 7 + 5 * r(), 1 + (i % 4));
+  for (const [x, z] of [[-120, -90], [80, -100], [210, -110]] as const) house(b, lx + x, lz + z, r() * 6, 9, 7, 8, 3 + (Math.abs(x) % 3));
+  void windmill;
+  for (let i = 0; i < 90; i++) { const a = Math.PI + r() * Math.PI, d = 170 + r() * 160; prop(b, kit, ["tree_default", "tree_oak", "tree_fat"][i % 3], lx + Math.cos(a) * d, D0, lz + Math.sin(a) * d, 8 + r() * 5, r() * 6); }
   b.build(root, true);
   glint = new THREE.Mesh(new THREE.PlaneGeometry(X1 - X0, RIVER_W).rotateX(-Math.PI / 2), waterGlint());
   glint.position.set((X0 + X1) / 2, D0 + WATER_Y + 0.006, lz); glint.layers.set(NOINK); root.add(glint);
@@ -406,8 +411,7 @@ export const buildSets = (root: THREE.Object3D, kit: Kit, rays: Ray[]) => {
   buildRiver(root, kit);
   buildSea(root);
   setSight([]);
-  { const bh = new Batch(); house(bh, RIVER[0] + STAITHE - 14, RIVER[2] + RIVER_W / 2 + 11, Math.PI, 9, 7, 6.2, 1); bh.build(root, true); }
-  buildRoom(root, ROOM, "kitchen", "#e6d38a", "rgba(255,250,230,0.25)", false);
+  buildRoom(root, ROOM, "court", "#a8b89a", "rgba(250,245,225,0.18)", false);
   buildRoom(root, ROOM2, "office", "#9fb0a2", "rgba(240,240,220,0.14)", false);
 };
 /** chimney smoke columns: [top, puffs] */

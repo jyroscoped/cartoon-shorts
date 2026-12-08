@@ -1,12 +1,13 @@
-// Timeline of "Can a Chimney Sail a Ship?" (1924: Anton Flettner takes the sails off the schooner Buckau at Kiel and
-// puts up two spinning towers; she crosses the North Sea to Scotland and, renamed the Baden-Baden, the Atlantic to New
-// York; the Magnus effect explained with a football; the towers come down when fuel gets cheap; in 2018 a tanker puts up
-// two 30 m rotors): shots timed to the voice words (voice/rotor/words.json, frames = s x 30), the ship and the tanker
-// posed per frame, and the camera grammar of the earlier shorts: smootherstep glides, every hold creeps in, big
-// reframes are cuts, impacts are 7-frame kicks.
+// Timeline of "A Liner That Really Sucked" (1911: the Olympic, Titanic's big sister and the biggest ship in the world,
+// leaves Southampton under Captain Smith; the cruiser HMS Hawke runs alongside in the Solent, is drawn in and rams her;
+// the navy blames the liner's suction; the water-through-a-gap explanation with a thumb on a garden hose; the court makes
+// White Star pay; Titanic's shaft goes into the Olympic and her maiden trip slips; in April 1912 Titanic pulls the moored
+// New York off her ropes, missing by about a metre): shots timed to the voice words (voice/olympic/words.json, frames =
+// s x 30), the ships posed per frame, and the camera grammar of the earlier shorts: smootherstep glides, every hold
+// creeps in, big reframes are cuts, impacts are 7-frame kicks.
 import type { LightName } from "../../engine/lights";
 export const FPS = 30;
-export const TOTAL = 2080;
+export const TOTAL = 2010;
 export const D0 = 0.2; // ground level (m)
 export type V3 = [number, number, number];
 
@@ -16,116 +17,160 @@ export const easeOut = (u: number) => 1 - (1 - clamp01(u)) ** 4;
 const T = (f: number) => f / FPS;
 const add3 = (a: V3, b: V3): V3 => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
 
-// ---------------- key word frames (voice/rotor/words.json) ----------------
+// ---------------- key word frames (voice/olympic/words.json) ----------------
 export const W = {
-  y1924: 2, german: 43, engineer: 54, sails: 77, off: 89, ship: 107, put: 121, two: 128, giant: 134, spinning: 145, chimneys: 154, instead: 166,
-  his: 183, anton: 200, flettner: 212, ship2: 234, buckau: 255, each: 273, tower: 278, taller: 292, house: 307, little: 331, electric: 338,
-  motors: 350, spun: 363, round: 378, no: 405, sails2: 410, no2: 423, oars: 431, just: 443, two2: 449, spinning2: 453, towers: 463,
-  harbour: 487, kiel: 500, people: 514, stopped: 522, stared: 537, then: 554, buckau2: 559, sailed: 570, away: 581,
-  next: 596, crossed: 606, north: 616, sea: 624, scotland: 634, then2: 655, renamed: 661, baden: 674, crossed2: 710, whole: 721, atlantic: 730, newyork: 747,
-  luckily: 768, wind: 783, most: 800, work: 813, unluckily: 828, motors2: 844, only: 856, spin: 863, towers2: 873, they: 897, dont: 900, push: 906, ship3: 916,
-  you: 928, anything: 939, spinning3: 949, wind2: 962, shoved: 975, sideways: 983, kick: 1006, football: 1012, spin2: 1025, curves: 1041,
-  one: 1061, side: 1065, ball: 1077, sweeps: 1087, air: 1103, along: 1108, other: 1139, pushes: 1156, against: 1165,
-  so: 1183, air2: 1192, rushes: 1195, past: 1205, faster: 1230, ball2: 1257, shoved2: 1273, toward: 1282,
-  flettners: 1298, towers3: 1306, footballs: 1322, tall: 1343, house2: 1355, wind3: 1372, blew: 1380, across: 1387, shoved3: 1417, forward: 1435,
-  on: 1453, atlantic2: 1459, burned: 1494, twelve: 1503, tons: 1512, fuel: 1522, normal: 1548, ship4: 1559, size: 1572, burn: 1588, fortyfive: 1597,
-  then3: 1623, fuel2: 1627, cheap: 1643, chimneys2: 1661, came: 1673, down: 1681, sails3: 1716, back: 1725, for: 1738, century: 1753, that: 1772,
-  then4: 1795, y2018: 1804, giant2: 1836, oil: 1848, tanker: 1855, put2: 1864, towers4: 1887, thirty: 1917, metres: 1925, tall2: 1935,
-  flettner2: 1950, took: 1958, sails4: 1967, off2: 1978, now: 2002, ships: 2008, putting: 2020, chimneys3: 2032, on2: 2044,
+  titanic: 2, big: 20, sister: 27, rude: 56, habit: 63,
+  name: 80, olympic: 98, y1911: 127, biggest: 158, ship: 167, world: 178,
+  september: 199, morning: 211, captain: 230, smith: 249, steamed: 257, out: 274, southampton: 278,
+  beside: 301, navy: 323, warship: 333, hms: 354, hawke: 374, heading: 387, same: 396, way: 406,
+  two: 418, ships: 422, side: 434, side2: 447, closer: 465, closer2: 480,
+  hawkes: 500, crew: 508, steered: 516, hard: 525, away: 531, didnt: 551, listen: 557,
+  slid: 574, sideways: 582, invisible: 622, rope: 638,
+  then: 652, swung: 657, nose: 668, straight: 676, olympic2: 689,
+  crunch: 704, warship2: 720, punched: 731, two2: 738, huge: 742, holes: 751, liners: 765, side3: 776,
+  luckily: 791, both: 802, stayed: 815, afloat: 821,
+  unluckily: 837, navy2: 854, blamed: 863, olympic3: 876, so: 904, big2: 909, sucked: 931, in: 944,
+  you: 953, water: 970, squeezes: 977, narrow: 998, gap: 1008, speeds: 1027, up: 1038,
+  put: 1046, thumb: 1052, hose: 1065, water2: 1087, shoots: 1095, faster: 1104,
+  fast: 1125, water3: 1136, pushes: 1144, less: 1153, beside2: 1183,
+  between: 1200, ships2: 1210, raced: 1234, through: 1244, sea: 1267, far: 1279, shoved: 1298, hawke2: 1308, in2: 1316,
+  bigger: 1327, ship2: 1336, harder: 1350, pull: 1361,
+  court: 1378, agreed: 1386, owners: 1423, pay: 1441,
+  repairs: 1457, borrowed: 1479, propeller: 1490, shaft: 1501, unfinished: 1525, sister2: 1540, delaying: 1559, titanics: 1573, first: 1590, trip: 1600,
+  april: 1614, titanic2: 1631, finally: 1646, left: 1660, port: 1678,
+  passed: 1695, parked: 1705, liner: 1715, newyork: 1734, ropes: 1763, snapped: 1773, swung2: 1792, right: 1803, her: 1812,
+  missed: 1823, about: 1837, metre: 1844,
+  olympic4: 1863, shown: 1876, everyone: 1885, trick: 1898, little: 1920, sister3: 1926, just: 1937, did: 1945, again: 1952,
 };
 
 // ---------------- places ----------------
 /** a storybook square (kept from the earlier shorts, unused on screen here) */
 export const SQ: V3 = [0, D0, 0];
 export const TRIB_Z = -12.5, TRIB_H = 1.7, TRIB_W = 22;
-/** two interiors kept from the earlier shorts (unused on screen) */
+/** the courtroom (ROOM) and a spare interior (ROOM2, unused) */
 export const ROOM: V3 = [-900, D0, 300], ROOM2: V3 = [-900, D0, -300];
-/** Kiel harbour: water along x at RIVER z (|rel z| < RIVER_W / 2); the quay on the camera side near rel. x = STAITHE */
+/** Southampton docks: water along x round RIVER, |rel z| < RIVER_W / 2; the quay on the camera side (rel z = +HW),
+ *  sheds and cranes behind it; STAITHE is the rel. x of the main berth */
 export const RIVER: V3 = [700, D0, 700];
-export const RIVER_W = 16, STAITHE = -60, WATER_Y = 0.05;
-/** open sea round SEA; the cliffs of the Scottish coast along rel. z = CLIFF_Z, a beach in front; New York's towers far
- *  off at rel. z = CITY_Z */
+export const RIVER_W = 96, STAITHE = -60, WATER_Y = 0.05;
+/** the Solent round SEA: open water, the Isle of Wight's chalk along rel. z = CLIFF_Z */
 export const SEA: V3 = [-700, D0, 1400];
-export const CLIFF_Z = -250, BEACH_Z = -232, CITY_Z = 520;
+export const CLIFF_Z = -330, BEACH_Z = -312, CITY_Z = 520;
 export const CARD_AT: V3 = [0, 150, 1500];
 export const CARD_CAM: V3 = [CARD_AT[0], CARD_AT[1], CARD_AT[2] + 7.6];
 
-// ---------------- the ship and the tanker ----------------
-/** the Buckau: 40 m long, bow toward local -x, the deck 2.4 m above the water; two towers (or masts) at ROT_X */
-export const SHIP_L = 40, BEAM = 7.6, DECK = 2.4, ROT_X = [-9, 3], ROT_R = 1.4, ROT_H = 15.6, MAST_H = 19;
-/** the 2018 tanker: 96 m, deck 7 m up, two 30 m rotors */
-export const TANK_L = 96, TANK_B = 16, TDECK = 7, TROT_X = [-30, -8], TROT_R = 2.6, TROT_H = 30;
-export type ShipPose = { at: V3; yaw: number; rise: number; sails: number; spin: number; pitch: number; roll: number } | null;
-export type TankPose = { at: V3; yaw: number; rise: number; spin: number } | null;
-/** moored at the quay (centre rel. RIVER) */
-const QUAY_X = STAITHE - 4, QUAY_Z = 2.4;
-export const shipAt = (id: number, f: number): ShipPose => {
-  const t = f / FPS, spin = t * 5.5, sway = (a: number, w: number) => a * Math.sin(t * w);
-  const moored = (rise: number, sails: number, sp = spin): ShipPose => ({ at: [RIVER[0] + QUAY_X, D0 + WATER_Y, RIVER[2] + QUAY_Z], yaw: 0, rise, sails, spin: sp, pitch: sway(0.004, 0.9), roll: sway(0.008, 1.1) });
-  const atSea = (x: number, z: number, yaw: number, k = 1): ShipPose => ({ at: [SEA[0] + x, D0 + WATER_Y, SEA[2] + z], yaw, rise: 1, sails: 0, spin, pitch: sway(0.02 * k, 0.8), roll: sway(0.035 * k, 0.6) });
+// ---------------- the ships ----------------
+/** the liner (Olympic, and her twin Titanic): bow toward local -x, waterline y 0, black hull to LDECK, white decks
+ *  above, four buff funnels */
+export const LL = 120, LB = 14, LDECK = 9, LSUP = 15, FUN_X = [-30, -12, 6, 24], FUN_H = 13;
+/** HMS Hawke: a grey cruiser with a ram bow */
+export const HL = 52, HB = 9, HDECK = 4;
+/** the New York: a smaller liner, two funnels */
+export const NL = 70, NB = 10, NDECK = 7;
+export type ShipPose = { at: V3; yaw: number; pitch: number; roll: number; holes?: number; crumple?: number; funnels?: number; titanic?: boolean } | null;
+export type Poses = { liner: ShipPose; twin: ShipPose; hawke: ShipPose; ny: ShipPose; row: ShipPose; ropes: number; shaft: number };
+
+const HW = RIVER_W / 2;
+/** the berth: liner centreline at rel. z = BERTH_Z, alongside the quay */
+export const BERTH_Z = HW - LB / 2 - 1.2, CHAN_Z = 8;
+/** the New York's berth and the Titanic's track past her (1 m apart at the closest) */
+export const NY_X = -40, NY_Z = HW - NB / 2 - 1.2, TT_Z = NY_Z - NB / 2 - LB / 2 - 9;
+
+/** the Solent run (shots 4-11): the liner along -x at z = 0, the Hawke to starboard (+z) closing in, drawn aft along
+ *  her side, swinging her ram into the starboard quarter at W.crunch, then backing off with her bow crumpled */
+const linerX = (f: number) => {
+  if (f < W.crunch) return 200 - 0.22 * (f - 300);
+  const u = f - W.crunch, base = 200 - 0.22 * (W.crunch - 300);
+  return base - (u <= 108 ? 0.22 * (u - (u * u) / 240) : 0.22 * (108 - 108 * 108 / 240) + 0.022 * (u - 108));
+};
+export const solent = (f: number) => {
+  const lx = SEA[0] + linerX(f), y = D0 + WATER_Y, t = f / FPS;
+  const liner: ShipPose = { at: [lx, y, SEA[2]], yaw: 0, pitch: 0.003 * Math.sin(t * 0.7), roll: 0.004 * Math.sin(t * 0.9), holes: f >= W.crunch ? 1 : 0 };
+  // Hawke: rel x (toward the liner's stern), z, yaw
+  const rx = f < W.crunch ? -6 + 68.5 * smooth((f - 300) / 404) * 0.35 + 68.5 * 0.65 * clamp01((f - 300) / 404) : 62.5 + 0.12 * Math.max(0, f - W.crunch);
+  let hz = 34 - 6 * smooth((f - 416) / 156) - 6 * smooth((f - 572) / 80) - 2 * smooth((f - 652) / 48);
+  let yaw = -0.45 * smooth((f - 652) / 50);
+  if (f >= W.crunch + 48) { const u = smooth((f - W.crunch - 48) / 70); hz += 14 * u; yaw += 0.2 * u; }
+  const hawke: ShipPose = { at: [lx + rx, y, SEA[2] + hz], yaw, pitch: 0.006 * Math.sin(t * 1.1), roll: 0.01 * Math.sin(t * 0.8) + (f >= W.crunch && f < W.crunch + 20 ? 0.03 * Math.sin((f - W.crunch) * 1.3) * (1 - (f - W.crunch) / 20) : 0),
+    crumple: f >= W.crunch ? 1 : 0 };
+  return { liner, hawke };
+};
+/** the liner at the Southampton berth, or steaming out (u = 0 at the berth .. 1 out in the channel) */
+const dockLiner = (x: number, u: number, f: number, more: Partial<NonNullable<ShipPose>> = {}): ShipPose => {
+  const t = f / FPS;
+  return { at: [RIVER[0] + x, D0 + WATER_Y, RIVER[2] + BERTH_Z + (CHAN_Z - BERTH_Z) * smooth(u)], yaw: -0.08 * Math.sin(Math.PI * clamp01(u)), pitch: 0, roll: 0.002 * Math.sin(t * 0.8), ...more };
+};
+const NOP: Poses = { liner: null, twin: null, hawke: null, ny: null, row: null, ropes: 1, shaft: 0 };
+/** the rowing boat of the hook and the ending: drawn toward the passing liner's side at W.rude */
+const rowAt = (f: number, f0: number, x: number): ShipPose => {
+  const u = smooth((f - f0) / 26), t = f / FPS;
+  return { at: [RIVER[0] + x - 3 * u, D0 + WATER_Y, RIVER[2] + CHAN_Z + LB / 2 + 7 - 4.6 * u], yaw: -0.3 * u + 0.05 * Math.sin(t * 1.3), pitch: 0.02 * Math.sin(t * 2.1), roll: 0.05 * Math.sin(t * 1.7) + 0.1 * Math.sin(Math.PI * u) };
+};
+export const posesAt = (id: number, f: number): Poses => {
+  const t = f / FPS;
   switch (id) {
-    case 1: return moored(0, 1 - smooth((f - W.sails + 2) / 14), 0);
-    case 2: return moored(smooth((f - W.spinning) / 26), 0, t * 5.5 * smooth((f - W.chimneys) / 20));
-    case 3: case 4: case 5: case 6: return moored(1, 0);
-    case 7: { const u = Math.max(0, f - 552); return { ...moored(1, 0)!, at: [RIVER[0] + QUAY_X - 0.0035 * u * u, D0 + WATER_Y, RIVER[2] + QUAY_Z - 1.6 * smooth(u / 40)] }; }
-    case 8: return atSea(0, 80 - 0.16 * (f - 594), -Math.PI / 2);
-    case 9: return f < W.newyork - 6 ? atSea(0, 0 + 0.16 * (f - 653), Math.PI / 2, 1.8) : atSea(0, 220 + 0.16 * (f - 741), Math.PI / 2, 1.0);
-    case 10: case 11: return atSea(0, 40 - 0.12 * (f - 766), -Math.PI / 2);
-    case 17: return atSea(0, 60 - 0.12 * (f - 1370) - 0.004 * Math.max(0, f - W.shoved3) ** 2, -Math.PI / 2);
-    case 19: return moored(1 - smooth((f - W.came + 4) / 24), smooth((f - W.sails3 + 8) / 18), spin * (1 - smooth((f - W.came) / 20)));
-    case 20: return moored(0, 1, 0);
-    default: return null;
+    case 1: return { ...NOP, liner: dockLiner(60 - 0.16 * f, 1, f), row: rowAt(f, W.rude - 4, 30) };
+    case 2: case 3: {
+      const go = Math.max(0, f - W.steamed + 4);
+      return { ...NOP, liner: dockLiner(STAITHE - 0.002 * go * go, clamp01(go / 70) * 0.6, f) };
+    }
+    case 4: case 5: case 6: case 7: case 8: case 9: case 10: case 11: return { ...NOP, ...solent(f) };
+    case 17: return NOP;
+    case 18: {
+      // Belfast: the holed Olympic at the berth, her unfinished sister alongside; a shaft swung across on a crane
+      return { ...NOP, liner: dockLiner(STAITHE, 0, f, { holes: 1 }), twin: { at: [RIVER[0] + STAITHE - 6, D0 + WATER_Y, RIVER[2] + BERTH_Z - LB - 14], yaw: 0, pitch: 0, roll: 0, titanic: true, funnels: 0.5 }, shaft: smooth((f - W.borrowed) / 60) };
+    }
+    case 20: return { ...NOP, liner: dockLiner(150 - 0.3 * (f - 1611), 1, f, { titanic: true }) };
+    case 21: case 22: {
+      const snap = W.snapped, sw = 0.13 * smooth((f - snap - 6) / 50);
+      const nyAt: ShipPose = { at: [RIVER[0] + NY_X, D0 + WATER_Y, RIVER[2] + NY_Z], yaw: sw, pitch: 0, roll: 0.003 * Math.sin(t * 0.9) };
+      // the Titanic slides along -x past her; stern of the New York at rel x NY_X + NL/2 swings out to 1 m off her side
+      const tx = RIVER[0] + 18 - 0.15 * (f - 1692);
+      return { ...NOP, liner: { at: [tx, D0 + WATER_Y, RIVER[2] + TT_Z], yaw: 0, pitch: 0, roll: 0, titanic: true }, ny: nyAt, ropes: f < snap ? 1 : 0 };
+    }
+    case 23: return { ...NOP, liner: dockLiner(80 - 0.18 * (f - 1860), 1, f), row: rowAt(f, W.again - 22, 6) };
+    default: return NOP;
   }
 };
-export const tankAt = (id: number, f: number): TankPose => {
-  const t = f / FPS, spin = t * 3.2;
-  if (id === 21) return { at: [SEA[0] + 70 - 0.12 * (f - 1793), D0 + WATER_Y, SEA[2] - 60], yaw: 0, rise: smooth((f - W.put2 + 6) / 30), spin };
-  if (id === 22) return { at: [SEA[0] + 42 - 0.1 * (f - 1948), D0 + WATER_Y, SEA[2] + BEACH_Z + 190], yaw: 0, rise: 1, spin };
-  return null;
-};
-/** a point in the ship's frame (x toward the stern, y up from the waterline, z to starboard) in world space */
-export const shipPt = (id: number, f: number, d: V3, steady = false): V3 => {
-  const s = shipAt(id, f)!;
-  const c = Math.cos(s.yaw), sn = Math.sin(s.yaw), y = d[1] + (steady ? 0 : d[2] * Math.sin(s.roll) - d[0] * Math.sin(s.pitch));
-  return [s.at[0] + d[0] * c + d[2] * sn, s.at[1] + y, s.at[2] - d[0] * sn + d[2] * c];
-};
-export const tankPt = (id: number, f: number, d: V3): V3 => {
-  const s = tankAt(id, f)!, c = Math.cos(s.yaw), sn = Math.sin(s.yaw);
+/** a point in a ship's frame (x toward the stern, y up from the waterline, z to starboard) in world space */
+export const shipPt = (s: NonNullable<ShipPose>, d: V3): V3 => {
+  const c = Math.cos(s.yaw), sn = Math.sin(s.yaw);
   return [s.at[0] + d[0] * c + d[2] * sn, s.at[1] + d[1], s.at[2] - d[0] * sn + d[2] * c];
 };
 
 // ---------------- shots ----------------
 export type Light = LightName;
-export type Crowd = "hook" | "chimneys" | "name" | "tall" | "nosail" | "stare" | "away" | "north" | "atlantic" | "luckily" | "unluckily"
-  | "spincard" | "kickcard" | "sweepcard" | "fastcard" | "towercard" | "forward" | "fuelcard" | "down" | "century" | "tanker" | "ending";
+export type Crowd = "hook" | "biggest" | "smith" | "hawke" | "closer" | "wheel" | "slid" | "swung" | "crunch" | "afloat" | "blamed"
+  | "gapcard" | "hosecard" | "lesscard" | "shipscard" | "biggercard" | "court" | "shaft" | "calcard" | "april" | "ropes" | "missed" | "ending";
 export type ShotDef = { id: number; a: number; b: number; light: Light; crowd: Crowd; sunAz?: number; sunEl?: number; pool?: number; snow?: number };
 export const SHOTS: ShotDef[] = [
-  { id: 1, a: 0, b: 117, light: "day", crowd: "hook" },
-  { id: 2, a: 117, b: 181, light: "day", crowd: "chimneys" },
-  { id: 3, a: 181, b: 271, light: "day", crowd: "name" },
-  { id: 4, a: 271, b: 403, light: "day", crowd: "tall" },
-  { id: 5, a: 403, b: 481, light: "day", crowd: "nosail" },
-  { id: 6, a: 481, b: 552, light: "day", crowd: "stare" },
-  { id: 7, a: 552, b: 594, light: "day", crowd: "away" },
-  { id: 8, a: 594, b: 653, light: "day", crowd: "north" },
-  { id: 9, a: 653, b: 766, light: "day", crowd: "atlantic" },
-  { id: 10, a: 766, b: 826, light: "day", crowd: "luckily" },
-  { id: 11, a: 826, b: 926, light: "day", crowd: "unluckily" },
-  { id: 12, a: 926, b: 1004, light: "day", crowd: "spincard" },
-  { id: 13, a: 1004, b: 1059, light: "day", crowd: "kickcard" },
-  { id: 14, a: 1059, b: 1181, light: "day", crowd: "sweepcard" },
-  { id: 15, a: 1181, b: 1296, light: "day", crowd: "fastcard" },
-  { id: 16, a: 1296, b: 1370, light: "day", crowd: "towercard" },
-  { id: 17, a: 1370, b: 1451, light: "day", crowd: "forward" },
-  { id: 18, a: 1451, b: 1621, light: "day", crowd: "fuelcard" },
-  { id: 19, a: 1621, b: 1736, light: "day", crowd: "down" },
-  { id: 20, a: 1736, b: 1793, light: "golden", crowd: "century" },
-  { id: 21, a: 1793, b: 1948, light: "day", crowd: "tanker" },
-  { id: 22, a: 1948, b: TOTAL, light: "golden", crowd: "ending" },
+  { id: 1, a: 0, b: 76, light: "day", crowd: "hook" },
+  { id: 2, a: 76, b: 192, light: "day", crowd: "biggest" },
+  { id: 3, a: 192, b: 299, light: "day", crowd: "smith" },
+  { id: 4, a: 299, b: 414, light: "day", crowd: "hawke" },
+  { id: 5, a: 414, b: 496, light: "day", crowd: "closer" },
+  { id: 6, a: 496, b: 570, light: "day", crowd: "wheel" },
+  { id: 7, a: 570, b: 650, light: "day", crowd: "slid" },
+  { id: 8, a: 650, b: 702, light: "day", crowd: "swung" },
+  { id: 9, a: 702, b: 789, light: "day", crowd: "crunch" },
+  { id: 10, a: 789, b: 835, light: "day", crowd: "afloat" },
+  { id: 11, a: 835, b: 951, light: "day", crowd: "blamed" },
+  { id: 12, a: 951, b: 1044, light: "day", crowd: "gapcard" },
+  { id: 13, a: 1044, b: 1121, light: "day", crowd: "hosecard" },
+  { id: 14, a: 1121, b: 1198, light: "day", crowd: "lesscard" },
+  { id: 15, a: 1198, b: 1323, light: "day", crowd: "shipscard" },
+  { id: 16, a: 1323, b: 1375, light: "day", crowd: "biggercard" },
+  { id: 17, a: 1375, b: 1453, light: "day", crowd: "court", pool: 0.3 },
+  { id: 18, a: 1453, b: 1557, light: "day", crowd: "shaft" },
+  { id: 19, a: 1557, b: 1609, light: "day", crowd: "calcard" },
+  { id: 20, a: 1609, b: 1690, light: "day", crowd: "april" },
+  { id: 21, a: 1690, b: 1819, light: "day", crowd: "ropes" },
+  { id: 22, a: 1819, b: 1858, light: "day", crowd: "missed" },
+  { id: 23, a: 1858, b: TOTAL, light: "golden", crowd: "ending" },
 ];
 /** crossfades (frames) at place/time changes; a white 4-frame flash after the hook */
-export const XFADE: Record<number, number> = { 8: 12, 9: 10, 12: 8, 13: 8, 14: 8, 15: 8, 16: 8, 17: 10, 18: 8, 19: 12, 20: 12, 21: 12, 22: 12 };
-export const FLASH_AT = 117;
+export const XFADE: Record<number, number> = { 3: 0, 4: 12, 12: 8, 13: 8, 14: 8, 15: 8, 16: 8, 17: 10, 18: 12, 19: 8, 20: 12, 23: 14 };
+export const FLASH_AT = 76;
 
 export const shotAt = (f: number) => SHOTS.find((s) => f >= s.a && f < s.b) ?? SHOTS[SHOTS.length - 1];
 export const layersAt = (f: number): { id: number; alpha: number }[] => {
@@ -137,10 +182,11 @@ export const layersAt = (f: number): { id: number; alpha: number }[] => {
 };
 
 // ---------------- the posed props ----------------
-export type PropPose = { t: number; id: number; f: number; ship: ShipPose; tank: TankPose };
-export const propPose = (id: number, f: number): PropPose => ({ t: f / FPS, id, f, ship: shipAt(id, f), tank: tankAt(id, f) });
+export type PropPose = { t: number; id: number; f: number } & Poses;
+export const propPose = (id: number, f: number): PropPose => ({ t: f / FPS, id, f, ...posesAt(id, f) });
 /** no aurora in this short (world.ts reads it for the sky shader) */
 export const aurAt = (_id: number, _f: number) => 0;
+
 // ---------------- camera ----------------
 export type Cam = { pos: V3; look: V3; fov: number; roll: number };
 type Shot = Partial<Cam> & { pos: V3; look: V3 };
@@ -172,70 +218,77 @@ const dolly = (pos: V3, look: V3, k: number, rest: Partial<Cam> = {}): Shot =>
 const cam = (f0: number, pos: V3, look: V3, fov: number, roll = 0, rate = 0.0026, punch = 0.006) =>
   (f: number) => dolly(pos, look, pushK(f, f0, rate, punch), { fov, roll });
 const SC = (f0: number) => (f: number) => dolly(CARD_CAM, CARD_AT, pushK(f, f0, 0.0016), { fov: 40 });
-const L = (d: V3): V3 => add3(RIVER, d), Se = (d: V3): V3 => add3(SEA, d);
-/** a camera riding with the ship in shot id: offsets in the ship's own frame (x toward the stern, z to starboard) */
-const ride = (id: number, dp: V3, dl: V3, fov: number, roll = 0) => (f: number) => ({ pos: shipPt(id, f, dp, true), look: shipPt(id, f, dl, true), fov, roll });
-/** a camera riding with the tanker */
-const rideT = (id: number, dp: V3, dl: V3, fov: number, roll = 0) => (f: number) => ({ pos: tankPt(id, f, dp), look: tankPt(id, f, dl), fov, roll });
+const L = (d: V3): V3 => add3(RIVER, d), Rm = (d: V3): V3 => add3(ROOM, d);
+/** a camera riding with a ship (by key) in shot id: offsets in the ship's frame, creeping in from f0 */
+const ride = (id: number, who: "liner" | "hawke" | "ny" | "twin", dp: V3, dl: V3, fov: number, roll = 0, f0 = 0, rate = 0.0018) => (f: number) => {
+  const s = posesAt(id, f)[who]!, k = pushK(f, f0, rate);
+  const p = shipPt(s, dp), l = shipPt(s, dl);
+  return { pos: [l[0] + (p[0] - l[0]) * k, l[1] + (p[1] - l[1]) * k, l[2] + (p[2] - l[2]) * k] as V3, look: l, fov, roll };
+};
+/** a camera riding with the liner but looking at a world point */
+const rideAt = (id: number, dp: V3, look: (f: number) => V3, fov: number, roll = 0) => (f: number) => ({ pos: shipPt(posesAt(id, f).liner!, dp), look: look(f), fov, roll });
 /** a slow crane between two positions */
 const crane = (f0: number, p0: V3, p1: V3, look: V3, fov: number, dur: number, roll = 0) => (f: number) => {
   const u = glide((f - f0) / dur);
   return { pos: [p0[0] + (p1[0] - p0[0]) * u, p0[1] + (p1[1] - p0[1]) * u, p0[2] + (p1[2] - p0[2]) * u] as V3, look, fov, roll };
 };
-const S0 = STAITHE, HW = RIVER_W / 2;
-const Sp = (id: number, d: V3) => (f: number) => shipPt(id, f, d, true);
-void Sp;
+const S0 = STAITHE, QZ = HW;
+const hk = (id: number, f: number, d: V3) => shipPt(posesAt(id, f).hawke!, d);
 
 /** cut keys: [frame, camera] */
 const CAMS: Record<number, Key[]> = {
-  // 1 hook: from along the quay, Flettner in the foreground, the schooner beyond with her sails up; the sails come down
-  1: [{ f: 0, s: cam(0, L([S0 + 21, 1.7, HW + 8]), L([S0 + 2, 5.5, 4]), 50, -0.02, 0.0016, 0.003) }],
-  // 2 the two towers rise out of the deck and start to spin: low from the far end of the quay
-  2: [{ f: 113, s: crane(113, L([S0 + 40, 2, HW + 30]), L([S0 + 34, 4, HW + 34]), L([S0 - 4, 9, 2]), 46, 60, 0.02) }],
-  // 3 Flettner on the quay, proud; cut to the stern three-quarter with both towers spinning
-  3: [{ f: 177, s: cam(177, L([S0 - 1.8, 2.2, HW + 7.6]), L([S0 - 2.7, 2.4, HW + 3.6]), 42, 0.03, 0.003, 0.008) },
-    { f: W.ship2 - 4, cut: true, s: cam(W.ship2 - 4, L([S0 + 34, 4.0, HW + 16]), L([S0 - 4, 7.5, 2]), 44, -0.02) }],
-  // 4 up at a tower beside the boathouse (taller than a house); cut to the deck at the tower's foot, the little motor
-  4: [{ f: 267, s: cam(267, L([S0 - 34, 1.6, 72]), L([S0 - 10, 9.5, 4]), 44, 0.03, 0.0008, 0.002) },
-    { f: W.little - 4, cut: true, s: ride(4, [-0.5, DECK + 2.4, 7.0], [-8.4, DECK + 1.6, 0.6], 46, -0.02) }],
-  // 5 no sails, no oars: side-on, the bare deck and the two towers
-  5: [{ f: 399, s: cam(399, L([S0 + 20, 3, HW + 46]), L([S0 - 4, 9, 2]), 46, 0.02) }],
-  // 6 the people of Kiel on the quay, staring up (from the deck)
-  6: [{ f: 477, s: cam(477, L([S0 + 18, 1.9, HW + 9]), L([S0 + 4, 2.6, HW + 3]), 44, -0.02, 0.0016, 0.003) }],
-  // 7 she sails away down the harbour: from the quay end, the crowd waving
-  7: [{ f: 548, s: cam(548, L([S0 + 22, 1.8, HW + 6]), L([S0 - 30, 5, 2]), 46, 0.02, 0.0015, 0.003) }],
-  // 8 the North Sea: riding off her quarter, the Scottish cliffs ahead
-  8: [{ f: 590, s: ride(8, [60, 12, 40], [-20, 7, 0], 46, 0.02) }],
-  // 9 the Atlantic: big seas, side-on; cut behind her as New York's towers come up ahead
-  9: [{ f: 649, s: ride(9, [8, 3.5, 36], [-4, 6, 0], 46, -0.03) }, { f: W.newyork - 6, cut: true, s: ride(9, [44, 9, 10], [-60, 9, 0], 44, 0.02) }],
-  // 10 luckily: the captain at ease on deck, the wind doing the work
-  10: [{ f: 762, s: ride(10, [14, DECK + 1.8, 4.6], [8, DECK + 1.6, 2.2], 40, 0.02) }],
-  // 11 unluckily: the motor at the foot of the tower; the captain scratches his head
-  11: [{ f: 822, s: ride(11, [-0.5, DECK + 2.4, 7.0], [-8.4, DECK + 1.6, 0.6], 46, -0.02) }],
-  12: [{ f: 922, s: SC(922) }],
-  13: [{ f: 1000, s: SC(1000) }],
-  14: [{ f: 1055, s: SC(1055) }],
-  15: [{ f: 1177, s: SC(1177) }],
-  16: [{ f: 1292, s: SC(1292) }],
-  // 17 the wind blows across the towers and shoves her forward: wide from abeam
-  17: [{ f: 1366, s: ride(17, [6, 5, 46], [-4, 7, 0], 46, 0.02) }],
-  18: [{ f: 1447, s: SC(1447) }],
-  // 19 back in harbour: the towers come down, the masts and sails go back up
-  19: [{ f: 1617, s: cam(1617, L([S0 + 26, 2.6, HW + 24]), L([S0 - 4, 8.0, 2]), 46, 0.02, 0.0012, 0.002) }],
-  // 20 golden: a schooner again at the quay, nearly a century goes by
-  20: [{ f: 1732, s: crane(1732, L([S0 + 20, 2.0, HW + 16]), L([S0 + 14, 4.5, HW + 22]), L([S0 - 4, 8, 2]), 46, 60, -0.02) }],
-  // 21 2018: a big tanker at sea; the rotors rise; cut low at the foot of a rotor, a sailor tiny beside it
-  21: [{ f: 1789, s: cam(1789, Se([-20, 14, 50]), Se([50, 16, -60]), 50, -0.02, 0.0006, 0.001) },
-    { f: W.thirty - 4, cut: true, s: rideT(21, [-6, TDECK + 1.8, 12], [-28, TDECK + 11, 0], 62, 0.03) }],
-  // 22 golden: Flettner on the beach, the tanker sailing past behind him
-  22: [{ f: 1944, s: cam(1944, Se([-1.0, 1.7, BEACH_Z + 0.8]), Se([16, 7, BEACH_Z + 100]), 50, 0.02, 0.0002, 0.0005) },
-    { f: W.now - 4, cut: true, s: cam(W.now - 4, Se([-0.2, 2.1, BEACH_Z + 2.4]), Se([0.7, 2.4, BEACH_Z + 7]), 44, -0.03, 0.003, 0.008) }],
+  // 1 hook: low on the water by a rowing boat, the liner gliding past; the boat is drawn toward her side
+  1: [{ f: 0, s: cam(0, L([22, 1.4, CHAN_Z + 28]), L([34, 7, CHAN_Z]), 52, -0.03, 0.0016, 0.004) }],
+  // 2 the Olympic at her berth: a crane up from the quay crowd; cut at "biggest" to the foot of the hull looking up
+  2: [{ f: 72, s: crane(72, L([S0 + 64, 2.2, QZ + 30]), L([S0 + 58, 9, QZ + 40]), L([S0 + 6, 14, BERTH_Z]), 50, 90, 0.02) },
+    { f: W.biggest - 4, cut: true, s: cam(W.biggest - 4, L([S0 + 14, 1.5, QZ + 4.5]), L([S0 - 2, 22, BERTH_Z + 4]), 64, -0.04, 0.0012, 0.003) }],
+  // 3 Captain Smith on the bridge wing; cut at "steamed" to the liner pulling out from the quay
+  3: [{ f: 188, s: (f: number) => ({ ...ride(3, "liner", [-36.4, LSUP + 5.3, LB / 2 + 5.6], [-40, LSUP + 4.4, LB / 2 + 0.8], 40, 0.03, 188, 0.003)(f) }) },
+    { f: W.steamed - 4, cut: true, s: cam(W.steamed - 4, L([S0 + 80, 6, QZ + 50]), L([S0 - 10, 12, (BERTH_Z + CHAN_Z) / 2]), 52, -0.02, 0.0012, 0.002) }],
+  // 4 the Solent: the Hawke steams up on the liner's starboard side; cut at "Hawke" to her commander on her bridge
+  4: [{ f: 295, s: (f: number) => { const s = solent(f).liner!; return { pos: [s.at[0] + 10, 16, s.at[2] + 110], look: [s.at[0] + 2, 9, s.at[2] + 12], fov: 50, roll: 0.02 }; } },
+    { f: W.hawke - 4, cut: true, s: ride(4, "hawke", [-8.5, HDECK + 5.6, 7.8], [-12.4, HDECK + 5.0, 2.4], 40, -0.03, W.hawke - 4, 0.003) }],
+  // 5 side by side, closer and closer: high and wide off the Hawke's starboard quarter
+  5: [{ f: 410, s: (f: number) => { const s = solent(f).liner!; return { pos: [s.at[0] + 95, 44, s.at[2] + 90], look: [s.at[0] + 20, 4, s.at[2] + 12], fov: 46, roll: -0.03 }; } }],
+  // 6 the Hawke's wheel: the helmsman hauls it over; the commander beside him
+  6: [{ f: 492, s: ride(6, "hawke", [-8.2, HDECK + 5.6, -5.4], [-12.4, HDECK + 4.8, 1.6], 44, 0.03, 492, 0.0025) }],
+  // 7 she slides sideways: from behind and above, both ships, the gap closing
+  7: [{ f: 566, s: (f: number) => { const s = solent(f).liner!; return { pos: [s.at[0] + 150, 30, s.at[2] + 40], look: [s.at[0] + 40, 6, s.at[2] + 12], fov: 44, roll: 0.02 }; } }],
+  // 8 from the liner's after deck: the Hawke's bow turning in toward the lens
+  8: [{ f: 646, s: rideAt(8, [56, LDECK + 5, 2], (f) => hk(8, f, [-HL / 2 + 2, HDECK + 1, 0]), 52, -0.04) }],
+  // 9 crunch: wide on the impact, then at "two" close on the holes in her side with the ram in them
+  9: [{ f: 698, s: (f: number) => { const s = solent(f).liner!; return { pos: [s.at[0] + 60, 8, s.at[2] + 70], look: [s.at[0] + 38, 6, s.at[2] + 8], fov: 46, roll: -0.03 }; } },
+    { f: W.two2 - 4, cut: true, s: (f: number) => { const s = solent(f).liner!; return { pos: [s.at[0] + 52, 5, s.at[2] + 30], look: [s.at[0] + 38, 4.5, s.at[2] + 7], fov: 44, roll: 0.03 }; } }],
+  // 10 luckily: both afloat, wide and low
+  10: [{ f: 785, s: (f: number) => { const s = solent(f).liner!; return { pos: [s.at[0] - 20, 4, s.at[2] + 120], look: [s.at[0] + 30, 9, s.at[2] + 10], fov: 46, roll: 0.02 }; } }],
+  // 11 unluckily: on the Hawke's bridge, the commander points up at the liner
+  11: [{ f: 831, s: ride(11, "hawke", [-5, HDECK + 5.2, 6], [-30, HDECK + 8, -6], 46, -0.03, 831, 0.0016) }],
+  12: [{ f: 947, s: SC(947) }],
+  13: [{ f: 1040, s: SC(1040) }],
+  14: [{ f: 1117, s: SC(1117) }],
+  15: [{ f: 1194, s: SC(1194) }],
+  16: [{ f: 1319, s: SC(1319) }],
+  // 17 the court: the judge's bench under the window; the owner pays
+  17: [{ f: 1371, s: cam(1371, Rm([-2.8, 1.6, 1.8]), Rm([2.3, 1.4, -1.2]), 52, 0.03, 0.002, 0.005) }],
+  // 18 the shipyard: the holed Olympic at the berth, a crane swinging the shaft across from her sister
+  18: [{ f: 1449, s: cam(1449, L([S0 + 70, 9, QZ + 46]), L([S0 + 10, 12, BERTH_Z - 10]), 50, -0.02, 0.0012, 0.002) }],
+  19: [{ f: 1553, s: SC(1553) }],
+  // 20 April 1912: the Titanic steams down the channel past the quay crowd
+  20: [{ f: 1605, s: cam(1605, L([92, 3.2, QZ + 14]), L([118, 4, QZ - 10]), 50, 0.02, 0.0014, 0.003) }],
+  // 21 the New York at her berth as the Titanic passes; cut at "ropes" to the ropes snapping on the quay; then wide
+  21: [{ f: 1686, s: cam(1686, L([NY_X + 70, 22, QZ + 40]), L([NY_X + 10, 6, (NY_Z + TT_Z) / 2]), 50, -0.02, 0.001, 0.002) },
+    { f: W.ropes - 4, cut: true, s: cam(W.ropes - 4, L([NY_X + 40, 2.2, QZ + 7]), L([NY_X + 30, 4, NY_Z + NB / 2]), 44, 0.03, 0.002, 0.004) },
+    { f: W.swung2 - 6, cut: true, s: cam(W.swung2 - 6, L([NY_X + 100, 34, QZ + 30]), L([NY_X + 25, 3, (NY_Z + TT_Z) / 2]), 46, -0.03, 0.0012, 0.003) }],
+  // 22 missed by a metre: straight down the narrow gap between the two hulls
+  22: [{ f: 1815, s: cam(1815, L([NY_X + 52, 7, TT_Z + LB / 2 + 0.9]), L([NY_X + 20, 4, TT_Z + LB / 2 + 2.6]), 50, 0.05, 0.0014, 0.004) }],
+  // 23 golden: the Olympic steams by, the rowing boat drawn in again; the rower shrugs
+  23: [{ f: 1854, s: cam(1854, L([-4, 1.5, CHAN_Z + 28]), L([8, 5.0, CHAN_Z + 6]), 50, -0.03, 0.0012, 0.003) }],
 };
 
 // impact kicks: image offset flips sign every frame, decays to 0 in 7 f
-const KICKS: [number, number][] = [[T(W.off), 0.25], [T(W.chimneys), 0.25], [T(W.stared), 0.3], [T(W.newyork), 0.2], [T(W.dont), 0.3],
-  [T(W.sideways), 0.25], [T(W.curves), 0.2], [T(W.shoved2), 0.25], [T(W.forward), 0.3], [T(W.fortyfive), 0.25], [T(W.down), 0.3],
-  [T(W.tall2), 0.25], [T(W.on2), 0.3]];
+const KICKS: [number, number][] = [[T(W.rude), 0.25], [T(W.biggest), 0.25], [T(W.hawke), 0.2], [T(W.didnt), 0.3], [T(W.crunch), 0.6],
+  [T(W.holes), 0.3], [T(W.sucked), 0.25], [T(W.shoots), 0.2], [T(W.shoved), 0.3], [T(W.pull), 0.25], [T(W.pay), 0.3], [T(W.snapped), 0.35],
+  [T(W.metre), 0.2], [T(W.again), 0.3]];
 export const kickAt = (t: number) => {
   let a = 0;
   for (const [t0, g] of KICKS) {
@@ -256,10 +309,10 @@ export const camAt = (id: number, f: number): Cam => {
 // ---------------- lens ----------------
 export type Dof = { f: number; dur?: number; cInf: number; focus?: (f: number) => V3 };
 export const DOF: Dof[] = [
-  { f: 0, cInf: 5, focus: () => L([S0 + 15, 1.5, HW + 3.6]) }, { f: 113, cInf: 3 }, { f: 177, cInf: 13 }, { f: W.ship2 - 4, cInf: 3 },
-  { f: 267, cInf: 4 }, { f: W.little - 4, cInf: 12 }, { f: 399, cInf: 3 }, { f: 477, cInf: 5 }, { f: 548, cInf: 4 }, { f: 590, cInf: 3 },
-  { f: 762, cInf: 10 }, { f: 822, cInf: 12 }, { f: 922, cInf: 10 }, { f: 1366, cInf: 3 }, { f: 1447, cInf: 10 }, { f: 1617, cInf: 3 },
-  { f: 1732, cInf: 3 }, { f: 1789, cInf: 3 }, { f: W.thirty - 4, cInf: 6 }, { f: 1944, cInf: 6, focus: () => Se([0.6, 1.8, BEACH_Z + 7]) }, { f: W.now - 4, cInf: 13 },
+  { f: 0, cInf: 6 }, { f: 72, cInf: 3 }, { f: W.biggest - 4, cInf: 4 }, { f: 188, cInf: 13 }, { f: W.steamed - 4, cInf: 3 }, { f: 295, cInf: 3 },
+  { f: W.hawke - 4, cInf: 12 }, { f: 410, cInf: 2 }, { f: 492, cInf: 12 }, { f: 566, cInf: 2 }, { f: 646, cInf: 5 }, { f: 698, cInf: 3 },
+  { f: 785, cInf: 3 }, { f: 831, cInf: 6, focus: (f) => hk(11, f, [-12.2, HDECK + 4.5, 3]) }, { f: 947, cInf: 10 }, { f: 1371, cInf: 9 }, { f: 1449, cInf: 3 }, { f: 1553, cInf: 10 }, { f: 1605, cInf: 5 },
+  { f: 1686, cInf: 2 }, { f: W.ropes - 4, cInf: 8 }, { f: W.swung2 - 6, cInf: 2 }, { f: 1815, cInf: 4 }, { f: 1854, cInf: 7 },
 ];
 export const dofAt = (f: number) => {
   let i = 0; while (i + 1 < DOF.length && f >= DOF[i + 1].f) i++;
@@ -271,9 +324,9 @@ export const dofAt = (f: number) => {
 /** near framing objects (our own procedural props, sets.ts fgProp), visible while a <= f < b within one shot */
 export type Fg = { a: number; b: number; kit: string; pos: V3; s?: number; yaw?: number };
 export const FOREGROUND: Fg[] = [
-  { a: 0, b: 117, kit: "crates", pos: L([S0 + 17.5, 0.47, HW + 2.6]), s: 0.9, yaw: 0.4 },
-  { a: 548, b: 594, kit: "post", pos: L([S0 + 18.5, 0.47, HW + 3.6]), s: 1.0 },
-  { a: 0, b: 117, kit: "barrels", pos: L([S0 + 12.5, 0.47, HW + 2.6]), s: 0.9, yaw: 0.8 },
+  { a: W.biggest - 4, b: 192, kit: "crates", pos: L([S0 + 16.5, 0.47, QZ + 2.4]), s: 1.0, yaw: 0.4 },
+  { a: 1605, b: 1690, kit: "barrels", pos: L([99, 0.47, QZ + 2.2]), s: 1.0, yaw: 0.8 },
+  { a: W.ropes - 4, b: W.swung2 - 6, kit: "post", pos: L([NY_X + 36, 0.47, QZ + 3.2]), s: 1.4 },
 ];
 /** per-shot fog (near, far) override: haze layers for depth in the wides */
-export const FOG_SHOT: Record<number, [number, number]> = { 1: [60, 420], 2: [60, 420], 3: [60, 420], 5: [60, 420], 7: [60, 420], 8: [80, 700], 9: [60, 620], 10: [80, 700], 11: [80, 700], 17: [80, 700], 19: [60, 420], 20: [60, 420], 21: [80, 800], 22: [80, 800] };
+export const FOG_SHOT: Record<number, [number, number]> = { 1: [80, 600], 2: [80, 600], 3: [80, 600], 4: [120, 900], 5: [120, 900], 7: [120, 900], 9: [120, 900], 10: [120, 900], 11: [120, 900], 18: [80, 600], 20: [80, 600], 21: [80, 600], 22: [80, 600], 23: [90, 700] };
