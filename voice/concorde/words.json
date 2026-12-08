@@ -1,0 +1,1436 @@
+[
+ {
+  "word": "Thirty",
+  "start": 0.0,
+  "end": 0.28,
+  "line": 1
+ },
+ {
+  "word": "centimetres",
+  "start": 0.28,
+  "end": 0.94,
+  "line": 1
+ },
+ {
+  "word": "That's",
+  "start": 1.24,
+  "end": 1.42,
+  "line": 1
+ },
+ {
+  "word": "how",
+  "start": 1.42,
+  "end": 1.53,
+  "line": 1
+ },
+ {
+  "word": "much",
+  "start": 1.53,
+  "end": 1.75,
+  "line": 1
+ },
+ {
+  "word": "Concorde",
+  "start": 1.75,
+  "end": 2.26,
+  "line": 1
+ },
+ {
+  "word": "could",
+  "start": 2.26,
+  "end": 2.43,
+  "line": 1
+ },
+ {
+  "word": "grow",
+  "start": 2.43,
+  "end": 2.81,
+  "line": 1
+ },
+ {
+  "word": "in",
+  "start": 2.81,
+  "end": 2.89,
+  "line": 1
+ },
+ {
+  "word": "the",
+  "start": 2.89,
+  "end": 2.95,
+  "line": 1
+ },
+ {
+  "word": "middle",
+  "start": 2.95,
+  "end": 3.19,
+  "line": 1
+ },
+ {
+  "word": "of",
+  "start": 3.19,
+  "end": 3.27,
+  "line": 1
+ },
+ {
+  "word": "a",
+  "start": 3.27,
+  "end": 3.3,
+  "line": 1
+ },
+ {
+  "word": "flight",
+  "start": 3.3,
+  "end": 3.67,
+  "line": 1
+ },
+ {
+  "word": "Concorde",
+  "start": 3.82,
+  "end": 4.27,
+  "line": 2
+ },
+ {
+  "word": "was",
+  "start": 4.27,
+  "end": 4.45,
+  "line": 2
+ },
+ {
+  "word": "the",
+  "start": 4.45,
+  "end": 4.53,
+  "line": 2
+ },
+ {
+  "word": "jet",
+  "start": 4.53,
+  "end": 4.86,
+  "line": 2
+ },
+ {
+  "word": "that",
+  "start": 4.86,
+  "end": 5.04,
+  "line": 2
+ },
+ {
+  "word": "carried",
+  "start": 5.04,
+  "end": 5.36,
+  "line": 2
+ },
+ {
+  "word": "passengers",
+  "start": 5.36,
+  "end": 5.93,
+  "line": 2
+ },
+ {
+  "word": "from",
+  "start": 5.93,
+  "end": 6.12,
+  "line": 2
+ },
+ {
+  "word": "London",
+  "start": 6.12,
+  "end": 6.49,
+  "line": 2
+ },
+ {
+  "word": "and",
+  "start": 6.49,
+  "end": 6.61,
+  "line": 2
+ },
+ {
+  "word": "Paris",
+  "start": 6.61,
+  "end": 7.04,
+  "line": 2
+ },
+ {
+  "word": "to",
+  "start": 7.29,
+  "end": 7.4,
+  "line": 2
+ },
+ {
+  "word": "New",
+  "start": 7.4,
+  "end": 7.55,
+  "line": 2
+ },
+ {
+  "word": "York",
+  "start": 7.55,
+  "end": 7.91,
+  "line": 2
+ },
+ {
+  "word": "at",
+  "start": 7.99,
+  "end": 8.11,
+  "line": 2
+ },
+ {
+  "word": "twice",
+  "start": 8.11,
+  "end": 8.54,
+  "line": 2
+ },
+ {
+  "word": "the",
+  "start": 8.54,
+  "end": 8.67,
+  "line": 2
+ },
+ {
+  "word": "speed",
+  "start": 8.67,
+  "end": 8.92,
+  "line": 2
+ },
+ {
+  "word": "of",
+  "start": 8.92,
+  "end": 9.0,
+  "line": 2
+ },
+ {
+  "word": "sound",
+  "start": 9.0,
+  "end": 9.26,
+  "line": 2
+ },
+ {
+  "word": "Champagne",
+  "start": 9.49,
+  "end": 10.04,
+  "line": 3
+ },
+ {
+  "word": "tiny",
+  "start": 10.04,
+  "end": 10.45,
+  "line": 3
+ },
+ {
+  "word": "windows",
+  "start": 10.45,
+  "end": 10.98,
+  "line": 3
+ },
+ {
+  "word": "and",
+  "start": 11.15,
+  "end": 11.26,
+  "line": 3
+ },
+ {
+  "word": "over",
+  "start": 11.26,
+  "end": 11.42,
+  "line": 3
+ },
+ {
+  "word": "two",
+  "start": 11.42,
+  "end": 11.68,
+  "line": 3
+ },
+ {
+  "word": "thousand",
+  "start": 11.68,
+  "end": 12.11,
+  "line": 3
+ },
+ {
+  "word": "kilometres",
+  "start": 12.11,
+  "end": 12.6,
+  "line": 3
+ },
+ {
+  "word": "an",
+  "start": 12.6,
+  "end": 12.68,
+  "line": 3
+ },
+ {
+  "word": "hour",
+  "start": 12.68,
+  "end": 12.85,
+  "line": 3
+ },
+ {
+  "word": "But",
+  "start": 13.12,
+  "end": 13.21,
+  "line": 4
+ },
+ {
+  "word": "flying",
+  "start": 13.21,
+  "end": 13.62,
+  "line": 4
+ },
+ {
+  "word": "that",
+  "start": 13.62,
+  "end": 13.77,
+  "line": 4
+ },
+ {
+  "word": "fast",
+  "start": 13.77,
+  "end": 14.14,
+  "line": 4
+ },
+ {
+  "word": "has",
+  "start": 14.14,
+  "end": 14.26,
+  "line": 4
+ },
+ {
+  "word": "a",
+  "start": 14.26,
+  "end": 14.29,
+  "line": 4
+ },
+ {
+  "word": "side",
+  "start": 14.29,
+  "end": 14.64,
+  "line": 4
+ },
+ {
+  "word": "effect",
+  "start": 14.64,
+  "end": 14.88,
+  "line": 4
+ },
+ {
+  "word": "The",
+  "start": 15.17,
+  "end": 15.29,
+  "line": 5
+ },
+ {
+  "word": "air",
+  "start": 15.29,
+  "end": 15.49,
+  "line": 5
+ },
+ {
+  "word": "can't",
+  "start": 15.49,
+  "end": 15.78,
+  "line": 5
+ },
+ {
+  "word": "get",
+  "start": 15.78,
+  "end": 15.92,
+  "line": 5
+ },
+ {
+  "word": "out",
+  "start": 15.92,
+  "end": 16.0,
+  "line": 5
+ },
+ {
+  "word": "of",
+  "start": 16.0,
+  "end": 16.08,
+  "line": 5
+ },
+ {
+  "word": "the",
+  "start": 16.08,
+  "end": 16.14,
+  "line": 5
+ },
+ {
+  "word": "way",
+  "start": 16.14,
+  "end": 16.38,
+  "line": 5
+ },
+ {
+  "word": "in",
+  "start": 16.38,
+  "end": 16.52,
+  "line": 5
+ },
+ {
+  "word": "time",
+  "start": 16.52,
+  "end": 16.86,
+  "line": 5
+ },
+ {
+  "word": "It",
+  "start": 17.02,
+  "end": 17.09,
+  "line": 6
+ },
+ {
+  "word": "squashes",
+  "start": 17.09,
+  "end": 17.55,
+  "line": 6
+ },
+ {
+  "word": "against",
+  "start": 17.55,
+  "end": 17.86,
+  "line": 6
+ },
+ {
+  "word": "the",
+  "start": 17.86,
+  "end": 17.93,
+  "line": 6
+ },
+ {
+  "word": "nose",
+  "start": 17.93,
+  "end": 18.35,
+  "line": 6
+ },
+ {
+  "word": "and",
+  "start": 18.35,
+  "end": 18.48,
+  "line": 6
+ },
+ {
+  "word": "rubs",
+  "start": 18.48,
+  "end": 18.73,
+  "line": 6
+ },
+ {
+  "word": "along",
+  "start": 18.73,
+  "end": 19.02,
+  "line": 6
+ },
+ {
+  "word": "the",
+  "start": 19.02,
+  "end": 19.08,
+  "line": 6
+ },
+ {
+  "word": "skin",
+  "start": 19.08,
+  "end": 19.48,
+  "line": 6
+ },
+ {
+  "word": "and",
+  "start": 19.74,
+  "end": 19.87,
+  "line": 6
+ },
+ {
+  "word": "the",
+  "start": 19.87,
+  "end": 19.93,
+  "line": 6
+ },
+ {
+  "word": "whole",
+  "start": 19.93,
+  "end": 20.16,
+  "line": 6
+ },
+ {
+  "word": "plane",
+  "start": 20.16,
+  "end": 20.5,
+  "line": 6
+ },
+ {
+  "word": "heats",
+  "start": 20.5,
+  "end": 20.81,
+  "line": 6
+ },
+ {
+  "word": "up",
+  "start": 20.81,
+  "end": 21.0,
+  "line": 6
+ },
+ {
+  "word": "The",
+  "start": 21.14,
+  "end": 21.2,
+  "line": 7
+ },
+ {
+  "word": "nose",
+  "start": 21.2,
+  "end": 21.51,
+  "line": 7
+ },
+ {
+  "word": "gets",
+  "start": 21.51,
+  "end": 21.72,
+  "line": 7
+ },
+ {
+  "word": "hotter",
+  "start": 21.72,
+  "end": 22.01,
+  "line": 7
+ },
+ {
+  "word": "than",
+  "start": 22.01,
+  "end": 22.19,
+  "line": 7
+ },
+ {
+  "word": "boiling",
+  "start": 22.19,
+  "end": 22.6,
+  "line": 7
+ },
+ {
+  "word": "water",
+  "start": 22.6,
+  "end": 22.91,
+  "line": 7
+ },
+ {
+  "word": "So",
+  "start": 23.06,
+  "end": 23.18,
+  "line": 8
+ },
+ {
+  "word": "the",
+  "start": 23.18,
+  "end": 23.31,
+  "line": 8
+ },
+ {
+  "word": "engineers",
+  "start": 23.31,
+  "end": 23.82,
+  "line": 8
+ },
+ {
+  "word": "painted",
+  "start": 23.82,
+  "end": 24.24,
+  "line": 8
+ },
+ {
+  "word": "Concorde",
+  "start": 24.24,
+  "end": 24.75,
+  "line": 8
+ },
+ {
+  "word": "bright",
+  "start": 24.75,
+  "end": 25.04,
+  "line": 8
+ },
+ {
+  "word": "white",
+  "start": 25.04,
+  "end": 25.38,
+  "line": 8
+ },
+ {
+  "word": "just",
+  "start": 25.68,
+  "end": 25.88,
+  "line": 8
+ },
+ {
+  "word": "to",
+  "start": 25.88,
+  "end": 25.96,
+  "line": 8
+ },
+ {
+  "word": "keep",
+  "start": 25.96,
+  "end": 26.23,
+  "line": 8
+ },
+ {
+  "word": "it",
+  "start": 26.23,
+  "end": 26.3,
+  "line": 8
+ },
+ {
+  "word": "a",
+  "start": 26.3,
+  "end": 26.33,
+  "line": 8
+ },
+ {
+  "word": "few",
+  "start": 26.33,
+  "end": 26.54,
+  "line": 8
+ },
+ {
+  "word": "degrees",
+  "start": 26.54,
+  "end": 26.93,
+  "line": 8
+ },
+ {
+  "word": "cooler",
+  "start": 26.93,
+  "end": 27.28,
+  "line": 8
+ },
+ {
+  "word": "It",
+  "start": 27.48,
+  "end": 27.57,
+  "line": 9
+ },
+ {
+  "word": "still",
+  "start": 27.57,
+  "end": 27.82,
+  "line": 9
+ },
+ {
+  "word": "grew",
+  "start": 27.82,
+  "end": 28.16,
+  "line": 9
+ },
+ {
+  "word": "Luckily",
+  "start": 28.37,
+  "end": 28.79,
+  "line": 10
+ },
+ {
+  "word": "the",
+  "start": 28.79,
+  "end": 28.88,
+  "line": 10
+ },
+ {
+  "word": "passengers",
+  "start": 28.88,
+  "end": 29.47,
+  "line": 10
+ },
+ {
+  "word": "felt",
+  "start": 29.47,
+  "end": 29.7,
+  "line": 10
+ },
+ {
+  "word": "nothing",
+  "start": 29.7,
+  "end": 30.06,
+  "line": 10
+ },
+ {
+  "word": "Unluckily",
+  "start": 30.21,
+  "end": 30.74,
+  "line": 11
+ },
+ {
+  "word": "up",
+  "start": 30.81,
+  "end": 30.97,
+  "line": 11
+ },
+ {
+  "word": "in",
+  "start": 30.97,
+  "end": 31.05,
+  "line": 11
+ },
+ {
+  "word": "the",
+  "start": 31.05,
+  "end": 31.13,
+  "line": 11
+ },
+ {
+  "word": "cockpit",
+  "start": 31.13,
+  "end": 31.59,
+  "line": 11
+ },
+ {
+  "word": "a",
+  "start": 31.9,
+  "end": 31.97,
+  "line": 11
+ },
+ {
+  "word": "gap",
+  "start": 31.97,
+  "end": 32.33,
+  "line": 11
+ },
+ {
+  "word": "opened",
+  "start": 32.33,
+  "end": 32.62,
+  "line": 11
+ },
+ {
+  "word": "up",
+  "start": 32.62,
+  "end": 32.75,
+  "line": 11
+ },
+ {
+  "word": "beside",
+  "start": 32.75,
+  "end": 33.06,
+  "line": 11
+ },
+ {
+  "word": "the",
+  "start": 33.06,
+  "end": 33.12,
+  "line": 11
+ },
+ {
+  "word": "flight",
+  "start": 33.12,
+  "end": 33.44,
+  "line": 11
+ },
+ {
+  "word": "engineer's",
+  "start": 33.44,
+  "end": 33.92,
+  "line": 11
+ },
+ {
+  "word": "desk",
+  "start": 33.92,
+  "end": 34.3,
+  "line": 11
+ },
+ {
+  "word": "You",
+  "start": 34.46,
+  "end": 34.53,
+  "line": 12
+ },
+ {
+  "word": "see",
+  "start": 34.53,
+  "end": 34.77,
+  "line": 12
+ },
+ {
+  "word": "heat",
+  "start": 34.77,
+  "end": 35.01,
+  "line": 12
+ },
+ {
+  "word": "makes",
+  "start": 35.01,
+  "end": 35.24,
+  "line": 12
+ },
+ {
+  "word": "things",
+  "start": 35.24,
+  "end": 35.5,
+  "line": 12
+ },
+ {
+  "word": "stretch",
+  "start": 35.5,
+  "end": 35.94,
+  "line": 12
+ },
+ {
+  "word": "Got",
+  "start": 36.1,
+  "end": 36.22,
+  "line": 13
+ },
+ {
+  "word": "a",
+  "start": 36.22,
+  "end": 36.27,
+  "line": 13
+ },
+ {
+  "word": "jam",
+  "start": 36.27,
+  "end": 36.63,
+  "line": 13
+ },
+ {
+  "word": "jar",
+  "start": 36.63,
+  "end": 36.94,
+  "line": 13
+ },
+ {
+  "word": "lid",
+  "start": 36.94,
+  "end": 37.19,
+  "line": 13
+ },
+ {
+  "word": "that",
+  "start": 37.19,
+  "end": 37.34,
+  "line": 13
+ },
+ {
+  "word": "won't",
+  "start": 37.34,
+  "end": 37.61,
+  "line": 13
+ },
+ {
+  "word": "budge",
+  "start": 37.61,
+  "end": 38.02,
+  "line": 13
+ },
+ {
+  "word": "Run",
+  "start": 38.31,
+  "end": 38.46,
+  "line": 13
+ },
+ {
+  "word": "it",
+  "start": 38.46,
+  "end": 38.53,
+  "line": 13
+ },
+ {
+  "word": "under",
+  "start": 38.53,
+  "end": 38.7,
+  "line": 13
+ },
+ {
+  "word": "hot",
+  "start": 38.7,
+  "end": 38.99,
+  "line": 13
+ },
+ {
+  "word": "water",
+  "start": 38.99,
+  "end": 39.27,
+  "line": 13
+ },
+ {
+  "word": "The",
+  "start": 39.42,
+  "end": 39.48,
+  "line": 14
+ },
+ {
+  "word": "metal",
+  "start": 39.48,
+  "end": 39.76,
+  "line": 14
+ },
+ {
+  "word": "lid",
+  "start": 39.76,
+  "end": 39.99,
+  "line": 14
+ },
+ {
+  "word": "grows",
+  "start": 39.99,
+  "end": 40.31,
+  "line": 14
+ },
+ {
+  "word": "a",
+  "start": 40.31,
+  "end": 40.36,
+  "line": 14
+ },
+ {
+  "word": "tiny",
+  "start": 40.36,
+  "end": 40.75,
+  "line": 14
+ },
+ {
+  "word": "bit",
+  "start": 40.75,
+  "end": 40.91,
+  "line": 14
+ },
+ {
+  "word": "more",
+  "start": 40.91,
+  "end": 41.15,
+  "line": 14
+ },
+ {
+  "word": "than",
+  "start": 41.15,
+  "end": 41.28,
+  "line": 14
+ },
+ {
+  "word": "the",
+  "start": 41.28,
+  "end": 41.34,
+  "line": 14
+ },
+ {
+  "word": "glass",
+  "start": 41.34,
+  "end": 41.83,
+  "line": 14
+ },
+ {
+  "word": "and",
+  "start": 42.09,
+  "end": 42.23,
+  "line": 14
+ },
+ {
+  "word": "suddenly",
+  "start": 42.23,
+  "end": 42.62,
+  "line": 14
+ },
+ {
+  "word": "it",
+  "start": 42.62,
+  "end": 42.73,
+  "line": 14
+ },
+ {
+  "word": "twists",
+  "start": 42.73,
+  "end": 43.07,
+  "line": 14
+ },
+ {
+  "word": "right",
+  "start": 43.07,
+  "end": 43.31,
+  "line": 14
+ },
+ {
+  "word": "off",
+  "start": 43.31,
+  "end": 43.6,
+  "line": 14
+ },
+ {
+  "word": "Now",
+  "start": 43.75,
+  "end": 43.94,
+  "line": 15
+ },
+ {
+  "word": "heat",
+  "start": 43.94,
+  "end": 44.14,
+  "line": 15
+ },
+ {
+  "word": "up",
+  "start": 44.14,
+  "end": 44.25,
+  "line": 15
+ },
+ {
+  "word": "a",
+  "start": 44.25,
+  "end": 44.29,
+  "line": 15
+ },
+ {
+  "word": "plane",
+  "start": 44.29,
+  "end": 44.63,
+  "line": 15
+ },
+ {
+  "word": "sixty",
+  "start": 44.63,
+  "end": 45.01,
+  "line": 15
+ },
+ {
+  "word": "metres",
+  "start": 45.01,
+  "end": 45.33,
+  "line": 15
+ },
+ {
+  "word": "long",
+  "start": 45.33,
+  "end": 45.62,
+  "line": 15
+ },
+ {
+  "word": "A",
+  "start": 45.77,
+  "end": 45.82,
+  "line": 16
+ },
+ {
+  "word": "tiny",
+  "start": 45.82,
+  "end": 46.16,
+  "line": 16
+ },
+ {
+  "word": "stretch",
+  "start": 46.16,
+  "end": 46.52,
+  "line": 16
+ },
+ {
+  "word": "in",
+  "start": 46.52,
+  "end": 46.62,
+  "line": 16
+ },
+ {
+  "word": "every",
+  "start": 46.62,
+  "end": 46.89,
+  "line": 16
+ },
+ {
+  "word": "metre",
+  "start": 46.89,
+  "end": 47.27,
+  "line": 16
+ },
+ {
+  "word": "adds",
+  "start": 47.51,
+  "end": 47.77,
+  "line": 16
+ },
+ {
+  "word": "up",
+  "start": 47.77,
+  "end": 47.87,
+  "line": 16
+ },
+ {
+  "word": "to",
+  "start": 47.87,
+  "end": 48.03,
+  "line": 16
+ },
+ {
+  "word": "a",
+  "start": 48.03,
+  "end": 48.06,
+  "line": 16
+ },
+ {
+  "word": "gap",
+  "start": 48.06,
+  "end": 48.35,
+  "line": 16
+ },
+ {
+  "word": "you",
+  "start": 48.35,
+  "end": 48.44,
+  "line": 16
+ },
+ {
+  "word": "can",
+  "start": 48.44,
+  "end": 48.58,
+  "line": 16
+ },
+ {
+  "word": "see",
+  "start": 48.58,
+  "end": 48.86,
+  "line": 16
+ },
+ {
+  "word": "When",
+  "start": 49.01,
+  "end": 49.11,
+  "line": 17
+ },
+ {
+  "word": "Concorde",
+  "start": 49.11,
+  "end": 49.56,
+  "line": 17
+ },
+ {
+  "word": "slowed",
+  "start": 49.56,
+  "end": 49.92,
+  "line": 17
+ },
+ {
+  "word": "down",
+  "start": 49.92,
+  "end": 50.22,
+  "line": 17
+ },
+ {
+  "word": "and",
+  "start": 50.22,
+  "end": 50.34,
+  "line": 17
+ },
+ {
+  "word": "cooled",
+  "start": 50.34,
+  "end": 50.64,
+  "line": 17
+ },
+ {
+  "word": "off",
+  "start": 50.64,
+  "end": 50.94,
+  "line": 17
+ },
+ {
+  "word": "it",
+  "start": 51.17,
+  "end": 51.29,
+  "line": 17
+ },
+ {
+  "word": "shrank",
+  "start": 51.29,
+  "end": 51.6,
+  "line": 17
+ },
+ {
+  "word": "back",
+  "start": 51.6,
+  "end": 51.85,
+  "line": 17
+ },
+ {
+  "word": "to",
+  "start": 51.85,
+  "end": 51.97,
+  "line": 17
+ },
+ {
+  "word": "normal",
+  "start": 51.97,
+  "end": 52.37,
+  "line": 17
+ },
+ {
+  "word": "And",
+  "start": 52.52,
+  "end": 52.61,
+  "line": 18
+ },
+ {
+  "word": "the",
+  "start": 52.61,
+  "end": 52.68,
+  "line": 18
+ },
+ {
+  "word": "gap",
+  "start": 52.68,
+  "end": 52.95,
+  "line": 18
+ },
+ {
+  "word": "closed",
+  "start": 52.95,
+  "end": 53.3,
+  "line": 18
+ },
+ {
+  "word": "again",
+  "start": 53.3,
+  "end": 53.64,
+  "line": 18
+ },
+ {
+  "word": "So",
+  "start": 53.81,
+  "end": 53.92,
+  "line": 19
+ },
+ {
+  "word": "on",
+  "start": 53.92,
+  "end": 54.15,
+  "line": 19
+ },
+ {
+  "word": "some",
+  "start": 54.15,
+  "end": 54.3,
+  "line": 19
+ },
+ {
+  "word": "of",
+  "start": 54.3,
+  "end": 54.36,
+  "line": 19
+ },
+ {
+  "word": "the",
+  "start": 54.36,
+  "end": 54.42,
+  "line": 19
+ },
+ {
+  "word": "last",
+  "start": 54.42,
+  "end": 54.78,
+  "line": 19
+ },
+ {
+  "word": "supersonic",
+  "start": 54.78,
+  "end": 55.35,
+  "line": 19
+ },
+ {
+  "word": "flights",
+  "start": 55.35,
+  "end": 55.79,
+  "line": 19
+ },
+ {
+  "word": "the",
+  "start": 56.01,
+  "end": 56.11,
+  "line": 19
+ },
+ {
+  "word": "flight",
+  "start": 56.11,
+  "end": 56.4,
+  "line": 19
+ },
+ {
+  "word": "engineers",
+  "start": 56.4,
+  "end": 56.95,
+  "line": 19
+ },
+ {
+  "word": "had",
+  "start": 56.95,
+  "end": 57.11,
+  "line": 19
+ },
+ {
+  "word": "an",
+  "start": 57.11,
+  "end": 57.22,
+  "line": 19
+ },
+ {
+  "word": "idea",
+  "start": 57.22,
+  "end": 57.71,
+  "line": 19
+ },
+ {
+  "word": "They",
+  "start": 57.86,
+  "end": 57.95,
+  "line": 20
+ },
+ {
+  "word": "tucked",
+  "start": 57.95,
+  "end": 58.2,
+  "line": 20
+ },
+ {
+  "word": "their",
+  "start": 58.2,
+  "end": 58.34,
+  "line": 20
+ },
+ {
+  "word": "caps",
+  "start": 58.34,
+  "end": 58.7,
+  "line": 20
+ },
+ {
+  "word": "into",
+  "start": 58.7,
+  "end": 58.84,
+  "line": 20
+ },
+ {
+  "word": "the",
+  "start": 58.84,
+  "end": 58.93,
+  "line": 20
+ },
+ {
+  "word": "gap",
+  "start": 58.93,
+  "end": 59.22,
+  "line": 20
+ },
+ {
+  "word": "The",
+  "start": 59.35,
+  "end": 59.41,
+  "line": 21
+ },
+ {
+  "word": "plane",
+  "start": 59.41,
+  "end": 59.74,
+  "line": 21
+ },
+ {
+  "word": "cooled",
+  "start": 59.74,
+  "end": 60.11,
+  "line": 21
+ },
+ {
+  "word": "the",
+  "start": 60.11,
+  "end": 60.2,
+  "line": 21
+ },
+ {
+  "word": "gap",
+  "start": 60.2,
+  "end": 60.47,
+  "line": 21
+ },
+ {
+  "word": "closed",
+  "start": 60.47,
+  "end": 60.93,
+  "line": 21
+ },
+ {
+  "word": "and",
+  "start": 60.93,
+  "end": 61.08,
+  "line": 21
+ },
+ {
+  "word": "the",
+  "start": 61.08,
+  "end": 61.14,
+  "line": 21
+ },
+ {
+  "word": "caps",
+  "start": 61.14,
+  "end": 61.47,
+  "line": 21
+ },
+ {
+  "word": "were",
+  "start": 61.47,
+  "end": 61.57,
+  "line": 21
+ },
+ {
+  "word": "stuck",
+  "start": 61.57,
+  "end": 61.83,
+  "line": 21
+ },
+ {
+  "word": "in",
+  "start": 61.83,
+  "end": 61.9,
+  "line": 21
+ },
+ {
+  "word": "the",
+  "start": 61.9,
+  "end": 61.96,
+  "line": 21
+ },
+ {
+  "word": "wall",
+  "start": 61.96,
+  "end": 62.31,
+  "line": 21
+ },
+ {
+  "word": "Thirty",
+  "start": 62.46,
+  "end": 62.71,
+  "line": 22
+ },
+ {
+  "word": "centimetres",
+  "start": 62.71,
+  "end": 63.23,
+  "line": 22
+ },
+ {
+  "word": "longer",
+  "start": 63.23,
+  "end": 63.65,
+  "line": 22
+ },
+ {
+  "word": "and",
+  "start": 63.81,
+  "end": 64.0,
+  "line": 22
+ },
+ {
+  "word": "one",
+  "start": 64.0,
+  "end": 64.15,
+  "line": 22
+ },
+ {
+  "word": "hat",
+  "start": 64.15,
+  "end": 64.43,
+  "line": 22
+ },
+ {
+  "word": "richer",
+  "start": 64.43,
+  "end": 64.8,
+  "line": 22
+ }
+]
