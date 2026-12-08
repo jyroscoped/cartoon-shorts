@@ -340,7 +340,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
   findSun(cam, SUN);
   switch (s.crowd) {
     case "hook": {
-      const at = Pn([5.0, 0, 4.0]);
+      const at = Pn([4.4, 0, 4.4]);
       man(out, cam, FOUC, at, t, f >= W.spinning - 2 ? "dazed" : f >= W.feet - 2 ? "nervous" : "neutral", { look: 0, headTilt: f >= W.spinning - 2 ? q(0.1 * Math.sin(t * 6), 20) : undefined }, [W.feet, W.spinning], 1.2);
       if (f >= W.spinning - 2) fxAt(out, `dizzy${q(t % 2, 30)}`, 300, 200, (p) => fxDizzy(p, t), off(cam, at, 0, 2.25, 0.3), 0.9, 0.6);
       break;

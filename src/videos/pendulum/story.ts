@@ -201,7 +201,7 @@ const topDown = (f0: number, h: number, fov: number, roll0: number, droll: numbe
 /** cut keys: [frame, camera] */
 const CAMS: Record<number, Key[]> = {
   // 1 hook: straight down on Foucault standing on the Pantheon floor, the picture slowly turning about him
-  1: [{ f: 0, s: (f) => ({ pos: Pn([5.4, 1.5, 7.4 - 0.012 * f]), look: Pn([2.8, 1.6, 2.4]), fov: 50, roll: -0.08 + 0.003 * f }) }],
+  1: [{ f: 0, s: (f) => ({ pos: Pn([5.4, 1.5, 7.4 - 0.012 * f]), look: Pn([3.2, 1.5, 2.4]), fov: 50, roll: -0.08 + 0.003 * f }) }],
   // 2 the cellar: Foucault at his bench by candlelight; the idea
   2: [{ f: 58, s: cam(58, Rm([-1.2, 1.5, 2.6]), Rm([-1.6, 1.2, -1.6]), 46, 0.03, 0.002, 0.005) }],
   // 3 he hangs a ball from the beam and lets it go
