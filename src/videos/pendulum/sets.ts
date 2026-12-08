@@ -331,11 +331,28 @@ const buildRoom = (root: THREE.Object3D, o: V3, key: string, base: string, strip
   win.position.set(o[0], o[1], o[2]); root.add(win);
   // the bench along the back wall, left of the window, and shelves of bottles and books over it
   const top = lam("benchTop", () => ({ map: rep(planksHD(), 0.6, 0.3), color: "#a8784e" }));
+  if (key === "museum") {
+    // a museum wall instead: two big framed pictures, plinths with old instruments, a red rope on brass posts
+    const gold = lam("frameGold", () => ({ color: "#c9983a" }));
+    for (const [x0, x1, c] of [[-3.5, -1.7, "#3e5a7a"], [-1.3, 0.9, "#7a4a3a"]] as const) {
+      box(b, m, x0, 1.3, Z0, x1, 3.3, Z0 + 0.06, gold);
+      box(b, m, x0 + 0.12, 1.42, Z0 + 0.06, x1 - 0.12, 3.18, Z0 + 0.08, lam("museumPic" + c, () => ({ color: c })));
+      b.add(new THREE.CircleGeometry(0.35, 20).translate((x0 + x1) / 2, 2.4, Z0 + 0.09), lam("museumPicSun", () => ({ color: "#e8c46a" })), m);
+    }
+    for (const x of [-2.6, -0.2]) {
+      box(b, m, x - 0.35, 0, -2.9, x + 0.35, 1.0, -2.2, lam("plinth", () => ({ color: "#e8e0d0" })));
+      b.add(new THREE.SphereGeometry(0.22, 18, 12).translate(x, 1.3, -2.55), lam("brass", () => ({ color: "#d9a441" })), m);
+      b.add(new THREE.TorusGeometry(0.32, 0.025, 8, 24).translate(x, 1.3, -2.55), lam("brass", () => ({ color: "#d9a441" })), m);
+    }
+    for (const x of [-3.2, -1.4, 0.4]) b.add(new THREE.CylinderGeometry(0.04, 0.06, 0.9, 10).translate(x, 0.45, -1.7), lam("brass", () => ({ color: "#d9a441" })), m);
+    box(b, m, -3.2, 0.78, -1.73, 0.4, 0.84, -1.67, lam("ropeRed", () => ({ color: "#b02a30" })));
+  } else {
   box(b, m, -3.4, 0.9, -3.2, 0.8, 0.95, -2.3, top);
   for (const x of [-3.3, -1.3, 0.7]) box(b, m, x - 0.05, 0, -3.15, x + 0.05, 0.9, -2.35, woodD());
   box(b, m, -3.3, 0.35, -3.15, 0.7, 0.4, -2.35, woodD());
   for (const y of [1.75, 2.35]) { box(b, m, -3.4, y, -3.6, 0.6, y + 0.04, -3.3, woodD()); bottles(b, m, -3.3, 0.5, y + 0.04, -3.45, y * 100 + key.length); }
   bottles(b, m, -3.2, -2.75, 0.95, -3.0, 77 + key.length);
+  }
   // a writing desk by the window with a candlestick and an inkwell
   box(b, m, 1.6, 0.75, -0.9, 3.0, 0.8, -0.1, top);
   for (const [x, z] of [[1.7, -0.8], [2.9, -0.8], [1.7, -0.2], [2.9, -0.2]] as const) box(b, m, x - 0.04, 0, z - 0.04, x + 0.04, 0.75, z + 0.04, woodD());
@@ -469,7 +486,7 @@ export const buildSets = (root: THREE.Object3D, kit: Kit, rays: Ray[]) => {
   buildRoom(root, ROOM, "cellar", "#b8aa94", "rgba(80,70,60,0.12)", false, ROOM_H, "stone", true);
   buildRoom(root, ROOM2, "obs", "#c9c2a8", "rgba(250,245,225,0.16)", false, OBS_H, "parquet");
   buildRoom(root, ROOM4, "office", "#9fb0a2", "rgba(240,240,220,0.14)", false, ROOM_H, "parquet");
-  buildRoom(root, ROOM3, "museum", "#a8b89a", "rgba(250,245,225,0.18)", false, MUS_H, "marble");
+  buildRoom(root, ROOM3, "museum", "#a8b89a", "rgba(250,245,225,0.18)", true, MUS_H, "marble");
 };
 void buildRiver; void buildSea; void buildStand; void buildCathedral; void TRIB_W; void CLIFF_Z; void BEACH_Z; void RIVER_W; void WATER_Y; void SEA; void RIVER;
 /** chimney smoke columns: [top, puffs] */

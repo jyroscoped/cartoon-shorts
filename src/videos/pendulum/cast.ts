@@ -368,7 +368,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
       break;
     }
     case "wire": {
-      if (f < W.pin - 4) railCrowd(out, cam, t, f, 8, -Math.PI + 0.3, -0.3, W.sixtyseven, "shock");
+      if (f < W.pin - 4) railCrowd(out, cam, t, f, 12, -Math.PI + 0.3, -0.3, W.sixtyseven, "shock");
       else sparkAt(out, f, W.pin - 2, toCam(cam, ballOf(P.big!).map((v, i) => v - (i === 1 ? 0.7 : 0)) as V3, 0.3), 0.25);
       break;
     }
@@ -389,7 +389,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
       break;
     }
     case "nobody": {
-      railCrowd(out, cam, t, f, 7, -Math.PI / 2 - 1.0, -Math.PI / 2 + 1.0, W.nobody, "nervous", (k) => ({ wave: f >= W.nobody - 2 && k % 2 === 0 ? 1 : undefined }));
+      railCrowd(out, cam, t, f, 11, -Math.PI / 2 - 1.2, -Math.PI / 2 + 1.2, W.nobody, "nervous", (k) => ({ wave: f >= W.nobody - 2 && k % 2 === 0 ? 1 : undefined }));
       lensPop(out, cam, f, W.touched - 2, 930, "nohand", (pop) => (p) => fxNoHand(p, pop), 4, -0.6, 0.7, 0.8);
       break;
     }
@@ -401,7 +401,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
       break;
     }
     case "unluckily": {
-      railCrowd(out, cam, t, f, 12, 0, Math.PI * 2, W.unluckily, "dazed", () => ({}), RAIL + 0.7);
+      railCrowd(out, cam, t, f, 18, 0, Math.PI * 2, W.unluckily, "dazed", () => ({}), RAIL + 0.7);
       if (f >= W.turning2 - 2) for (let k = 0; k < 3; k++) { const a = (k / 3) * Math.PI * 2 + 0.4; fxAt(out, `dizzy${k}${q(t % 2, 30)}`, 300, 200, (p) => fxDizzy(p, t + k * 0.3), Pn([(RAIL + 0.7) * Math.cos(a), 2.6, (RAIL + 0.7) * Math.sin(a)]), 1.0, 0.66); }
       break;
     }
@@ -415,7 +415,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
     case "pariscard": { const u = q(clamp01((f - W.pantheon2 + 6) / 60), 40), ph = q(t % 20, 30); card(out, `paris${u}|${ph}`, (p) => fxParisCard(p, u, ph), f, 1400); break; }
     case "hourscard": { const u = q(clamp01((f - W.line3) / 80), 60), ph = q(t % 20, 30); card(out, `hours${u}|${ph}`, (p) => fxHoursCard(p, u, ph), f, 1477); break; }
     case "watch": {
-      if (f < W.scratch - 4) railCrowd(out, cam, t, f, 7, -Math.PI / 2 - 1.0, -Math.PI / 2 + 1.0, W.watch, "shock", (k) => ({ wave: f >= W.spins - 2 && k % 3 === 0 ? 0.8 : undefined }));
+      if (f < W.scratch - 4) railCrowd(out, cam, t, f, 11, -Math.PI / 2 - 1.2, -Math.PI / 2 + 1.2, W.watch, "shock", (k) => ({ wave: f >= W.spins - 2 && k % 3 === 0 ? 0.8 : undefined }));
       else if (P.big) sparkAt(out, f, W.scratch2 - 2, [ballOf(P.big)[0], D0 + 0.35, ballOf(P.big)[2]], 0.3);
       break;
     }
