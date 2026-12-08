@@ -1,9 +1,9 @@
-# Every sound effect + ambience bed of "The Pendulum That Never Turned" (1851: Foucault's pendulum in the cellar, the
-# Observatory and the Pantheon; 2010: the wire snaps in the museum) as a cue list timed to the picture (timeline.py),
-# rendered into one stereo SFX stem with the shared rules of audio/sfx.py (events placed SFX_DB = -6 dB under their naive
-# level, beds not reduced). The stone hall, the cellar, the swings and ticks, the pin scratching the sand, the office
-# chair, the snap and the crash on the marble are synthesized here.
-
+# Every sound effect + ambience bed of "The Librarian Who Measured the World" (about 240 BC: Eratosthenes in the
+# Library of Alexandria, a well at Syene, a stick and its noon shadow, the surveyors' even steps, the nickname Beta) as a
+# cue list timed to the picture (timeline.py), rendered into one stereo SFX stem with the shared rules of audio/sfx.py
+# (events placed SFX_DB = -6 dB under their naive level, beds not reduced). The courtyard, the Library, the desert wind,
+# the drip down the well, the stick pushed into the ground, the pencils and the orange, the marching steps and the
+# scholars' laugh are synthesized here.
 
 import os
 import sys
@@ -745,9 +745,48 @@ def swoosh_swing(r, dur=1.6):
     return G.whoosh(dur, r, dur * 0.5, 150, 700, 0.9, dur * 0.35, 0.3)
 
 
+def desert_bed(dur, r):
+    """Syene at noon: hot dry wind, a far bird, nothing else"""
+    return mx(st(G.breeze(dur, r, 0.8, 0.3, 1200)), st(G.bird_chirps(dur, r, 0.12, "sparrow")) * 0.12)
+
+
+def court_bed(dur, r):
+    """the courtyard of the Library: open air, a soft crowd, sparrows"""
+    return mx(st(G.breeze(dur, r, 0.4, 0.08, 800)), B._murmur(dur, r, 5) * 0.28, st(G.bird_chirps(dur, r, 0.3, "sparrow")) * 0.22)
+
+
+def library_bed(dur, r):
+    """the Library: a quiet stone room, a scroll turned now and then"""
+    y = np.zeros(ns(dur))
+    k = r.uniform(0.4, 1.2)
+    while k < dur - 0.6:
+        c = rub(r, 0.4, 2.0) * 0.06; i = ns(k); y[i:i + len(c)] += c[: len(y) - i]
+        k += r.uniform(1.6, 3.0)
+    return mx(room(dur, r), st(y), B._murmur(dur, r, 3) * 0.12)
+
+
+def stick_in(r):
+    """a wooden stick pushed into packed ground: a crunch and a dull thud"""
+    return am(thump(r) * 0.7, scratch(r, 0.25) * 0.5, G.clink(r, 700, 0.05, 0.5) * 0.3)
+
+
+def tap(r):
+    """the stick's foot tapped on stone"""
+    return am(knock(r) * 0.8, G.clink(r, 1100, 0.04, 0.7) * 0.3)
+
+
+def echo_drip(r):
+    """a drop falling down the deep well: a plink and its long stone echo"""
+    d = drip(r, 950)
+    out = np.zeros(ns(1.6))
+    for k, (dt, g) in enumerate([(0.0, 1.0), (0.21, 0.45), (0.43, 0.22), (0.66, 0.1)]):
+        i = ns(dt); out[i:i + len(d)] += d[: len(out) - i] * g
+    return out
+
+
 def cues():
     C = []
-    R = rng(1851)
+    R = rng(240)
     rr = lambda: rng(int(R.integers(1 << 30)))
     add = C.append
     fr = T.fr
@@ -755,13 +794,12 @@ def cues():
     S = lambda i: T.SHOTS[i]
 
     # ------------------------------------------------ beds (not reduced): one bed per place, merged across shots
-    PLACE = {1: "hall", 2: "cellar", 3: "cellar", 4: "cellar", 5: "obs", 6: "square", 7: "hall", 8: "square", 9: "hall", 10: "hall",
-             11: "hall", 12: "hall", 13: "hall", 14: "card", 15: "office", 16: "card", 17: "card", 18: "card", 19: "hall", 20: "museum",
-             21: "museum", 22: "golden"}
-    GEN = {"hall": (hall_bed, -32, "the Pantheon hall: stone room tone, a hushed crowd"), "cellar": (cellar_bed, -34, "the cellar: room tone, a drip"),
-           "obs": (lambda d, r: day_room(d, r), -34, "the Observatory hall: quiet room"), "square": (lambda d, r: street_bed(d, r), -31, "a Paris square: street, birds"),
-           "card": (card_bed, -37, "the explainer cards"), "office": (office_bed, -34, "an office: room tone, a typewriter"),
-           "museum": (museum_bed, -33, "the museum: hushed hall"), "golden": (lambda d, r: museum_bed(d, r), -34, "the museum at golden hour")}
+    PLACE = {1: "court", 2: "library", 3: "court", 4: "library", 5: "desert", 6: "well", 7: "desert", 8: "court", 9: "court", 10: "court",
+             11: "card", 12: "card", 13: "card", 14: "card", 15: "card", 16: "card", 17: "desert", 18: "card", 19: "court", 20: "library",
+             21: "golden"}
+    GEN = {"court": (court_bed, -31, "the Library courtyard: open air, a soft crowd, sparrows"), "library": (library_bed, -34, "the Library: stone room, scrolls"),
+           "desert": (desert_bed, -32, "Syene: dry desert wind"), "well": (lambda d, r: lp(desert_bed(d, r), 500, 2), -34, "inside the well: muffled wind"),
+           "card": (card_bed, -37, "the explainer cards"), "golden": (golden_bed, -33, "the courtyard at golden hour: breeze, crickets")}
     spans = []
     for i in sorted(PLACE):
         a, b = S(i)[0], S(i)[1]
@@ -778,16 +816,6 @@ def cues():
     def ev(f, name, desc, gen, lvl, send=0.15, anchor=0.0, group=None):
         add(Cue(fr(f), name, desc, (lambda r=rr(), g=gen, an=anchor: (g(r), an)), lvl, send=send, group=group or name))
 
-    def span(a, b, name, desc, gen, lvl, send=0.1):
-        d = fr(b) - fr(a)
-        add(Cue(fr(a), name, desc, B._cut((lambda d=d, g=gen, r=rr(): (g(d, r), 0.0)), d, 0.2, 0.3), lvl, send=send, group=name))
-
-    def swings(a, b, every, lvl, f=2400.0, name="tick"):
-        k = a
-        while k < b - 2:
-            ev(k, name, "a soft tick at the end of each swing", lambda r, f=f: tick(r, f), lvl, 0.3, 0.0, name)
-            k += every
-
     # ------------------------------------------------ cuts, crossfades, flash
     add(Cue(T.FLASH, "flash", "white flash out of the hook: whoosh + low boom", lambda: B._flash(rng(5)), -9, send=0.2))
     for f in T.CUTS:
@@ -796,65 +824,60 @@ def cues():
         if T.XFADE[i]:
             ev(S(i)[0], "whoosh_xfade", f"crossfade into shot {i}", lambda r: G.whoosh(0.8, r, 0.32, 300, 1600, 0.9, 0.22, 0.1), -18, 0.15, 0.32)
 
-    # 1 the hook: the big pendulum swinging past Foucault
-    ev(6, "swing", "the ball swings past", lambda r: swoosh_swing(r, 1.6), -22, 0.3)
-    ev(W["spinning"] - 2, "swing", "and back", lambda r: swoosh_swing(r, 1.4), -22, 0.3)
-    # 2 Foucault has an idea
-    ev(W["idea"] - 3, "ding", "the idea bulb", lambda r: ting(r, 2093, 0.6, 0.7), -20, 0.3)
-    # 3-4 a ball on a wire in the cellar
-    ev(W["heavy"] - 2, "clunk", "the heavy ball hung up", lambda r: am(drum_clunk(r), thump(r) * 0.4), -19, 0.2)
-    ev(W["wire"] - 2, "zip", "the wire pulled taut", lambda r: zip_up(r, 0.4), -22, 0.1)
-    swings(W["swing"], S(4)[1], 30, -25, 2600)
-    # 5 the Observatory
-    swings(S(5)[0] + 8, S(5)[1], 34, -25, 2500)
-    # 6 the Pantheon outside
-    ev(W["big"] - 2, "chime", "the dome reveal", lambda r: chime(r, (1175.0, 1568.0, 2349.0)), -21, 0.3)
-    ev(W["pantheon"] + 8, "bell", "a far church bell", lambda r: bell(r, 2, 0.6), -26, 0.4)
-    # 7 the 67 m wire and the 28 kg ball with its pin
-    ev(W["wire2"] - 2, "creak", "the long wire creaks", lambda r: G.creak(1.2, r, 60, 90), -23, 0.4)
-    ev(W["twentyeight"] - 2, "clunk", "the heavy ball", lambda r: am(drum_clunk(r), thump(r) * 0.5), -19, 0.3)
-    ev(W["pin"] - 2, "ting", "the pin glints", lambda r: ting(r, 3136, 0.4, 0.6), -21, 0.3)
-    # 8 the invitations
-    ev(W["invitations"] - 4, "flutter", "invitations fluttering out", lambda r: am(swish(r, 0.5, 1500, 5000), swish(r, 0.4, 1800, 5000) * 0.7), -20, 0.1)
-    ev(W["invited"] - 2, "pop", "the card", pop, -19, 0.1)
-    ev(W["turn"] - 2, "chime", "'see the Earth turn'", chime, -21, 0.3)
-    # 9-10 the sand ring, a line each swing
-    swings(W["ring"], S(10)[1], 60, -26, 2200, "swing_tick")
-    for k, key in enumerate(("scratched", "line", "new", "landed", "right")):
-        ev(W[key] - 2, "scratch", "the pin scratches a line in the sand", lambda r: scratch(r, 0.5), -21, 0.1, 0.0, "scratch")
-    ev(W["tiny"] - 2, "pop", "a tiny bit to the right", lambda r: pop(r, 1700), -22, 0.1)
-    # 11 nobody touched it: the crowd murmurs
-    ev(W["nobody"] - 4, "murmur", "the crowd mutters", lambda r: B._murmur(1.4, r, 6), -22, 0.2)
-    ev(W["just"] - 2, "boing", "the no-hand cross pops up", lambda r: am(pop(r, 900), boing(r, 0.6) * 0.5), -20, 0.15)
-    # 12 luckily
-    ev(W["exactly"] - 3, "ding", "doing exactly what pendulums do", lambda r: ting(r, 2349, 0.5, 0.6), -22, 0.3)
-    # 13 unluckily: the whole hall turns
-    ev(W["unluckily"] - 2, "gasp", "the crowd gasps", lambda r: gasp(1.0, r), -19, 0.2)
-    span(W["meant"], S(13)[1], "turn", "the hall turning: a slow low rumble", lambda d, r: lp(machinery(d, r, 0.5), 250, 2), -27)
-    # 14 the keep-swinging card
-    ev(S(14)[0] + 2, "pop", "card 14", pop, -18, 0.1, 0.0, "card_pop")
-    # 15 the office chair and the yo-yo
-    span(W["spin"], S(15)[1], "chair", "the office chair squeaking round", lambda d, r: G.creak(d, r, 110, 160), -25)
-    ev(W["yoyo"] - 2, "whir", "the yo-yo spins", lambda r: whir(r, 0.8), -23, 0.1)
-    # 16-18 cards
-    for i in (16, 17, 18):
+    # 1 the hook: the whole Earth in a bubble, the stick tapped down
+    ev(W["whole"] - 2, "pop", "the Earth bubble pops up", lambda r: pop(r, 1300), -20, 0.1)
+    ev(W["stick"] - 2, "tap", "the stick taps the stone", tap, -17, 0.2)
+    # 2 the Library: his name
+    ev(W["eratosthenes"] - 2, "ding", "his name", lambda r: ting(r, 2093, 0.6, 0.7), -21, 0.3)
+    ev(W["name"] - 4, "rustle", "a page in his hand", lambda r: rub(r, 0.5, 3.0), -24, 0.1)
+    # 3 the Library outside
+    ev(W["alexandria"] - 2, "chime", "the Library reveal", lambda r: chime(r, (1175.0, 1568.0, 2349.0)), -21, 0.3)
+    # 4 the traveller's story
+    ev(W["story"] - 2, "pop", "the well bubble", lambda r: pop(r, 1400), -20, 0.1)
+    # 5-7 Syene: the sun overhead, the deep well, no shadow
+    ev(W["noon"] - 2, "chime", "the noon sun", lambda r: chime(r, (1568.0, 2093.0, 2637.0)), -21, 0.35)
+    ev(W["deep"] - 2, "drip", "a drop falls down the well", echo_drip, -20, 0.4)
+    ev(W["no"] - 2, "pop", "the villager's shock", lambda r: pop(r, 900), -21, 0.1)
+    ev(W["overhead"] - 2, "chime", "the sun straight overhead", lambda r: chime(r, (2093.0, 2637.0, 3136.0)), -21, 0.35)
+    # 8 the stick pushed into the ground
+    ev(W["stick2"] - 3, "stick_in", "the stick pushed into the ground", stick_in, -15, 0.2)
+    # 9 the shadow grows out of its foot
+    ev(W["shadow2"] - 2, "ting", "a shadow!", lambda r: ting(r, 2637, 0.4, 0.6), -21, 0.3)
+    ev(W["definitely"] - 2, "ting", "definitely a shadow", lambda r: ting(r, 3136, 0.35, 0.6), -22, 0.3)
+    # 10 easy to measure
+    ev(W["measure"] - 2, "ding", "the tick of approval", lambda r: ting(r, 2349, 0.5, 0.6), -21, 0.3)
+    # 11-16 the cards
+    for i in (11, 12, 13, 14, 15, 16, 18):
         ev(S(i)[0] + 2, "pop", f"card {i}", pop, -18, 0.1, 0.0, "card_pop")
-    ev(W["paris3"] - 2, "swish", "the card turns to the Earth", lambda r: swish(r, 0.6, 600, 2600), -21, 0.1)
-    span(W["round2"] - 4, W["hours"] + 20, "clock", "a clock ticking the hours", lambda d, r: G.ticks(d, r) if hasattr(G, "ticks") else press_ticks(r, int(d / 0.3), 0.3), -24)
-    # 19 people watch it, scratch by scratch
-    ev(W["watch"] - 3, "ooh", "the crowd ooohs", lambda r: gasp(1.0, r), -21, 0.2)
-    ev(W["scratch"] - 2, "scratch", "a scratch", lambda r: scratch(r, 0.45), -20, 0.1, 0.0, "scratch")
-    ev(W["scratch2"] - 2, "scratch", "and another", lambda r: scratch(r, 0.45), -20, 0.1, 0.0, "scratch")
-    # 20 the museum
-    swings(S(20)[0] + 6, W["snapped"] - 4, 40, -27, 2300)
-    # 21 the wire snaps, the ball crashes
-    span(W["wire3"] - 10, W["snapped"] - 1, "creak", "the old wire straining", lambda d, r: G.creak(d, r, 70, 130), -23)
-    ev(W["snapped"] - 1, "snap", "the wire snaps", lambda r: am(G.chain_whip(r), G.bolt_snap(r) * 0.7), -13, 0.3)
-    ev(W["crashed"] - 1, "crash", "the ball smashes into the marble", lambda r: am(thump(r) * 1.4, shatter(r) * 0.6, G.rattle(0.8, r, 30, heavy=True) * 0.5), -10, 0.35)
-    ev(W["marble"] - 2, "crack", "the floor cracks", lambda r: crackle(r, 0.6, 140, 4000), -18, 0.2)
-    # 22 golden: the dented ball and the curator
-    ev(W["hundred"] + 4, "roll", "the ball rocks to rest", lambda r: rub(r, 1.0, 3.0), -24, 0.2)
-    ev(W["won"] - 2, "bonk", "the floor won: a last crack", lambda r: am(knock(r), crackle(r, 0.4, 120, 3500) * 0.6), -16, 0.2)
+    ev(W["unless"] - 2, "swish", "the flat ground bends into a curve", lambda r: swish(r, 0.6, 500, 2400), -21, 0.1)
+    ev(W["rays"] - 2, "swish", "the rays come down side by side", lambda r: swish(r, 0.8, 900, 4000), -22, 0.1)
+    for key in ("push", "both"):
+        ev(W[key] - 2, "knock", "a pencil pushed into the table", knock, -19, 0.1, 0.0, "knock")
+    ev(W["push2"] - 2, "squelch", "pencils into the orange", lambda r: squelch(r, 0.4), -19, 0.1)
+    ev(W["lean"] - 2, "creak", "they lean apart", lambda r: G.creak(0.5, r, 90, 140), -24, 0.1)
+    ev(W["earth2"] - 2, "swish", "the orange becomes the Earth", lambda r: swish(r, 0.6, 600, 2600), -21, 0.1)
+    ev(W["seven"] - 2, "tick", "seven degrees", lambda r: G.clink(r, 2400, 0.03, 0.6) * 0.6, -21, 0.2)
+    ev(W["fiftieth"] - 2, "ding", "one fiftieth", lambda r: ting(r, 2637, 0.5, 0.6), -21, 0.3)
+    ev(W["alexandria3"] - 2, "swish", "the trip slice", lambda r: swish(r, 0.6, 500, 2200), -22, 0.1)
+    ev(W["fiftieth2"] - 2, "ding", "one fiftieth of the world", lambda r: ting(r, 2349, 0.5, 0.6), -21, 0.3)
+    # 17 the surveyors marching in step
+    k = S(17)[0] + 4
+    while k < S(17)[1] - 4:
+        ev(k, "steps", "four surveyors stepping in perfect time", lambda r: mx(*(np.pad(G.stroll_step(r) * 0.6, (ns(0.012 * j), 0)) for j in range(4))), -22, 0.1, 0.0, "steps")
+        k += 16
+    # 18 fifty slices round the Earth
+    ev(W["fifty"], "ticks", "fifty slices tick round the ring", lambda r: press_ticks(r, 26, (fr(W["round2"]) - fr(W["fifty"])) / 26), -24, 0.1)
+    ev(W["round2"] - 2, "chime", "all the way round", lambda r: chime(r, (1568.0, 1976.0, 2349.0, 3136.0)), -20, 0.35)
+    # 19 nobody knows: the scholars mutter, then 'remarkably close'
+    ev(W["nobody"] - 4, "murmur", "the scholars mutter", lambda r: B._murmur(1.4, r, 5), -23, 0.2)
+    ev(W["close"] - 2, "ding", "remarkably close", lambda r: ting(r, 2349, 0.5, 0.6), -21, 0.3)
+    # 20 Beta: the scholars laugh, a boing, the silver medal
+    ev(W["nicknamed"] - 2, "laugh", "the scholars laugh", lambda r: laugh(1.6, r, 5), -20, 0.25)
+    ev(W["beta"] - 2, "boing", "the Beta badge", lambda r: am(pop(r, 900), boing(r, 0.6) * 0.5), -19, 0.15)
+    ev(W["second"] - 2, "medal", "a silver medal clinks on", lambda r: am(G.clink(r, 1900, 0.25, 0.8), G.clink(r, 2600, 0.2, 0.7) * 0.5), -19, 0.3)
+    # 21 golden: the planet and the stick
+    ev(W["planet"] - 2, "pop", "the Earth bubble", lambda r: pop(r, 1300), -20, 0.1)
+    ev(W["stick3"] - 2, "tap", "the stick, tapped down", tap, -16, 0.25)
     return C
 
 
