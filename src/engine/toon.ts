@@ -554,8 +554,8 @@ const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, lig
 
 // ---------------- bodies ----------------
 export type Arms = [P2[], P2[]];
-/** held prop; for the hammer the number is the strike 0 (raised) .. 1 (struck) */
-export type Prop = null | "icecream" | "shako" | ["hammer", number] | "iceblock" | "paper";
+/** held prop; for the hammer (or a paint brush) the number is the strike 0 (raised) .. 1 (struck) */
+export type Prop = null | "icecream" | "shako" | ["hammer", number] | ["brush", number] | "iceblock" | "paper";
 
 const BUILD: Record<Build, { a: number; torso: number; legs: number; tw: number }> = {
   adult: { a: 118, torso: 1.1, legs: 1.4, tw: 0.8 },
@@ -738,6 +738,11 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
       const ang = rad(-70 + 105 * clamp(prop[1], 0, 1));
       const Rh = (pts: P2[]) => rotPts(pts, ang, hx, hy);
       p.band(Rh([[hx, hy + 12 * u], [hx, hy - 44 * u]]), "#8a5a34", 5 * u, 1.5 * u, "round");
+      if (prop[0] === "brush") { // a wide paint brush: a tin ferrule, a block of bristles dipped in paint
+        p.poly(Rh([[hx - 13 * u, hy - 54 * u], [hx + 13 * u, hy - 54 * u], [hx + 11 * u, hy - 42 * u], [hx - 11 * u, hy - 42 * u]]), "#b8bcc4", 2 * u);
+        p.poly(Rh([[hx - 14 * u, hy - 72 * u], [hx + 14 * u, hy - 72 * u], [hx + 13 * u, hy - 54 * u], [hx - 13 * u, hy - 54 * u]]), "#5a3e2a", 2 * u);
+        p.poly(Rh([[hx - 14 * u, hy - 80 * u], [hx + 14 * u, hy - 80 * u], [hx + 14 * u, hy - 70 * u], [hx - 14 * u, hy - 70 * u]]), "#c8b48a", 1.8 * u);
+      } else
       p.poly(Rh([[hx - 12 * u, hy - 58 * u], [hx + 20 * u, hy - 58 * u], [hx + 20 * u, hy - 42 * u], [hx - 12 * u, hy - 42 * u]]), "#7d848c", 2.2 * u);
       p.dot(hx, hy, 5.5 * u);
     }

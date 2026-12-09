@@ -37,7 +37,7 @@ Status: approved by score (FULL AUTO, auto mode) on 2026-12-09. Ready for BATCH 
 ## Queue
 | # | name | title | composition | branch | variant | status |
 |---|---|---|---|---|---|---|
-| 1 | liberty | Why the Statue of Liberty Turned Green | LibertyShort | short/liberty | v2 | building |
+| 1 | liberty | Why the Statue of Liberty Turned Green | LibertyShort | short/liberty | v2 | done, https://youtube.com/shorts/xPwFwy4xMPY (private) |
 | 2 | libertycut | The Statue of Liberty Wasn't Always Green | LibertycutShort | short/libertycut | v2-cut | todo |
 | 3 | apollo | How Duct Tape Saved Apollo 13 | ApolloShort | short/apollo | v2 | todo |
 
@@ -50,3 +50,4 @@ Slots 10:00 and 18:00 PT, at most 2 a day. Starts on 2026-12-13 because the user
 | 2026-12-13 18:00 | frogs | The Frog That Wasn't Electric | v1 | waiting |
 | 2026-12-14 10:00 | chariot | A Wagon Gone With the Wind | v1 | waiting |
 | 2026-12-17 10:00 | weigh | How Heavy Is the Earth? | v1 | waiting |
+| 2026-12-18 10:00 | liberty | Why the Statue of Liberty Turned Green | v2 | waiting |
