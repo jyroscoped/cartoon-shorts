@@ -190,7 +190,7 @@ const CAMS: Record<number, Key[]> = {
   13: [{ f: 1123, s: cam(1123, Bl([-0.1, 1.3, 0.75]), Bl([-0.55, 1.18, -0.05]), 38, 0.02, 0.0016, 0.003) }],
   // 14 from above: the rod twists toward the big balls; closer on the hair's breadth
   14: [{ f: 1219, s: cam(1219, Bl([0.55, 2.5, 1.35]), Bl([0, 1.15, -0.05]), 44, 0.03, 0.002, 0.004) },
-    { f: W.twisted - 6, cut: true, s: cam(W.twisted - 6, Bl([-0.1, 1.55, 0.65]), Bl([-0.55, 1.15, -0.05]), 36, -0.03, 0.002, 0.004) }],
+    { f: W.twisted - 6, cut: true, s: cam(W.twisted - 6, Bl([-0.4, 1.95, 0.8]), Bl([-0.62, 1.1, -0.05]), 42, -0.03, 0.002, 0.004) }],
   15: [{ f: 1340, s: SC(1340) }],
   // 16 the draught: the maid walks in, the rod swings wildly, Cavendish aghast
   16: [{ f: 1518, s: cam(1518, Bl([0.2, 1.8, 4.6]), Bl([0.1, 1.3, -0.2]), 56, -0.03, 0.0016, 0.004) }],
@@ -202,7 +202,7 @@ const CAMS: Record<number, Key[]> = {
   19: [{ f: 1775, s: SC(1775) }],
   // 20 golden: the garden at sunset, the shed door shut, Cavendish outside it
   20: [{ f: 1945, s: cam(1945, Gd([3.6, 1.3, 8.0]), Gd([0.3, 2.4, 0.4]), 46, -0.03, 0.0016, 0.004) },
-    { f: W.without - 8, dur: 20, s: cam(W.without - 8, Gd([3.0, 1.4, 5.4]), Gd([0.8, 2.0, 0.8]), 42, -0.03, 0.0014, 0.003) }],
+    { f: W.without - 8, s: crane(W.without - 8, Gd([3.4, 1.4, 6.6]), Gd([6.5, 6.5, 17]), Gd([0.8, 2.0, 0.8]), Gd([0, 3.2, 0]), 46, 80, -0.02) }],
 };
 
 // impact kicks: image offset flips sign every frame, decays to 0 in 7 f
@@ -249,7 +249,7 @@ export type Fg = { a: number; b: number; kit: string; pos: V3; s?: number; yaw?:
 export const FOREGROUND: Fg[] = [
   { a: 412, b: 464, kit: "pots", pos: Gd([2.6, 0, 5.4]), s: 1.0, yaw: 0.4 },
   { a: 1617, b: 1728, kit: "pots", pos: Gd([3.3, 0, 3.6]), s: 1.0, yaw: 1.0 },
-  { a: 1945, b: TOTAL, kit: "pots", pos: Gd([2.5, 0, 5.0]), s: 1.0, yaw: 1.2 },
+  { a: 1945, b: TOTAL, kit: "pots", pos: Gd([-1.6, 0, 3.2]), s: 1.0, yaw: 1.2 },
 ];
 /** per-shot fog (near, far) override: haze layers for depth in the wides */
 export const FOG_SHOT: Record<number, [number, number]> = { 2: [40, 500], 6: [60, 600], 17: [60, 600], 18: [60, 600], 20: [60, 700] };
