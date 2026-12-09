@@ -1,6 +1,6 @@
 # Narration with Kokoro-82M (Apache-2.0, offline ONNX). Renders each script line separately, joins them with
 # fixed gaps, writes <outdir>/voice.wav (48 kHz mono) and <outdir>/lines.json (exact start/end of every line).
-# Usage: python scripts/tts_kokoro.py shorts/<name>/SCRIPT.md voice/<name> [voice=bm_george] [speed=1.0] [gap=0.18] [only_line]
+# Usage: [HOOK_SPEED=1.45] python scripts/tts_kokoro.py shorts/<name>/SCRIPT.md voice/<name> [voice=bm_george] [speed=1.0] [gap=0.18] [only_line]
 import json, re, sys
 import numpy as np, soundfile as sf
 from kokoro_onnx import Kokoro
@@ -28,7 +28,8 @@ for n, line in enumerate(lines, 1):
     say = line
     for a, b in SAY.items():
         say = say.replace(a, b)
-    a, SR = k.create(say, voice=voice, speed=speed, lang="en-gb" if voice.startswith("b") else "en-us")
+    # HOOK_SPEED (env): a faster speed for line 1 only, to keep the hook sentence under 2.5 s
+    a, SR = k.create(say, voice=voice, speed=float(os.environ.get("HOOK_SPEED", speed)) if n == 1 else speed, lang="en-gb" if voice.startswith("b") else "en-us")
     a = trim(a, SR)
     meta.append({"line": n, "text": line, "start": round(t, 3), "end": round(t + len(a) / SR, 3)})
     parts += [a, np.zeros(int(gap * SR), np.float32)]
