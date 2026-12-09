@@ -243,5 +243,5 @@ export const FOREGROUND: Fg[] = [
   { a: 1861, b: TOTAL, kit: "pots", pos: Tr([2.0, 0, -1.6]), s: 1.0, yaw: 1.2 },
 ];
 /** per-shot fog (near, far) override: haze layers for depth in the wides */
-export const FOG_SHOT: Record<number, [number, number]> = { 2: [80, 900], 3: [70, 800], 17: [80, 900] };
+export const FOG_SHOT: Record<number, [number, number]> = { 2: [60, 700], 3: [40, 520], 17: [60, 700] };
 void add3; void smooth;

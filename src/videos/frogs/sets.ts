@@ -93,7 +93,7 @@ const tower = (b: Batch, o: V3, w: number, h: number, lean: number) => {
 };
 const buildCity = (root: THREE.Object3D) => {
   const b = new Batch(), r = rng(1791);
-  const ground = new THREE.Mesh(new THREE.PlaneGeometry(4000, 4000).rotateX(-Math.PI / 2), lam("cityGround", () => ({ map: rep(cobbleHD(), 400, 400), color: "#a89a8a" })));
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(4000, 4000).rotateX(-Math.PI / 2), lam("cityGround", () => ({ map: rep(cobbleHD(), 400, 400), color: "#7e7268" })));
   ground.position.set(0, D0 - 0.06, 0); ground.receiveShadow = true; root.add(ground);
   // the town: blocks of houses on a loose grid round the palazzo, out to ~420 m, streets between
   for (let gx = -420; gx <= 420; gx += 15) for (let gz = -440; gz <= 300; gz += 14) {
@@ -278,7 +278,8 @@ const buildRoom = (root: THREE.Object3D, o: V3, key: string, base: string, strip
   // warm light pools: under the hanging lamp, by the wall lamps, the window patch on the floor, the candle on the desk
   glowPlane(root, [o[0] - 0.8, o[1] + 0.012, o[2] - 1.0], 4.2, 3.8, true, dusk ? 0.5 : 0.5);
   for (const lx of [-3.4, 3.4]) glowPlane(root, [o[0] + lx * 0.98, o[1] + 2.4, o[2] + 1.2], 1.6, 1.6, false, 0.5, lx < 0 ? Math.PI / 2 : -Math.PI / 2);
-  glowPlane(root, [o[0] + 2.4, o[1] + 0.012, o[2] - 1.6], 2.2, 2.8, true, dusk ? 0.1 : 0.35);
+  glowPlane(root, [o[0] + 2.4, o[1] + 0.012, o[2] - 1.6], 2.2, 2.8, true, dusk ? 0.1 : 0.55);
+  glowPlane(root, [o[0] - 1.4, o[1] + 0.97, o[2] - 2.75], 3.4, 1.0, true, 0.45);
   glowPlane(root, [o[0] + 1.9, o[1] + 0.81, o[2] - 0.6], 1.0, 1.0, true, dusk ? 0.5 : 0.2);
 };
 

@@ -211,7 +211,7 @@ export class World {
 
   update(id: number, f: number, cam: THREE.PerspectiveCamera, scene: THREE.Scene) {
     const t = f / FPS, s = SHOTS[id - 1], L: LightPreset = { ...LIGHTS[s.light], ...OVR[s.light] };
-    if (s.pool) { L.shade = [0.44, 0.34, 0.27]; L.lit = [1.66, 1.46, 1.16]; } // the lab by day: warm window light, warm (not navy) shade
+    if (s.pool) { L.shade = [0.3, 0.22, 0.2]; L.lit = [1.62, 1.38, 1.04]; } // 1790s rooms: warm window light, deep warm shade at the edges // the lab by day: warm window light, warm (not navy) shade
     if (s.snow) { L.lit = [1.32, 1.36, 1.46]; L.shade = [0.36, 0.39, 0.5]; L.fog = "#d6dce6"; L.sunI = L.sunI * 0.5; } // February: grey, cold, snowing
     // ---- camera ----
     const c = camAt(id, f);
