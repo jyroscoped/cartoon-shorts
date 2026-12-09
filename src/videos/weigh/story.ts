@@ -83,11 +83,11 @@ export type Crowd = "planetcard" | "door" | "rich" | "notes" | "stairs" | "garde
 export type ShotDef = { id: number; a: number; b: number; light: Light; crowd: Crowd; sunAz?: number; sunEl?: number; pool?: number; snow?: number };
 export const SHOTS: ShotDef[] = [
   { id: 1, a: 0, b: 35, light: "day", crowd: "planetcard" },
-  { id: 2, sunAz: 150, a: 35, b: 84, light: "day", crowd: "door" },
+  { id: 2, a: 35, b: 84, light: "day", crowd: "door", sunAz: 150 },
   { id: 3, a: 84, b: 176, light: "day", crowd: "rich", pool: 0.3 },
   { id: 4, a: 176, b: 281, light: "day", crowd: "notes", pool: 0.3 },
   { id: 5, a: 281, b: 376, light: "day", crowd: "stairs", pool: 0.3 },
-  { id: 6, sunAz: 150, a: 376, b: 464, light: "day", crowd: "garden" },
+  { id: 6, a: 376, b: 464, light: "day", crowd: "garden", sunAz: 150 },
   { id: 7, a: 464, b: 566, light: "day", crowd: "michell" },
   { id: 8, a: 566, b: 645, light: "day", crowd: "small", pool: 0.3 },
   { id: 9, a: 645, b: 763, light: "day", crowd: "big", pool: 0.3 },
@@ -98,8 +98,8 @@ export const SHOTS: ShotDef[] = [
   { id: 14, a: 1223, b: 1344, light: "day", crowd: "twist", pool: 0.3 },
   { id: 15, a: 1344, b: 1522, light: "day", crowd: "comparecard" },
   { id: 16, a: 1522, b: 1621, light: "day", crowd: "draught", pool: 0.3 },
-  { id: 17, sunAz: 150, a: 1621, b: 1728, light: "day", crowd: "telescope" },
-  { id: 18, sunAz: 150, a: 1728, b: 1779, light: "day", crowd: "dream" },
+  { id: 17, a: 1621, b: 1728, light: "day", crowd: "telescope", sunAz: 150 },
+  { id: 18, a: 1728, b: 1779, light: "day", crowd: "dream", sunAz: 150 },
   { id: 19, a: 1779, b: 1949, light: "day", crowd: "densitycard" },
   { id: 20, a: 1949, b: TOTAL, light: "golden", crowd: "ending" },
 ];
