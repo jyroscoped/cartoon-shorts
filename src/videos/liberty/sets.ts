@@ -1,12 +1,12 @@
-// The sets of "A Wagon Gone With the Wind", our own storybook Dutch coast of about 1600: a long flat beach of pale sand
-// running along x, dark wet sand at the waterline and the North Sea toward -z with lines of surf; rolling dunes with
-// marram grass toward +z, a few fishing boats pulled up on the sand, windmills and a church tower on the dunes; and
-// Stevin's study at the prince's court (one room plan). The sailing wagon is hero.ts, posed per frame.
+// The sets of "Why the Statue of Liberty Turned Green", our own storybook New York Harbor: a round island of lawn and
+// trees with a paved plaza, a stone sea wall and a pier, the excursion steamboat and sailing boats on the water, and the
+// city across the water behind her (blocks with lit windows, spires, smoking chimneys); Bartholdi's workshop in Paris
+// and the committee room in Washington (one room plan each). The statue, her pedestal and fort are hero.ts.
 import * as THREE from "three";
 import { Batch, V, lam, boxGeo, quad, tri, Kit, Ray, setSight, inTheWay, prop } from "../../engine/build";
 import { ctex, rng, planksHD, rep, jit, cobbleHD, grassHD, stoneHD, roofHD, waterNear } from "../../engine/paint";
 import { NOINK } from "../../engine/ink";
-import { D0, STUDY, ROOM_H, PropPose, V3, SHORE_Z, DUNE_Z } from "./story";
+import { D0, SHOP, HALL, ROOM_H, PropPose, V3, SHORE_Z, BOAT } from "./story";
 import { Hero } from "./hero";
 
 const TAU = Math.PI * 2;
@@ -49,21 +49,13 @@ const crate = (b: Batch, m: THREE.Matrix4, x: number, z: number, y = 0, s = 0.6,
 /** ground height: flat (the rooms, the line and the river banks all sit at D0) */
 export const hgt = (_x: number, _z: number) => 0;
 
-// ---------------- the beach ----------------
-const sandTex = (key: string, base: string, dark: string, light: string) => ctex(key, 512, 512, (g, r) => {
-  g.fillStyle = base; g.fillRect(0, 0, 512, 512);
-  for (let k = 0; k < 2600; k++) { g.fillStyle = r() < 0.5 ? dark : light; g.fillRect(r() * 512, r() * 512, 2 + r() * 3, 2 + r() * 2); }
-  // wind ripples
-  g.strokeStyle = dark; g.globalAlpha = 0.55; g.lineWidth = 4;
-  for (let y = 10; y < 512; y += 22) { g.beginPath(); for (let x = 0; x <= 512; x += 16) g.lineTo(x, y + 5 * Math.sin(x * 0.05 + y)); g.stroke(); }
-  g.globalAlpha = 1;
-});
-const seaTex = () => ctex("northSea", 512, 512, (g, r) => {
-  const gr = g.createLinearGradient(0, 0, 0, 512); gr.addColorStop(0, "#3f86a8"); gr.addColorStop(1, "#4a96b0");
+// ---------------- the harbour ----------------
+const seaTex = () => ctex("harborSea", 512, 512, (g, r) => {
+  const gr = g.createLinearGradient(0, 0, 0, 512); gr.addColorStop(0, "#3a7f9e"); gr.addColorStop(1, "#4790a8");
   g.fillStyle = gr; g.fillRect(0, 0, 512, 512);
-  for (let k = 0; k < 90; k++) {
-    const x = r() * 512, y = r() * 512, w = 30 + r() * 70;
-    g.strokeStyle = r() < 0.5 ? "rgba(255,255,255,0.75)" : "rgba(30,80,110,0.45)"; g.lineWidth = 3 + r() * 3;
+  for (let k = 0; k < 110; k++) {
+    const x = r() * 512, y = r() * 512, w = 24 + r() * 60;
+    g.strokeStyle = r() < 0.55 ? "rgba(255,255,255,0.7)" : "rgba(24,70,96,0.45)"; g.lineWidth = 3 + r() * 3;
     g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + w / 2, y - 6, x + w, y); g.stroke();
   }
 });
@@ -71,69 +63,96 @@ const foamTex = () => ctex("surfFoam", 512, 64, (g, r) => {
   g.clearRect(0, 0, 512, 64);
   for (let k = 0; k < 220; k++) { g.fillStyle = `rgba(255,255,255,${0.5 + r() * 0.5})`; g.beginPath(); g.ellipse(r() * 512, 20 + r() * 26, 6 + r() * 16, 3 + r() * 6, 0, 0, TAU); g.fill(); }
 });
-/** the sea and the surf, scrolled per frame (ShortProps) */
 const SEA: { tex?: THREE.Texture; foam: THREE.Mesh[] } = { foam: [] };
-const windmill = (b: Batch, x: number, z: number, y: number, s: number) => {
-  const m = at([x, y, z]);
-  b.add(new THREE.CylinderGeometry(1.2 * s, 1.9 * s, 7 * s, 8).translate(0, 3.5 * s, 0), lam("millBody", () => ({ color: "#7a5a44" })), m);
-  b.add(new THREE.ConeGeometry(1.6 * s, 2.2 * s, 8).translate(0, 8.1 * s, 0), lam("millCap", () => ({ color: "#4a4e5a" })), m);
-  const sail = lam("millSail", () => ({ color: "#e8dcc4" }));
-  for (let k = 0; k < 4; k++) b.add(new THREE.BoxGeometry(0.7 * s, 6.5 * s, 0.08).translate(0.35 * s, 3.4 * s, 0).rotateZ((k * Math.PI) / 2 + 0.4).translate(0, 7.4 * s, 1.75 * s), sail, m);
+const windowsTex = (key: string, wall: string) => ctex("sky" + key, 256, 512, (g, r) => {
+  g.fillStyle = wall; g.fillRect(0, 0, 256, 512);
+  for (let y = 16; y < 500; y += 34) for (let x = 14; x < 240; x += 30) { g.fillStyle = r() < 0.18 ? "#f4e2a8" : "#3a4256"; g.fillRect(x, y, 16, 22); }
+  g.fillStyle = "rgba(0,0,0,0.12)"; g.fillRect(0, 0, 256, 10);
+});
+/** a sailing boat on the water: a small hull with a white triangular sail */
+const sailboat = (b: Batch, x: number, z: number, yaw: number, s = 1) => {
+  const m = at([x, D0, z]).multiply(new THREE.Matrix4().makeRotationY(yaw)).multiply(new THREE.Matrix4().makeScale(s, s, s));
+  b.add(new THREE.SphereGeometry(1, 16, 8, 0, TAU, Math.PI / 2, Math.PI / 2).scale(3.2, 1.0, 1.2).translate(0, 0.55, 0), lam("boatHull", () => ({ map: rep(planksHD(), 0.6, 0.3), color: "#6a4a3c" })), m);
+  b.add(new THREE.CylinderGeometry(3.0, 3.0, 0.08, 16).scale(1, 1, 0.36).translate(0, 0.55, 0), lam("boatDeck", () => ({ map: rep(planksHD(), 0.5, 0.5), color: "#b08a5e" })), m);
+  b.add(new THREE.CylinderGeometry(0.06, 0.08, 6, 8).translate(0.4, 3.5, 0), woodD(), m);
+  b.add(tri(V(0.5, 1.0, 0), V(0.5, 6.3, 0), V(3.4, 1.2, 0)), lam("sailWhite", () => ({ color: "#f4efe2", side: THREE.DoubleSide })), m);
+  b.add(tri(V(0.3, 1.0, 0), V(0.3, 5.2, 0), V(-2.2, 1.2, 0)), lam("sailWhite", () => ({ color: "#f4efe2", side: THREE.DoubleSide })), m);
 };
-const church = (b: Batch, x: number, z: number, y: number) => {
-  const m = at([x, y, z]), brick = lam("churchBrick", () => ({ color: "#9a6450" })), roof = lam("churchRoof", () => ({ color: "#4a5a6a" }));
-  b.add(new THREE.BoxGeometry(6, 18, 6).translate(0, 9, 0), brick, m);
-  b.add(new THREE.ConeGeometry(4.4, 12, 4).rotateY(Math.PI / 4).translate(0, 24, 0), roof, m);
-  b.add(new THREE.BoxGeometry(18, 9, 9).translate(-10, 4.5, 0), brick, m);
-  b.add(new THREE.ConeGeometry(Math.SQRT1_2, 1, 4).rotateY(Math.PI / 4).scale(19, 6, 12).translate(-10, 12, 0), roof, m);
-  for (let k = -3; k <= 3; k++) b.add(new THREE.BoxGeometry(5, 5 + ((k * 7 + 9) % 3), 5).translate(-26 + k * 6, 2.5, 6 + (k % 2) * 2), lam("cottage" + (k & 1), () => ({ color: k & 1 ? "#b06a4c" : "#d8c8a8" })), m);
+/** an excursion steamboat: a white hull, a deck with rails, a cabin, a tall black-banded funnel, bunting */
+export const steamboat = (b: Batch, x: number, z: number, yaw: number, s = 1) => {
+  const m = at([x, D0, z]).multiply(new THREE.Matrix4().makeRotationY(yaw)).multiply(new THREE.Matrix4().makeScale(s, s, s));
+  const hull = new THREE.Shape(); hull.moveTo(-8, -2.4); hull.lineTo(6, -2.4); hull.quadraticCurveTo(9.5, -1.6, 10.5, 0); hull.quadraticCurveTo(9.5, 1.6, 6, 2.4); hull.lineTo(-8, 2.4); hull.quadraticCurveTo(-9, 0, -8, -2.4);
+  const hg = new THREE.ExtrudeGeometry(hull, { depth: 1.8, bevelEnabled: true, bevelThickness: 0.05, bevelSize: 0.05, bevelSegments: 1 }); hg.rotateX(-Math.PI / 2).translate(0, -0.6, 0);
+  b.add(hg, lam("steamHull", () => ({ color: "#f2ede2" })), m);
+  box(b, m, -8.2, 0.85, -2.5, 6.5, 1.05, 2.5, lam("steamStripe", () => ({ color: "#b8323a" })));
+  box(b, m, -7.8, 1.2, -2.2, 6, 1.3, 2.2, lam("boatDeck", () => ({ map: rep(planksHD(), 0.5, 0.5), color: "#b08a5e" })));
+  for (const s2 of [-1, 1]) { for (let k = 0; k < 14; k++) box(b, m, -7.6 + k, 1.3, s2 * 2.15 - 0.03, -7.55 + k, 2.2, s2 * 2.15 + 0.03, woodD()); box(b, m, -7.7, 2.15, s2 * 2.15 - 0.05, 6, 2.25, s2 * 2.15 + 0.05, wood()); }
+  box(b, m, -6.5, 1.3, -1.3, -2.5, 3.6, 1.3, lam("steamCabin", () => ({ color: "#efe6cf" })));
+  box(b, m, -6.8, 3.6, -1.6, -2.2, 3.8, 1.6, lam("steamRoof", () => ({ color: "#4a5a6a" })));
+  for (let k = 0; k < 4; k++) box(b, m, -6.2 + k, 2.2, 1.31, -5.7 + k, 3.0, 1.33, lam("steamWin", () => ({ color: "#3a4a5e" })));
+  b.add(new THREE.CylinderGeometry(0.55, 0.6, 4.2, 16).translate(-4.4, 5.9, 0), lam("funnel", () => ({ color: "#2a2a30" })), m);
+  b.add(new THREE.CylinderGeometry(0.62, 0.62, 0.6, 16).translate(-4.4, 6.6, 0), lam("steamStripe", () => ({ color: "#b8323a" })), m);
+  b.add(new THREE.CylinderGeometry(0.05, 0.06, 6, 8).translate(3.5, 4.2, 0), woodD(), m);
+  const flags = ["#2a4fa0", "#f4f1ea", "#d6323a", "#e8b440"];
+  for (let k = 0; k < 9; k++) { const u = k / 8, xx = 3.5 + (-4.4 - 3.5) * u, yy = 7.2 - 1.3 * Math.sin(Math.PI * u); b.add(tri(V(xx, yy, 0), V(xx + 0.5, yy, 0), V(xx + 0.25, yy - 0.6, 0)), lam("bunting" + (k % 4), () => ({ color: flags[k % 4], side: THREE.DoubleSide })), m); }
 };
-/** a beached fishing boat (a broad flat-bottomed hull lying on the sand, mast stepped) */
-const boat = (b: Batch, x: number, z: number, yaw: number) => {
-  const m = at([x, D0, z]).multiply(new THREE.Matrix4().makeRotationY(yaw));
-  const hull = new THREE.SphereGeometry(1, 18, 10, 0, TAU, Math.PI / 2, Math.PI / 2).scale(4.2, 1.6, 2.0).translate(0, 1.55, 0);
-  b.add(hull, lam("boatHull", () => ({ map: rep(planksHD(), 0.6, 0.3), color: "#5a4a3c" })), m);
-  b.add(new THREE.CylinderGeometry(3.9, 3.9, 0.1, 18).scale(1, 1, 0.47).translate(0, 1.55, 0), lam("boatDeck", () => ({ map: rep(planksHD(), 0.5, 0.5), color: "#a07a54" })), m);
-  b.add(new THREE.CylinderGeometry(0.08, 0.1, 6, 8).translate(0.6, 4.5, 0), woodD(), m);
-};
-const buildBeach = (root: THREE.Object3D) => {
-  const b = new Batch(), r = rng(1600), I = new THREE.Matrix4();
-  // dry sand everywhere, wet sand along the waterline
-  const dry = lam("drySand", () => ({ map: rep(sandTex("drySand", "#dcc08e", "#c4a672", "#ead6aa"), 600, 120), color: "#ffffff" }));
-  b.add(new THREE.PlaneGeometry(8000, 600).rotateX(-Math.PI / 2).translate(0, D0, 300 + SHORE_Z), dry, I);
-  const wet = lam("wetSand", () => ({ map: rep(sandTex("wetSand", "#b8a88a", "#a49478", "#cfc4ac"), 900, 2), color: "#ffffff" }));
-  b.add(new THREE.PlaneGeometry(8000, 10).rotateX(-Math.PI / 2).translate(0, D0 + 0.006, SHORE_Z + 5), wet, I);
-  // dunes: rolling hills along the back of the beach, marram tufts on them
-  const dg = new THREE.PlaneGeometry(8000, 220, 400, 22).rotateX(-Math.PI / 2), pa = dg.attributes.position as THREE.BufferAttribute;
-  for (let i = 0; i < pa.count; i++) {
-    const x = pa.getX(i), z = pa.getZ(i) + 110, rise = sstep(0, 30, z);
-    pa.setY(i, D0 - 0.05 + rise * (6 + 8 * fbm(x * 0.012, z * 0.03)) + rise * 0.04 * z);
-    pa.setZ(i, z + DUNE_Z);
+/** the island: a round lawn with a paved plaza in front of the fort, a stone sea wall, trees and lamp posts */
+const buildHarbor = (root: THREE.Object3D, kit: Kit) => {
+  const b = new Batch(), r = rng(1886), I = new THREE.Matrix4();
+  const grassM = lam("islandGrass", () => ({ map: rep(grassHD(), 18, 18), color: "#a6c47a" }));
+  b.add(new THREE.CircleGeometry(SHORE_Z + 2, 96).rotateX(-Math.PI / 2).translate(0, D0, 0), grassM, I);
+  const pave = lam("plazaPave", () => ({ map: rep(cobbleHD(), 6, 6), color: "#e2d8c4" }));
+  b.add(new THREE.PlaneGeometry(26, 24).rotateX(-Math.PI / 2).translate(0, D0 + 0.01, 33), pave, I);
+  b.add(new THREE.PlaneGeometry(8, 14).rotateX(-Math.PI / 2).translate(0, D0 + 0.012, 21), pave, I);
+  // the sea wall: a ring of granite blocks with a pier jutting out at the front
+  b.add(new THREE.CylinderGeometry(SHORE_Z + 2.2, SHORE_Z + 3.2, 2.4, 96, 1, true).translate(0, D0 - 1.1, 0), lam("seaWall", () => ({ map: rep(stoneHD("seaWallHD", ["#b4a894", "#a89c88", "#c0b4a0", "#9c907c"], "#7f7466"), 30, 0.5), color: "#ffffff" })), I);
+  b.add(new THREE.TorusGeometry(SHORE_Z + 2.1, 0.35, 6, 96).rotateX(Math.PI / 2).translate(0, D0 + 0.1, 0), lam("seaWallCap", () => ({ color: "#d4cab8" })), I);
+  box(b, I, -5, D0 - 1.5, SHORE_Z, 5, D0 + 0.05, SHORE_Z + 16, lam("pierPlanks", () => ({ map: rep(planksHD(), 2, 4), color: "#b8946a" })));
+  for (const x of [-4.8, 4.8]) for (let z = SHORE_Z + 1; z < SHORE_Z + 16; z += 3) b.add(new THREE.CylinderGeometry(0.25, 0.25, 4, 8).translate(x, D0 - 1.5, z), woodD(), I);
+  // trees round the lawn (kept clear of the plaza, the stair and the pier)
+  setSight([]);
+  for (let k = 0; k < 46; k++) {
+    const a = r() * TAU, d = 24 + r() * 17, x = Math.cos(a) * d, z = Math.sin(a) * d;
+    if (z > 12 && Math.abs(x) < 16) continue;
+    prop(b, kit, ["tree_oak", "tree_fat", "tree_default"][k % 3], x, D0, z, 5 + r() * 3, r() * TAU);
   }
-  dg.computeVertexNormals();
-  b.add(dg, lam("duneSand", () => ({ map: rep(sandTex("duneSand", "#d6bc88", "#bea06a", "#e6d0a2"), 500, 16), color: "#ffffff" })), I);
-  const grass = lam("marram", () => ({ color: "#8aa858" })), grass2 = lam("marram2", () => ({ color: "#6e9048" }));
-  for (let k = 0; k < 2600; k++) {
-    const x = (r() - 0.5) * 3000, z = DUNE_Z + 4 + r() * 90, u = sstep(0, 30, z - DUNE_Z), y = D0 - 0.05 + u * (6 + 8 * fbm(x * 0.012, (z - DUNE_Z) * 0.03)) + u * 0.04 * (z - DUNE_Z);
-    b.add(new THREE.ConeGeometry(0.5 + r() * 0.5, 0.9 + r() * 0.6, 5).translate(x, y + 0.35, z), k % 2 ? grass : grass2, I);
-  }
-  // a few loose tufts on the dry sand near the dune foot
-  for (let k = 0; k < 500; k++) b.add(new THREE.ConeGeometry(0.3 + r() * 0.3, 0.5 + r() * 0.4, 5).translate((r() - 0.5) * 3000, D0 + 0.2, DUNE_Z - 8 + r() * 12), grass, I);
-  // fishing boats pulled up on the sand, windmills and church towers along the dunes
-  for (let k = -12; k <= 12; k++) { const x = k * 130 + (r() - 0.5) * 50; boat(b, x, SHORE_Z + 9 + r() * 4, 0.3 * (r() - 0.5)); if (r() < 0.6) boat(b, x + 14, SHORE_Z + 11 + r() * 3, Math.PI + 0.3 * (r() - 0.5)); }
-  boat(b, 600 - 53, SHORE_Z + 10, 0.5);
-  for (let k = -8; k <= 8; k++) windmill(b, k * 190 + 40, DUNE_Z + 55 + r() * 30, D0 + 12, 1.4 + r() * 0.3);
-  for (const x of [-1100, -420, 260, 980]) church(b, x, DUNE_Z + 110, D0 + 12);
+  // lamp posts along the plaza
+  for (const [x, z] of [[-12, 24], [12, 24], [-12, 38], [12, 38]] as const) lampPost(b, x, z);
   b.build(root, true);
-  // the sea and the surf (scrolled per frame)
-  const sea = seaTex(); sea.wrapS = sea.wrapT = THREE.RepeatWrapping; sea.repeat.set(160, 30); SEA.tex = sea;
-  const seaM = new THREE.Mesh(new THREE.PlaneGeometry(8000, 1500).rotateX(-Math.PI / 2), lam("northSeaM", () => ({ map: sea, color: "#ffffff" })));
-  seaM.position.set(0, D0 - 0.02, SHORE_Z - 750); seaM.receiveShadow = true; root.add(seaM);
-  for (const [dz, k] of [[0.2, 1], [-3.5, 0.8], [-8, 0.6]] as const) {
-    const ft = foamTex(); ft.wrapS = THREE.RepeatWrapping; ft.repeat.set(400, 1);
-    const fm = new THREE.Mesh(new THREE.PlaneGeometry(8000, 1.6 * k).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: ft, transparent: true, depthWrite: false, color: "#ffffff" }));
-    fm.position.set(0, D0 + 0.01, SHORE_Z + dz); fm.layers.set(NOINK); fm.userData.z0 = SHORE_Z + dz; root.add(fm); SEA.foam.push(fm);
+  // the water, scrolled per frame, and surf round the sea wall
+  const sea = seaTex(); sea.wrapS = sea.wrapT = THREE.RepeatWrapping; sea.repeat.set(120, 120); SEA.tex = sea;
+  const seaM = new THREE.Mesh(new THREE.PlaneGeometry(6000, 6000).rotateX(-Math.PI / 2), lam("harborSeaM", () => ({ map: sea, color: "#ffffff" })));
+  seaM.position.set(0, D0 - 0.6, 0); seaM.receiveShadow = true; root.add(seaM);
+  for (const [dr, k] of [[3.6, 1], [6.5, 0.7]] as const) {
+    const ft = foamTex(); ft.wrapS = THREE.RepeatWrapping; ft.repeat.set(40, 1);
+    const fm = new THREE.Mesh(new THREE.RingGeometry(SHORE_Z + dr - 0.8 * k, SHORE_Z + dr + 0.8 * k, 96, 1).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: ft, transparent: true, depthWrite: false, color: "#ffffff" }));
+    fm.position.set(0, D0 - 0.55, 0); fm.layers.set(NOINK); fm.userData.s0 = 1; root.add(fm); SEA.foam.push(fm);
   }
+  // boats across the harbour, the excursion steamboat in front of the island
+  const bb = new Batch();
+  steamboat(bb, BOAT[0], BOAT[2], 0.15);
+  for (let k = 0; k < 22; k++) { const a = -1.2 + r() * 2.4 + (k % 2) * Math.PI, d = 85 + r() * 160; sailboat(bb, Math.sin(a) * d, Math.cos(a) * d * (a > Math.PI / 2 ? -1 : 1) + (k % 2 ? 0 : 40), r() * TAU, 0.9 + r() * 0.5); }
+  for (const [x, z, y] of [[-70, 120, 0.6], [80, 150, -0.4], [-150, 60, 1.2]] as const) steamboat(bb, x, z, y, 1.2);
+  bb.build(root, true);
+  // the city across the water behind her: blocks of brick and stone with lit windows, church spires, chimneys
+  const cb = new Batch();
+  for (let k = 0; k < 90; k++) {
+    const x = -520 + k * 11.5 + r() * 6, z = -420 - r() * 120, w = 9 + r() * 9, d = 9 + r() * 9, h = 14 + r() * 26 + (Math.abs(x) < 160 ? r() * 30 : 0);
+    const wall = ["#a8684a", "#c4b49a", "#9a5a44", "#d0c4ae", "#8a7a6a"][k % 5];
+    cb.add(new THREE.BoxGeometry(w, h, d).translate(x, D0 + h / 2, z), lam("tower" + (k % 5), () => ({ map: rep(windowsTex("t" + (k % 5), wall), 1, 1), color: "#ffffff" })), I);
+    cb.add(new THREE.BoxGeometry(w + 0.6, 1.2, d + 0.6).translate(x, D0 + h + 0.6, z), lam("towerCap", () => ({ color: "#5c6472" })), I);
+    if (k % 7 === 3) cb.add(new THREE.ConeGeometry(3, 26, 6).translate(x, D0 + h + 13, z), lam("spire", () => ({ color: "#4a5a6a" })), I);
+    if (k % 6 === 1) { cb.add(new THREE.CylinderGeometry(1.4, 1.8, 18, 10).translate(x + 3, D0 + h + 9, z), lam("chimneyBrick", () => ({ color: "#7a4a3a" })), I); SMOKE.push([[x + 3, D0 + h + 18, z], 4]); }
+  }
+  cb.add(new THREE.PlaneGeometry(1400, 60).rotateX(-Math.PI / 2).translate(0, D0 - 0.4, -440), lam("cityQuay", () => ({ color: "#8a8478" })), I);
+  cb.build(root, false);
+};
+const lampPost = (b: Batch, x: number, z: number) => {
+  const m = at([x, D0, z]), ir = lam("lampIron", () => ({ color: "#2e3a34" }));
+  b.add(new THREE.CylinderGeometry(0.09, 0.14, 3.8, 10).translate(0, 1.9, 0), ir, m);
+  b.add(new THREE.CylinderGeometry(0.25, 0.2, 0.4, 10).translate(0, 0.2, 0), ir, m);
+  b.add(new THREE.CylinderGeometry(0.2, 0.32, 0.6, 6).translate(0, 4.05, 0), lam("lampGlass", () => ({ color: "#f4e6b8" })), m);
+  b.add(new THREE.ConeGeometry(0.4, 0.4, 6).translate(0, 4.55, 0), ir, m);
 };
 
 // ---------------- the rooms (interior, one plan) ----------------
@@ -272,46 +291,76 @@ const stairs = (b: Batch, m: THREE.Matrix4, H: number) => {
 };
 /** the study (green walls), the hall with the back staircase (buff walls) and the experiment room (bare grey plaster,
  *  no hanging lamp over the balance, no desk) */
+/** Bartholdi's workshop (copper sheets, a giant copper hand, an anvil) and the committee room (a long desk, flags) */
 const buildRooms = (root: THREE.Object3D) => {
-  buildRoom(root, STUDY, "study", "#e4dcc4", "rgba(120,100,70,0.12)", false, ROOM_H, "parquet", false);
-  // the study: a globe, a slate with a triangle chalked on it, instruments on the desk
-  const b = new Batch(), sm = at(STUDY);
-  b.add(new THREE.CylinderGeometry(0.03, 0.06, 0.9, 10).translate(-2.6, 0.45, 1.6), woodD(), sm);
-  b.add(new THREE.SphereGeometry(0.32, 20, 14).translate(-2.6, 1.15, 1.6), lam("globe", () => ({ color: "#6a9ac0" })), sm);
-  b.add(new THREE.BoxGeometry(1.4, 1.0, 0.05).translate(1.6, 1.8, -3.45), lam("slateBoard", () => ({ map: ctex("slateTri", 256, 192, (g) => { g.fillStyle = "#2e3a36"; g.fillRect(0, 0, 256, 192); g.strokeStyle = "#f4f1ea"; g.lineWidth = 6; g.beginPath(); g.moveTo(40, 160); g.lineTo(200, 160); g.lineTo(200, 40); g.closePath(); g.stroke(); g.beginPath(); g.arc(128, 96, 30, 0, TAU); g.stroke(); }), color: "#ffffff" })), sm);
-  b.add(new THREE.BoxGeometry(1.5, 0.06, 0.08).translate(1.6, 1.27, -3.42), woodD(), sm);
-  b.add(new THREE.BoxGeometry(0.5, 0.02, 0.36).translate(-0.6, 0.82, -2.6), lam("letterPaper", () => ({ color: "#f4ecd8" })), sm);
+  buildRoom(root, SHOP, "shop", "#d8ccb0", "rgba(120,90,60,0.12)", false, ROOM_H, "stone", true, { hang: true, desk: false, bench: true });
+  const b = new Batch(), sm = at(SHOP);
+  const cu = lam("statueP0b", () => ({ color: "#e08c52" })), cuD = lam("copperDark", () => ({ color: "#b8693c" }));
+  // copper sheets leaning on the bench and one on the anvil, a giant hand of the statue on a trestle behind
+  for (let k = 0; k < 4; k++) b.add(new THREE.BoxGeometry(1.0, 1.4, 0.03).rotateX(-0.25).translate(-3.2 + k * 0.28, 0.72, -2.0 + k * 0.05), k % 2 ? cu : cuD, sm);
+  b.add(new THREE.CylinderGeometry(0.22, 0.3, 0.6, 12).translate(-0.9, 0.3, -1.2), iron(), sm);
+  b.add(new THREE.BoxGeometry(0.8, 0.22, 0.36).translate(-0.9, 0.7, -1.2), iron(), sm);
+  b.add(new THREE.BoxGeometry(0.9, 0.02, 0.7).rotateY(0.3).translate(-0.9, 0.82, -1.2), cu, sm);
+  // the giant hand: a palm and four fingers and a thumb, cupped upward, on a trestle
+  const hand = new THREE.Matrix4().compose(V(2.0, 0.9, -2.4), new THREE.Quaternion().setFromEuler(new THREE.Euler(-0.3, -0.5, 0.2)), V(1, 1, 1)).premultiply(sm);
+  b.add(new THREE.BoxGeometry(1.3, 0.4, 1.4).translate(0, 0.3, 0), cu, hand);
+  for (let k = 0; k < 4; k++) b.add(new THREE.CapsuleGeometry(0.17, 1.0, 4, 8).rotateX(Math.PI / 2 - 0.4).translate(-0.48 + k * 0.32, 0.55, 1.1), cu, hand);
+  b.add(new THREE.CapsuleGeometry(0.19, 0.7, 4, 8).rotateZ(1.1).translate(0.85, 0.5, 0.2), cu, hand);
+  for (const x of [1.3, 2.7]) box(b, sm, x - 0.06, 0, -2.9, x + 0.06, 0.9, -1.9, woodD());
+  box(b, sm, 1.1, 0.88, -3.0, 2.9, 0.98, -1.8, wood());
   b.build(root, false);
+  buildRoom(root, HALL, "hall", "#e8e0cc", "rgba(90,110,80,0.12)", false, ROOM_H, "parquet", false, { hang: true, desk: false, bench: false });
+  const h = new Batch(), hm = at(HALL);
+  // the long committee desk with green baize, an inkwell, papers, a gavel; the flag on a pole
+  box(h, hm, -1.6, 0.78, -1.4, 2.2, 0.86, -0.4, lam("baize", () => ({ color: "#3e6a4a" })));
+  box(h, hm, -1.65, 0.0, -1.45, 2.25, 0.78, -1.35, woodD());
+  for (const x of [-1.55, 2.15]) box(h, hm, x - 0.05, 0, -1.4, x + 0.05, 0.78, -0.4, woodD());
+  h.add(new THREE.BoxGeometry(0.34, 0.005, 0.24).rotateY(0.2).translate(-0.6, 0.865, -0.8), lam("letterPaper", () => ({ color: "#f4ecd8" })), hm);
+  h.add(new THREE.BoxGeometry(0.34, 0.005, 0.24).rotateY(-0.3).translate(1.4, 0.865, -0.9), lam("letterPaper", () => ({ color: "#f4ecd8" })), hm);
+  h.add(new THREE.CylinderGeometry(0.05, 0.06, 0.06, 10).translate(-1.1, 0.89, -0.7), lam("inkwell", () => ({ color: "#2a2a3a" })), hm);
+  h.add(new THREE.CylinderGeometry(0.03, 0.03, 2.6, 8).translate(-3.2, 1.3, -2.8), lam("brass", () => ({ color: "#d9a441" })), hm);
+  h.add(new THREE.PlaneGeometry(1.1, 0.7).translate(-2.6, 2.2, -2.8), lam("usFlag", () => ({ map: ctex("usFlag", 256, 160, (g) => { for (let k = 0; k < 13; k++) { g.fillStyle = k % 2 ? "#f4f1ea" : "#c8323a"; g.fillRect(0, (k * 160) / 13, 256, 160 / 13 + 1); } g.fillStyle = "#2a3e7a"; g.fillRect(0, 0, 110, 86); g.fillStyle = "#f4f1ea"; for (let y = 10; y < 80; y += 14) for (let x = 10; x < 104; x += 16) g.fillRect(x, y, 4, 4); }), color: "#ffffff", side: THREE.DoubleSide })), hm);
+  h.build(root, false);
 };
 
 // ---------------- foreground framing props (story.ts FOREGROUND) ----------------
 export const fgProp = (name: string, s: number): THREE.Object3D | null => {
   const b = new Batch(), I = new THREE.Matrix4(), g = new THREE.Group();
-  if (name === "grass") {
-    const g1 = lam("marram", () => ({ color: "#8aa858" })), g2 = lam("marram2", () => ({ color: "#6e9048" })), sand = lam("duneSandFg", () => ({ color: "#e4cf9c" }));
-    b.add(new THREE.SphereGeometry(1.2, 16, 8, 0, TAU, 0, Math.PI / 2).scale(1.4, 0.5, 1.0), sand, I);
-    for (let k = 0; k < 22; k++) { const a = k * 2.4, rr = 0.25 + (k % 5) * 0.2; b.add(new THREE.ConeGeometry(0.06, 0.9 + (k % 3) * 0.3, 4).rotateZ(0.25 * Math.sin(k)).translate(rr * Math.cos(a) * 1.3, 0.7, rr * Math.sin(a)), k % 2 ? g1 : g2, I); }
-  } else if (name === "pots") {
-    const pot = lam("potClay", () => ({ color: "#b8683e" })), leaf = lam("potLeaf", () => ({ color: "#4f8a3e" })), flower = lam("geranium", () => ({ color: "#e2453c" }));
-    for (const [x, z, k] of [[0, 0, 1], [0.6, 0.2, 0.8], [-0.5, 0.4, 0.7]] as const) {
-      b.add(new THREE.CylinderGeometry(0.26 * k, 0.18 * k, 0.4 * k, 12).translate(x, 0.2 * k, z), pot, I);
-      b.add(new THREE.SphereGeometry(0.34 * k, 12, 8).translate(x, 0.55 * k, z), leaf, I);
-      for (let i = 0; i < 5; i++) b.add(new THREE.SphereGeometry(0.07 * k, 8, 6).translate(x + 0.22 * k * Math.cos(i * 1.3), 0.72 * k + 0.05 * (i % 2), z + 0.22 * k * Math.sin(i * 1.3)), flower, I);
+  if (name === "lamp") lampPost(b, 0, 0);
+  else if (name === "bench") {
+    const ir = lam("lampIron", () => ({ color: "#2e3a34" }));
+    for (let k = 0; k < 4; k++) box(b, I, -1, 0.42 + (k > 1 ? 0.2 * (k - 1) : 0), -0.25 + (k > 1 ? 0.3 : k * 0.18), 1, 0.47 + (k > 1 ? 0.2 * (k - 1) : 0), -0.12 + (k > 1 ? 0.33 : k * 0.18), wood());
+    for (const x of [-0.85, 0.85]) box(b, I, x - 0.05, 0, -0.25, x + 0.05, 0.9, 0.35, ir);
+  } else if (name === "buckets") {
+    const can = lam("paintCan", () => ({ color: "#c9ccd6" })), paint = lam("paintWet", () => ({ color: "#6a4a32" }));
+    for (const [x, z, k] of [[0, 0, 1], [0.7, 0.3, 0.85], [-0.6, 0.4, 0.9]] as const) {
+      b.add(new THREE.CylinderGeometry(0.3 * k, 0.27 * k, 0.55 * k, 16).translate(x, 0.275 * k, z), can, I);
+      b.add(new THREE.CircleGeometry(0.27 * k, 16).rotateX(-Math.PI / 2).translate(x, 0.53 * k, z), paint, I);
     }
+    box(b, I, -1.2, 0, -0.6, 1.2, 0.08, 0.9, lam("dropCloth", () => ({ color: "#e8e0cc" })));
+  } else if (name === "flags") {
+    for (const [x, z, c] of [[0, 0, "#c8323a"], [0.5, 0.4, "#2a4fa0"]] as const) {
+      b.add(new THREE.CylinderGeometry(0.025, 0.025, 2.2, 6).translate(x, 1.1, z), woodD(), I);
+      b.add(new THREE.PlaneGeometry(0.7, 0.45).translate(x + 0.36, 1.95, z), lam("flag" + c, () => ({ color: c, side: THREE.DoubleSide })), I);
+    }
+  } else if (name === "ladder") {
+    for (const x of [-0.3, 0.3]) b.add(new THREE.BoxGeometry(0.08, 7, 0.08).translate(x, 3.5, 0), wood(), I);
+    for (let y = 0.3; y < 7; y += 0.4) b.add(new THREE.BoxGeometry(0.6, 0.05, 0.06).translate(0, y, 0), wood(), I);
+    g.rotation.x = -0.25;
   } else return null;
   b.build(g, false);
   g.scale.setScalar(s);
-  g.traverse((o) => { const mm = o as THREE.Mesh; if (mm.isMesh) { mm.receiveShadow = true; mm.matrixAutoUpdate = true; } });
+  g.traverse((o) => { const mm = o as THREE.Mesh; if (mm.isMesh) { mm.receiveShadow = true; mm.castShadow = true; mm.matrixAutoUpdate = true; } });
   return g;
 };
 
 // ---------------- the static world ----------------
 export const buildSets = (root: THREE.Object3D, kit: Kit, rays: Ray[]) => {
-  buildBeach(root);
+  buildHarbor(root, kit);
   buildRooms(root);
-  void kit; void rays;
+  void rays;
 };
-/** chimney smoke columns: [top, puffs] */
+/** chimney smoke columns: [top, puffs] (filled by buildHarbor: the city's chimneys) */
 export const SMOKE: [V3, number][] = [];
 
 // ---------------- posed props ----------------
@@ -321,10 +370,10 @@ export class ShortProps {
   constructor() { this.group.add(this.hero.group); }
   update(id: number, p: PropPose) {
     this.hero.update(id, p);
-    // the sea drifts in, the surf lines run up and back
-    if (SEA.tex) SEA.tex.offset.set(p.t * 0.01, -p.t * 0.02);
-    SEA.foam.forEach((m, k) => { m.position.z = (m.userData.z0 as number) + 0.6 * Math.sin(p.t * 0.9 + k * 1.7); ((m.material as THREE.MeshBasicMaterial).map as THREE.Texture).offset.x = p.t * 0.004 * (k + 1); });
+    // the harbour drifts, the surf round the sea wall breathes
+    if (SEA.tex) SEA.tex.offset.set(p.t * 0.008, -p.t * 0.012);
+    SEA.foam.forEach((m, k) => { const s = 1 + 0.008 * Math.sin(p.t * 0.9 + k * 1.7); m.scale.set(s, 1, s); ((m.material as THREE.MeshBasicMaterial).map as THREE.Texture).offset.x = p.t * 0.004 * (k + 1); });
   }
 }
 void wood; void barrel; void crate; void glowPlane; void TAU; void sstep; void fbm; void cobbleHD; void prop; void quad; void tri; void waterNear; void hash;
-void setSight; void inTheWay; void grassHD; void roofHD; void stairs;
+void setSight; void inTheWay; void grassHD; void roofHD; void stairs; void vnoise; void steamboat;

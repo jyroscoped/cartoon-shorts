@@ -1065,3 +1065,192 @@ export const fxModelCard = (p: Pen, u: number, t: number) => {
     for (let i = 0; i < 4; i++) { const y = 200 + ((t * 30 + i * 60) % 160); p.ell(200 + i * 160, y, 6, 6, "rgba(160,150,140,0.5)", 0); }
   }
 };
+
+// ================= "Why the Statue of Liberty Turned Green" =================
+const COP = "#e48c50", COP_D = "#a8643c", COP_B = "#6e4632", VERD = "#5cb094", VERD_L = "#8ad0b4", VERD_D = "#3e8a74";
+const RAIN = "#9fd2f0";
+/** the statue as a flat icon: base at (x, y), height ~ 620 k; col = her skin colour */
+export const statueIcon = (p: Pen, x: number, y: number, k: number, col: string, dark = shadeOf(col)) => {
+  const P = (u: number, v: number): P2 => [x + u * k, y - v * k];
+  p.poly([P(-110, 0), P(110, 0), P(90, 40), P(-90, 40)].map(([a, b]) => [a, b + 0] as P2), "#d9cfc0", 6);
+  p.poly([P(-80, 40), P(80, 40), P(62, 300), P(48, 400), P(-48, 400), P(-62, 300)], col, 8);
+  p.line([P(-30, 60), P(-22, 380)], dark, 8 * k, false); p.line([P(20, 60), P(26, 380)], dark, 8 * k, false);
+  p.poly([P(48, 360), P(110, 300), P(120, 210), P(70, 220), P(46, 300)], col, 7); // the tablet arm
+  p.poly([P(80, 200), P(140, 230), P(122, 340), P(64, 312)], col, 7); // the tablet
+  p.poly([P(-48, 390), P(-92, 520), P(-70, 532), P(-26, 410)], col, 7); // the raised arm
+  p.poly([P(-96, 530), P(-62, 530), P(-70, 560), P(-88, 560)], col, 6);
+  p.poly([P(-102, 560), P(-56, 560), P(-79, 612)], "#ffc040", 6);
+  p.ell(x, y - 440 * k, 38 * k, 44 * k, col, 7);
+  for (let i = 0; i < 7; i++) { const a = -Math.PI / 2 + ((i - 3) / 3) * 1.1; p.poly([[x + 34 * k * Math.cos(a), y - 452 * k + 34 * k * Math.sin(a)], [x + 80 * k * Math.cos(a), y - 452 * k + 80 * k * Math.sin(a)], [x + 30 * k * Math.cos(a + 0.18), y - 452 * k + 30 * k * Math.sin(a + 0.18)]], col, 5); }
+};
+function shadeOf(c: string) { const n = parseInt(c.slice(1), 16), ch = (s: number) => Math.round(((n >> s) & 255) * 0.72).toString(16).padStart(2, "0"); return `#${ch(16)}${ch(8)}${ch(0)}`; }
+/** a coin face (no lettering): rim, a raised leaf in the middle */
+const coinFace = (p: Pen, x: number, y: number, r: number, col: string, spots = 0, seed = 1) => {
+  p.ell(x, y, r, r, col, 8);
+  p.ell(x, y, r * 0.8, r * 0.8, null, 4);
+  p.poly([[x - r * 0.25, y + r * 0.35], [x, y - r * 0.45], [x + r * 0.25, y + r * 0.35]], shadeOf(col), 4);
+  for (let i = 0; i < Math.round(spots * 14); i++) { const a = hsh(i, seed) * TAU, d = Math.sqrt(hsh(i, seed + 3)) * r * 0.85; p.ell(x + d * Math.cos(a), y + d * Math.sin(a), r * (0.08 + 0.1 * hsh(i, 9)), r * (0.07 + 0.08 * hsh(i, 8)), VERD, 0); }
+  if (col === COP && spots === 0) sparkle(p, x + r * 0.45, y - r * 0.45, r * 0.3);
+};
+/** a coin seen edge-on: a thin rounded slab, w wide, h thick */
+const coinEdge = (p: Pen, x: number, y: number, w: number, h: number, col: string) => p.poly([[x - w / 2, y], [x + w / 2, y], [x + w / 2 + h * 0.3, y + h / 2], [x + w / 2, y + h], [x - w / 2, y + h], [x - w / 2 - h * 0.3, y + h / 2]], col, 6);
+const hammerIcon = (p: Pen, x: number, y: number, a: number, k = 1) => {
+  const g = p.g; g.save(); g.translate(x, y); g.rotate(a);
+  p.line([[0, 0], [0, -230 * k]], "#8a5a34", 26 * k);
+  p.poly([[-70 * k, -270 * k], [70 * k, -270 * k], [70 * k, -210 * k], [-70 * k, -210 * k]], "#7d848c", 7);
+  g.restore();
+};
+const molecule = (p: Pen, x: number, y: number, k = 1) => { p.ell(x - 22 * k, y, 26 * k, 26 * k, "#e2453c", 5); p.ell(x + 22 * k, y, 26 * k, 26 * k, "#e2453c", 5); p.ell(x - 30 * k, y - 8 * k, 7 * k, 7 * k, "#ffffff", 0); };
+const drop = (p: Pen, x: number, y: number, k = 1, col = RAIN) => p.poly([[x, y - 34 * k], [x + 16 * k, y], [x + 12 * k, y + 14 * k], [x, y + 20 * k], [x - 12 * k, y + 14 * k], [x - 16 * k, y]], col, 4);
+const gasPuff = (p: Pen, x: number, y: number, k = 1) => { for (const [dx, dy, r] of [[-30, 0, 34], [10, -14, 40], [40, 6, 30]] as const) p.ell(x + dx * k, y + dy * k, r * k, r * k * 0.85, "#cfc8a0", 4); };
+/** a slab of copper seen in cross-section (x0..x1, top y, thick h), with a green crust of thickness g on top */
+const slab = (p: Pen, x0: number, x1: number, y: number, h: number, col: string, crust = 0, crustCol = VERD) => {
+  p.poly([[x0, y], [x1, y], [x1, y + h], [x0, y + h]], col, 7);
+  for (let i = 0; i < 6; i++) p.line([[x0 + 30 + i * (x1 - x0 - 60) / 5, y + h * 0.35], [x0 + 70 + i * (x1 - x0 - 60) / 5, y + h * 0.35]], shadeOf(col), 5, false);
+  if (crust > 0) p.poly([[x0, y - crust], [x1, y - crust], [x1, y], [x0, y]], crustCol, 6);
+};
+
+/** line 4: a hammer beats a thick sheet thin, then two pennies stack beside it, the same thickness (u: hits .1 .22 .34,
+ *  pennies .58 .64, the match .8) */
+export const fxPennyCard = (p: Pen, u: number, t: number) => {
+  card(p, "#f2e6d4");
+  const hits = [0.1, 0.22, 0.34], n = hits.filter((h) => u >= h).length, th = [130, 80, 46, 24][n];
+  const swing = hits.some((h) => u >= h - 0.05 && u < h) ? 0 : u < 0.4 ? -0.55 : -0.75;
+  p.poly([[120, 560], [780, 560], [760, 640], [140, 640]], "#4a4e5a", 8); // the anvil top
+  p.poly([[300, 640], [600, 640], [640, 760], [260, 760]], "#4a4e5a", 8);
+  slab(p, 160, 740, 560 - th, th, COP);
+  if (u < 0.42) hammerIcon(p, 560, 520 - th, swing);
+  for (const h of hits) if (u >= h && u < h + 0.05) sparkle(p, 470, 560 - th, 60);
+  const p1 = clamp01((u - 0.58) / 0.06), p2 = clamp01((u - 0.64) / 0.06);
+  popIn(p, p1, 450, 1120, () => coinEdge(p, 450, 1120, 300, 24, COP));
+  popIn(p, p2, 450, 1094, () => coinEdge(p, 450, 1094, 300, 24, COP));
+  if (u > 0.78) {
+    const m = clamp01((u - 0.78) / 0.08);
+    p.line([[760, 560 - th - 10], [800, 560 - th - 10]], "#2a6aa0", 8 * m + 0.1, false); p.line([[760, 570], [800, 570]], "#2a6aa0", 8 * m + 0.1, false);
+    p.line([[630, 1094], [670, 1094]], "#2a6aa0", 8 * m + 0.1, false); p.line([[630, 1146], [670, 1146]], "#2a6aa0", 8 * m + 0.1, false);
+    arrow(p, 700, 680, 700, 1040, 26 * m + 1, "#2a6aa0", 5);
+  }
+  void t;
+};
+/** line 11: an iron nail rusting orange and flaking; then copper "rusting" its own way: green (u: rust .25, copper .6, check .72) */
+export const fxRustCard = (p: Pen, u: number, t: number) => {
+  card(p, "#eef0e8");
+  const rr = clamp01((u - 0.12) / 0.3);
+  const nail = rr > 0 ? "#b0582a" : "#8a8e98";
+  p.poly([[180, 260], [380, 260], [380, 300], [300, 300], [300, 700], [280, 760], [260, 700], [260, 300], [180, 300]], nail, 7);
+  for (let i = 0; i < Math.round(rr * 10); i++) p.poly([[250 + 60 * hsh(i, 1), 340 + 320 * hsh(i, 2)], [270 + 60 * hsh(i, 1), 345 + 320 * hsh(i, 2)], [258 + 60 * hsh(i, 1), 362 + 320 * hsh(i, 2)]], "#d87a3a", 3);
+  for (let i = 0; i < Math.round(rr * 6); i++) { const y = 700 + ((t * 120 + i * 47) % 260); p.poly([[200 + i * 30, y], [214 + i * 30, y + 4], [206 + i * 30, y + 14]], "#c0602a", 3); }
+  const cp = clamp01((u - 0.55) / 0.08), g2 = clamp01((u - 0.6) / 0.3);
+  popIn(p, cp, 630, 520, () => {
+    p.poly([[500, 300], [770, 300], [770, 740], [500, 740]], COP, 8);
+    for (let i = 0; i < Math.round(g2 * 22); i++) { const x = 520 + 220 * hsh(i, 4), y = 320 + 120 * hsh(i, 5); p.poly([[x, y], [x + 24, y], [x + 16, y + 60 + 260 * g2 * hsh(i, 6)], [x + 6, y + 60 + 260 * g2 * hsh(i, 6)]], VERD, 0); }
+    p.poly([[500, 300], [770, 300], [770, 740], [500, 740]], null, 8);
+  });
+  if (u > 0.72) fxCheckAt(p, 640, 960, clamp01((u - 0.72) / 0.08));
+};
+const fxCheckAt = (p: Pen, x: number, y: number, pop: number) => popIn(p, pop, x, y, () => p.line([[x - 110, y + 10], [x - 30, y + 90], [x + 120, y - 90]], "#4aa04a", 46));
+/** line 12: oxygen molecules drift down onto a copper plate and darken it; then rain and gas puffs, and green spots grow
+ *  (u: oxygen .2, darken .2-.45, water .63, gases .75, green .75-1) */
+export const fxReactCard = (p: Pen, u: number, t: number) => {
+  card(p, "#e4eef4");
+  const dk = clamp01((u - 0.22) / 0.25), gr = clamp01((u - 0.76) / 0.24);
+  const col = dk < 0.5 ? COP : COP_D;
+  slab(p, 120, 780, 1040, 150, dk > 0 ? (dk > 0.8 ? COP_B : col) : COP);
+  for (let i = 0; i < Math.round(gr * 18); i++) { const x = 140 + 600 * hsh(i, 11); p.ell(x, 1040, 26 + 20 * hsh(i, 12), 14, VERD, 4); }
+  if (u > 0.18) for (let i = 0; i < 7; i++) { const ph = ((u - 0.18) * 3 + i * 0.19) % 1, x = 170 + i * 90 + 20 * Math.sin(t * 2 + i), y = 200 + ph * 800; if (u < 0.6 || ph < 0.5) molecule(p, x, y, 0.9); }
+  if (u > 0.62) for (let i = 0; i < 12; i++) { const ph = ((t * 0.9 + i * 0.083) % 1), x = 150 + i * 55, y = 180 + ph * 820; drop(p, x, y, 0.9); }
+  if (u > 0.74) for (let i = 0; i < 3; i++) gasPuff(p, 220 + i * 230, 360 + 60 * Math.sin(t * 1.4 + i), 1.1);
+};
+/** line 13: thin green layers build up one on top of another on the copper, then glint (u: layers .05-.5, crust .57, patina .8) */
+export const fxLayerCard = (p: Pen, u: number, t: number) => {
+  card(p, "#eef2ea");
+  slab(p, 120, 780, 820, 260, COP_B);
+  const n = Math.min(6, Math.floor(clamp01((u - 0.04) / 0.48) * 6.99));
+  const crust = clamp01((u - 0.55) / 0.08);
+  for (let i = 0; i < n; i++) {
+    const y = 820 - (i + 1) * 34, c = crust > 0 ? VERD : i % 2 ? VERD_D : "#4e9a80";
+    p.poly([[120, y], [780, y], [780, y + 34], [120, y + 34]], c, 5);
+  }
+  if (n > 0 && u < 0.55) { const y = 820 - n * 34; popIn(p, 1, 450, y, () => p.poly([[120, y], [780, y], [780, y + 34], [120, y + 34]], VERD_L, 5)); }
+  if (u > 0.78) { const pop = clamp01((u - 0.78) / 0.06); popIn(p, pop, 830, 720, () => { p.line([[810, 616], [840, 616], [840, 820], [810, 820]], "#2a6aa0", 12); }); sparkle(p, 300 + 200 * Math.sin(t), 600, 50 * pop); sparkle(p, 620, 590, 40 * pop); }
+};
+/** line 14: a shiny penny goes dull, then green-spotted; then it shrinks beside a towering statue of the same stuff
+ *  (u: dull .34, spots .55, giant .83) */
+export const fxAgeCard = (p: Pen, u: number, t: number) => {
+  card(p, "#f0ebe0");
+  const dull = clamp01((u - 0.28) / 0.1), spots = clamp01((u - 0.52) / 0.2), big = clamp01((u - 0.8) / 0.12);
+  const col = dull < 0.5 ? COP : COP_B;
+  const r = 230 * (1 - 0.72 * big), x = 450 - 250 * big, y = 600 + 560 * big;
+  coinFace(p, x, y, r, col, spots, 5);
+  if (big > 0) popIn(p, big, 560, 1180, () => statueIcon(p, 560, 1240, 1.75, spots > 0.5 ? VERD : col));
+  void t;
+};
+/** line 22: the green crust as armour: a shield pops; wind arrows and raindrops bounce off the crust; the copper below
+ *  keeps shining (u: shield .04, seal .24, copper glint .35, wind .6, rain .72) */
+export const fxArmourCard = (p: Pen, u: number, t: number) => {
+  card(p, "#e6eef2");
+  const seal = clamp01((u - 0.22) / 0.08);
+  slab(p, 110, 790, 900, 240, COP, 60 + 14 * seal, VERD);
+  if (seal > 0) p.poly([[110, 840 - 14 * seal], [790, 840 - 14 * seal], [790, 900], [110, 900]], null, 6 + 10 * seal);
+  if (u > 0.34) { const k = clamp01((u - 0.34) / 0.08); sparkle(p, 260, 1010, 46 * k); sparkle(p, 560, 1050, 36 * k); sparkle(p, 700, 990, 30 * k); }
+  const sh = clamp01((u - 0.03) / 0.07);
+  popIn(p, sh, 450, 380, () => {
+    p.poly([[300, 230], [450, 190], [600, 230], [590, 420], [450, 560], [310, 420]], VERD, 10);
+    p.poly([[350, 260], [450, 232], [550, 260], [542, 410], [450, 505], [358, 410]], VERD_L, 0);
+  });
+  if (u > 0.58) for (let i = 0; i < 3; i++) { const ph = ((t * 0.8 + i * 0.33) % 1), x = 140 + ph * 500, y = 700 + i * 40; if (ph < 0.6) arrow(p, x, y, x + 140, y + 60 * ph, 24, "rgba(127,196,236,0.95)", 5); else arrow(p, x + 140, y + 60, x + 260, y - 80 * (ph - 0.6), 24, "rgba(127,196,236,0.7)", 5); }
+  if (u > 0.7) for (let i = 0; i < 9; i++) { const ph = ((t * 1.1 + i * 0.11) % 1), x = 170 + i * 70; if (ph < 0.75) drop(p, x, 560 + ph * 260, 0.85); else { const b = (ph - 0.75) / 0.25; p.ell(x - 30 * b, 820 - 50 * Math.sin(Math.PI * b), 10, 8, RAIN, 3); p.ell(x + 30 * b, 820 - 50 * Math.sin(Math.PI * b), 10, 8, RAIN, 3); } }
+};
+/** small world icons (400 x 400, popping in) */
+export const fxCoin = (p: Pen, pop: number) => popIn(p, pop, 200, 200, () => coinFace(p, 200, 200, 150, COP, 0));
+export const fxMoney = (p: Pen, pop: number) => popIn(p, pop, 200, 220, () => {
+  p.poly([[110, 150], [290, 150], [340, 300], [310, 360], [90, 360], [60, 300]], "#c8b07a", 8);
+  p.poly([[150, 150], [250, 150], [280, 90], [120, 90]], "#c8b07a", 7);
+  p.line([[140, 152], [260, 152]], "#7a5a34", 12);
+  p.line([[200, 205], [200, 335]], "#3e7a3e", 12, false); p.arc(200, 245, 40, 26, 0, 270, 12, "#3e7a3e"); p.arc(200, 295, 40, 26, 180, 450, 12, "#3e7a3e");
+});
+export const fxBrush = (p: Pen, pop: number) => popIn(p, pop, 200, 200, () => {
+  p.poly([[110, 230], [260, 230], [250, 360], [120, 360]], "#c9ccd6", 7); p.ell(185, 232, 75, 18, "#6a4a32", 6);
+  p.line([[230, 210], [330, 60]], "#a8743e", 20); p.poly([[200, 200], [250, 230], [270, 200], [224, 170]], "#6a4a32", 5);
+});
+/** the furious newspaper: a sheet with a bucket and brush crossed out in red (no words) */
+export const fxPaper = (p: Pen, pop: number) => popIn(p, pop, 200, 200, () => {
+  p.poly([[70, 50], [330, 40], [345, 360], [60, 365]], "#f3ecd8", 8);
+  p.line([[100, 90], [300, 84]], "#3a3440", 22, false);
+  for (let k = 0; k < 6; k++) p.line([[100, 300 + k * 0], [100, 300]], "#8a8478", 1, false);
+  p.poly([[140, 170], [230, 170], [222, 270], [148, 270]], "#c9ccd6", 6); p.line([[220, 160], [290, 110]], "#a8743e", 12);
+  p.line([[110, 140], [290, 300]], RED, 18); p.line([[290, 140], [110, 300]], RED, 18);
+  for (let k = 0; k < 3; k++) p.line([[100, 320 + k * 0], [300, 318 + k * 0]], "#8a8478", 1, false);
+});
+export const fxRaincoat = (p: Pen, pop: number, t: number) => popIn(p, pop, 200, 220, () => {
+  p.poly([[140, 90], [260, 90], [330, 160], [310, 360], [90, 360], [70, 160]], VERD, 8);
+  p.poly([[150, 90], [250, 90], [200, 150]], VERD_L, 6);
+  p.line([[200, 150], [200, 350]], VERD_D, 6, false);
+  for (const y of [190, 250, 310]) p.ell(215, y, 8, 8, "#f4f1ea", 3);
+  for (let i = 0; i < 5; i++) { const ph = (t * 1.2 + i * 0.2) % 1; drop(p, 60 + i * 70, 20 + ph * 70, 0.7); }
+});
+/** rain streaks in front of the lens (600 x 600, soft), t = time */
+export const fxRain = (p: Pen, t: number, k = 1) => {
+  const g = p.g;
+  for (let i = 0; i < 34; i++) {
+    const x = (hsh(i, 21) * 680 + t * 90) % 640 - 20, y = (hsh(i, 22) * 600 + t * 1500 * (0.8 + 0.4 * hsh(i, 23))) % 640 - 40;
+    g.strokeStyle = `rgba(220,236,250,${0.35 + 0.35 * hsh(i, 24) * k})`; g.lineWidth = 3 + 2 * hsh(i, 25);
+    g.beginPath(); g.moveTo(x, y); g.lineTo(x - 14, y + 70); g.stroke();
+  }
+};
+/** sea spray / salt mist puffs (soft) */
+export const fxSpray = (p: Pen, u: number) => fxPuff(p, u, "236,244,250");
+/** a splash of spilled paint (800 x 800 canvas, t 0..1): a crown of white paint and flying blobs */
+export const fxPaintSplash = (p: Pen, t: number) => {
+  const c = 400, size = 800, rise = Math.sin(Math.min(1, t * 1.3) * Math.PI);
+  if (rise > 0.02) {
+    const pts: [number, number][] = [];
+    for (let i = 0; i < 19; i++) { const h = (i % 2 ? 260 : 130) * rise * (0.7 + 0.3 * Math.sin(i * 1.7)); pts.push([c - 330 + (660 * i) / 18, size - 120 - h]); }
+    p.poly([...pts, [c + 330, size - 90], [c - 330, size - 90]], "#f6f3ea", 10);
+    p.ell(c, size - 100, 360, 46, "#dcd6c8", 10);
+  }
+  for (let i = 0; i < 8; i++) {
+    const a = ((200 + i * 18) * Math.PI) / 180, d = 120 + 380 * t, y = size - 160 + d * Math.sin(a) + 520 * t * t, r = 26 * (1 - t) + 6;
+    if (t > 0.08 && y < size - 40) p.ell(c + d * Math.cos(a), y, r, r * 1.25, "#f6f3ea", 7);
+  }
+};

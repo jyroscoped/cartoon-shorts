@@ -1,12 +1,13 @@
 import type { LightName } from "../../engine/lights";
-// Timeline of "A Wagon Gone With the Wind" (the Dutch coast, about 1600: Simon Stevin, mathematician and engineer and
-// tutor to Prince Maurice of Orange, puts a ship's sail on a wagon; the prince and twenty-six guests race up the beach
-// from Scheveningen to Petten faster than the horses; the wagon itself was later lost): shots timed to the voice words
-// (voice/chariot/words.json, frames = s x 30), the wagon posed per frame (where it is on the beach, how full its sails
-// are), and the camera grammar of the earlier shorts: smootherstep glides, every hold creeps in, big reframes are cuts,
-// impacts are 7-frame kicks. The beach runs along x; the sea lies toward -z, the dunes toward +z; the wagon sails +x.
+// Timeline of "Why the Statue of Liberty Turned Green" (New York Harbor, 1886-1906: the copper statue gleams like a new
+// penny on opening day, weathers dull, dark brown, then green; in 1906 officials plan to paint her, people protest, the
+// plan is dropped, and the green crust turns out to be armour): shots timed to the voice words (voice/liberty/words.json,
+// frames = s x 30), the statue posed per frame (her colour: pat 0 new copper .. 1 full green; the French-flag veil over her
+// face on opening day), and the camera grammar of the earlier shorts: smootherstep glides, every hold creeps in, big
+// reframes are cuts, impacts are 7-frame kicks. The statue stands at the origin on her pedestal and faces +z; the plaza
+// is in front of her (+z), the harbour beyond it, the city skyline far behind her (-z).
 export const FPS = 30;
-export const TOTAL = 1945;
+export const TOTAL = 1975;
 export const D0 = 0.2; // ground level (m)
 export type V3 = [number, number, number];
 
@@ -16,128 +17,104 @@ export const easeOut = (u: number) => 1 - (1 - clamp01(u)) ** 4;
 const T = (f: number) => f / FPS;
 const add3 = (a: V3, b: V3): V3 => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
 
-// ---------------- key word frames (voice/chariot/words.json) ----------------
+// ---------------- key word frames (voice/liberty/words.json) ----------------
 export const W = {
-  sixteen: 5, wagon: 34, raced: 44, dutch: 61, beach: 68, faster: 77, horse: 97, pushed: 119, nothing: 130, wind: 142,
-  built: 165, simon: 174, stevin: 182, mathematician: 204, engineer: 229,
-  boss: 251, prince: 264, maurice: 271, orange: 283, stevin2: 310, tutored: 328, maths: 340,
-  idea: 360, simple: 373, take: 390, ships: 396, sail: 404, wheels: 425,
-  after: 442, coast: 461, two: 474, endless: 488, supply: 495, flat: 520, sand: 527, wind2: 544,
-  so: 558, prince2: 574, climbed: 581, aboard: 589, along: 610, twentysix: 621, guests: 635,
-  wind3: 653, filled: 661, sail2: 670, wheels2: 688, creaked: 698, really: 724, going: 737,
-  horses: 754, galloping: 765, alongside: 775, left: 800, behind: 805,
-  luckily: 824, wind4: 834, never: 840, tired: 850,
-  unluckily: 868, sail3: 886, tell: 899, stop: 911,
-  see: 928, wind5: 937, air: 956, move: 967, moving: 989, shoves: 1003, way: 1031,
-  open: 1044, umbrella: 1052, gale: 1072, feel: 1097, drag: 1105, street: 1125,
-  sail4: 1140, large: 1159, umbrella2: 1168, turned: 1188, side: 1202,
-  bigger: 1218, sail5: 1226, more: 1244, catches: 1258, harder: 1279, pushes: 1289,
-  hard: 1311, wet: 1324, sand2: 1328, little: 1359, holding: 1365, back: 1384,
-  raced2: 1401, scheveningen: 1412, coast2: 1434, petten: 1448,
-  eighty: 1470, kilometres: 1478, two2: 1507, hours: 1512,
-  soon: 1530, prints: 1535, sold: 1572, prince3: 1598, ride: 1608, famous: 1627,
-  what: 1651, happened: 1654, famous2: 1672, wagon2: 1683, europe: 1695,
-  somebody: 1708, lost: 1718, it: 1727,
-  model: 1736, kept: 1749, scheveningen2: 1756, two3: 1777, hundred: 1782, years: 1789,
-  real: 1807, thing: 1813, quietly: 1827, rolled: 1839, history: 1853, probably: 1871, downwind: 1882,
+  lady: 0, liberty: 5, shiny: 30, penny: 39, brown: 46,
+  gift: 70, france: 82, unveiled: 104, york: 125, harbor: 132, eighteen: 143, eightysix: 152,
+  sculptor: 174, bartholdi: 199, dressed: 220, skin: 236, pure: 247, copper: 254,
+  hammered: 271, thin: 282, thick: 301, two: 318, pennies: 323, stacked: 331, together: 337,
+  opening: 355, day: 364, gleamed: 382, brand: 398, coin: 410,
+  then: 426, weather: 430, moved: 437,
+  salty: 458, sea: 466, air: 472, rain: 485, smoke: 496, busy: 510, city: 516,
+  shine: 531, dull: 543, then2: 557, dark: 563, brown2: 570,
+  streaks: 588, green: 599, creeping: 617, down: 626, robes: 633,
+  so: 652, famous: 666, lady2: 679, america: 689, falling: 699, apart: 708,
+  not: 722, quite: 727, rusting: 747, copper2: 758, style: 765,
+  copper3: 782, reacts: 790, oxygen: 805, air2: 825, water: 855, gases: 868, rain2: 884,
+  layer: 897, layer2: 904, builds: 925, thin2: 932, green2: 940, crust: 949, patina: 970,
+  same: 993, turns: 1012, old: 1023, penny2: 1030, dull2: 1037, decades: 1068, harbor2: 1081, lot: 1107, more: 1114, penny3: 1118,
+  but: 1132, officials: 1139, charge: 1154, green3: 1166, looked: 1181, damage: 1192,
+  so2: 1211, nineteen: 1218, congress: 1248, aside: 1264, sixtytwo: 1276, thousand: 1291, dollars: 1310, fix: 1323, up: 1334,
+  part: 1341, plan: 1349, paint: 1366, statue: 1374, liberty2: 1388,
+  people: 1403, furious: 1412, newspaper: 1441, called: 1454, sacrilege: 1462,
+  paint2: 1486, plan2: 1492, dropped: 1502, green4: 1522, stayed: 1529,
+  which: 1548, lucky: 1556, because: 1570, crust2: 1581, damage2: 1596, all: 1608,
+  armour: 1627, patina2: 1646, seals: 1654, copper4: 1668, underneath: 1678, wind: 1703, rain3: 1718, barely: 1730, reach: 1739,
+  colour: 1756, everyone: 1767, cover: 1787, thing: 1808, keeping: 1816, safe: 1827,
+  lady3: 1845, liberty3: 1850, never: 1858, lost: 1866, shine2: 1877, grew: 1901, raincoat: 1907,
 };
 
 // ---------------- places ----------------
-/** the shoreline (the sea beyond it, toward -z) and the foot of the dunes (toward +z) */
-export const SHORE_Z = -14, DUNE_Z = 26;
-/** where the wagon stands parked (shots 3, 7, 19, 20): its tracks run off toward +x from here */
-export const PARK: V3 = [600, D0, 0];
-/** Stevin's study at the prince's court (one room plan, sets.ts buildRoom) */
-export const STUDY: V3 = [-900, D0, -700];
-export const ROOM_H = 3.6;
+/** the top of the pedestal (the statue's feet), the island plaza in front of it, the harbour edge */
+export const PED_Y = D0 + 15;
+export const PLAZA_Z = 26, SHORE_Z = 44;
+/** the statue's face and torch, world space */
+export const FACE: V3 = [0, PED_Y + 14.15, 0.6];
+export const TORCH: V3 = [-1.95, PED_Y + 21.0, 0.45];
+/** Bartholdi's workshop in Paris, the committee room in Washington (one room plan each, sets.ts buildRoom) */
+export const SHOP: V3 = [-900, D0, -700];
+export const HALL: V3 = [900, D0, -700];
+export const ROOM_H = 3.8;
 export const CARD_AT: V3 = [0, 150, 1500];
 export const CARD_CAM: V3 = [CARD_AT[0], CARD_AT[1], CARD_AT[2] + 7.6];
-/** the wagon: deck height above the sand, length (x) and beam (z) */
-export const DECK_Y = 1.3, WAG_L = 6.4, WAG_B = 2.3, WHEEL_R = 0.75;
+/** the excursion steamboat of shots 5 and 20 (its deck centre) */
+export const BOAT: V3 = [9, D0, 66];
 
-// ---------------- the wagon ----------------
-/** where the wagon is on the beach (x of its centre) and how fast it goes (m/frame), per shot: from x0 at f0, speed v0
- *  rising to v1 over `ramp` frames */
-type Run = { x0: number; f0: number; v0: number; v1: number; ramp: number };
-const RUNS: Record<number, Run> = {
-  1: { x0: -400, f0: 0, v0: 0.3, v1: 0.3, ramp: 1 },
-  2: { x0: -300, f0: 119, v0: 0.3, v1: 0.3, ramp: 1 },
-  8: { x0: 0, f0: 650, v0: 0, v1: 0.3, ramp: 90 },
-  9: { x0: 200, f0: 750, v0: 0.3, v1: 0.3, ramp: 1 },
-  10: { x0: 300, f0: 822, v0: 0.3, v1: 0.3, ramp: 1 },
-  11: { x0: 360, f0: 866, v0: 0.3, v1: 0.3, ramp: 1 },
-  16: { x0: -200, f0: 1304, v0: 0.3, v1: 0.3, ramp: 1 },
-  22: { x0: PARK[0] + 6, f0: 1803, v0: 0, v1: 0.08, ramp: 60 },
-};
-/** x of the wagon centre at frame f of shot id (parked when the shot has no run) */
-export const wagonX = (id: number, f: number) => {
-  const r = RUNS[id];
-  if (!r) return PARK[0];
-  const x = Math.max(0, f - r.f0), k = Math.min(x, r.ramp);
-  // speed ramps v0 -> v1 over `ramp` frames (smoothly), then holds
-  const ramped = r.v0 * k + ((r.v1 - r.v0) * (k * k * k / (r.ramp * r.ramp) - k ** 4 / (2 * r.ramp ** 3)));
-  return r.x0 + ramped + r.v1 * Math.max(0, x - r.ramp);
-};
-/** show: the wagon in the shot; x: its centre; spin: wheel angle (rad); fill: the sails full of wind 0..1 */
-export type Poses = { show: boolean; x: number; spin: number; fill: number; tracks: boolean };
+// ---------------- the statue's colour ----------------
+/** pat: 0 = new copper, .2 dull, .35 dark brown, .5 first green streaks, .75 streaked, 1 all green.
+ *  veil: the French-flag cloth over her face, 1 = on, 0 = fallen away. gleam: sparkle strength. */
+export type Poses = { pat: number; veil: number; gleam: number; rain: number };
 export const posesAt = (id: number, f: number): Poses => {
-  const x = wagonX(id, f), spin = (x - PARK[0]) / WHEEL_R;
   switch (id) {
-    case 1: case 2: case 9: case 10: case 11: case 16: return { show: true, x, spin, fill: 1, tracks: false };
-    case 3: return { show: true, x, spin: 0, fill: 0.15, tracks: true };
-    case 7: return { show: true, x, spin: 0, fill: 0.15 + 0.15 * smooth((f - W.guests) / 10), tracks: true };
-    case 8: return { show: true, x, spin, fill: 0.15 + 0.85 * smooth((f - W.filled + 6) / 14), tracks: false };
-    case 19: return { show: true, x, spin: 0, fill: 0.1, tracks: true };
-    case 20: return { show: false, x, spin: 0, fill: 0, tracks: true };
-    case 22: return { show: true, x, spin, fill: 0.7 + 0.3 * smooth((f - W.rolled) / 20), tracks: true };
-    default: return { show: false, x, spin: 0, fill: 0, tracks: false };
+    case 1: return { pat: 0, veil: 0, gleam: 1, rain: 0 };
+    case 2: return { pat: 0, veil: 1 - smooth((f - W.unveiled + 2) / 16), gleam: 1, rain: 0 };
+    case 5: return { pat: 0, veil: 0, gleam: 1, rain: 0 };
+    case 6: return { pat: 0.08 * smooth((f - W.salty) / 60), veil: 0, gleam: 0, rain: 0 };
+    case 7: {
+      // the time-lapse: dull on "dull", dark brown on "brown", green streaks creeping down from "streaks" to "robes"
+      const a = 0.08 + 0.14 * smooth((f - W.dull + 10) / 14), b = 0.15 * smooth((f - W.dark + 4) / 14), c = 0.4 * smooth((f - W.streaks + 2) / 50);
+      return { pat: a + b + c, veil: 0, gleam: 0, rain: 0 };
+    }
+    case 8: return { pat: 0.75, veil: 0, gleam: 0, rain: 0 };
+    case 13: case 15: case 16: case 17: return { pat: 0.85, veil: 0, gleam: 0, rain: 0 };
+    case 18: return { pat: 1, veil: 0, gleam: 0, rain: 1 };
+    case 20: case 21: return { pat: 1, veil: 0, gleam: 0, rain: 0 };
+    default: return { pat: 0, veil: 0, gleam: 0, rain: 0 };
   }
-};
-/** the galloping horses of shots 1 and 9: [x at the shot's start relative to the wagon, z, speed m/frame] */
-export const HORSES: Record<number, [number, number, number][]> = {
-  1: [[3.4, 4.5, 0.265]],
-  9: [[1, 5.6, 0.3], [-2.5, 7.2, 0.3], [3.5, 8.6, 0.3]],
-};
-/** where horse k is at frame f of shot id (in shot 9 they tire after "left" and drop back) */
-export const horseX = (id: number, k: number, f: number) => {
-  const r = RUNS[id], h = HORSES[id][k], x0 = wagonX(id, r.f0) + h[0];
-  if (id === 9) { const tire = Math.max(0, f - W.left + 6); return x0 + h[2] * (f - r.f0) - 0.0022 * tire * tire; }
-  return x0 + h[2] * (f - r.f0);
 };
 
 // ---------------- shots ----------------
 export type Light = LightName;
-export type Crowd = "race" | "sail" | "stevin" | "study" | "ideacard" | "coast" | "board" | "setoff" | "horses" | "luckily"
-  | "unluckily" | "aircard" | "umbrellacard" | "sidecard" | "sizecard" | "wetsand" | "routecard" | "printcard" | "question"
-  | "lost" | "modelcard" | "ending";
-export type ShotDef = { id: number; a: number; b: number; light: Light; crowd: Crowd; sunAz?: number; sunEl?: number; pool?: number; snow?: number };
+export type Crowd = "hook" | "unveil" | "shop" | "pennycard" | "opening" | "weather" | "timelapse" | "worried" | "rustcard"
+  | "reactcard" | "layercard" | "agecard" | "officials" | "congress" | "painters" | "furious" | "dropped" | "storm" | "armourcard"
+  | "safe" | "ending";
+export type ShotDef = { id: number; a: number; b: number; light: Light; crowd: Crowd; sunAz?: number; sunEl?: number; pool?: number; grey?: boolean };
 export const SHOTS: ShotDef[] = [
-  { id: 1, a: 0, b: 119, light: "day", crowd: "race", sunAz: 150 },
-  { id: 2, a: 119, b: 160, light: "day", crowd: "sail", sunAz: 150 },
-  { id: 3, a: 160, b: 246, light: "day", crowd: "stevin", sunAz: 150 },
-  { id: 4, a: 246, b: 388, light: "day", crowd: "study", pool: 0.3 },
-  { id: 5, a: 388, b: 440, light: "day", crowd: "ideacard" },
-  { id: 6, a: 440, b: 556, light: "day", crowd: "coast", sunAz: 150 },
-  { id: 7, a: 556, b: 650, light: "day", crowd: "board", sunAz: 150 },
-  { id: 8, a: 650, b: 750, light: "day", crowd: "setoff", sunAz: 150 },
-  { id: 9, a: 750, b: 822, light: "day", crowd: "horses", sunAz: 150 },
-  { id: 10, a: 822, b: 866, light: "day", crowd: "luckily", sunAz: 150 },
-  { id: 11, a: 866, b: 924, light: "day", crowd: "unluckily", sunAz: 150 },
-  { id: 12, a: 924, b: 1042, light: "day", crowd: "aircard" },
-  { id: 13, a: 1042, b: 1137, light: "day", crowd: "umbrellacard" },
-  { id: 14, a: 1137, b: 1214, light: "day", crowd: "sidecard" },
-  { id: 15, a: 1214, b: 1304, light: "day", crowd: "sizecard" },
-  { id: 16, a: 1304, b: 1397, light: "day", crowd: "wetsand", sunAz: 150 },
-  { id: 17, a: 1397, b: 1528, light: "day", crowd: "routecard" },
-  { id: 18, a: 1528, b: 1645, light: "day", crowd: "printcard" },
-  { id: 19, a: 1645, b: 1706, light: "day", crowd: "question", sunAz: 150 },
-  { id: 20, a: 1706, b: 1734, light: "day", crowd: "lost", sunAz: 150 },
-  { id: 21, a: 1734, b: 1803, light: "day", crowd: "modelcard" },
-  { id: 22, a: 1803, b: TOTAL, light: "golden", crowd: "ending" },
+  { id: 1, a: 0, b: 64, light: "day", crowd: "hook", sunAz: 140, sunEl: 42 },
+  { id: 2, a: 64, b: 172, light: "day", crowd: "unveil", sunAz: 130 },
+  { id: 3, a: 172, b: 271, light: "day", crowd: "shop", pool: 0.3 },
+  { id: 4, a: 271, b: 352, light: "day", crowd: "pennycard" },
+  { id: 5, a: 352, b: 426, light: "day", crowd: "opening", sunAz: 140 },
+  { id: 6, a: 426, b: 529, light: "day", crowd: "weather", grey: true },
+  { id: 7, a: 529, b: 652, light: "day", crowd: "timelapse", sunAz: 165, sunEl: 35 },
+  { id: 8, a: 652, b: 722, light: "day", crowd: "worried", sunAz: 140 },
+  { id: 9, a: 722, b: 782, light: "day", crowd: "rustcard" },
+  { id: 10, a: 782, b: 897, light: "day", crowd: "reactcard" },
+  { id: 11, a: 897, b: 988, light: "day", crowd: "layercard" },
+  { id: 12, a: 988, b: 1132, light: "day", crowd: "agecard" },
+  { id: 13, a: 1132, b: 1211, light: "day", crowd: "officials", sunAz: 150 },
+  { id: 14, a: 1211, b: 1341, light: "day", crowd: "congress", pool: 0.3 },
+  { id: 15, a: 1341, b: 1403, light: "day", crowd: "painters", sunAz: 140 },
+  { id: 16, a: 1403, b: 1484, light: "day", crowd: "furious", sunAz: 150 },
+  { id: 17, a: 1484, b: 1548, light: "day", crowd: "dropped", sunAz: 140 },
+  { id: 18, a: 1548, b: 1622, light: "day", crowd: "storm", grey: true },
+  { id: 19, a: 1622, b: 1755, light: "day", crowd: "armourcard" },
+  { id: 20, a: 1755, b: 1845, light: "golden", crowd: "safe" },
+  { id: 21, a: 1845, b: TOTAL, light: "golden", crowd: "ending" },
 ];
 /** crossfades (frames) at place/time changes; a white 4-frame flash after the hook */
-export const XFADE: Record<number, number> = { 4: 12, 5: 10, 6: 12, 7: 10, 12: 10, 13: 8, 14: 8, 15: 8, 16: 10, 17: 10, 18: 8, 19: 10, 21: 10, 22: 16 };
-export const FLASH_AT = 160;
+export const XFADE: Record<number, number> = { 3: 12, 4: 10, 5: 12, 6: 14, 7: 10, 9: 10, 10: 8, 11: 8, 12: 8, 13: 12, 14: 12, 15: 12, 18: 12, 19: 10, 20: 16 };
+export const FLASH_AT = 64;
 
 export const shotAt = (f: number) => SHOTS.find((s) => f >= s.a && f < s.b) ?? SHOTS[SHOTS.length - 1];
 export const layersAt = (f: number): { id: number; alpha: number }[] => {
@@ -184,60 +161,65 @@ const dolly = (pos: V3, look: V3, k: number, rest: Partial<Cam> = {}): Shot =>
 /** a camera that creeps in from f0: position, target, field of view, roll */
 const cam = (f0: number, pos: V3, look: V3, fov: number, roll = 0, rate = 0.0026, punch = 0.006) =>
   (f: number) => dolly(pos, look, pushK(f, f0, rate, punch), { fov, roll });
-/** a camera riding along with the wagon of shot id (offsets from the wagon centre on the sand), creeping in */
-const ride = (id: number, f0: number, pos: V3, look: V3, fov: number, roll = 0, rate = 0.0016, punch = 0.004) =>
-  (f: number) => { const x = wagonX(id, f); return dolly([x + pos[0], D0 + pos[1], pos[2]], [x + look[0], D0 + look[1], look[2]], pushK(f, f0, rate, punch), { fov, roll }); };
 const SC = (f0: number) => (f: number) => dolly(CARD_CAM, CARD_AT, pushK(f, f0, 0.0016), { fov: 40 });
 /** a slow crane between two positions */
 const crane = (f0: number, p0: V3, p1: V3, look0: V3, look1: V3, fov: number, dur: number, roll = 0) => (f: number) => {
   const u = glide((f - f0) / dur), L = (a: V3, b: V3): V3 => [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u];
   return { pos: L(p0, p1), look: L(look0, look1), fov, roll };
 };
+/** a crane that is already moving at frame 0 of its shot (the hook: never a static first frame) */
+const lift = (f0: number, f1: number, p0: V3, p1: V3, look0: V3, look1: V3, fov: number, roll = 0) => (f: number) => {
+  const u = clamp01((f - f0) / (f1 - f0)), k = u * (2 - u) * 0.85 + 0.15 * u; // starts at speed, eases out
+  const L = (a: V3, b: V3): V3 => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k];
+  return { pos: L(p0, p1), look: L(look0, look1), fov, roll };
+};
 const R = (o: V3) => (d: V3): V3 => add3(o, d);
-const Pk = R(PARK), Sm = R(STUDY);
+const Sh = R(SHOP), Hl = R(HALL);
 const CAMS: Record<number, Key[]> = {
-  // 1 riding alongside: a horse gallops ahead, the wagon overtakes it on "faster than any horse"
-  1: [{ f: 0, s: ride(1, 0, [-10, 2.6, 13], [1.0, 3.4, 0], 46, 0.03) }],
-  // 2 low under the sail, full of wind
-  2: [{ f: 115, cut: true, s: ride(2, 115, [-3.6, 1.1, 6.2], [0.2, 4.6, 0], 52, -0.05, 0.002, 0.005) }],
-  // 3 Stevin beside his parked wagon
-  3: [{ f: 156, cut: true, s: cam(156, Pk([-0.6, 1.6, 9.5]), Pk([-1.2, 2.2, 0.6]), 46, 0.03, 0.002, 0.005) },
-    { f: W.mathematician - 4, cut: true, s: cam(W.mathematician - 4, Pk([-2.4, 1.55, 6.0]), Pk([-2.0, 1.5, 2.6]), 40, -0.03, 0.002, 0.004) }],
-  // 4 the study: Stevin tutoring the young prince
-  4: [{ f: 242, s: cam(242, Sm([0.3, 1.5, 3.4]), Sm([-0.4, 1.35, -1.3]), 48, 0.03, 0.002, 0.005) },
-    { f: W.tutored - 4, cut: true, s: cam(W.tutored - 4, Sm([-0.33, 1.5, 2.6]), Sm([-0.33, 1.45, -1.0]), 46, -0.03, 0.002, 0.004) }],
-  5: [{ f: 384, s: SC(384) }],
-  // 6 the coast: a wide of flat sand and sea; Stevin in the wind
-  6: [{ f: 436, s: crane(436, Pk([-60, 9, 30]), Pk([-46.6, 1.6, 8.0]), Pk([-20, 1, -30]), Pk([-48.6, 1.9, 0]), 46, 50, 0.02) },
-    { f: 486, s: cam(486, Pk([-46.6, 1.6, 8.0]), Pk([-48.6, 1.9, 0]), 46, 0.02, 0.002, 0.004) }],
-  // 7 boarding: the prince climbs aboard, the guests pile on
-  7: [{ f: 552, s: cam(552, Pk([1.0, 2.6, 12.5]), Pk([0.2, 2.6, 0]), 46, -0.03, 0.002, 0.004) }],
-  // 8 setting off: riding alongside as the sails fill
-  8: [{ f: 646, s: ride(8, 646, [-9, 2.2, 12], [1.0, 3.4, 0], 46, 0.03) }],
-  // 9 the horses alongside, then left behind
-  9: [{ f: 746, cut: true, s: ride(9, 746, [-9, 2.0, 16], [2.0, 2.4, 3], 48, -0.03) }],
-  // 10 Stevin at the tiller, grinning
-  10: [{ f: 818, cut: true, s: ride(10, 818, [-6.2, 2.8, 4.6], [-2.6, 2.6, 0.2], 40, 0.03, 0.002, 0.005) }],
-  // 11 the prince and guests: how do you stop it?
-  11: [{ f: 862, cut: true, s: ride(11, 862, [1.6, 2.8, 6.8], [0.4, 2.7, 0], 44, -0.03, 0.002, 0.005) }],
-  12: [{ f: 920, s: SC(920) }], 13: [{ f: 1038, s: SC(1038) }], 14: [{ f: 1133, s: SC(1133) }], 15: [{ f: 1210, s: SC(1210) }],
-  // 16 low on the wheels rolling over the wet sand
-  16: [{ f: 1300, s: ride(16, 1300, [-3.4, 0.45, 3.4], [-1.6, 0.8, 1.0], 46, 0.04) }],
-  17: [{ f: 1393, s: SC(1393) }], 18: [{ f: 1524, s: SC(1524) }],
-  // 19-20 the parked wagon, the prince beside it ... and then not
-  19: [{ f: 1641, s: cam(1641, Pk([2.0, 1.8, 11]), Pk([-0.4, 2.0, 0.4]), 46, 0.02, 0.002, 0.004) }],
-  20: [{ f: 1706, cut: true, s: cam(1706, Pk([2.0, 1.8, 11]), Pk([-0.4, 2.0, 0.4]), 46, 0.02, 0.0016, 0.004) }],
-  21: [{ f: 1730, s: SC(1730) }],
-  // 22 golden: the empty wagon rolls off down the beach on its own; Stevin and the prince watch it go
-  22: [{ f: 1799, s: cam(1799, Pk([-5, 1.5, 8.2]), Pk([4, 2.6, -1]), 44, -0.03, 0.0014, 0.003) },
-    { f: W.history, dur: 50, s: crane(W.history, Pk([-5, 1.5, 8.2]), Pk([-4, 2.6, 10]), Pk([4, 2.6, -1]), Pk([18, 3.6, -2]), 44, 60, -0.02) }],
+  // 1 the hook: low among the dazzled crowd on the plaza, already rising toward her gleaming copper face
+  1: [{ f: 0, s: lift(0, 80, [3.2, 1.5, 37], [2.6, 3.4, 33], [0.2, 13, 0], [0, 25, 0], 50, 0.04) }],
+  // 2 opening day from the water: the veiled face, the flag drops on "unveiled", the harbour full of boats
+  2: [{ f: 60, cut: true, s: crane(60, [-34, 7, 120], [-26, 10, 104], [0, 20, 0], [0, 25, 0], 44, 110, -0.02) }],
+  // 3 Bartholdi's workshop in Paris: hammering a copper sheet, a giant copper hand behind him
+  3: [{ f: 166, s: cam(166, Sh([0.7, 1.5, 2.6]), Sh([-0.6, 1.1, -1.6]), 48, 0.03, 0.002, 0.005) },
+    { f: W.skin - 4, cut: true, s: cam(W.skin - 4, Sh([-1.9, 1.35, 0.9]), Sh([-0.6, 1.15, -1.7]), 44, -0.03, 0.002, 0.004) }],
+  4: [{ f: 266, s: SC(266) }],
+  // 5 opening day: from the excursion boat, cheering passengers in front, the statue gleaming beyond
+  5: [{ f: 346, s: cam(346, [BOAT[0] + 3, D0 + 3.4, BOAT[2] + 9], [1, 14, 0], 44, -0.03, 0.00016, 0.0006) }],
+  // 6 the weather moves in: a grey wide from the water, smoke over the city behind her, then rain
+  6: [{ f: 420, s: crane(420, [42, 5, 92], [36, 9, 84], [0, 16, 0], [0, 19, 0], 46, 100, 0.03) }],
+  // 7 the time-lapse: close on her face and shoulder while the colour turns
+  7: [{ f: 525, s: cam(525, [7.5, PED_Y + 12.6, 13.5], [0.2, PED_Y + 12.2, 0], 44, 0.04, 0.0016, 0.004) },
+    { f: W.streaks - 4, cut: true, s: cam(W.streaks - 4, [6.8, PED_Y + 8.0, 12], [0.6, PED_Y + 9.5, 0], 44, -0.04, 0.002, 0.004) }],
+  // 8 two worried New Yorkers on the plaza, the streaked statue towering behind
+  8: [{ f: 648, cut: true, s: cam(648, [2.4, 0.7, 37.5], [0, 17, 0], 52, 0.03, 0.0003, 0.0008) }],
+  9: [{ f: 717, s: SC(717) }], 10: [{ f: 778, s: SC(778) }], 11: [{ f: 893, s: SC(893) }], 12: [{ f: 984, s: SC(984) }],
+  // 13 the officials glare up at her
+  13: [{ f: 1126, s: cam(1126, [-3.2, 0.7, 37], [0, 17, 0], 52, -0.03, 0.0003, 0.0008) }],
+  // 14 the committee room: a bag of money on the desk
+  14: [{ f: 1205, s: cam(1205, Hl([0.6, 1.6, 3.4]), Hl([0.2, 1.25, -1.0]), 48, 0.03, 0.002, 0.005) },
+    { f: W.dollars - 6, cut: true, s: cam(W.dollars - 6, Hl([0.9, 1.5, 1.6]), Hl([0.5, 1.15, -0.6]), 44, -0.03, 0.002, 0.004) }],
+  // 15 the painters with their buckets and brushes at the foot of the pedestal
+  15: [{ f: 1335, s: cam(1335, [5.4, 0.7, 33], [0.6, 17, 0], 50, 0.03, 0.0003, 0.0008) }],
+  // 16 the furious crowd, a newspaper waved in front
+  16: [{ f: 1397, s: cam(1397, [0.4, 0.7, 41.5], [0, 17, 0], 48, -0.03, 0.0003, 0.0008) }],
+  // 17 the painter drops his bucket and walks away; she stays green
+  17: [{ f: 1478, s: cam(1478, [4.2, 0.7, 32.5], [0.4, 17, 0], 50, 0.03, 0.0003, 0.0008) }],
+  // 18 a storm on her face: rain running off the green
+  18: [{ f: 1542, s: cam(1542, [5.4, FACE[1] + 0.8, 9.5], [0.2, FACE[1] - 0.4, 0], 42, 0.04, 0.0016, 0.004) }],
+  19: [{ f: 1617, s: SC(1617) }],
+  // 20 golden: the steamboat passes in front of her; the official and the painter look up, sheepish
+  20: [{ f: 1747, s: cam(1747, [BOAT[0] + 2.5, D0 + 3.2, BOAT[2] + 9.5], [0, 14, 0], 46, -0.03, 0.00016, 0.0006) }],
+  // 21 golden close-up of her face, easing back; a little rain catches the light
+  21: [{ f: 1839, cut: true, s: cam(1839, [4.4, FACE[1] + 0.2, 11.5], [0.4, FACE[1] - 0.6, 0], 40, 0.03, 0.0014, 0.003) },
+    { f: W.grew - 2, dur: 50, s: crane(W.grew - 2, [4.4, FACE[1] + 0.2, 11.0], [7, FACE[1] - 2, 20], [0.4, FACE[1] - 0.6, 0], [0.4, FACE[1] - 2.5, 0], 40, 60, -0.02) }],
 };
 
 // impact kicks: image offset flips sign every frame, decays to 0 in 7 f
-const KICKS: [number, number][] = [[T(W.horse), 0.3], [T(W.wind), 0.2], [T(W.orange), 0.2], [T(W.maths), 0.2], [T(W.wheels), 0.25],
-  [T(W.wind2), 0.25], [T(W.guests), 0.3], [T(W.going), 0.35], [T(W.left), 0.3], [T(W.stop), 0.3], [T(W.shoves), 0.25], [T(W.drag), 0.3],
-  [T(W.side), 0.2], [T(W.pushes), 0.3], [T(W.petten), 0.25], [T(W.hours), 0.25], [T(W.famous), 0.25], [T(W.lost), 0.35],
-  [T(W.years), 0.2], [T(W.downwind), 0.3]];
+const KICKS: [number, number][] = [[T(W.brown), 0.25], [T(W.unveiled), 0.3], [T(W.copper), 0.25], [T(W.together), 0.25], [T(W.coin), 0.25],
+  [T(W.rain), 0.25], [T(W.dull), 0.2], [T(W.robes), 0.2], [T(W.apart), 0.3], [T(W.style), 0.25], [T(W.patina), 0.3], [T(W.penny3), 0.25],
+  [T(W.damage), 0.3], [T(W.dollars), 0.3], [T(W.paint), 0.35], [T(W.sacrilege), 0.35], [T(W.dropped), 0.35], [T(W.armour), 0.35],
+  [T(W.safe), 0.2], [T(W.raincoat), 0.3]];
 export const kickAt = (t: number) => {
   let a = 0;
   for (const [t0, g] of KICKS) {
@@ -258,10 +240,11 @@ export const camAt = (id: number, f: number): Cam => {
 // ---------------- lens ----------------
 export type Dof = { f: number; dur?: number; cInf: number; focus?: (f: number) => V3 };
 export const DOF: Dof[] = [
-  { f: 0, cInf: 3 }, { f: 115, cInf: 4 }, { f: 156, cInf: 5 }, { f: W.mathematician - 4, cInf: 9 }, { f: 242, cInf: 8 }, { f: W.tutored - 4, cInf: 10 },
-  { f: 384, cInf: 10 }, { f: 436, cInf: 1 }, { f: 486, dur: 20, cInf: 4 }, { f: 552, cInf: 4 }, { f: 646, cInf: 3 }, { f: 746, cInf: 3 },
-  { f: 818, cInf: 8 }, { f: 862, cInf: 8 }, { f: 920, cInf: 10 }, { f: 1300, cInf: 8 }, { f: 1393, cInf: 10 }, { f: 1641, cInf: 4 },
-  { f: 1730, cInf: 10 }, { f: 1799, cInf: 5, focus: () => Pk([-2.7, 1.5, 5.1]) },
+  { f: 0, cInf: 3, focus: () => [2.7, 1.6, 30.2] }, { f: 60, cInf: 1 }, { f: 166, cInf: 8 }, { f: W.skin - 4, cInf: 10 },
+  { f: 266, cInf: 10 }, { f: 346, cInf: 3, focus: () => [BOAT[0] + 2, 2.4, BOAT[2] + 3] }, { f: 420, cInf: 1 }, { f: 525, cInf: 4 },
+  { f: 648, cInf: 3, focus: () => [2.1, 1.6, 33] }, { f: 717, cInf: 10 }, { f: 1126, cInf: 3, focus: () => [-2.8, 1.6, 32.5] },
+  { f: 1205, cInf: 8 }, { f: W.dollars - 6, cInf: 10 }, { f: 1335, cInf: 3, focus: () => [4.6, 1.6, 28] }, { f: 1397, cInf: 3, focus: () => [0.4, 1.6, 36] }, { f: 1478, cInf: 3, focus: () => [3.6, 1.6, 28] },
+  { f: 1542, cInf: 5 }, { f: 1617, cInf: 10 }, { f: 1747, cInf: 3, focus: () => [BOAT[0] + 1, 2.4, BOAT[2] + 3] }, { f: 1839, cInf: 5 },
 ];
 export const dofAt = (f: number) => {
   let i = 0; while (i + 1 < DOF.length && f >= DOF[i + 1].f) i++;
@@ -273,7 +256,13 @@ export const dofAt = (f: number) => {
 /** near framing objects (our own procedural props, sets.ts fgProp), visible while a <= f < b within one shot */
 export type Fg = { a: number; b: number; kit: string; pos: V3; s?: number; yaw?: number };
 export const FOREGROUND: Fg[] = [
+  { a: 0, b: 64, kit: "lamp", pos: [5.6, D0, 31.5], s: 1 },
+  { a: 652, b: 722, kit: "bench", pos: [-2.6, D0, 32.5], s: 1, yaw: 0.3 },
+  { a: 1132, b: 1211, kit: "lamp", pos: [-5.2, D0, 31], s: 1 },
+  { a: 1341, b: 1403, kit: "buckets", pos: [3.2, D0, 26.5], s: 1 },
+  { a: 1403, b: 1484, kit: "flags", pos: [-3.8, D0, 36.5], s: 1 },
+  { a: 1484, b: 1548, kit: "ladder", pos: [-1.6, D0, 18.6], s: 1, yaw: 0.2 },
 ];
 /** per-shot fog (near, far) override: haze layers for depth in the wides */
-export const FOG_SHOT: Record<number, [number, number]> = { 1: [60, 700], 6: [60, 800], 8: [60, 700], 9: [60, 700], 19: [60, 700], 20: [60, 700], 22: [60, 800] };
-void add3; void smooth;
+export const FOG_SHOT: Record<number, [number, number]> = { 2: [80, 900], 5: [80, 900], 6: [40, 520], 18: [20, 300], 20: [80, 900] };
+void add3; void smooth; void easeOut; void TORCH;

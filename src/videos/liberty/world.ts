@@ -1,5 +1,5 @@
-// The whole film as one three.js scene: sky, the sets (sets.ts: the Dutch beach, the sea and the dunes, Stevin's
-// study), the sailing wagon posed every frame from the story (hero.ts), clouds and the cast.
+// The whole film as one three.js scene: sky, the sets (sets.ts: the island, the harbour, the city, the workshop and the
+// committee room), the statue posed every frame from the story (hero.ts), clouds, chimney smoke and the cast.
 // update(id, f, camera) poses everything for shot `id` at frame f (pure function of id + f).
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
@@ -45,7 +45,8 @@ const SUN_SHOT: Record<number, { az?: number; el?: number }> = {};
 /** world-fixed sun: [x, z] toward the sun, elevation (deg). The stick's drawn shadow falls along (-1, 0, -0.3), so the sun
  *  stands at +x, +0.3z: high at Alexandria's noon, straight overhead at Syene (no shadows), low and golden at the end */
 const SUN_WORLD: Record<number, [number, number, number]> = {
-  22: [-0.72, -0.69, 16], // golden: the sun setting over the sea to the left (never behind the dunes, whose shadows would cover the beach)
+  20: [0.75, 0.66, 14], // golden: the low sun over the harbour to the right of the lens, warm on her face and robe
+  21: [0.8, 0.6, 16],
 };
 /** this short's light: a warm (not orange) afternoon with deeper cool shade, and a honey (not orange) golden hour */
 const OVR: Partial<Record<LightName, Partial<LightPreset>>> = {
@@ -210,8 +211,8 @@ export class World {
 
   update(id: number, f: number, cam: THREE.PerspectiveCamera, scene: THREE.Scene) {
     const t = f / FPS, s = SHOTS[id - 1], L: LightPreset = { ...LIGHTS[s.light], ...OVR[s.light] };
-    if (s.pool) { L.shade = [0.3, 0.22, 0.2]; L.lit = [1.62, 1.38, 1.04]; } // 1790s rooms: warm window light, deep warm shade at the edges // the lab by day: warm window light, warm (not navy) shade
-    if (s.snow) { L.lit = [1.32, 1.36, 1.46]; L.shade = [0.36, 0.39, 0.5]; L.fog = "#d6dce6"; L.sunI = L.sunI * 0.5; } // February: grey, cold, snowing
+    if (s.pool) { L.shade = [0.3, 0.22, 0.2]; L.lit = [1.62, 1.38, 1.04]; } // rooms by day: warm window light, deep warm shade at the edges
+    if (s.grey) { L.lit = [1.22, 1.26, 1.34]; L.shade = [0.32, 0.35, 0.44]; L.fog = "#b4bcc8"; L.sunI = L.sunI * 0.45; } // the weather moves in: grey, wet, flat
     // ---- camera ----
     const c = camAt(id, f);
     cam.position.set(...c.pos); cam.up.set(0, 1, 0); cam.lookAt(...c.look); cam.rotateZ(c.roll);
@@ -235,7 +236,7 @@ export class World {
     CHAR.uBodyGrad.value = L.bodyGrad; CHAR.uSideTint.value.set(...L.sideTint);
     // ---- sky, fog (colour = horizon colour, linear fogNear -> fogFar), sun disc + halo, clouds ----
     const su = this.skyMat.uniforms;
-    const skyL = s.snow ? { c: ["#d8dde6", "#ccd3de", "#bfc8d6", "#b2bccc", "#a6b1c4"], e: [0, 4, 10, 20, 40] } : SKY[s.light] ?? K.sky;
+    const skyL = s.grey ? { c: ["#c4cad4", "#b4bcc8", "#a4aebc", "#949fb0", "#8692a6"], e: [0, 4, 10, 20, 40] } : SKY[s.light] ?? K.sky;
     skyL.c.forEach((h, i) => untone(h, su["c" + i].value));
     const e = skyL.e.map((deg) => THREE.MathUtils.degToRad(deg));
     su.e.value.set(e[1], e[2], e[3], e[4]);
