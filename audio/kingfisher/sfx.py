@@ -1,9 +1,8 @@
-# Every sound effect + ambience bed of "The Librarian Who Measured the World" (about 240 BC: Eratosthenes in the
-# Library of Alexandria, a well at Syene, a stick and its noon shadow, the surveyors' even steps, the nickname Beta) as a
-# cue list timed to the picture (timeline.py), rendered into one stereo SFX stem with the shared rules of audio/sfx.py
-# (events placed SFX_DB = -6 dB under their naive level, beds not reduced). The courtyard, the Library, the desert wind,
-# the drip down the well, the stick pushed into the ground, the pencils and the orange, the marching steps and the
-# scholars' laugh are synthesized here.
+# Every sound effect + ambience bed of "Fixed by a Bird" (Japan's bullet train booming out of tunnels, the engineer
+# Eiji Nakatsu who watched birds, the kingfisher's dive, the long beak-shaped nose, the owl-feather pantograph) as a cue
+# list timed to the picture (timeline.py), rendered into one stereo SFX stem with the shared rules of audio/sfx.py
+# (events placed SFX_DB = -6 dB under their naive level, beds not reduced). The tunnel boom, the passing train, the
+# kingfisher's call, the owl's hoot and the small splash are synthesized here.
 
 import os
 import sys
@@ -784,9 +783,84 @@ def echo_drip(r):
     return out
 
 
+# ================================================================ kingfisher effects
+def tunnel_boom(r, dur=1.8):
+    """the tunnel boom: a hard crack, then a deep thud that rolls away"""
+    t = tt(dur)
+    crack = hp(r.standard_normal(len(t)), 2500, 2) * np.exp(-t / 0.012) * 0.8
+    thud = np.sin(2 * np.pi * np.cumsum(55 - 22 * np.minimum(1, t / 0.6)) / SR) * np.exp(-t / 0.45)
+    roll = lp(colored(len(t), r, 1.0), 160, 2) * np.exp(-t / 0.6) * 1.4
+    y = crack + thud + roll
+    return fades(y / max(1e-9, np.abs(y).max()), 0.0005, 0.3)
+
+
+def train_pass(r, dur=2.6, level=1.0):
+    """a high-speed train going by: a swelling rumble, rushing air and a hiss of the wheels"""
+    t = tt(dur)
+    env = np.exp(-((t - dur * 0.45) / (dur * 0.22)) ** 2)
+    rumble = lp(colored(len(t), r, 1.0), 200, 2) * env
+    air = bp(r.standard_normal(len(t)), 500, 3200, 1) * env ** 1.4 * 0.35
+    hiss = hp(r.standard_normal(len(t)), 4000, 2) * env ** 2 * 0.08
+    y = rumble / max(1e-9, np.abs(rumble).max()) + air + hiss
+    return fades(y * level, 0.05, 0.3)
+
+
+def train_run(dur, r, level=1.0):
+    """riding alongside the train: a steady rumble, rushing air and the rail joints ticking by"""
+    t = tt(dur)
+    y = lp(colored(len(t), r, 1.0), 220, 2)
+    y = y / max(1e-9, np.abs(y).max())
+    y += bp(r.standard_normal(len(t)), 600, 2800, 1) * 0.12
+    k = 0.1
+    while k < dur - 0.1:
+        c = G.clink(r, 900, 0.03, 0.4) * 0.25; i = ns(k); y[i:i + len(c)] += c[: len(y) - i]
+        k += 0.16
+    return fades(y * level, 0.2, 0.3)
+
+
+def kf_call(r, n=3):
+    """the kingfisher's call: a few sharp high whistled 'chee' notes"""
+    out = np.zeros(ns(0.11 * n + 0.2))
+    for k in range(n):
+        d = 0.07; t = tt(d); f0 = r.uniform(4300, 4900)
+        f = f0 * (0.82 ** (t / d))
+        c = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.sin(np.pi * t / d) ** 1.5
+        i = ns(0.11 * k); out[i:i + len(c)] += c[: len(out) - i]
+    return fades(out, 0.001, 0.05)
+
+
+def owl_hoot(r, n=2):
+    """an owl: two soft round 'hoo' notes"""
+    out = np.zeros(ns(0.55 * n + 0.4))
+    for k in range(n):
+        d = 0.42 if k else 0.3; t = tt(d); f0 = 390 if k else 420
+        f = f0 * (1 - 0.06 * t / d)
+        c = (np.sin(2 * np.pi * np.cumsum(f) / SR) + 0.15 * np.sin(4 * np.pi * np.cumsum(f) / SR)) * np.sin(np.pi * t / d) ** 2
+        c += lp(r.standard_normal(len(t)), 900, 2) * np.sin(np.pi * t / d) ** 2 * 0.06
+        i = ns(0.5 * k); out[i:i + len(c)] += c[: len(out) - i]
+    return fades(out, 0.01, 0.1)
+
+
+def plip(r):
+    """a tiny clean entry into the water: barely a splash"""
+    return mx(drip(r, 700) * 0.8, splash(r, 0.25, 2500) * 0.25)
+
+
+def valley_bed(dur, r):
+    """the open valley: a breeze over the rice fields, birds, crickets far off"""
+    return mx(st(G.breeze(dur, r, 0.5, 0.12, 900)), st(G.bird_chirps(dur, r, 0.4, "sparrow")) * 0.3, st(G.crickets(dur, r, 2)) * 0.06)
+
+
+def roof_bed(dur, r):
+    """on the roof of the stopped train: wind, the faint buzz of the overhead wire"""
+    t = tt(dur)
+    buzz = (np.sin(2 * np.pi * 60 * t) + 0.4 * np.sin(2 * np.pi * 120 * t)) * 0.04
+    return mx(st(G.breeze(dur, r, 0.8, 0.2, 1100)), st(buzz))
+
+
 def cues():
     C = []
-    R = rng(240)
+    R = rng(974)
     rr = lambda: rng(int(R.integers(1 << 30)))
     add = C.append
     fr = T.fr
@@ -794,12 +868,11 @@ def cues():
     S = lambda i: T.SHOTS[i]
 
     # ------------------------------------------------ beds (not reduced): one bed per place, merged across shots
-    PLACE = {1: "court", 2: "library", 3: "court", 4: "library", 5: "desert", 6: "well", 7: "desert", 8: "court", 9: "court", 10: "court",
-             11: "card", 12: "card", 13: "card", 14: "card", 15: "card", 16: "card", 17: "desert", 18: "card", 19: "court", 20: "library",
-             21: "golden"}
-    GEN = {"court": (court_bed, -31, "the Library courtyard: open air, a soft crowd, sparrows"), "library": (library_bed, -34, "the Library: stone room, scrolls"),
-           "desert": (desert_bed, -32, "Syene: dry desert wind"), "well": (lambda d, r: lp(desert_bed(d, r), 500, 2), -34, "inside the well: muffled wind"),
-           "card": (card_bed, -37, "the explainer cards"), "golden": (golden_bed, -33, "the courtyard at golden hour: breeze, crickets")}
+    PLACE = {1: "valley", 2: "valley", 3: "valley", 4: "office", 5: "office", 6: "river", 7: "card", 8: "card", 9: "card", 10: "card",
+             11: "river", 12: "river", 13: "card", 14: "office", 15: "card", 16: "valley", 17: "valley", 18: "office", 19: "roof", 20: "golden"}
+    GEN = {"valley": (valley_bed, -31, "the valley: breeze over the rice fields, birds"), "office": (office_bed, -34, "the engineering office: room tone, a clock"),
+           "river": (river_bed, -31, "the river bank: lapping water, reeds, birds"), "card": (card_bed, -37, "the explainer cards"),
+           "roof": (roof_bed, -32, "the train roof: wind and the wire's buzz"), "golden": (golden_bed, -33, "the fence at golden hour: breeze, crickets")}
     spans = []
     for i in sorted(PLACE):
         a, b = S(i)[0], S(i)[1]
@@ -817,67 +890,81 @@ def cues():
         add(Cue(fr(f), name, desc, (lambda r=rr(), g=gen, an=anchor: (g(r), an)), lvl, send=send, group=group or name))
 
     # ------------------------------------------------ cuts, crossfades, flash
-    add(Cue(T.FLASH, "flash", "white flash out of the hook: whoosh + low boom", lambda: B._flash(rng(5)), -9, send=0.2))
+    add(Cue(T.FLASH, "flash", "white flash out of the hook: whoosh + low boom", lambda: B._flash(rng(5)), -12, send=0.2))
     for f in T.CUTS:
         ev(f, "whoosh_cut", "camera cut accent", lambda r: G.whoosh(0.45, r, 0.07, 400, 2400, 0.8, 0.13, 0.2), -18, 0.1, 0.07)
     for i in T.XFADE:
         if T.XFADE[i]:
-            ev(S(i)[0], "whoosh_xfade", f"crossfade into shot {i}", lambda r: G.whoosh(0.8, r, 0.32, 300, 1600, 0.9, 0.22, 0.1), -18, 0.15, 0.32)
+            ev(S(i)[0], "whoosh_xfade", f"crossfade into shot {i}", lambda r: G.whoosh(0.8, r, 0.32, 300, 1600, 0.9, 0.22, 0.1), -19, 0.15, 0.32)
+    for i in (7, 8, 9, 10, 13, 15):
+        ev(S(i)[0] + 2, "pop", f"card {i}", pop, -19, 0.1, 0.0, "card_pop")
 
-    # 1 the hook: the whole Earth in a bubble, the stick tapped down
-    ev(W["whole"] - 2, "pop", "the Earth bubble pops up", lambda r: pop(r, 1300), -20, 0.1)
-    ev(W["stick"] - 2, "tap", "the stick taps the stone", tap, -17, 0.2)
-    # 2 the Library: his name
-    ev(W["eratosthenes"] - 2, "ding", "his name", lambda r: ting(r, 2093, 0.6, 0.7), -21, 0.3)
-    ev(W["name"] - 4, "rustle", "a page in his hand", lambda r: rub(r, 0.5, 3.0), -24, 0.1)
-    # 3 the Library outside
-    ev(W["alexandria"] - 2, "chime", "the Library reveal", lambda r: chime(r, (1175.0, 1568.0, 2349.0)), -21, 0.3)
-    # 4 the traveller's story
-    ev(W["story"] - 2, "pop", "the well bubble", lambda r: pop(r, 1400), -20, 0.1)
-    # 5-7 Syene: the sun overhead, the deep well, no shadow
-    ev(W["noon"] - 2, "chime", "the noon sun", lambda r: chime(r, (1568.0, 2093.0, 2637.0)), -21, 0.35)
-    ev(W["deep"] - 2, "drip", "a drop falls down the well", echo_drip, -20, 0.4)
-    ev(W["no"] - 2, "pop", "the villager's shock", lambda r: pop(r, 900), -21, 0.1)
-    ev(W["overhead"] - 2, "chime", "the sun straight overhead", lambda r: chime(r, (2093.0, 2637.0, 3136.0)), -21, 0.35)
-    # 8 the stick pushed into the ground
-    ev(W["stick2"] - 3, "stick_in", "the stick pushed into the ground", stick_in, -15, 0.2)
-    # 9 the shadow grows out of its foot
-    ev(W["shadow2"] - 2, "ting", "a shadow!", lambda r: ting(r, 2637, 0.4, 0.6), -21, 0.3)
-    ev(W["definitely"] - 2, "ting", "definitely a shadow", lambda r: ting(r, 3136, 0.35, 0.6), -22, 0.3)
-    # 10 easy to measure
-    ev(W["measure"] - 2, "ding", "the tick of approval", lambda r: ting(r, 2349, 0.5, 0.6), -21, 0.3)
-    # 11-16 the cards
-    for i in (11, 12, 13, 14, 15, 16, 18):
-        ev(S(i)[0] + 2, "pop", f"card {i}", pop, -18, 0.1, 0.0, "card_pop")
-    ev(W["unless"] - 2, "swish", "the flat ground bends into a curve", lambda r: swish(r, 0.6, 500, 2400), -21, 0.1)
-    ev(W["rays"] - 2, "swish", "the rays come down side by side", lambda r: swish(r, 0.8, 900, 4000), -22, 0.1)
-    for key in ("push", "both"):
-        ev(W[key] - 2, "knock", "a pencil pushed into the table", knock, -19, 0.1, 0.0, "knock")
-    ev(W["push2"] - 2, "squelch", "pencils into the orange", lambda r: squelch(r, 0.4), -19, 0.1)
-    ev(W["lean"] - 2, "creak", "they lean apart", lambda r: G.creak(0.5, r, 90, 140), -24, 0.1)
-    ev(W["earth2"] - 2, "swish", "the orange becomes the Earth", lambda r: swish(r, 0.6, 600, 2600), -21, 0.1)
-    ev(W["seven"] - 2, "tick", "seven degrees", lambda r: G.clink(r, 2400, 0.03, 0.6) * 0.6, -21, 0.2)
-    ev(W["fiftieth"] - 2, "ding", "one fiftieth", lambda r: ting(r, 2637, 0.5, 0.6), -21, 0.3)
-    ev(W["alexandria3"] - 2, "swish", "the trip slice", lambda r: swish(r, 0.6, 500, 2200), -22, 0.1)
-    ev(W["fiftieth2"] - 2, "ding", "one fiftieth of the world", lambda r: ting(r, 2349, 0.5, 0.6), -21, 0.3)
-    # 17 the surveyors marching in step
-    k = S(17)[0] + 4
-    while k < S(17)[1] - 4:
-        ev(k, "steps", "four surveyors stepping in perfect time", lambda r: mx(*(np.pad(G.stroll_step(r) * 0.6, (ns(0.012 * j), 0)) for j in range(4))), -22, 0.1, 0.0, "steps")
-        k += 16
-    # 18 fifty slices round the Earth
-    ev(W["fifty"], "ticks", "fifty slices tick round the ring", lambda r: press_ticks(r, 26, (fr(W["round2"]) - fr(W["fifty"])) / 26), -24, 0.1)
-    ev(W["round2"] - 2, "chime", "all the way round", lambda r: chime(r, (1568.0, 1976.0, 2349.0, 3136.0)), -20, 0.35)
-    # 19 nobody knows: the scholars mutter, then 'remarkably close'
-    ev(W["nobody"] - 4, "murmur", "the scholars mutter", lambda r: B._murmur(1.4, r, 5), -23, 0.2)
-    ev(W["close"] - 2, "ding", "remarkably close", lambda r: ting(r, 2349, 0.5, 0.6), -21, 0.3)
-    # 20 Beta: the scholars laugh, a boing, the silver medal
-    ev(W["nicknamed"] - 2, "laugh", "the scholars laugh", lambda r: laugh(1.6, r, 5), -20, 0.25)
-    ev(W["beta"] - 2, "boing", "the Beta badge", lambda r: am(pop(r, 900), boing(r, 0.6) * 0.5), -19, 0.15)
-    ev(W["second"] - 2, "medal", "a silver medal clinks on", lambda r: am(G.clink(r, 1900, 0.25, 0.8), G.clink(r, 2600, 0.2, 0.7) * 0.5), -19, 0.3)
-    # 21 golden: the planet and the stick
-    ev(W["planet"] - 2, "pop", "the Earth bubble", lambda r: pop(r, 1300), -20, 0.1)
-    ev(W["stick3"] - 2, "tap", "the stick, tapped down", tap, -16, 0.25)
+    # 1 the hook: a rumble building inside the hill, then BOOM out of the tunnel mouth
+    ev(10, "rumble_in", "the train rumbling inside the tunnel", lambda r: lp(train_pass(r, (fr(W["boom"]) - fr(10)) * 2, 1.0), 300, 2)[: ns(fr(W["boom"]) - fr(10) + 0.1)], -22, 0.2)
+    ev(W["boom"] - 1, "boom", "the tunnel boom", tunnel_boom, -8, 0.35)
+    ev(W["boom"] - 2, "pass", "the train bursts out and past", lambda r: train_pass(r, 2.4), -15, 0.2, 0.9)
+    # 2 the valley: riding alongside
+    ev(S(2)[0], "run", "pacing the blunt-nosed train", lambda r: train_run(fr(S(2)[1]) - fr(S(2)[0]), r), -21, 0.1)
+    ev(W["faster2"] - 2, "swish", "faster and faster", lambda r: swish(r, 0.6, 600, 3000), -21, 0.1)
+    # 3 the bang at the tunnel mouth, the villagers, a paper bag popping
+    ev(W["tunnel"], "rumble_in", "the train rumbling in the tunnel", lambda r: lp(train_pass(r, 2.0), 300, 2)[: ns(fr(W["bang"]) - fr(W["tunnel"]) + 0.1)], -22, 0.2)
+    ev(W["bang"] - 1, "boom", "BANG out of the tunnel", tunnel_boom, -8, 0.35)
+    ev(W["bang"] - 2, "pass", "the train out of the tunnel", lambda r: train_pass(r, 2.2), -16, 0.2, 0.8)
+    ev(W["bag"] - 2, "bagpop", "a giant paper bag popping", lambda r: mx(pop(r, 700), crackle(r, 0.15, 120, 2500) * 0.6), -14, 0.25)
+    # 4-5 the office
+    ev(W["job"] - 3, "rustle", "the boss hands over the job sheet", lambda r: rub(r, 0.5, 3.0), -24, 0.1)
+    ev(W["nakatsu"] - 2, "ding", "his name", lambda r: ting(r, 2093, 0.6, 0.7), -21, 0.3)
+    ev(W["quieter"] - 2, "shh", "quieter", lambda r: swish(r, 0.6, 400, 1800), -23, 0.1)
+    ev(W["down"] - 2, "slide", "without slowing down", lambda r: slide_down(r, 0.6, 900, 400), -22, 0.15)
+    # 6 the river bank: the birdwatcher
+    ev(W["birdwatcher"] - 2, "binoc", "binoculars up", lambda r: am(G.clink(r, 1800, 0.05, 0.6), G.clink(r, 2400, 0.04, 0.5) * 0.5), -22, 0.1)
+    ev(S(6)[0] + 8, "kfcall", "a kingfisher calls off-screen", lambda r: kf_call(r, 3), -26, 0.25)
+    # 7 the syringe card
+    ev(W["plunger"] - 2, "hiss", "the plunger pushes the air", lambda r: hiss(r, 0.9), -22, 0.1)
+    ev(W["blunt"] - 2, "swish", "the blunt nose", lambda r: swish(r, 0.6, 500, 2400), -22, 0.1)
+    # 8 the squeeze card
+    ev(W["shoves"] - 2, "push", "the nose shoves the air", lambda r: G.whoosh(0.7, r, 0.25, 300, 1800, 0.9, 0.2, 0.1), -20, 0.1)
+    ev(W["squeezing"] - 2, "rise", "squeezing tighter and tighter", lambda r: rise(r, 1.4, True), -22, 0.15)
+    # 9 the boom card
+    ev(W["boom2"] - 1, "boom", "the pressure wave booms out", lambda r: tunnel_boom(r, 1.4), -12, 0.3)
+    # 10 the speed card
+    ev(W["faster3"] - 2, "swish", "faster", lambda r: swish(r, 0.5, 700, 3200), -21, 0.1)
+    ev(W["bang2"] - 1, "boom", "the bigger bang", tunnel_boom, -11, 0.3)
+    # 11 the bank again: the kingfisher on its branch
+    ev(W["creature"] - 2, "ting", "a creature that solves it", lambda r: ting(r, 2637, 0.4, 0.6), -22, 0.3)
+    ev(W["kingfisher"] - 2, "kfcall", "the kingfisher calls", lambda r: kf_call(r, 3), -17, 0.25)
+    # 12 the dive
+    ev(W["dives"] - 2, "dive", "the kingfisher dives", lambda r: G.whoosh(0.9, r, 0.6, 600, 3500, 0.7, 0.15, 0.25), -18, 0.1, 0.6)
+    ev(W["splash"] - 4, "plip", "barely a splash", plip, -16, 0.3)
+    # 13 the beak card
+    ev(W["punch"] - 2, "swish", "the beak punches in", lambda r: swish(r, 0.5, 900, 3600), -21, 0.1)
+    ev(W["parts"] - 2, "ting", "it parts the water", lambda r: ting(r, 2349, 0.5, 0.6), -22, 0.3)
+    # 14 the lab: bullets fired through pipes, model beaks dropped in water
+    for k, key in enumerate(("fired", "bullets", "pipes")):
+        ev(W[key] - 1, "shot", "a test bullet through the pipe", lambda r: am(G.whoosh(0.4, r, 0.05, 800, 4000, 0.6, 0.1, 0.3), knock(r) * 0.5), -19, 0.15, 0.05, "lab_shot")
+    ev(W["dropped"] - 2, "plop", "a model nose dropped in the tank", lambda r: plop(r, 1.0), -17, 0.25)
+    ev(W["water3"] - 2, "plip", "a beak-shaped one slips in", plip, -18, 0.25)
+    ev(W["winning"] - 2, "chime", "the winning shape", lambda r: chime(r, (1568.0, 1976.0, 2349.0)), -20, 0.35)
+    # 15 the match card
+    ev(W["exactly"] - 2, "ding", "exactly", lambda r: ting(r, 2349, 0.5, 0.6), -21, 0.3)
+    ev(W["beak2"] - 2, "kfcall", "the kingfisher's beak", lambda r: kf_call(r, 2), -22, 0.2)
+    # 16 the new train glides by the village
+    ev(S(16)[0], "run", "the new train", lambda r: train_run(fr(S(16)[1]) - fr(S(16)[0]), r, 0.8), -23, 0.1)
+    ev(W["new"] - 2, "chime", "the new train enters service", lambda r: chime(r, (1175.0, 1568.0, 2349.0)), -20, 0.3)
+    # 17 the tunnel mouth again: no boom this time
+    ev(W["thirty"] - 4, "pass", "the new nose slides out quietly", lambda r: train_pass(r, 3.0, 0.6), -24, 0.1, 1.2)
+    ev(W["faster4"] - 2, "swish", "and faster", lambda r: swish(r, 0.5, 700, 3200), -22, 0.1)
+    # 18 the office: not the first bird
+    ev(W["wasnt"] - 2, "boing", "wasn't the first bird", lambda r: boing(r, 0.6), -21, 0.15)
+    # 19 the roof: the arm on the wire, and an owl
+    ev(W["arm"] - 2, "clank", "the arm that touches the wire", copper_clang, -21, 0.25)
+    ev(W["owls"] - 2, "hoot", "an owl", lambda r: owl_hoot(r, 2), -16, 0.3)
+    ev(W["feathers"] - 2, "swish", "soft owl feathers", lambda r: swish(r, 0.7, 300, 1500), -23, 0.1)
+    # 20 golden: the two birds on the posts, the new train gliding by below
+    ev(S(20)[0] + 6, "pass", "the new train glides past far below", lambda r: train_pass(r, 4.0, 0.6), -27, 0.1)
+    ev(W["kingfisher2"] - 2, "kfcall", "the kingfisher", lambda r: kf_call(r, 3), -18, 0.25)
+    ev(W["owl"] - 2, "hoot", "the owl", lambda r: owl_hoot(r, 1), -18, 0.3)
+    ev(W["fly"] - 2, "ting", "it still doesn't fly", lambda r: ting(r, 2093, 0.5, 0.6), -21, 0.3)
     return C
 
 

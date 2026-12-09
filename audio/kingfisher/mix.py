@@ -1,4 +1,4 @@
-# Final mix of "The Librarian Who Measured the World" (shadow): the voice (gain only) + original D major score
+# Final mix of "Fixed by a Bird" (kingfisher): the voice (gain only) + original D major score
 # (ducked under speech, per-section level automation relative to the voice) + synthesized SFX stem. Master gain to -15
 # LUFS integrated, own 4x-oversampled look-ahead limiter for <= -1 dBTP, exactly T.DUR s / 48 kHz / stereo / 24-bit.
 # Writes mix.wav + stem_voice/music/sfx.wav (at mix gain, pre-limiter), cues.md (every SFX event, music map,
@@ -27,13 +27,13 @@ DUCK_DB = -3.0                   # music dip while the voice speaks (key = words
 
 # music level per section, LU relative to the voice in that section (after ducking); "+3 dB music" standard
 # (user standard: bed -10; the science cards sit softer so the explanations stay clear)
-MUSIC_TARGET = {"hook": -10.5, "setup": -11.0, "stick": -10.5, "cards": -12.0, "march": -10.5, "close": -11.0,
-                "beta": -10.5, "ending": -10.0}
+MUSIC_TARGET = {"hook": -10.0, "setup": -10.5, "cards": -12.0, "bird": -11.0, "lab": -11.0, "train": -10.0,
+                "owl": -11.0, "ending": -10.0}
 DIPS = []
 _s = T.shot_t
-REPORT = [("hook (1)", 0.0, _s(1)[1]), ("setup (2-7)", _s(2)[0], _s(7)[1]), ("stick (8-10)", _s(8)[0], _s(10)[1]),
-          ("cards (11-16)", _s(11)[0], _s(16)[1]), ("march (17-18)", _s(17)[0], _s(18)[1]), ("close (19)", _s(19)[0], _s(19)[1]),
-          ("beta (20)", _s(20)[0], _s(20)[1]), ("ending (21)", _s(21)[0], T.DUR)]
+REPORT = [("hook (1)", 0.0, _s(1)[1]), ("setup (2-6)", _s(2)[0], _s(6)[1]), ("cards (7-10)", _s(7)[0], _s(10)[1]),
+          ("bird (11-13)", _s(11)[0], _s(13)[1]), ("lab (14-15)", _s(14)[0], _s(15)[1]), ("train (16-17)", _s(16)[0], _s(17)[1]),
+          ("owl (18-19)", _s(18)[0], _s(19)[1]), ("ending (20)", _s(20)[0], T.DUR)]
 
 
 def log(*a):
