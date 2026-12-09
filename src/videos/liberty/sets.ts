@@ -95,6 +95,8 @@ export const steamboat = (b: Batch, x: number, z: number, yaw: number, s = 1) =>
   b.add(new THREE.CylinderGeometry(0.05, 0.06, 6, 8).translate(3.5, 4.2, 0), woodD(), m);
   const flags = ["#2a4fa0", "#f4f1ea", "#d6323a", "#e8b440"];
   for (let k = 0; k < 9; k++) { const u = k / 8, xx = 3.5 + (-4.4 - 3.5) * u, yy = 7.2 - 1.3 * Math.sin(Math.PI * u); b.add(tri(V(xx, yy, 0), V(xx + 0.5, yy, 0), V(xx + 0.25, yy - 0.6, 0)), lam("bunting" + (k % 4), () => ({ color: flags[k % 4], side: THREE.DoubleSide })), m); }
+  const rope = new THREE.CatmullRomCurve3(Array.from({ length: 17 }, (_, k) => { const u = k / 16; return V(3.5 + (-4.4 - 3.5) * u + 0.25, 7.22 - 1.3 * Math.sin(Math.PI * u), 0); }));
+  b.add(new THREE.TubeGeometry(rope, 32, 0.035, 5, false), lam("buntingRope", () => ({ color: "#3a3440" })), m);
 };
 /** the island: a round lawn with a paved plaza in front of the fort, a stone sea wall, trees and lamp posts */
 const buildHarbor = (root: THREE.Object3D, kit: Kit) => {
@@ -244,8 +246,8 @@ const buildRoom = (root: THREE.Object3D, o: V3, key: string, base: string, strip
   box(b, m, -3.4, 0.9, -3.2, 0.8, 0.95, -2.3, top);
   for (const x of [-3.3, -1.3, 0.7]) box(b, m, x - 0.05, 0, -3.15, x + 0.05, 0.9, -2.35, woodD());
   box(b, m, -3.3, 0.35, -3.15, 0.7, 0.4, -2.35, woodD());
-  for (const y of [1.75, 2.35]) { box(b, m, -3.4, y, -3.6, 0.6, y + 0.04, -3.3, woodD()); bottles(b, m, -3.3, 0.5, y + 0.04, -3.45, y * 100 + key.length); }
-  bottles(b, m, -3.2, -2.75, 0.95, -3.0, 77 + key.length);
+  if (key !== "shop") { for (const y of [1.75, 2.35]) { box(b, m, -3.4, y, -3.6, 0.6, y + 0.04, -3.3, woodD()); bottles(b, m, -3.3, 0.5, y + 0.04, -3.45, y * 100 + key.length); }
+  bottles(b, m, -3.2, -2.75, 0.95, -3.0, 77 + key.length); }
   }
   // a writing desk by the window with a candlestick and an inkwell
   if (desk) {
@@ -293,23 +295,24 @@ const stairs = (b: Batch, m: THREE.Matrix4, H: number) => {
  *  no hanging lamp over the balance, no desk) */
 /** Bartholdi's workshop (copper sheets, a giant copper hand, an anvil) and the committee room (a long desk, flags) */
 const buildRooms = (root: THREE.Object3D) => {
-  buildRoom(root, SHOP, "shop", "#d8ccb0", "rgba(120,90,60,0.12)", false, ROOM_H, "stone", true, { hang: true, desk: false, bench: true });
+  buildRoom(root, SHOP, "shop", "#9a8468", "rgba(120,90,60,0.12)", false, ROOM_H, "stone", true, { hang: true, desk: false, bench: true });
   const b = new Batch(), sm = at(SHOP);
   const cu = lam("statueP0b", () => ({ color: "#e08c52" })), cuD = lam("copperDark", () => ({ color: "#b8693c" }));
   // copper sheets leaning on the bench and one on the anvil, a giant hand of the statue on a trestle behind
   for (let k = 0; k < 4; k++) b.add(new THREE.BoxGeometry(1.0, 1.4, 0.03).rotateX(-0.25).translate(-3.2 + k * 0.28, 0.72, -2.0 + k * 0.05), k % 2 ? cu : cuD, sm);
   b.add(new THREE.CylinderGeometry(0.22, 0.3, 0.6, 12).translate(-0.9, 0.3, -1.2), iron(), sm);
   b.add(new THREE.BoxGeometry(0.8, 0.22, 0.36).translate(-0.9, 0.7, -1.2), iron(), sm);
+  b.add(new THREE.ConeGeometry(0.11, 0.42, 12).rotateZ(Math.PI / 2).translate(-1.51, 0.74, -1.2), iron(), sm); // the anvil horn
   b.add(new THREE.BoxGeometry(0.9, 0.02, 0.7).rotateY(0.3).translate(-0.9, 0.82, -1.2), cu, sm);
   // the giant hand: a palm and four fingers and a thumb, cupped upward, on a trestle
-  const hand = new THREE.Matrix4().compose(V(2.0, 0.9, -2.4), new THREE.Quaternion().setFromEuler(new THREE.Euler(-0.3, -0.5, 0.2)), V(1, 1, 1)).premultiply(sm);
+  const hand = new THREE.Matrix4().compose(V(0.45, 0.9, -3.0), new THREE.Quaternion().setFromEuler(new THREE.Euler(-0.3, 0.3, 0.2)), V(1, 1, 1)).premultiply(sm);
   b.add(new THREE.BoxGeometry(1.3, 0.4, 1.4).translate(0, 0.3, 0), cu, hand);
   for (let k = 0; k < 4; k++) b.add(new THREE.CapsuleGeometry(0.17, 1.0, 4, 8).rotateX(Math.PI / 2 - 0.4).translate(-0.48 + k * 0.32, 0.55, 1.1), cu, hand);
   b.add(new THREE.CapsuleGeometry(0.19, 0.7, 4, 8).rotateZ(1.1).translate(0.85, 0.5, 0.2), cu, hand);
-  for (const x of [1.3, 2.7]) box(b, sm, x - 0.06, 0, -2.9, x + 0.06, 0.9, -1.9, woodD());
-  box(b, sm, 1.1, 0.88, -3.0, 2.9, 0.98, -1.8, wood());
+  for (const x of [-0.25, 1.15]) box(b, sm, x - 0.06, 0, -3.5, x + 0.06, 0.9, -2.5, woodD());
+  box(b, sm, -0.45, 0.88, -3.55, 1.35, 0.98, -2.4, wood());
   b.build(root, false);
-  buildRoom(root, HALL, "hall", "#e8e0cc", "rgba(90,110,80,0.12)", false, ROOM_H, "parquet", false, { hang: true, desk: false, bench: false });
+  buildRoom(root, HALL, "hall", "#8a3a36", "rgba(40,10,10,0.18)", false, ROOM_H, "parquet", false, { hang: true, desk: false, bench: false });
   const h = new Batch(), hm = at(HALL);
   // the long committee desk with green baize, an inkwell, papers, a gavel; the flag on a pole
   box(h, hm, -1.6, 0.78, -1.4, 2.2, 0.86, -0.4, lam("baize", () => ({ color: "#3e6a4a" })));

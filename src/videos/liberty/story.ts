@@ -179,7 +179,7 @@ const CAMS: Record<number, Key[]> = {
   // 1 the hook: low among the dazzled crowd on the plaza, already rising toward her gleaming copper face
   1: [{ f: 0, s: lift(0, 80, [3.2, 1.5, 37], [2.6, 3.4, 33], [0.2, 13, 0], [0, 25, 0], 50, 0.04) }],
   // 2 opening day from the water: the veiled face, the flag drops on "unveiled", the harbour full of boats
-  2: [{ f: 60, cut: true, s: crane(60, [-34, 7, 120], [-26, 10, 104], [0, 20, 0], [0, 25, 0], 44, 110, -0.02) }],
+  2: [{ f: 60, cut: true, s: crane(60, [-24, 6, 84], [-18, 8, 72], [0, 21, 0], [0, 25, 0], 44, 110, -0.02) }],
   // 3 Bartholdi's workshop in Paris: hammering a copper sheet, a giant copper hand behind him
   3: [{ f: 166, s: cam(166, Sh([0.7, 1.5, 2.6]), Sh([-0.6, 1.1, -1.6]), 48, 0.03, 0.002, 0.005) },
     { f: W.skin - 4, cut: true, s: cam(W.skin - 4, Sh([-1.9, 1.35, 0.9]), Sh([-0.6, 1.15, -1.7]), 44, -0.03, 0.002, 0.004) }],
@@ -197,7 +197,7 @@ const CAMS: Record<number, Key[]> = {
   // 13 the officials glare up at her
   13: [{ f: 1126, s: cam(1126, [-3.2, 0.7, 37], [0, 17, 0], 52, -0.03, 0.0003, 0.0008) }],
   // 14 the committee room: a bag of money on the desk
-  14: [{ f: 1205, s: cam(1205, Hl([0.6, 1.6, 3.4]), Hl([0.2, 1.25, -1.0]), 48, 0.03, 0.002, 0.005) },
+  14: [{ f: 1205, s: cam(1205, Hl([0.5, 2.1, 2.9]), Hl([0.5, 1.15, -1.3]), 48, 0.03, 0.002, 0.005) },
     { f: W.dollars - 6, cut: true, s: cam(W.dollars - 6, Hl([0.9, 1.5, 1.6]), Hl([0.5, 1.15, -0.6]), 44, -0.03, 0.002, 0.004) }],
   // 15 the painters with their buckets and brushes at the foot of the pedestal
   15: [{ f: 1335, s: cam(1335, [5.4, 0.7, 33], [0.6, 17, 0], 50, 0.03, 0.0003, 0.0008) }],

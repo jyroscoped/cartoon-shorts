@@ -4,7 +4,7 @@
 // blob. Effects are unlit cards. Cards, effects and blobs live on the NOINK layer so the world ink pass never outlines them.
 import * as THREE from "three";
 import { Pen, bodyFront, bodySide, fxShadow, fxContact, fxBurst, SKINS, Outfit, Expr, FrontOpts, SideOpts } from "../../engine/toon";
-import { sparkle, fxBang, fxBubble, fxCheck, fxWind, fxPuff, fxPennyCard, fxRustCard, fxReactCard, fxLayerCard, fxAgeCard, fxArmourCard, fxCoin, fxMoney, fxPaper, fxRaincoat, fxRain, fxPaintSplash } from "./fx";
+import { fxFirework, sparkle, fxBang, fxBubble, fxCheck, fxWind, fxPuff, fxPennyCard, fxRustCard, fxReactCard, fxLayerCard, fxAgeCard, fxArmourCard, fxCoin, fxMoney, fxPaper, fxRaincoat, fxRain, fxPaintSplash } from "./fx";
 import { FPS, D0, SHOTS, V3, clamp01, W, CARD_AT, TOTAL, SHOP, HALL, BOAT, FACE, TORCH, PED_Y } from "./story";
 import { NOINK } from "../../engine/ink";
 import type { LightName } from "../../engine/lights";
@@ -372,11 +372,18 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
       glints(out, cam, f, 3.2);
       // fireworks over the harbour as the flag drops
       const at = FACE;
-      burst(out, f, W.unveiled - 2, 16, [at[0] - 9, at[1] + 9, at[2] + 4], 16, "#ffd25a");
-      burst(out, f, W.unveiled + 6, 16, [at[0] + 10, at[1] + 6, at[2] + 2], 14, "#ff8a6a");
-      burst(out, f, W.unveiled + 14, 16, [at[0] - 3, at[1] + 14, at[2] + 3], 14, "#9ad8ff");
-      burst(out, f, W.york, 16, [at[0] + 6, at[1] + 13, at[2] + 3], 14, "#ffd25a");
-      burst(out, f, W.eightysix - 4, 16, [at[0] - 11, at[1] + 4, at[2] + 3], 14, "#ff8a6a");
+      const fw = (f0: number, d: V3, col: string, sz: number) => {
+        const u = (f - f0) / 24;
+        if (u < 0 || u >= 1) return;
+        const uq = q(u, 24);
+        fxAt(out, `fw${uq}|${col}`, 500, 500, (p) => fxFirework(p, uq, col), [at[0] + d[0], at[1] + d[1], at[2] + d[2]], sz);
+      };
+      fw(W.unveiled - 2, [-9, 9, 4], "#ffcf3a", 12);
+      fw(W.unveiled + 5, [10, 6, 2], "#ff5a7a", 11);
+      fw(W.unveiled + 12, [-3, 15, 3], "#5ac8ff", 11);
+      fw(W.york - 2, [7, 13, 3], "#9aff6a", 10);
+      fw(W.eighteen - 4, [-11, 4, 3], "#ffcf3a", 10);
+      fw(W.eightysix, [5, 3, 4], "#ff5a7a", 10);
       break;
     }
     case "shop": {
@@ -385,7 +392,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
       const sc = Sh([-0.75, 0, -1.75]);
       man(out, cam, SCULPTOR, sc, t, f >= W.copper - 2 ? "grin" : f >= W.bartholdi - 2 ? "smile" : "stern", { look: 1, prop: ["hammer", k] }, [W.bartholdi, W.copper], 1.4);
       if (ph < 0.1 && f > 172) sparkAt(out, f % 10, 0, Sh([-0.55, 0.9, -1.1]), 0.25);
-      man(out, cam, APPRENTICE, Sh([0.45, 0, -2.4]), t, f >= W.copper - 2 ? "grin" : "smile", { look: -1, prop: "paper" }, [W.copper], 1.4);
+      man(out, cam, APPRENTICE, Sh([-1.9, 0, -2.2]), t, f >= W.copper - 2 ? "grin" : "smile", { look: -1, prop: "paper" }, [W.copper], 1.4);
       if (f >= W.copper - 2) sparkAt(out, f, W.copper - 2, Sh([-0.9, 1.0, -1.0]), 0.4);
       break;
     }
@@ -424,9 +431,9 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
       break;
     }
     case "congress": {
-      man(out, cam, BOSS, Hl([-0.7, 0, -1.95]), t, f >= W.fix - 2 ? "grin" : f >= W.dollars - 2 ? "smile" : "stern", { look: 1 }, [W.dollars, W.fix], 1.4);
+      man(out, cam, BOSS, Hl([-0.45, 0, -1.95]), t, f >= W.fix - 2 ? "grin" : f >= W.dollars - 2 ? "smile" : "stern", { look: 1 }, [W.dollars, W.fix], 1.4);
       man(out, cam, CLERK, Hl([0.6, 0, -2.0]), t, f >= W.dollars - 2 ? "grin" : "neutral", { look: -1 }, [W.dollars], 1.4);
-      man(out, cam, MEMBER, Hl([1.75, 0, -1.9]), t, f >= W.dollars - 2 ? "laugh" : "smile_closed", { look: -1 }, [W.dollars], 1.4);
+      man(out, cam, MEMBER, Hl([1.5, 0, -1.9]), t, f >= W.dollars - 2 ? "laugh" : "smile_closed", { look: -1 }, [W.dollars], 1.4);
       // the bag of money lands on the baize
       if (f >= W.dollars - 3) {
         const u = clamp01((f - W.dollars + 3) / 6), pop = q(easeO(u), 12);
@@ -446,7 +453,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
     case "furious": {
       const mad = f >= W.furious - 2;
       const spots: [number, number, number][] = [[-0.9, 35.0, 1], [0.35, 34.7, 1], [1.6, 35.1, -1], [-0.35, 37.2, 1], [1.05, 37.0, -1]];
-      spots.forEach(([x, z, look], i) => man(out, cam, FOLK[(i + 3) % FOLK.length], [x, D0, z], t, mad ? (i % 2 ? "stern" : "pained") : "nervous", { look, wave: mad && i % 3 !== 1 ? shake(t, i) : undefined }, [W.furious], 1.6));
+      spots.forEach(([x, z, look], i) => man(out, cam, FOLK[(i + 3) % FOLK.length], [x, D0, z], t, mad ? (i === 1 ? "shock" : "stern") : "nervous", { look, wave: mad ? shake(t, i) : undefined }, [W.furious], 1.6));
       man(out, cam, FOLK[0], [1.0, D0, 38.6], t, mad ? "stern" : "nervous", { look: -1, prop: "paper" }, [W.furious], 1.6);
       lensPop(out, cam, f, W.newspaper - 2, 1484, "paper", (pop) => (p) => fxPaper(p, pop), 2.4, -0.3, 0.5, 0.34);
       if (f >= W.sacrilege - 2) lensPop(out, cam, f, W.sacrilege - 2, 1484, "bang", (pop) => (p) => fxBang(p, pop), 2.6, 0.32, 0.6, 0.3);
@@ -482,9 +489,12 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
       break;
     }
     case "ending": {
-      if (f >= W.lost - 2) rainLens(out, cam, t, 0.45);
+      if (f >= W.lost - 2) rainLens(out, cam, t, 0.35);
       if (f >= W.shine2 - 2) sparkAt(out, f, W.shine2 - 2, toCam(cam, [FACE[0] + 0.3, FACE[1] + 0.3, FACE[2] + 0.8], 1), 0.6);
-      lensPop(out, cam, f, W.raincoat - 2, TOTAL, "coat", (pop) => (p) => fxRaincoat(p, pop, q(t % 2, 15)), 2.4, 0.3, 0.52, 0.34);
+      if (f >= W.raincoat - 2) {
+        const pop = q(easeO((f - W.raincoat + 2) / 7), 16);
+        fxAt(out, `coat${pop}|${q(t % 2, 15)}`, 400, 400, (p) => fxRaincoat(p, pop, q(t % 2, 15)), off(cam, FACE, 2.1, 0.6, 1.5), 2.0);
+      }
       if (f >= W.raincoat + 14) lensPop(out, cam, f, W.raincoat + 14, TOTAL, "check", (pop) => (p) => fxCheck(p, pop), 2.4, -0.3, 0.52, 0.28);
       break;
     }

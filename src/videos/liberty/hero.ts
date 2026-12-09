@@ -22,7 +22,7 @@ const lerp3 = (a: number[], b: number[], k: number) => a.map((v, i) => v + (b[i]
 
 // ---------------- the patina ----------------
 export const PAT_LEVELS = 20;
-const NEW = [232, 140, 78], DULL = [176, 106, 66], DARK = [112, 72, 52], GREEN = [92, 176, 148], GREEN_L = [134, 204, 176], GREEN_D = [62, 138, 118];
+const NEW = [222, 136, 84], DULL = [150, 96, 66], DARK = [98, 64, 48], GREEN = [98, 170, 164], GREEN_L = [142, 202, 192], GREEN_D = [66, 130, 128];
 /** the painted copper skin at level L (0..20): base copper ageing, then green streaks running down from the top (v = 1) */
 const patTex = (L: number) => ctex("patina" + L, 256, 256, (g) => {
   const p = L / PAT_LEVELS, im = g.createImageData(256, 256);
@@ -30,14 +30,17 @@ const patTex = (L: number) => ctex("patina" + L, 256, 256, (g) => {
   const th = 1 - 1.3 * Math.max(0, (p - 0.35) / 0.65);
   for (let y = 0; y < 256; y++) for (let x = 0; x < 256; x++) {
     const u = x / 256, v = 1 - y / 256;
-    const streak = 0.7 * vnoise(u * 34, v * 2.2) + 0.3 * vnoise(u * 90, v * 7);
-    const m = 0.55 * streak + 0.45 * v + 0.08 * vnoise(u * 12 + 3, v * 12);
-    const gk = p <= 0.35 ? 0 : sstep(th - 0.1, th + 0.1, m);
-    const tone = vnoise(u * 40 + 7, v * 40);
-    const grn = lerp3(lerp3(GREEN_D, GREEN, sstep(0.2, 0.6, tone)), GREEN_L, sstep(0.65, 0.95, tone));
-    // new copper keeps a faint hammered sheen; old copper gets darker blotches
-    const sheen = p < 0.2 ? 1 + 0.1 * (1 - p / 0.2) * (vnoise(u * 60, v * 60) - 0.5) : 1 - 0.12 * Math.min(1, p / 0.35) * vnoise(u * 25, v * 25);
-    const c = lerp3(base.map((k) => k * sheen), grn, gk);
+    // long soft drips running down (narrow in u, stretched in v), on a broad top-to-bottom gradient
+    const streak = 0.75 * vnoise(u * 16, v * 1.1) + 0.25 * vnoise(u * 40, v * 1.6);
+    const m = 0.5 * streak + 0.5 * v;
+    const gk = p <= 0.35 ? 0 : sstep(th - 0.14, th + 0.14, m);
+    const tone = 0.7 * vnoise(u * 5 + 7, v * 4) + 0.3 * vnoise(u * 22, v * 1.2);
+    const drip = sstep(0.62, 0.8, vnoise(u * 30 + 11, v * 0.7));
+    const grn = lerp3(lerp3(GREEN, GREEN_L, 0.35 * sstep(0.45, 0.85, tone)), GREEN_D, 0.45 * drip + 0.2 * sstep(0.5, 0.1, tone));
+    // new copper: soft vertical highlight streaks (polished sheen); old copper: broad darker blotches
+    const glint = sstep(0.55, 0.85, vnoise(u * 9, v * 0.9));
+    const sheen = p < 0.2 ? 1 + (1 - p / 0.2) * (0.16 * glint - 0.04) : 1 - 0.1 * Math.min(1, p / 0.35) * vnoise(u * 6, v * 6);
+    const c = lerp3(base.map((k) => Math.min(255, k * sheen)), grn, gk);
     const i = (y * 256 + x) * 4;
     im.data[i] = c[0]; im.data[i + 1] = c[1]; im.data[i + 2] = c[2]; im.data[i + 3] = 255;
   }
@@ -108,6 +111,9 @@ const statueGeo = () => {
   const sl = new THREE.Vector3(1.35, 12.1, 0.1), el2 = new THREE.Vector3(1.85, 9.6, 0.5), hd2 = new THREE.Vector3(1.55, 9.1, 1.35);
   parts.push(new THREE.SphereGeometry(0.62, 14, 10).translate(sl.x, sl.y, sl.z));
   parts.push(limb(sl, el2, 0.55, 0.45), limb(el2, hd2, 0.42, 0.34));
+  // her left hand cupping the tablet's corner: a palm and the fingers curled over the edge
+  parts.push(new THREE.SphereGeometry(0.38, 12, 10).scale(1, 0.85, 1.1).translate(hd2.x + 0.05, hd2.y - 0.05, hd2.z + 0.15));
+  for (let k = 0; k < 3; k++) parts.push(new THREE.CapsuleGeometry(0.1, 0.3, 4, 8).rotateZ(1.2).translate(hd2.x + 0.3, hd2.y + 0.15 - k * 0.17, hd2.z + 0.3));
   parts.push(new THREE.BoxGeometry(1.5, 2.6, 0.32).rotateZ(-0.25).rotateY(-0.35).translate(1.9, 10.5, 1.05));
   parts.push(new THREE.BoxGeometry(1.62, 0.22, 0.4).rotateZ(-0.25).rotateY(-0.35).translate(1.62, 11.7, 1.0)); // the tablet's lip
   // a low plinth under her feet
@@ -157,6 +163,14 @@ export class Hero {
     this.statue.position.set(0, PED_Y + 0.2, 0);
     this.statue.castShadow = true; this.statue.receiveShadow = true;
     this.group.add(this.statue);
+    // her face: calm closed eyes and a small mouth, drawn as dark sculpted lines on the head (they follow the statue)
+    const lineM = lam("statueFaceLine", () => ({ color: "#3a2a24" }));
+    for (const s of [-1, 1]) {
+      const lid = new THREE.Mesh(new THREE.TorusGeometry(0.14, 0.03, 6, 14, Math.PI), lineM);
+      lid.rotation.set(-0.15, s * 0.32, Math.PI); lid.position.set(s * 0.31, 14.1, 1.06); this.statue.add(lid);
+    }
+    const mouth = new THREE.Mesh(new THREE.TorusGeometry(0.16, 0.035, 6, 14, Math.PI * 0.7), lineM);
+    mouth.rotation.set(-0.3, 0, Math.PI + Math.PI * 0.15); mouth.position.set(0, 13.6, 1.08); this.statue.add(mouth);
     // the flame: always lit, gold
     this.flame = new THREE.Mesh(new THREE.ConeGeometry(0.62, 1.5, 14).translate(0, 0.75, 0),
       lam("torchFlame", () => ({ color: "#000000", emissive: new THREE.Color("#ffc040").multiplyScalar(2.2) })));

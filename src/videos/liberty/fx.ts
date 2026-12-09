@@ -1207,7 +1207,7 @@ export const fxMoney = (p: Pen, pop: number) => popIn(p, pop, 200, 220, () => {
   p.poly([[110, 150], [290, 150], [340, 300], [310, 360], [90, 360], [60, 300]], "#c8b07a", 8);
   p.poly([[150, 150], [250, 150], [280, 90], [120, 90]], "#c8b07a", 7);
   p.line([[140, 152], [260, 152]], "#7a5a34", 12);
-  p.line([[200, 205], [200, 335]], "#3e7a3e", 12, false); p.arc(200, 245, 40, 26, 0, 270, 12, "#3e7a3e"); p.arc(200, 295, 40, 26, 180, 450, 12, "#3e7a3e");
+  for (const [x, y] of [[160, 300], [200, 280], [240, 300], [180, 250], [222, 250]]) { p.ell(x, y, 34, 34, "#e8b440", 6); p.ell(x, y, 20, 20, null, 3); }
 });
 export const fxBrush = (p: Pen, pop: number) => popIn(p, pop, 200, 200, () => {
   p.poly([[110, 230], [260, 230], [250, 360], [120, 360]], "#c9ccd6", 7); p.ell(185, 232, 75, 18, "#6a4a32", 6);
@@ -1223,8 +1223,10 @@ export const fxPaper = (p: Pen, pop: number) => popIn(p, pop, 200, 200, () => {
   for (let k = 0; k < 3; k++) p.line([[100, 320 + k * 0], [300, 318 + k * 0]], "#8a8478", 1, false);
 });
 export const fxRaincoat = (p: Pen, pop: number, t: number) => popIn(p, pop, 200, 220, () => {
-  p.poly([[140, 90], [260, 90], [330, 160], [310, 360], [90, 360], [70, 160]], VERD, 8);
-  p.poly([[150, 90], [250, 90], [200, 150]], VERD_L, 6);
+  p.poly([[110, 150], [290, 150], [345, 365], [55, 365]], VERD, 8); // the long coat
+  p.poly([[60, 170], [110, 150], [100, 300], [55, 290]], VERD_D, 6); p.poly([[340, 170], [290, 150], [300, 300], [345, 290]], VERD_D, 6); // sleeves
+  p.poly([[125, 160], [130, 90], [165, 55], [235, 55], [270, 90], [275, 160], [235, 135], [165, 135]], VERD, 8); // the hood
+  p.poly([[160, 130], [168, 95], [232, 95], [240, 130]], VERD_D, 0);
   p.line([[200, 150], [200, 350]], VERD_D, 6, false);
   for (const y of [190, 250, 310]) p.ell(215, y, 8, 8, "#f4f1ea", 3);
   for (let i = 0; i < 5; i++) { const ph = (t * 1.2 + i * 0.2) % 1; drop(p, 60 + i * 70, 20 + ph * 70, 0.7); }
@@ -1253,4 +1255,16 @@ export const fxPaintSplash = (p: Pen, t: number) => {
     const a = ((200 + i * 18) * Math.PI) / 180, d = 120 + 380 * t, y = size - 160 + d * Math.sin(a) + 520 * t * t, r = 26 * (1 - t) + 6;
     if (t > 0.08 && y < size - 40) p.ell(c + d * Math.cos(a), y, r, r * 1.25, "#f6f3ea", 7);
   }
+};
+/** a firework burst (500 x 500, u 0..1): coloured streaks flying out from the centre, sparks at their tips, fading */
+export const fxFirework = (p: Pen, u: number, col: string) => {
+  const g = p.g, r = 40 + 190 * (1 - (1 - u) ** 2), a = Math.max(0, 1 - u * u);
+  g.globalAlpha = a;
+  for (let k = 0; k < 16; k++) {
+    const t = (k / 16) * Math.PI * 2, x = 250 + r * Math.cos(t), y = 250 + r * Math.sin(t) + 30 * u * u;
+    g.strokeStyle = col; g.lineWidth = 10; g.lineCap = "round";
+    g.beginPath(); g.moveTo(250 + r * 0.55 * Math.cos(t), 250 + r * 0.55 * Math.sin(t) + 20 * u * u); g.lineTo(x, y); g.stroke();
+    g.fillStyle = "#fffbe8"; g.beginPath(); g.arc(x, y, 9, 0, Math.PI * 2); g.fill();
+  }
+  g.globalAlpha = 1;
 };
