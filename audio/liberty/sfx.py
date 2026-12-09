@@ -887,6 +887,22 @@ def gallop(r, dur=2.0, rate=2.1):
     return fades(out, 0.05, 0.25)
 
 
+# ================================================================ liberty extras
+def rain_bed(dur, r):
+    """steady rain on stone and water, the wind behind it"""
+    t = tt(dur)
+    hush = lp(hp(r.standard_normal(len(t)), 1200, 2), 7000, 1) * 0.22
+    return mx(windy_bed(dur, r), st(hush), st(crackle(r, dur, 220, 4000)) * 0.35)
+
+
+def thunder(r, dur=2.4):
+    """a low roll of thunder: a crack, then a rumble"""
+    t = tt(dur)
+    rum = lp(colored(len(t), r, 1.0), 260, 2) * env_pts(dur, [(0, 0), (0.08, 1), (0.6, 0.7), (dur, 0)])
+    crack = hp(r.standard_normal(len(t)), 1500, 2) * np.exp(-t / 0.05) * 0.4
+    return fades(rum + crack, 0.005, 0.3)
+
+
 def cues():
     C = []
     R = rng(1600)
@@ -897,15 +913,17 @@ def cues():
     S = lambda i: T.SHOTS[i]
 
     # ------------------------------------------------ beds (not reduced): one bed per place, merged across shots
-    PLACE = {1: "roll", 2: "roll", 3: "beach", 4: "study", 5: "card", 6: "windy", 7: "beach", 8: "roll", 9: "roll", 10: "roll",
-             11: "roll", 12: "card", 13: "card", 14: "card", 15: "card", 16: "roll", 17: "card", 18: "card", 19: "beach",
-             20: "beach", 21: "card", 22: "golden"}
-    GEN = {"roll": (roll_bed, -29, "aboard the racing wagon: wheel rumble, creaks, wind in the sails, the pennant"),
-           "beach": (beach_day, -31, "the beach by day: surf, gulls, sea wind"),
-           "windy": (windy_bed, -30, "the open coast: surf and a strong wind"),
-           "study": (lab_bed, -35, "Stevin's study: room tone, a slow clock"),
+    PLACE = {1: "plaza", 2: "sea", 3: "shop", 4: "card", 5: "sea", 6: "windy", 7: "windy", 8: "plaza", 9: "card", 10: "card",
+             11: "card", 12: "card", 13: "plaza", 14: "hall", 15: "plaza", 16: "plaza", 17: "plaza", 18: "rain", 19: "card",
+             20: "golden", 21: "golden"}
+    GEN = {"plaza": (harbour_bed, -31, "the island plaza: water lapping at the sea wall, a breeze, gulls"),
+           "sea": (sea_bed, -30, "out on the harbour: the swell, gulls, sea wind"),
+           "shop": (day_room, -35, "the Paris workshop: room tone"),
+           "windy": (windy_bed, -30, "the weather moves in: wind and choppy water"),
+           "hall": (lambda d, r: hall_bed(d, r, 0.8), -36, "the committee room: a quiet hall"),
+           "rain": (rain_bed, -27, "a storm on her face: rain, wind"),
            "card": (card_bed, -37, "the explainer cards"),
-           "golden": (beach_bed, -32, "the beach at golden hour: soft surf, a breeze")}
+           "golden": (beach_bed, -32, "golden hour on the harbour: soft surf, a breeze")}
     spans = []
     for i in sorted(PLACE):
         a, b = S(i)[0], S(i)[1]
@@ -929,80 +947,97 @@ def cues():
     for i in T.XFADE:
         if T.XFADE[i]:
             ev(S(i)[0], "whoosh_xfade", f"crossfade into shot {i}", lambda r: G.whoosh(0.8, r, 0.32, 300, 1600, 0.9, 0.22, 0.1), -19, 0.15, 0.32)
-    for i in (5, 12, 13, 14, 15, 17, 18, 21):
+    for i in (4, 9, 10, 11, 12, 19):
         ev(S(i)[0] + 2, "pop", f"card {i}", pop, -19, 0.1, 0.0, "card_pop")
 
-    # 1 the hook: a horse gallops alongside, the wagon overtakes it, the guests whoop
-    ev(4, "gallop", "a horse at full gallop beside the wagon", lambda r: gallop(r, 3.6, 2.2), -17, 0.15)
-    ev(W["faster"] - 2, "laugh", "the guests whoop as they pass the horse", lambda r: laugh(1.3, r, 8), -19, 0.2)
-    ev(W["horse"] - 4, "whinny", "the horse falls behind", lambda r: whinny(r, 0.9), -20, 0.2)
-    # 2 the sail: canvas thumps full, a gust on 'wind'
-    ev(S(2)[0] + 2, "canvas", "the sail full of wind", lambda r: canvas(r, 1.0), -19, 0.15)
-    ev(W["wind"] - 4, "gust", "a gust of wind", lambda r: G.whoosh(1.2, r, 0.45, 250, 1400, 0.9, 0.3, 0.15), -18, 0.2)
-    # 3 Stevin: thought bubbles
-    ev(W["mathematician"] - 2, "pop", "the dividers bubble", pop, -20, 0.1)
-    ev(W["engineer"] - 2, "pop", "the cog bubble", pop, -20, 0.1)
-    # 4 the study: chalk, the triangle bubble
-    ev(W["tutored"] - 2, "chalk", "chalk on the slate", lambda r: scratch(r, 0.6), -24, 0.1)
-    ev(W["maths"] - 2, "pop", "the maths bubble", pop, -20, 0.1)
-    # 5 the idea card: sail, wheels, the wagon
-    ev(W["sail"] - 4, "swish", "the sail appears", lambda r: swish(r, 0.5, 600, 2600), -22, 0.1)
-    ev(W["wheels"] - 2, "tick", "the wheels", lambda r: tick(r, 2000), -20, 0.15)
-    ev(W["wheels"] + 6, "chime", "a sail wagon", lambda r: chime(r, (1568.0, 1976.0, 2349.0)), -21, 0.3)
-    # 6 the coast: a gust
-    ev(W["flat"] - 2, "pop", "the beach bubble", pop, -21, 0.1)
-    ev(W["wind2"] - 4, "gust", "the endless wind", lambda r: G.whoosh(1.4, r, 0.5, 250, 1400, 0.9, 0.35, 0.15), -17, 0.2)
-    # 7 boarding: the prince clambers aboard (creak), the guests pop on with a cheer
-    ev(W["climbed"] - 2, "creak", "the deck creaks as the prince climbs on", lambda r: G.creak(0.5, r, 80, 130, scale=0.8), -21, 0.2)
-    for k in range(8):
-        ev(W["twentysix"] - 4 + k * 2, "pop", "a guest pops aboard", lambda r: pop(r, 1300 + 110 * (k % 4)), -22, 0.1, 0.0, "guest_pops")
-    ev(W["guests"] - 2, "laugh", "the guests chatter and laugh", lambda r: laugh(1.4, r, 10), -21, 0.2)
-    # 8 setting off: the sail fills, the wheels creak, off they go
-    ev(W["filled"] - 6, "canvas", "the sails fill with a thump", lambda r: canvas(r, 1.2), -17, 0.15)
-    ev(W["creaked"] - 2, "creak", "the wheels creak into motion", lambda r: G.creak(0.9, r, 70, 120, scale=1.0), -17, 0.2)
-    ev(W["going"] - 4, "rise", "really got going", lambda r: rise(r, 0.8), -20, 0.15)
-    ev(W["going"] - 2, "laugh", "the guests whoop", lambda r: laugh(1.4, r, 12), -18, 0.2)
-    # 9 the horses: three gallop alongside and drop back
-    ev(S(9)[0], "gallop", "horses galloping alongside", lambda r: gallop(r, 2.0, 2.2), -16, 0.15)
-    ev(W["left"] - 4, "whinny", "the horses tire", lambda r: whinny(r, 1.0, sad=True), -19, 0.2)
-    ev(W["behind"] + 4, "snort", "a winded snort", snort, -21, 0.2)
-    # 10 luckily: a chime on 'never tired'
-    ev(W["tired"] - 2, "chime", "the wind never tires", lambda r: chime(r, (1976.0, 2349.0, 2637.0), 0.07), -22, 0.3)
-    # 11 unluckily: a gasp, the stop bubble
-    ev(W["sail3"] - 2, "gasp", "the guests gasp", lambda r: gasp(0.8, r), -20, 0.2)
-    ev(W["stop"] - 2, "pop", "the stop bubble", pop, -20, 0.1)
-    ev(W["stop"] + 2, "slide", "it can't tell when to stop", lambda r: slide_down(r, 0.6, 800, 300), -22, 0.15)
-    # 12 the air card: the box shoved along
-    ev(W["moving"] - 2, "swish", "air on the move", lambda r: swish(r, 0.8, 400, 2000), -22, 0.1)
-    ev(W["shoves"] - 2, "scrape", "the box is shoved", lambda r: scratch(r, 0.7), -20, 0.1)
-    # 13 the umbrella card: it opens, the gale, the drag
-    ev(W["open"] - 2, "canvas", "the umbrella opens", lambda r: canvas(r, 0.4), -20, 0.1)
-    ev(W["gale"] - 4, "gust", "a gale", lambda r: G.whoosh(1.6, r, 0.5, 250, 1400, 0.9, 0.35, 0.15), -17, 0.2)
-    ev(W["drag"] - 2, "scrape", "dragged down the street", lambda r: scratch(r, 0.9), -20, 0.1)
-    # 14 the side card: it turns over
-    ev(W["turned"] - 2, "swish", "turned on its side", lambda r: swish(r, 0.6, 500, 2400), -21, 0.1)
-    ev(W["side"] - 2, "chime", "it's a sail", lambda r: chime(r, (1568.0, 1976.0, 2349.0)), -21, 0.3)
-    # 15 the size card: more air, harder push
-    ev(W["catches"] - 2, "gust", "more air", lambda r: G.whoosh(1.0, r, 0.4, 300, 1600, 0.9, 0.3, 0.15), -20, 0.15)
-    ev(W["pushes"] - 2, "thump", "pushes harder", thump, -18, 0.2)
-    # 16 wet sand: the wheels hiss over it
-    ev(W["wet"] - 4, "hiss", "wheels over wet sand", lambda r: hp(colored(ns(1.6), r, 1.0), 1200, 2) * env_pts(1.6, [(0, 0), (0.3, 1), (1.3, 1), (1.6, 0)]) * 0.5, -22, 0.1)
-    # 17 the route card: a ding at Petten, the clock ticking round
-    ev(W["petten"] - 2, "ding", "Petten", lambda r: ting(r, 2093, 0.5, 0.6), -20, 0.25)
-    for k in range(8):
-        ev(W["two2"] - 4 + k * 3, "tick", "the clock hand sweeps round", lambda r: tick(r, 2600), -23, 0.15, 0.0, "clock_ticks")
-    # 18 the print card: paper, then famous
-    ev(W["prints"] - 2, "rustle", "the prints fan out", lambda r: rub(r, 0.6, 3.0), -21, 0.1)
-    ev(W["famous"] - 2, "chime", "the prince's ride was famous", lambda r: chime(r, (1568.0, 1976.0, 2349.0, 3136.0)), -20, 0.35)
-    # 19-20 the question, then gone
-    ev(W["happened"] - 2, "pop", "the question bubble", pop, -20, 0.1)
-    ev(W["lost"] - 2, "boing", "somebody lost it", lambda r: boing(r, 0.6), -19, 0.15)
-    # 21 the model card: a glass tink
-    ev(W["model"] + 2, "tink", "the glass case", lambda r: ting(r, 3136, 0.4, 0.5), -22, 0.3)
-    # 22 the ending: the wagon creaks off on its own, they laugh on 'downwind'
-    ev(W["rolled"] - 6, "creak", "the wagon rolls away by itself", lambda r: G.creak(1.0, r, 60, 110, scale=1.0), -19, 0.2)
-    ev(W["downwind"] - 2, "laugh", "Stevin and the prince laugh", lambda r: laugh(1.4, r, 3), -19, 0.2)
-    ev(W["downwind"] + 4, "chime", "the check", lambda r: chime(r, (1568.0, 1976.0, 2349.0)), -21, 0.35)
+    # 1 the hook: the crowd gasps at the gleaming copper
+    ev(2, "ooh", "the crowd's dazzled ooh", lambda r: gasp(0.9, r), -21, 0.2)
+    ev(W["shiny"] - 2, "ting", "her copper gleams", lambda r: ting(r, 2637, 0.6, 0.6), -21, 0.3)
+    ev(W["brown"] - 2, "chime", "shiny penny brown", lambda r: chime(r, (1568.0, 1976.0, 2349.0)), -21, 0.3)
+    # 2 the unveiling: fireworks, the harbour cheers, a ship's horn
+    for k, f in enumerate((W["unveiled"] - 2, W["unveiled"] + 6, W["unveiled"] + 14, W["york"], W["eightysix"] - 4)):
+        ev(f, "firework", "a firework bursts over the harbour", lambda r: mx(thump(r) * 0.6, st(crackle(r, 1.1, 90, 3000))), -21 - (k % 2), 0.35, 0.0, "fireworks")
+    ev(W["unveiled"], "cheer", "the harbour cheers", lambda r: laugh(2.4, r, 30), -22, 0.3)
+    ev(W["harbor"] - 4, "horn", "a steamer's horn", lambda r: ship_horn(r, 1.4), -22, 0.35)
+    # 3 the workshop: hammer on copper
+    for k, f in enumerate(range(180, 271, 10)):
+        ev(f, "clang", "the hammer beats the copper sheet", copper_clang, -21 if k % 3 else -19, 0.15, 0.0, "hammer")
+    ev(W["copper"] - 2, "ting", "pure copper", lambda r: ting(r, 2349, 0.6, 0.6), -21, 0.3)
+    # 4 the penny card
+    for f in (279, 289, 299):
+        ev(f, "clang", "the card hammer", copper_clang, -21, 0.1, 0.0, "card_hammer")
+    ev(W["two"], "pop", "a penny", lambda r: pop(r, 1500), -20, 0.1, 0.0, "pennies")
+    ev(W["pennies"], "pop", "a second penny", lambda r: pop(r, 1700), -20, 0.1, 0.0, "pennies")
+    ev(W["together"] - 2, "chime", "the same thickness", lambda r: chime(r, (1568.0, 1976.0, 2349.0)), -21, 0.3)
+    # 5 opening day aboard the excursion boat
+    ev(W["opening"], "cheer", "the passengers cheer", lambda r: laugh(1.8, r, 14), -21, 0.2)
+    ev(W["gleamed"] - 2, "ting", "she gleamed", lambda r: ting(r, 2637, 0.6, 0.6), -21, 0.3)
+    ev(W["coin"] - 2, "coin", "a brand new coin", lambda r: coin(r, 2), -20, 0.2)
+    # 6 the weather
+    ev(W["salty"] - 4, "gust", "salty sea air", lambda r: G.whoosh(1.4, r, 0.5, 250, 1400, 0.9, 0.35, 0.15), -19, 0.2)
+    ev(W["rain"] - 4, "rain", "the rain sweeps in", lambda r: (lambda x: x * np.interp(np.arange(x.shape[1]) / SR, [0, 0.4, 1.8, x.shape[1] / SR], [0, 1, 0.8, 0])[None, :])(rain_bed(2.4, r)), -22, 0.1)
+    ev(W["city"] - 4, "whistle", "a far factory whistle", lambda r: horn_toot(r, 520.0, 0.8), -27, 0.4)
+    # 7 the time-lapse
+    ev(W["dull"] - 2, "slide", "the shine goes dull", lambda r: slide_down(r, 0.7, 900, 400), -23, 0.15)
+    ev(W["dark"] - 2, "slide", "darker", lambda r: slide_down(r, 0.6, 600, 250), -23, 0.15)
+    ev(W["streaks"] - 2, "drip", "green streaks", lambda r: drip(r, 900), -21, 0.2)
+    ev(W["creeping"] - 2, "trickle", "creeping down her robes", lambda r: trickle(r, 1.2), -23, 0.2)
+    # 8 the worried couple
+    ev(W["falling"] - 2, "gasp", "the couple gasps", lambda r: gasp(0.7, r), -21, 0.2)
+    ev(W["apart"] - 2, "pop", "the question bubble", pop, -20, 0.1)
+    # 9 the rust card
+    ev(W["rusting"] - 4, "crackle", "rust flakes off the nail", lambda r: crackle(r, 0.9, 60, 3000), -22, 0.1)
+    ev(W["copper2"] - 2, "pop", "the copper plate", pop, -21, 0.1)
+    ev(W["style"] - 2, "chime", "in its own style", lambda r: chime(r, (1568.0, 1976.0, 2349.0)), -21, 0.3)
+    # 10 the reaction card
+    for k in range(3):
+        ev(W["oxygen"] - 2 + k * 5, "pop", "oxygen drifts down", lambda r, k=k: pop(r, 1200 + 200 * k), -23, 0.1, 0.0, "oxygen")
+    for k in range(3):
+        ev(W["water"] - 2 + k * 4, "drip", "raindrops", lambda r, k=k: drip(r, 800 + 120 * k), -22, 0.15, 0.0, "drops")
+    ev(W["gases"] - 2, "hiss", "gas puffs", lambda r: hiss(r, 0.8), -24, 0.1)
+    # 11 the layer card
+    for k in range(6):
+        ev(901 + round(k * 7.3), "tick", "a layer builds", lambda r, k=k: tick(r, 1800 + 120 * k), -23, 0.1, 0.0, "layers")
+    ev(W["crust"] - 2, "thump", "the crust", thump, -21, 0.15)
+    ev(W["patina"] - 2, "chime", "patina", lambda r: chime(r, (1568.0, 1976.0, 2349.0, 3136.0)), -20, 0.35)
+    # 12 the penny ages
+    ev(W["dull2"] - 2, "slide", "the penny dulls", lambda r: slide_down(r, 0.6, 800, 350), -23, 0.15)
+    for k in range(3):
+        ev(W["decades"] - 2 + k * 4, "pop", "green spots", lambda r, k=k: pop(r, 1300 + 150 * k), -23, 0.1, 0.0, "spots")
+    ev(W["lot"] - 4, "swish", "the penny shrinks beside the giant", lambda r: swish(r, 0.7, 500, 2400), -21, 0.1)
+    ev(W["penny3"] - 2, "thump", "a lot more penny", thump, -20, 0.2)
+    # 13 the officials
+    ev(W["damage"] - 2, "boing", "they thought it was damage", lambda r: boing(r, 0.6), -20, 0.15)
+    # 14 Congress
+    ev(W["dollars"] - 3, "coins", "the money bag lands", lambda r: mx(thump(r) * 0.7, st(coin(r, 4))), -19, 0.2)
+    ev(W["fix"] - 2, "ting", "to fix it up", lambda r: ting(r, 2349, 0.5, 0.6), -22, 0.3)
+    # 15 the painters
+    ev(W["paint"] - 2, "swish", "brushes up", lambda r: swish(r, 0.5, 600, 2600), -20, 0.1)
+    ev(W["paint"], "laugh", "the painters are keen", lambda r: laugh(1.0, r, 2), -22, 0.2)
+    # 16 the furious crowd
+    ev(W["furious"] - 2, "yell", "the crowd shouts", lambda r: yelp_crowd(r, 10, 220), -20, 0.3)
+    ev(W["newspaper"] - 2, "rustle", "the newspaper", lambda r: rub(r, 0.6, 3.0), -21, 0.1)
+    ev(W["sacrilege"] - 2, "bang", "sacrilege", lambda r: mx(thump(r), st(gasp(0.6, r)) * 0.5), -19, 0.25)
+    # 17 the bucket is dropped
+    ev(W["dropped"] - 2, "clank", "the bucket hits the ground", tin, -19, 0.2)
+    ev(W["dropped"], "splash", "paint splashes", lambda r: splash(r, 0.7, 2500), -21, 0.15)
+    ev(W["stayed"] - 2, "chime", "she stayed green", lambda r: chime(r, (1976.0, 2349.0, 2637.0), 0.07), -22, 0.3)
+    # 18 the storm
+    ev(W["lucky"] - 4, "thunder", "a roll of thunder", thunder, -19, 0.3)
+    # 19 the armour card
+    ev(W["armour"] - 2, "clang", "the shield", copper_clang, -21, 0.2)
+    ev(W["seals"] - 2, "thump", "the crust seals", thump, -21, 0.15)
+    ev(W["copper4"] - 2, "ting", "the copper shines underneath", lambda r: ting(r, 2637, 0.5, 0.6), -22, 0.3)
+    ev(W["wind"] - 4, "gust", "wind bounces off", lambda r: G.whoosh(1.0, r, 0.4, 300, 1600, 0.9, 0.3, 0.15), -20, 0.15)
+    for k in range(4):
+        ev(W["rain3"] - 2 + k * 4, "drip", "rain bounces off", lambda r, k=k: drip(r, 1000 + 150 * k), -23, 0.15, 0.0, "bounce")
+    # 20 golden: the boat passes
+    ev(W["colour"] - 2, "horn", "the steamer's horn", lambda r: ship_horn(r, 1.2), -23, 0.4)
+    ev(W["safe"] - 2, "chime", "keeping her safe", lambda r: chime(r, (1568.0, 1976.0, 2349.0)), -21, 0.35)
+    # 21 the ending
+    ev(W["shine2"] - 2, "ting", "never lost her shine", lambda r: ting(r, 2637, 0.6, 0.6), -21, 0.3)
+    ev(W["raincoat"] - 2, "pop", "the raincoat", pop, -19, 0.1)
+    ev(W["raincoat"] + 14, "chime", "the check", lambda r: chime(r, (1568.0, 1976.0, 2349.0, 3136.0)), -20, 0.35)
     return C
 
 

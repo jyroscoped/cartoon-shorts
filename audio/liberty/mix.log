@@ -1,0 +1,30 @@
+[14:33:18] voice: -20.75 LUFS (as stereo), TP -0.94 dBTP
+[14:33:36] cache hit music_raw
+[14:33:36] music rendered -18.66 LUFS raw
+[14:34:01] sfx rendered -46.21 LUFS
+[14:34:03] master iter 0: gain +5.58 dB -> -15.42 LUFS, TP -1.50 dBTP, max GR 6.27 dB
+[14:34:05] master iter 1: gain +6.00 dB -> -15.11 LUFS, TP -1.50 dBTP, max GR 6.69 dB
+[14:34:07] master iter 2: gain +6.11 dB -> -15.02 LUFS, TP -1.50 dBTP, max GR 6.80 dB
+[14:34:09] master iter 3: gain +6.13 dB -> -15.01 LUFS, TP -1.50 dBTP, max GR 6.82 dB
+[14:34:10] wrote mix + stems
+[14:34:13] {"I": -15.01, "TP": -1.5, "LRA": 1.41, "Mmax": -10.1, "Smax": -13.89, "G": 6.13, "v_ref": -20.75, "voice_I": -14.62, "music_I": -25.28, "sfx_I": -40.07}
+[14:34:13] GR {'max': 6.820327741839894, 'pct_over_0_5': 10.572310126582279, 'pct_over_0_1': 22.64844936708861} stem peaks dBFS {'voice': np.float64(5.18), 'music': np.float64(-9.06), 'sfx': np.float64(-17.63)}
+[14:34:13] hook (1)        voice  -14.0  music  -23.9  sfx  -40.0  bed  -23.8  margin   9.8  speech med   9.4 p10   6.6
+[14:34:13] opening (2-5)   voice  -14.6  music  -25.1  sfx  -38.3  bed  -24.9  margin  10.3  speech med   9.9 p10   5.8
+[14:34:13] weather (6-8)   voice  -14.4  music  -25.4  sfx  -40.8  bed  -25.3  margin  10.9  speech med  11.2 p10   6.1
+[14:34:13] science (9-12)  voice  -14.8  music  -26.8  sfx  -40.9  bed  -26.6  margin  11.8  speech med  12.2 p10   6.6
+[14:34:13] trouble (13-17) voice  -14.5  music  -25.0  sfx  -41.8  bed  -25.0  margin  10.4  speech med  10.7 p10   4.5
+[14:34:13] armour (18-19)  voice  -14.4  music  -25.5  sfx  -40.3  bed  -25.4  margin  11.0  speech med  11.6 p10   5.8
+[14:34:13] ending (20-21)  voice  -14.9  music  -23.7  sfx  -42.2  bed  -23.6  margin   8.8  speech med   9.9 p10   5.5
+Summary:
+  Integrated loudness:
+    I:         -15.0 LUFS
+    Threshold: -25.0 LUFS
+  Loudness range:
+    LRA:         1.4 LU
+    Threshold: -35.0 LUFS
+    LRA low:   -15.7 LUFS
+    LRA high:  -14.3 LUFS
+  True peak:
+    Peak:       -1.5 dBFS
+[14:34:13] done in 56 s
