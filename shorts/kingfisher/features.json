@@ -1,0 +1,32 @@
+{
+  "name": "kingfisher",
+  "title": "Fixed by a Bird",
+  "title_words": 4,
+  "hook": "Four hundred metres from a railway tunnel, people kept hearing a boom. From a train.",
+  "hook_words": 15,
+  "ending": "So Japan's fastest train is part kingfisher, part owl. And it still doesn't fly.",
+  "lines": 20,
+  "script_words": 246,
+  "duration_s": 63.333,
+  "wps": null,
+  "verifier_r1": 4.4,
+  "verifier_r2": 4.75,
+  "video_id": "50YyjrDfw_o",
+  "uploaded_at": "2026-12-09T08:12:56+00:00",
+  "labels": {
+    "hook_type": "number",
+    "title_style": "statement",
+    "ending_type": "callback-twist",
+    "year": 1997,
+    "place": "Japan",
+    "mechanism": "tunnel pressure wave (aerodynamics)",
+    "danger_or_death": false,
+    "animal_character": true,
+    "thumb_source": "frame",
+    "thumb_subject": "face",
+    "thumb_face_emotion": "shock",
+    "thumb_text": "none",
+    "thumb_palette": "warm",
+    "variant": "v1"
+  }
+}
