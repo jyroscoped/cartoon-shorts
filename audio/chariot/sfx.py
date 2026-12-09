@@ -1,8 +1,8 @@
-# Every sound effect + ambience bed of "How Heavy Is the Earth?" (shy Henry Cavendish dodging his housekeeper in his
-# Clapham house, weighing the Earth with a torsion balance in a sealed shed, watching through a telescope in the wall)
-# as a cue list timed to the picture (timeline.py), rendered into one stereo SFX stem with the shared rules of
-# audio/sfx.py (events placed SFX_DB = -6 dB under their naive level, beds not reduced). The paper notes, the scurry up
-# the back stairs, the big lead balls swinging in, the wire twisting, the draught and the telescope are synthesized here.
+# Every sound effect + ambience bed of "A Wagon Gone With the Wind" (Simon Stevin's sailing wagon racing up the Dutch
+# beach with Prince Maurice and twenty-six guests aboard, faster than the horses) as a cue list timed to the picture
+# (timeline.py), rendered into one stereo SFX stem with the shared rules of audio/sfx.py (events placed SFX_DB = -6 dB
+# under their naive level, beds not reduced). The rolling wagon, the sails filling, the galloping hooves, the surf and
+# the gulls are synthesized here.
 
 import os
 import sys
@@ -855,9 +855,41 @@ def dusk_bed(dur, r):
     return mx(st(G.breeze(dur, r, 0.35, 0.05, 700)), st(G.bird_chirps(dur, r, 0.2, "sparrow")) * 0.18, st(G.crickets(dur, r, 2)) * 0.05)
 
 
+def roll_bed(dur, r):
+    """aboard the racing wagon: a low wheel rumble over sand, the axles creaking, wind in the sails, the pennant"""
+    t = tt(dur)
+    rumble = lp(colored(len(t), r, 1.0), 220, 2) * (0.8 + 0.2 * np.sin(2 * np.pi * 7 * t)) * 0.9
+    y = np.zeros(len(t))
+    k = r.uniform(0.2, 0.8)
+    while k < dur - 0.6:
+        c = G.creak(0.35, r, 90, 140, scale=0.6)[: ns(0.5)] * r.uniform(0.05, 0.12); i = ns(k); y[i:i + len(c)] += c[: len(y) - i]
+        k += r.uniform(0.9, 1.8)
+    return mx(st(rumble + y), st(G.breeze(dur, r, 1.0, 0.5, 1500)), st(G.flag_flutter(dur, r)) * 0.25, sea_bed(dur, r) * 0.4)
+
+
+def beach_day(dur, r):
+    """the beach by day: surf, gulls, a steady sea wind"""
+    return mx(sea_bed(dur, r), st(beach_bed(dur, r)[0]) * 0.6)
+
+
+def gallop(r, dur=2.0, rate=2.1):
+    """a horse at full gallop: four-beat hoof drumming on packed sand, with breath"""
+    out = np.zeros(ns(dur + 0.3))
+    k = 0.0
+    while k < dur:
+        for j, dt in enumerate((0.0, 0.07, 0.15, 0.21)):
+            c = clop(r) * (0.8 if j else 1.0)
+            c = lp(c, 1600, 2)
+            i = max(0, ns(k + dt + r.uniform(-0.006, 0.006)))
+            if i < len(out):
+                out[i:i + len(c)] += c[: len(out) - i]
+        k += 1.0 / rate
+    return fades(out, 0.05, 0.25)
+
+
 def cues():
     C = []
-    R = rng(1798)
+    R = rng(1600)
     rr = lambda: rng(int(R.integers(1 << 30)))
     add = C.append
     fr = T.fr
@@ -865,14 +897,15 @@ def cues():
     S = lambda i: T.SHOTS[i]
 
     # ------------------------------------------------ beds (not reduced): one bed per place, merged across shots
-    PLACE = {1: "card", 2: "street", 3: "house", 4: "house", 5: "house", 6: "garden", 7: "card", 8: "lab", 9: "lab", 10: "card",
-             11: "lab", 12: "card", 13: "lab", 14: "lab", 15: "card", 16: "lab", 17: "garden", 18: "garden", 19: "card", 20: "dusk"}
-    GEN = {"street": (street_bed, -31, "a Georgian London street: breeze, a murmur, sparrows"),
-           "house": (lab_bed, -35, "inside the house: room tone, a slow clock"),
-           "garden": (garden_bed, -32, "the Clapham garden: breeze in the trees, sparrows"),
-           "lab": (room, -37, "the sealed experiment room: still room tone"),
+    PLACE = {1: "roll", 2: "roll", 3: "beach", 4: "study", 5: "card", 6: "windy", 7: "beach", 8: "roll", 9: "roll", 10: "roll",
+             11: "roll", 12: "card", 13: "card", 14: "card", 15: "card", 16: "roll", 17: "card", 18: "card", 19: "beach",
+             20: "beach", 21: "card", 22: "golden"}
+    GEN = {"roll": (roll_bed, -29, "aboard the racing wagon: wheel rumble, creaks, wind in the sails, the pennant"),
+           "beach": (beach_day, -31, "the beach by day: surf, gulls, sea wind"),
+           "windy": (windy_bed, -30, "the open coast: surf and a strong wind"),
+           "study": (lab_bed, -35, "Stevin's study: room tone, a slow clock"),
            "card": (card_bed, -37, "the explainer cards"),
-           "dusk": (dusk_bed, -32, "the garden at dusk: breeze, crickets")}
+           "golden": (beach_bed, -32, "the beach at golden hour: soft surf, a breeze")}
     spans = []
     for i in sorted(PLACE):
         a, b = S(i)[0], S(i)[1]
@@ -896,70 +929,81 @@ def cues():
     for i in T.XFADE:
         if T.XFADE[i]:
             ev(S(i)[0], "whoosh_xfade", f"crossfade into shot {i}", lambda r: G.whoosh(0.8, r, 0.32, 300, 1600, 0.9, 0.22, 0.1), -19, 0.15, 0.32)
-    for i in (1, 7, 10, 12, 15, 19):
+    for i in (5, 12, 13, 14, 15, 17, 18, 21):
         ev(S(i)[0] + 2, "pop", f"card {i}", pop, -19, 0.1, 0.0, "card_pop")
 
-    # 1 the hook: the planet drops onto the scale pan
-    ev(W["planet"] - 2, "thump", "the planet lands on the scale", thump, -14, 0.25)
-    ev(W["planet"] + 4, "tick", "the beam rocks", lambda r: tick(r, 1800), -20, 0.2)
-    # 2 the door: a knock, the door creaks, the shy man peeps out
-    ev(S(2)[0] + 4, "knock", "a knock at the door", knock, -18, 0.25)
-    ev(W["shyest"] - 2, "pop", "an alarmed bubble", pop, -21, 0.1)
-    # 3 the study: coins
-    ev(W["richest"] - 2, "coins", "coins clink in the strongbox", lambda r: coin(r, 3), -18, 0.2)
-    # 4 the notes: paper handed over
-    ev(W["notes"] - 2, "rustle", "a note on the hall table", lambda r: rub(r, 0.5, 3.0), -20, 0.1)
-    ev(W["talking"] - 2, "rustle", "she holds up the note", lambda r: rub(r, 0.4, 3.5), -22, 0.1)
-    # 5 the stairs: the housekeeper's steps, the bang, the scurry up the back stairs
-    for k in range(4):
-        ev(W["dodge"] + 6 + k * 7, "step", "the housekeeper's steps", step, -22, 0.2, 0.0, "steps_keeper")
-    ev(W["housekeeper"] - 2, "bang", "he jumps", lambda r: G.whoosh(0.4, r, 0.05, 600, 3000, 0.8, 0.1, 0.2), -17, 0.15)
+    # 1 the hook: a horse gallops alongside, the wagon overtakes it, the guests whoop
+    ev(4, "gallop", "a horse at full gallop beside the wagon", lambda r: gallop(r, 3.6, 2.2), -17, 0.15)
+    ev(W["faster"] - 2, "laugh", "the guests whoop as they pass the horse", lambda r: laugh(1.3, r, 8), -19, 0.2)
+    ev(W["horse"] - 4, "whinny", "the horse falls behind", lambda r: whinny(r, 0.9), -20, 0.2)
+    # 2 the sail: canvas thumps full, a gust on 'wind'
+    ev(S(2)[0] + 2, "canvas", "the sail full of wind", lambda r: canvas(r, 1.0), -19, 0.15)
+    ev(W["wind"] - 4, "gust", "a gust of wind", lambda r: G.whoosh(1.2, r, 0.45, 250, 1400, 0.9, 0.3, 0.15), -18, 0.2)
+    # 3 Stevin: thought bubbles
+    ev(W["mathematician"] - 2, "pop", "the dividers bubble", pop, -20, 0.1)
+    ev(W["engineer"] - 2, "pop", "the cog bubble", pop, -20, 0.1)
+    # 4 the study: chalk, the triangle bubble
+    ev(W["tutored"] - 2, "chalk", "chalk on the slate", lambda r: scratch(r, 0.6), -24, 0.1)
+    ev(W["maths"] - 2, "pop", "the maths bubble", pop, -20, 0.1)
+    # 5 the idea card: sail, wheels, the wagon
+    ev(W["sail"] - 4, "swish", "the sail appears", lambda r: swish(r, 0.5, 600, 2600), -22, 0.1)
+    ev(W["wheels"] - 2, "tick", "the wheels", lambda r: tick(r, 2000), -20, 0.15)
+    ev(W["wheels"] + 6, "chime", "a sail wagon", lambda r: chime(r, (1568.0, 1976.0, 2349.0)), -21, 0.3)
+    # 6 the coast: a gust
+    ev(W["flat"] - 2, "pop", "the beach bubble", pop, -21, 0.1)
+    ev(W["wind2"] - 4, "gust", "the endless wind", lambda r: G.whoosh(1.4, r, 0.5, 250, 1400, 0.9, 0.35, 0.15), -17, 0.2)
+    # 7 boarding: the prince clambers aboard (creak), the guests pop on with a cheer
+    ev(W["climbed"] - 2, "creak", "the deck creaks as the prince climbs on", lambda r: G.creak(0.5, r, 80, 130, scale=0.8), -21, 0.2)
     for k in range(8):
-        ev(W["housekeeper"] + 8 + k * 2.4, "step", "he scurries up the stairs", step, -19, 0.2, 0.0, "steps_up")
-    # 6 the garden: a thought pops
-    ev(W["earth"] - 2, "pop", "the scale thought pops", pop, -20, 0.1)
-    # 7 Michell's card: a sinking slide on 'never'
-    ev(W["never"] - 2, "slide", "Michell never got to use it", lambda r: slide_down(r, 0.6, 700, 250), -21, 0.15)
-    # 8 the small balls: a delicate tick as the rod settles
-    ev(W["small"] - 2, "tick", "the small ball", lambda r: tick(r, 2600), -21, 0.2)
-    ev(W["wire"] - 2, "ting", "the thin wire", lambda r: ting(r, 3136, 0.4, 0.5), -22, 0.25)
-    # 9 the big balls swing in
-    ev(W["huge"] - 8, "swing", "the huge lead balls swing in", lambda r: swoosh_swing(r, 1.2), -17, 0.2)
-    ev(W["huge"] - 1, "clunk", "they stop", drum_clunk, -16, 0.25)
-    ev(W["heavy"] - 2, "pop", "the two-men bubble", pop, -21, 0.1)
-    # 10 the pull card
-    ev(W["pull"] - 2, "swish", "the tug arrows", lambda r: swish(r, 0.6, 500, 2400), -22, 0.1)
-    # 11 weaker: a sag
-    ev(W["unluckily"] - 2, "slide", "unluckily", lambda r: slide_down(r, 0.7, 800, 280), -20, 0.15)
-    ev(W["weaker"] - 2, "boing", "dazed", lambda r: boing(r, 0.5), -22, 0.15)
-    # 12 the tug card: a ping on 'phone'
-    ev(W["phone"] - 2, "ting", "a phone", lambda r: ting(r, 2349, 0.4, 0.6), -21, 0.25)
-    # 13 perfectly still: one tiny tick
-    ev(W["still"] - 2, "tick", "perfectly still", lambda r: tick(r, 3000), -24, 0.3)
-    # 14 the twist: a slow creak of the wire, a sparkle on 'hair'
-    ev(W["twisted"] - 6, "creak", "the rod turns", lambda r: scratch(r, 0.7), -22, 0.2)
-    ev(W["hair"] - 2, "chime", "a hair's width", lambda r: chime(r, (2349.0, 2637.0, 3136.0), 0.07), -22, 0.35)
-    # 15 the compare card
-    ev(W["earth3"] - 2, "thump", "the Earth on the scale", thump, -17, 0.25)
-    # 16 the draught: wind, the cross
-    ev(W["draught"] - 4, "wind", "a draught blows through", lambda r: G.whoosh(1.4, r, 0.5, 250, 1400, 0.9, 0.35, 0.15), -18, 0.2)
-    ev(W["walking"] - 2, "boing", "the cross: spoiled", lambda r: boing(r, 0.5), -20, 0.15)
-    for k in range(4):
-        ev(W["person"] + k * 8, "step", "the maid walks past", step, -22, 0.2, 0.0, "steps_maid")
-    # 17 the telescope: the bar on the door, a squeak of the eyepiece
-    ev(W["sealed"] - 2, "clunk", "the iron bar drops", copper_clang, -19, 0.2)
-    ev(W["telescope"] - 2, "squeak", "he puts his eye to the telescope", tap_squeak, -22, 0.2)
-    # 18 the dream
-    ev(W["dream"] - 2, "chime", "a dream experiment", lambda r: chime(r, (1568.0, 1976.0, 2349.0)), -20, 0.35)
-    # 19 the density card
-    ev(W["water"] - 2, "drip", "water", lambda r: drip(r, 900), -19, 0.25)
-    ev(W["value"] - 2, "ding", "today's value", lambda r: ting(r, 2093, 0.6, 0.7), -19, 0.3)
-    # 20 the ending: the check
-    ev(W["weighed"] - 2, "chime", "he weighed the world", lambda r: chime(r, (1568.0, 1976.0, 2349.0)), -20, 0.35)
-    ev(W["room2"] + 6, "knock", "the shed door shuts", knock, -21, 0.25)
+        ev(W["twentysix"] - 4 + k * 2, "pop", "a guest pops aboard", lambda r: pop(r, 1300 + 110 * (k % 4)), -22, 0.1, 0.0, "guest_pops")
+    ev(W["guests"] - 2, "laugh", "the guests chatter and laugh", lambda r: laugh(1.4, r, 10), -21, 0.2)
+    # 8 setting off: the sail fills, the wheels creak, off they go
+    ev(W["filled"] - 6, "canvas", "the sails fill with a thump", lambda r: canvas(r, 1.2), -17, 0.15)
+    ev(W["creaked"] - 2, "creak", "the wheels creak into motion", lambda r: G.creak(0.9, r, 70, 120, scale=1.0), -17, 0.2)
+    ev(W["going"] - 4, "rise", "really got going", lambda r: rise(r, 0.8), -20, 0.15)
+    ev(W["going"] - 2, "laugh", "the guests whoop", lambda r: laugh(1.4, r, 12), -18, 0.2)
+    # 9 the horses: three gallop alongside and drop back
+    ev(S(9)[0], "gallop", "horses galloping alongside", lambda r: gallop(r, 2.0, 2.2), -16, 0.15)
+    ev(W["left"] - 4, "whinny", "the horses tire", lambda r: whinny(r, 1.0, sad=True), -19, 0.2)
+    ev(W["behind"] + 4, "snort", "a winded snort", snort, -21, 0.2)
+    # 10 luckily: a chime on 'never tired'
+    ev(W["tired"] - 2, "chime", "the wind never tires", lambda r: chime(r, (1976.0, 2349.0, 2637.0), 0.07), -22, 0.3)
+    # 11 unluckily: a gasp, the stop bubble
+    ev(W["sail3"] - 2, "gasp", "the guests gasp", lambda r: gasp(0.8, r), -20, 0.2)
+    ev(W["stop"] - 2, "pop", "the stop bubble", pop, -20, 0.1)
+    ev(W["stop"] + 2, "slide", "it can't tell when to stop", lambda r: slide_down(r, 0.6, 800, 300), -22, 0.15)
+    # 12 the air card: the box shoved along
+    ev(W["moving"] - 2, "swish", "air on the move", lambda r: swish(r, 0.8, 400, 2000), -22, 0.1)
+    ev(W["shoves"] - 2, "scrape", "the box is shoved", lambda r: scratch(r, 0.7), -20, 0.1)
+    # 13 the umbrella card: it opens, the gale, the drag
+    ev(W["open"] - 2, "canvas", "the umbrella opens", lambda r: canvas(r, 0.4), -20, 0.1)
+    ev(W["gale"] - 4, "gust", "a gale", lambda r: G.whoosh(1.6, r, 0.5, 250, 1400, 0.9, 0.35, 0.15), -17, 0.2)
+    ev(W["drag"] - 2, "scrape", "dragged down the street", lambda r: scratch(r, 0.9), -20, 0.1)
+    # 14 the side card: it turns over
+    ev(W["turned"] - 2, "swish", "turned on its side", lambda r: swish(r, 0.6, 500, 2400), -21, 0.1)
+    ev(W["side"] - 2, "chime", "it's a sail", lambda r: chime(r, (1568.0, 1976.0, 2349.0)), -21, 0.3)
+    # 15 the size card: more air, harder push
+    ev(W["catches"] - 2, "gust", "more air", lambda r: G.whoosh(1.0, r, 0.4, 300, 1600, 0.9, 0.3, 0.15), -20, 0.15)
+    ev(W["pushes"] - 2, "thump", "pushes harder", thump, -18, 0.2)
+    # 16 wet sand: the wheels hiss over it
+    ev(W["wet"] - 4, "hiss", "wheels over wet sand", lambda r: hp(colored(ns(1.6), r, 1.0), 1200, 2) * env_pts(1.6, [(0, 0), (0.3, 1), (1.3, 1), (1.6, 0)]) * 0.5, -22, 0.1)
+    # 17 the route card: a ding at Petten, the clock ticking round
+    ev(W["petten"] - 2, "ding", "Petten", lambda r: ting(r, 2093, 0.5, 0.6), -20, 0.25)
+    for k in range(8):
+        ev(W["two2"] - 4 + k * 3, "tick", "the clock hand sweeps round", lambda r: tick(r, 2600), -23, 0.15, 0.0, "clock_ticks")
+    # 18 the print card: paper, then famous
+    ev(W["prints"] - 2, "rustle", "the prints fan out", lambda r: rub(r, 0.6, 3.0), -21, 0.1)
+    ev(W["famous"] - 2, "chime", "the prince's ride was famous", lambda r: chime(r, (1568.0, 1976.0, 2349.0, 3136.0)), -20, 0.35)
+    # 19-20 the question, then gone
+    ev(W["happened"] - 2, "pop", "the question bubble", pop, -20, 0.1)
+    ev(W["lost"] - 2, "boing", "somebody lost it", lambda r: boing(r, 0.6), -19, 0.15)
+    # 21 the model card: a glass tink
+    ev(W["model"] + 2, "tink", "the glass case", lambda r: ting(r, 3136, 0.4, 0.5), -22, 0.3)
+    # 22 the ending: the wagon creaks off on its own, they laugh on 'downwind'
+    ev(W["rolled"] - 6, "creak", "the wagon rolls away by itself", lambda r: G.creak(1.0, r, 60, 110, scale=1.0), -19, 0.2)
+    ev(W["downwind"] - 2, "laugh", "Stevin and the prince laugh", lambda r: laugh(1.4, r, 3), -19, 0.2)
+    ev(W["downwind"] + 4, "chime", "the check", lambda r: chime(r, (1568.0, 1976.0, 2349.0)), -21, 0.35)
     return C
-
-
 
 
 # ================================================================ render (same rules as audio/sfx.py)

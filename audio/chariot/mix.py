@@ -1,4 +1,4 @@
-# Final mix of "How Heavy Is the Earth?" (weigh): the voice (gain only) + original G major score
+# Final mix of "A Wagon Gone With the Wind" (chariot): the voice (gain only) + original D major score
 # (ducked under speech, per-section level automation relative to the voice) + synthesized SFX stem. Master gain to -15
 # LUFS integrated, own 4x-oversampled look-ahead limiter for <= -1 dBTP, exactly T.DUR s / 48 kHz / stereo / 24-bit.
 # Writes mix.wav + stem_voice/music/sfx.wav (at mix gain, pre-limiter), cues.md (every SFX event, music map,
@@ -27,12 +27,12 @@ DUCK_DB = -3.0                   # music dip while the voice speaks (key = words
 
 # music level per section, LU relative to the voice in that section (after ducking); "+3 dB music" standard
 # (user standard: bed -10; the science cards sit softer so the explanations stay clear)
-MUSIC_TARGET = {"hook": -10.0, "house": -10.5, "garden": -10.5, "balance": -11.0, "science": -12.0, "sealed": -11.0, "answer": -11.5, "ending": -10.0}
+MUSIC_TARGET = {"hook": -10.0, "stevin": -10.5, "coast": -10.5, "race": -10.5, "science": -12.0, "route": -11.0, "lost": -11.5, "ending": -10.0}
 DIPS = []
 _s = T.shot_t
-REPORT = [("hook (1)", 0.0, _s(1)[1]), ("house (2-5)", _s(2)[0], _s(5)[1]), ("garden (6-7)", _s(6)[0], _s(7)[1]),
-          ("balance (8-11)", _s(8)[0], _s(11)[1]), ("science (12-15)", _s(12)[0], _s(15)[1]), ("sealed (16-18)", _s(16)[0], _s(18)[1]),
-          ("answer (19)", _s(19)[0], _s(19)[1]), ("ending (20)", _s(20)[0], T.DUR)]
+REPORT = [("hook (1-2)", 0.0, _s(2)[1]), ("stevin (3-5)", _s(3)[0], _s(5)[1]), ("coast (6-7)", _s(6)[0], _s(7)[1]),
+          ("race (8-11)", _s(8)[0], _s(11)[1]), ("science (12-15)", _s(12)[0], _s(15)[1]), ("route (16-18)", _s(16)[0], _s(18)[1]),
+          ("lost (19-21)", _s(19)[0], _s(21)[1]), ("ending (22)", _s(22)[0], T.DUR)]
 
 
 def log(*a):
