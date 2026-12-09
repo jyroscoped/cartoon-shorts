@@ -99,7 +99,7 @@ export const fxBubble = (p: Pen, pop: number, kind: string, t = 0) => popIn(p, p
   else if (kind === "compass") { p.line([[260, 90], [200, 300]], SILVER, 16); p.line([[260, 90], [330, 300]], SILVER, 16); p.ell(260, 90, 18, 18, BRASS, 5); p.poly([[150, 300], [380, 300], [380, 140]], null, 8); }
   else if (kind === "cog") { const g = p.g; g.save(); g.translate(260, 190); g.rotate(t * 2); for (let k = 0; k < 10; k++) { const a = (k / 10) * TAU; p.poly([[95 * Math.cos(a - 0.12), 95 * Math.sin(a - 0.12)], [125 * Math.cos(a - 0.08), 125 * Math.sin(a - 0.08)], [125 * Math.cos(a + 0.08), 125 * Math.sin(a + 0.08)], [95 * Math.cos(a + 0.12), 95 * Math.sin(a + 0.12)]], "#9aa6b4", 5); } p.ell(0, 0, 100, 100, "#9aa6b4", 7); p.ell(0, 0, 36, 36, "#ffffff", 6); g.restore(); }
   else if (kind === "maths") { p.poly([[130, 290], [390, 290], [390, 110]], "#bfe3f5", 8); p.poly([[360, 290], [390, 290], [390, 260], [360, 260]], null, 5); p.ell(200, 140, 50, 50, null, 8); }
-  else if (kind === "beach") { p.poly([[70, 230], [460, 230], [460, 300], [70, 300]], SAND, 0); waves(p, 70, 460, 230, 8, 70, SEA_C, 12, t); fxWind(p, t, 1); }
+  else if (kind === "beach") { p.poly([[70, 230], [460, 230], [460, 300], [70, 300]], SAND, 0); waves(p, 70, 460, 230, 8, 70, SEA_C, 12, t); for (const y of [120, 165]) p.line([[150, y], [330, y]], "#7fc4ec", 10, false); }
   else if (kind === "stop") { p.ell(260, 190, 120, 120, RED, 9); p.poly([[200, 160], [320, 160], [320, 220], [200, 220]], "#ffffff", 0); }
   else if (kind === "wagon") wagonIcon(p, 260, 270, 0.62, 1, t);
   else if (kind === "coin") { p.ell(260, 190, 46, 46, BRASS, 8); p.ell(260, 190, 28, 28, null, 4); }

@@ -111,9 +111,9 @@ export class Hero {
     this.wagon.traverse((o) => { const m = o as THREE.Mesh; if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
     // the tracks: two shallow dark ruts from the park spot off toward +x
     this.tracks = new THREE.Group();
-    const rut = lam("wagRut", () => ({ color: "#b49a74" }));
+    const rut = lam("wagRut", () => ({ color: "#9a7c56" }));
     for (const s of [-1, 1]) {
-      const m = new THREE.Mesh(new THREE.PlaneGeometry(400, 0.22).rotateX(-Math.PI / 2), rut);
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(400, 0.16).rotateX(-Math.PI / 2), rut);
       m.position.set(PARK[0] - 1.6 + 200, D0 + 0.012, s * (B / 2 + 0.28)); m.receiveShadow = true;
       this.tracks.add(m);
     }

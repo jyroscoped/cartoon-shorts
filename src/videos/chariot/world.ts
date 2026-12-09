@@ -53,7 +53,7 @@ const OVR: Partial<Record<LightName, Partial<LightPreset>>> = {
   golden: { lit: [1.6, 0.98, 0.5], shade: [0.34, 0.22, 0.26], charTint: [1.0, 0.86, 0.68], sunCol: "#ffb060", fog: "#f4b88e", sunDisc: "#ffd08a", fogNear: 90, fogFar: 900 },
 };
 const SKY: Partial<Record<LightName, { c: string[]; e: number[] }>> = {
-  day: { c: ["#d6dde4", "#bccfe4", "#94b6de", "#6c9ad6", "#5086cc"], e: [0, 3, 9, 18, 40] },
+  day: { c: ["#a9c8ea", "#7fb0e6", "#4f92e2", "#2f7ce8", "#1a6ae0"], e: [0, 3, 9, 18, 40] },
   golden: { c: ["#ffcf80", "#ffb468", "#ff9a66", "#f08a70", "#c98a8a"], e: [0, 4, 10, 20, 40] },
 };
 const smokeTex = () => ctex("smoke", 256, 256, (g) => {

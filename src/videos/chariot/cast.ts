@@ -403,7 +403,6 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
       const at = Pk([-47.9, 0, 2.4]);
       man(out, cam, STEVIN, at, t, f >= W.wind2 - 2 ? "grin" : "smile_closed", { look: 1 }, [W.wind2], 1.2);
       bubble(out, cam, f, W.flat - 2, at, "beach", t, 0.6);
-      for (let k = 0; k < 3; k++) { const gx = at[0] - 6 + ((t * 1.2 + k * 4.3) % 14), gy = D0 + 5.5 + k * 0.9 + 0.3 * Math.sin(t * 3 + k); const fl = q(Math.sin(t * 9 + k), 4); fxAt(out, `gull${fl}`, 200, 120, (p) => p.line([[20, 60 + 30 * fl], [100, 70], [180, 60 + 30 * fl]], "#f4f1ea", 14), [gx, gy, at[2] - 6 - k * 2], 0.7, 0.42); }
       gust(out, f, W.wind2 - 4, [at[0] - 1, D0 + 1.2, at[2] + 0.6], 2.6, 3);
       break;
     }
@@ -471,7 +470,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
     }
     case "modelcard": runCard(out, "model", fxModelCard, f, t, 1730, 1738, 70); break;
     case "ending": {
-      const sv = Pk([-2.7, 0, 5.1]), pr = Pk([-1.4, 0, 4.5]);
+      const sv = Pk([-2.1, 0, 4.6]), pr = Pk([-1.0, 0, 4.0]);
       man(out, cam, STEVIN, sv, t, f >= W.downwind - 2 ? "laugh" : f >= W.rolled - 2 ? "nervous" : "smile", { look: 1 }, [W.rolled, W.downwind], 1.2);
       man(out, cam, PRINCE, pr, t, f >= W.downwind - 2 ? "laugh" : f >= W.rolled - 2 ? "shock" : "smile", { look: 1 }, [W.rolled, W.downwind], 1.2);
       if (f >= W.rolled - 6) gust(out, f, W.rolled - 6, [X - 3, D0 + 3.5, 0.5], 4, 2);

@@ -99,7 +99,7 @@ const boat = (b: Batch, x: number, z: number, yaw: number) => {
 const buildBeach = (root: THREE.Object3D) => {
   const b = new Batch(), r = rng(1600), I = new THREE.Matrix4();
   // dry sand everywhere, wet sand along the waterline
-  const dry = lam("drySand", () => ({ map: rep(sandTex("drySand", "#ecd9ae", "#d8c290", "#f8ecc8"), 600, 120), color: "#ffffff" }));
+  const dry = lam("drySand", () => ({ map: rep(sandTex("drySand", "#dcc08e", "#c4a672", "#ead6aa"), 600, 120), color: "#ffffff" }));
   b.add(new THREE.PlaneGeometry(8000, 600).rotateX(-Math.PI / 2).translate(0, D0, 300 + SHORE_Z), dry, I);
   const wet = lam("wetSand", () => ({ map: rep(sandTex("wetSand", "#b8a88a", "#a49478", "#cfc4ac"), 900, 2), color: "#ffffff" }));
   b.add(new THREE.PlaneGeometry(8000, 10).rotateX(-Math.PI / 2).translate(0, D0 + 0.006, SHORE_Z + 5), wet, I);
@@ -111,7 +111,7 @@ const buildBeach = (root: THREE.Object3D) => {
     pa.setZ(i, z + DUNE_Z);
   }
   dg.computeVertexNormals();
-  b.add(dg, lam("duneSand", () => ({ map: rep(sandTex("duneSand", "#e4cf9c", "#cdb47c", "#f2e2b8"), 500, 16), color: "#ffffff" })), I);
+  b.add(dg, lam("duneSand", () => ({ map: rep(sandTex("duneSand", "#d6bc88", "#bea06a", "#e6d0a2"), 500, 16), color: "#ffffff" })), I);
   const grass = lam("marram", () => ({ color: "#8aa858" })), grass2 = lam("marram2", () => ({ color: "#6e9048" }));
   for (let k = 0; k < 2600; k++) {
     const x = (r() - 0.5) * 3000, z = DUNE_Z + 4 + r() * 90, u = sstep(0, 30, z - DUNE_Z), y = D0 - 0.05 + u * (6 + 8 * fbm(x * 0.012, (z - DUNE_Z) * 0.03)) + u * 0.04 * (z - DUNE_Z);

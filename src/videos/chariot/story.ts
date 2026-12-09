@@ -229,8 +229,8 @@ const CAMS: Record<number, Key[]> = {
   20: [{ f: 1706, cut: true, s: cam(1706, Pk([2.0, 1.8, 11]), Pk([-0.4, 2.0, 0.4]), 46, 0.02, 0.0016, 0.004) }],
   21: [{ f: 1730, s: SC(1730) }],
   // 22 golden: the empty wagon rolls off down the beach on its own; Stevin and the prince watch it go
-  22: [{ f: 1799, s: cam(1799, Pk([-6, 1.7, 9.5]), Pk([4, 2.6, -1]), 48, -0.03, 0.0014, 0.003) },
-    { f: W.history, dur: 50, s: crane(W.history, Pk([-6, 1.7, 9.5]), Pk([-4, 2.6, 10]), Pk([4, 2.6, -1]), Pk([18, 3.6, -2]), 44, 60, -0.02) }],
+  22: [{ f: 1799, s: cam(1799, Pk([-5, 1.5, 8.2]), Pk([4, 2.6, -1]), 44, -0.03, 0.0014, 0.003) },
+    { f: W.history, dur: 50, s: crane(W.history, Pk([-5, 1.5, 8.2]), Pk([-4, 2.6, 10]), Pk([4, 2.6, -1]), Pk([18, 3.6, -2]), 44, 60, -0.02) }],
 };
 
 // impact kicks: image offset flips sign every frame, decays to 0 in 7 f
