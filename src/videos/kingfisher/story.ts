@@ -177,7 +177,7 @@ const CAMS: Record<number, Key[]> = {
   3: [{ f: 206, cut: true, s: cam(206, Tn([30, 1.7, 21]), Tn([4, 4.0, 0]), 48, 0.04, 0.002, 0.005) },
     { f: W.giant - 4, dur: 18, s: cam(W.giant - 4, Tn([33, 1.6, 23]), Tn([24, 2.0, 15]), 44, 0.03, 0.002, 0.004) }],
   // 4 the engineering office: the boss hands Nakatsu the job
-  4: [{ f: 330, s: cam(330, Rm([1.6, 1.55, 3.6]), Rm([0.1, 1.35, -1.2]), 48, -0.03, 0.002, 0.005) }],
+  4: [{ f: 330, s: cam(330, Rm([1.5, 1.55, 3.9]), Rm([-0.2, 1.35, -1.2]), 50, -0.03, 0.002, 0.005) }],
   // 5 closer on Nakatsu: make it quieter, without slowing it down
   5: [{ f: 420, cut: true, s: cam(420, Rm([0.1, 1.5, 1.4]), Rm([-0.75, 1.5, -1.2]), 36, 0.04, 0.0022, 0.005) }],
   // 6 on the river bank at weekends: Nakatsu the birdwatcher
@@ -239,7 +239,7 @@ export type Dof = { f: number; dur?: number; cInf: number; focus?: (f: number) =
 export const DOF: Dof[] = [
   { f: 0, cInf: 3 }, { f: 104, cInf: 3 }, { f: 206, cInf: 4 }, { f: W.giant - 4, dur: 14, cInf: 8 }, { f: 330, cInf: 8 }, { f: 420, cInf: 11 },
   { f: 472, cInf: 7 }, { f: 524, cInf: 10 }, { f: 870, cInf: 7 }, { f: W.kingfisher - 30, dur: 20, cInf: 12 }, { f: 970, cInf: 12 },
-  { f: 1096, cInf: 10 }, { f: 1158, cInf: 8 }, { f: 1254, cInf: 10 }, { f: 1332, cInf: 5 }, { f: 1452, cInf: 4 }, { f: W.and - 4, dur: 14, cInf: 8 },
+  { f: 1096, cInf: 10 }, { f: 1158, cInf: 8 }, { f: 1254, cInf: 10 }, { f: 1332, cInf: 2 }, { f: 1452, cInf: 4 }, { f: W.and - 4, dur: 14, cInf: 8 },
   { f: 1558, cInf: 8 }, { f: 1642, cInf: 6 }, { f: 1728, cInf: 9, focus: () => En([-0.6, 1.6, 0.6]) },
 ];
 export const dofAt = (f: number) => {
