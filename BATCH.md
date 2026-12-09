@@ -35,7 +35,7 @@ Status: approved by score (FULL AUTO, auto mode) on 2026-12-08. Ready for BATCH 
 ## Queue
 | # | name | title | composition | branch | status |
 |---|---|---|---|---|---|
-| 1 | kingfisher | Fixed by a Bird | KingfisherShort | short/kingfisher | todo |
+| 1 | kingfisher | Fixed by a Bird | KingfisherShort | short/kingfisher | building |
 | 2 | frogs | The Frog That Wasn't Electric | FrogsShort | short/frogs | todo |
 | 3 | weigh | How Heavy Is the Earth? | WeighShort | short/weigh | todo |
 | 4 | chariot | A Wagon Gone With the Wind | ChariotShort | short/chariot | todo |
