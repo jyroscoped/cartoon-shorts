@@ -38,4 +38,17 @@ Status: approved by score (FULL AUTO, auto mode) on 2026-12-08. Ready for BATCH 
 | 1 | kingfisher | Fixed by a Bird | KingfisherShort | short/kingfisher | done |
 | 2 | frogs | The Frog That Wasn't Electric | FrogsShort | short/frogs | done |
 | 3 | weigh | How Heavy Is the Earth? | WeighShort | short/weigh | done |
-| 4 | chariot | A Wagon Gone With the Wind | ChariotShort | short/chariot | todo |
+| 4 | chariot | A Wagon Gone With the Wind | ChariotShort | short/chariot | done |
+
+## Summary (BATCH BUILD, FULL AUTO, finished 2026-12-09)
+| # | name | duration | w/s | LUFS | true peak | QA | verifier r1 / r2 | upload (private) | thumbnail |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | kingfisher | 63.3 s | 3.99 | -15.0 | -1.4 dBFS | clean, 10 planned pops | 4.4 / 4.75 | https://youtube.com/shorts/50YyjrDfw_o | frame 445, set |
+| 2 | frogs | 68.2 s | 3.81 | -15.0 | -1.4 dBFS | clean, 9 planned pops | 5.0 / 5.25 | https://youtube.com/shorts/lHGrMO3QIRU | frame 1725, set |
+| 3 | weigh | 70.0 s | 3.72 | -15.0 | -1.4 dBFS | clean, 9 planned pops, 1 planned hold | 5.4 / 6.0 | https://youtube.com/shorts/INZEq1LrNiw | frame 1760, set |
+| 4 | chariot | 64.8 s | 3.95 | -15.0 | -1.4 dBFS | clean, 0 pops | 4.6 / 5.4 | https://youtube.com/shorts/ZeNBBp2Naeg | frame 912, set |
+
+Notes: `stash@{0}: On short/gimli: upload-step draft` is still in the stash (left alone). Untracked research files from
+before the run were moved to `out/_untracked_backup/`. `audio/pisa/`, `scripts/__pycache__/align_words.cpython-312.pyc`
+and `voice/` stay untracked. Recurring verifier gaps across the batch: motivated light pools, foreground depth layers and
+surface texture (engine-wide work for a later batch).

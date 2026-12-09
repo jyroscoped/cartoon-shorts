@@ -1,0 +1,31 @@
+{
+  "name": "chariot",
+  "title": "A Wagon Gone With the Wind",
+  "title_words": 6,
+  "hook": "Around sixteen hundred, a wagon raced along a Dutch beach faster than any horse. Pushed by nothing but wind.",
+  "hook_words": 19,
+  "ending": "The real thing just quietly rolled out of history. Probably downwind.",
+  "lines": 22,
+  "script_words": 250,
+  "duration_s": 64.833,
+  "wps": null,
+  "verifier_r1": 4.6,
+  "verifier_r2": 5.4,
+  "video_id": "ZeNBBp2Naeg",
+  "uploaded_at": "2026-12-09T18:34:24+00:00",
+  "labels": {
+    "hook_type": "year-opener",
+    "title_style": "pun",
+    "ending_type": "absurd-fact",
+    "year": 1600,
+    "place": "Netherlands",
+    "mechanism": "wind pressure (drag on a sail)",
+    "danger_or_death": false,
+    "animal_character": false,
+    "thumb_source": "frame",
+    "thumb_subject": "character",
+    "thumb_face_emotion": "shock",
+    "thumb_text": "none",
+    "thumb_palette": "blue sky, cream sail, black and orange"
+  }
+}
