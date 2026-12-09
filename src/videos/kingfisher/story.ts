@@ -188,7 +188,7 @@ const CAMS: Record<number, Key[]> = {
   10: [{ f: 818, s: SC(818) }],
   // 11 the bank again: Nakatsu grins at the kingfisher on its branch
   11: [{ f: 870, s: cam(870, Rv([4.2, 1.5, 13.4]), Rv([0.0, 1.5, 6.0]), 48, -0.03, 0.002, 0.005) },
-    { f: W.kingfisher - 30, dur: 26, s: cam(W.kingfisher - 30, Rv([0.6, 1.9, 9.4]), Rv([-1.7, 1.8, 3.9]), 40, -0.03, 0.0016, 0.003) }],
+    { f: W.kingfisher - 30, dur: 26, s: cam(W.kingfisher - 30, Rv([3.0, 1.9, 10.4]), Rv([-1.7, 1.85, 3.9]), 36, -0.03, 0.0016, 0.003) }],
   // 12 low by the water: the dive, in slow motion, and barely a ripple
   12: [{ f: 970, cut: true, s: cam(970, Rv([1.4, 1.0, 9.2]), Rv([-2.0, 1.1, 3.0]), 46, 0.04, 0.0018, 0.004) },
     { f: W.water - 8, dur: 22, s: cam(W.water - 8, Rv([0.4, 0.7, 6.6]), Rv([-2.4, 0.3, 1.9]), 40, 0.04, 0.0016, 0.004) }],
