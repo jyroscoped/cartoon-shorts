@@ -1,0 +1,29 @@
+[00:46:57] voice: -20.73 LUFS (as stereo), TP -0.55 dBTP
+[00:47:20] music rendered -18.51 LUFS raw
+[00:47:49] sfx rendered -46.81 LUFS
+[00:47:51] master iter 0: gain +5.64 dB -> -15.52 LUFS, TP -1.50 dBTP, max GR 6.43 dB
+[00:47:53] master iter 1: gain +6.15 dB -> -15.12 LUFS, TP -1.50 dBTP, max GR 6.95 dB
+[00:47:55] master iter 2: gain +6.27 dB -> -15.03 LUFS, TP -1.50 dBTP, max GR 7.07 dB
+[00:47:57] master iter 3: gain +6.30 dB -> -15.01 LUFS, TP -1.50 dBTP, max GR 7.09 dB
+[00:47:58] wrote mix + stems
+[00:48:01] {"I": -15.01, "TP": -1.5, "LRA": 1.35, "Mmax": -10.19, "Smax": -13.52, "G": 6.3, "v_ref": -20.73, "voice_I": -14.44, "music_I": -25.17, "sfx_I": -40.52}
+[00:48:01] GR {'max': 7.092833163025297, 'pct_over_0_5': 9.652720048899756, 'pct_over_0_1': 19.582090464547676} stem peaks dBFS {'voice': np.float64(5.74), 'music': np.float64(-7.61), 'sfx': np.float64(-15.78)}
+[00:48:01] hook (1)        voice  -14.7  music  -24.7  sfx  -38.0  bed  -24.5  margin   9.8  speech med   9.5 p10   5.3
+[00:48:01] galvani (2-5)   voice  -14.4  music  -24.9  sfx  -40.8  bed  -24.8  margin  10.4  speech med   9.5 p10   5.9
+[00:48:01] volta (6-8)     voice  -14.5  music  -25.5  sfx  -42.5  bed  -25.4  margin  10.9  speech med  10.9 p10   6.2
+[00:48:01] cards (9-11)    voice  -14.5  music  -26.5  sfx  -42.1  bed  -26.4  margin  11.9  speech med  11.9 p10   6.3
+[00:48:01] pile (12-13)    voice  -14.6  music  -25.1  sfx  -39.2  bed  -24.9  margin  10.3  speech med  10.7 p10   5.3
+[00:48:01] news (14-16)    voice  -14.2  music  -25.2  sfx  -42.4  bed  -25.2  margin  10.9  speech med  11.0 p10   5.0
+[00:48:01] ending (17)     voice  -13.7  music  -23.7  sfx  -42.3  bed  -23.7  margin  10.0  speech med  12.1 p10   6.0
+Summary:
+  Integrated loudness:
+    I:         -15.0 LUFS
+    Threshold: -25.1 LUFS
+  Loudness range:
+    LRA:         1.4 LU
+    Threshold: -35.1 LUFS
+    LRA low:   -15.7 LUFS
+    LRA high:  -14.3 LUFS
+  True peak:
+    Peak:       -1.5 dBFS
+[00:48:01] done in 64 s
