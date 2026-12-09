@@ -339,19 +339,20 @@ const horseCard = (out: Stage, cam: CamInfo, t: number, k: number, x: number, z:
   const pq = q(ph % 1, 12), tq = q(tired, 4);
   out.places.push({ key: `gallop|${pq}|${k}|${tq}`, draw: (p) => galloper(p, pq, k, tq), x, y: D0, z, scale: 2.2, mirror: false, size: [900, 1500, 1.5] });
   blob(out, x, D0, z, 2.0, 0.8);
+  spray(out, Math.round(t * FPS) + k * 4, [x - 1.0, D0, z + 0.3], 1.1);
   const r = RIDERS[k % RIDERS.length], bob = 0.06 * Math.sin(ph * TAU * 2);
-  add(out, cam, r, [x - 0.05, D0 + 0.95 + bob, z + 0.05], { mode: "sit", expr: tired > 0.4 ? "pained" : "stern", blink: lidAt(t, r.i), look: 1 }, { noBlob: true, near: 2.0 });
+  add(out, cam, r, [x - 0.05, D0 + 1.4 + bob, z + 0.05], { mode: "sit", expr: tired > 0.4 ? "pained" : "stern", blink: lidAt(t, r.i), look: 1 }, { noBlob: true, near: 2.0 });
 };
 const TAU = Math.PI * 2;
 /** the people aboard: offsets from the wagon centre (x, z) for prince, Stevin (at the tiller) and the guests */
 const DECK = D0 + DECK_Y + 0.19;
-const ABOARD: [number, number][] = [[1.7, 0.45], [0.9, -0.25], [-0.2, 0.5], [2.6, -0.2], [-1.0, -0.3], [0.2, -0.55], [1.9, -0.6], [-0.8, 0.55]];
+const ABOARD: [number, number][] = [[1.75, 0.45], [0.95, -0.25], [-0.4, 0.5], [2.75, -0.2], [-1.15, -0.3], [-0.3, -0.55], [1.25, -0.6], [-1.7, 0.55]];
 const crew = (out: Stage, cam: CamInfo, t: number, x: number, f: number, opt: { expr?: (i: number) => Expr; n?: number; prince?: Expr; stevin?: Expr; pop?: number; cheer?: boolean; swaps?: number[] } = {}) => {
   const n = opt.n ?? GUESTS.length;
   for (let i = 0; i < n; i++) {
     if (opt.pop !== undefined && f < opt.pop + i * 2) continue;
     const [dx, dz] = ABOARD[i], at: V3 = [x + dx, DECK, dz];
-    man(out, cam, GUESTS[i], at, t, opt.expr ? opt.expr(i) : "grin", { look: 1, wave: cheerWave(t, i, !!opt.cheer) }, opt.swaps ?? [], 1.6);
+    man(out, cam, GUESTS[i], at, t, opt.expr ? opt.expr(i) : (["grin", "laugh", "smile", "grin", "laugh", "smile_closed", "smile", "laugh"] as Expr[])[i], { look: 1, wave: cheerWave(t, i, !!opt.cheer) }, opt.swaps ?? [], 1.6);
     if (opt.pop !== undefined) burst(out, f, opt.pop + i * 2, 8, [at[0], at[1] + 1.0, at[2] + 0.3], 0.9);
   }
   if (opt.prince) man(out, cam, PRINCE, [x + 1.3, DECK, 0.75], t, opt.prince, { look: 1 }, opt.swaps ?? [], 1.6);
@@ -390,7 +391,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
       break;
     }
     case "study": {
-      const sv = Sm([-1.0, 0, -0.9]), pr = Sm([0.3, 0, -1.1]);
+      const sv = Sm([-0.75, 0, -0.9]), pr = Sm([0.1, 0, -1.0]);
       man(out, cam, STEVIN, sv, t, f >= W.maths - 2 ? "grin" : "smile", { look: 1, wave: f >= W.tutored - 2 && f < W.maths + 8 ? q(Math.sin(t * 6), 20) : undefined }, [W.maths], 1.2);
       man(out, cam, PRINCE, pr, t, f >= W.orange - 2 ? "smile" : "neutral", { look: -1 }, [W.orange], 1.2);
       bubble(out, cam, f, W.maths - 2, sv, "maths", t, 0.55);
@@ -399,9 +400,10 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
     }
     case "ideacard": runCard(out, "idea", fxIdeaCard, f, t, 352, 381, 58); break;
     case "coast": {
-      const at = Pk([-47.6, 0, 1.6]);
+      const at = Pk([-47.9, 0, 2.4]);
       man(out, cam, STEVIN, at, t, f >= W.wind2 - 2 ? "grin" : "smile_closed", { look: 1 }, [W.wind2], 1.2);
       bubble(out, cam, f, W.flat - 2, at, "beach", t, 0.6);
+      for (let k = 0; k < 3; k++) { const gx = at[0] - 6 + ((t * 1.2 + k * 4.3) % 14), gy = D0 + 5.5 + k * 0.9 + 0.3 * Math.sin(t * 3 + k); const fl = q(Math.sin(t * 9 + k), 4); fxAt(out, `gull${fl}`, 200, 120, (p) => p.line([[20, 60 + 30 * fl], [100, 70], [180, 60 + 30 * fl]], "#f4f1ea", 14), [gx, gy, at[2] - 6 - k * 2], 0.7, 0.42); }
       gust(out, f, W.wind2 - 4, [at[0] - 1, D0 + 1.2, at[2] + 0.6], 2.6, 3);
       break;
     }

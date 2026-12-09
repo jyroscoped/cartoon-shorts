@@ -54,7 +54,7 @@ const sandTex = (key: string, base: string, dark: string, light: string) => ctex
   g.fillStyle = base; g.fillRect(0, 0, 512, 512);
   for (let k = 0; k < 2600; k++) { g.fillStyle = r() < 0.5 ? dark : light; g.fillRect(r() * 512, r() * 512, 2 + r() * 3, 2 + r() * 2); }
   // wind ripples
-  g.strokeStyle = dark; g.globalAlpha = 0.35; g.lineWidth = 3;
+  g.strokeStyle = dark; g.globalAlpha = 0.55; g.lineWidth = 4;
   for (let y = 10; y < 512; y += 22) { g.beginPath(); for (let x = 0; x <= 512; x += 16) g.lineTo(x, y + 5 * Math.sin(x * 0.05 + y)); g.stroke(); }
   g.globalAlpha = 1;
 });
@@ -121,6 +121,7 @@ const buildBeach = (root: THREE.Object3D) => {
   for (let k = 0; k < 500; k++) b.add(new THREE.ConeGeometry(0.3 + r() * 0.3, 0.5 + r() * 0.4, 5).translate((r() - 0.5) * 3000, D0 + 0.2, DUNE_Z - 8 + r() * 12), grass, I);
   // fishing boats pulled up on the sand, windmills and church towers along the dunes
   for (let k = -12; k <= 12; k++) { const x = k * 130 + (r() - 0.5) * 50; boat(b, x, SHORE_Z + 9 + r() * 4, 0.3 * (r() - 0.5)); if (r() < 0.6) boat(b, x + 14, SHORE_Z + 11 + r() * 3, Math.PI + 0.3 * (r() - 0.5)); }
+  boat(b, 600 - 53, SHORE_Z + 10, 0.5);
   for (let k = -8; k <= 8; k++) windmill(b, k * 190 + 40, DUNE_Z + 55 + r() * 30, D0 + 12, 1.4 + r() * 0.3);
   for (const x of [-1100, -420, 260, 980]) church(b, x, DUNE_Z + 110, D0 + 12);
   b.build(root, true);

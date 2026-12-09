@@ -67,7 +67,7 @@ const RUNS: Record<number, Run> = {
   10: { x0: 300, f0: 822, v0: 0.3, v1: 0.3, ramp: 1 },
   11: { x0: 360, f0: 866, v0: 0.3, v1: 0.3, ramp: 1 },
   16: { x0: -200, f0: 1304, v0: 0.3, v1: 0.3, ramp: 1 },
-  22: { x0: PARK[0] + 6, f0: 1803, v0: 0, v1: 0.12, ramp: 60 },
+  22: { x0: PARK[0] + 6, f0: 1803, v0: 0, v1: 0.08, ramp: 60 },
 };
 /** x of the wagon centre at frame f of shot id (parked when the shot has no run) */
 export const wagonX = (id: number, f: number) => {
@@ -205,11 +205,11 @@ const CAMS: Record<number, Key[]> = {
     { f: W.mathematician - 4, cut: true, s: cam(W.mathematician - 4, Pk([-2.4, 1.55, 6.0]), Pk([-2.0, 1.5, 2.6]), 40, -0.03, 0.002, 0.004) }],
   // 4 the study: Stevin tutoring the young prince
   4: [{ f: 242, s: cam(242, Sm([0.3, 1.5, 3.4]), Sm([-0.4, 1.35, -1.3]), 48, 0.03, 0.002, 0.005) },
-    { f: W.tutored - 4, cut: true, s: cam(W.tutored - 4, Sm([-0.35, 1.5, 3.0]), Sm([-0.35, 1.45, -1.0]), 50, -0.03, 0.002, 0.004) }],
+    { f: W.tutored - 4, cut: true, s: cam(W.tutored - 4, Sm([-0.33, 1.5, 2.6]), Sm([-0.33, 1.45, -1.0]), 46, -0.03, 0.002, 0.004) }],
   5: [{ f: 384, s: SC(384) }],
   // 6 the coast: a wide of flat sand and sea; Stevin in the wind
-  6: [{ f: 436, s: crane(436, Pk([-60, 9, 30]), Pk([-48, 1.8, 10]), Pk([-20, 1, -30]), Pk([-48, 1.8, 0]), 46, 50, 0.02) },
-    { f: 486, s: cam(486, Pk([-48, 1.8, 10]), Pk([-48, 1.8, 0]), 46, 0.02, 0.002, 0.004) }],
+  6: [{ f: 436, s: crane(436, Pk([-60, 9, 30]), Pk([-46.6, 1.6, 8.0]), Pk([-20, 1, -30]), Pk([-48.6, 1.9, 0]), 46, 50, 0.02) },
+    { f: 486, s: cam(486, Pk([-46.6, 1.6, 8.0]), Pk([-48.6, 1.9, 0]), 46, 0.02, 0.002, 0.004) }],
   // 7 boarding: the prince climbs aboard, the guests pile on
   7: [{ f: 552, s: cam(552, Pk([1.0, 2.6, 12.5]), Pk([0.2, 2.6, 0]), 46, -0.03, 0.002, 0.004) }],
   // 8 setting off: riding alongside as the sails fill
@@ -230,7 +230,7 @@ const CAMS: Record<number, Key[]> = {
   21: [{ f: 1730, s: SC(1730) }],
   // 22 golden: the empty wagon rolls off down the beach on its own; Stevin and the prince watch it go
   22: [{ f: 1799, s: cam(1799, Pk([-6, 1.7, 9.5]), Pk([4, 2.6, -1]), 48, -0.03, 0.0014, 0.003) },
-    { f: W.history, dur: 50, s: crane(W.history, Pk([-6, 1.7, 9.5]), Pk([-9, 5.5, 16]), Pk([4, 2.6, -1]), Pk([30, 2.0, -4]), 48, 60, -0.02) }],
+    { f: W.history, dur: 50, s: crane(W.history, Pk([-6, 1.7, 9.5]), Pk([-4, 2.6, 10]), Pk([4, 2.6, -1]), Pk([18, 3.6, -2]), 44, 60, -0.02) }],
 };
 
 // impact kicks: image offset flips sign every frame, decays to 0 in 7 f

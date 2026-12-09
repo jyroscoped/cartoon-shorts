@@ -908,43 +908,43 @@ export const wagonIcon = (p: Pen, x: number, y: number, k: number, fill: number,
 /** a riding horse at full gallop, side on (nose to the right), in the 600 x 1000 body canvas (hooves at y 975), drawn
  *  for a card scaled x2.2. ph = stride phase 0..1; tired = 0..1 (head down, tongue out, sweat) */
 export const galloper = (p: Pen, ph: number, seed: number, tired = 0) => {
-  const COATS: [string, string][] = [["#a0603a", "#3a2620"], ["#e8dcc0", "#c9b48a"], ["#4a3a3e", "#1d1b22"], ["#c98a4a", "#8a4a22"]];
-  const [COAT, MANE] = COATS[seed % COATS.length], HOOF = "#2b2328", SADDLE = "#7a2a2a";
+  const COATS: [string, string][] = [["#a0603a", "#3a2620"], ["#8a8494", "#3d3844"], ["#4a3a3e", "#1d1b22"], ["#c98a4a", "#6a3418"]];
+  const [COAT, MANE] = COATS[seed % COATS.length], HOOF = "#2b2328", FAR = shade(COAT, 0.72);
   const a = ph * TAU, bob = 14 * Math.sin(a * 2);
   const g = p.g; g.save(); g.translate(0, -bob);
-  const leg = (hx: number, off: number, col: string) => {
-    const s = Math.sin(a + off), c = Math.cos(a + off), fx = hx + 110 * s, lift = Math.max(0, c) * 90;
-    const fy = 962 - lift + bob, kx = (hx + fx) / 2 - 30 * c, ky = (720 + fy) / 2 - 10;
-    p.line([[hx, 720], [kx, ky], [fx, fy]], col, 32);
-    p.ell(fx, fy + 4, 20, 10, HOOF, 4);
+  /** one leg: a thick thigh from the hip into a knee, a thin cannon down to the hoof */
+  const leg = (hx: number, hy: number, off: number, col: string, front: boolean) => {
+    const s = Math.sin(a + off), c = Math.cos(a + off), fx = hx + 120 * s, lift = Math.max(0, c) * 95;
+    const fy = 962 - lift + bob, kx = (hx + fx) / 2 + (front ? 24 : -30) * Math.max(0, c), ky = hy + (fy - hy) * 0.5 - 10;
+    p.line([[hx, hy], [kx, ky]], col, 46);
+    p.line([[kx, ky], [fx, fy - 12]], col, 24);
+    p.ell(fx, fy, 22, 13, HOOF, 5);
   };
-  const far = "#00000000";
-  void far;
-  leg(170, 0.6, "#5a3a2a"); leg(420, 2.2, "#5a3a2a");
-  // tail streaming back
-  p.line([[110, 640], [40, 620 + 20 * Math.sin(a * 2)], [0, 660]], MANE, 30);
-  // barrel and rump, chest
-  p.ell(290, 670, 190, 88, COAT, 7);
-  p.ell(140, 650, 78, 74, COAT, 0);
-  // neck stretched forward, head low when tired
+  // far legs (darker), then the tail streaming back
+  leg(170, 690, 0.6, FAR, false); leg(420, 690, 2.2, FAR, true);
+  p.poly([[110, 610], [30, 600 + 20 * Math.sin(a * 2)], [-10, 650 + 15 * Math.sin(a * 2 + 1)], [40, 670], [120, 650]], MANE, 7);
+  // neck stretched forward, head low when tired; the body over the leg tops
   const hx = 560 - 10 * tired, hy = 560 + 90 * tired + 10 * Math.sin(a * 2), ha = 0.15 + 0.55 * tired;
-  p.poly([[400, 600], [450, 590], [hx - 30, hy - 40], [hx + 10, hy + 10], [hx - 40, hy + 50], [470, 730], [410, 720]], COAT, 7);
+  p.poly([[390, 610], [450, 585], [hx - 30, hy - 40], [hx + 10, hy + 10], [hx - 40, hy + 55], [470, 735], [400, 725]], COAT, 8);
+  p.poly([[100, 640], [130, 590], [300, 580], [430, 600], [480, 670], [430, 750], [150, 750], [90, 700]], COAT, 8);
+  // a solid mane along the top of the neck
+  p.poly([[380, 600], [hx - 30, hy - 42], [hx - 60, hy - 70 + 8 * Math.sin(a * 2)], [400, 560 + 8 * Math.sin(a * 2 + 1)]], MANE, 6);
   g.save(); g.translate(hx, hy); g.rotate(ha);
-  p.poly([[-50, -40], [70, -10], [95, 20], [80, 48], [-20, 42], [-60, 10]], COAT, 7);
+  p.poly([[-50, -40], [70, -10], [95, 20], [80, 48], [-20, 42], [-60, 10]], COAT, 8);
   p.ell(78, 30, 18, 12, "rgba(0,0,0,0.25)", 0); p.dot(84, 28, 5);
   if (tired > 0.4) { p.arc(5, -4, 12, 6, 20, 160, 6, INK); p.poly([[60, 44], [76, 80], [50, 60]], "#e2687a", 4); }
   else { p.ell(6, -6, 9, 10, "#ffffff", 4); p.dot(9, -6, 5); }
-  p.poly([[-36, -34], [-50, -86], [-12, -38]], COAT, 5);
+  p.poly([[-36, -34], [-50, -86], [-12, -38]], COAT, 6);
   g.restore();
-  // mane flying back
-  for (let i = 0; i < 4; i++) p.line([[hx - 30 - i * 40, hy - 40 + i * 12], [hx - 70 - i * 40, hy - 60 + i * 12 + 8 * Math.sin(a * 2 + i)]], MANE, 18, false);
   // saddle cloth and saddle
-  p.poly([[230, 590], [350, 590], [340, 680], [240, 680]], SADDLE, 5);
-  p.ell(290, 595, 60, 20, "#4a2e22", 5);
+  p.poly([[230, 585], [350, 585], [340, 675], [240, 675]], "#7a2a2a", 6);
+  p.ell(290, 590, 62, 20, "#4a2e22", 6);
   if (tired > 0.4) for (const [x, y] of [[470, 520], [500, 500]] as const) p.ell(x, y, 8, 12, "#bfe3f5", 3);
-  leg(200, 3.6, COAT); leg(440, 5.2, COAT);
+  // near legs
+  leg(200, 700, 3.6, COAT, false); leg(440, 700, 5.2, COAT, true);
   g.restore();
 };
+const shade = (hex: string, k: number) => { const n = parseInt(hex.slice(1), 16), c = (v: number) => Math.round(v * k).toString(16).padStart(2, "0"); return `#${c((n >> 16) & 255)}${c((n >> 8) & 255)}${c(n & 255)}`; };
 
 /** line 4: a ship's sail, plus wheels, makes the sailing wagon (u: sail at .4, wheels at .75, the wagon at .9) */
 export const fxIdeaCard = (p: Pen, u: number, t: number) => {

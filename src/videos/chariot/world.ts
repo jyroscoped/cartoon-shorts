@@ -45,7 +45,7 @@ const SUN_SHOT: Record<number, { az?: number; el?: number }> = {};
 /** world-fixed sun: [x, z] toward the sun, elevation (deg). The stick's drawn shadow falls along (-1, 0, -0.3), so the sun
  *  stands at +x, +0.3z: high at Alexandria's noon, straight overhead at Syene (no shadows), low and golden at the end */
 const SUN_WORLD: Record<number, [number, number, number]> = {
-  22: [-0.35, 0.94, 12], // golden: a low sun behind the camera, warming the wagon's sails and the watchers
+  22: [-0.72, -0.69, 16], // golden: the sun setting over the sea to the left (never behind the dunes, whose shadows would cover the beach)
 };
 /** this short's light: a warm (not orange) afternoon with deeper cool shade, and a honey (not orange) golden hour */
 const OVR: Partial<Record<LightName, Partial<LightPreset>>> = {
