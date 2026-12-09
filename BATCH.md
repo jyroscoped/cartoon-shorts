@@ -37,7 +37,7 @@ Status: approved by score (FULL AUTO, auto mode) on 2026-12-09. Ready for BATCH 
 ## Queue
 | # | name | title | composition | branch | variant | status |
 |---|---|---|---|---|---|---|
-| 1 | liberty | Why the Statue of Liberty Turned Green | LibertyShort | short/liberty | v2 | todo |
+| 1 | liberty | Why the Statue of Liberty Turned Green | LibertyShort | short/liberty | v2 | building |
 | 2 | libertycut | The Statue of Liberty Wasn't Always Green | LibertycutShort | short/libertycut | v2-cut | todo |
 | 3 | apollo | How Duct Tape Saved Apollo 13 | ApolloShort | short/apollo | v2 | todo |
 
