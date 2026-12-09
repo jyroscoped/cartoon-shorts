@@ -1234,10 +1234,10 @@ export const fxRaincoat = (p: Pen, pop: number, t: number) => popIn(p, pop, 200,
 /** rain streaks in front of the lens (600 x 600, soft), t = time */
 export const fxRain = (p: Pen, t: number, k = 1) => {
   const g = p.g;
-  for (let i = 0; i < 34; i++) {
-    const x = (hsh(i, 21) * 680 + t * 90) % 640 - 20, y = (hsh(i, 22) * 600 + t * 1500 * (0.8 + 0.4 * hsh(i, 23))) % 640 - 40;
-    g.strokeStyle = `rgba(220,236,250,${0.35 + 0.35 * hsh(i, 24) * k})`; g.lineWidth = 3 + 2 * hsh(i, 25);
-    g.beginPath(); g.moveTo(x, y); g.lineTo(x - 14, y + 70); g.stroke();
+  for (let i = 0; i < 90; i++) {
+    const x = (hsh(i, 21) * 680 + t * 90) % 640 - 20, y = (hsh(i, 22) * 600 + t * 1500 * (0.8 + 0.4 * hsh(i, 23))) % 640 - 40, L = 22 + 26 * hsh(i, 26);
+    g.strokeStyle = `rgba(225,238,250,${(0.25 + 0.35 * hsh(i, 24)) * k})`; g.lineWidth = 1.2 + 1.3 * hsh(i, 25);
+    g.beginPath(); g.moveTo(x, y); g.lineTo(x - L * 0.2, y + L); g.stroke();
   }
 };
 /** sea spray / salt mist puffs (soft) */

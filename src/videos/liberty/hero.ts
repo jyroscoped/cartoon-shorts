@@ -22,7 +22,7 @@ const lerp3 = (a: number[], b: number[], k: number) => a.map((v, i) => v + (b[i]
 
 // ---------------- the patina ----------------
 export const PAT_LEVELS = 20;
-const NEW = [222, 136, 84], DULL = [150, 96, 66], DARK = [98, 64, 48], GREEN = [98, 170, 164], GREEN_L = [142, 202, 192], GREEN_D = [66, 130, 128];
+const NEW = [222, 136, 84], DULL = [132, 88, 66], DARK = [92, 62, 50], GREEN = [98, 170, 164], GREEN_L = [142, 202, 192], GREEN_D = [66, 130, 128];
 /** the painted copper skin at level L (0..20): base copper ageing, then green streaks running down from the top (v = 1) */
 const patTex = (L: number) => ctex("patina" + L, 256, 256, (g) => {
   const p = L / PAT_LEVELS, im = g.createImageData(256, 256);
