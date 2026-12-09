@@ -101,7 +101,7 @@ const buildTunnel = (root: THREE.Object3D, kit: Kit) => {
   // the dark opening: an arch of black just inside the portal (cameras all stand at +x, so the train behind it is hidden)
   const sh = new THREE.Shape(); sh.moveTo(-w2 + 1.4, 0); sh.lineTo(w2 - 1.4, 0); sh.lineTo(w2 - 1.4, PORTAL_H - (w2 - 1.4)); sh.absarc(0, PORTAL_H - (w2 - 1.4), w2 - 1.4, 0, Math.PI, false); sh.lineTo(-w2 + 1.4, 0);
   const dark = new THREE.Mesh(new THREE.ShapeGeometry(sh, 20).rotateY(Math.PI / 2), new THREE.MeshBasicMaterial({ color: "#100c14" }));
-  dark.position.set(tx - 0.6, D0 - 0.4, tz); root.add(dark);
+  dark.position.set(tx - 0.6, D0 - 0.4, tz); dark.scale.set(1, 1.06, 1.04); root.add(dark);
   const rim = new THREE.Mesh(new THREE.PlaneGeometry(PORTAL_W, PORTAL_H).rotateY(Math.PI / 2), new THREE.MeshBasicMaterial({ color: "#000000", transparent: true, opacity: 0 }));
   void rim;
 };
@@ -317,7 +317,7 @@ const buildRoom = (root: THREE.Object3D, o: V3, key: string, base: string, strip
   b.add(boxGeo(V(-X, 0, Z1 + 0.05), V(X, H + 0.2, Z1 + 0.25)), lam("roomOuter", () => ({ color: "#5a4a40" })), m);
   b.build(root, false);
   // warm light pools: under the hanging lamp, by the wall lamps, the window patch on the floor, the candle on the desk
-  glowPlane(root, [o[0] - 0.8, o[1] + 0.012, o[2] - 1.0], 3.4, 3.0, true, dusk ? 0.35 : 0.22);
+  glowPlane(root, [o[0] - 0.8, o[1] + 0.012, o[2] - 1.0], 4.2, 3.8, true, dusk ? 0.5 : 0.5);
   for (const lx of [-3.4, 3.4]) glowPlane(root, [o[0] + lx * 0.98, o[1] + 2.4, o[2] + 1.2], 1.6, 1.6, false, 0.5, lx < 0 ? Math.PI / 2 : -Math.PI / 2);
   glowPlane(root, [o[0] + 2.4, o[1] + 0.012, o[2] - 1.6], 2.2, 2.8, true, dusk ? 0.1 : 0.35);
   glowPlane(root, [o[0] + 1.9, o[1] + 0.81, o[2] - 0.6], 1.0, 1.0, true, dusk ? 0.5 : 0.2);

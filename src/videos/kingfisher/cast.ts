@@ -407,7 +407,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
     case "newtrain": {
       const n = posesAt(16, f).nose;
       speedLines(out, t, n, 0.5);
-      [[n - 30, 8.0, 0], [n - 24, 8.4, 4], [n - 40, 8.2, 5]].forEach(([x, z, k], i) =>
+      [[334, 7.4, 0], [331, 6.8, 4], [337, 8.0, 5]].forEach(([x, z, k], i) =>
         man(out, cam, FOLK[k], [x, D0, z], t, f >= W.new - 2 + i * 2 ? (i % 2 ? "laugh" : "grin") : "smile", { look: -1, wave: f >= W.new - 2 + i * 2 ? 0.9 : undefined }, [W.new], 1.8));
       sparkAt(out, f, W.pointed - 2, [n - 1, BODY_Y + 1.7, 1.8], 0.6);
       break;
@@ -439,8 +439,8 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
       const at = En([-0.6, 0, 0.6]);
       man(out, cam, NAK_BIRD, at, t, f >= W.fly - 2 ? "laugh" : f >= W.part2 - 2 ? "grin" : "smile", { look: -1, wave: f >= W.fly - 2 ? 0.8 : undefined }, [W.part2, W.fly], 1.6);
       const up = clamp01((f - W.fly + 2) / 40), fl = up > 0;
-      bird(out, En([-2.0 - 1.5 * up, 1.27 + 2.2 * up, -2.6 - up]), fl ? 2 : 0, t, 0.42);
-      owlAt(out, En([-3.4 - 2.0 * up, 1.42 + 2.6 * up, -2.6 - up]), fl ? 2 : 0, t, 0.7);
+      bird(out, En([-2.0 - 1.5 * up, 1.32 + 2.2 * up, -2.6 - up]), fl ? 2 : 0, t, 0.8);
+      owlAt(out, En([-3.4 - 2.0 * up, 1.55 + 2.6 * up, -2.6 - up]), fl ? 2 : 0, t, 1.1);
       sparkAt(out, f, W.kingfisher2 - 2, En([-2.0, 1.7, -2.5]), 0.35);
       sparkAt(out, f, W.owl - 2, En([-3.4, 1.9, -2.5]), 0.35);
       break;

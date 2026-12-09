@@ -46,18 +46,16 @@ const SUN_SHOT: Record<number, { az?: number; el?: number }> = {};
 /** world-fixed sun: [x, z] toward the sun, elevation (deg). The stick's drawn shadow falls along (-1, 0, -0.3), so the sun
  *  stands at +x, +0.3z: high at Alexandria's noon, straight overhead at Syene (no shadows), low and golden at the end */
 const SUN_WORLD: Record<number, [number, number, number]> = {
-  8: [0.96, 0.29, 58], 9: [0.96, 0.29, 58], 10: [0.96, 0.29, 58], 19: [0.96, 0.29, 58],
-  5: [0.6, 0.4, 87], 6: [0.6, 0.4, 88], 7: [0.6, 0.4, 87],
-  21: [-0.55, -0.83, 10],
+  20: [-0.3, -0.95, 10], // golden: a low sun behind the fence and the birds, long shadows running toward the lens
 };
 /** this short's light: a warm (not orange) afternoon with deeper cool shade, and a honey (not orange) golden hour */
 const OVR: Partial<Record<LightName, Partial<LightPreset>>> = {
   day: { lit: [1.72, 1.52, 1.22], shade: [0.14, 0.14, 0.27], charTint: [1.0, 0.95, 0.9], sunCol: "#fff0d8", fog: "#cdd6de" },
-  golden: { lit: [1.36, 0.94, 0.5], shade: [0.26, 0.21, 0.32], charTint: [1.0, 0.9, 0.74], sunCol: "#ffcf96", fog: "#f2cf9e", sunDisc: "#ffdca0", fogNear: 70, fogFar: 700 },
+  golden: { lit: [1.45, 0.92, 0.46], shade: [0.24, 0.18, 0.34], charTint: [1.0, 0.88, 0.72], sunCol: "#ffb978", fog: "#f4b88e", sunDisc: "#ffd08a", fogNear: 90, fogFar: 900 },
 };
 const SKY: Partial<Record<LightName, { c: string[]; e: number[] }>> = {
   day: { c: ["#d6dde4", "#bccfe4", "#94b6de", "#6c9ad6", "#5086cc"], e: [0, 3, 9, 18, 40] },
-  golden: { c: ["#fbd497", "#f6c88e", "#ecbf8e", "#d3b89c", "#a3aebc"], e: [0, 4, 10, 20, 40] },
+  golden: { c: ["#ffc27a", "#ffab70", "#f08f7c", "#c3869e", "#7f86b4"], e: [0, 4, 10, 20, 40] },
 };
 const smokeTex = () => ctex("smoke", 256, 256, (g) => {
   const p = new Pen(g);

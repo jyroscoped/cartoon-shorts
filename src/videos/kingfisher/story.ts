@@ -43,7 +43,7 @@ export const TUN: V3 = [0, D0, 0];
 export const PORTAL_H = 9.5, PORTAL_W = 13;
 /** the train: body bottom BODY_Y, height BODY_H, width BODY_W, cars CAR_L long; the roof arm (pantograph) sits on the
  *  second car, PANTO_BACK metres behind the nose; the contact wire at WIRE_Y */
-export const BODY_Y = D0 + 0.85, BODY_H = 3.2, BODY_W = 3.2, CAR_L = 24, CARS = 5, PANTO_BACK = 45, WIRE_Y = BODY_Y + BODY_H + 1.25;
+export const BODY_Y = D0 + 0.66, BODY_H = 3.2, BODY_W = 3.2, CAR_L = 24, CARS = 5, PANTO_BACK = 45, WIRE_Y = BODY_Y + BODY_H + 1.25;
 /** the resident's house by the tunnel mouth (door faces the line, -z) */
 export const HOUSE: V3 = [30, D0, 18];
 /** the river where Nakatsu watches the kingfisher (flows along x; water for |z - 800| < RIV_W / 2) */
@@ -172,14 +172,14 @@ const CAMS: Record<number, Key[]> = {
   1: [{ f: 0, s: cam(0, Tn([40, 2.2, 30]), Tn([6, 4.6, 0]), 50, -0.04, 0.0024, 0.006) },
     { f: W.boom - 4, dur: 14, s: cam(W.boom - 4, Tn([36, 2.0, 26]), Tn([8, 4.2, 0]), 46, -0.06, 0.002, 0.004) }],
   // 2 the valley: the old blunt-nosed train racing along the embankment between the rice fields, the camera pacing it
-  2: [{ f: 104, cut: true, s: (f) => { const n = posesAt(2, f).nose; return { pos: [n - 30 + 0.08 * (f - 104), 2.6, 22], look: [n - 22, 2.8, 0], fov: 46, roll: 0.03 }; } }],
+  2: [{ f: 104, cut: true, s: (f) => { const n = posesAt(2, f).nose; return { pos: [n - 34 + 0.08 * (f - 104), 4.2, 36], look: [n - 22, 4.6, 0], fov: 50, roll: 0.03 }; } }],
   // 3 the tunnel mouth from the line side: BANG as the nose clears the portal; the villagers cover their ears
   3: [{ f: 206, cut: true, s: cam(206, Tn([30, 1.7, 21]), Tn([4, 4.0, 0]), 48, 0.04, 0.002, 0.005) },
     { f: W.giant - 4, dur: 18, s: cam(W.giant - 4, Tn([33, 1.6, 23]), Tn([24, 2.0, 15]), 44, 0.03, 0.002, 0.004) }],
   // 4 the engineering office: the boss hands Nakatsu the job
-  4: [{ f: 330, s: cam(330, Rm([1.5, 1.55, 3.0]), Rm([-0.4, 1.35, -1.2]), 48, -0.03, 0.002, 0.005) }],
+  4: [{ f: 330, s: cam(330, Rm([1.6, 1.55, 3.6]), Rm([0.1, 1.35, -1.2]), 48, -0.03, 0.002, 0.005) }],
   // 5 closer on Nakatsu: make it quieter, without slowing it down
-  5: [{ f: 420, cut: true, s: cam(420, Rm([0.2, 1.5, 1.8]), Rm([-0.75, 1.55, -1.2]), 44, 0.04, 0.0022, 0.005) }],
+  5: [{ f: 420, cut: true, s: cam(420, Rm([0.1, 1.5, 1.4]), Rm([-0.75, 1.5, -1.2]), 36, 0.04, 0.0022, 0.005) }],
   // 6 on the river bank at weekends: Nakatsu the birdwatcher
   6: [{ f: 472, s: cam(472, Rv([5.0, 1.5, 14.2]), Rv([1.0, 1.3, 7.6]), 48, 0.03, 0.002, 0.005) }],
   7: [{ f: 524, s: SC(524) }],
@@ -209,7 +209,7 @@ const CAMS: Record<number, Key[]> = {
   19: [{ f: 1642, s: crane(1642, [640 - PANTO_BACK + 9, 5.2, 9], [640 - PANTO_BACK + 6.5, 6.4, 6.5], [640 - PANTO_BACK, 4.6, 0], [640 - PANTO_BACK, 5.0, 0], 46, 80, 0.04) }],
   // 20 golden: Nakatsu by the fence, the two birds on the posts, the new train gliding past below
   20: [{ f: 1728, s: cam(1728, En([-1.0, 1.6, 7.4]), En([-1.9, 1.7, -2.6]), 50, -0.03, 0.0016, 0.004) },
-    { f: W.still - 6, dur: 18, s: cam(W.still - 6, En([-1.0, 1.7, 6.6]), En([-1.6, 1.9, -2.6]), 48, -0.03, 0.0014, 0.003) }],
+    { f: W.still - 6, dur: 18, s: cam(W.still - 6, En([0.6, 1.75, 3.6]), En([-1.5, 1.75, -1.6]), 46, -0.03, 0.0014, 0.003) }],
 };
 
 // impact kicks: image offset flips sign every frame, decays to 0 in 7 f
@@ -240,7 +240,7 @@ export const DOF: Dof[] = [
   { f: 0, cInf: 3 }, { f: 104, cInf: 3 }, { f: 206, cInf: 4 }, { f: W.giant - 4, dur: 14, cInf: 8 }, { f: 330, cInf: 8 }, { f: 420, cInf: 11 },
   { f: 472, cInf: 7 }, { f: 524, cInf: 10 }, { f: 870, cInf: 7 }, { f: W.kingfisher - 30, dur: 20, cInf: 12 }, { f: 970, cInf: 12 },
   { f: 1096, cInf: 10 }, { f: 1158, cInf: 8 }, { f: 1254, cInf: 10 }, { f: 1332, cInf: 5 }, { f: 1452, cInf: 4 }, { f: W.and - 4, dur: 14, cInf: 8 },
-  { f: 1558, cInf: 8 }, { f: 1642, cInf: 6 }, { f: 1728, cInf: 9 },
+  { f: 1558, cInf: 8 }, { f: 1642, cInf: 6 }, { f: 1728, cInf: 9, focus: () => En([-0.6, 1.6, 0.6]) },
 ];
 export const dofAt = (f: number) => {
   let i = 0; while (i + 1 < DOF.length && f >= DOF[i + 1].f) i++;
