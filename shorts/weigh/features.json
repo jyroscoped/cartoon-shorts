@@ -1,0 +1,32 @@
+{
+  "name": "weigh",
+  "title": "How Heavy Is the Earth?",
+  "title_words": 5,
+  "hook": "How do you weigh a planet? Ask the shyest man in London.",
+  "hook_words": 12,
+  "ending": "Weighed by the shyest man in London. Without ever setting foot in the room.",
+  "lines": 22,
+  "script_words": 255,
+  "duration_s": 70.0,
+  "wps": null,
+  "verifier_r1": 5.4,
+  "verifier_r2": 6.0,
+  "video_id": "INZEq1LrNiw",
+  "uploaded_at": "2026-12-09T17:30:01+00:00",
+  "labels": {
+    "hook_type": "question",
+    "title_style": "question",
+    "ending_type": "callback-twist",
+    "year": 1797,
+    "place": "England",
+    "mechanism": "gravity",
+    "danger_or_death": false,
+    "animal_character": false,
+    "thumb_source": "frame",
+    "thumb_subject": "face",
+    "thumb_face_emotion": "joy",
+    "thumb_text": "none",
+    "thumb_palette": "warm",
+    "variant": "v1"
+  }
+}
