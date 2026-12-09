@@ -3,6 +3,9 @@ Part of AUTOMATE.md: read AUTOMATE.md first. Planning uses `docs/plan.md` (which
 
 > Follow AUTOMATE.md in FULL AUTO mode. COUNT: 5.
 
+Add `TEST-MODE.` at the end of the line to run with the v2 rules in `docs/test-mode.md` (publish queue, hook and
+topic rules, titles, length test). A resumed run keeps TEST-MODE only if the resume line has it too.
+
 One message runs everything: BATCH PLAN (`docs/plan.md`) in `auto` mode, then BATCH BUILD (AUTOMATE.md) for every row, each short uploaded PRIVATE
 as soon as it is done, then the summary. Never ask the user anything and never wait for an answer. (`BATCH ALL` is an
 old name for this mode.) The run is resumable: every step is recorded in git and `out/`, so any later session with

@@ -33,6 +33,7 @@ note per review in `reviews/`. What each short *is* (hook, title, era, mechanism
 | thumb_face_emotion | shock, fear, joy, anger, calm, none |
 | thumb_text | none, or the number of words on it |
 | thumb_palette | bright-contrast, warm, cool, dark, muted |
+| variant | v1 (default rules; no label = v1), v2 (built in TEST-MODE, `docs/test-mode.md`), v2-cut (30-45 s cut of a v2 short) |
 
 Automatic fields (from `scripts/short_features.py`): title words, hook words and seconds, script words, duration, words/s,
 verifier overall per round. A new label may be added when a review suspects it matters. Backfill it for every short.

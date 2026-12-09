@@ -1,5 +1,7 @@
 # Planning: topics, scripts, batch plan
 Part of AUTOMATE.md: read AUTOMATE.md first. Used in two-stops/auto single runs (Phases 1-2) and in BATCH PLAN.
+If (and only if) the start line ends with `TEST-MODE`, `docs/test-mode.md` replaces the topic scoring, beat formula,
+title and COUNT rules below.
 
 ## Phase 1: topic (STOP in two-stops mode)
 - If TOPIC is `suggest 5`: research 5 true stories with a visible physical cause and effect, a simple everyday

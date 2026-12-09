@@ -10,10 +10,13 @@ https://github.com/jyroscoped/cartoon-shorts (branch `claude/cartoon-short` or a
 | build the next queued short | `Follow AUTOMATE.md in BATCH BUILD mode.` | this file only |
 | everything hands-free, uploads PRIVATE | `Follow AUTOMATE.md in FULL AUTO mode. COUNT: 5.` | this file + `docs/full-auto.md` (+ plan, review) |
 | pick a stopped FULL AUTO run back up | `Follow AUTOMATE.md in FULL AUTO mode. RESUME ONLY.` | this file + `docs/full-auto.md` |
+| any line above with the v2 test rules | the same line ending in `TEST-MODE.`, e.g. `Follow AUTOMATE.md in FULL AUTO mode. COUNT: 4. TEST-MODE.` | as that line + `docs/test-mode.md` |
 
 `TOPIC` = a story idea, or `suggest 5`. `MODE` = `two-stops` (you approve the topic and the script) or `auto` (Claude
 picks the top-scoring topic and approves its own script; it still stops if a fact cannot be sourced).
 Read only the files your mode lists.
+**TEST-MODE is opt-in.** Only when the start line ends with `TEST-MODE` also read `docs/test-mode.md` and apply it
+(it overrides the rules it names, for that run only). Without it, never read or apply `docs/test-mode.md`.
 
 ## Session names (every mode)
 Name the session before any other work, and rename it when the short or the task changes. Set the title with the
