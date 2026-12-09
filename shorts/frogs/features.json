@@ -1,0 +1,32 @@
+{
+  "name": "frogs",
+  "title": "The Frog That Wasn't Electric",
+  "title_words": 5,
+  "hook": "The world's first battery was built to win an argument. About frog legs.",
+  "hook_words": 13,
+  "ending": "The frog was electric. Just not electric enough to power anything.",
+  "lines": 22,
+  "script_words": 253,
+  "duration_s": 68.167,
+  "wps": null,
+  "verifier_r1": 5.0,
+  "verifier_r2": 5.25,
+  "video_id": "lHGrMO3QIRU",
+  "uploaded_at": "2026-12-09T16:21:55+00:00",
+  "labels": {
+    "hook_type": "surprising-claim",
+    "title_style": "paradox",
+    "ending_type": "callback-twist",
+    "year": 1791,
+    "place": "Italy",
+    "mechanism": "electrochemistry",
+    "danger_or_death": false,
+    "animal_character": true,
+    "thumb_source": "frame",
+    "thumb_subject": "face",
+    "thumb_face_emotion": "shock",
+    "thumb_text": "none",
+    "thumb_palette": "warm",
+    "variant": "v1"
+  }
+}
