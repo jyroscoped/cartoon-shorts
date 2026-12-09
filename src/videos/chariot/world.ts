@@ -1,6 +1,5 @@
-// The whole film as one three.js scene: sky, the sets (sets.ts: the courtyard before the Library of Alexandria, the
-// Library room and the well at Syene), the stick and its drawn noon shadow posed every frame from the story (hero.ts),
-// smoke, clouds and the cast.
+// The whole film as one three.js scene: sky, the sets (sets.ts: the Dutch beach, the sea and the dunes, Stevin's
+// study), the sailing wagon posed every frame from the story (hero.ts), clouds and the cast.
 // update(id, f, camera) poses everything for shot `id` at frame f (pure function of id + f).
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
@@ -46,7 +45,7 @@ const SUN_SHOT: Record<number, { az?: number; el?: number }> = {};
 /** world-fixed sun: [x, z] toward the sun, elevation (deg). The stick's drawn shadow falls along (-1, 0, -0.3), so the sun
  *  stands at +x, +0.3z: high at Alexandria's noon, straight overhead at Syene (no shadows), low and golden at the end */
 const SUN_WORLD: Record<number, [number, number, number]> = {
-  20: [0.45, 0.89, 11], // golden: a low sun over the camera shoulder, warming the shed front
+  22: [-0.35, 0.94, 12], // golden: a low sun behind the camera, warming the wagon's sails and the watchers
 };
 /** this short's light: a warm (not orange) afternoon with deeper cool shade, and a honey (not orange) golden hour */
 const OVR: Partial<Record<LightName, Partial<LightPreset>>> = {

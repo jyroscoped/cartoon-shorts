@@ -1,8 +1,8 @@
-// Effect drawings for "How Heavy Is the Earth?" (flat ink cards, no words or numerals): a balance scale, little lead
-// balls and pull arrows, a folded note, thought-bubble icons (the Earth on a scale, a big arrow beside a tiny one, a big
-// lead ball beside two little men), and the explainer cards (a planet dropped on a scale; Michell's blueprint; everything
-// pulls on everything; you and your phone; the twist, then the Earth's pull; the Earth against water).
-// Older drawings from earlier shorts are kept below for reuse.
+// Effect drawings for "A Wagon Gone With the Wind" (flat ink cards, no words or numerals): a galloping horse, the sailing
+// wagon as an icon, thought-bubble icons (dividers and a triangle, a cog, a flat beach in the wind, a red hand for stop),
+// and the explainer cards (a sail plus wheels makes a wagon; air on the move shoving a box; an umbrella in a gale
+// dragging a man; an umbrella turned on its side is a sail; a small sail and a big one; the coast from Scheveningen to
+// Petten and a clock; the famous print; the model in its glass case). Older drawings from earlier shorts are kept for reuse.
 import { Pen, INK, fxBurst, fxSplash } from "../../engine/toon";
 type P2 = [number, number];
 const TAU = Math.PI * 2;
@@ -96,6 +96,12 @@ export const fxBubble = (p: Pen, pop: number, kind: string, t = 0) => popIn(p, p
   else if (kind === "weak") { arrow(p, 120, 150, 410, 150, 54, RED, 7); arrow(p, 240, 260, 282, 260, 14, RED, 4); }
   else if (kind === "twomen") { ball(p, 160, 210, 70); p.poly([[240, 196], [262, 196], [262, 224], [240, 224]], INK, 0); manIcon(p, 320, 250, 0.55, "#5a7a9a"); manIcon(p, 400, 250, 0.55, "#9a6a4a"); }
   else if (kind === "note") noteIcon(p, 260, 200, 0.9);
+  else if (kind === "compass") { p.line([[260, 90], [200, 300]], SILVER, 16); p.line([[260, 90], [330, 300]], SILVER, 16); p.ell(260, 90, 18, 18, BRASS, 5); p.poly([[150, 300], [380, 300], [380, 140]], null, 8); }
+  else if (kind === "cog") { const g = p.g; g.save(); g.translate(260, 190); g.rotate(t * 2); for (let k = 0; k < 10; k++) { const a = (k / 10) * TAU; p.poly([[95 * Math.cos(a - 0.12), 95 * Math.sin(a - 0.12)], [125 * Math.cos(a - 0.08), 125 * Math.sin(a - 0.08)], [125 * Math.cos(a + 0.08), 125 * Math.sin(a + 0.08)], [95 * Math.cos(a + 0.12), 95 * Math.sin(a + 0.12)]], "#9aa6b4", 5); } p.ell(0, 0, 100, 100, "#9aa6b4", 7); p.ell(0, 0, 36, 36, "#ffffff", 6); g.restore(); }
+  else if (kind === "maths") { p.poly([[130, 290], [390, 290], [390, 110]], "#bfe3f5", 8); p.poly([[360, 290], [390, 290], [390, 260], [360, 260]], null, 5); p.ell(200, 140, 50, 50, null, 8); }
+  else if (kind === "beach") { p.poly([[70, 230], [460, 230], [460, 300], [70, 300]], SAND, 0); waves(p, 70, 460, 230, 8, 70, SEA_C, 12, t); fxWind(p, t, 1); }
+  else if (kind === "stop") { p.ell(260, 190, 120, 120, RED, 9); p.poly([[200, 160], [320, 160], [320, 220], [200, 220]], "#ffffff", 0); }
+  else if (kind === "wagon") wagonIcon(p, 260, 270, 0.62, 1, t);
   else if (kind === "coin") { p.ell(260, 190, 46, 46, BRASS, 8); p.ell(260, 190, 28, 28, null, 4); }
   else for (let i = 0; i < 3; i++) { const x = 150 + i * 100, y = 230 - i * 50, k = 0.6 + 0.25 * i; p.line([[x - 30 * k, y - 30 * k], [x + 30 * k, y - 30 * k], [x - 30 * k, y + 30 * k], [x + 30 * k, y + 30 * k]], BLUE, 12 * k); }
 });
@@ -869,5 +875,193 @@ export const fxDensityCard = (p: Pen, u: number, t: number) => {
     p.poly([[160, y0], [160 + 560 * a, y0], [160 + 560 * a, y0 + 70], [160, y0 + 70]], "#6e7a66", 6);
     p.poly([[160, y0 + 120], [160 + 566 * a, y0 + 120], [160 + 566 * a, y0 + 190], [160, y0 + 190]], "#3f6fb5", 6);
     if (u > 0.82) p.line([[620, 1290], [680, 1340], [790, 1220]], "#4aa04a", 30);
+  }
+};
+
+// ======================================================================== chariot
+const SAIL_C = "#f2e8d2", HULL_C = "#2f6a8a", GOLD = "#e8b440", SPOKE = "#6e4a32";
+/** the sailing wagon side on (bow to the right), ground at y; fill 0..1 bellies the sails; t spins the wheels */
+export const wagonIcon = (p: Pen, x: number, y: number, k: number, fill: number, t = 0, sail: number | null = null) => {
+  const S = (dx: number, dy: number): P2 => [x + dx * k, y + dy * k];
+  const wheel = (dx: number) => {
+    p.ell(x + dx * k, y - 70 * k, 70 * k, 70 * k, "#c49a70", 8 * k);
+    for (let i = 0; i < 4; i++) { const a = t * 6 + (i * Math.PI) / 4; p.line([[x + dx * k - 60 * k * Math.cos(a), y - 70 * k - 60 * k * Math.sin(a)], [x + dx * k + 60 * k * Math.cos(a), y - 70 * k + 60 * k * Math.sin(a)]], SPOKE, 7 * k, false); }
+    p.ell(x + dx * k, y - 70 * k, 16 * k, 16 * k, SPOKE, 5 * k);
+  };
+  // masts and sails (behind the hull)
+  const h = sail ?? 1;
+  for (const [mx, top, w, hh] of [[-20, -560, 200, 330], [150, -430, 140, 230]] as const) {
+    p.line([S(mx, -170), S(mx, top)], SPOKE, 12 * k);
+    const b = (20 + 70 * fill) * h, s0 = top + 40, s1 = top + 40 + hh * h, ww = w * h;
+    p.poly([S(mx - ww / 2 + 10, s0), S(mx + ww / 2 + 10, s0), S(mx + ww / 2 + 10 + b * 0.3, (s0 + s1) / 2), S(mx + ww / 2 + 10, s1), S(mx - ww / 2 + 10, s1), S(mx - ww / 2 + 10 + b * 0.3, (s0 + s1) / 2)], SAIL_C, 7 * k);
+    p.line([S(mx - ww / 2, s0), S(mx + ww / 2 + 20, s0)], SPOKE, 8 * k);
+  }
+  // the pennant
+  p.poly([S(-20, -560), S(70, -548), S(-20, -532)], ORANGE, 4 * k);
+  // hull: a long boat on wheels, gold strake, rail
+  p.poly([S(-260, -200), S(220, -200), S(300, -260), S(260, -110), S(-260, -110)], HULL_C, 8 * k);
+  p.line([S(-255, -150), S(250, -150)], GOLD, 10 * k, false);
+  p.line([S(-260, -235), S(220, -235)], SPOKE, 8 * k, false);
+  for (let i = 0; i <= 6; i++) p.line([S(-250 + i * 76, -235), S(-250 + i * 76, -200)], SPOKE, 6 * k, false);
+  wheel(-170); wheel(160);
+};
+/** a riding horse at full gallop, side on (nose to the right), in the 600 x 1000 body canvas (hooves at y 975), drawn
+ *  for a card scaled x2.2. ph = stride phase 0..1; tired = 0..1 (head down, tongue out, sweat) */
+export const galloper = (p: Pen, ph: number, seed: number, tired = 0) => {
+  const COATS: [string, string][] = [["#a0603a", "#3a2620"], ["#e8dcc0", "#c9b48a"], ["#4a3a3e", "#1d1b22"], ["#c98a4a", "#8a4a22"]];
+  const [COAT, MANE] = COATS[seed % COATS.length], HOOF = "#2b2328", SADDLE = "#7a2a2a";
+  const a = ph * TAU, bob = 14 * Math.sin(a * 2);
+  const g = p.g; g.save(); g.translate(0, -bob);
+  const leg = (hx: number, off: number, col: string) => {
+    const s = Math.sin(a + off), c = Math.cos(a + off), fx = hx + 110 * s, lift = Math.max(0, c) * 90;
+    const fy = 962 - lift + bob, kx = (hx + fx) / 2 - 30 * c, ky = (720 + fy) / 2 - 10;
+    p.line([[hx, 720], [kx, ky], [fx, fy]], col, 32);
+    p.ell(fx, fy + 4, 20, 10, HOOF, 4);
+  };
+  const far = "#00000000";
+  void far;
+  leg(170, 0.6, "#5a3a2a"); leg(420, 2.2, "#5a3a2a");
+  // tail streaming back
+  p.line([[110, 640], [40, 620 + 20 * Math.sin(a * 2)], [0, 660]], MANE, 30);
+  // barrel and rump, chest
+  p.ell(290, 670, 190, 88, COAT, 7);
+  p.ell(140, 650, 78, 74, COAT, 0);
+  // neck stretched forward, head low when tired
+  const hx = 560 - 10 * tired, hy = 560 + 90 * tired + 10 * Math.sin(a * 2), ha = 0.15 + 0.55 * tired;
+  p.poly([[400, 600], [450, 590], [hx - 30, hy - 40], [hx + 10, hy + 10], [hx - 40, hy + 50], [470, 730], [410, 720]], COAT, 7);
+  g.save(); g.translate(hx, hy); g.rotate(ha);
+  p.poly([[-50, -40], [70, -10], [95, 20], [80, 48], [-20, 42], [-60, 10]], COAT, 7);
+  p.ell(78, 30, 18, 12, "rgba(0,0,0,0.25)", 0); p.dot(84, 28, 5);
+  if (tired > 0.4) { p.arc(5, -4, 12, 6, 20, 160, 6, INK); p.poly([[60, 44], [76, 80], [50, 60]], "#e2687a", 4); }
+  else { p.ell(6, -6, 9, 10, "#ffffff", 4); p.dot(9, -6, 5); }
+  p.poly([[-36, -34], [-50, -86], [-12, -38]], COAT, 5);
+  g.restore();
+  // mane flying back
+  for (let i = 0; i < 4; i++) p.line([[hx - 30 - i * 40, hy - 40 + i * 12], [hx - 70 - i * 40, hy - 60 + i * 12 + 8 * Math.sin(a * 2 + i)]], MANE, 18, false);
+  // saddle cloth and saddle
+  p.poly([[230, 590], [350, 590], [340, 680], [240, 680]], SADDLE, 5);
+  p.ell(290, 595, 60, 20, "#4a2e22", 5);
+  if (tired > 0.4) for (const [x, y] of [[470, 520], [500, 500]] as const) p.ell(x, y, 8, 12, "#bfe3f5", 3);
+  leg(200, 3.6, COAT); leg(440, 5.2, COAT);
+  g.restore();
+};
+
+/** line 4: a ship's sail, plus wheels, makes the sailing wagon (u: sail at .4, wheels at .75, the wagon at .9) */
+export const fxIdeaCard = (p: Pen, u: number, t: number) => {
+  card(p, "#e6f0f6");
+  const sp = clamp01((u - 0.18) / 0.1), wp = clamp01((u - 0.72) / 0.1), cp = clamp01((u - 0.86) / 0.1);
+  popIn(p, sp, 250, 330, () => { waves(p, 110, 390, 450, 10, 70, SEA_C, 12, t); p.line([[250, 440], [250, 180]], SPOKE, 14); p.poly([[170, 200], [330, 200], [350, 300], [330, 400], [170, 400], [190, 300]], SAIL_C, 8); });
+  if (sp > 0.5) { p.line([[420, 300], [480, 300]], INK, 16, false); p.line([[450, 270], [450, 330]], INK, 16, false); }
+  popIn(p, wp, 660, 330, () => { for (const x of [600, 720]) { p.ell(x, 330, 60, 60, "#c49a70", 8); for (let i = 0; i < 4; i++) { const a = t * 3 + (i * Math.PI) / 4; p.line([[x - 50 * Math.cos(a), 330 - 50 * Math.sin(a)], [x + 50 * Math.cos(a), 330 + 50 * Math.sin(a)]], SPOKE, 7, false); } } });
+  if (wp > 0.5) { p.line([[400, 600], [500, 600]], INK, 14, false); p.line([[400, 640], [500, 640]], INK, 14, false); }
+  popIn(p, cp, 450, 1000, () => { p.poly([[80, 1240], [820, 1240], [820, 1300], [80, 1300]], SAND, 0); wagonIcon(p, 450, 1240, 1.0, 1, t); });
+};
+/** line 11: air on the move (dots drifting right), shoving a box along (u: the box moves from .6) */
+export const fxAirCard = (p: Pen, u: number, t: number) => {
+  card(p, "#e4f0fa");
+  const flow = clamp01((u - 0.2) / 0.2);
+  for (let i = 0; i < 70; i++) {
+    const h1 = hsh(i, 1), h2 = hsh(i, 2), x = 80 + ((h1 * 740 + t * 260 * flow) % 740), y = 160 + h2 * 1060;
+    if (x > 440 && x < 700 && y > 760 && y < 1020) continue;
+    p.ell(x, y, 13, 13, AIR, 4);
+    if (flow > 0.3) p.line([[x - 40 * flow, y], [x - 18, y]], "rgba(127,196,236,0.7)", 6, false);
+  }
+  const bx = 460 + 220 * ease((u - 0.6) / 0.3);
+  p.poly([[0, 1090], [900, 1090], [900, 1140], [0, 1140]], SAND, 0);
+  p.poly([[bx, 830], [bx + 220, 830], [bx + 220, 1090], [bx, 1090]], "#c49a70", 8);
+  p.line([[bx, 830], [bx + 220, 1090]], SPOKE, 6, false); p.line([[bx + 220, 830], [bx, 1090]], SPOKE, 6, false);
+  if (u > 0.58) for (const y of [880, 960, 1040]) arrow(p, bx - 170, y, bx - 20, y, 26, AIR, 5);
+};
+/** line 12: a man with an umbrella in a gale, dragged along (u: umbrella opens .1, gale .3, drag .65) */
+export const fxUmbrellaCard = (p: Pen, u: number, t: number) => {
+  card(p, "#dde6ee");
+  const open = ease(u / 0.12), gale = clamp01((u - 0.28) / 0.1), drag = ease((u - 0.63) / 0.3);
+  p.poly([[0, 1100], [900, 1100], [900, 1160], [0, 1160]], "#9aa0a8", 0);
+  for (let x = 40; x < 900; x += 120) p.line([[x, 1130], [x + 60, 1130]], "#ffffff", 6, false);
+  const mx = 300 + 330 * drag, lean = -0.35 * drag;
+  const g = p.g; g.save(); g.translate(mx, 1100); g.rotate(lean); g.translate(-mx, -1100);
+  manIcon(p, mx, 1100, 1.3, "#6a8a5a");
+  p.line([[mx + 40, 900], [mx + 110, 640]], INK, 9);
+  const R = 70 + 140 * open, cx = mx + 120, cy = 610;
+  g.save(); g.translate(cx, cy); g.rotate(1.15);
+  p.poly([[-R, 0], [-R * 0.7, -R * 0.55 * open], [0, -R * 0.75 * open], [R * 0.7, -R * 0.55 * open], [R, 0]], RED, 8);
+  g.restore(); g.restore();
+  if (gale > 0) for (let i = 0; i < 5; i++) { const y = 420 + i * 110, ph = (t * 1.5 + i * 0.3) % 1; arrow(p, 40 + 120 * ph, y, 220 + 120 * ph, y, 30, `rgba(127,196,236,${gale})`, 5); }
+  if (drag > 0.05) for (let i = 0; i < 3; i++) p.ell(mx - 60 - i * 50, 1095, 22 - i * 5, 10 - i * 2, "rgba(120,120,130,0.6)", 0);
+};
+/** line 13: the umbrella turns on its side and becomes the wagon's sail (u: turn .55-.75, the wagon .85) */
+export const fxSideCard = (p: Pen, u: number, t: number) => {
+  card(p, "#e6f0f6");
+  const turn = ease((u - 0.5) / 0.25), wag = clamp01((u - 0.8) / 0.12);
+  const g = p.g; g.save(); g.translate(450, 500); g.rotate(-turn * Math.PI / 2); g.scale(1 + 0.3 * turn, 1 + 0.3 * turn);
+  p.line([[0, 0], [0, 260]], INK, 12);
+  p.poly([[-230, 0], [-160, -120], [0, -170], [160, -120], [230, 0]], RED, 9);
+  g.restore();
+  for (let i = 0; i < 4; i++) { const y = 360 + i * 90, ph = (t * 1.2 + i * 0.25) % 1; arrow(p, 60 + 80 * ph, y, 200 + 80 * ph, y, 22, AIR, 5); }
+  popIn(p, wag, 450, 1150, () => { p.poly([[80, 1250], [820, 1250], [820, 1300], [80, 1300]], SAND, 0); wagonIcon(p, 450, 1250, 0.8, 1, t); });
+};
+/** line 14: a small sail catches a little air, a big sail catches lots and goes much further (u: more .3, harder .75) */
+export const fxSizeCard = (p: Pen, u: number, t: number) => {
+  card(p, "#e6f0f6");
+  const go = ease((u - 0.7) / 0.3);
+  for (const [y, s, n, dx] of [[560, 0.55, 2, 120], [1200, 1.0, 7, 380]] as const) {
+    p.poly([[60, y], [840, y], [840, y + 40], [60, y + 40]], SAND, 0);
+    const x = 260 + dx * go;
+    wagonIcon(p, x, y, 0.62, 1, t * (0.4 + s), s);
+    for (let i = 0; i < n; i++) { const yy = y - 250 * 0.62 - (i / Math.max(1, n - 1)) * 300 * s * 0.62, ph = (t * 1.3 + i * 0.37) % 1; if (u > 0.25 + i * 0.03) arrow(p, x - 330 + 60 * ph, yy, x - 210 + 60 * ph, yy, 18, AIR, 4); }
+  }
+};
+/** lines 16-17: the coast map (sea to the left), the wagon running north from the southern village to the northern one,
+ *  then a clock whose hand sweeps round twice (u: run .05-.4, ruler .5, clock .75-1) */
+export const fxRouteCard = (p: Pen, u: number, t: number) => {
+  card(p, "#efe6cc");
+  p.poly([[60, 60], [380, 60], [330, 400], [300, 800], [250, 1100], [240, 1344], [56, 1344]], "#7fb4d4", 0);
+  p.line([[380, 60], [330, 400], [300, 800], [250, 1100], [240, 1344]], "#d8c08a", 26, false);
+  waves(p, 80, 220, 500, 8, 60, "#ffffff", 6, t); waves(p, 80, 200, 900, 8, 60, "#ffffff", 6, t + 0.3);
+  const town = (x: number, y: number) => { p.poly([[x - 40, y], [x + 40, y], [x + 40, y - 50], [x - 40, y - 50]], "#b06a4c", 5); p.poly([[x - 12, y - 50], [x + 12, y - 50], [x + 12, y - 120], [x - 12, y - 120]], "#9a6450", 5); p.poly([[x - 18, y - 120], [x + 18, y - 120], [x, y - 170]], "#4a5a6a", 5); };
+  town(440, 1150); town(480, 330);
+  const run = ease((u - 0.05) / 0.35), py = 1080 - run * 700, px = 260 + 10 * (1 - run) + 0.08 * (1080 - py);
+  p.line([[255, 1080], [px, py]], RED, 10, false);
+  wagonIcon(p, px + 40, py + 20, 0.25, 1, t);
+  const rp = clamp01((u - 0.48) / 0.08);
+  if (rp > 0) { p.line([[650, 1080], [650, 1080 - 700 * rp]], INK, 10, false); for (const y of [1080, 380]) if (1080 - 700 * rp <= y) p.line([[620, y], [680, y]], INK, 10, false); }
+  const cp = clamp01((u - 0.72) / 0.08);
+  popIn(p, cp, 700, 1170, () => {
+    p.ell(700, 1170, 120, 120, "#ffffff", 9);
+    for (let i = 0; i < 12; i++) { const a = (i / 12) * TAU; p.line([[700 + 95 * Math.cos(a), 1170 + 95 * Math.sin(a)], [700 + 108 * Math.cos(a), 1170 + 108 * Math.sin(a)]], INK, 6, false); }
+    const sweep = ease((u - 0.78) / 0.2) * 2 * TAU - Math.PI / 2;
+    p.line([[700, 1170], [700 + 85 * Math.cos(sweep), 1170 + 85 * Math.sin(sweep)]], RED, 12);
+    p.line([[700, 1170], [700, 1110]], INK, 14);
+  });
+};
+/** line 18: the famous print: a framed engraving of the wagon, copies fanning out, stars round it (u: copies .35, stars .85) */
+export const fxPrintCard = (p: Pen, u: number, t: number) => {
+  card(p, "#ead8b8");
+  const fan = ease((u - 0.3) / 0.25);
+  for (let i = 3; i >= 1; i--) {
+    const g = p.g; g.save(); g.translate(450 + i * 90 * fan, 640 + i * 60 * fan); g.rotate(0.12 * i * fan);
+    p.poly([[-300, -230], [300, -230], [300, 230], [-300, 230]], "#f4ead2", 7); g.restore();
+  }
+  p.poly([[130, 380], [770, 380], [770, 900], [130, 900]], "#7a4a2a", 10);
+  p.poly([[170, 420], [730, 420], [730, 860], [170, 860]], "#f4ead2", 5);
+  p.poly([[180, 800], [720, 800], [720, 850], [180, 850]], "#e0cfa8", 0);
+  for (let y = 440; y < 800; y += 18) p.line([[180, y], [720, y]], "rgba(120,90,60,0.15)", 3, false);
+  wagonIcon(p, 470, 800, 0.72, 1, 0);
+  const st = clamp01((u - 0.82) / 0.1);
+  if (st > 0) for (let i = 0; i < 6; i++) { const a = (i / 6) * TAU + t * 0.6; sparkle(p, 450 + 380 * Math.cos(a), 640 + 420 * Math.sin(a), 46 * st, "#ffd23a"); }
+};
+/** lines 21: the little model in a glass case on a stand; dust and cobwebs gather as the years pass (u: dust from .5) */
+export const fxModelCard = (p: Pen, u: number, t: number) => {
+  card(p, "#e8e0d0");
+  p.poly([[250, 1000], [650, 1000], [620, 1300], [280, 1300]], "#7a5236", 8);
+  p.poly([[200, 960], [700, 960], [700, 1010], [200, 1010]], "#5a3a26", 7);
+  wagonIcon(p, 450, 940, 0.55, 0.6, 0);
+  p.poly([[200, 380], [700, 380], [700, 960], [200, 960]], "rgba(200,230,245,0.35)", 7);
+  p.line([[260, 420], [320, 600]], "rgba(255,255,255,0.8)", 10, false); p.line([[300, 420], [340, 520]], "rgba(255,255,255,0.8)", 6, false);
+  const dust = ease((u - 0.45) / 0.45);
+  if (dust > 0) {
+    for (let i = 0; i < 40 * dust; i++) p.ell(210 + hsh(i, 3) * 480, 380 + hsh(i, 4) * 10, 10, 6, "rgba(140,130,120,0.6)", 0);
+    for (const [cx, cy, s] of [[200, 380, 1], [700, 380, -1]] as const) for (let r = 40; r <= 140 * dust; r += 40) p.arc(cx, cy, r, r, s > 0 ? 0 : 90, s > 0 ? 90 : 180, 3, "rgba(90,90,100,0.7)");
+    for (let i = 0; i < 4; i++) { const y = 200 + ((t * 30 + i * 60) % 160); p.ell(200 + i * 160, y, 6, 6, "rgba(160,150,140,0.5)", 0); }
   }
 };
