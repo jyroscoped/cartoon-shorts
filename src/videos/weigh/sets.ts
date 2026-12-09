@@ -1,13 +1,13 @@
-// The sets of "The Frog That Wasn't Electric", our own storybook Bologna: a town of ochre and terracotta houses with
-// low red-tiled roofs and green shutters, two tall brick towers (one leaning), a domed church, green hills beyond;
-// Galvani's palazzo with its roof terrace, a tiled floor, lemon trees in pots and an iron railing along the edge; his
-// study and Volta's laboratory (one room plan each: a bench with jars and books, a desk by the window). The pile is
-// hero.ts, posed per frame.
+// The sets of "How Heavy Is the Earth?", our own storybook London of 1797: streets of brown and red brick terraces with
+// white sash windows, grey slate roofs and chimney stacks, a great grey dome far off; Cavendish's own house with its
+// black front door and fanlight; his garden at Clapham with lawns, trees, a brick boundary wall and the brick shed that
+// became the sealed experiment room, a telescope poking out of its front wall; inside, a study, a hall with the back
+// staircase, and the experiment room itself (one room plan each). The balance is hero.ts, posed per frame.
 import * as THREE from "three";
 import { Batch, V, lam, boxGeo, quad, tri, Kit, Ray, setSight, inTheWay, prop } from "../../engine/build";
 import { ctex, rng, planksHD, rep, jit, cobbleHD, grassHD, stoneHD, roofHD, waterNear } from "../../engine/paint";
 import { NOINK } from "../../engine/ink";
-import { D0, TER, TER_Y, RAIL_Z, RAIL_H, TOWER_A, TOWER_G, STUDY, LAB, ROOM_H, PropPose, V3 } from "./story";
+import { D0, HOME, GARDEN, TUBE, STUDY, HALL, LAB, ROOM_H, PropPose, V3 } from "./story";
 import { Hero } from "./hero";
 
 const TAU = Math.PI * 2;
@@ -51,116 +51,130 @@ const crate = (b: Batch, m: THREE.Matrix4, x: number, z: number, y = 0, s = 0.6,
 export const hgt = (_x: number, _z: number) => 0;
 
 // ---------------- the city ----------------
-const WALLS = ["#e8b878", "#d99a62", "#efcf98", "#d88a5a", "#e6bf88", "#c97a52"];
-const tileTex = () => ctex("terraTile", 256, 256, (g, r) => {
-  for (let y = 0; y < 256; y += 32) for (let x = 0; x < 256; x += 32) { g.fillStyle = jit(r, "#c8744a", 0.08); g.fillRect(x + 1, y + 1, 30, 30); }
+const BRICKS = ["#8a5444", "#94604c", "#7e4c40", "#9a6a54", "#8a5848", "#925448"];
+const brickTex = () => ctex("londonBrick", 256, 256, (g, r) => {
+  g.fillStyle = "#e8dccc"; g.fillRect(0, 0, 256, 256);
+  for (let y = 0, row = 0; y < 256; y += 16, row++) for (let x = (row % 2) * -16; x < 256; x += 32) { g.fillStyle = jit(r, "#f2eee8", 0.06); g.fillRect(x + 1, y + 1, 30, 14); }
 });
-/** an Italian town house: ochre / terracotta plaster, a low hipped roof of red tiles, rows of windows with green shutters */
-const ihouse = (b: Batch, x: number, z: number, w: number, d: number, h: number, si: number) => {
+const slate = () => lam("lroof", () => ({ map: roofHD("#5c6472", true), color: "#ffffff" }));
+const sash = () => lam("lsashFrame", () => ({ color: "#f4f1ea" }));
+const pane = () => lam("lpane", () => ({ color: "#2e3440" }));
+/** a Georgian brick terrace house, front facing +z (or -z when flip): flat brick front, white sash windows in rows,
+ *  a black door with a white surround at street level, a low slate roof behind a parapet, chimney stacks */
+const lhouse = (b: Batch, x: number, z: number, w: number, d: number, h: number, si: number, flip = false, door = true) => {
   const r2 = Math.max(w, d) / 2 + 1;
   if (inTheWay(x - r2, x + r2, D0, D0 + h + 3, z - r2, z + r2)) return;
-  const m = at([x, D0, z]);
-  const wall = lam("iwall" + (si % 6), () => ({ map: stoneHD("plasterHD", ["#fbf8f2", "#f4f0e6", "#f8f4ec", "#efe9dc"], "#e8e2d4"), color: WALLS[si % 6] }));
-  const roof = lam("iroof", () => ({ map: roofHD("#c0603a", true), color: "#ffffff" }));
-  b.add(boxGeo(V(-w / 2, 0, -d / 2), V(w / 2, h, d / 2), 3), wall, m);
-  // a hipped roof: a four-sided pyramid squashed low, eaves 0.6 m out
-  b.add(new THREE.ConeGeometry(Math.SQRT1_2, 1, 4, 1).rotateY(Math.PI / 4).scale(w + 1.2, Math.min(w, d) * 0.28, d + 1.2).translate(0, h + Math.min(w, d) * 0.14, 0), roof, m);
-  // windows on the four faces: dark panes with green shutters (only on the larger faces, rows every 3 m)
-  const pane = lam("iwin", () => ({ color: "#3a2e34" })), shut = lam("ishut", () => ({ color: "#4a7a4a" }));
-  for (const [nx, nz, len] of [[0, 1, w], [0, -1, w], [1, 0, d], [-1, 0, d]] as const) {
-    const n = Math.max(1, Math.floor(len / 2.6));
-    for (let k = 0; k < n; k++) for (let y = 2.0; y < h - 0.6; y += 3) {
-      const u = (k + 0.5) / n - 0.5, px = nx ? (nx * w) / 2 : u * len, pz = nz ? (nz * d) / 2 : u * len;
-      const sx = nx ? 0.06 : 0.8, sz = nx ? 0.8 : 0.06;
-      b.add(new THREE.BoxGeometry(sx, 1.3, sz).translate(px + nx * 0.03, y, pz + nz * 0.03), pane, m);
-      for (const s of [-1, 1]) b.add(new THREE.BoxGeometry(nx ? 0.08 : 0.36, 1.3, nx ? 0.36 : 0.08).translate(px + nx * 0.05 + (nx ? 0 : s * 0.6), y, pz + nz * 0.05 + (nx ? s * 0.6 : 0)), shut, m);
-    }
+  const m = new THREE.Matrix4().compose(V(x, D0, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, flip ? Math.PI : 0, 0)), V(1, 1, 1));
+  const wall = lam("lwall" + (si % 6), () => ({ map: rep(brickTex(), 1, 1), color: BRICKS[si % 6] }));
+  b.add(boxGeo(V(-w / 2, 0, -d), V(w / 2, h, 0), 2), wall, m);
+  b.add(new THREE.BoxGeometry(w + 0.1, 0.35, 0.25).translate(0, h - 0.2, 0.05), lam("lcornice", () => ({ color: "#ece4d4" })), m);
+  b.add(new THREE.ConeGeometry(Math.SQRT1_2, 1, 4, 1).rotateY(Math.PI / 4).scale(w - 0.4, 2.2, d - 0.4).translate(0, h + 1.0, -d / 2), slate(), m);
+  for (const sx of [-1, 1]) {
+    b.add(new THREE.BoxGeometry(1.0, 2.2, 0.7).translate(sx * (w / 2 - 0.6), h + 1.6, -d / 2), wall, m);
+    for (const k of [-0.25, 0.25]) b.add(new THREE.CylinderGeometry(0.11, 0.11, 0.45, 8).translate(sx * (w / 2 - 0.6) + k, h + 2.9, -d / 2), lam("lpot", () => ({ color: "#b8683e" })), m);
   }
-};
-/** a brick tower: a tall tapering shaft, a lean, a crenellated top */
-const tower = (b: Batch, o: V3, w: number, h: number, lean: number) => {
-  const brick = lam("towerBrick", () => ({ map: rep(cobbleHD(), 2, 16), color: "#c0704a" })), brickD = lam("towerBrickD", () => ({ color: "#9a5038" }));
-  const m = new THREE.Matrix4().compose(V(o[0], o[1], o[2]), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, 0, lean)), V(1, 1, 1));
-  const g = new THREE.CylinderGeometry(w * 0.62, w * 0.72, h, 4, 1).rotateY(Math.PI / 4).translate(0, h / 2, 0);
-  b.add(g, brick, m);
-  b.add(new THREE.BoxGeometry(w * 1.0, 1.2, w * 1.0).translate(0, h + 0.6, 0), brickD, m);
-  for (let k = 0; k < 4; k++) for (const s of [-1, 1]) {
-    const a = k < 2, off = (k % 2 ? 1 : -1) * w * 0.35;
-    b.add(new THREE.BoxGeometry(a ? 0.9 : 0.5, 1.1, a ? 0.5 : 0.9).translate(a ? off : s * w * 0.45, h + 1.7, a ? s * w * 0.45 : off), brickD, m);
+  const n = Math.max(2, Math.round(w / 1.9));
+  for (let k = 0; k < n; k++) for (let y = 1.6; y < h - 1.2; y += 3.1) {
+    const px = ((k + 0.5) / n - 0.5) * w;
+    if (door && y < 3 && Math.abs(px) < 1.2) continue;
+    b.add(new THREE.BoxGeometry(0.95, 1.75, 0.08).translate(px, y + 0.4, 0.02), sash(), m);
+    b.add(new THREE.BoxGeometry(0.75, 1.55, 0.1).translate(px, y + 0.4, 0.03), pane(), m);
+    b.add(new THREE.BoxGeometry(0.75, 0.05, 0.12).translate(px, y + 0.4, 0.04), sash(), m);
+    b.add(new THREE.BoxGeometry(1.05, 0.12, 0.16).translate(px, y - 0.5, 0.05), sash(), m);
   }
-  // a little roofed belfry on the tall one
-  if (h > 80) b.add(new THREE.ConeGeometry(w * 0.4, 4, 4).rotateY(Math.PI / 4).translate(0, h + 3.2, 0), lam("iroof", () => ({ map: roofHD("#c0603a", true), color: "#ffffff" })), m);
+  if (door) {
+    b.add(new THREE.BoxGeometry(1.5, 3.0, 0.12).translate(0, 1.5, 0.05), sash(), m);
+    b.add(new THREE.BoxGeometry(1.0, 2.2, 0.14).translate(0, 1.1, 0.06), lam("ldoor", () => ({ color: "#22222a" })), m);
+    b.add(new THREE.CylinderGeometry(0.5, 0.5, 0.15, 16, 1, false, -Math.PI / 2, Math.PI).rotateX(Math.PI / 2).translate(0, 2.45, 0.07), pane(), m);
+  }
 };
 const buildCity = (root: THREE.Object3D) => {
-  const b = new Batch(), r = rng(1791);
-  const ground = new THREE.Mesh(new THREE.PlaneGeometry(4000, 4000).rotateX(-Math.PI / 2), lam("cityGround", () => ({ map: rep(cobbleHD(), 400, 400), color: "#7e7268" })));
+  const b = new Batch(), r = rng(1797);
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(4000, 4000).rotateX(-Math.PI / 2), lam("cityGround", () => ({ map: rep(cobbleHD(), 400, 400), color: "#857a72" })));
   ground.position.set(0, D0 - 0.06, 0); ground.receiveShadow = true; root.add(ground);
-  // the town: blocks of houses on a loose grid round the palazzo, out to ~420 m, streets between
-  for (let gx = -420; gx <= 420; gx += 15) for (let gz = -440; gz <= 300; gz += 14) {
-    if (Math.abs(gx) < 17 && gz > -9 && gz < 18) continue; // the palazzo and its square
-    if (r() < 0.12) continue;
-    const w = 10 + r() * 3, d = 9 + r() * 3, h = 9 + r() * 6 + (Math.hypot(gx, gz) < 80 ? 2 : 0);
-    ihouse(b, gx + r() * 2, gz + r() * 2, w, d, h, Math.floor(r() * 60));
+  // blocks of terraces on a loose grid, out to ~420 m, streets between (the street of Cavendish's house is built below)
+  for (let gx = -420; gx <= 420; gx += 15) for (let gz = -440; gz <= 300; gz += 15) {
+    if (Math.abs(gx) < 75 && gz > -30 && gz < 40) continue;
+    if (r() < 0.1) continue;
+    const w = 10 + r() * 4, d = 9 + r() * 3, h = 10 + r() * 4;
+    lhouse(b, gx + r() * 2, gz + d / 2 + r() * 2, w, d, h, Math.floor(r() * 60), r() < 0.5, false);
   }
-  // the two towers and a great church with a dome
-  tower(b, TOWER_A, 7.5, 97, 0.012);
-  tower(b, TOWER_G, 6.5, 48, -0.05);
-  const domeM = lam("dome", () => ({ color: "#c46a44" })), church = lam("churchWall", () => ({ map: stoneHD("plasterHD", ["#fbf8f2", "#f4f0e6", "#f8f4ec", "#efe9dc"], "#e8e2d4"), color: "#e0b480" }));
-  b.add(new THREE.BoxGeometry(40, 26, 70).translate(80, D0 + 13, -260), church);
-  b.add(new THREE.CylinderGeometry(13, 13, 10, 24).translate(80, D0 + 31, -250), church);
-  b.add(new THREE.SphereGeometry(13, 24, 12, 0, TAU, 0, Math.PI / 2).translate(80, D0 + 36, -250), domeM);
-  b.add(new THREE.ConeGeometry(2, 6, 12).translate(80, D0 + 51, -250), domeM);
-  for (const [x, z, h] of [[-160, -300, 40], [200, -140, 34], [-260, -120, 30], [140, -380, 44]] as const) tower(b, [x, D0, z], 5, h, 0);
-  // green hills to the south, beyond the town
-  const hill = lam("hillGreen", () => ({ map: rep(grassHD(), 30, 30), color: "#8fb06a" })), hill2 = lam("hillGreen2", () => ({ color: "#7a9c6a" }));
-  for (const [x, z, rad, h, k] of [[-500, -900, 420, 160, 0], [200, -1000, 520, 200, 1], [800, -820, 380, 140, 0], [-1000, -700, 380, 130, 1], [1200, -600, 360, 120, 1]] as const)
-    b.add(new THREE.SphereGeometry(1, 24, 12, 0, TAU, 0, Math.PI / 2).scale(rad, h, rad * 0.7).translate(x, D0 - 2, z), k ? hill2 : hill);
+  // a great grey dome far off, a few church spires
+  const stone = lam("domeStone", () => ({ color: "#c8c4bc" })), lead = lam("domeLead", () => ({ color: "#8a929e" }));
+  b.add(new THREE.BoxGeometry(60, 30, 110).translate(-140, D0 + 15, -480), stone);
+  b.add(new THREE.CylinderGeometry(22, 24, 26, 32).translate(-140, D0 + 43, -470), stone);
+  b.add(new THREE.SphereGeometry(23, 32, 16, 0, TAU, 0, Math.PI / 2).scale(1, 1.25, 1).translate(-140, D0 + 56, -470), lead);
+  b.add(new THREE.CylinderGeometry(3, 4, 12, 12).translate(-140, D0 + 90, -470), stone);
+  b.add(new THREE.SphereGeometry(2.4, 12, 10).translate(-140, D0 + 98, -470), lam("brass", () => ({ color: "#d9a441" })));
+  for (const [x, z, h] of [[120, -300, 50], [-300, -200, 44], [260, -420, 56], [40, -380, 40]] as const) {
+    b.add(new THREE.BoxGeometry(7, h, 7).translate(x, D0 + h / 2, z), stone);
+    b.add(new THREE.ConeGeometry(4.6, 18, 4).rotateY(Math.PI / 4).translate(x, D0 + h + 9, z), lead);
+  }
   b.build(root, true);
 };
 
-// ---------------- the palazzo and its roof terrace ----------------
-const buildPalazzo = (root: THREE.Object3D, kit: Kit) => {
-  const b = new Batch(), m = at([TER[0], D0, TER[2]]), H = TER_Y - D0;
-  const wall = lam("palWall", () => ({ map: stoneHD("plasterHD", ["#fbf8f2", "#f4f0e6", "#f8f4ec", "#efe9dc"], "#e8e2d4"), color: "#e6b47c" }));
-  const stoneM = lam("palStone", () => ({ color: "#efe4cc" })), ironM = iron();
-  b.add(boxGeo(V(-9, 0, RAIL_Z), V(9, H - 0.02, 8), 3), wall, m);
-  // the terrace floor of terracotta tiles, a stone kerb round the edge
-  b.add(new THREE.BoxGeometry(18, 0.04, 14).translate(0, H, 1), lam("terraFloor", () => ({ map: rep(tileTex(), 6, 5), color: "#ffffff" })), m);
-  for (const [x0, z0, x1, z1] of [[-9, RAIL_Z, 9, RAIL_Z + 0.3], [-9, RAIL_Z, -8.7, 8], [8.7, RAIL_Z, 9, 8]] as const) b.add(boxGeo(V(x0, H, z0), V(x1, H + 0.14, z1)), stoneM, m);
-  // a cornice under the terrace, window rows on the street face
-  b.add(new THREE.BoxGeometry(18.6, 0.4, 0.5).translate(0, H - 0.3, RAIL_Z - 0.1), stoneM, m);
-  const pane = lam("iwin", () => ({ color: "#3a2e34" })), shut = lam("ishut", () => ({ color: "#4a7a4a" }));
-  for (let x = -7.5; x <= 7.5; x += 2.5) for (const y of [2.4, 6.0, 9.6]) {
-    b.add(new THREE.BoxGeometry(0.9, 1.6, 0.06).translate(x, y, RAIL_Z - 0.03), pane, m);
-    for (const s of [-1, 1]) b.add(new THREE.BoxGeometry(0.4, 1.6, 0.08).translate(x + s * 0.66, y, RAIL_Z - 0.05), shut, m);
+/** Cavendish's street, built outside the sight-line cull (the camera looks straight at it) */
+const buildStreet = (root: THREE.Object3D) => {
+  const b = new Batch();
+  // the street: a terrace each side, the far side facing back across it
+  for (let k = 0; k < 9; k++) for (const s of [-1, 1]) {
+    const x = s * (7.0 + 7.4 * k);
+    lhouse(b, x, 0, 7.4, 11, 12 + (k % 3), k * 2 + (s > 0 ? 1 : 4), false, true);
   }
-  // the iron railing on the front edge and both sides: top and bottom rails, thin bars every 12 cm, scrolls between posts
-  const y0 = H + 0.14, y1 = H + RAIL_H;
-  const rail = (ax: number, az: number, bx: number, bz: number) => {
-    const L = Math.hypot(bx - ax, bz - az), yaw = Math.atan2(-(bz - az), bx - ax), cx = (ax + bx) / 2, cz = (az + bz) / 2;
-    for (const y of [y0 + 0.06, y1]) b.add(new THREE.BoxGeometry(L, 0.045, 0.05).rotateY(yaw).translate(cx, y, cz), ironM, m);
-    for (let u = 0; u <= L; u += 0.12) { const k = u / L; b.add(new THREE.BoxGeometry(0.018, y1 - y0, 0.018).translate(ax + (bx - ax) * k, (y0 + y1) / 2, az + (bz - az) * k), ironM, m); }
-    for (let u = 0; u <= L + 0.01; u += 1.5) { const k = u / L; b.add(new THREE.BoxGeometry(0.06, y1 - y0 + 0.08, 0.06).translate(ax + (bx - ax) * k, (y0 + y1) / 2 + 0.04, az + (bz - az) * k), ironM, m); }
-  };
-  rail(-8.85, RAIL_Z + 0.15, 8.85, RAIL_Z + 0.15);
-  rail(-8.85, RAIL_Z + 0.15, -8.85, 7.8); rail(8.85, RAIL_Z + 0.15, 8.85, 7.8);
-  // a stair hut at the back with a door, potted lemon trees, a bench, a table with a jar
-  b.add(boxGeo(V(-8.6, H, 4.6), V(-4.0, H + 2.8, 7.8), 3), wall, m);
-  b.add(new THREE.ConeGeometry(Math.SQRT1_2, 1, 4, 1).rotateY(Math.PI / 4).scale(5.6, 1.0, 4.2).translate(-6.3, H + 3.3, 6.2), lam("iroof", () => ({ map: roofHD("#c0603a", true), color: "#ffffff" })), m);
-  b.add(new THREE.BoxGeometry(1.0, 2.0, 0.06).translate(-6.3, H + 1.0, 4.57), lam("palDoor", () => ({ map: rep(planksHD(), 0.5, 0.5), color: "#6a4430" })), m);
-  const pot = lam("potClay", () => ({ color: "#b8683e" })), leaf = lam("lemonLeaf", () => ({ color: "#4f8a3e" })), lemon = lam("lemon", () => ({ color: "#f2d23a" }));
-  const rr = rng(33);
-  for (const [x, z] of [[-7.6, -4.6], [7.4, -4.4], [7.6, 3.6], [3.4, 6.8]] as const) {
-    b.add(new THREE.CylinderGeometry(0.42, 0.3, 0.6, 14).translate(x, H + 0.3, z), pot, m);
-    b.add(new THREE.CylinderGeometry(0.05, 0.06, 0.8, 8).translate(x, H + 1.0, z), woodD(), m);
-    b.add(new THREE.SphereGeometry(0.75, 14, 10).translate(x, H + 1.7, z), leaf, m);
-    for (let k = 0; k < 7; k++) { const a = rr() * TAU, e = rr() * 1.2 - 0.3; b.add(new THREE.SphereGeometry(0.07, 8, 6).translate(x + Math.cos(a) * 0.7 * Math.cos(e), H + 1.7 + 0.6 * Math.sin(e), z + Math.sin(a) * 0.7 * Math.cos(e)), lemon, m); }
+  for (let x = -66; x <= 66; x += 7.4) lhouse(b, x, 15, 7.4, 11, 12 + (Math.round(x) % 2 ? 1 : 0), Math.floor(Math.abs(x) * 7) + 2, true, true);
+  // pavements and kerbs, iron area railings along the house fronts, lamp posts
+  const kerb = lam("lkerb", () => ({ color: "#b8b2a8" })), ironM = iron();
+  for (const [z0, z1] of [[0, 2.2], [12.8, 15]] as const) b.add(boxGeo(V(-70, D0 - 0.06, z0), V(70, D0 + 0.12, z1)), lam("lpave", () => ({ map: rep(stoneHD("paveHD", ["#c8c2b8", "#bcb6ac", "#d0cac0", "#b4aea4"]), 30, 1), color: "#ffffff" })));
+  void kerb;
+  for (let x = -64; x <= 64; x += 0.14) if (Math.abs(x) > 1.0) b.add(new THREE.BoxGeometry(0.02, 1.0, 0.02).translate(x, D0 + 0.62, 1.9), ironM);
+  b.add(new THREE.BoxGeometry(128, 0.04, 0.04).translate(0, D0 + 1.1, 1.9), ironM);
+  for (const x of [-11, 6, 22, -28]) {
+    b.add(new THREE.CylinderGeometry(0.06, 0.09, 3.4, 8).translate(x, D0 + 1.8, 2.0), ironM);
+    b.add(new THREE.BoxGeometry(0.34, 0.45, 0.34).translate(x, D0 + 3.7, 2.0), lam("glowStreetLamp", () => ({ color: "#000000", emissive: new THREE.Color("#ffe2a8").multiplyScalar(1.4) })));
   }
-  box(b, m, 2.0, H + 0.74, 2.6, 3.4, H + 0.78, 3.6, wood());
-  for (const [x, z] of [[2.1, 2.7], [3.3, 2.7], [2.1, 3.5], [3.3, 3.5]] as const) box(b, m, x - 0.03, H, z - 0.03, x + 0.03, H + 0.74, z + 0.03, woodD());
-  b.add(new THREE.CylinderGeometry(0.1, 0.1, 0.22, 12).translate(2.5, H + 0.89, 3.0), lam("jarGlass", () => ({ color: "#bcd8e6" })), m);
+  // Cavendish's house: wider and grander, three steps up to the door
+  const hm = at([HOME[0], D0, HOME[2]]);
+  lhouse(b, HOME[0], HOME[2], 6.6, 12, 13.5, 3, false, true);
+  for (let k = 0; k < 3; k++) b.add(new THREE.BoxGeometry(2.0, 0.16, 0.42 - k * 0.12).translate(0, 0.08 + k * 0.16, 0.25 + (0.42 - k * 0.12) / 2), lam("lstep", () => ({ color: "#d6d0c4" })), hm);
   b.build(root, true);
-  void kit;
+};
+
+// ---------------- the garden at Clapham ----------------
+const buildGarden = (root: THREE.Object3D) => {
+  const b = new Batch(), m = at(GARDEN), r = rng(1798);
+  const lawn = lam("lawn", () => ({ map: rep(grassHD(), 40, 40), color: "#9cc07a" }));
+  b.add(new THREE.CircleGeometry(160, 48).rotateX(-Math.PI / 2).translate(0, 0.01, 0), lawn, m);
+  // a gravel path to the shed door
+  b.add(new THREE.PlaneGeometry(1.6, 26).rotateX(-Math.PI / 2).translate(-0.5, 0.025, 13), lam("gravel", () => ({ map: rep(cobbleHD(), 2, 30), color: "#d8ccb4" })), m);
+  // the shed: brick walls, a slate roof, a plank door with an iron bar across it, the telescope tube out of the front wall
+  const wall = lam("shedBrick", () => ({ map: rep(brickTex(), 1, 1), color: "#9a6656" }));
+  b.add(boxGeo(V(-3, 0, -5), V(3, 3.2, 0), 2), wall, m);
+  b.add(new THREE.BoxGeometry(6.4, 0.25, 0.3).translate(0, 3.15, 0.05), lam("lcornice", () => ({ color: "#ece4d4" })), m);
+  b.add(new THREE.ConeGeometry(Math.SQRT1_2, 1, 4, 1).rotateY(Math.PI / 4).scale(7.0, 1.8, 5.8).translate(0, 4.1, -2.5), slate(), m);
+  b.add(new THREE.BoxGeometry(1.1, 2.2, 0.1).translate(-0.5, 1.1, 0.04), lam("shedDoor", () => ({ map: rep(planksHD(), 0.5, 0.6), color: "#5a6a52" })), m);
+  b.add(new THREE.BoxGeometry(1.4, 0.1, 0.06).translate(-0.5, 1.15, 0.12), iron(), m);
+  b.add(new THREE.BoxGeometry(0.1, 0.18, 0.05).translate(-0.05, 1.05, 0.16), lam("brass", () => ({ color: "#d9a441" })), m);
+  const tx = TUBE[0] - GARDEN[0], ty = TUBE[1] - D0;
+  b.add(new THREE.CylinderGeometry(0.06, 0.05, 0.5, 16).rotateX(Math.PI / 2).translate(tx, ty, 0.2), lam("brass", () => ({ color: "#d9a441" })), m);
+  b.add(new THREE.CylinderGeometry(0.04, 0.04, 0.03, 16).rotateX(Math.PI / 2).translate(tx, ty, 0.46), lam("balTubeDark", () => ({ color: "#3a3040" })), m);
+  b.add(new THREE.BoxGeometry(0.4, 0.4, 0.06).translate(tx, ty, 0.02), lam("shedPlate", () => ({ color: "#8a8478" })), m);
+  // a small window, shuttered tight
+  b.add(new THREE.BoxGeometry(0.9, 1.0, 0.08).translate(-2.1, 1.7, 0.03), lam("shedShut", () => ({ map: rep(planksHD(), 0.4, 0.4), color: "#5a6a52" })), m);
+  // the brick boundary wall behind, with the backs of a few houses over it; trees; flower beds
+  b.add(boxGeo(V(-60, 0, -24), V(60, 2.6, -23.4), 2), lam("gardenWall", () => ({ map: rep(brickTex(), 1, 1), color: "#9a6450" })), m);
+  for (const [x, w] of [[-40, 12], [-18, 14], [26, 13], [48, 12]] as const) lhouse(b, GARDEN[0] + x, GARDEN[2] - 30, w, 10, 12, Math.floor(w), true, false);
+  const leaf = lam("treeLeaf", () => ({ color: "#5f9a4a" })), leaf2 = lam("treeLeaf2", () => ({ color: "#4a8240" })), trunk = woodD();
+  for (const [x, z, s] of [[-9, -6, 1.2], [8, -9, 1.4], [-16, 4, 1.0], [14, 2, 1.1], [-24, -14, 1.5], [22, -16, 1.3], [-6, -18, 1.2], [30, -4, 1.0]] as const) {
+    b.add(new THREE.CylinderGeometry(0.22 * s, 0.3 * s, 3 * s, 10).translate(x, 1.5 * s, z), trunk, m);
+    for (let k = 0; k < 4; k++) b.add(new THREE.SphereGeometry((1.6 + r()) * s, 14, 10).translate(x + (r() - 0.5) * 2 * s, (3.6 + r() * 1.2) * s, z + (r() - 0.5) * 2 * s), k % 2 ? leaf : leaf2, m);
+  }
+  const flower = ["#e2453c", "#f2d23a", "#e889b0", "#f4f1ea"];
+  for (let k = 0; k < 140; k++) {
+    const side = k % 2 ? 1 : -1, z = 0.6 + r() * 18, x = side * (3.6 + r() * 2.4);
+    b.add(new THREE.SphereGeometry(0.28 + r() * 0.15, 10, 8).translate(x, 0.25, z), lam("bushLeaf", () => ({ color: "#5a9a48" })), m);
+    b.add(new THREE.SphereGeometry(0.08, 8, 6).translate(x + (r() - 0.5) * 0.3, 0.5, z + (r() - 0.5) * 0.3), lam("flower" + (k % 4), () => ({ color: flower[k % 4] })), m);
+  }
+  b.build(root, true);
 };
 
 // ---------------- the rooms (interior, one plan) ----------------
@@ -184,14 +198,13 @@ const skyView = (key: string, dusk: boolean) => ctex("roomSky" + key, 512, 512, 
   g.fillStyle = gr; g.fillRect(0, 0, 512, 512);
   if (!dusk) { g.fillStyle = "rgba(255,255,255,0.85)"; for (const [x, y, s] of [[120, 140, 50], [170, 130, 40], [360, 210, 60], [410, 200, 44]]) { g.beginPath(); g.arc(x, y, s, 0, TAU); g.fill(); } }
   else { g.fillStyle = "#f4ecd0"; g.beginPath(); g.arc(380, 120, 26, 0, TAU); g.fill(); }
-  // green hills, the two towers and a crowd of red roofs
-  g.fillStyle = "#a7bfa0"; g.beginPath(); g.ellipse(380, 440, 300, 110, 0, 0, TAU); g.fill();
-  g.fillStyle = "#b8643e"; g.fillRect(150, 150, 34, 300); g.fillRect(200, 260, 30, 200);
+  // a crowd of brick fronts with slate roofs and chimneys, a grey dome far off
+  g.fillStyle = "#b8bcc4"; g.beginPath(); g.arc(150, 330, 70, Math.PI, 0); g.fill(); g.fillRect(80, 330, 140, 120);
   for (let x = -20, k = 0; x < 540; x += 58, k++) {
-    const h = 70 + ((k * 37) % 4) * 18, y = 512 - h;
-    g.fillStyle = ["#e8b878", "#d99a62", "#efcf98"][k % 3]; g.fillRect(x, y, 54, h);
-    g.fillStyle = "#c0603a"; g.beginPath(); g.moveTo(x - 6, y); g.lineTo(x + 27, y - 22); g.lineTo(x + 60, y); g.fill();
-    g.fillStyle = "#4a7a4a"; for (let yy = y + 14; yy < 500; yy += 26) for (let xx = x + 8; xx < x + 48; xx += 16) g.fillRect(xx, yy, 8, 12);
+    const h = 90 + ((k * 37) % 4) * 18, y = 512 - h;
+    g.fillStyle = ["#9a5a44", "#a8684a", "#8a5040"][k % 3]; g.fillRect(x, y, 54, h);
+    g.fillStyle = "#5c6472"; g.fillRect(x, y - 10, 54, 10); g.fillRect(x + 8, y - 34, 12, 26);
+    g.fillStyle = "#f4f1ea"; for (let yy = y + 14; yy < 500; yy += 30) for (let xx = x + 8; xx < x + 48; xx += 18) g.fillRect(xx, yy, 11, 18);
   }
 });
 /** a shelf of ring binders standing upright (blue, grey, red and buff spines with a white label patch) */
@@ -204,7 +217,8 @@ const bottles = (b: Batch, m: THREE.Matrix4, x0: number, x1: number, y: number, 
     b.add(new THREE.BoxGeometry(0.05, 0.07, 0.005).translate(x, y + h * 0.7, z + 0.142), lam("binderLabel", () => ({ color: "#f4f1ea" })), m);
   }
 };
-const buildRoom = (root: THREE.Object3D, o: V3, key: string, base: string, stripe: string, dusk: boolean, H = 4.0, floorKind: "parquet" | "marble" | "stone" = "parquet", stoneWalls = false) => {
+const buildRoom = (root: THREE.Object3D, o: V3, key: string, base: string, stripe: string, dusk: boolean, H = 4.0, floorKind: "parquet" | "marble" | "stone" = "parquet", stoneWalls = false, opt: { hang?: boolean; desk?: boolean; bench?: boolean } = {}) => {
+  const { hang = true, desk = true, bench = true } = opt;
   const b = new Batch(), m = at(o);
   const paper = lam("roomWall" + key, () => ({ map: rep(wallpaper(key, base, stripe), 3, 1.2) })), wains = lam("roomWains", () => ({ map: rep(planksHD(), 1, 0.3), color: "#5a3a2a" }));
   const floor = floorKind === "marble" ? lam("marbleFloor", () => ({ map: rep(marble("mus", "#f2ece2", "#c9bfb2"), 3, 3) })) : floorKind === "stone" ? lam("cellarFloor", () => ({ map: rep(cobbleHD(), 3, 3), color: "#b8ac9c" })) : lam("parquet", () => ({ map: rep(parquet(), 2, 2) })), ceil = lam("roomCeil", () => ({ color: "#efe6d0" }));
@@ -248,7 +262,7 @@ const buildRoom = (root: THREE.Object3D, o: V3, key: string, base: string, strip
     }
     for (const x of [-3.2, -1.4, 0.4]) b.add(new THREE.CylinderGeometry(0.04, 0.06, 0.9, 10).translate(x, 0.45, -1.7), lam("brass", () => ({ color: "#d9a441" })), m);
     box(b, m, -3.2, 0.78, -1.73, 0.4, 0.84, -1.67, lam("ropeRed", () => ({ color: "#b02a30" })));
-  } else {
+  } else if (bench) {
   box(b, m, -3.4, 0.9, -3.2, 0.8, 0.95, -2.3, top);
   for (const x of [-3.3, -1.3, 0.7]) box(b, m, x - 0.05, 0, -3.15, x + 0.05, 0.9, -2.35, woodD());
   box(b, m, -3.3, 0.35, -3.15, 0.7, 0.4, -2.35, woodD());
@@ -256,19 +270,23 @@ const buildRoom = (root: THREE.Object3D, o: V3, key: string, base: string, strip
   bottles(b, m, -3.2, -2.75, 0.95, -3.0, 77 + key.length);
   }
   // a writing desk by the window with a candlestick and an inkwell
+  if (desk) {
   box(b, m, 1.6, 0.75, -0.9, 3.0, 0.8, -0.1, top);
   for (const [x, z] of [[1.7, -0.8], [2.9, -0.8], [1.7, -0.2], [2.9, -0.2]] as const) box(b, m, x - 0.04, 0, z - 0.04, x + 0.04, 0.75, z + 0.04, woodD());
   b.add(new THREE.CylinderGeometry(0.05, 0.06, 0.06, 10).translate(2.6, 0.83, -0.6), lam("inkwell", () => ({ color: "#2a2a3a" })), m);
   b.add(new THREE.BoxGeometry(0.3, 0.005, 0.22).rotateY(0.2).translate(2.2, 0.805, -0.5), lam("letterPaper", () => ({ color: "#f4ecd8" })), m);
   b.add(new THREE.CylinderGeometry(0.03, 0.05, 0.22, 10).translate(1.85, 0.91, -0.7), lam("brass", () => ({ color: "#d9a441" })), m);
   b.add(new THREE.SphereGeometry(0.05, 10, 8).scale(0.7, 1.2, 0.7).translate(1.85, 1.08, -0.7), glow("candle", "#ffd27a", 3.0), m);
+  }
   // brass lamps on the walls and a hanging lamp
   for (const lx of [-3.4, 3.4]) {
     b.add(new THREE.CylinderGeometry(0.1, 0.13, 0.25, 12).translate(lx, 2.2, 1.2), lam("brass", () => ({ color: "#d9a441" })), m);
     b.add(new THREE.SphereGeometry(0.15, 14, 10).translate(lx, 2.46, 1.2), glow("roomLamp", "#ffd9a0", 2.4), m);
   }
+  if (hang) {
   b.add(new THREE.CylinderGeometry(0.015, 0.015, 1.0, 6).translate(-0.8, H - 0.5, -1.0), iron(), m);
   b.add(new THREE.SphereGeometry(0.22, 16, 12).translate(-0.8, H - 1.1, -1.0), glow("roomHang", "#ffe0b0", 2.0), m);
+  }
   // outer shell so nothing leaks
   // (set 5 cm off the inner walls so the two never z-fight)
   for (const s of [-1, 1]) b.add(boxGeo(V(s < 0 ? -X - 0.25 : X + 0.05, 0, Z0 - 0.25), V(s < 0 ? -X - 0.05 : X + 0.25, H + 0.2, Z1 + 0.25)), lam("roomOuter", () => ({ color: "#5a4a40" })), m);
@@ -276,29 +294,47 @@ const buildRoom = (root: THREE.Object3D, o: V3, key: string, base: string, strip
   b.add(boxGeo(V(-X, 0, Z1 + 0.05), V(X, H + 0.2, Z1 + 0.25)), lam("roomOuter", () => ({ color: "#5a4a40" })), m);
   b.build(root, false);
   // warm light pools: under the hanging lamp, by the wall lamps, the window patch on the floor, the candle on the desk
-  glowPlane(root, [o[0] - 0.8, o[1] + 0.012, o[2] - 1.0], 4.2, 3.8, true, dusk ? 0.5 : 0.5);
+  if (hang) glowPlane(root, [o[0] - 0.8, o[1] + 0.012, o[2] - 1.0], 4.2, 3.8, true, dusk ? 0.5 : 0.5);
   for (const lx of [-3.4, 3.4]) glowPlane(root, [o[0] + lx * 0.98, o[1] + 2.4, o[2] + 1.2], 1.6, 1.6, false, 0.5, lx < 0 ? Math.PI / 2 : -Math.PI / 2);
   glowPlane(root, [o[0] + 2.4, o[1] + 0.012, o[2] - 1.6], 2.2, 2.8, true, dusk ? 0.1 : 0.55);
-  glowPlane(root, [o[0] - 1.4, o[1] + 0.97, o[2] - 2.75], 3.4, 1.0, true, 0.45);
-  glowPlane(root, [o[0] + 1.9, o[1] + 0.81, o[2] - 0.6], 1.0, 1.0, true, dusk ? 0.5 : 0.2);
+  if (bench) glowPlane(root, [o[0] - 1.4, o[1] + 0.97, o[2] - 2.75], 3.4, 1.0, true, 0.45);
+  if (desk) glowPlane(root, [o[0] + 1.9, o[1] + 0.81, o[2] - 0.6], 1.0, 1.0, true, dusk ? 0.5 : 0.2);
 };
 
-/** Galvani's study (green walls, a frog-leg hook stand on the desk) and Volta's laboratory (blue-grey walls) */
+/** the back staircase in the hall: a flight along the back wall, climbing to the left into a dark opening in the ceiling */
+const stairs = (b: Batch, m: THREE.Matrix4, H: number) => {
+  const tread = lam("stairTread", () => ({ map: rep(planksHD(), 0.3, 0.3), color: "#8a6040" })), rail = woodD();
+  const N = 15, xb = -0.5, xt = -3.95, z0 = -3.58, z1 = -2.55, sw = (xb - xt) / N;
+  for (let k = 0; k < N; k++) box(b, m, xb - (k + 1) * sw, 0, z0, xb - k * sw, ((k + 1) / N) * H, z1, tread);
+  for (let k = 0; k < N; k += 2) { const x = xb - (k + 0.5) * sw, y = ((k + 1) / N) * H; box(b, m, x - 0.03, y, z1 - 0.06, x + 0.03, y + 0.9, z1, rail); }
+  const L = Math.hypot(H, xb - xt);
+  b.add(new THREE.BoxGeometry(L, 0.07, 0.07).rotateZ(-Math.atan2(H, xb - xt)).translate((xb + xt) / 2, H / 2 + 0.9, z1 - 0.03), rail, m);
+  b.add(new THREE.BoxGeometry(1.6, 0.02, 1.1).translate(-3.2, H - 0.005, -3.05), lam("stairHole", () => ({ color: "#1a1418" })), m);
+};
+/** the study (green walls), the hall with the back staircase (buff walls) and the experiment room (bare grey plaster,
+ *  no hanging lamp over the balance, no desk) */
 const buildRooms = (root: THREE.Object3D) => {
   buildRoom(root, STUDY, "study", "#dfe6cf", "rgba(110,140,90,0.12)", false, ROOM_H, "parquet", false);
-  buildRoom(root, LAB, "lab", "#d9e0e6", "rgba(90,110,150,0.10)", false, ROOM_H, "parquet", false);
-  // a brass stand with a little hook on Galvani's desk, and jars on both benches
-  const b = new Batch(), brass = lam("brass", () => ({ color: "#d9a441" })), jar = lam("jarGlass", () => ({ color: "#bcd8e6" }));
+  buildRoom(root, HALL, "hall", "#e8dcc4", "rgba(150,110,70,0.10)", false, ROOM_H, "marble", false, { desk: false, bench: false });
+  buildRoom(root, LAB, "lab", "#d4d2cc", "rgba(90,90,100,0.08)", false, ROOM_H, "stone", false, { hang: false, desk: false });
+  const b = new Batch(), jar = lam("jarGlass", () => ({ color: "#bcd8e6" }));
   for (const o of [STUDY, LAB]) {
     const m = at(o);
     for (const [x, h] of [[-3.1, 0.24], [-2.9, 0.18], [-0.3, 0.2], [0.3, 0.26]] as const) b.add(new THREE.CylinderGeometry(0.07, 0.07, h, 12).translate(x, 0.95 + h / 2, -2.95), jar, m);
   }
-  // the frog-leg stand on Volta's bench: a wooden foot, a brass post, an arm with a hook; a small iron plate under it
-  const m = at(LAB);
-  b.add(new THREE.BoxGeometry(0.22, 0.03, 0.16).translate(-2.1, 0.965, -2.65), woodD(), m);
-  b.add(new THREE.CylinderGeometry(0.008, 0.008, 0.42, 8).translate(-2.18, 1.19, -2.65), brass, m);
-  b.add(new THREE.BoxGeometry(0.16, 0.012, 0.012).translate(-2.11, 1.4, -2.65), brass, m);
-  b.add(new THREE.BoxGeometry(0.14, 0.006, 0.1).translate(-2.05, 0.983, -2.65), iron(), m);
+  // the study: a strongbox with gold coins on the desk, a globe
+  const sm = at(STUDY), gold = lam("goldCoin", () => ({ color: "#e8c04a" }));
+  b.add(new THREE.BoxGeometry(0.5, 0.3, 0.34).translate(2.2, 0.95, -0.5), lam("strongbox", () => ({ color: "#4a3a30" })), sm);
+  for (let k = 0; k < 9; k++) b.add(new THREE.CylinderGeometry(0.05, 0.05, 0.012, 14).translate(2.0 + (k % 3) * 0.12 - 0.12, 0.81 + Math.floor(k / 3) * 0.013 + 0.0, -0.15 + (k % 2) * 0.05), gold, sm);
+  b.add(new THREE.CylinderGeometry(0.03, 0.06, 0.9, 10).translate(-2.6, 0.45, 1.6), woodD(), sm);
+  b.add(new THREE.SphereGeometry(0.32, 20, 14).translate(-2.6, 1.15, 1.6), lam("globe", () => ({ color: "#6a9ac0" })), sm);
+  // the hall: the staircase, a hat stand, a side table with a silver tray of notes
+  const hm = at(HALL);
+  stairs(b, hm, ROOM_H);
+  box(b, hm, 1.8, 0.8, -3.2, 3.2, 0.85, -2.7, lam("benchTop", () => ({ map: rep(planksHD(), 0.6, 0.3), color: "#a8784e" })));
+  for (const x of [1.9, 3.1]) box(b, hm, x - 0.04, 0, -3.15, x + 0.04, 0.8, -2.75, woodD());
+  b.add(new THREE.CylinderGeometry(0.22, 0.22, 0.02, 20).translate(2.5, 0.87, -2.95), lam("silver", () => ({ color: "#d4d8de" })), hm);
+  b.add(new THREE.BoxGeometry(0.16, 0.004, 0.12).rotateY(0.3).translate(2.5, 0.885, -2.95), lam("letterPaper", () => ({ color: "#f4ecd8" })), hm);
   b.build(root, false);
 };
 
@@ -324,8 +360,10 @@ export const buildSets = (root: THREE.Object3D, kit: Kit, rays: Ray[]) => {
   setSight(rays);
   buildCity(root);
   setSight([]);
-  buildPalazzo(root, kit);
+  buildStreet(root);
+  buildGarden(root);
   buildRooms(root);
+  void kit;
 };
 /** chimney smoke columns: [top, puffs] */
 export const SMOKE: [V3, number][] = [];
@@ -337,4 +375,4 @@ export class ShortProps {
   constructor() { this.group.add(this.hero.group); }
   update(id: number, p: PropPose) { this.hero.update(id, p); }
 }
-void barrel; void crate; void glowPlane; void TAU; void sstep; void fbm; void cobbleHD; void prop; void quad; void tri; void waterNear; void hash;
+void wood; void barrel; void crate; void glowPlane; void TAU; void sstep; void fbm; void cobbleHD; void prop; void quad; void tri; void waterNear; void hash;

@@ -1,13 +1,12 @@
 import type { LightName } from "../../engine/lights";
-// Timeline of "The Frog That Wasn't Electric" (Bologna, 1780s-1800: Luigi Galvani hangs frog legs on brass hooks from
-// an iron railing and they kick; he calls it animal electricity; Alessandro Volta copies it, then decides the two
-// metals did it and the frog was only the detector; he stacks copper and zinc discs with brine-soaked cardboard, the
-// first battery, writes to the Royal Society in 1800, and names the effect galvanism; nerves do run on electricity, so
-// Galvani was half right): shots timed to the voice words (voice/frogs/words.json, frames = s x 30), the pile posed per
-// frame, and the camera grammar of the earlier shorts: smootherstep glides, every hold creeps in, big reframes are
-// cuts, impacts are 7-frame kicks.
+// Timeline of "How Heavy Is the Earth?" (London, 1797-98: Henry Cavendish, rich and painfully shy, writes his servants
+// notes and builds a back staircase to dodge his housekeeper; he takes over John Michell's torsion balance, two small lead
+// balls on a rod hung from a wire with two big lead balls beside them, seals it in a room, reads the tiny twist through a
+// telescope in the wall, and finds the Earth about five and a half times denser than water): shots timed to the voice
+// words (voice/weigh/words.json, frames = s x 30), the balance posed per frame, and the camera grammar of the earlier
+// shorts: smootherstep glides, every hold creeps in, big reframes are cuts, impacts are 7-frame kicks.
 export const FPS = 30;
-export const TOTAL = 2045;
+export const TOTAL = 2100;
 export const D0 = 0.2; // ground level (m)
 export type V3 = [number, number, number];
 
@@ -17,96 +16,96 @@ export const easeOut = (u: number) => 1 - (1 - clamp01(u)) ** 4;
 const T = (f: number) => f / FPS;
 const add3 = (a: V3, b: V3): V3 => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
 
-// ---------------- key word frames (voice/frogs/words.json) ----------------
+// ---------------- key word frames (voice/weigh/words.json) ----------------
 export const W = {
-  worlds: 2, battery: 15, argument: 41, frog: 69, legs: 79,
-  in: 98, bologna: 100, luigi: 152, galvani: 161, muscles: 186, move: 197,
-  one: 216, hung: 228, frog2: 237, legs2: 247, iron: 262, railing: 270, brass: 294, hooks: 302,
-  whenever: 319, touched: 339, leg: 363, kicked: 370,
-  hung2: 387, wood: 394, glass: 402, nothing: 415,
-  galvani2: 432, thrilled: 448, frog3: 471, electricity: 514,
-  animal: 539, electricity2: 546, living: 570, battery2: 578, legs3: 591,
-  then: 610, physicist: 614, alessandro: 634, volta: 648, paper: 668, copied: 690, experiment: 701,
-  luckily: 720, voltas: 730, frogs: 740, kicked2: 747,
-  unluckily: 767, galvani3: 785, volta2: 811, decided: 819, nothing2: 845,
-  you: 872, metals: 897, touching: 905, wet: 921, push: 936, current: 941,
-  think: 969, water: 980, tanks: 987, heights: 1005, joined: 1020, pipe: 1034,
-  water2: 1048, flows: 1054, wiggles: 1096,
-  brass2: 1114, iron2: 1133, tanks2: 1147, frog4: 1172, leg2: 1181, wiggled: 1208,
-  to: 1224, prove: 1226, volta3: 1243, frogs2: 1257, entirely: 1270,
-  he: 1292, stacked: 1294, copper: 1302, zinc: 1316, discs: 1321, cardboard: 1342, soaked: 1355, salt: 1365, water3: 1372,
-  tall: 1400, pile: 1407, sandwiches: 1424, pushed: 1456, steady: 1462, current2: 1471, itself: 1492,
-  in2: 1525, y1800: 1528, wrote: 1552, royal: 1562, society: 1570, london: 1587, battery3: 1609, arrived: 1622,
-  and: 1645, name: 1649, galvanism: 1708, after: 1732, rival: 1743,
-  but: 1760, twist: 1776, nerves: 1787, electrical: 1830, signals: 1851,
-  so: 1867, galvani4: 1870, half: 1889, right: 1895,
-  the: 1907, frog5: 1909, electric: 1923, not: 1949, enough: 1964, power: 1970, anything: 1981,
+  weigh: 9, planet: 16, ask: 35, shyest: 45, man: 58, london: 69,
+  henry: 84, cavendish: 90, richest: 121, scientists: 134, lived: 161,
+  he: 177, shy: 199, wrote: 223, servants: 232, notes: 244, talking: 264,
+  even: 283, built: 290, back: 297, staircase: 305, dodge: 338, housekeeper: 354,
+  in: 376, seventeen: 379, set: 423, weigh2: 437, earth: 450,
+  his: 464, tool: 468, designed: 482, john: 499, michell: 510, never: 532, use: 549,
+  two: 566, small: 569, lead: 578, balls: 585, rod: 598, hung: 616, wire: 628,
+  and: 645, beside: 647, huge: 673, lead2: 684, balls2: 692, heavy: 722, grown: 740, men: 748,
+  luckily: 763, everything: 773, pulls: 784, even2: 823, balls3: 839,
+  unluckily: 859, pull: 883, fifty: 901, million: 912, weaker: 934, weight: 952,
+  you: 964, gravity: 975, isnt: 990, earth2: 1015, does: 1021,
+  every: 1034, object: 1041, tugs: 1053, other: 1072, even3: 1088, you2: 1097, phone: 1111,
+  its: 1127, faint: 1140, notice: 1149, unless: 1170, hangs: 1186, perfectly: 1195, still: 1209,
+  the: 1223, big: 1225, tugged: 1243, closer: 1266, rod2: 1286, twisted: 1297, just: 1320, hair: 1328,
+  measure: 1344, twist: 1353, know: 1377, hard: 1388, pulls2: 1406,
+  compare: 1425, earths: 1449, pull2: 1457, much: 1490, earth3: 1496,
+  but: 1522, slightest: 1527, draught: 1541, spoil: 1556, person: 1587, walking: 1598,
+  so: 1621, cavendish2: 1624, sealed: 1638, room: 1653, watched: 1676, telescope: 1693, wall: 1714,
+  a: 1728, shy2: 1729, dream: 1749, experiment: 1758,
+  his2: 1779, answer: 1784, earth4: 1810, five: 1823, half: 1837, denser: 1856, water: 1873,
+  within: 1886, one: 1900, percent: 1907, todays: 1921, value: 1932,
+  weighed: 1949, shyest2: 1962, london2: 1986, without: 2007, setting: 2020, foot: 2031, room2: 2043,
 };
 
 // ---------------- places ----------------
-/** Galvani's roof terrace: the flat top of his palazzo, floor at TER_Y; an iron railing runs along its front edge
- *  (z = RAIL_Z, x from -9 to 9) with the city of red roofs and the two leaning towers beyond (toward -z) */
-export const TER_Y = D0 + 14;
-export const TER: V3 = [0, TER_Y, 0];
-export const RAIL_Z = -6, RAIL_H = 1.05;
-/** the two towers (Asinelli, tall; Garisenda, short and leaning) */
-export const TOWER_A: V3 = [-60, D0, -190], TOWER_G: V3 = [-44, D0, -184];
-/** Galvani's study and Volta's laboratory (one room plan each, sets.ts buildRoom) */
+/** Cavendish's town house: its brick front faces +z at z = 0, the black front door at x = 0; the street runs along x */
+export const HOME: V3 = [0, D0, 0];
+/** the garden at Clapham: the brick shed (the sealed experiment room) has its front wall at z = 0 facing +z, x -3..3;
+ *  the telescope pokes out of that wall at TUBE */
+export const GARDEN: V3 = [1400, D0, 0];
+export const TUBE: V3 = [GARDEN[0] + 1.2, D0 + 1.9, GARDEN[2] + 0.42];
+/** the study, the hall (with the back staircase) and the experiment room (one room plan each, sets.ts buildRoom) */
 export const STUDY: V3 = [-900, D0, -700];
+export const HALL: V3 = [-900, D0, 0];
 export const LAB: V3 = [-900, D0, 700];
 export const ROOM_H = 3.6;
-/** the pile stands on Volta's bench */
-export const PILE: V3 = [LAB[0] - 1.0, D0 + 0.95, LAB[2] - 2.7];
-/** the frog-leg stand on Volta's bench */
-export const STAND: V3 = [LAB[0] - 2.1, D0 + 0.95, LAB[2] - 2.65];
+/** the torsion balance stands on the floor of the experiment room: rod along x at ROD_Y, the wire hung from a frame */
+export const BAL: V3 = [LAB[0] - 0.9, D0, LAB[2] - 0.9];
+export const ROD_Y = 1.15, ROD_L = 1.2;
 export const CARD_AT: V3 = [0, 150, 1500];
 export const CARD_CAM: V3 = [CARD_AT[0], CARD_AT[1], CARD_AT[2] + 7.6];
 
-// ---------------- the pile ----------------
-/** cells: copper-cardboard-zinc sandwiches stacked so far (0..CELLS); drop: the falling top cell 0..1 (1 = landed);
- *  show: the pile is in the shot; live: the wires spark 0..1 */
-export const CELLS = 18;
-export type Poses = { cells: number; drop: number; show: boolean; live: number };
-const NOP: Poses = { cells: 0, drop: 1, show: false, live: 0 };
-const S0 = 1300, S1 = 1446;
+// ---------------- the balance ----------------
+/** show: in the shot; big: the big balls swung in beside the small ones 0..1; twist: the rod's turn (rad);
+ *  wob: the draught's wobble amplitude (rad) */
+export type Poses = { show: boolean; big: number; twist: number; wob: number };
+const NOP: Poses = { show: false, big: 1, twist: 0, wob: 0 };
 export const posesAt = (id: number, f: number): Poses => {
   switch (id) {
-    case 1: return { ...NOP, show: true, cells: CELLS, live: 1 };
-    case 13: {
-      const x = clamp01((f - S0) / (S1 - S0)) * CELLS, n = Math.floor(x);
-      return { ...NOP, show: true, cells: Math.min(CELLS, n), drop: n >= CELLS ? 1 : x - n, live: f >= W.pushed - 2 ? 1 : 0 };
-    }
+    case 8: return { ...NOP, show: true, big: 0, wob: 0.015 };
+    case 9: return { ...NOP, show: true, big: smooth((f - W.beside + 4) / (W.huge + 6 - W.beside + 4)) };
+    case 11: case 13: return { ...NOP, show: true };
+    case 14: return { ...NOP, show: true, twist: 0.13 * smooth((f - W.tugged + 2) / (W.twisted + 6 - W.tugged + 2)) };
+    case 16: return { ...NOP, show: true, twist: 0.1, wob: f < W.draught - 2 ? 0 : f < W.person - 4 ? 0.12 : 0.32 };
     default: return NOP;
   }
 };
 
 // ---------------- shots ----------------
 export type Light = LightName;
-export type Crowd = "hook" | "city" | "railing" | "woodcard" | "study" | "voltaread" | "luckily" | "unluckily" | "metalcard" | "tankcard"
-  | "tankcard2" | "nofrogs" | "stack" | "lettercard" | "galvanism" | "nervecard" | "ending";
+export type Crowd = "planetcard" | "door" | "rich" | "notes" | "stairs" | "garden" | "michell" | "small" | "big" | "pullcard"
+  | "weak" | "tugcard" | "still" | "twist" | "comparecard" | "draught" | "telescope" | "dream" | "densitycard" | "ending";
 export type ShotDef = { id: number; a: number; b: number; light: Light; crowd: Crowd; sunAz?: number; sunEl?: number; pool?: number; snow?: number };
 export const SHOTS: ShotDef[] = [
-  { id: 1, a: 0, b: 98, light: "day", crowd: "hook", pool: 0.3 },
-  { id: 2, a: 98, b: 214, light: "day", crowd: "city" },
-  { id: 3, a: 214, b: 385, light: "day", crowd: "railing" },
-  { id: 4, a: 385, b: 430, light: "day", crowd: "woodcard" },
-  { id: 5, a: 430, b: 608, light: "day", crowd: "study", pool: 0.3 },
-  { id: 6, a: 608, b: 718, light: "day", crowd: "voltaread", pool: 0.3 },
-  { id: 7, a: 718, b: 765, light: "day", crowd: "luckily", pool: 0.3 },
-  { id: 8, a: 765, b: 870, light: "day", crowd: "unluckily", pool: 0.3 },
-  { id: 9, a: 870, b: 967, light: "day", crowd: "metalcard" },
-  { id: 10, a: 967, b: 1110, light: "day", crowd: "tankcard" },
-  { id: 11, a: 1110, b: 1222, light: "day", crowd: "tankcard2" },
-  { id: 12, a: 1222, b: 1290, light: "day", crowd: "nofrogs", pool: 0.3 },
-  { id: 13, a: 1290, b: 1523, light: "day", crowd: "stack", pool: 0.3 },
-  { id: 14, a: 1523, b: 1643, light: "day", crowd: "lettercard" },
-  { id: 15, a: 1643, b: 1758, light: "day", crowd: "galvanism", pool: 0.3 },
-  { id: 16, a: 1758, b: 1865, light: "day", crowd: "nervecard" },
-  { id: 17, a: 1865, b: TOTAL, light: "golden", crowd: "ending" },
+  { id: 1, a: 0, b: 35, light: "day", crowd: "planetcard" },
+  { id: 2, sunAz: 150, a: 35, b: 84, light: "day", crowd: "door" },
+  { id: 3, a: 84, b: 176, light: "day", crowd: "rich", pool: 0.3 },
+  { id: 4, a: 176, b: 281, light: "day", crowd: "notes", pool: 0.3 },
+  { id: 5, a: 281, b: 376, light: "day", crowd: "stairs", pool: 0.3 },
+  { id: 6, sunAz: 150, a: 376, b: 464, light: "day", crowd: "garden" },
+  { id: 7, a: 464, b: 566, light: "day", crowd: "michell" },
+  { id: 8, a: 566, b: 645, light: "day", crowd: "small", pool: 0.3 },
+  { id: 9, a: 645, b: 763, light: "day", crowd: "big", pool: 0.3 },
+  { id: 10, a: 763, b: 859, light: "day", crowd: "pullcard" },
+  { id: 11, a: 859, b: 964, light: "day", crowd: "weak", pool: 0.3 },
+  { id: 12, a: 964, b: 1127, light: "day", crowd: "tugcard" },
+  { id: 13, a: 1127, b: 1223, light: "day", crowd: "still", pool: 0.3 },
+  { id: 14, a: 1223, b: 1344, light: "day", crowd: "twist", pool: 0.3 },
+  { id: 15, a: 1344, b: 1522, light: "day", crowd: "comparecard" },
+  { id: 16, a: 1522, b: 1621, light: "day", crowd: "draught", pool: 0.3 },
+  { id: 17, sunAz: 150, a: 1621, b: 1728, light: "day", crowd: "telescope" },
+  { id: 18, sunAz: 150, a: 1728, b: 1779, light: "day", crowd: "dream" },
+  { id: 19, a: 1779, b: 1949, light: "day", crowd: "densitycard" },
+  { id: 20, a: 1949, b: TOTAL, light: "golden", crowd: "ending" },
 ];
 /** crossfades (frames) at place/time changes; a white 4-frame flash after the hook */
-export const XFADE: Record<number, number> = { 4: 8, 5: 12, 6: 12, 9: 10, 10: 8, 11: 8, 12: 10, 14: 10, 15: 12, 16: 10, 17: 16 };
-export const FLASH_AT = 98;
+export const XFADE: Record<number, number> = { 3: 12, 4: 10, 6: 12, 7: 10, 8: 10, 10: 8, 11: 8, 12: 8, 13: 8, 15: 8, 16: 8, 17: 12, 19: 10, 20: 16 };
+export const FLASH_AT = 35;
 
 export const shotAt = (f: number) => SHOTS.find((s) => f >= s.a && f < s.b) ?? SHOTS[SHOTS.length - 1];
 export const layersAt = (f: number): { id: number; alpha: number }[] => {
@@ -161,49 +160,56 @@ const crane = (f0: number, p0: V3, p1: V3, look0: V3, look1: V3, fov: number, du
 };
 /** cut keys: [frame, camera] */
 const R = (o: V3) => (d: V3): V3 => add3(o, d);
-const Tr = R(TER), Sm = R(STUDY), Lm = R(LAB);
+const Hm = R(HOME), Gd = R(GARDEN), Sm = R(STUDY), Hl = R(HALL), Bl = R(BAL);
 const CAMS: Record<number, Key[]> = {
-  // 1 hook: Volta's pile on the bench, close and low, the wires crackling; Volta grinning behind it
-  1: [{ f: 0, s: cam(0, Lm([-1.85, 1.22, -1.55]), Lm([-0.95, 1.16, -2.7]), 40, -0.03, 0.0022, 0.006) },
-    { f: W.frog - 8, dur: 18, s: cam(W.frog - 8, Lm([-1.65, 1.3, -1.25]), Lm([-0.7, 1.2, -2.6]), 44, -0.03, 0.002, 0.004) }],
-  // 2 Bologna: high over the red roofs and the towers, craning down to Galvani on his roof terrace
-  2: [{ f: 94, cut: true, s: crane(94, [26, TER_Y + 26, 44], Tr([3.2, 1.75, 4.6]), [-40, TER_Y + 22, -170], Tr([-0.7, 1.45, -3.8]), 46, 96, 0.02) },
-    { f: 190, s: cam(190, Tr([3.2, 1.75, 4.6]), Tr([-0.7, 1.45, -3.8]), 46, 0.02, 0.002, 0.004) }],
-  // 3 the railing: frog legs on brass hooks, Galvani hanging them; closer on the hook that swings onto the iron
-  3: [{ f: 210, cut: true, s: cam(210, Tr([0.9, 1.5, -1.6]), Tr([-0.4, 1.0, -6.0]), 46, 0.03, 0.002, 0.005) },
-    { f: W.touched - 6, cut: true, s: cam(W.touched - 6, Tr([-0.15, 1.15, -4.25]), Tr([-0.75, 0.88, -6.0]), 40, -0.03, 0.002, 0.004) }],
-  4: [{ f: 381, s: SC(381) }],
-  // 5 the study: Galvani thrilled; closer on "animal electricity"
-  5: [{ f: 426, s: cam(426, Sm([1.0, 1.5, 2.6]), Sm([-0.5, 1.35, -1.3]), 46, -0.03, 0.002, 0.005) },
-    { f: W.animal - 4, cut: true, s: cam(W.animal - 4, Sm([0.15, 1.52, 0.9]), Sm([-0.55, 1.5, -1.3]), 38, 0.03, 0.0022, 0.005) }],
-  // 6 Volta's lab: Volta reads the paper, then sets up his own frog leg on the bench
-  6: [{ f: 604, s: cam(604, Lm([1.6, 1.5, 1.4]), Lm([-0.5, 1.3, -1.9]), 46, 0.03, 0.002, 0.005) }],
-  // 7 close on Volta's frog leg: it kicks too
-  7: [{ f: 714, cut: true, s: cam(714, Lm([-0.3, 1.4, 0.5]), Lm([-1.5, 1.18, -2.55]), 42, -0.03, 0.002, 0.005) }],
-  // 8 Volta decides the frog had nothing to do with it
-  8: [{ f: 761, cut: true, s: cam(761, Lm([0.55, 1.52, 0.8]), Lm([-0.05, 1.42, -2.0]), 38, 0.03, 0.0022, 0.005) }],
-  9: [{ f: 866, s: SC(866) }],
-  10: [{ f: 963, s: SC(963) }],
-  11: [{ f: 1106, s: SC(1106) }],
-  // 12 Volta pushes the frog stand away
-  12: [{ f: 1218, s: cam(1218, Lm([0.3, 1.45, 0.6]), Lm([-0.9, 1.2, -2.4]), 44, 0.03, 0.002, 0.005) }],
-  // 13 the pile, disc by disc; wider as it stands tall and sparks
-  13: [{ f: 1286, cut: true, s: cam(1286, Lm([-1.9, 1.28, -1.3]), Lm([-0.95, 1.12, -2.7]), 40, -0.03, 0.0018, 0.004) },
-    { f: W.tall - 6, cut: true, s: cam(W.tall - 6, Lm([-1.2, 1.55, 0.9]), Lm([-0.6, 1.2, -2.5]), 44, -0.03, 0.002, 0.005) }],
-  14: [{ f: 1519, s: SC(1519) }],
-  // 15 the study: Galvani hears the name
-  15: [{ f: 1639, s: cam(1639, Sm([0.5, 1.5, 1.4]), Sm([-0.6, 1.45, -1.3]), 40, -0.03, 0.002, 0.005) }],
-  16: [{ f: 1754, s: SC(1754) }],
-  // 17 golden: the terrace at sunset, Galvani and a live frog on the railing, the city glowing beyond
-  17: [{ f: 1861, s: cam(1861, Tr([1.9, 1.6, -1.0]), Tr([-0.9, 1.3, -5.6]), 46, -0.03, 0.0016, 0.004) },
-    { f: W.not - 8, dur: 20, s: cam(W.not - 8, Tr([1.4, 1.5, -1.6]), Tr([-0.5, 1.2, -5.8]), 40, -0.03, 0.0014, 0.003) }],
+  1: [{ f: 0, s: SC(0) }],
+  // 2 the street: down from the chimneys to Cavendish peeking out of his front door
+  2: [{ f: 31, cut: true, s: crane(31, Hm([7.5, 8.5, 20]), Hm([2.0, 1.6, 6.6]), Hm([-2, 4, 0]), Hm([0, 1.45, 0.4]), 46, 34, 0.02) },
+    { f: 66, s: cam(66, Hm([2.0, 1.6, 6.6]), Hm([0, 1.45, 0.4]), 46, 0.02, 0.002, 0.004) }],
+  // 3 the study: Cavendish among his books; closer on "richest"
+  3: [{ f: 80, s: cam(80, Sm([1.0, 1.5, 2.6]), Sm([-0.5, 1.35, -1.3]), 46, -0.03, 0.002, 0.005) },
+    { f: W.richest - 4, cut: true, s: cam(W.richest - 4, Sm([0.15, 1.52, 0.9]), Sm([-0.55, 1.5, -1.3]), 38, 0.03, 0.0022, 0.005) }],
+  // 4 the hall: he hands the maid a note rather than speak
+  4: [{ f: 172, s: cam(172, Hl([0.3, 1.5, 3.4]), Hl([-0.35, 1.35, -1.4]), 48, 0.03, 0.002, 0.005) },
+    { f: W.notes - 4, cut: true, s: cam(W.notes - 4, Hl([-0.35, 1.55, 3.0]), Hl([-0.4, 1.45, -1.4]), 44, -0.03, 0.002, 0.004) }],
+  // 5 the back staircase: the housekeeper comes in, he bolts up the stairs
+  5: [{ f: 281, cut: true, s: cam(281, Hl([0.6, 1.8, 3.8]), Hl([-0.8, 1.6, -1.8]), 52, -0.03, 0.0016, 0.004) }],
+  // 6 the garden at Clapham: the brick shed, Cavendish beside it, thinking about the Earth
+  6: [{ f: 372, s: crane(372, Gd([5.5, 7.0, 19]), Gd([2.4, 1.5, 10.2]), Gd([-1, 3.0, 0]), Gd([-0.5, 2.0, 0.6]), 46, 40, 0.02) },
+    { f: 412, s: cam(412, Gd([2.4, 1.5, 10.2]), Gd([-0.5, 2.0, 0.6]), 46, 0.02, 0.002, 0.004) }],
+  7: [{ f: 460, s: SC(460) }],
+  // 8 the balance: down the rod to a small lead ball, the wire running up out of frame
+  8: [{ f: 562, s: cam(562, Bl([0.2, 1.4, 1.6]), Bl([0.42, 1.12, 0]), 42, -0.03, 0.002, 0.005) }],
+  // 9 wider: the big balls swing in beside the small ones; Cavendish to the right
+  9: [{ f: 641, cut: true, s: cam(641, Bl([0.35, 1.9, 3.3]), Bl([0, 1.45, -0.1]), 48, 0.03, 0.002, 0.005) }],
+  10: [{ f: 759, s: SC(759) }],
+  // 11 Cavendish beside the balance, dazed by fifty million
+  11: [{ f: 855, s: cam(855, Bl([1.75, 1.55, 2.1]), Bl([0.7, 1.45, -0.3]), 42, -0.03, 0.002, 0.005) }],
+  12: [{ f: 960, s: SC(960) }],
+  // 13 close on a small ball and its wire, hanging still
+  13: [{ f: 1123, s: cam(1123, Bl([-0.1, 1.3, 0.75]), Bl([-0.55, 1.18, -0.05]), 38, 0.02, 0.0016, 0.003) }],
+  // 14 from above: the rod twists toward the big balls; closer on the hair's breadth
+  14: [{ f: 1219, s: cam(1219, Bl([0.55, 2.5, 1.35]), Bl([0, 1.15, -0.05]), 44, 0.03, 0.002, 0.004) },
+    { f: W.twisted - 6, cut: true, s: cam(W.twisted - 6, Bl([-0.1, 1.55, 0.65]), Bl([-0.55, 1.15, -0.05]), 36, -0.03, 0.002, 0.004) }],
+  15: [{ f: 1340, s: SC(1340) }],
+  // 16 the draught: the maid walks in, the rod swings wildly, Cavendish aghast
+  16: [{ f: 1518, s: cam(1518, Bl([0.2, 1.8, 4.6]), Bl([0.1, 1.3, -0.2]), 56, -0.03, 0.0016, 0.004) }],
+  // 17 outside the sealed shed: Cavendish at the telescope in the wall
+  17: [{ f: 1617, s: cam(1617, Gd([4.6, 1.6, 7.4]), Gd([0.6, 2.0, 0.3]), 46, 0.02, 0.002, 0.005) },
+    { f: W.telescope - 6, cut: true, s: cam(W.telescope - 6, Gd([3.0, 1.75, 3.6]), Gd([1.2, 1.6, 0.4]), 40, 0.02, 0.002, 0.004) }],
+  // 18 close: a shy man's dream
+  18: [{ f: 1728, cut: true, s: cam(1728, Gd([2.6, 1.8, 2.7]), Gd([1.55, 1.7, 0.55]), 38, -0.03, 0.0022, 0.005) }],
+  19: [{ f: 1775, s: SC(1775) }],
+  // 20 golden: the garden at sunset, the shed door shut, Cavendish outside it
+  20: [{ f: 1945, s: cam(1945, Gd([3.6, 1.3, 8.0]), Gd([0.3, 2.4, 0.4]), 46, -0.03, 0.0016, 0.004) },
+    { f: W.without - 8, dur: 20, s: cam(W.without - 8, Gd([3.0, 1.4, 5.4]), Gd([0.8, 2.0, 0.8]), 42, -0.03, 0.0014, 0.003) }],
 };
 
 // impact kicks: image offset flips sign every frame, decays to 0 in 7 f
-const KICKS: [number, number][] = [[T(W.battery), 0.35], [T(W.legs), 0.25], [T(W.galvani), 0.2], [T(W.kicked), 0.45], [T(W.nothing), 0.2],
-  [T(W.electricity), 0.25], [T(W.legs3), 0.2], [T(W.experiment), 0.2], [T(W.kicked2), 0.4], [T(W.nothing2), 0.25], [T(W.current), 0.2],
-  [T(W.wiggles), 0.2], [T(W.wiggled), 0.25], [T(W.entirely), 0.25], [T(W.water3), 0.2], [T(W.pushed), 0.4], [T(W.itself), 0.2],
-  [T(W.arrived), 0.3], [T(W.galvanism), 0.35], [T(W.rival), 0.2], [T(W.signals), 0.2], [T(W.right), 0.25], [T(W.anything), 0.35]];
+const KICKS: [number, number][] = [[T(W.planet), 0.3], [T(W.london), 0.25], [T(W.richest), 0.2], [T(W.notes), 0.25], [T(W.housekeeper), 0.35],
+  [T(W.earth), 0.3], [T(W.never), 0.2], [T(W.huge), 0.35], [T(W.men), 0.2], [T(W.pulls), 0.2], [T(W.weaker), 0.3], [T(W.phone), 0.25],
+  [T(W.still), 0.15], [T(W.twisted), 0.3], [T(W.pulls2), 0.2], [T(W.earth3), 0.25], [T(W.walking), 0.35], [T(W.telescope), 0.2],
+  [T(W.dream), 0.2], [T(W.water), 0.25], [T(W.value), 0.25], [T(W.room2), 0.3]];
 export const kickAt = (t: number) => {
   let a = 0;
   for (const [t0, g] of KICKS) {
@@ -224,10 +230,12 @@ export const camAt = (id: number, f: number): Cam => {
 // ---------------- lens ----------------
 export type Dof = { f: number; dur?: number; cInf: number; focus?: (f: number) => V3 };
 export const DOF: Dof[] = [
-  { f: 0, cInf: 12 }, { f: 94, cInf: 2 }, { f: 190, dur: 20, cInf: 6 }, { f: 210, cInf: 9 }, { f: W.touched - 6, cInf: 12 }, { f: 381, cInf: 10 },
-  { f: 426, cInf: 8 }, { f: W.animal - 4, cInf: 11 }, { f: 604, cInf: 8 }, { f: 714, cInf: 12 }, { f: 761, cInf: 11 }, { f: 866, cInf: 10 },
-  { f: 1218, cInf: 9 }, { f: 1286, cInf: 12 }, { f: W.tall - 6, cInf: 9 }, { f: 1519, cInf: 10 }, { f: 1639, cInf: 10 }, { f: 1754, cInf: 10 },
-  { f: 1861, cInf: 8, focus: () => Tr([-0.7, 1.4, -5.0]) },
+  { f: 0, cInf: 10 }, { f: 31, cInf: 2 }, { f: 66, dur: 18, cInf: 6 }, { f: 80, cInf: 8 }, { f: W.richest - 4, cInf: 11 },
+  { f: 172, cInf: 8 }, { f: W.notes - 4, cInf: 10 }, { f: 281, cInf: 8 }, { f: 372, cInf: 3 }, { f: 412, dur: 20, cInf: 6 }, { f: 460, cInf: 10 },
+  { f: 562, cInf: 9 }, { f: 641, cInf: 5 }, { f: 759, cInf: 10 }, { f: 855, cInf: 10 }, { f: 960, cInf: 10 }, { f: 1123, cInf: 14 },
+  { f: 1219, cInf: 9 }, { f: W.twisted - 6, cInf: 13 }, { f: 1340, cInf: 10 }, { f: 1518, cInf: 8 }, { f: 1617, cInf: 7 },
+  { f: W.telescope - 6, cInf: 10 }, { f: 1728, cInf: 12 }, { f: 1775, cInf: 10 },
+  { f: 1945, cInf: 8, focus: () => Gd([0.9, 1.5, 1.3]) },
 ];
 export const dofAt = (f: number) => {
   let i = 0; while (i + 1 < DOF.length && f >= DOF[i + 1].f) i++;
@@ -239,9 +247,10 @@ export const dofAt = (f: number) => {
 /** near framing objects (our own procedural props, sets.ts fgProp), visible while a <= f < b within one shot */
 export type Fg = { a: number; b: number; kit: string; pos: V3; s?: number; yaw?: number };
 export const FOREGROUND: Fg[] = [
-  { a: 190, b: 214, kit: "pots", pos: Tr([2.4, 0, 2.8]), s: 1.0, yaw: 0.4 },
-  { a: 1861, b: TOTAL, kit: "pots", pos: Tr([2.0, 0, -1.6]), s: 1.0, yaw: 1.2 },
+  { a: 412, b: 464, kit: "pots", pos: Gd([2.6, 0, 5.4]), s: 1.0, yaw: 0.4 },
+  { a: 1617, b: 1728, kit: "pots", pos: Gd([3.3, 0, 3.6]), s: 1.0, yaw: 1.0 },
+  { a: 1945, b: TOTAL, kit: "pots", pos: Gd([2.5, 0, 5.0]), s: 1.0, yaw: 1.2 },
 ];
 /** per-shot fog (near, far) override: haze layers for depth in the wides */
-export const FOG_SHOT: Record<number, [number, number]> = { 2: [60, 700], 3: [40, 520], 17: [60, 700] };
+export const FOG_SHOT: Record<number, [number, number]> = { 2: [40, 500], 6: [60, 600], 17: [60, 600], 18: [60, 600], 20: [60, 700] };
 void add3; void smooth;

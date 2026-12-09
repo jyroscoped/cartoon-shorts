@@ -1,7 +1,7 @@
-// Effect drawings for "The Frog That Wasn't Electric" (flat ink cards, no words or numerals): frog legs on a brass hook
-// (hanging or kicking), a live frog, a light bulb, thought-bubble icons (a frog with a bolt, a battery with legs, the
-// pile, a kicking leg), and the explainer cards (wood and glass: nothing; two metals and a wet pad push a current; two
-// tanks and a pipe; the brass and iron tanks with the leg in the pipe; the letter to London; the nerves in an arm).
+// Effect drawings for "How Heavy Is the Earth?" (flat ink cards, no words or numerals): a balance scale, little lead
+// balls and pull arrows, a folded note, thought-bubble icons (the Earth on a scale, a big arrow beside a tiny one, a big
+// lead ball beside two little men), and the explainer cards (a planet dropped on a scale; Michell's blueprint; everything
+// pulls on everything; you and your phone; the twist, then the Earth's pull; the Earth against water).
 // Older drawings from earlier shorts are kept below for reuse.
 import { Pen, INK, fxBurst, fxSplash } from "../../engine/toon";
 type P2 = [number, number];
@@ -92,6 +92,10 @@ export const fxBubble = (p: Pen, pop: number, kind: string, t = 0) => popIn(p, p
   else if (kind === "frogbattery") batteryFrog(p, 260, 190, 0.8, t);
   else if (kind === "pile") { pileIcon(p, 260, 290, 0.9); sparkle(p, 340, 110, 30); }
   else if (kind === "frogleg") frogLeg(p, 260, 60, 0.75, 0.5 + 0.5 * Math.sin(t * 14), 0);
+  else if (kind === "earthscale") scaleIcon(p, 260, 200, 0.62, 0.32, (x, y) => earthIcon(p, x, y - 52, 0.42, t), () => {});
+  else if (kind === "weak") { arrow(p, 120, 150, 410, 150, 54, RED, 7); arrow(p, 240, 260, 282, 260, 14, RED, 4); }
+  else if (kind === "twomen") { ball(p, 160, 210, 70); p.poly([[240, 196], [262, 196], [262, 224], [240, 224]], INK, 0); manIcon(p, 320, 250, 0.55, "#5a7a9a"); manIcon(p, 400, 250, 0.55, "#9a6a4a"); }
+  else if (kind === "note") noteIcon(p, 260, 200, 0.9);
   else if (kind === "coin") { p.ell(260, 190, 46, 46, BRASS, 8); p.ell(260, 190, 28, 28, null, 4); }
   else for (let i = 0; i < 3; i++) { const x = 150 + i * 100, y = 230 - i * 50, k = 0.6 + 0.25 * i; p.line([[x - 30 * k, y - 30 * k], [x + 30 * k, y - 30 * k], [x - 30 * k, y + 30 * k], [x + 30 * k, y + 30 * k]], BLUE, 12 * k); }
 });
@@ -696,4 +700,174 @@ export const fxNerveCard = (p: Pen, u: number, t: number) => {
   if (pts.length > 1) p.line(pts, "#ffd23a", 14);
   if (u > 0.35) for (let i = 0; i < 4; i++) { const d = ((t * 420 + (i * tot) / 4) % tot); const [x, y] = at(d); sparkle(p, x, y, 26); }
   if (fist) sparkle(p, wr[0] + 120, wr[1] - 30, 40);
+};
+
+// ---------------- weigh world fx ----------------
+const LEAD = "#8a90a0", WATER = "#4f93bf";
+/** a lead ball with a highlight */
+export const ball = (p: Pen, x: number, y: number, r: number) => {
+  p.ell(x, y, r, r, LEAD, Math.max(4, r * 0.09));
+  p.ell(x - r * 0.35, y - r * 0.35, r * 0.22, r * 0.16, "rgba(255,255,255,0.55)", 0, 0, 360, -0.6);
+};
+/** one of our round-headed people as a little icon (feet at y), coat colour col */
+export const manIcon = (p: Pen, x: number, y: number, k: number, col: string) => {
+  p.line([[x - 14 * k, y - 70 * k], [x - 16 * k, y]], INK, 9 * k); p.line([[x + 14 * k, y - 70 * k], [x + 16 * k, y]], INK, 9 * k);
+  p.ell(x, y - 110 * k, 48 * k, 62 * k, col, 7 * k);
+  p.ell(x, y - 205 * k, 50 * k, 52 * k, "#f6dcc0", 7 * k);
+  p.ell(x - 16 * k, y - 210 * k, 6 * k, 9 * k, INK, 0); p.ell(x + 16 * k, y - 210 * k, 6 * k, 9 * k, INK, 0);
+};
+/** a mobile phone */
+const phoneIcon = (p: Pen, x: number, y: number, k: number) => {
+  p.poly([[x - 40 * k, y - 80 * k], [x + 40 * k, y - 80 * k], [x + 40 * k, y + 80 * k], [x - 40 * k, y + 80 * k]], "#2a2a36", 7);
+  p.poly([[x - 30 * k, y - 66 * k], [x + 30 * k, y - 66 * k], [x + 30 * k, y + 60 * k], [x - 30 * k, y + 60 * k]], "#7fc4ec", 0);
+};
+/** a folded note with scribbled lines (no letters) */
+const noteIcon = (p: Pen, x: number, y: number, k: number) => {
+  p.poly([[x - 110 * k, y - 80 * k], [x + 110 * k, y - 90 * k], [x + 115 * k, y + 80 * k], [x - 105 * k, y + 90 * k]], PAPER, 7);
+  p.line([[x - 5 * k, y - 85 * k], [x, y + 85 * k]], "rgba(0,0,0,0.12)", 6, false);
+  for (let i = 0; i < 4; i++) { const yy = y - 45 * k + i * 30 * k, pts: P2[] = []; for (let xx = -85; xx <= 80; xx += 10) pts.push([x + xx * k, yy + 5 * k * Math.sin(xx * 0.4 + i)]); p.line(pts, "#3a4a7a", 5 * k, false); }
+};
+export const fxNote = (p: Pen, pop: number) => popIn(p, pop, 200, 200, () => noteIcon(p, 200, 200, 1.3));
+/** a balance scale: post, beam tilted by `tilt` (rad, + = left pan down), pans on cords; left / right draw callbacks get
+ *  each pan's centre (the top of whatever sits in it) */
+const scaleIcon = (p: Pen, cx: number, cy: number, k: number, tilt: number, left: (x: number, y: number) => void, right: (x: number, y: number) => void) => {
+  const L = 230 * k, c = Math.cos(tilt), s = Math.sin(tilt);
+  p.poly([[cx - 90 * k, cy + 330 * k], [cx + 90 * k, cy + 330 * k], [cx + 60 * k, cy + 300 * k], [cx - 60 * k, cy + 300 * k]], BRASS, 6);
+  p.line([[cx, cy + 300 * k], [cx, cy]], BRASS, 22 * k);
+  const lx = cx - L * c, ly = cy + L * s, rx = cx + L * c, ry = cy - L * s;
+  p.line([[lx, ly], [rx, ry]], BRASS, 20 * k);
+  p.ell(cx, cy, 20 * k, 20 * k, BRASS, 6);
+  for (const [x, y, fn] of [[lx, ly, left], [rx, ry, right]] as const) {
+    const py = y + 170 * k;
+    p.line([[x, y], [x - 90 * k, py]], INK, 4); p.line([[x, y], [x + 90 * k, py]], INK, 4);
+    p.ell(x, py, 100 * k, 26 * k, BRASS, 6, 0, 180);
+    p.line([[x - 100 * k, py], [x + 100 * k, py]], INK, 5);
+    fn(x, py);
+  }
+};
+const qmark = (p: Pen, x: number, y: number, k: number) => { p.arc(x, y, 55 * k, 55 * k, 200, 400, 26 * k, RED); p.line([[x + 52 * k, y + 18 * k], [x + 2 * k, y + 65 * k], [x + 2 * k, y + 100 * k]], RED, 26 * k); p.ell(x + 2 * k, y + 142 * k, 16 * k, 16 * k, RED, 5); };
+const ease = (x: number) => { const u = clamp01(x); return u * u * (3 - 2 * u); };
+
+/** 1: how do you weigh a planet? the Earth drops onto one pan, the beam slams down, a question mark over the empty pan */
+export const fxPlanetCard = (p: Pen, u: number, t: number) => {
+  card(p, "#eaf1f8");
+  const drop = ease((u - 0.1) / 0.36), tilt = 0.38 * ease((u - 0.44) / 0.08) - 0.06 * Math.sin(clamp01((u - 0.52) / 0.3) * Math.PI * 3) * (1 - clamp01((u - 0.52) / 0.3));
+  scaleIcon(p, 450, 640, 1.35, tilt, (x, y) => { const yy = -400 + (y - 125 + 400) * drop; earthIcon(p, x, yy, 1.12, t * 0.1); }, (x, y) => { if (u > 0.6) qmark(p, x - 10, y - 330, 1.1); });
+};
+/** 7: Michell's blueprint of the balance, his portrait beside a candle that goes out; the plan passes to a tricorn hat */
+export const fxMichellCard = (p: Pen, u: number, t: number) => {
+  card(p);
+  // the blueprint
+  const k = ease(u / 0.25), bx = 450 - (1 - k) * 700;
+  p.poly([[bx - 330, 520], [bx + 330, 510], [bx + 336, 1240], [bx - 324, 1250]], "#2f5f9a", 8);
+  const W2 = "#e6f0fa";
+  p.line([[bx - 250, 1150], [bx - 250, 640], [bx + 250, 640], [bx + 250, 1150]], W2, 8, false);
+  p.line([[bx, 640], [bx, 930]], W2, 4, false);
+  p.line([[bx - 190, 930], [bx + 190, 930]], W2, 7, false);
+  for (const s of [-1, 1]) { p.ell(bx + s * 190, 958, 22, 22, null, 0); p.arc(bx + s * 190, 958, 22, 22, 0, 360, 5, W2); p.arc(bx + s * 175, 958 + s * 0, 62, 62, 0, 360, 5, W2); }
+  p.line([[bx - 60, 700], [bx + 60, 700]], W2, 5, false);
+  // the portrait: an oval frame with a bewigged face; a candle beside it
+  const px = 280, py = 270;
+  p.ell(px, py, 130, 165, "#c9983a", 10); p.ell(px, py, 106, 140, "#5a4a3a", 4);
+  p.ell(px, py + 95, 70, 40, "#4a3a5a", 0);
+  p.ell(px, py - 10, 58, 62, "#f6dcc0", 6);
+  for (const s of [-1, 1]) p.ell(px + s * 58, py - 10, 22, 40, "#ece8e0", 5);
+  p.ell(px - 20, py - 14, 6, 9, INK, 0); p.ell(px + 20, py - 14, 6, 9, INK, 0);
+  const out = u > 0.68;
+  p.arc(px, py + 22, 18, 10, out ? 200 : 20, out ? 340 : 160, 5);
+  const cx = 560, cy = 400;
+  p.poly([[cx - 26, cy - 120], [cx + 26, cy - 120], [cx + 26, cy + 60], [cx - 26, cy + 60]], "#f4ecd8", 6);
+  p.ell(cx, cy + 70, 70, 18, BRASS, 6);
+  if (!out) { p.ell(cx, cy - 160, 20, 36 + 6 * Math.sin(t * 20), "#ffc23a", 5); p.ell(cx, cy - 150, 9, 16, "#fff3b0", 0); }
+  else { const a = clamp01((u - 0.68) / 0.3); for (let i = 0; i < 3; i++) p.ell(cx + 18 * Math.sin(i * 2 + t * 3), cy - 160 - i * 60 - 40 * a, 22 + i * 8, 18 + i * 6, `rgba(150,150,160,${0.6 * (1 - a * 0.5)})`, 0); }
+  // the plan goes to Cavendish (a tricorn hat)
+  if (u > 0.85) { const a = ease((u - 0.85) / 0.12); arrow(p, 600, 760, 600 + 140 * a + 1, 760, 34, "#4aa04a", 6); p.poly([[740, 760], [800, 700], [860, 760], [800, 790]], "#2a2630", 6); }
+};
+/** 10: everything pulls on everything else: the Earth pulls an apple; then two lead balls pull on each other */
+export const fxPullCard = (p: Pen, u: number, t: number) => {
+  card(p, "#eaf4ea");
+  earthIcon(p, 450, 1250, 2.4, t * 0.1);
+  const ay = 360 + 220 * ease(u / 0.5);
+  p.ell(450, ay, 70, 64, RED, 7); p.line([[450, ay - 60], [462, ay - 100]], "#6a4a30", 10); p.ell(490, ay - 92, 30, 14, "#4aa04a", 5, 0, 360, -0.4);
+  if (u > 0.1) arrow(p, 450, ay + 90, 450, ay + 220, 26, "#ffc23a", 5);
+  if (u > 0.55) {
+    const a = ease((u - 0.55) / 0.3), d = 210 - 40 * a * (0.5 + 0.5 * Math.sin(t * 6));
+    ball(p, 450 - d, 860, 80); ball(p, 450 + d, 860, 80);
+    if (u > 0.62) { arrow(p, 450 - d + 95, 860, 450 - d + 175, 860, 20, RED, 4); arrow(p, 450 + d - 95, 860, 450 + d - 175, 860, 20, RED, 4); }
+  }
+};
+/** 12: not just the Earth: a cup and a book tug on each other; then you and your phone, the tiniest arrows */
+export const fxTugCard = (p: Pen, u: number, t: number) => {
+  card(p, "#f4eef8");
+  if (u < 0.44) {
+    // the Earth crossed out as the only puller: it pulls a man down, then a cross over the "only"
+    earthIcon(p, 450, 1150, 2.6, t * 0.1);
+    manIcon(p, 450, 840, 1.4, "#6e7a66");
+    arrow(p, 450, 870, 450, 960, 24, "#ffc23a", 5);
+    if (u > 0.2) { const a = ease((u - 0.2) / 0.1); for (const [x, y] of [[250, 300], [650, 300], [200, 560], [700, 560]] as const) ball(p, x, y, 50 * a + 1); }
+  } else {
+    const v = (u - 0.44) / 0.56;
+    // a cup and a book, wobbling arrows between them
+    p.poly([[160, 420], [300, 420], [280, 560], [180, 560]], "#e8792e", 7); p.arc(305, 480, 34, 40, -90, 90, 10, "#e8792e");
+    p.poly([[600, 440], [760, 420], [770, 560], [610, 575]], "#3f6fb5", 7);
+    const w = 6 * Math.sin(t * 9);
+    arrow(p, 340 + w, 490, 420 + w, 490, 14, RED, 4); arrow(p, 580 - w, 500, 500 - w, 500, 14, RED, 4);
+    if (v > 0.6) {
+      const a = ease((v - 0.6) / 0.25);
+      manIcon(p, 330, 1180, 1.25 * a + 0.01, "#6e7a66");
+      phoneIcon(p, 640, 1050, 1.1 * a + 0.01);
+      if (a > 0.9) { const w2 = 4 * Math.sin(t * 11); arrow(p, 400 + w2, 1000, 450 + w2, 1000, 8, RED, 3); arrow(p, 580 - w2, 1010, 530 - w2, 1010, 8, RED, 3); }
+    }
+  }
+};
+/** 15: measure the twist (the rod from above, a pointer on a scale) and you know lead's pull; then the Earth's pull on the
+ *  same small ball, a huge arrow, and the Earth fills with lead balls: how much Earth there is */
+export const fxCompareCard = (p: Pen, u: number, t: number) => {
+  card(p, "#f4efe4");
+  if (u < 0.49) {
+    const v = u / 0.49, tw = 0.16 * ease(v / 0.5);
+    const cx = 450, cy = 640, L = 300, c = Math.cos(tw), s = Math.sin(tw);
+    for (const sg of [-1, 1]) ball(p, cx + sg * L * 0.98 + sg * 10, cy + sg * 140, 90);
+    p.line([[cx - L * c, cy - L * s], [cx + L * c, cy + L * s]], "#b08458", 14);
+    for (const sg of [-1, 1]) ball(p, cx + sg * L * c, cy + sg * L * s, 34);
+    p.ell(cx, cy, 14, 14, INK, 0);
+    // the scale at the right end: ticks and a pointer
+    for (let i = -4; i <= 4; i++) p.line([[cx + L + 70, cy + i * 18], [cx + L + 100, cy + i * 18]], INK, 4);
+    arrow(p, cx + L * c + 10, cy + L * s, cx + L + 66, cy + L * s, 6, RED, 2);
+    if (v > 0.55) { const a = ease((v - 0.55) / 0.3); ball(p, 300, 1080, 60); ball(p, 600, 1080, 130 * a + 1); arrow(p, 375, 1080, 375 + 70 * a + 1, 1080, 22, RED, 5); }
+  } else {
+    const v = (u - 0.49) / 0.51;
+    earthIcon(p, 450, 1090, 2.4, t * 0.1);
+    ball(p, 450, 380, 40);
+    ball(p, 690, 380, 110);
+    arrow(p, 500, 380, 540, 380, 10, RED, 3);
+    arrow(p, 450, 440, 450, 760, 60 * ease(v / 0.3) + 4, "#ffc23a", 6);
+    if (v > 0.6) {
+      const n = Math.floor(ease((v - 0.6) / 0.35) * 22);
+      for (let i = 0; i < n; i++) { const a = i * 2.4, r = 40 + 18 * Math.sqrt(i) * 3.6; ball(p, 450 + Math.cos(a) * r * 0.9, 1090 + Math.sin(a) * r * 0.8, 26); }
+    }
+  }
+};
+/** 19: the Earth on one pan against globes of water on the other: five and a half to balance; then two bars almost the
+ *  same length (his answer, today's) and a tick */
+export const fxDensityCard = (p: Pen, u: number, t: number) => {
+  card(p, "#eaf1f8");
+  const n = clamp01((u - 0.12) / 0.4) * 5.5, settled = clamp01(n / 5.5);
+  scaleIcon(p, 450, 300, 1.15, 0.35 * (1 - settled), (x, y) => earthIcon(p, x, y - 78, 0.7, t * 0.1), (x, y) => {
+    const full = Math.floor(n);
+    for (let i = 0; i < Math.ceil(n); i++) {
+      const col = i % 3, row = Math.floor(i / 3), gx = x - 62 + col * 62, gy = y - 34 - row * 58;
+      const part = i < full ? 1 : n - full;
+      if (part < 0.5 && i >= full) continue;
+      const half = i >= 5;
+      if (half) { p.ell(gx, gy, 28, 28, WATER, 5, 0, 180); p.line([[gx - 28, gy], [gx + 28, gy]], INK, 5); }
+      else p.ell(gx, gy, 28, 28, WATER, 5);
+    }
+  });
+  if (u > 0.62) {
+    const a = ease((u - 0.62) / 0.15), y0 = 1030;
+    p.poly([[160, y0], [160 + 560 * a, y0], [160 + 560 * a, y0 + 70], [160, y0 + 70]], "#6e7a66", 6);
+    p.poly([[160, y0 + 120], [160 + 566 * a, y0 + 120], [160 + 566 * a, y0 + 190], [160, y0 + 190]], "#3f6fb5", 6);
+    if (u > 0.82) p.line([[620, 1290], [680, 1340], [790, 1220]], "#4aa04a", 30);
+  }
 };
