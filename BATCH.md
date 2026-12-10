@@ -39,7 +39,7 @@ Status: approved by score (FULL AUTO, auto mode) on 2026-12-09. Ready for BATCH 
 |---|---|---|---|---|---|---|
 | 1 | liberty | Why the Statue of Liberty Turned Green | LibertyShort | short/liberty | v2 | done, https://youtube.com/shorts/xPwFwy4xMPY (private) |
 | 2 | libertycut | The Statue of Liberty Wasn't Always Green | LibertycutShort | short/libertycut | v2-cut | done, https://youtube.com/shorts/vI757xpuJ0c (private) |
-| 3 | apollo | How Duct Tape Saved Apollo 13 | ApolloShort | short/apollo | v2 | building |
+| 3 | apollo | How Duct Tape Saved Apollo 13 | ApolloShort | short/apollo | v2 | done, https://youtube.com/shorts/ahqwyIotLK8 (private) |
 
 ## Publish queue
 Slots 10:00 and 18:00 PT, at most 2 a day. Starts on 2026-12-13 because the user already scheduled shorts through
@@ -52,3 +52,18 @@ Slots 10:00 and 18:00 PT, at most 2 a day. Starts on 2026-12-13 because the user
 | 2026-12-17 10:00 | weigh | How Heavy Is the Earth? | v1 | waiting |
 | 2026-12-18 10:00 | liberty | Why the Statue of Liberty Turned Green | v2 | waiting |
 | 2026-12-19 18:00 | libertycut | The Statue of Liberty Wasn't Always Green | v2-cut | waiting |
+| 2026-12-20 10:00 | apollo | How Duct Tape Saved Apollo 13 | v2 | waiting |
+
+## Summary (BATCH BUILD, FULL AUTO, TEST-MODE v2, finished 2026-12-09)
+| # | name | variant | duration | w/s | LUFS | true peak | QA | verifier r1 / r2 | upload (private) | thumbnail |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | liberty | v2 | 65.8 s | 3.95 | -15.0 | -1.4 dBFS | clean, 20 planned pops | 5.0 / 5.75 | https://youtube.com/shorts/xPwFwy4xMPY | frame 708, set |
+| 2 | libertycut | v2-cut | 33.6 s | 3.74 | -15.0 | -1.4 dBFS | clean, 23 planned pops | (liberty's look) | https://youtube.com/shorts/vI757xpuJ0c | frame 690, set |
+| 3 | apollo | v2 | 64.5 s | 4.00 | -15.0 | -1.4 dBFS | clean, 8 planned pops | 4.9 / 5.5 | https://youtube.com/shorts/ahqwyIotLK8 | frame 1330, set |
+
+Notes: all three are private; nothing was scheduled or published. `audio/pisa/`,
+`scripts/__pycache__/align_words.cpython-312.pyc` and `voice/` stay untracked. Recurring verifier gaps: motivated light
+pools with bloom, surface wear textures, distinct supporting characters (engine-wide work for a later batch).
+
+Publish exactly one short per slot: 2026-12-13 10:00 kingfisher, 2026-12-13 18:00 frogs, 2026-12-14 10:00 chariot,
+2026-12-17 10:00 weigh, 2026-12-18 10:00 liberty, 2026-12-19 18:00 libertycut (then 2026-12-20 10:00 apollo).
