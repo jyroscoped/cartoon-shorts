@@ -59,3 +59,37 @@ review_utc,name,video_id,visibility,published_local,age_h,views,stayed_pct,swipe
 2026-12-07T20:42Z,broughton,U8OkBH0jJqI,private,,,,,,,,,,,,,private
 2026-12-07T20:42Z,monks,GaxxDBau6Hc,private,,,,,,,,,,,,,private
 2026-12-07T20:42Z,hovercraft,VfJmxjlJmUQ,private,,,,,,,,,,,,,private
+2026-12-10T21:18Z,bigben,G3BcqwVfzxw,public,2026-12-02 21:40 -08:00,183.6,1235,62.0,38.0,37,0,1,9.0,,,,day-7 snapshot (mature)
+2026-12-10T21:18Z,whale,cwRhTVjAJnA,public,2026-12-02 21:44 -08:00,183.6,1162,60.0,40.0,22,0,2,7.1,,,,day-7 snapshot (mature)
+2026-12-10T21:18Z,gimli,fSqfkH5KwgE,public,2026-12-02 21:38 -08:00,183.7,1162,63.0,37.0,25,0,0,6.2,,,,day-7 snapshot (mature)
+2026-12-10T21:18Z,pisa,bBMfRfOtFe8,public,2026-12-02 21:45 -08:00,183.6,8,,,,0,,,,,,Content list; mature; never shown in feed
+2026-12-10T21:18Z,balloon,xRzUv8Q72HA,public,2026-12-02 21:45 -08:00,183.6,6,,,,0,,,,,,Content list; mature; never shown in feed
+2026-12-10T21:18Z,dragons,VqzqJMdqi1Y,public,2026-12-03 08:07 -08:00,173.2,9,,,,0,,,,,,Content list; mature; never shown in feed
+2026-12-10T21:18Z,microwave,Tyi1ITtuRM4,public,2026-12-03 08:07 -08:00,173.2,5,,,,0,,,,,,Content list; mature; never shown in feed
+2026-12-10T21:18Z,aurora,5tATDdEpYe4,public,2026-12-03 08:07 -08:00,173.2,3,,,,0,,,,,,Content list; mature; never shown in feed
+2026-12-10T21:18Z,vasa,fNX2nLijkOQ,public,2026-12-03 09:18 -08:00,172.0,2,,,,0,,,,,,Content list; mature; never shown in feed
+2026-12-10T21:18Z,franklin,KJFAjJ4aZps,public,2026-12-04 07:56 -08:00,149.4,1230,,,,0,,8.8,,,,Content list + Advanced table
+2026-12-10T21:18Z,chicago,monY92kaOBE,public,2026-12-04 12:45 -08:00,144.6,1258,,,,0,,8.7,,,,Content list + Advanced table
+2026-12-10T21:18Z,honeymoon,TQygnyUDNxA,public,2026-12-05 12:50 -08:00,120.5,1029,,,,0,,6.0,,,,Content list + Advanced table
+2026-12-10T21:18Z,wave,oKffddgf1ZQ,public,2026-12-05 18:28 -08:00,114.8,1047,,,,0,,10.2,,,,Content list + Advanced table
+2026-12-10T21:18Z,magdeburg,T4_fyW1dBFg,public,2026-12-06 15:28 -08:00,93.8,1056,,,,0,,7.2,,,,Content list + Advanced table
+2026-12-10T21:18Z,sledge,HhZsETnszdY,public,2026-12-06 20:50 -08:00,88.5,1022,,,,1,,7.4,,,,Content list + Advanced table
+2026-12-10T21:18Z,trumpets,SipytSKuUWw,public,2026-12-07 07:58 -08:00,77.3,388,,,,0,,2.2,,,,Content list; stalled under 400
+2026-12-10T21:18Z,broughton,U8OkBH0jJqI,public,2026-12-07,,979,,,,0,,6.1,,,,made public by user; publish time not read
+2026-12-10T21:18Z,tudor,_zV8hL_1e28,public,2026-12-08,,1039,,,,0,,6.8,,,,made public by user; publish time not read
+2026-12-10T21:18Z,monks,GaxxDBau6Hc,public,2026-12-08,,1038,,,,0,,7.0,,,,made public by user; publish time not read
+2026-12-10T21:18Z,pitch,LJ9tK_eZabg,public,2026-12-09,,0,,,,0,,,,,,made public by user; 0 views
+2026-12-10T21:18Z,hovercraft,VfJmxjlJmUQ,public,2026-12-10,,498,,,,0,,,,,,made public by user; first hours
+2026-12-10T21:18Z,bus,wyPs5Ev_PIg,public,2026-12-10,,274,,,,0,,,,,,made public by user; first hours
+2026-12-10T21:18Z,olympic,XHNjy6Au_s4,private,,,,,,,,,,,,,scheduled by user in Studio
+2026-12-10T21:18Z,rotor,DFldYRYXKz0,private,,,,,,,,,,,,,scheduled by user in Studio
+2026-12-10T21:18Z,pendulum,p70sveXUeMw,private,,,,,,,,,,,,,scheduled by user in Studio
+2026-12-10T21:18Z,shadow,eAH1kmDJ_5k,private,,,,,,,,,,,,,scheduled by user in Studio
+2026-12-10T21:18Z,concorde,XqC4CUvX1hY,private,,,,,,,,,,,,,scheduled by user in Studio
+2026-12-10T21:18Z,kingfisher,50YyjrDfw_o,private,,,,,,,,,,,,,scheduled by user in Studio
+2026-12-10T21:18Z,frogs,lHGrMO3QIRU,private,,,,,,,,,,,,,scheduled by user in Studio
+2026-12-10T21:18Z,chariot,ZeNBBp2Naeg,private,,,,,,,,,,,,,scheduled by user in Studio
+2026-12-10T21:18Z,liberty,xPwFwy4xMPY,private,,,,,,,,,,,,,scheduled by user in Studio
+2026-12-10T21:18Z,apollo,ahqwyIotLK8,private,,,,,,,,,,,,,scheduled by user in Studio
+2026-12-10T21:18Z,weigh,INZEq1LrNiw,private,,,,,,,,,,,,,scheduled by user in Studio
+2026-12-10T21:18Z,libertycut,vI757xpuJ0c,private,,,,,,,,,,,,,scheduled by user in Studio
