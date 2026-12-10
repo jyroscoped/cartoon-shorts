@@ -235,7 +235,7 @@ export class World {
     CHAR.uBodyGrad.value = L.bodyGrad; CHAR.uSideTint.value.set(...L.sideTint);
     // ---- sky, fog (colour = horizon colour, linear fogNear -> fogFar), sun disc + halo, clouds ----
     const su = this.skyMat.uniforms;
-    const skyL = s.space ? { c: ["#03050c", "#04060e", "#050812", "#060a16", "#070c1a"], e: [0, 10, 30, 60, 90] } : s.grey ? { c: ["#c4cad4", "#b4bcc8", "#a4aebc", "#949fb0", "#8692a6"], e: [0, 4, 10, 20, 40] } : SKY[s.light] ?? K.sky;
+    const skyL = s.space ? { c: ["#1a2850", "#142046", "#0e1838", "#0a122c", "#070c20"], e: [-90, -20, 10, 45, 90] } : s.grey ? { c: ["#c4cad4", "#b4bcc8", "#a4aebc", "#949fb0", "#8692a6"], e: [0, 4, 10, 20, 40] } : SKY[s.light] ?? K.sky;
     skyL.c.forEach((h, i) => untone(h, su["c" + i].value));
     const e = skyL.e.map((deg) => THREE.MathUtils.degToRad(deg));
     su.e.value.set(e[1], e[2], e[3], e[4]);

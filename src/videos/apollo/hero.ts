@@ -43,7 +43,7 @@ const panelTex = (key: string, a: string, b: string) => ctex(key, 512, 512, (g, 
 const foilTex = () => ctex("lmFoilTex", 512, 512, (g) => {
   const im = g.createImageData(512, 512);
   for (let y = 0; y < 512; y++) for (let x = 0; x < 512; x++) {
-    const n = fbm(x / 60, y / 60), c = 0.75 + 0.5 * (n - 0.5) + 0.25 * Math.sin((x + y * 0.6) / 9 + n * 6);
+    const n = fbm(x / 40, y / 40), m = fbm(x / 13 + 7, y / 13 - 3), c = 0.62 + 0.7 * Math.abs(n - 0.5) + 0.45 * sstep(0.55, 0.62, m) - 0.2 * sstep(0.62, 0.7, 1 - m);
     const i = (y * 512 + x) * 4;
     im.data[i] = Math.min(255, 232 * c); im.data[i + 1] = Math.min(255, 176 * c); im.data[i + 2] = Math.min(255, 72 * c); im.data[i + 3] = 255;
   }
@@ -92,7 +92,8 @@ export class Hero {
   private items: THREE.Object3D[] = []; // the table: bags, hose, cover, tape
   private build = new THREE.Group(); private buildParts: THREE.Object3D[] = [];
   private capsule = new THREE.Group(); private chutes: THREE.Group[] = []; private raft: THREE.Mesh; private splash: THREE.Mesh;
-  private warn: THREE.Mesh;
+  private capFoam = new THREE.Mesh(); private raftFoam = new THREE.Mesh();
+  private warn: THREE.Mesh; private halo: THREE.Mesh; private risers: THREE.Mesh[] = []; private raftFloor: THREE.Mesh;
 
   constructor() {
     // ---- the spacecraft ----
@@ -135,7 +136,7 @@ export class Hero {
     this.stack.position.set(...SPACE);
     this.group.add(this.stack);
     // the Earth behind, the Moon ahead
-    this.earth = new THREE.Mesh(new THREE.SphereGeometry(55, 64, 40), lam("earth", () => ({ map: earthTex(), color: "#ffffff" })));
+    this.earth = new THREE.Mesh(new THREE.SphereGeometry(55, 64, 40), lam("earth", () => ({ map: earthTex(), color: "#c4c8d0" })));
     this.earth.position.set(SPACE[0] - 120, SPACE[1] - 75, SPACE[2] - 360); this.earth.rotation.set(0.3, 0.8, 0.2);
     this.moon = new THREE.Mesh(new THREE.SphereGeometry(26, 40, 24), lam("moon", () => ({ map: moonTex(), color: "#ffffff" })));
     this.moon.position.set(SPACE[0] + 210, SPACE[1] + 50, SPACE[2] - 420);
@@ -147,7 +148,9 @@ export class Hero {
     cb.add(new THREE.CylinderGeometry(0.15, 0.15, 0.07, 24).rotateX(Math.PI / 2).translate(1.0, 1.3, -1.45), black(), cm);
     cb.build(this.group, false);
     this.warn = new THREE.Mesh(new THREE.SphereGeometry(0.11, 14, 10), lam("warnLamp", () => ({ color: "#000000", emissive: new THREE.Color(3.2, 0.3, 0.2) })));
-    this.warn.position.set(CAB[0] + 0.05, CAB[1] + 2.35, CAB[2] - 1.4);
+    this.warn.position.set(CAB[0] + 0.05, CAB[1] + 2.28, CAB[2] - 1.4);
+    this.halo = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 2.0), new THREE.MeshBasicMaterial({ map: haloTex(), transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending, depthWrite: false }));
+    this.halo.position.set(CAB[0] + 0.05, CAB[1] + 1.9, CAB[2] - 1.2); this.group.add(this.halo);
     this.group.add(this.warn);
     // the square canister from the main ship
     this.square = new THREE.Group();
@@ -156,19 +159,11 @@ export class Hero {
     sqb.add(new THREE.BoxGeometry(0.26, 0.26, 0.02).translate(0, 0, 0.155), lam("canMesh", () => ({ map: gridTex(), color: "#ffffff" })), I);
     sqb.build(this.square, true);
     this.group.add(this.square);
-    // the adapter on the cabin wall: square canister, cardboard box around it, plastic bag wrapping, hose to the port
-    const parts: [THREE.BufferGeometry, THREE.Material][] = [
-      [new THREE.BoxGeometry(0.36, 0.36, 0.3).translate(-0.1, 1.3, -1.3), lam("canBox", () => ({ color: "#c8ccd2" }))],
-      [new THREE.BoxGeometry(0.46, 0.44, 0.4).translate(-0.1, 1.3, -1.28), lam("cardboard", () => ({ map: cardTex(), color: "#ffffff" }))],
-      [new THREE.SphereGeometry(0.33, 14, 10).scale(1.0, 0.9, 0.75).translate(-0.1, 1.3, -1.22), lam("bagPlastic", () => ({ color: "#e8f0f4", transparent: true, opacity: 0.55 }))],
-      [new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new THREE.Vector3(0.12, 1.3, -1.2), new THREE.Vector3(0.5, 1.05, -1.0), new THREE.Vector3(0.85, 1.3, -1.3), new THREE.Vector3(1.0, 1.3, -1.42)]), 20, 0.06, 10), lam("hoseGrey", () => ({ color: "#6a7078" }))],
-      [new THREE.BoxGeometry(0.5, 0.06, 0.42).translate(-0.1, 1.42, -1.28), lam("ductTape", () => ({ color: "#9a9ea6" }))],
-      [new THREE.BoxGeometry(0.06, 0.48, 0.42).translate(0.04, 1.3, -1.28), lam("ductTape", () => ({ color: "#9a9ea6" }))],
-    ];
+    // the adapter on the cabin wall ("the mailbox"): the same model as the one built on the table in Houston
     const centred = (g: THREE.BufferGeometry, m: THREE.Material) => { g.computeBoundingBox(); const c = g.boundingBox!.getCenter(new THREE.Vector3()); g.translate(-c.x, -c.y, -c.z); const o = new THREE.Mesh(g, m); o.position.copy(c); o.castShadow = true; return o; };
-    for (const [g, m] of parts) { const o = centred(g, m); this.adapter.add(o); this.adapterParts.push(o); }
+    for (const [g, m] of adapterModel([1.1, 0, -0.17], [-0.1, 1.3, -1.25])) { const o = centred(g, m); this.adapter.add(o); this.adapterParts.push(o); }
     this.fan = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.04, 0.01).translate(0, 0, 0), lam("fanBlade", () => ({ color: "#3a3e46" })));
-    this.fan.position.set(-0.1, 1.3, -1.07); this.adapter.add(this.fan);
+    this.fan.position.set(-0.1, 1.3, -1.07); this.fan.visible = false; this.adapter.add(this.fan);
     this.adapter.position.set(CAB[0], CAB[1], CAB[2]);
     this.group.add(this.adapter);
 
@@ -183,23 +178,18 @@ export class Hero {
       mk(bagG(), bag, [-0.55, 0.05, 0.05]),
       mk(new THREE.TorusGeometry(0.16, 0.035, 8, 24, Math.PI * 1.6), lam("hoseGrey", () => ({ color: "#6a7078" })), [-0.2, 0.04, 0.2], [Math.PI / 2, 0, 0.5]),
       mk(new THREE.BoxGeometry(0.42, 0.012, 0.3), lam("planCover", () => ({ map: coverTex(), color: "#ffffff" })), [0.22, 0.01, 0.1], [0, -0.2, 0]),
-      mk(new THREE.TorusGeometry(0.075, 0.045, 10, 24), lam("ductTape", () => ({ color: "#9a9ea6" })), [0.55, 0.045, 0.22], [Math.PI / 2, 0, 0]),
+      mk(new THREE.TorusGeometry(0.075, 0.045, 10, 24), lam("ductTape", () => ({ color: "#c4c8d0" })), [0.55, 0.045, 0.22], [Math.PI / 2, 0, 0]),
     ];
     // the adapter as they build it (on the table, centre back): canister, then the box, the bag, the hose, the tape
     const B: V3 = [T[0], T[1], T[2] - 0.2];
-    const bparts: [THREE.BufferGeometry, THREE.Material][] = [
-      [new THREE.BoxGeometry(0.3, 0.3, 0.26).translate(0, 0.15, 0), lam("canBox", () => ({ color: "#c8ccd2" }))],
-      [new THREE.BoxGeometry(0.4, 0.36, 0.36).translate(0, 0.18, 0), lam("cardboard", () => ({ map: cardTex(), color: "#ffffff" }))],
-      [new THREE.SphereGeometry(0.28, 14, 10).scale(1.0, 0.8, 0.8).translate(0, 0.2, 0.02), bag],
-      [new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new THREE.Vector3(0.18, 0.2, 0), new THREE.Vector3(0.45, 0.1, 0.1), new THREE.Vector3(0.6, 0.06, 0.3)]), 16, 0.05, 10), lam("hoseGrey", () => ({ color: "#6a7078" }))],
-      [new THREE.BoxGeometry(0.44, 0.05, 0.38).translate(0, 0.33, 0), lam("ductTape", () => ({ color: "#9a9ea6" }))],
-    ];
+    const bparts = adapterModel([0.6, -0.14, 0.35], [0, 0.2, 0]);
     for (const [g, m] of bparts) { const o = centred(g, m); o.receiveShadow = true; this.build.add(o); this.buildParts.push(o); }
     this.build.position.set(...B);
     this.group.add(this.build);
 
     // ---- the Pacific (OCEAN): the capsule under three striped parachutes, the raft ----
-    const cap = new THREE.Mesh(ni(cmGeo()).rotateZ(Math.PI / 2), cmHull());
+    const cap = new THREE.Mesh(ni(cmGeo()).rotateZ(Math.PI / 2), lam("capScorch", () => ({ map: panelTex("capPanels", "#b8a888", "#8a7a62"), color: "#ffffff" })));
+    for (const [r, o] of [[2.2, this.capFoam], [1.75, this.raftFoam]] as const) { o.geometry = new THREE.RingGeometry(r, r + 0.7, 40).rotateX(-Math.PI / 2); o.material = new THREE.MeshBasicMaterial({ color: "#f4fbff", transparent: true, opacity: 0.7, depthWrite: false }); this.group.add(o); }
     cap.castShadow = true; this.capsule.add(cap);
     for (let k = 0; k < 3; k++) {
       const c = new THREE.Group();
@@ -213,6 +203,9 @@ export class Hero {
     }
     this.raft = new THREE.Mesh(new THREE.TorusGeometry(1.3, 0.35, 10, 28).rotateX(Math.PI / 2), lam("raftYellow", () => ({ color: "#f0b428" })));
     this.raft.position.set(OCEAN[0] + 3.4, OCEAN[1] + 0.15, OCEAN[2] + 1.6); this.raft.castShadow = true; this.group.add(this.raft);
+    this.raftFloor = new THREE.Mesh(new THREE.CylinderGeometry(1.25, 1.25, 0.06, 28), lam("raftFloor", () => ({ color: "#d89a20" })));
+    this.raftFloor.position.set(OCEAN[0] + 3.4, OCEAN[1] + 0.05, OCEAN[2] + 1.6); this.group.add(this.raftFloor);
+    for (let k = 0; k < 3; k++) { const r = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 1, 5).translate(0, 0.5, 0), lam("chuteLine", () => ({ color: "#e8e4da" }))); this.risers.push(r); this.group.add(r); }
     this.splash = new THREE.Mesh(new THREE.CylinderGeometry(1, 2.5, 1, 24, 1, true), lam("splashFoam", () => ({ color: "#f4fbff", transparent: true, opacity: 0.8, side: THREE.DoubleSide })));
     this.group.add(this.splash);
     this.group.add(this.capsule);
@@ -221,19 +214,20 @@ export class Hero {
   update(id: number, p: PropPose) {
     // the spacecraft drifts and turns slowly; on the explosion it shudders and the bay 4 panel is gone
     const t = p.t;
-    this.stack.rotation.set(0.12 + 0.02 * Math.sin(t * 0.3), -0.35 + 0.015 * t + p.spin, 0.05 * Math.sin(t * 0.2) + p.shake * Math.sin(t * 70) * 0.03);
+    this.stack.rotation.set(0.12 + 0.02 * Math.sin(t * 0.3), -0.35 + 0.015 * t + p.spin, 0.55 + 0.05 * Math.sin(t * 0.2) + p.shake * Math.sin(t * 70) * 0.03);
     this.stack.position.set(SPACE[0] + p.drift, SPACE[1], SPACE[2]);
     this.panel.visible = p.boom < 0.5;
     this.hole.visible = p.boom >= 0.5;
     // the jettisoned lander drifting away (shot 21): the service module and capsule hidden, the lander on its own
     const solo = p.lmSolo;
     this.stack.children.forEach((c) => { if (c !== this.lm) c.visible = !solo && (c !== this.panel || p.boom < 0.5) && (c !== this.hole || p.boom >= 0.5); });
-    this.lm.position.set(5.1 + (solo ? 3 + 5 * p.slack : 0), solo ? 1.5 * p.slack : 0, solo ? -9 * p.slack : 0);
+    this.lm.position.set(5.1 + (solo ? 3 + 5 * p.slack : 0), solo ? -3.5 - 2.0 * p.slack : 0, solo ? -9 * p.slack : 0);
     this.lm.rotation.set(solo ? 0.4 * p.slack : 0, solo ? 0.5 * p.slack : 0, 0);
     // the Earth turns a little; the Moon holds
     this.earth.rotation.y = 0.8 + t * 0.01;
     // the cabin: the warning lamp blinks while the air is bad
     this.warn.visible = p.warn > 0 && Math.floor(t * 3) % 2 === 0;
+    this.halo.visible = this.warn.visible;
     // the square canister: held up beside the round port
     this.square.visible = p.square > 0;
     if (this.square.visible) {
@@ -243,13 +237,13 @@ export class Hero {
       this.square.scale.setScalar(s);
     }
     // the mailbox on the wall: parts appear as the crew tapes it together; the fan spins once it is switched on
-    this.adapterParts.forEach((o, k) => { const u = clamp01(p.adapter * 6 - k); o.visible = u > 0.02; o.scale.setScalar(Math.max(0.01, pop(u))); });
+    this.adapterParts.forEach((o, k) => { const u = clamp01(p.adapter * this.adapterParts.length - k); o.visible = u > 0.02; o.scale.setScalar(Math.max(0.01, pop(u))); });
     this.adapter.visible = p.adapter > 0;
     this.fan.rotation.z = p.fan * t * 40;
     this.fan.visible = p.adapter >= 0.99;
     // the table: each thing pops in on its word; the build replaces them
     this.items.forEach((o, k) => { const u = clamp01(p.items - k); o.visible = u > 0.02 && p.build < 0.05; o.scale.setScalar(Math.max(0.01, pop(u))); });
-    this.buildParts.forEach((o, k) => { const u = clamp01(p.build * 5 - k); o.visible = u > 0.02; o.scale.setScalar(Math.max(0.01, pop(u))); });
+    this.buildParts.forEach((o, k) => { const u = clamp01(p.build * this.buildParts.length - k); o.visible = u > 0.02; o.scale.setScalar(Math.max(0.01, pop(u))); });
     this.build.visible = p.build > 0;
     // the capsule: three chutes overhead, coming down, the splash, then bobbing on the swell
     const c = p.chute, y = OCEAN[1] + Math.max(0, (1 - c) * 26) + (c >= 1 ? 0.25 * Math.sin(t * 1.4) : 0);
@@ -263,7 +257,11 @@ export class Hero {
       ch.visible = id >= 19 && id <= 20 && fall < 0.98;
     });
     this.capsule.visible = id === 19 || id === 20;
-    this.raft.visible = id === 20;
+    this.raft.visible = id === 20; this.raftFloor.visible = id === 20;
+    this.capFoam.visible = (id === 19 && c >= 1) || id === 20; this.capFoam.position.set(OCEAN[0], OCEAN[1] + 0.02, OCEAN[2]);
+    this.raftFoam.visible = id === 20; this.raftFoam.position.set(OCEAN[0] + 3.4, OCEAN[1] + 0.02, OCEAN[2] + 1.6);
+    const top = new THREE.Vector3(this.capsule.position.x, this.capsule.position.y + 1.7, this.capsule.position.z);
+    this.risers.forEach((r, k) => { const ch = this.chutes[k], end = new THREE.Vector3(ch.position.x, ch.position.y - 1.2, ch.position.z), d = end.clone().sub(top); r.visible = ch.visible; r.position.copy(top); r.scale.set(1, Math.max(0.01, d.length()), 1); r.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize()); });
     const sp = p.splash;
     this.splash.visible = sp > 0 && sp < 1;
     if (this.splash.visible) { this.splash.position.set(OCEAN[0], OCEAN[1] + 1.5 * Math.sin(Math.PI * sp), OCEAN[2]); this.splash.scale.set(1 + 3 * sp, 3 * Math.sin(Math.PI * sp) + 0.01, 1 + 3 * sp); (this.splash.material as THREE.MeshLambertMaterial).opacity = 0.85 * (1 - sp); }
@@ -285,4 +283,29 @@ const coverTex = () => ctex("planCoverTex", 256, 192, (g) => {
   g.fillStyle = "#f4f1ea"; g.beginPath(); g.arc(128, 90, 36, 0, TAU); g.fill();
   g.fillStyle = "#4a6fa8"; g.beginPath(); g.arc(140, 82, 30, 0, TAU); g.fill();
   g.strokeStyle = "#f4f1ea"; g.lineWidth = 5; g.strokeRect(10, 10, 236, 172);
+});
+/** the adapter ("mailbox"), centred at o, its front toward +z: the square canister with its mesh face, a frame of
+ *  flight-plan cardboard round the front, a plastic bag tented over it, a hose out of the side to `hose` (relative to o),
+ *  and two strips of grey duct tape crossed over the front; listed in the order they are put on */
+const adapterModel = (hose: V3, o: V3): [THREE.BufferGeometry, THREE.Material][] => {
+  const [x, y, z] = o, V = (a: number, b: number, c: number) => new THREE.Vector3(x + a, y + b, z + c);
+  const tape = lam("ductTapeD", () => ({ color: "#80848c" })), card = lam("cardboard", () => ({ map: cardTex(), color: "#ffffff" }));
+  const frame = [
+    new THREE.BoxGeometry(0.46, 0.07, 0.06).translate(x, y + 0.2, z + 0.17), new THREE.BoxGeometry(0.46, 0.07, 0.06).translate(x, y - 0.2, z + 0.17),
+    new THREE.BoxGeometry(0.07, 0.34, 0.06).translate(x - 0.2, y, z + 0.17), new THREE.BoxGeometry(0.07, 0.34, 0.06).translate(x + 0.2, y, z + 0.17),
+  ].map(ni);
+  return [
+    [new THREE.BoxGeometry(0.34, 0.34, 0.3).translate(x, y, z), lam("canBox", () => ({ color: "#c8ccd2" }))],
+    [new THREE.BoxGeometry(0.26, 0.26, 0.02).translate(x, y, z + 0.155), lam("canMesh", () => ({ map: gridTex(), color: "#ffffff" }))],
+    [mergeGeometries(frame), card],
+    [new THREE.SphereGeometry(0.3, 16, 10, 0, TAU, 0, Math.PI / 2).rotateX(Math.PI / 2).scale(1, 1, 0.45).translate(x, y, z + 0.2), lam("bagThin", () => ({ color: "#eaf4fa", transparent: true, opacity: 0.18, depthWrite: false }))],
+    [new THREE.TubeGeometry(new THREE.CatmullRomCurve3([V(0.17, 0, 0), V(0.4, -0.2, 0.15), V(hose[0] * 0.75, hose[1] - 0.15, hose[2] + 0.1), V(...hose)]), 24, 0.045, 10), lam("hoseGrey", () => ({ color: "#5a6068" }))],
+    [new THREE.BoxGeometry(0.62, 0.07, 0.02).rotateZ(0.72).translate(x, y, z + 0.26), tape],
+    [new THREE.BoxGeometry(0.62, 0.07, 0.02).rotateZ(-0.72).translate(x, y, z + 0.27), tape],
+  ];
+};
+/** a soft red glow for the warning lamp */
+const haloTex = () => ctex("redHalo", 128, 128, (g) => {
+  const gr = g.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, "rgba(255,60,40,0.9)"); gr.addColorStop(0.4, "rgba(255,40,30,0.35)"); gr.addColorStop(1, "rgba(255,30,20,0)");
+  g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
 });

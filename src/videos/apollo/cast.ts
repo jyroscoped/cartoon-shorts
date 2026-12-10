@@ -306,7 +306,7 @@ const lensPop = (out: Stage, cam: CamInfo, f: number, f0: number, f1: number, ke
 const breaths = (out: Stage, cam: CamInfo, f: number, at: V3, i: number, bad: boolean, size = 0.45) => {
   const per = 40, age = ((f + i * 13) % per) / 26;
   if (age >= 1) return;
-  const aq = q(age, 20), m = off(cam, at, 0.12 + 0.25 * age, 1.62 + 0.15 * age, 0.35);
+  const aq = q(age, 20), m = off(cam, at, 0.3 + 0.25 * age, 1.45 + 0.12 * age, 0.35);
   fxAt(out, `br${aq}|${bad}`, 300, 300, (p) => (bad ? fxBreath(p, aq) : fxPuff(p, aq, "236,242,248")), m, size * (0.6 + 0.6 * age), size * (0.6 + 0.6 * age), { soft: true });
 };
 /** a walk from a to b between f0 and f1 */
@@ -422,7 +422,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
     case "splash": break;
     case "raft": {
       // the three of them on the yellow raft by the capsule, waving; the things that saved them pop up
-      [[2.9, 1.3], [3.5, 2.1], [4.1, 1.4]].forEach(([x, z], i) => man(out, cam, CREW[i], Oc([x, 0.35, z]), t, (["laugh", "grin", "laugh"] as Expr[])[i], { look: i === 0 ? 1 : -1, wave: cheerWave(t, i, true) }, [], 1.5));
+      [[2.9, 1.5], [3.45, 1.95], [3.95, 1.45]].forEach(([x, z], i) => man(out, cam, CREW[i], Oc([x, 0.08, z]), t, (["laugh", "grin", "laugh"] as Expr[])[i], { look: i === 0 ? 1 : -1, wave: cheerWave(t, i, true) }, [], 1.5));
       lensPop(out, cam, f, W.cover2 - 3, 1771, "cov", (pop) => (p) => fxCover(p, pop), 2.6, -0.32, 0.6, 0.28);
       lensPop(out, cam, f, W.bags2 - 3, 1771, "bag", (pop) => (p) => fxBagIcon(p, pop), 2.6, 0, 0.62, 0.28);
       lensPop(out, cam, f, W.tape3 - 3, 1771, "tp", (pop) => (p) => fxTape(p, pop), 2.6, 0.32, 0.6, 0.28);
@@ -430,7 +430,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
     }
     case "ending": {
       const u = q(clamp01((f - 1771) / (TOTAL - 1771)), 60), pop = q(easeO((f - W.lander3 + 4) / 8), 16);
-      if (pop > 0.02) fxAt(out, `count${u}|${pop}`, 900, 700, (p) => { p.g.save(); p.g.translate(450, 350); p.g.scale(pop, pop); p.g.translate(-450, -350); fxCountCard(p, u, 0); p.g.restore(); }, lensAt(cam, 3.2, 0, 0.7), 2.0, 2.0 * 700 / 900);
+      if (pop > 0.02) fxAt(out, `count${u}|${pop}`, 900, 700, (p) => { p.g.save(); p.g.translate(450, 350); p.g.scale(pop, pop); p.g.translate(-450, -350); fxCountCard(p, u, 0); p.g.restore(); }, lensAt(cam, 3.2, 0, 0.78), 1.8, 1.8 * 700 / 900);
       break;
     }
   }

@@ -175,13 +175,13 @@ const R = (o: V3) => (d: V3): V3 => add3(o, d);
 const Cb = R(CAB), Mc = R(MC), Sp = R(SPACE), Oc = R(OCEAN);
 const CAMS: Record<number, Key[]> = {
   // 1 the hook: inside the cramped lander, the three of them breathing out clouds, the warning lamp blinking; already moving
-  1: [{ f: 0, s: lift(0, 80, Cb([0.9, 1.3, 4.3]), Cb([0.35, 1.6, 3.6]), Cb([0.1, 1.25, -0.3]), Cb([0.05, 1.4, -0.4]), 60, 0.04) }],
+  1: [{ f: 0, s: lift(0, 80, Cb([0.9, 1.5, 4.4]), Cb([0.35, 1.7, 3.7]), Cb([0.1, 1.0, -0.3]), Cb([0.05, 1.1, -0.4]), 56, 0.04) }],
   // 2 the spacecraft on the way to the Moon, the Earth behind; the tank explodes on "exploded"
-  2: [{ f: 70, cut: true, s: cam(70, Sp([5, 6, 42]), Sp([2.2, 0, 0]), 44, -0.03, 0.0012, 0.003) }],
+  2: [{ f: 70, cut: true, s: cam(70, Sp([5, 6, 50]), Sp([1.2, 1.2, 0]), 44, -0.03, 0.0012, 0.003) }],
   // 3 close on the lander at the nose, the dead ship behind it
   3: [{ f: 183, cut: true, s: cam(183, Sp([14, 5, 10]), Sp([6.2, 0.5, 0]), 42, 0.03, 0.002, 0.004) }],
   // 4 inside the lander: the three crawl in through the hatch overhead
-  4: [{ f: 232, cut: true, s: cam(232, Cb([0.2, 1.55, 4.2]), Cb([0, 1.45, -0.4]), 60, -0.03, 0.0025, 0.005) }],
+  4: [{ f: 232, cut: true, s: cam(232, Cb([0.2, 1.7, 4.3]), Cb([0, 1.15, -0.4]), 56, -0.03, 0.0025, 0.005) }],
   5: [{ f: 316, s: SC(316) }],
   // 6 close on one of them breathing out
   6: [{ f: 400, s: cam(400, Cb([-0.3, 1.7, 2.9]), Cb([-0.45, 1.55, 0.0]), 52, 0.03, 0.003, 0.006) }],
@@ -195,23 +195,23 @@ const CAMS: Record<number, Key[]> = {
   12: [{ f: 887, s: cam(887, Mc([3.0, 2.3, 5.0]), Mc([0, 1.4, -2.6]), 48, 0.03, 0.0025, 0.005) },
     { f: W.engineer - 4, cut: true, s: cam(W.engineer - 4, Mc([-0.4, 1.65, 5.3]), Mc([0.1, 1.35, 1.9]), 46, -0.03, 0.002, 0.004) }],
   // 13 the table: each thing set down on its word
-  13: [{ f: 1013, cut: true, s: cam(1013, Mc([0.2, 2.25, 4.8]), Mc([0, 1.05, 2.2]), 54, 0.02, 0.002, 0.004) }],
+  13: [{ f: 1013, cut: true, s: cam(1013, Mc([0.2, 2.75, 4.4]), Mc([0, 0.95, 2.1]), 54, 0.02, 0.002, 0.004) }],
   // 14 taping it together
-  14: [{ f: 1152, cut: true, s: cam(1152, Mc([-0.9, 1.85, 4.5]), Mc([0.05, 1.1, 2.2]), 52, -0.03, 0.0025, 0.005) }],
+  14: [{ f: 1152, cut: true, s: cam(1152, Mc([-0.8, 2.5, 4.0]), Mc([0.05, 0.95, 2.1]), 52, -0.03, 0.0025, 0.005) }],
   // 15 the test: the team around the table
   15: [{ f: 1272, cut: true, s: cam(1272, Mc([0.4, 1.65, 5.6]), Mc([0, 1.25, 2.1]), 56, 0.03, 0.002, 0.004) }],
   // 16 the capsule communicator at his console, reading the steps up
   16: [{ f: 1335, cut: true, s: cam(1335, Mc([-1.6, 1.65, 3.9]), Mc([-1.15, 1.35, 1.4]), 42, 0.03, 0.003, 0.006) }],
   // 17 back in the lander: taping, the mailbox on the wall, switched on
-  17: [{ f: 1395, s: cam(1395, Cb([0.3, 1.6, 4.1]), Cb([0.1, 1.3, -0.8]), 60, -0.03, 0.002, 0.005) }],
+  17: [{ f: 1395, s: cam(1395, Cb([0.2, 1.7, 4.3]), Cb([0.0, 1.05, -0.8]), 56, -0.03, 0.002, 0.005) }],
   // 18 the air clears
-  18: [{ f: 1528, cut: true, s: cam(1528, Cb([-0.3, 1.6, 3.6]), Cb([0, 1.4, -0.3]), 60, 0.03, 0.003, 0.006) }],
+  18: [{ f: 1528, cut: true, s: cam(1528, Cb([-0.3, 1.7, 4.0]), Cb([0, 1.1, -0.3]), 56, 0.03, 0.003, 0.006) }],
   // 19 splashdown: the capsule under three parachutes over the Pacific
   19: [{ f: 1576, s: crane(1576, Oc([14, 7, 26]), Oc([11, 3.5, 22]), Oc([0, 14, 0]), Oc([0, 2, 0]), 46, 60, -0.02) }],
   // 20 the three of them on the raft by the capsule, waving
-  20: [{ f: 1652, cut: true, s: cam(1652, Oc([7.5, 2.4, 9.5]), Oc([1.6, 1.0, 0.8]), 46, 0.03, 0.0016, 0.004) }],
+  20: [{ f: 1652, cut: true, s: cam(1652, Oc([8.0, 2.6, 9.0]), Oc([2.6, 0.9, 1.3]), 46, 0.03, 0.0016, 0.004) }],
   // 21 golden: the empty lander drifting away against the Earth
-  21: [{ f: 1765, s: cam(1765, Sp([13, 3, 24]), Sp([7, 1, -3]), 44, -0.03, 0.0016, 0.004) }],
+  21: [{ f: 1765, s: cam(1765, Sp([13, 3, 24]), Sp([7, 5, -3]), 44, -0.03, 0.0016, 0.004) }],
 };
 
 // impact kicks: image offset flips sign every frame, decays to 0 in 7 f
@@ -240,7 +240,7 @@ export type Dof = { f: number; dur?: number; cInf: number; focus?: (f: number) =
 export const DOF: Dof[] = [
   { f: 0, cInf: 5 }, { f: 70, cInf: 1 }, { f: 183, cInf: 2 }, { f: 232, cInf: 6 }, { f: 316, cInf: 10 }, { f: 400, cInf: 8 }, { f: 474, cInf: 10 },
   { f: 697, cInf: 2 }, { f: 769, cInf: 8 }, { f: 835, cInf: 10 }, { f: 887, cInf: 5 }, { f: W.engineer - 4, cInf: 6 }, { f: 1013, cInf: 8 },
-  { f: 1272, cInf: 6 }, { f: 1335, cInf: 7 }, { f: 1395, cInf: 6 }, { f: 1576, cInf: 1 }, { f: 1652, cInf: 3 }, { f: 1765, cInf: 1 },
+  { f: 1272, cInf: 6 }, { f: 1335, cInf: 7 }, { f: 1395, cInf: 6 }, { f: 1576, cInf: 1 }, { f: 1652, cInf: 3 }, { f: 1765, cInf: 0.3 },
 ];
 export const dofAt = (f: number) => {
   let i = 0; while (i + 1 < DOF.length && f >= DOF[i + 1].f) i++;

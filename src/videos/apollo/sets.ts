@@ -238,8 +238,8 @@ const starsTex = () => ctex("winStars", 256, 256, (g, r) => {
 });
 /** the lander's cabin at CAB: about 3.6 m across, 2.6 m high; the crew stand facing the back wall (-z) */
 const buildCabin = (root: THREE.Object3D) => {
-  const b = new Batch(), m = at(CAB), X = 2.2, Z0 = -1.5, Z1 = 4.6, H = 2.9;
-  const wall = lam("cabWall", () => ({ map: rep(metalTex("cabMetal", "#b4ae9e", "#8a8474"), 1.5, 1.2), color: "#ffffff" }));
+  const b = new Batch(), m = at(CAB), X = 2.2, Z0 = -1.5, Z1 = 4.6, H = 2.55;
+  const wall = lam("cabWall", () => ({ map: rep(metalTex("cabMetal", "#8e9aac", "#5e6a7e"), 1.5, 1.2), color: "#ffffff" }));
   const floor = lam("cabFloor", () => ({ map: rep(metalTex("cabFloorM", "#6a6a66", "#4a4a48"), 2, 2), color: "#ffffff" }));
   b.add(boxGeo(V(-X, -0.1, Z0), V(X, 0, Z1)), floor, m);
   b.add(boxGeo(V(-X, H, Z0), V(X, H + 0.06, Z1), 0, true), wall, m);
@@ -263,14 +263,14 @@ const buildCabin = (root: THREE.Object3D) => {
   b.add(new THREE.TorusGeometry(0.46, 0.05, 8, 28).rotateX(Math.PI / 2).translate(0, H - 0.04, 0.6), lam("portRim", () => ({ color: "#8a909a" })), m);
   // hoses and cable bundles along the side walls, stowage lockers, a hand rail
   for (const s2 of [-1, 1]) {
-    for (let k = 0; k < 3; k++) box(b, m, s2 < 0 ? -X : X - 0.3, 1.6 + k * 0.32, -0.6, s2 < 0 ? -X + 0.3 : X, 1.88 + k * 0.32, 0.6, lam("locker", () => ({ color: "#9a9486" })));
+    for (let k = 0; k < 3; k++) box(b, m, s2 < 0 ? -X : X - 0.3, 1.6 + k * 0.32, -0.6, s2 < 0 ? -X + 0.3 : X, 1.88 + k * 0.32, 0.6, lam("locker", () => ({ color: "#7c889a" })));
     b.add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([V(s2 * 1.75, 0.4, Z0 + 0.4), V(s2 * 1.65, 1.0, 0.2), V(s2 * 1.75, 1.3, 1.6)]), 20, 0.05, 8), lam("hoseGrey", () => ({ color: "#6a7078" })), m);
     box(b, m, s2 * 1.55 - 0.02, 1.15, 0.9, s2 * 1.55 + 0.02, 1.19, 2.2, lam("handRail", () => ({ color: "#d8d4c8" })));
   }
+  for (let k = 0; k < 4; k++) b.add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([V(-X, 2.3 - k * 0.05, Z0 + 0.08), V(-0.8, 2.25 - k * 0.07, Z0 + 0.12), V(0.9, 2.32 - k * 0.04, Z0 + 0.1), V(X, 2.28 - k * 0.06, Z0 + 0.08)]), 24, 0.025, 6), lam("cable" + (k % 2), () => ({ color: ["#2a2c34", "#8a3a30"][k % 2] })), m);
   b.build(root, false);
   // cool panel glow and a warm work-light pool on the floor
   glowPlane(root, [CAB[0], CAB[1] + 0.012, CAB[2] + 0.2], 3.0, 2.6, true, 0.35);
-  glowPlane(root, [CAB[0], CAB[1] + 1.5, CAB[2] - 1.22], 1.6, 1.2, false, 0.25, 0);
 };
 /** the big wall screen: the flight drawn as a figure of eight from the Earth round the Moon and back */
 const flightTex = () => ctex("flightScreen", 1024, 512, (g) => {
@@ -332,8 +332,19 @@ const buildMC = (root: THREE.Object3D) => {
   const tb = new Batch(), tm = at([TABLE[0], MC[1], TABLE[2]]);
   box(tb, tm, -0.95, 0.8, -0.5, 0.95, 0.86, 0.5, lam("tableTop", () => ({ color: "#c9c4b4" })));
   for (const [x, z] of [[-0.88, -0.43], [0.88, -0.43], [-0.88, 0.43], [0.88, 0.43]] as const) box(tb, tm, x - 0.03, 0, z - 0.03, x + 0.03, 0.8, z + 0.03, lam("tableLeg", () => ({ color: "#4a4e58" })));
+  // the clutter they pulled together: manuals, mugs, spare tape, a coil of hose, a desk lamp
+  for (const [x, z, w, d, h, c] of [[-0.8, -0.38, 0.3, 0.22, 0.05, "#c84a3a"], [-0.78, -0.36, 0.26, 0.2, 0.04, "#e8e2d0"], [0.62, -0.4, 0.28, 0.2, 0.06, "#3a6ab0"], [0.85, 0.36, 0.22, 0.3, 0.03, "#f0c040"]] as const)
+    box(tb, tm, x - w / 2, 0.86, z - d / 2, x + w / 2, 0.86 + h, z + d / 2, lam("manual" + c, () => ({ color: c })));
+  for (const [x, z] of [[-0.45, -0.42], [0.88, -0.05]] as const) { tb.add(new THREE.CylinderGeometry(0.045, 0.04, 0.1, 14).translate(x, 0.91, z), lam("mug", () => ({ color: "#f4f1ea" })), tm); tb.add(new THREE.TorusGeometry(0.03, 0.01, 6, 12).translate(x + 0.05, 0.91, z), lam("mug", () => ({ color: "#f4f1ea" })), tm); }
+  tb.add(new THREE.TorusGeometry(0.07, 0.04, 10, 22).rotateX(Math.PI / 2).translate(-0.86, 0.9, 0.3), lam("ductTape", () => ({ color: "#9a9ea6" })), tm);
+  tb.add(new THREE.TorusGeometry(0.14, 0.03, 8, 22).rotateX(Math.PI / 2).translate(0.35, 0.89, -0.38), lam("hoseGrey", () => ({ color: "#6a7078" })), tm);
+  tb.add(new THREE.CylinderGeometry(0.08, 0.1, 0.03, 14).translate(0.8, 0.875, -0.15), iron(), tm);
+  tb.add(new THREE.CylinderGeometry(0.012, 0.012, 0.42, 6).rotateZ(-0.35).translate(0.73, 1.08, -0.15), iron(), tm);
+  tb.add(new THREE.ConeGeometry(0.1, 0.14, 14, 1, true).translate(0.62, 1.28, -0.15), lam("lampShade", () => ({ color: "#2e5a3e", side: THREE.DoubleSide })), tm);
+  tb.add(new THREE.SphereGeometry(0.04, 10, 8).translate(0.62, 1.22, -0.15), glow("deskBulb", "#ffd9a0", 2.4), tm);
   tb.build(root, true);
   glowPlane(root, [TABLE[0], TABLE[1] + 0.005, TABLE[2]], 2.4, 1.6, true, 0.35);
+  glowPlane(root, [TABLE[0] + 0.55, TABLE[1] + 0.008, TABLE[2] - 0.1], 1.1, 1.1, true, 0.6);
   glowPlane(root, [MC[0], MC[1] + 0.012, MC[2] - 0.3], 7, 5, true, 0.25);
 };
 /** the Pacific at OCEAN: the sea and the recovery ship far off */
@@ -346,6 +357,11 @@ const buildOcean = (root: THREE.Object3D) => {
   box(b, m, -40, 6, -6, 40, 6.6, 6, lam("shipDeck", () => ({ color: "#5a6270" })));
   box(b, m, 4, 6.6, -4, 18, 16, 4, lam("shipIsland", () => ({ color: "#8a94a0" })));
   b.add(new THREE.CylinderGeometry(0.4, 0.4, 10, 8).translate(12, 21, 0), lam("shipMast", () => ({ color: "#5a6270" })), m);
+  box(b, m, 6, 16, -3, 16, 19, 3, lam("shipBridge", () => ({ color: "#9aa4b0" })));
+  for (let k = 0; k < 8; k++) box(b, m, 6.5 + k * 1.2, 17, 3.01, 7.3 + k * 1.2, 18, 3.05, lam("shipWin", () => ({ color: "#2a3448" })));
+  box(b, m, -40, 1.5, 6.01, 40, 2.3, 6.05, lam("shipStripe", () => ({ color: "#4a525e" })));
+  for (const x of [-30, -18, -6, 26]) { box(b, m, x, 6.6, -2, x + 6, 7.6, 2, lam("shipHeli", () => ({ color: "#6a7480" }))); }
+  b.add(new THREE.BoxGeometry(5, 0.3, 0.6).translate(12, 25.5, 0), lam("shipMast", () => ({ color: "#5a6270" })), m);
   b.build(root, false);
 };
 // ---------------- foreground framing props (story.ts FOREGROUND) ----------------
