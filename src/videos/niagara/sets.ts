@@ -19,7 +19,7 @@ const box = (b: Batch, m: THREE.Matrix4, x0: number, y0: number, z0: number, x1:
 const I = new THREE.Matrix4();
 
 const rockM = (key: string, tile: number, tint = "#ffffff") => lam("cliff" + key, () => ({ map: rep(strataTex(), tile, tile * 0.5), color: tint }));
-const grassM = () => lam("bankGrass", () => ({ map: rep(grassHD(), 40, 40), color: "#9cc474" }));
+const grassM = () => lam("niagaraSage", () => ({ map: rep(grassHD(), 40, 40), color: "#8a9e70" }));
 const pathM = () => lam("parkPath", () => ({ map: rep(stoneHD("pathHD", ["#d8cdb8", "#cfc3ad", "#e0d6c2", "#c6b9a2"], "#a89a84"), 6, 6), color: "#ffffff" }));
 const windowsTex = (key: string, wall: string) => ctex("hotel" + key, 256, 512, (g, r) => {
   g.fillStyle = wall; g.fillRect(0, 0, 256, 512);

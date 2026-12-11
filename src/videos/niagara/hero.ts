@@ -47,12 +47,19 @@ const boulderTex = () => ctex("niagaraBoulder", 256, 256, (g, r) => {
   g.strokeStyle = "rgba(80,72,64,0.45)"; g.lineWidth = 1.5;
   for (let k = 0; k < 8; k++) { const x = r() * 256, y = r() * 256; g.beginPath(); g.moveTo(x, y); g.lineTo(x + 20 - r() * 40, y + 20 - r() * 40); g.stroke(); }
 });
-const bedTex = () => ctex("riverBed", 512, 512, (g, r) => {
-  g.fillStyle = "#8e8676"; g.fillRect(0, 0, 512, 512);
-  for (let k = 0; k < 420; k++) { const c = ["#7a7264", "#a49a88", "#6a6458", "#b4ac9a", "#8a8070"][k % 5]; g.fillStyle = c; g.beginPath(); g.ellipse(r() * 512, r() * 512, 6 + r() * 22, 4 + r() * 14, r() * 3, 0, TAU); g.fill(); }
-  for (let k = 0; k < 18; k++) { g.fillStyle = "rgba(70,110,130,0.55)"; g.beginPath(); g.ellipse(r() * 512, r() * 512, 20 + r() * 40, 8 + r() * 16, r() * 3, 0, TAU); g.fill(); }
-  g.strokeStyle = "rgba(40,36,30,0.5)"; g.lineWidth = 3;
-  for (let k = 0; k < 20; k++) { const x = r() * 512, y = r() * 512; g.beginPath(); g.moveTo(x, y); g.lineTo(x + 40 - r() * 80, y + 40 - r() * 80); g.stroke(); }
+/** the riverbed and the pile's floor: flat grey-tan slabs split by dark cracks, a few pebbles and puddles */
+const bedTex = () => ctex("riverBedSlabs", 512, 512, (g, r) => {
+  g.fillStyle = "#4a4540"; g.fillRect(0, 0, 512, 512);
+  const n = 7, cs = 512 / n, cols = ["#b4ac9c", "#a8a090", "#bfb7a7", "#9e9686", "#b0a898"];
+  const J: [number, number][][] = [];
+  for (let i = 0; i <= n; i++) { J.push([]); for (let j = 0; j <= n; j++) { const e = i === 0 || i === n || j === 0 || j === n; J[i].push([i * cs + (e ? 0 : (r() - 0.5) * cs * 0.5), j * cs + (e ? 0 : (r() - 0.5) * cs * 0.5)]); } }
+  for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
+    const q = [J[i][j], J[i + 1][j], J[i + 1][j + 1], J[i][j + 1]], c = q.reduce((a, v) => [a[0] + v[0] / 4, a[1] + v[1] / 4], [0, 0]);
+    g.fillStyle = cols[Math.floor(r() * cols.length)]; g.beginPath();
+    q.forEach(([x, y], k) => { const X = c[0] + (x - c[0]) * 0.94, Y = c[1] + (y - c[1]) * 0.94; if (k) g.lineTo(X, Y); else g.moveTo(X, Y); }); g.closePath(); g.fill();
+  }
+  for (let k = 0; k < 140; k++) { g.fillStyle = `rgba(${r() < 0.5 ? "240,236,226" : "70,64,58"},${0.1 + r() * 0.15})`; g.beginPath(); g.ellipse(r() * 512, r() * 512, 3 + r() * 9, 2 + r() * 6, 0, 0, TAU); g.fill(); }
+  for (let k = 0; k < 6; k++) { g.fillStyle = "rgba(70,120,140,0.6)"; g.beginPath(); g.ellipse(r() * 512, r() * 512, 14 + r() * 26, 6 + r() * 10, r() * 3, 0, TAU); g.fill(); }
 });
 const riverTex = (key: string, a: string, b: string, n: number) => ctex(key, 512, 512, (g, r) => {
   const gr = g.createLinearGradient(0, 0, 0, 512); gr.addColorStop(0, a); gr.addColorStop(1, b);
@@ -63,16 +70,20 @@ const riverTex = (key: string, a: string, b: string, n: number) => ctex(key, 512
     g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + 6, y + w / 2, x, y + w); g.stroke();
   }
 });
-/** falling water: white and pale-blue streaks with ragged alpha edges (tiles vertically, scrolled down) */
-const fallTex = () => ctex("fallStreaks", 256, 512, (g, r) => {
+/** falling water: soft white and pale-blue ribbons with rounded, fading ends (tiles vertically, scrolled down) */
+const fallTex = () => ctex("fallRibbons", 256, 512, (g, r) => {
   g.clearRect(0, 0, 256, 512);
-  for (let k = 0; k < 140; k++) {
-    const x = r() * 256, w = 3 + r() * 12, y = r() * 512, h = 60 + r() * 260;
-    const c = r() < 0.55 ? "255,255,255" : r() < 0.5 ? "196,226,240" : "150,200,222";
-    g.fillStyle = `rgba(${c},${0.55 + r() * 0.45})`;
-    for (const dy of [0, -512, 512]) g.fillRect(x, y + dy, w, h);
+  g.fillStyle = "rgba(176,216,232,0.78)"; g.fillRect(0, 0, 256, 512);
+  g.lineCap = "round";
+  for (let k = 0; k < 120; k++) {
+    const x = r() * 256, w = 3 + r() * 10, y = r() * 512, h = 80 + r() * 240;
+    const c = r() < 0.6 ? "255,255,255" : "214,236,246", a = 0.45 + r() * 0.5;
+    for (const dy of [0, -512, 512]) {
+      const gr = g.createLinearGradient(0, y + dy, 0, y + dy + h);
+      gr.addColorStop(0, `rgba(${c},0)`); gr.addColorStop(0.25, `rgba(${c},${a})`); gr.addColorStop(0.8, `rgba(${c},${a})`); gr.addColorStop(1, `rgba(${c},0)`);
+      g.strokeStyle = gr; g.lineWidth = w; g.beginPath(); g.moveTo(x, y + dy); g.quadraticCurveTo(x + (r() - 0.5) * 6, y + dy + h / 2, x + (r() - 0.5) * 4, y + dy + h); g.stroke();
+    }
   }
-  g.globalCompositeOperation = "destination-over"; g.fillStyle = "rgba(170,214,232,0.82)"; g.fillRect(0, 0, 256, 512);
 });
 const foamTex = () => ctex("rapidFoam", 256, 256, (g, r) => {
   g.clearRect(0, 0, 256, 256);
@@ -112,7 +123,8 @@ const dark = () => lam("tyre", () => ({ color: "#24262a" }));
 const boulder = (r: number, seed: number) => {
   const g = new THREE.DodecahedronGeometry(r, 0);
   const p = g.attributes.position;
-  for (let i = 0; i < p.count; i++) { const k = 0.78 + 0.4 * hash(i * 0.37 + seed, seed * 1.7); p.setXYZ(i, p.getX(i) * k, p.getY(i) * k * 0.8, p.getZ(i) * k); }
+  // polyhedra are non-indexed: key the jitter on the corner's position so the copies of a corner stay together
+  for (let i = 0; i < p.count; i++) { const k = 0.78 + 0.4 * hash(Math.round(p.getX(i) * 97) + seed * 3.1, Math.round(p.getY(i) * 89) + Math.round(p.getZ(i) * 83) * 1.37); p.setXYZ(i, p.getX(i) * k, p.getY(i) * k * 0.8, p.getZ(i) * k); }
   g.computeVertexNormals();
   return g;
 };
@@ -150,7 +162,7 @@ export class Hero {
   private chunk: THREE.Mesh; private slab: THREE.Mesh;
   private marks: THREE.Mesh[] = []; private ropes: THREE.Mesh[] = [];
   private lever: THREE.Group; private leverArm: THREE.Object3D;
-  private rainbow: THREE.Mesh; private hsMist: THREE.Sprite[] = [];
+  private rainbow: THREE.Mesh; private hsMist: THREE.Sprite[] = []; private afMist: THREE.Sprite[] = [];
 
   constructor() {
     const G = this.group;
@@ -167,7 +179,7 @@ export class Hero {
     sb.add(face, lam("faceRock", () => ({ map: (() => { const t = strataTex().clone(); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(3, 1.4); t.needsUpdate = true; return t; })(), color: "#e8e0d4", emissive: ROCK_LIFT })), I);
     // the riverbed of the American channel (bare when the water is gone)
     const bt = bedTex(); bt.wrapS = bt.wrapT = THREE.RepeatWrapping;
-    sb.add(worldUV(flat(AF_X0 - 0.5, AF_X1 + 3, DAM_Z + 2, -0.5, TOP - 0.3), 0.05), lam("bedM", () => ({ map: bt, color: "#ffffff" })), I);
+    sb.add(worldUV(flat(AF_X0 - 0.5, AF_X1 + 3, DAM_Z + 2, -0.5, TOP - 0.3), 0.14), lam("bedM", () => ({ map: bt, color: "#ffffff" })), I);
     // loose boulders on the bed and along the brink
     const r = rng(1931);
     for (let k = 0; k < 70; k++) { const x = AF_X0 + r() * (AF_X1 - AF_X0), z = DAM_Z + 4 + r() * (-DAM_Z - 5), s = 0.3 + r() * 0.9; sb.add(boulder(s, k).translate(x, TOP - 0.3 + s * 0.3, z), rockMat("bed", "#d6cec0"), I); }
@@ -193,7 +205,7 @@ export class Hero {
     sb.build(G, true);
 
     // ---- water: the upper river, the Horseshoe's approach, the American channel (drains), the lower river ----
-    this.upTex = riverTex("upRiver", "#4f9cb4", "#5aa8bc", 120); this.upTex.wrapS = this.upTex.wrapT = THREE.RepeatWrapping;
+    this.upTex = riverTex("upRiver2", "#3f8296", "#48899c", 120); this.upTex.wrapS = this.upTex.wrapT = THREE.RepeatWrapping;
     const upM = lam("upRiverM", () => ({ map: this.upTex, color: "#ffffff" }));
     const wb = new Batch();
     wb.add(worldUV(flat(-420, 700, -300, DAM_Z - 3.5, TOP), 0.04), upM, I);
@@ -204,7 +216,7 @@ export class Hero {
     this.chanMat = lam("chanM", () => ({ map: this.upTex, color: "#ffffff", transparent: true, depthWrite: true }));
     this.chan = new THREE.Mesh(worldUV(flat(AF_X0 - 0.5, AF_X1 + 3, DAM_Z - 3.6, 0.2, TOP), 0.04), this.chanMat);
     this.chan.receiveShadow = true; G.add(this.chan);
-    this.lowTex = riverTex("lowRiver", "#3f8a9c", "#4a96a8", 160); this.lowTex.wrapS = this.lowTex.wrapT = THREE.RepeatWrapping;
+    this.lowTex = riverTex("lowRiver2", "#33707f", "#3c7a8a", 160); this.lowTex.wrapS = this.lowTex.wrapT = THREE.RepeatWrapping;
     const low = new THREE.Mesh(worldUV(flat(-420, 700, -40, 150, LOW), 0.04), lam("lowRiverM", () => ({ map: this.lowTex, color: "#ffffff" })));
     low.receiveShadow = true; G.add(low);
     // the rapids just above the brink and the foam at the foot of the Horseshoe
@@ -249,6 +261,13 @@ export class Hero {
       s.position.set(HS[0] - 30 + k * 6.5, LOW + 8 + (k % 3) * 7, HS[2] - 6 + (k % 2) * 8); s.scale.setScalar(26 + (k % 4) * 6);
       s.layers.set(NOINK); this.hsMist.push(s); G.add(s);
     }
+    // mist boiling up where the American Falls hit the pile
+    for (let k = 0; k < 14; k++) {
+      const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: pt, transparent: true, depthWrite: false, opacity: 0.6 }));
+      const x = AF_X0 + 3 + k * ((AF_X1 - AF_X0 - 4) / 13);
+      s.position.set(x, LOW + talusH(x, 4) + 2.5 + (k % 3) * 1.6, 4.5 + (k % 2) * 2.5); s.scale.setScalar(10 + (k % 4) * 2.5);
+      s.layers.set(NOINK); s.renderOrder = 3; this.afMist.push(s); G.add(s);
+    }
 
     // ---- the cofferdam: 30 segments of dumped rock across the channel, from the US bank ----
     const segs = 30, x0 = AF_X0 - 4, x1 = AF_X1 + 4, sw = (x1 - x0) / segs;
@@ -287,17 +306,20 @@ export class Hero {
     const arm = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.75, 8).translate(0, 0.37, 0), lam("leverRod", () => ({ color: "#c8ccd2" })));
     const knob = new THREE.Mesh(new THREE.SphereGeometry(0.12, 12, 8).translate(0, 0.78, 0), lam("leverKnob", () => ({ color: "#1e2026" })));
     this.leverArm.add(arm, knob); this.leverArm.position.set(0.36, 1.35, 0); this.lever.add(this.leverArm);
-    this.lever.position.set(TOE[0] - 1.25, TOE[1], TOE[2] + 0.4); this.lever.rotation.y = 0.35; this.lever.visible = false;
+    this.lever.position.set(TOE[0] + 1.2, TOE[1], TOE[2] - 0.4); this.lever.rotation.y = -0.35; this.lever.visible = false;
     G.add(this.lever);
     // ---- a rainbow in the mist (golden) ----
     this.rainbow = new THREE.Mesh(new THREE.PlaneGeometry(56, 28), new THREE.MeshBasicMaterial({ map: rainbowTex(), transparent: true, depthWrite: false, opacity: 0.6, blending: THREE.AdditiveBlending }));
-    this.rainbow.position.set(2, LOW + 2, 26); this.rainbow.layers.set(NOINK); this.rainbow.visible = false; G.add(this.rainbow);
+    this.rainbow.position.set(2, LOW + 13, 14); this.rainbow.layers.set(NOINK); this.rainbow.visible = false; G.add(this.rainbow);
     void BANK;
   }
 
   update(id: number, p: PropPose) {
     const t = p.t;
     // moving water
+    const gold = id >= 23;
+    this.fallMat.color.set(gold ? "#ffe2c0" : "#ffffff"); this.hsMat.color.set(gold ? "#ffe2c0" : "#ffffff");
+    this.afMist.forEach((m, k) => { m.material.opacity = 0.6 * clamp01((p.flow - 0.15) / 0.5) * (0.85 + 0.15 * Math.sin(t * 1.3 + k)); m.visible = m.material.opacity > 0.01; m.material.color.set(gold ? "#ffe0c8" : "#ffffff"); });
     this.fallMat.map!.offset.y = t * 1.6; (this.hsMat.map as THREE.Texture).offset.y = t * 1.7;
     this.upTex.offset.set(0, -t * 0.09); this.lowTex.offset.set(t * 0.03, -t * 0.012);
     this.foamT.offset.set(0, -t * 0.5);

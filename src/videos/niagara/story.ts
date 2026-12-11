@@ -173,7 +173,7 @@ const R = (o: V3) => (d: V3): V3 => add3(o, d);
 const Lo = R([0, LOW, 0]), Up = R([0, TOP, 0]), Pp = R(PP), Cp = R(CAMP);
 const CAMS: Record<number, Key[]> = {
   // 1 the hook: low on the gorge floor, the falls roaring, the engineer by his switch; already moving
-  1: [{ f: 0, s: lift(0, 70, Lo([8.2, 1.8, 22.3]), Lo([7.6, 2.0, 21.4]), Lo([-1, 6, 2]), Lo([-0.5, 6.6, 2]), 60, 0.04) }],
+  1: [{ f: 0, s: lift(0, 70, Lo([7.6, 1.4, 24.2]), Lo([7.2, 1.55, 23.3]), Lo([3.3, 4.2, 12]), Lo([3.4, 4.5, 12]), 36, 0.03) }],
   // 2 from the air: the giant Horseshoe first, then the glide over Goat Island to its smaller neighbour
   2: [{ f: 63, cut: true, s: cam(63, [262, 46, 128], [232, LOW + 6, 4], 46, -0.03, 0.0015, 0.003) },
     { f: W.smaller - 10, dur: 40, s: cam(W.smaller - 10, [34, 30, 92], [2, LOW + 10, 0], 46, 0.03, 0.0015, 0.003) }],
@@ -191,7 +191,7 @@ const CAMS: Record<number, Key[]> = {
   // 9 close on the curtain of water hiding the rock
   9: [{ f: 530, cut: true, s: cam(530, Lo([-6, 15, 20]), Lo([-9, 16, 0]), 44, -0.03, 0.003, 0.006) }],
   // 10 the engineers' camp upstream on the US bank: a plan on the table
-  10: [{ f: 594, s: cam(594, Cp([3.6, 1.8, 7.0]), Cp([0, 1.0, 0]), 48, 0.03, 0.0026, 0.005) }],
+  10: [{ f: 594, s: cam(594, Cp([4.4, 2.0, 8.6]), Cp([0, 1.0, 0]), 48, 0.03, 0.0026, 0.005) }],
   // 11 the trucks backing out on the growing dam, dumping rock into the river
   11: [{ f: 677, s: cam(677, [AF_X0 + 6, BANK + 7, DAM_Z + 26], [AF_X0 + 26, TOP + 1, DAM_Z], 44, -0.03, 0.0018, 0.004) },
     { f: W.tons - 6, cut: true, s: cam(W.tons - 6, [AF_X0 + 32, TOP + 3.2, DAM_Z + 12], [AF_X0 + 26, TOP + 1.4, DAM_Z], 42, 0.04, 0.003, 0.006) }],
@@ -218,7 +218,7 @@ const CAMS: Record<number, Key[]> = {
   // 23 golden: the falls back, the pile still there, mist and a rainbow
   23: [{ f: 1800, s: cam(1800, Lo([26, 12, 82]), Lo([2, 10, 0]), 46, -0.03, 0.0016, 0.004) }],
   // 24 the engineer at the foot, the falls behind, golden
-  24: [{ f: 1917, cut: true, s: cam(1917, Lo([9.8, 2.2, 25.0]), Lo([-1, 6.5, 2]), 56, 0.03, 0.0008, 0.002) }],
+  24: [{ f: 1917, cut: true, s: cam(1917, Lo([24, 2.6, 38]), Lo([-6, 11, 0]), 50, 0.03, 0.0010, 0.002) }],
 };
 
 // impact kicks: image offset flips sign every frame, decays to 0 in 7 f
@@ -251,7 +251,7 @@ export const DOF: Dof[] = [
   { f: 0, cInf: 4, focus: () => FOCUS_LEAD }, { f: 63, cInf: 0.6 }, { f: 170, cInf: 5 }, { f: 236, cInf: 2 }, { f: 287, cInf: 1 }, { f: 351, cInf: 2 }, { f: 422, cInf: 10 },
   { f: 484, cInf: 7, focus: () => FOCUS_LEAD }, { f: 530, cInf: 3 }, { f: 594, cInf: 6 }, { f: 677, cInf: 2 }, { f: 809, cInf: 0.6 }, { f: 891, cInf: 10 }, { f: 1006, cInf: 0.6 },
   { f: 1124, cInf: 3 }, { f: 1180, cInf: 2.5 }, { f: 1247, cInf: 3, focus: () => [TOE[0] + 1, TOE[1] + 1.2, TOE[2] + 1.5] }, { f: 1329, cInf: 10 }, { f: 1393, cInf: 5 }, { f: 1498, cInf: 2, focus: () => [TOE[0] + 3.5, TOE[1] + 1.2, TOE[2] + 2] }, { f: 1607, cInf: 10 },
-  { f: 1723, cInf: 4 }, { f: 1800, cInf: 0.8 }, { f: 1917, cInf: 4, focus: () => FOCUS_LEAD },
+  { f: 1723, cInf: 4 }, { f: 1800, cInf: 0.8 }, { f: 1917, cInf: 1 },
 ];
 
 export const dofAt = (f: number) => {

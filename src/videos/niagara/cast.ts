@@ -314,7 +314,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
   switch (s.crowd) {
     case "hook": {
       // the engineer by his switch at the foot of the falls: he throws it and the falls go quiet
-      man(out, cam, ENGR, toe(0.15, 0), t, f >= W.off - 2 ? "shock" : "grin", { look: -1 }, [W.off], 1.4);
+      man(out, cam, ENGR, toe(0.15, 0), t, f >= W.off - 2 ? "grin" : "shock", { look: -1, headTilt: -0.12 }, [W.off], 1.4);
       break;
     }
     case "point": {
@@ -344,8 +344,8 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
     case "camp": {
       // the plan on the table; the engineer decides
       man(out, cam, ENGR, Cp([0.2, 0, 1.15]), t, f >= W.decided - 2 ? "grin" : "stern", { look: 1 }, [W.decided], 1.4);
-      man(out, cam, CREW[0], Cp([-1.5, 0, 0.3]), t, f >= W.decided - 2 ? "smile" : "neutral", { look: 1 }, [W.decided], 1.4);
-      man(out, cam, CREW[1], Cp([1.6, 0, -0.2]), t, f >= W.off2 - 2 ? "shock" : "stern", { look: -1 }, [W.off2], 1.4);
+      man(out, cam, CREW[0], Cp([-1.2, 0, 0.8]), t, f >= W.decided - 2 ? "smile" : "neutral", { look: 1 }, [W.decided], 1.4);
+      man(out, cam, CREW[1], Cp([1.3, 0, -0.5]), t, f >= W.off2 - 2 ? "shock" : "stern", { look: -1 }, [W.off2], 1.4);
       if (f >= W.off2 - 2) sparkAt(out, f, W.off2 - 2, Cp([0, 1.3, 0.2]), 0.5);
       break;
     }
@@ -362,8 +362,8 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
     case "sandcard": runCard(out, "sand", fxSandCard, f, t, 896, 901, 111); break;
     case "crowd": {
       // sightseers strolling on the bare riverbed above the dry brink
-      for (let i = 0; i < 9; i++) {
-        const x = -10 + (i % 5) * 5.2 + 1.5 * hh(i, 2), z = -5 - Math.floor(i / 5) * 9 - 6 * hh(i, 3) - (t - 37.6) * (0.5 + 0.3 * hh(i, 4));
+      for (let i = 0; i < 12; i++) {
+        const x = 9 - (i % 4) * 4.2 + 1.6 * hh(i, 2), z = -6 - Math.floor(i / 4) * 6.5 - 3 * hh(i, 3) - (t - 37.6) * (0.5 + 0.3 * hh(i, 4));
         man(out, cam, FOLK[i], [x, TOP - 0.3, z], t, (["grin", "smile", "laugh", "smile"] as Expr[])[i % 4], { mode: "stroll", phase: q(t * 2.2 + i * 0.7, 12), look: (i % 3) - 1 }, [], 2.4);
       }
       break;
