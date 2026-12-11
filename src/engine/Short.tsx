@@ -26,6 +26,9 @@ export type ShortStory = {
   SHOTS: { id: number; light: LightName; pool?: number }[];
   layersAt: (f: number) => { id: number; alpha: number }[];
   dofAt: (f: number) => { focus?: (f: number) => [number, number, number]; cInf: number };
+  /** optional (short cuts): which source shot and source frame the world poses for this shot id at this frame;
+   *  lets a cut reuse its parent's world, cast and cameras on a re-timed timeline. dofAt gets the source frame. */
+  mapAt?: (id: number, f: number) => { id: number; f: number };
 };
 export type ShortSpec = { name: string; World: new (kit: Kit) => ShortWorld; loadKit: () => Promise<Kit>; story: ShortStory; background?: string };
 
@@ -49,7 +52,7 @@ const fwd = new THREE.Vector3(), fpt = new THREE.Vector3(), rel = new THREE.Vect
 
 export function makeShort(S: ShortSpec): React.FC {
 const { World, loadKit } = S;
-const { FLASH_AT, SHOTS, layersAt, dofAt } = S.story;
+const { FLASH_AT, SHOTS, layersAt, dofAt, mapAt } = S.story;
 
 const useKit = () => {
   const [kit, setKit] = useState<Kit | null>(null);
@@ -88,12 +91,13 @@ const Inner = ({ id, kit }: { id: number; kit: Kit }) => {
     </EffectComposer>
   ), [fx, on]);
   const cam = camera as THREE.PerspectiveCamera;
-  target.copy(world.update(id, f, cam, scene));
+  const src = mapAt ? mapAt(id, f) : { id, f };
+  target.copy(world.update(src.id, src.f, cam, scene));
   noInkFallback(world.root);
   // thin-lens focus: distance along the view axis to the shot's focus point (default: the camera's look target)
-  const d = dofAt(f);
+  const d = dofAt(src.f);
   cam.getWorldDirection(fwd);
-  if (d.focus) fpt.set(...d.focus(f)); else fpt.copy(target);
+  if (d.focus) fpt.set(...d.focus(src.f)); else fpt.copy(target);
   fx.lens.focus = Math.max(0.3, rel.copy(fpt).sub(cam.position).dot(fwd));
   fx.lens.cInf = d.cInf;
   const shot = SHOTS[id - 1];
