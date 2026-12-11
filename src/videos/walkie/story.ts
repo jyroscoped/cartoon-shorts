@@ -187,7 +187,7 @@ const lift = (f0: number, f1: number, p0: V3, p1: V3, look0: V3, look1: V3, fov:
 const Ca = (d: V3) => add3(CAR, d), Ve = (d: V3) => add3(VEGAS, d);
 const CAMS: Record<number, Key[]> = {
   // 1 the hook: low by the Jaguar, the driver aghast at his drooping mirror, the glass tower blazing behind; already moving
-  1: [{ f: 0, s: lift(0, 70, Ca([6.2, 0.7, 7.4]), Ca([5.5, 0.8, 6.6]), Ca([0.4, 4.6, -4]), Ca([0.4, 5.2, -4]), 58, 0.03) }],
+  1: [{ f: 0, s: lift(0, 70, Ca([1.9, 0.75, 4.4]), Ca([1.7, 0.8, 3.8]), Ca([0.2, 2.6, -3]), Ca([0.2, 3.0, -3]), 56, 0.03) }],
   // 2 straight up the curved glass into the glare
   2: [{ f: 60, cut: true, s: cam(60, [6, 2, 6], [-2, 70, -18], 56, 0.04, 0.0022, 0.005) }],
   // 3 the City skyline, the tower bulging above the rest
@@ -260,7 +260,7 @@ export const DRIVER: V3 = [CAR[0] + 2.6, 0, CAR[2] + 1.9];
 const FOCUS_LEAD: V3 = [DRIVER[0], 1.2, DRIVER[2]];
 export type Dof = { f: number; dur?: number; cInf: number; focus?: (f: number) => V3 };
 export const DOF: Dof[] = [
-  { f: 0, cInf: 4, focus: () => FOCUS_LEAD }, { f: 60, cInf: 0.6 }, { f: 100, cInf: 0.5 }, { f: 182, cInf: 4 }, { f: 243, cInf: 0.8 }, { f: 306, cInf: 1.5 },
+  { f: 0, cInf: 3, focus: () => [CAR[0] + 0.85, 1.0, CAR[2] + 1.1] }, { f: 60, cInf: 0.6 }, { f: 100, cInf: 0.5 }, { f: 182, cInf: 4 }, { f: 243, cInf: 0.8 }, { f: 306, cInf: 1.5 },
   { f: 392, cInf: 0.5 }, { f: 455, cInf: 3 }, { f: 522, cInf: 6 }, { f: 581, cInf: 6 }, { f: 651, cInf: 5 }, { f: 723, cInf: 10 },
   { f: 807, cInf: 5, focus: () => FOCUS_LEAD }, { f: 856, cInf: 0.6 }, { f: 872, cInf: 10 }, { f: 1031, cInf: 1.5 }, { f: 1137, cInf: 10 },
   { f: 1275, cInf: 1.5 }, { f: 1334, cInf: 10 }, { f: 1449, cInf: 4 }, { f: 1507, cInf: 0.8 }, { f: 1570, cInf: 3, focus: () => [0, 1.3, 14] },

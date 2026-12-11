@@ -319,9 +319,9 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
   switch (s.crowd) {
     case "hook": {
       // the driver aghast beside his Jaguar as the wing mirror sags in the beam
-      man(out, cam, DRV, DR, t, "shock", { look: -1, headTilt: -0.1, wave: q(0.6 + 0.4 * Math.sin(t * 7), 12) }, [], 1.6);
+      man(out, cam, DRV, Ca([1.8, 0.15, -2.4]), t, "shock", { look: -1, headTilt: -0.1 }, [], 1.6);
       sparkAt(out, f, 0, Ca([0.85, 1.0, 1.15]), 0.6); sparkAt(out, f, 14, Ca([0.85, 1.0, 1.15]), 0.6); sparkAt(out, f, 30, Ca([0.85, 1.0, 1.15]), 0.6);
-      smoke(out, f, 0, Ca([0.85, 1.1, 1.2]), 0.5, "250,246,236", 8, 30);
+      smoke(out, f, 0, Ca([0.85, 1.1, 1.2]), 0.4, "150,150,158", 8, 30);
       break;
     }
     case "fire": {
@@ -349,7 +349,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
       break;
     }
     case "mirror": {
-      smoke(out, f, W.wing, Ca([0.85, 1.1, -1.2]), 0.45, "250,246,236", 7, 28);
+      smoke(out, f, W.wing, Ca([0.85, 1.1, -1.2]), 0.4, "150,150,158", 7, 28);
       if (f >= W.came) man(out, cam, DRV, Ca([-2.6, 0.15, -2.4]), t, f >= W.melted2 - 2 ? "shock" : "neutral", { look: 1 }, [W.melted2], 1.6);
       break;
     }
@@ -382,7 +382,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
     case "billcard": runCard(out, "bill", fxBillCard, f, t, 1340, 1344, 110); break;
     case "cones": {
       const u = clamp01((f - 1455) / 58);
-      man(out, cam, WORK, Ca([-3.5 + 5 * u, 0, 1.6]), t, "stern", { mode: "stroll", phase: q(t * 2.2, 12), look: 1 }, [], 1.6);
+      man(out, cam, WORK, Ca([-3.5 + 5 * u, 0, 2.3]), t, "stern", { mode: "stroll", phase: q(t * 2.2, 12), look: 1 }, [], 1.6);
       break;
     }
     case "fins": break;
