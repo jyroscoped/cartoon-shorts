@@ -173,7 +173,7 @@ const R = (o: V3) => (d: V3): V3 => add3(o, d);
 const Lo = R([0, LOW, 0]), Up = R([0, TOP, 0]), Pp = R(PP), Cp = R(CAMP);
 const CAMS: Record<number, Key[]> = {
   // 1 the hook: low on the gorge floor, the falls roaring, the engineer by his switch; already moving
-  1: [{ f: 0, s: lift(0, 70, Lo([7.6, 1.4, 24.2]), Lo([7.2, 1.55, 23.3]), Lo([3.3, 4.2, 12]), Lo([3.4, 4.5, 12]), 36, 0.03) }],
+  1: [{ f: 0, s: lift(0, 70, Lo([7.2, 0.9, 22.0]), Lo([6.9, 1.0, 21.4]), Lo([2.1, 6.8, 7.9]), Lo([2.1, 7.0, 7.9]), 56, 0.03) }],
   // 2 from the air: the giant Horseshoe first, then the glide over Goat Island to its smaller neighbour
   2: [{ f: 63, cut: true, s: cam(63, [262, 46, 128], [232, LOW + 6, 4], 46, -0.03, 0.0015, 0.003) },
     { f: W.smaller - 10, dur: 40, s: cam(W.smaller - 10, [34, 30, 92], [2, LOW + 10, 0], 46, 0.03, 0.0015, 0.003) }],

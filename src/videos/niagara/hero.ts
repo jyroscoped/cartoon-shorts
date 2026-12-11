@@ -236,7 +236,7 @@ export class Hero {
       const bottom = LOW + Math.max(2, talusH(x, 2.5) - 1), H = TOP + 0.3 - bottom;
       const geo = new THREE.PlaneGeometry(w, H, 1, 10).translate(0, -H / 2, 0);
       const p = geo.attributes.position;
-      for (let k = 0; k < p.count; k++) { const d = Math.max(0, -p.getY(k) / H); p.setZ(k, 0.4 + 3.2 * Math.sqrt(d) * (1 - 0.3 * d)); }
+      for (let k = 0; k < p.count; k++) { const d = Math.max(0, -p.getY(k) / H); p.setZ(k, 0.3 + 1.6 * Math.sqrt(d) * (1 - 0.3 * d)); }
       const uv = geo.attributes.uv; for (let k = 0; k < uv.count; k++) uv.setXY(k, uv.getX(k) * 0.3 + hash(i, 1), uv.getY(k) * H / 14);
       const m = new THREE.Mesh(geo, this.fallMat);
       m.position.set(x, TOP + 0.3, 0); m.layers.set(NOINK); m.renderOrder = 2;
@@ -306,7 +306,7 @@ export class Hero {
     const arm = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.75, 8).translate(0, 0.37, 0), lam("leverRod", () => ({ color: "#c8ccd2" })));
     const knob = new THREE.Mesh(new THREE.SphereGeometry(0.12, 12, 8).translate(0, 0.78, 0), lam("leverKnob", () => ({ color: "#1e2026" })));
     this.leverArm.add(arm, knob); this.leverArm.position.set(0.36, 1.35, 0); this.lever.add(this.leverArm);
-    this.lever.position.set(TOE[0] + 1.2, TOE[1], TOE[2] - 0.4); this.lever.rotation.y = -0.35; this.lever.visible = false;
+    this.lever.position.set(TOE[0] + 0.75, TOE[1], TOE[2] - 0.2); this.lever.rotation.y = -0.35; this.lever.visible = false;
     G.add(this.lever);
     // ---- a rainbow in the mist (golden) ----
     this.rainbow = new THREE.Mesh(new THREE.PlaneGeometry(56, 28), new THREE.MeshBasicMaterial({ map: rainbowTex(), transparent: true, depthWrite: false, opacity: 0.6, blending: THREE.AdditiveBlending }));
