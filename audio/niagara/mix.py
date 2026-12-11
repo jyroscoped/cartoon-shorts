@@ -1,4 +1,4 @@
-# Final mix of "A Wagon Gone With the Wind" (chariot): the voice (gain only) + original D major score
+# Final mix of "The Day the Army Switched Off Niagara Falls" (niagara): the voice (gain only) + original F major score
 # (ducked under speech, per-section level automation relative to the voice) + synthesized SFX stem. Master gain to -15
 # LUFS integrated, own 4x-oversampled look-ahead limiter for <= -1 dBTP, exactly T.DUR s / 48 kHz / stereo / 24-bit.
 # Writes mix.wav + stem_voice/music/sfx.wav (at mix gain, pre-limiter), cues.md (every SFX event, music map,
@@ -27,11 +27,11 @@ DUCK_DB = -3.0                   # music dip while the voice speaks (key = words
 
 # music level per section, LU relative to the voice in that section (after ducking); "+3 dB music" standard
 # (user standard: bed -10; the science cards sit softer so the explanations stay clear)
-MUSIC_TARGET = {"hook": -10.0, "trouble": -11.0, "houston": -10.5, "mailbox": -11.0, "ending": -10.0}
+MUSIC_TARGET = {"hook": -11.0, "trouble": -11.0, "army": -10.5, "dry": -11.0, "ending": -10.0}
 DIPS = []
 _s = T.shot_t
-REPORT = [("hook (1)", 0.0, _s(1)[1]), ("trouble (2-11)", _s(2)[0], _s(11)[1]), ("houston (12-16)", _s(12)[0], _s(16)[1]),
-          ("mailbox (17-18)", _s(17)[0], _s(18)[1]), ("ending (19-21)", _s(19)[0], _s(21)[1])]
+REPORT = [("hook (1)", 0.0, _s(1)[1]), ("trouble (2-9)", _s(2)[0], _s(9)[1]), ("army (10-13)", _s(10)[0], _s(13)[1]),
+          ("dry (14-21)", _s(14)[0], _s(21)[1]), ("ending (22-24)", _s(22)[0], _s(24)[1])]
 
 
 def log(*a):

@@ -42,13 +42,13 @@ const haloTex = () => ctex("sunHalo", 256, 256, (g) => {
 });
 /** per-shot sun override (camera-relative: az = degrees from the view direction toward screen right, el = elevation) */
 const SUN_SHOT: Record<number, { az?: number; el?: number }> = {};
-/** world-fixed sun: [x, z] toward the sun, elevation (deg). The stick's drawn shadow falls along (-1, 0, -0.3), so the sun
- *  stands at +x, +0.3z: high at Alexandria's noon, straight overhead at Syene (no shadows), low and golden at the end */
+/** world-fixed sun: [x, z] toward the sun, elevation (deg) */
 const SUN_WORLD: Record<number, [number, number, number]> = {
+  2: [0.35, 1, 45], 12: [0.35, 1, 45], 14: [0.35, 1, 45], // the aerials: the sun over the gorge, so the falls' faces are lit
 };
 /** this short's light: a warm (not orange) afternoon with deeper cool shade, and a honey (not orange) golden hour */
 const OVR: Partial<Record<LightName, Partial<LightPreset>>> = {
-  day: { lit: [1.72, 1.52, 1.22], shade: [0.14, 0.14, 0.27], charTint: [1.0, 0.95, 0.9], sunCol: "#fff0d8", fog: "#cdd6de" },
+  day: { lit: [1.72, 1.52, 1.22], shade: [0.22, 0.21, 0.32], charTint: [1.0, 0.95, 0.9], sunCol: "#fff0d8", fog: "#cdd6de" },
   golden: { lit: [1.6, 0.98, 0.5], shade: [0.34, 0.22, 0.26], charTint: [1.0, 0.86, 0.68], sunCol: "#ffb060", fog: "#f4b88e", sunDisc: "#ffd08a", fogNear: 90, fogFar: 900 },
 };
 const SKY: Partial<Record<LightName, { c: string[]; e: number[] }>> = {

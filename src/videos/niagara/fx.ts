@@ -1393,3 +1393,103 @@ export const fxBagIcon = (p: Pen, pop: number) => popIn(p, pop, 200, 200, () => 
 export const fxSquares = (p: Pen, pop: number) => popIn(p, pop, 300, 150, () => {
   for (let k = 0; k < 3; k++) { const x = 110 + k * 190, y = 150; p.poly([[x - 75, y - 75], [x + 75, y - 75], [x + 75, y + 75], [x - 75, y + 75]], "#c8ccd2", 8); p.poly([[x - 50, y - 50], [x + 50, y - 50], [x + 50, y + 50], [x - 50, y + 50]], "#5a5e66", 4); }
 });
+
+// ---------------- "The Day the Army Switched Off Niagara Falls" ----------------
+const ROCK = "#a49a88", ROCK_D = "#7c7466", FALL = "#cfe8f4", RIVER = "#4f9cb4", SKY_C = "#cfe6f2";
+const rotQ = (pts: P2[], a: number, cx: number, cy: number): P2[] => pts.map(([x, y]) => [cx + (x - cx) * Math.cos(a) - (y - cy) * Math.sin(a), cy + (x - cx) * Math.sin(a) + (y - cy) * Math.cos(a)]);
+const boulderAt = (p: Pen, x: number, y: number, r: number, seed: number, col = ROCK) => {
+  const pts: P2[] = [];
+  for (let k = 0; k < 7; k++) { const a = (k / 7) * TAU, rr = r * (0.8 + 0.35 * hsh(seed, k)); pts.push([x + rr * Math.cos(a), y + rr * 0.78 * Math.sin(a)]); }
+  p.poly(pts, col, 5);
+};
+const fallLines = (p: Pen, x0: number, x1: number, y0: number, y1: number, t: number) => {
+  p.poly([[x0, y0], [x1, y0], [x1 + 30, y1], [x0 + 30, y1]], FALL, 6);
+  for (let i = 0; i < 9; i++) { const x = x0 + 20 + (i / 9) * (x1 - x0 - 30), ph = (t * 1.3 + i * 0.37) % 1, ya = y0 + 20 + ph * (y1 - y0 - 80); p.line([[x, ya], [x + 6, ya + 70]], "#ffffff", 10, false); }
+};
+/** line 7: a waterfall's full drop with a measuring arrow; a pile of boulders rises at its foot and swallows half of it
+ *  (u: pile .12-.55, the lost half flashes red .6) */
+export const fxHalfCard = (p: Pen, u: number, t: number) => {
+  card(p, SKY_C);
+  const pile = ease((u - 0.12) / 0.43), lost = clamp01((u - 0.58) / 0.08);
+  p.poly([[60, 1180], [840, 1180], [840, 1340], [60, 1340]], RIVER, 6);
+  p.poly([[60, 300], [520, 300], [520, 1180], [60, 1180]], ROCK, 8);
+  for (let y = 360; y < 1180; y += 90) p.stroke([[60, y], [520, y]], 4, ROCK_D);
+  p.poly([[60, 240], [840, 240], [840, 300], [60, 300]], RIVER, 6);
+  const foot = 1180 - 430 * pile;
+  fallLines(p, 520, 640, 300, foot, t);
+  for (let i = 0; i < Math.round(pile * 22); i++) boulderAt(p, 470 + 330 * hsh(i, 3), 1170 - (430 * pile) * hsh(i, 4) * (1 - 0.5 * hsh(i, 3)), 40 + 30 * hsh(i, 5), i);
+  if (pile > 0) p.poly([[430, 1180], [560, foot], [820, 1180]], null, 0);
+  // the measuring arrows: full drop, then only the top half left
+  const ax = 760;
+  p.stroke([[ax, 310], [ax, foot - 10]], 12, "#2a6aa0"); p.poly([[ax - 26, 340], [ax, 300], [ax + 26, 340]], "#2a6aa0", 4); p.poly([[ax - 26, foot - 40], [ax, foot], [ax + 26, foot - 40]], "#2a6aa0", 4);
+  if (lost > 0) popIn(p, lost, ax, (foot + 1180) / 2, () => { p.line([[ax - 40, foot + 20], [ax + 40, foot + 20]], RED, 14); p.line([[ax - 40, 1170], [ax + 40, 1170]], RED, 14); p.stroke([[ax, foot + 30], [ax, 1160]], 10, RED); });
+};
+/** line 13: a stream running down a beach; a sand wall pops up across it; the water below drains and the flow turns
+ *  around the wall's end (u: wall .1-.25, drain .4-.65, turn .5) */
+export const fxSandCard = (p: Pen, u: number, t: number) => {
+  card(p, "#f4e6c4");
+  const wall = clamp01((u - 0.1) / 0.15), drain = clamp01((u - 0.4) / 0.25), turn = clamp01((u - 0.5) / 0.12);
+  p.poly([[60, 60], [840, 56], [844, 300], [56, 300]], RIVER, 6); // the sea at the top
+  // the stream from the sea down the sand (left), and a side branch (right) that takes the water when the wall is up
+  const sx = 330;
+  p.poly([[sx - 90, 300], [sx + 90, 300], [sx + 90, 1300], [sx - 90, 1300]], drain < 1 ? RIVER : SAND, 6);
+  if (drain > 0) p.poly([[sx - 88, 640], [sx + 88, 640], [sx + 88, 640 + 660 * drain], [sx - 88, 640 + 660 * drain]], SAND, 0);
+  if (turn > 0) { p.poly([[sx + 90, 420], [sx + 90, 560], [700, 560], [700, 1300], [560, 1300], [560, 420 + 140]], RIVER, 6); }
+  for (let i = 0; i < 6; i++) { const ph = (t * 0.8 + i / 6) % 1, y = 320 + ph * 960; if (drain < 0.5 || y < 600) p.line([[sx - 20, y], [sx + 10, y + 50]], "#ffffff", 9, false); }
+  if (turn > 0) arrow(p, sx + 40, 480, 600, 480, 50 * turn, "#ffffff", 5), arrow(p, 630, 560, 630, 900, 50 * turn, "#ffffff", 5);
+  if (wall > 0) popIn(p, wall, sx, 600, () => { p.poly([[sx - 140, 570], [sx + 120, 570], [sx + 110, 640], [sx - 130, 640]], "#d9b678", 9); for (let k = 0; k < 5; k++) p.dot(sx - 100 + k * 50, 600 + 10 * hsh(k, 2), 8, "#b8945a"); });
+};
+/** line 18: a report with two pictures: a bulldozer clearing the pile, and the pile left alone; the first gets a red
+ *  cross and the second a green check (u: pictures .05, cross .55, check .72) */
+export const fxReportCard = (p: Pen, u: number, t: number) => {
+  card(p, "#f6f2e6");
+  p.poly([[300, 70], [600, 70], [600, 140], [300, 140]], "#8a6a3a", 8);
+  for (let k = 0; k < 4; k++) p.stroke([[150, 200 + k * 50], [750 - (k % 2) * 140, 200 + k * 50]], 10, "#b8b0a0");
+  const a = clamp01((u - 0.04) / 0.1), x = clamp01((u - 0.55) / 0.07), c = clamp01((u - 0.72) / 0.07);
+  popIn(p, a, 450, 600, () => {
+    p.poly([[120, 420], [780, 420], [780, 780], [120, 780]], "#e8f0f4", 6);
+    for (let i = 0; i < 9; i++) boulderAt(p, 520 + 220 * hsh(i, 8), 740 - 120 * hsh(i, 9) * (1 - Math.abs(hsh(i, 8) - 0.5)), 34, i + 40);
+    const bx = 260 + 60 * Math.sin(t * 2) * 0.3;
+    p.poly([[bx - 110, 640], [bx + 60, 640], [bx + 60, 720], [bx - 110, 720]], "#f2b632", 7);
+    p.poly([[bx - 70, 570], [bx + 10, 570], [bx + 10, 640], [bx - 70, 640]], "#f2b632", 7);
+    p.poly([[bx + 70, 600], [bx + 120, 590], [bx + 130, 740], [bx + 70, 740]], "#9aa0aa", 7);
+    p.ell(bx - 70, 740, 34, 34, "#2a2a30", 5); p.ell(bx + 20, 740, 34, 34, "#2a2a30", 5);
+    p.poly([[120, 860], [780, 860], [780, 1220], [120, 1220]], "#e8f0f4", 6);
+    for (let i = 0; i < 12; i++) boulderAt(p, 280 + 340 * hsh(i, 18), 1180 - 160 * hsh(i, 19) * (1 - Math.abs(hsh(i, 18) - 0.5) * 1.4), 36, i + 60);
+  });
+  if (x > 0) popIn(p, x, 450, 600, () => cross(p, 450, 600, 1.6));
+  if (c > 0) fxCheckAt(p, 450, 1040, c);
+};
+/** line 21: books leaning on a shelf, held up by the row in front; the front row is taken away and the rest tip over
+ *  (u: row lifts .45-.72, tip .78-.95) */
+export const fxBooksCard = (p: Pen, u: number, t: number) => {
+  card(p, "#efe6d6");
+  const lift = ease((u - 0.45) / 0.27), tip = ease((u - 0.78) / 0.17);
+  p.poly([[90, 1000], [810, 1000], [810, 1050], [90, 1050]], "#a8743e", 8);
+  p.poly([[110, 1050], [150, 1050], [150, 1250], [110, 1250]], "#8a5a30", 6); p.poly([[750, 1050], [790, 1050], [790, 1250], [750, 1250]], "#8a5a30", 6);
+  const cols = ["#c0453f", "#2f6fb5", "#e8b04a", "#4a9a5a", "#7b5ac9", "#e8792e"];
+  // the leaning books, hinged at their bottom-right corner; lean grows as they tip
+  const lean = -0.32 - 1.0 * tip;
+  for (let i = 0; i < 6; i++) {
+    const x = 400 + i * 62, w = 54, h = 300 + 30 * hsh(i, 2);
+    p.poly(rotQ([[x, 1000], [x + w, 1000], [x + w, 1000 - h], [x, 1000 - h]], lean * (1 - i * 0.05), x + w, 1000), cols[i], 7);
+  }
+  // the front row propping them up, lifted off the shelf and away
+  if (lift < 1) for (let i = 0; i < 3; i++) {
+    const x = 170 + i * 66, y = -700 * lift;
+    p.poly([[x, 1000 + y], [x + 58, 1000 + y], [x + 58, 1000 - 260 + y], [x, 1000 - 260 + y]], cols[(i + 3) % 6], 7);
+  }
+  if (lift > 0.05 && lift < 1) arrow(p, 260, 640 - 700 * lift, 260, 460 - 700 * lift, 50, "#4aa04a", 5);
+  if (tip > 0.6) { const k = (tip - 0.6) / 0.4; sparkle(p, 220, 960, 50 * k, "#ffe08a"); sparkle(p, 300, 990, 34 * k, "#ffe08a"); }
+  void t;
+};
+/** a red question mark */
+export const fxQ = (p: Pen, pop: number) => popIn(p, pop, 200, 200, () => qmark(p, 200, 120, 1.15));
+/** a stack of gold coins (a fortune) */
+export const fxCoins = (p: Pen, pop: number) => popIn(p, pop, 200, 200, () => {
+  for (let k = 0; k < 5; k++) coinEdge(p, 160, 300 - k * 34, 180, 34, "#e8b440");
+  for (let k = 0; k < 3; k++) coinEdge(p, 270, 300 - k * 34, 150, 34, "#e8b440");
+  coinFace(p, 250, 140, 70, "#e8b440", 0, 3);
+});
+/** a fat green up arrow (holding up) */
+export const fxUp = (p: Pen, pop: number) => popIn(p, pop, 200, 200, () => arrow(p, 200, 360, 200, 40, 110, "#4aa04a", 9));

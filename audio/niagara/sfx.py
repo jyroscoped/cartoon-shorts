@@ -1,8 +1,8 @@
-# Every sound effect + ambience bed of "How Duct Tape Saved Apollo 13" (the oxygen tank blows on the way to the Moon,
-# the crew of three in the lander with its filters filling up, Houston tapes an adapter together, the crew builds the
-# "mailbox", splashdown in the Pacific) as a cue list timed to the picture (timeline.py), rendered into one stereo SFX
-# stem with the shared rules of audio/sfx.py (events placed SFX_DB = -6 dB under their naive level, beds not reduced).
-# The cabin fans, the master alarm, the console beeps, the radio, the tape and the splash are synthesized here.
+# Every sound effect + ambience bed of "The Day the Army Switched Off Niagara Falls" (the roar of the falls, the rockfalls,
+# the Army engineers' camp, dump trucks building the cofferdam, the quiet dry gorge with sightseers on the riverbed, the
+# water roaring back) as a cue list timed to the picture (timeline.py), rendered into one stereo SFX stem with the shared
+# rules of audio/sfx.py (events placed SFX_DB = -6 dB under their naive level, beds not reduced). The waterfall roar, the
+# rockfalls, the trucks and the dumped rock are synthesized here.
 
 import os
 import sys
@@ -966,9 +966,107 @@ def mc_bed(dur, r):
     return out
 
 
+# ================================================================ niagara
+def falls_roar(dur, r, level=1.0, env=None):
+    """a big waterfall: a deep rumble under a broad hiss, slowly surging"""
+    t = tt(dur)
+    low = lp(colored(len(t), r, 1.0), 160, 2) * 1.6
+    mid = bp(colored(len(t), r, 0.5), 250, 2600, 1) * 0.8
+    air = hp(lp(r.standard_normal(len(t)), 7000, 1), 1800, 2) * 0.18
+    surge = 0.82 + 0.18 * smooth_noise(len(t), r, 0.4)
+    y = (low + mid + air) * surge * level
+    if env is not None:
+        y = y * env
+    return widen(y, r, 11.0, 0.6)
+
+
+def dry_bed(dur, r):
+    """the dry gorge: a breeze, birds, a trickle on the rocks, the far Horseshoe roar"""
+    return mx(st(G.breeze(dur, r, 0.4, 0.08, 800)), st(G.bird_chirps(dur, r, 0.35, "sparrow")) * 0.25,
+              st(trickle(r, dur)) * 0.2, falls_roar(dur, r, 0.18))
+
+
+def point_bed(dur, r):
+    """Prospect Point: the falls close by, a murmur of sightseers, birds"""
+    return mx(falls_roar(dur, r, 0.7), B._murmur(dur, r, 6) * 0.25, st(G.bird_chirps(dur, r, 0.3, "sparrow")) * 0.15)
+
+
+def air_bed(dur, r):
+    """from the air: wind and the far roar"""
+    return mx(st(G.breeze(dur, r, 1.0, 0.35, 1200)), falls_roar(dur, r, 0.45))
+
+
+def camp_bed(dur, r):
+    """the camp upstream: the rapids, a breeze, a flag, birds"""
+    return mx(falls_roar(dur, r, 0.3), st(G.breeze(dur, r, 0.5, 0.12, 900)), st(G.flag_flutter(dur, r)) * 0.15,
+              st(G.bird_chirps(dur, r, 0.35, "sparrow")) * 0.2)
+
+
+def work_bed(dur, r):
+    """the cofferdam: diesel trucks working, the river rushing past"""
+    return mx(falls_roar(dur, r, 0.4), st(engine(dur, r, 0.6, 1.0, 1.15)) * 0.7)
+
+
+def golden_falls(dur, r):
+    """evening at the foot of the falls: the roar, a few crickets on the bank"""
+    return mx(falls_roar(dur, r, 0.85), st(G.crickets(dur, r, 2)) * 0.08)
+
+
+def env_shot(dur, pts):
+    """(t, v) points in seconds from the bed's start"""
+    return env_pts(dur, pts)
+
+
+def rock_crack(r, dur=0.6):
+    """rock giving way: a sharp splitting crack and grit"""
+    t = tt(dur)
+    y = hp(r.standard_normal(len(t)), 900, 2) * np.exp(-t / 0.03) * 0.9
+    y += crackle(r, dur, 160, 1800)[: len(t)] * np.exp(-t / 0.2) * 0.6
+    y += lp(r.standard_normal(len(t)), 300, 2) * np.exp(-t / 0.12) * 0.5
+    return fades(y, 0.001, 0.1)
+
+
+def rock_crash(r, dur=2.2, big=1.0):
+    """tons of rock landing: a deep boom, then a long clattering rumble of boulders"""
+    t = tt(dur)
+    boom = lp(r.standard_normal(len(t)), 120, 2) * np.exp(-t / (0.35 * big)) * 2.2
+    rum = lp(colored(len(t), r, 1.0), 400, 2) * env_pts(dur, [(0, 0), (0.05, 1), (dur * 0.5, 0.5), (dur, 0)]) * 0.9
+    clat = crackle(r, dur, 90 * big, 1200)[: len(t)] * env_pts(dur, [(0, 1), (dur, 0)]) * 0.7
+    return fades(boom + rum + clat, 0.002, 0.4)
+
+
+def dump_load(r, dur=1.6):
+    """a truck tips its load: a hydraulic whine, then rock pouring and splashing into the river"""
+    t = tt(dur)
+    whine = np.sin(2 * np.pi * np.cumsum(220 + 120 * t / dur) / SR) * 0.08 * env_pts(dur, [(0, 0), (0.15, 1), (0.6, 1), (0.8, 0), (dur, 0)])
+    pour = lp(crackle(r, dur, 240, 800), 3500, 2)[: len(t)] * env_pts(dur, [(0, 0), (0.5, 0), (0.65, 1), (dur, 0)]) * 0.8
+    sp = splash(r, 0.9, 2500)
+    y = whine + pour
+    i = ns(0.75); y[i:i + len(sp)] += sp[: len(y) - i] * 0.8
+    return fades(y, 0.01, 0.2)
+
+
+def switch_clunk(r):
+    """a big knife switch thrown: a clack and a low thunk"""
+    return am(G.clink(r, 1800, 0.05, 1.2) * 0.8, thump(r) * 0.8)
+
+
+def power_down(r, dur=1.2):
+    """everything winding down"""
+    return slide_down(r, dur, 380, 60) * 0.7
+
+
+def books_fall(r):
+    """a row of books toppling and slapping the shelf"""
+    out = np.zeros(ns(1.0))
+    for k in range(6):
+        c = am(thump(r) * 0.5, G.clink(r, 700 + 60 * k, 0.04, 0.4) * 0.4); i = ns(0.06 * k + r.uniform(0, 0.02)); out[i:i + len(c)] += c[: len(out) - i]
+    return fades(out, 0.001, 0.1)
+
+
 def cues():
     C = []
-    R = rng(1300)
+    R = rng(1969)
     rr = lambda: rng(int(R.integers(1 << 30)))
     add = C.append
     fr = T.fr
@@ -976,12 +1074,26 @@ def cues():
     S = lambda i: T.SHOTS[i]
 
     # ------------------------------------------------ beds (not reduced): one bed per place, merged across shots
-    PLACE = {1: "cabin", 2: "space", 3: "space", 4: "cabin", 5: "card", 6: "cabin", 7: "card", 8: "card", 9: "space", 10: "cabin",
-             11: "card", 12: "mc", 13: "mc", 14: "mc", 15: "mc", 16: "mc", 17: "cabin", 18: "cabin", 19: "sea", 20: "sea", 21: "space"}
-    GEN = {"cabin": (cabin_bed, -31, "inside the lander: fans and air"),
-           "space": (space_bed, -36, "space: a low drone"),
-           "mc": (mc_bed, -32, "Mission Control: murmur, air conditioning, beeps"),
-           "sea": (sea_bed, -30, "the Pacific: the swell, sea wind"),
+    t_sw = fr(W["switched"]) + 0.15
+    hook_bed = lambda d, r: falls_roar(d, r, 1.0, env_pts(d, [(0, 1), (t_sw, 1), (t_sw + 1.0, 0.12), (d, 0.12)]))
+    t_am = fr(W["american2"]) - fr(S(14)[0])
+    swing_bed = lambda d, r: mx(st(G.breeze(d, r, 1.0, 0.35, 1200)), falls_roar(d, r, 0.5, env_pts(d, [(0, 1), (t_am, 1), (t_am + 1.6, 0.35), (d, 0.35)])))
+    t_ro = fr(W["roared"]) - fr(S(22)[0])
+    return_bed = lambda d, r: mx(dry_bed(d, r) * 0.8, falls_roar(d, r, 0.9, env_pts(d, [(0, 0), (t_ro - 0.4, 0), (t_ro + 0.3, 1), (d, 1)])))
+    PLACE = {1: "hook", 2: "air", 3: "point", 4: "falls", 5: "falls", 6: "falls", 7: "card", 8: "falls", 9: "falls", 10: "camp",
+             11: "work", 12: "air", 13: "card", 14: "swing", 15: "dry", 16: "dry", 17: "dry", 18: "card", 19: "drypoint", 20: "dry",
+             21: "card", 22: "return", 23: "golden", 24: "golden"}
+    GEN = {"hook": (hook_bed, -22, "the falls roar, then cut out at the switch"),
+           "air": (air_bed, -27, "from the air: wind, the far roar"),
+           "point": (point_bed, -26, "Prospect Point: the falls, sightseers"),
+           "falls": (lambda d, r: falls_roar(d, r), -23, "the foot of the falls: the roar"),
+           "camp": (camp_bed, -31, "the camp upstream"),
+           "work": (work_bed, -29, "trucks at the dam, the river"),
+           "swing": (swing_bed, -27, "from the air: the American Falls go quiet"),
+           "dry": (dry_bed, -32, "the dry gorge: birds, a trickle, the far Horseshoe"),
+           "drypoint": (lambda d, r: mx(dry_bed(d, r), B._murmur(d, r, 6) * 0.3), -31, "Prospect Point over the dry falls"),
+           "return": (return_bed, -25, "the dam comes out, the roar comes back"),
+           "golden": (golden_falls, -24, "evening at the falls"),
            "card": (card_bed, -37, "the explainer cards")}
     spans = []
     for i in sorted(PLACE):
@@ -1008,73 +1120,65 @@ def cues():
     for i in T.XFADE:
         if T.XFADE[i]:
             ev(S(i)[0], "whoosh_xfade", f"crossfade into shot {i}", lambda r: G.whoosh(0.8, r, 0.32, 300, 1600, 0.9, 0.22, 0.1), -19, 0.15, 0.32)
-    for i in (5, 7, 8, 11):
+    for i in (7, 13, 18, 21):
         ev(S(i)[0] + 2, "pop", f"card {i}", pop, -19, 0.1, 0.0, "card_pop")
 
-    # 1 the hook: the master alarm, breathing
-    ev(4, "alarm", "the master alarm warbles", lambda r: alarm(r, 1.4), -24, 0.15)
-    ev(W["breathing"] - 4, "breath", "a heavy breath out", lambda r: G.whoosh(0.7, r, 0.25, 200, 900, 0.9, 0.3, 0.05), -21, 0.1)
-    # 2 the oxygen tank explodes
-    ev(W["exploded"] - 1, "blast", "the tank blows: a muffled bang", blast, -17, 0.3)
-    ev(W["exploded"] + 6, "alarm", "the alarm", lambda r: alarm(r, 1.2), -25, 0.2)
-    ev(W["moon"] - 2, "hiss", "oxygen venting", lambda r: hiss(r, 1.2), -25, 0.1)
-    # 4 into the lander
-    for k in range(3):
-        ev(W["crawled"] - 6 + k * 14, "thump", "a crewman drops through the hatch", thump, -22, 0.15, 0.0, "drops")
-    ev(W["lifeboat"] - 3, "pop", "the lifeboat ring", pop, -20, 0.1)
-    # 5 the card
-    ev(W["two"] - 4, "pop", "two people", lambda r: pop(r, 1500), -20, 0.1, 0.0, "pp")
-    ev(W["days"] - 4, "pop", "two days", lambda r: pop(r, 1700), -20, 0.1, 0.0, "pp")
-    # 6 breathing out CO2
-    ev(W["puffs"] - 2, "breath", "a breath out", lambda r: G.whoosh(0.6, r, 0.2, 200, 900, 0.9, 0.25, 0.05), -21, 0.1)
-    # 7 the sponge card
-    ev(W["soak"] - 2, "squelch", "soaking it up", lambda r: squelch(r, 0.45), -21, 0.1)
-    ev(W["sponge"] - 2, "squelch", "the sponge", lambda r: squelch(r, 0.5), -21, 0.1)
-    # 8 full
-    ev(W["stops"] - 2, "slide", "it stops soaking", lambda r: slide_down(r, 0.7, 800, 300), -23, 0.15)
-    ev(W["fast"] - 6, "alarm", "the gauge in the red", lambda r: alarm(r, 0.9, 990), -24, 0.15)
-    # 9 the main ship's spares
-    ev(W["spare"] - 3, "pop", "spare filters", lambda r: pop(r, 1400), -20, 0.1)
-    # 10 square
-    ev(W["round"] - 2, "clunk", "the square canister knocks the round port", drum_clunk, -20, 0.15)
-    # 11 peg card
-    ev(856, "clunk", "the peg sticks", drum_clunk, -21, 0.15)
-    ev(W["hole"] - 2, "boing", "a square peg in a round hole", lambda r: boing(r, 0.6), -20, 0.15)
-    # 12 Houston
-    ev(W["houston"], "beeps", "consoles", lambda r: beeps(r, 3, 1760), -24, 0.1)
-    # 13 the table
-    for k, w in enumerate(("bags", "hoses", "cover", "tape")):
-        ev(W[w] - 3, "plop", "set down on the table", lambda r, k=k: pop(r, 1100 + 150 * k), -21, 0.1, 0.0, "table")
-    ev(W["duct"] - 4, "rip", "a strip of duct tape", tape_rip, -21, 0.1)
-    # 14 taping it together
-    for f in (W["taped"] - 3, W["box"] - 3, W["wrapped"] - 3, W["hose"] - 6):
-        ev(f, "rip", "duct tape", tape_rip, -21, 0.1, 0.0, "tape_build")
-    ev(W["hose"] - 2, "ting", "it fits", lambda r: ting(r, 2349, 0.5, 0.6), -22, 0.3)
-    # 15 the test: it worked
-    ev(W["tested"] - 2, "whir", "the fan spins up", lambda r: whir(r, 1.6), -23, 0.1)
-    ev(W["worked"] - 2, "cheer", "the room cheers", lambda r: laugh(2.0, r, 14), -20, 0.3)
-    ev(W["worked"] - 1, "chime", "it worked", lambda r: chime(r, (1568.0, 1976.0, 2349.0, 3136.0)), -21, 0.35)
-    # 16 the radio
-    ev(W["read"] - 3, "radio", "the radio crackles", lambda r: radio(r, 0.5), -21, 0.1)
-    ev(W["piece"] - 3, "rip", "one piece of tape", tape_rip, -22, 0.1)
-    # 17 the mailbox
-    for f in (W["tape2"] - 3, W["time"] - 3, W["built2"] - 3):
-        ev(f, "rip", "taping the mailbox", tape_rip, -22, 0.1, 0.0, "tape_lm")
-    ev(W["switched"] - 2, "click", "switched on", lambda r: G.clink(r, 2200, 0.03, 1.0), -20, 0.1)
-    ev(W["on"] - 1, "whir", "the fan hums", lambda r: whir(r, 2.0), -23, 0.1)
-    # 18 the air clears
-    ev(W["cleaning"] - 2, "breath", "a deep easy breath", lambda r: G.whoosh(0.9, r, 0.3, 300, 1400, 0.9, 0.35, 0.1), -21, 0.15)
-    ev(W["again"] - 2, "chime", "clean again", lambda r: chime(r, (1568.0, 1976.0, 2349.0)), -21, 0.35)
-    # 19 splashdown
-    ev(1590, "flutter", "the parachutes", lambda r: G.flag_flutter(1.6, r) * 0.6, -24, 0.1)
-    ev(W["splashed"] - 1, "splash", "the capsule hits the water", lambda r: G.splash_big(r), -18, 0.3)
-    # 20 the raft
-    ev(W["three3"], "cheer", "the crew cheers", lambda r: laugh(1.4, r, 3), -22, 0.2)
-    for k, w in enumerate(("cover2", "bags2", "tape3")):
-        ev(W[w] - 3, "pop", "an icon", lambda r, k=k: pop(r, 1300 + 200 * k), -21, 0.1, 0.0, "icons")
-    # 21 the ending
-    ev(W["three4"] - 2, "pop", "three people", lambda r: pop(r, 1600), -20, 0.1)
-    ev(W["four"] - 2, "chime", "four days", lambda r: chime(r, (1568.0, 1976.0, 2349.0, 3136.0)), -20, 0.35)
+    # 1 the hook: the switch, the falls wind down
+    ev(W["switched"] - 2, "clunk", "the big switch thrown", switch_clunk, -18, 0.2)
+    ev(W["switched"], "powerdown", "the roar winds down", lambda r: power_down(r, 1.1), -23, 0.2)
+    # 3 the problem
+    ev(W["problem"] - 3, "pop", "a red bang icon", lambda r: pop(r, 1300), -20, 0.1)
+    # 4 a chunk snaps off
+    ev(W["snapping"] - 5, "crack", "the lip cracks", rock_crack, -18, 0.25)
+    ev(W["snapping"] + 11, "crash", "the chunk lands on the pile", lambda r: rock_crash(r, 1.2, 0.6), -19, 0.3)
+    # 5 the big slab
+    ev(W["rockfalls"] - 4, "crack", "the slab splits away", lambda r: rock_crack(r, 0.8), -17, 0.3)
+    ev(W["crashed"] - 1, "crash", "the slab crashes to the bottom", lambda r: rock_crash(r, 2.4, 1.2), -14, 0.35)
+    # 6 the pile, ten stories
+    ev(W["high"] - 4, "rise", "the camera climbs the pile", lambda r: rise(r, 1.2, True), -24, 0.15)
+    # 7 the half card
+    ev(W["half"] - 3, "slide", "half the drop lost", lambda r: slide_down(r, 0.8, 700, 300), -22, 0.15)
+    # 8 crumbling
+    ev(W["crumbling"] - 2, "rumble", "a low crumble", lambda r: rock_crash(r, 1.4, 0.4), -24, 0.25)
+    # 9 nobody could see
+    ev(W["nobody"] - 1, "pop", "a red question mark", lambda r: pop(r, 1500), -20, 0.1)
+    # 10 the decision
+    ev(W["decided"] - 2, "pop", "decided", lambda r: pop(r, 1700), -22, 0.1)
+    ev(W["off2"] - 2, "clunk", "turn it off", switch_clunk, -21, 0.15)
+    # 11 the trucks dump rock
+    ev(W["dumped"] - 6, "dump", "a truck tips its load into the river", dump_load, -17, 0.25, 0.0, "dump")
+    ev(W["rock2"] - 8, "dump", "the second load", dump_load, -18, 0.25, 0.0, "dump")
+    # 12 the dam closes
+    ev(W["dam"] - 2, "crash", "the last rock in", lambda r: rock_crash(r, 1.2, 0.5), -22, 0.25)
+    # 13 the sand card
+    ev(W["wall"] - 3, "pop", "the sand wall", lambda r: pop(r, 1200), -20, 0.1)
+    ev(W["around"] - 4, "swish", "the water turns aside", lambda r: swish(r, 0.8, 400, 2000), -22, 0.15)
+    # 14 the river swings away; the trickle
+    ev(W["trickle"] - 3, "slide", "down to a trickle", lambda r: slide_down(r, 0.9, 600, 200), -23, 0.15)
+    # 15 people walk the riverbed
+    ev(1134, "murmur", "sightseers chatting on the riverbed", lambda r: B._murmur(2.0, r, 8) * 1.0, -24, 0.1)
+    # 16 ropes and paint
+    ev(W["mapped"] - 3, "creak", "a rope creaks", lambda r: G.creak(0.6, r, 90, 140, scale=0.6), -24, 0.15)
+    ev(W["crack"] - 2, "ting", "a crack marked", lambda r: ting(r, 2349, 0.4, 0.6), -23, 0.2)
+    # 17 the question
+    ev(W["question"] - 2, "pop", "a red question mark", lambda r: pop(r, 1500), -20, 0.1)
+    # 18 the report
+    ev(1370, "boing", "clearing it: no", lambda r: boing(r, 0.5), -22, 0.15)
+    ev(W["leave"] - 2, "chime", "leave them: yes", lambda r: chime(r, (1568.0, 1976.0, 2349.0)), -21, 0.3)
+    # 19 the survey and the fortune
+    ev(W["agreed"] - 3, "pop", "a green check", lambda r: pop(r, 1700), -20, 0.1)
+    ev(W["fortune"] - 3, "coin", "a fortune", lambda r: coin(r, 3), -21, 0.15)
+    # 20 holding it up
+    ev(W["holding"] - 3, "pop", "an up arrow", lambda r: pop(r, 1600), -20, 0.1)
+    # 21 the books
+    ev(1668, "swish", "the front row lifted away", lambda r: swish(r, 0.6, 600, 2600), -23, 0.1)
+    ev(W["tips"] - 2, "books", "the books topple", books_fall, -19, 0.2)
+    # 22 the dam comes out, the water roars back
+    ev(W["dam2"] - 2, "crash", "the dam is breached", lambda r: rock_crash(r, 1.4, 0.6), -21, 0.25)
+    ev(W["roared"] - 4, "splash", "the river pours over the brink", lambda r: G.splash_big(r), -18, 0.3)
+    ev(W["roared"] + 2, "cheer", "the sightseers cheer", lambda r: laugh(1.6, r, 10), -22, 0.3)
+    # 24 the ending
+    ev(W["standing"] - 2, "chime", "still standing", lambda r: chime(r, (1568.0, 1976.0, 2349.0, 3136.0)), -21, 0.35)
     return C
 
 
