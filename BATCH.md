@@ -39,7 +39,7 @@ Status: approved by score (FULL AUTO, auto mode) on 2026-12-10. Ready for BATCH 
 ## Queue
 | # | name | title | composition | branch | variant | status |
 |---|---|---|---|---|---|---|
-| 1 | niagara | The Day the Army Switched Off Niagara Falls | NiagaraShort | short/niagara | v2 | todo |
+| 1 | niagara | The Day the Army Switched Off Niagara Falls | NiagaraShort | short/niagara | v2 | building |
 | 2 | niagaracut | Niagara Falls Was Switched Off Once | NiagaracutShort | short/niagaracut | v2-cut | todo |
 | 3 | walkie | The London Skyscraper That Melted a Car | WalkieShort | short/walkie | v2 | todo |
 
