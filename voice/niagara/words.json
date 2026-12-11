@@ -1,0 +1,1526 @@
+[
+ {
+  "word": "The",
+  "start": 0.0,
+  "end": 0.06,
+  "line": 1
+ },
+ {
+  "word": "US",
+  "start": 0.06,
+  "end": 0.46,
+  "line": 1
+ },
+ {
+  "word": "Army",
+  "start": 0.46,
+  "end": 0.77,
+  "line": 1
+ },
+ {
+  "word": "once",
+  "start": 0.77,
+  "end": 0.95,
+  "line": 1
+ },
+ {
+  "word": "switched",
+  "start": 0.95,
+  "end": 1.23,
+  "line": 1
+ },
+ {
+  "word": "off",
+  "start": 1.23,
+  "end": 1.32,
+  "line": 1
+ },
+ {
+  "word": "Niagara",
+  "start": 1.32,
+  "end": 1.63,
+  "line": 1
+ },
+ {
+  "word": "Falls",
+  "start": 1.63,
+  "end": 2.07,
+  "line": 1
+ },
+ {
+  "word": "Not",
+  "start": 2.23,
+  "end": 2.36,
+  "line": 2
+ },
+ {
+  "word": "the",
+  "start": 2.36,
+  "end": 2.44,
+  "line": 2
+ },
+ {
+  "word": "giant",
+  "start": 2.44,
+  "end": 2.84,
+  "line": 2
+ },
+ {
+  "word": "Horseshoe",
+  "start": 2.84,
+  "end": 3.17,
+  "line": 2
+ },
+ {
+  "word": "Falls",
+  "start": 3.17,
+  "end": 3.63,
+  "line": 2
+ },
+ {
+  "word": "Its",
+  "start": 3.86,
+  "end": 4.0,
+  "line": 2
+ },
+ {
+  "word": "smaller",
+  "start": 4.0,
+  "end": 4.32,
+  "line": 2
+ },
+ {
+  "word": "neighbor",
+  "start": 4.32,
+  "end": 4.69,
+  "line": 2
+ },
+ {
+  "word": "the",
+  "start": 4.69,
+  "end": 4.79,
+  "line": 2
+ },
+ {
+  "word": "American",
+  "start": 4.79,
+  "end": 5.22,
+  "line": 2
+ },
+ {
+  "word": "Falls",
+  "start": 5.22,
+  "end": 5.72,
+  "line": 2
+ },
+ {
+  "word": "By",
+  "start": 5.87,
+  "end": 5.96,
+  "line": 3
+ },
+ {
+  "word": "the",
+  "start": 5.96,
+  "end": 6.04,
+  "line": 3
+ },
+ {
+  "word": "nineteen-sixties",
+  "start": 6.04,
+  "end": 6.97,
+  "line": 3
+ },
+ {
+  "word": "it",
+  "start": 7.08,
+  "end": 7.19,
+  "line": 3
+ },
+ {
+  "word": "had",
+  "start": 7.19,
+  "end": 7.34,
+  "line": 3
+ },
+ {
+  "word": "a",
+  "start": 7.34,
+  "end": 7.38,
+  "line": 3
+ },
+ {
+  "word": "problem",
+  "start": 7.38,
+  "end": 7.87,
+  "line": 3
+ },
+ {
+  "word": "Chunks",
+  "start": 8.03,
+  "end": 8.25,
+  "line": 4
+ },
+ {
+  "word": "of",
+  "start": 8.25,
+  "end": 8.32,
+  "line": 4
+ },
+ {
+  "word": "its",
+  "start": 8.32,
+  "end": 8.44,
+  "line": 4
+ },
+ {
+  "word": "cliff",
+  "start": 8.44,
+  "end": 8.71,
+  "line": 4
+ },
+ {
+  "word": "kept",
+  "start": 8.71,
+  "end": 8.91,
+  "line": 4
+ },
+ {
+  "word": "snapping",
+  "start": 8.91,
+  "end": 9.29,
+  "line": 4
+ },
+ {
+  "word": "off",
+  "start": 9.29,
+  "end": 9.56,
+  "line": 4
+ },
+ {
+  "word": "Twice",
+  "start": 9.72,
+  "end": 10.02,
+  "line": 5
+ },
+ {
+  "word": "huge",
+  "start": 10.02,
+  "end": 10.35,
+  "line": 5
+ },
+ {
+  "word": "rockfalls",
+  "start": 10.35,
+  "end": 10.82,
+  "line": 5
+ },
+ {
+  "word": "crashed",
+  "start": 10.82,
+  "end": 11.14,
+  "line": 5
+ },
+ {
+  "word": "to",
+  "start": 11.14,
+  "end": 11.21,
+  "line": 5
+ },
+ {
+  "word": "the",
+  "start": 11.21,
+  "end": 11.29,
+  "line": 5
+ },
+ {
+  "word": "bottom",
+  "start": 11.29,
+  "end": 11.72,
+  "line": 5
+ },
+ {
+  "word": "The",
+  "start": 11.86,
+  "end": 11.92,
+  "line": 6
+ },
+ {
+  "word": "boulders",
+  "start": 11.92,
+  "end": 12.32,
+  "line": 6
+ },
+ {
+  "word": "piled",
+  "start": 12.32,
+  "end": 12.68,
+  "line": 6
+ },
+ {
+  "word": "up",
+  "start": 12.68,
+  "end": 12.78,
+  "line": 6
+ },
+ {
+  "word": "ten",
+  "start": 12.78,
+  "end": 13.01,
+  "line": 6
+ },
+ {
+  "word": "stories",
+  "start": 13.01,
+  "end": 13.38,
+  "line": 6
+ },
+ {
+  "word": "high",
+  "start": 13.38,
+  "end": 13.61,
+  "line": 6
+ },
+ {
+  "word": "in",
+  "start": 13.61,
+  "end": 13.71,
+  "line": 6
+ },
+ {
+  "word": "places",
+  "start": 13.71,
+  "end": 14.08,
+  "line": 6
+ },
+ {
+  "word": "The",
+  "start": 14.24,
+  "end": 14.3,
+  "line": 7
+ },
+ {
+  "word": "famous",
+  "start": 14.3,
+  "end": 14.61,
+  "line": 7
+ },
+ {
+  "word": "falls",
+  "start": 14.61,
+  "end": 14.94,
+  "line": 7
+ },
+ {
+  "word": "had",
+  "start": 14.94,
+  "end": 15.04,
+  "line": 7
+ },
+ {
+  "word": "lost",
+  "start": 15.04,
+  "end": 15.35,
+  "line": 7
+ },
+ {
+  "word": "about",
+  "start": 15.35,
+  "end": 15.55,
+  "line": 7
+ },
+ {
+  "word": "half",
+  "start": 15.55,
+  "end": 15.78,
+  "line": 7
+ },
+ {
+  "word": "their",
+  "start": 15.78,
+  "end": 15.89,
+  "line": 7
+ },
+ {
+  "word": "drop",
+  "start": 15.89,
+  "end": 16.15,
+  "line": 7
+ },
+ {
+  "word": "Was",
+  "start": 16.31,
+  "end": 16.4,
+  "line": 8
+ },
+ {
+  "word": "the",
+  "start": 16.4,
+  "end": 16.47,
+  "line": 8
+ },
+ {
+  "word": "whole",
+  "start": 16.47,
+  "end": 16.69,
+  "line": 8
+ },
+ {
+  "word": "thing",
+  "start": 16.69,
+  "end": 16.96,
+  "line": 8
+ },
+ {
+  "word": "crumbling",
+  "start": 16.96,
+  "end": 17.34,
+  "line": 8
+ },
+ {
+  "word": "away",
+  "start": 17.34,
+  "end": 17.69,
+  "line": 8
+ },
+ {
+  "word": "Nobody",
+  "start": 17.84,
+  "end": 18.2,
+  "line": 9
+ },
+ {
+  "word": "could",
+  "start": 18.2,
+  "end": 18.34,
+  "line": 9
+ },
+ {
+  "word": "see",
+  "start": 18.34,
+  "end": 18.48,
+  "line": 9
+ },
+ {
+  "word": "the",
+  "start": 18.48,
+  "end": 18.55,
+  "line": 9
+ },
+ {
+  "word": "rock",
+  "start": 18.55,
+  "end": 18.85,
+  "line": 9
+ },
+ {
+  "word": "behind",
+  "start": 18.85,
+  "end": 19.14,
+  "line": 9
+ },
+ {
+  "word": "all",
+  "start": 19.14,
+  "end": 19.34,
+  "line": 9
+ },
+ {
+  "word": "that",
+  "start": 19.34,
+  "end": 19.49,
+  "line": 9
+ },
+ {
+  "word": "water",
+  "start": 19.49,
+  "end": 19.83,
+  "line": 9
+ },
+ {
+  "word": "So",
+  "start": 19.99,
+  "end": 20.1,
+  "line": 10
+ },
+ {
+  "word": "the",
+  "start": 20.1,
+  "end": 20.21,
+  "line": 10
+ },
+ {
+  "word": "Army",
+  "start": 20.21,
+  "end": 20.5,
+  "line": 10
+ },
+ {
+  "word": "Corps",
+  "start": 20.5,
+  "end": 20.8,
+  "line": 10
+ },
+ {
+  "word": "of",
+  "start": 20.8,
+  "end": 20.88,
+  "line": 10
+ },
+ {
+  "word": "Engineers",
+  "start": 20.88,
+  "end": 21.41,
+  "line": 10
+ },
+ {
+  "word": "decided",
+  "start": 21.55,
+  "end": 21.91,
+  "line": 10
+ },
+ {
+  "word": "to",
+  "start": 21.91,
+  "end": 21.98,
+  "line": 10
+ },
+ {
+  "word": "turn",
+  "start": 21.98,
+  "end": 22.23,
+  "line": 10
+ },
+ {
+  "word": "it",
+  "start": 22.23,
+  "end": 22.3,
+  "line": 10
+ },
+ {
+  "word": "off",
+  "start": 22.3,
+  "end": 22.6,
+  "line": 10
+ },
+ {
+  "word": "In",
+  "start": 22.77,
+  "end": 22.86,
+  "line": 11
+ },
+ {
+  "word": "June",
+  "start": 22.86,
+  "end": 23.12,
+  "line": 11
+ },
+ {
+  "word": "nineteen",
+  "start": 23.12,
+  "end": 23.45,
+  "line": 11
+ },
+ {
+  "word": "sixty-nine",
+  "start": 23.45,
+  "end": 24.12,
+  "line": 11
+ },
+ {
+  "word": "trucks",
+  "start": 24.4,
+  "end": 24.71,
+  "line": 11
+ },
+ {
+  "word": "dumped",
+  "start": 24.71,
+  "end": 24.96,
+  "line": 11
+ },
+ {
+  "word": "twenty-eight",
+  "start": 24.96,
+  "end": 25.41,
+  "line": 11
+ },
+ {
+  "word": "thousand",
+  "start": 25.41,
+  "end": 25.83,
+  "line": 11
+ },
+ {
+  "word": "tons",
+  "start": 25.83,
+  "end": 26.1,
+  "line": 11
+ },
+ {
+  "word": "of",
+  "start": 26.1,
+  "end": 26.2,
+  "line": 11
+ },
+ {
+  "word": "rock",
+  "start": 26.2,
+  "end": 26.49,
+  "line": 11
+ },
+ {
+  "word": "into",
+  "start": 26.49,
+  "end": 26.64,
+  "line": 11
+ },
+ {
+  "word": "the",
+  "start": 26.64,
+  "end": 26.71,
+  "line": 11
+ },
+ {
+  "word": "river",
+  "start": 26.71,
+  "end": 27.04,
+  "line": 11
+ },
+ {
+  "word": "The",
+  "start": 27.18,
+  "end": 27.24,
+  "line": 12
+ },
+ {
+  "word": "dam",
+  "start": 27.24,
+  "end": 27.55,
+  "line": 12
+ },
+ {
+  "word": "ran",
+  "start": 27.55,
+  "end": 27.72,
+  "line": 12
+ },
+ {
+  "word": "six",
+  "start": 27.72,
+  "end": 27.92,
+  "line": 12
+ },
+ {
+  "word": "hundred",
+  "start": 27.92,
+  "end": 28.17,
+  "line": 12
+ },
+ {
+  "word": "feet",
+  "start": 28.17,
+  "end": 28.7,
+  "line": 12
+ },
+ {
+  "word": "just",
+  "start": 28.7,
+  "end": 28.93,
+  "line": 12
+ },
+ {
+  "word": "above",
+  "start": 28.93,
+  "end": 29.16,
+  "line": 12
+ },
+ {
+  "word": "the",
+  "start": 29.16,
+  "end": 29.22,
+  "line": 12
+ },
+ {
+  "word": "falls",
+  "start": 29.22,
+  "end": 29.71,
+  "line": 12
+ },
+ {
+  "word": "Like",
+  "start": 29.88,
+  "end": 30.0,
+  "line": 13
+ },
+ {
+  "word": "a",
+  "start": 30.0,
+  "end": 30.03,
+  "line": 13
+ },
+ {
+  "word": "wall",
+  "start": 30.03,
+  "end": 30.32,
+  "line": 13
+ },
+ {
+  "word": "of",
+  "start": 30.32,
+  "end": 30.4,
+  "line": 13
+ },
+ {
+  "word": "sand",
+  "start": 30.4,
+  "end": 30.73,
+  "line": 13
+ },
+ {
+  "word": "at",
+  "start": 30.73,
+  "end": 30.8,
+  "line": 13
+ },
+ {
+  "word": "the",
+  "start": 30.8,
+  "end": 30.87,
+  "line": 13
+ },
+ {
+  "word": "beach",
+  "start": 30.87,
+  "end": 31.25,
+  "line": 13
+ },
+ {
+  "word": "the",
+  "start": 31.5,
+  "end": 31.59,
+  "line": 13
+ },
+ {
+  "word": "water",
+  "start": 31.59,
+  "end": 31.87,
+  "line": 13
+ },
+ {
+  "word": "can't",
+  "start": 31.87,
+  "end": 32.12,
+  "line": 13
+ },
+ {
+  "word": "get",
+  "start": 32.12,
+  "end": 32.28,
+  "line": 13
+ },
+ {
+  "word": "through",
+  "start": 32.28,
+  "end": 32.62,
+  "line": 13
+ },
+ {
+  "word": "so",
+  "start": 32.62,
+  "end": 32.8,
+  "line": 13
+ },
+ {
+  "word": "it",
+  "start": 32.8,
+  "end": 32.86,
+  "line": 13
+ },
+ {
+  "word": "goes",
+  "start": 32.86,
+  "end": 33.12,
+  "line": 13
+ },
+ {
+  "word": "around",
+  "start": 33.12,
+  "end": 33.59,
+  "line": 13
+ },
+ {
+  "word": "The",
+  "start": 33.72,
+  "end": 33.78,
+  "line": 14
+ },
+ {
+  "word": "river",
+  "start": 33.78,
+  "end": 34.02,
+  "line": 14
+ },
+ {
+  "word": "swung",
+  "start": 34.02,
+  "end": 34.38,
+  "line": 14
+ },
+ {
+  "word": "to",
+  "start": 34.38,
+  "end": 34.47,
+  "line": 14
+ },
+ {
+  "word": "the",
+  "start": 34.47,
+  "end": 34.55,
+  "line": 14
+ },
+ {
+  "word": "Horseshoe",
+  "start": 34.55,
+  "end": 34.92,
+  "line": 14
+ },
+ {
+  "word": "Falls",
+  "start": 34.92,
+  "end": 35.4,
+  "line": 14
+ },
+ {
+  "word": "and",
+  "start": 35.63,
+  "end": 35.78,
+  "line": 14
+ },
+ {
+  "word": "the",
+  "start": 35.78,
+  "end": 35.86,
+  "line": 14
+ },
+ {
+  "word": "American",
+  "start": 35.86,
+  "end": 36.29,
+  "line": 14
+ },
+ {
+  "word": "Falls",
+  "start": 36.29,
+  "end": 36.64,
+  "line": 14
+ },
+ {
+  "word": "slowed",
+  "start": 36.64,
+  "end": 37.02,
+  "line": 14
+ },
+ {
+  "word": "to",
+  "start": 37.02,
+  "end": 37.1,
+  "line": 14
+ },
+ {
+  "word": "a",
+  "start": 37.1,
+  "end": 37.14,
+  "line": 14
+ },
+ {
+  "word": "trickle",
+  "start": 37.14,
+  "end": 37.51,
+  "line": 14
+ },
+ {
+  "word": "Crowds",
+  "start": 37.66,
+  "end": 37.98,
+  "line": 15
+ },
+ {
+  "word": "came",
+  "start": 37.98,
+  "end": 38.12,
+  "line": 15
+ },
+ {
+  "word": "to",
+  "start": 38.12,
+  "end": 38.18,
+  "line": 15
+ },
+ {
+  "word": "walk",
+  "start": 38.18,
+  "end": 38.5,
+  "line": 15
+ },
+ {
+  "word": "on",
+  "start": 38.5,
+  "end": 38.61,
+  "line": 15
+ },
+ {
+  "word": "the",
+  "start": 38.61,
+  "end": 38.68,
+  "line": 15
+ },
+ {
+  "word": "bare",
+  "start": 38.68,
+  "end": 38.92,
+  "line": 15
+ },
+ {
+  "word": "riverbed",
+  "start": 38.92,
+  "end": 39.32,
+  "line": 15
+ },
+ {
+  "word": "Engineers",
+  "start": 39.52,
+  "end": 39.99,
+  "line": 16
+ },
+ {
+  "word": "mapped",
+  "start": 39.99,
+  "end": 40.35,
+  "line": 16
+ },
+ {
+  "word": "every",
+  "start": 40.35,
+  "end": 40.62,
+  "line": 16
+ },
+ {
+  "word": "crack",
+  "start": 40.62,
+  "end": 40.93,
+  "line": 16
+ },
+ {
+  "word": "in",
+  "start": 40.93,
+  "end": 41.0,
+  "line": 16
+ },
+ {
+  "word": "the",
+  "start": 41.0,
+  "end": 41.06,
+  "line": 16
+ },
+ {
+  "word": "bare",
+  "start": 41.06,
+  "end": 41.27,
+  "line": 16
+ },
+ {
+  "word": "cliff",
+  "start": 41.27,
+  "end": 41.6,
+  "line": 16
+ },
+ {
+  "word": "Then",
+  "start": 41.77,
+  "end": 41.87,
+  "line": 17
+ },
+ {
+  "word": "the",
+  "start": 41.87,
+  "end": 41.94,
+  "line": 17
+ },
+ {
+  "word": "big",
+  "start": 41.94,
+  "end": 42.17,
+  "line": 17
+ },
+ {
+  "word": "question",
+  "start": 42.17,
+  "end": 42.68,
+  "line": 17
+ },
+ {
+  "word": "Should",
+  "start": 42.89,
+  "end": 43.05,
+  "line": 17
+ },
+ {
+  "word": "they",
+  "start": 43.05,
+  "end": 43.17,
+  "line": 17
+ },
+ {
+  "word": "clear",
+  "start": 43.17,
+  "end": 43.46,
+  "line": 17
+ },
+ {
+  "word": "the",
+  "start": 43.46,
+  "end": 43.54,
+  "line": 17
+ },
+ {
+  "word": "boulders",
+  "start": 43.54,
+  "end": 43.94,
+  "line": 17
+ },
+ {
+  "word": "away",
+  "start": 43.94,
+  "end": 44.31,
+  "line": 17
+ },
+ {
+  "word": "Years",
+  "start": 44.46,
+  "end": 44.66,
+  "line": 18
+ },
+ {
+  "word": "later",
+  "start": 44.66,
+  "end": 44.88,
+  "line": 18
+ },
+ {
+  "word": "the",
+  "start": 44.88,
+  "end": 45.03,
+  "line": 18
+ },
+ {
+  "word": "answer",
+  "start": 45.03,
+  "end": 45.24,
+  "line": 18
+ },
+ {
+  "word": "came",
+  "start": 45.24,
+  "end": 45.45,
+  "line": 18
+ },
+ {
+  "word": "back",
+  "start": 45.45,
+  "end": 45.96,
+  "line": 18
+ },
+ {
+  "word": "Leave",
+  "start": 45.96,
+  "end": 46.26,
+  "line": 18
+ },
+ {
+  "word": "them",
+  "start": 46.26,
+  "end": 46.48,
+  "line": 18
+ },
+ {
+  "word": "Most",
+  "start": 46.64,
+  "end": 46.78,
+  "line": 19
+ },
+ {
+  "word": "people",
+  "start": 46.78,
+  "end": 47.15,
+  "line": 19
+ },
+ {
+  "word": "in",
+  "start": 47.15,
+  "end": 47.22,
+  "line": 19
+ },
+ {
+  "word": "a",
+  "start": 47.22,
+  "end": 47.25,
+  "line": 19
+ },
+ {
+  "word": "survey",
+  "start": 47.25,
+  "end": 47.68,
+  "line": 19
+ },
+ {
+  "word": "agreed",
+  "start": 47.68,
+  "end": 48.39,
+  "line": 19
+ },
+ {
+  "word": "and",
+  "start": 48.39,
+  "end": 48.56,
+  "line": 19
+ },
+ {
+  "word": "moving",
+  "start": 48.56,
+  "end": 48.9,
+  "line": 19
+ },
+ {
+  "word": "them",
+  "start": 48.9,
+  "end": 49.11,
+  "line": 19
+ },
+ {
+  "word": "would",
+  "start": 49.11,
+  "end": 49.22,
+  "line": 19
+ },
+ {
+  "word": "cost",
+  "start": 49.22,
+  "end": 49.51,
+  "line": 19
+ },
+ {
+  "word": "a",
+  "start": 49.51,
+  "end": 49.54,
+  "line": 19
+ },
+ {
+  "word": "fortune",
+  "start": 49.54,
+  "end": 49.97,
+  "line": 19
+ },
+ {
+  "word": "That",
+  "start": 50.13,
+  "end": 50.25,
+  "line": 20
+ },
+ {
+  "word": "pile",
+  "start": 50.25,
+  "end": 50.56,
+  "line": 20
+ },
+ {
+  "word": "wasn't",
+  "start": 50.56,
+  "end": 50.84,
+  "line": 20
+ },
+ {
+  "word": "just",
+  "start": 50.84,
+  "end": 51.0,
+  "line": 20
+ },
+ {
+  "word": "spoiling",
+  "start": 51.0,
+  "end": 51.43,
+  "line": 20
+ },
+ {
+  "word": "the",
+  "start": 51.43,
+  "end": 51.49,
+  "line": 20
+ },
+ {
+  "word": "view",
+  "start": 51.49,
+  "end": 51.82,
+  "line": 20
+ },
+ {
+  "word": "It",
+  "start": 52.08,
+  "end": 52.17,
+  "line": 20
+ },
+ {
+  "word": "was",
+  "start": 52.17,
+  "end": 52.29,
+  "line": 20
+ },
+ {
+  "word": "probably",
+  "start": 52.29,
+  "end": 52.73,
+  "line": 20
+ },
+ {
+  "word": "holding",
+  "start": 52.73,
+  "end": 53.12,
+  "line": 20
+ },
+ {
+  "word": "the",
+  "start": 53.12,
+  "end": 53.18,
+  "line": 20
+ },
+ {
+  "word": "cliff",
+  "start": 53.18,
+  "end": 53.47,
+  "line": 20
+ },
+ {
+  "word": "up",
+  "start": 53.47,
+  "end": 53.61,
+  "line": 20
+ },
+ {
+  "word": "Like",
+  "start": 53.74,
+  "end": 53.88,
+  "line": 21
+ },
+ {
+  "word": "books",
+  "start": 53.88,
+  "end": 54.18,
+  "line": 21
+ },
+ {
+  "word": "leaning",
+  "start": 54.18,
+  "end": 54.47,
+  "line": 21
+ },
+ {
+  "word": "on",
+  "start": 54.47,
+  "end": 54.56,
+  "line": 21
+ },
+ {
+  "word": "the",
+  "start": 54.56,
+  "end": 54.68,
+  "line": 21
+ },
+ {
+  "word": "end",
+  "start": 54.68,
+  "end": 54.81,
+  "line": 21
+ },
+ {
+  "word": "of",
+  "start": 54.81,
+  "end": 54.88,
+  "line": 21
+ },
+ {
+  "word": "a",
+  "start": 54.88,
+  "end": 54.91,
+  "line": 21
+ },
+ {
+  "word": "shelf",
+  "start": 54.91,
+  "end": 55.34,
+  "line": 21
+ },
+ {
+  "word": "take",
+  "start": 55.59,
+  "end": 55.79,
+  "line": 21
+ },
+ {
+  "word": "them",
+  "start": 55.79,
+  "end": 55.92,
+  "line": 21
+ },
+ {
+  "word": "away",
+  "start": 55.92,
+  "end": 56.36,
+  "line": 21
+ },
+ {
+  "word": "and",
+  "start": 56.45,
+  "end": 56.57,
+  "line": 21
+ },
+ {
+  "word": "the",
+  "start": 56.57,
+  "end": 56.63,
+  "line": 21
+ },
+ {
+  "word": "row",
+  "start": 56.63,
+  "end": 56.91,
+  "line": 21
+ },
+ {
+  "word": "tips",
+  "start": 56.91,
+  "end": 57.17,
+  "line": 21
+ },
+ {
+  "word": "over",
+  "start": 57.17,
+  "end": 57.45,
+  "line": 21
+ },
+ {
+  "word": "In",
+  "start": 57.63,
+  "end": 57.69,
+  "line": 22
+ },
+ {
+  "word": "November",
+  "start": 57.69,
+  "end": 58.12,
+  "line": 22
+ },
+ {
+  "word": "the",
+  "start": 58.12,
+  "end": 58.22,
+  "line": 22
+ },
+ {
+  "word": "dam",
+  "start": 58.22,
+  "end": 58.51,
+  "line": 22
+ },
+ {
+  "word": "came",
+  "start": 58.51,
+  "end": 58.71,
+  "line": 22
+ },
+ {
+  "word": "out",
+  "start": 58.71,
+  "end": 58.91,
+  "line": 22
+ },
+ {
+  "word": "and",
+  "start": 59.02,
+  "end": 59.13,
+  "line": 22
+ },
+ {
+  "word": "the",
+  "start": 59.13,
+  "end": 59.19,
+  "line": 22
+ },
+ {
+  "word": "water",
+  "start": 59.19,
+  "end": 59.45,
+  "line": 22
+ },
+ {
+  "word": "roared",
+  "start": 59.45,
+  "end": 59.75,
+  "line": 22
+ },
+ {
+  "word": "back",
+  "start": 59.75,
+  "end": 60.13,
+  "line": 22
+ },
+ {
+  "word": "Five",
+  "start": 60.27,
+  "end": 60.53,
+  "line": 23
+ },
+ {
+  "word": "months",
+  "start": 60.53,
+  "end": 60.86,
+  "line": 23
+ },
+ {
+  "word": "without",
+  "start": 60.86,
+  "end": 61.14,
+  "line": 23
+ },
+ {
+  "word": "a",
+  "start": 61.14,
+  "end": 61.17,
+  "line": 23
+ },
+ {
+  "word": "waterfall",
+  "start": 61.17,
+  "end": 61.86,
+  "line": 23
+ },
+ {
+  "word": "and",
+  "start": 62.08,
+  "end": 62.21,
+  "line": 23
+ },
+ {
+  "word": "everything",
+  "start": 62.21,
+  "end": 62.63,
+  "line": 23
+ },
+ {
+  "word": "was",
+  "start": 62.63,
+  "end": 62.75,
+  "line": 23
+ },
+ {
+  "word": "left",
+  "start": 62.75,
+  "end": 63.02,
+  "line": 23
+ },
+ {
+  "word": "just",
+  "start": 63.02,
+  "end": 63.29,
+  "line": 23
+ },
+ {
+  "word": "as",
+  "start": 63.29,
+  "end": 63.41,
+  "line": 23
+ },
+ {
+  "word": "they",
+  "start": 63.41,
+  "end": 63.52,
+  "line": 23
+ },
+ {
+  "word": "found",
+  "start": 63.52,
+  "end": 63.89,
+  "line": 23
+ },
+ {
+  "word": "it",
+  "start": 63.89,
+  "end": 63.97,
+  "line": 23
+ },
+ {
+  "word": "The",
+  "start": 64.1,
+  "end": 64.16,
+  "line": 24
+ },
+ {
+  "word": "rocks",
+  "start": 64.16,
+  "end": 64.53,
+  "line": 24
+ },
+ {
+  "word": "that",
+  "start": 64.53,
+  "end": 64.66,
+  "line": 24
+ },
+ {
+  "word": "broke",
+  "start": 64.66,
+  "end": 64.89,
+  "line": 24
+ },
+ {
+  "word": "Niagara",
+  "start": 64.89,
+  "end": 65.56,
+  "line": 24
+ },
+ {
+  "word": "are",
+  "start": 65.56,
+  "end": 65.72,
+  "line": 24
+ },
+ {
+  "word": "the",
+  "start": 65.72,
+  "end": 65.78,
+  "line": 24
+ },
+ {
+  "word": "ones",
+  "start": 65.78,
+  "end": 66.05,
+  "line": 24
+ },
+ {
+  "word": "keeping",
+  "start": 66.05,
+  "end": 66.36,
+  "line": 24
+ },
+ {
+  "word": "it",
+  "start": 66.36,
+  "end": 66.45,
+  "line": 24
+ },
+ {
+  "word": "standing",
+  "start": 66.45,
+  "end": 66.94,
+  "line": 24
+ }
+]
