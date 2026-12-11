@@ -69,7 +69,7 @@ const P0: Poses = { carX: 0, melt: 0, badge: 0, warp: 0, mat: 0, beam: 0.55, spo
 const ramp = (f: number, a: number, len: number) => clamp01((f - a) / len);
 export const posesAt = (id: number, f: number): Poses => {
   const p: Poses = { ...P0 };
-  if (id === 1) { p.melt = 0.25 + 0.75 * smooth((f - W.melted + 4) / 26); p.beam = 0.9; }
+  if (id === 1) { p.melt = 0.55 + 0.45 * smooth((f - W.melted + 4) / 26); p.beam = 0.9; }
   if (id >= 2 && id <= 7) p.beam = 0.35;
   if (id === 7) { p.crane = true; p.beam = 0.4; }
   if (id === 8) { p.carX = 26 * (1 - smooth((f - 461) / 40)); p.beam = 0.6; }
@@ -187,7 +187,7 @@ const lift = (f0: number, f1: number, p0: V3, p1: V3, look0: V3, look1: V3, fov:
 const Ca = (d: V3) => add3(CAR, d), Ve = (d: V3) => add3(VEGAS, d);
 const CAMS: Record<number, Key[]> = {
   // 1 the hook: low by the Jaguar, the driver aghast at his drooping mirror, the glass tower blazing behind; already moving
-  1: [{ f: 0, s: lift(0, 70, Ca([4.6, 0.9, 6.2]), Ca([4.0, 1.0, 5.4]), Ca([-0.6, 3.6, -3]), Ca([-0.6, 4.2, -3]), 52, 0.03) }],
+  1: [{ f: 0, s: lift(0, 70, Ca([6.2, 0.7, 7.4]), Ca([5.5, 0.8, 6.6]), Ca([0.4, 4.6, -4]), Ca([0.4, 5.2, -4]), 58, 0.03) }],
   // 2 straight up the curved glass into the glare
   2: [{ f: 60, cut: true, s: cam(60, [6, 2, 6], [-2, 70, -18], 56, 0.04, 0.0022, 0.005) }],
   // 3 the City skyline, the tower bulging above the rest
@@ -222,7 +222,7 @@ const CAMS: Record<number, Key[]> = {
   19: [{ f: 1275, s: cam(1275, [-10, 20, 29], [2, 1, 16], 50, -0.02, 0.0018, 0.004) }],
   20: [{ f: 1334, s: SC(1334) }],
   // 21 the City closes the parking bays in the beam: cones and barriers
-  21: [{ f: 1449, s: cam(1449, Ca([7, 2.4, 8]), Ca([-1, 0.4, 0]), 48, 0.03, 0.0022, 0.005) }],
+  21: [{ f: 1449, s: cam(1449, Ca([3, 1.7, 6.5]), Ca([-1.5, 1.0, 1.4]), 46, 0.03, 0.0022, 0.005) }],
   // 22 the sunshade: metal fins along the face
   22: [{ f: 1507, s: crane(1507, [70, 40, 115], [55, 85, 125], [0, 55, -16], [0, 95, -12], 48, 70, -0.02) }],
   // 23 Londoners on the pavement, pointing and laughing: the Walkie-Scorchie
@@ -263,7 +263,7 @@ export const DOF: Dof[] = [
   { f: 0, cInf: 4, focus: () => FOCUS_LEAD }, { f: 60, cInf: 0.6 }, { f: 100, cInf: 0.5 }, { f: 182, cInf: 4 }, { f: 243, cInf: 0.8 }, { f: 306, cInf: 1.5 },
   { f: 392, cInf: 0.5 }, { f: 455, cInf: 3 }, { f: 522, cInf: 6 }, { f: 581, cInf: 6 }, { f: 651, cInf: 5 }, { f: 723, cInf: 10 },
   { f: 807, cInf: 5, focus: () => FOCUS_LEAD }, { f: 856, cInf: 0.6 }, { f: 872, cInf: 10 }, { f: 1031, cInf: 1.5 }, { f: 1137, cInf: 10 },
-  { f: 1275, cInf: 1.5 }, { f: 1334, cInf: 10 }, { f: 1449, cInf: 4 }, { f: 1507, cInf: 0.8 }, { f: 1570, cInf: 3 },
+  { f: 1275, cInf: 1.5 }, { f: 1334, cInf: 10 }, { f: 1449, cInf: 4 }, { f: 1507, cInf: 0.8 }, { f: 1570, cInf: 3, focus: () => [0, 1.3, 14] },
   { f: 1638, cInf: 6, focus: () => FOCUS_LEAD }, { f: 1701, cInf: 1 }, { f: 1832, cInf: 4 },
 ];
 export const dofAt = (f: number) => {

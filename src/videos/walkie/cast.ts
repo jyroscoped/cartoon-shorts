@@ -319,7 +319,8 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
   switch (s.crowd) {
     case "hook": {
       // the driver aghast beside his Jaguar as the wing mirror sags in the beam
-      man(out, cam, DRV, DR, t, f >= W.melted - 2 ? "shock" : "nervous", { look: -1, headTilt: -0.1 }, [W.melted], 1.6);
+      man(out, cam, DRV, DR, t, "shock", { look: -1, headTilt: -0.1, wave: q(0.6 + 0.4 * Math.sin(t * 7), 12) }, [], 1.6);
+      sparkAt(out, f, 0, Ca([0.85, 1.0, 1.15]), 0.6); sparkAt(out, f, 14, Ca([0.85, 1.0, 1.15]), 0.6); sparkAt(out, f, 30, Ca([0.85, 1.0, 1.15]), 0.6);
       smoke(out, f, 0, Ca([0.85, 1.1, 1.2]), 0.5, "250,246,236", 8, 30);
       break;
     }
@@ -381,14 +382,14 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
     case "billcard": runCard(out, "bill", fxBillCard, f, t, 1340, 1344, 110); break;
     case "cones": {
       const u = clamp01((f - 1455) / 58);
-      man(out, cam, WORK, Ca([-6 + 9 * u, 0, 1.6]), t, "stern", { mode: "stroll", phase: q(t * 2.2, 12), look: 1 }, [], 1.6);
+      man(out, cam, WORK, Ca([-3.5 + 5 * u, 0, 1.6]), t, "stern", { mode: "stroll", phase: q(t * 2.2, 12), look: 1 }, [], 1.6);
       break;
     }
     case "fins": break;
     case "scorchie": {
       const laugh = f >= W.walkiescorchie - 2;
-      for (let i = 0; i < 6; i++) man(out, cam, FOLK[i], [-4 + i * 1.6, 0.15, 13.2 + (i % 2) * 1.6], t, laugh ? (i % 2 ? "laugh" : "grin") : "smile",
-        { look: (i % 3) - 1, wave: cheerWave(t, i, laugh) }, [W.walkiescorchie], 2.0);
+      for (let i = 0; i < 6; i++) man(out, cam, FOLK[i], [-2.6 + i * 1.05, 0.15, 12.4 + [0, 2.2, 0.8, 2.8, 0.2, 1.6][i]], t, laugh || i % 2 ? "laugh" : "grin",
+        { look: (i % 3) - 1, wave: cheerWave(t, i, true), headTilt: q(0.12 * Math.sin(t * 8 + i), 12) }, [W.walkiescorchie], 2.0);
       break;
     }
     case "strange": {
