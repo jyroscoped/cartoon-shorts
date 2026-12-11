@@ -291,7 +291,7 @@ export class Hero {
       const m = new THREE.Mesh(new THREE.BoxGeometry(0.22, L, 0.08).rotateZ((hash(k, 24) - 0.5) * 1.2), lam("paintMark", () => ({ color: "#e84a2a", emissive: new THREE.Color("#5a1206") })));
       m.position.set(x, y, 0.15); m.visible = false; this.marks.push(m); G.add(m);
     }
-    for (const x of [-7, -3, 1]) {
+    for (const x of [-5.2, -3, -0.8]) {
       const m = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 1, 5).translate(0, -0.5, 0), lam("rope", () => ({ color: "#d8c89a" })));
       m.position.set(x, TOP + 0.4, 0.5); m.visible = false; this.ropes.push(m); G.add(m);
     }

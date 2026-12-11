@@ -204,7 +204,7 @@ const CAMS: Record<number, Key[]> = {
   // 15 crowds walking on the bare riverbed above the dry brink
   15: [{ f: 1124, cut: true, s: cam(1124, Up([12, 4.2, -2]), Up([-2, 1.0, -30]), 50, 0.03, 0.002, 0.005) }],
   // 16 engineers on ropes down the naked cliff, paint marks on every crack
-  16: [{ f: 1180, cut: true, s: cam(1180, Lo([-1.5, 14.5, 15]), Lo([-3, 15, 0]), 56, -0.03, 0.0016, 0.004) }],
+  16: [{ f: 1180, cut: true, s: cam(1180, Lo([-2.6, 15.4, 10.5]), Lo([-3, 15.0, 0.6]), 50, -0.03, 0.0016, 0.004) }],
   // 17 the big question: the engineer on the pile, looking up at it
   17: [{ f: 1247, s: cam(1247, Lo([9.5, 2.4, 25]), Lo([0, 5.5, 4]), 54, 0.03, 0.0012, 0.003) }],
   18: [{ f: 1329, s: SC(1329) }],
@@ -218,7 +218,7 @@ const CAMS: Record<number, Key[]> = {
   // 23 golden: the falls back, the pile still there, mist and a rainbow
   23: [{ f: 1800, s: cam(1800, Lo([26, 12, 82]), Lo([2, 10, 0]), 46, -0.03, 0.0016, 0.004) }],
   // 24 the engineer at the foot, the falls behind, golden
-  24: [{ f: 1917, cut: true, s: cam(1917, Lo([24, 2.6, 38]), Lo([-6, 11, 0]), 50, 0.03, 0.0010, 0.002) }],
+  24: [{ f: 1917, cut: true, s: cam(1917, Lo([8.2, 2.3, 24.5]), Lo([4.4, 3.8, 15.5]), 48, 0.03, 0.0016, 0.003) }],
 };
 
 // impact kicks: image offset flips sign every frame, decays to 0 in 7 f
@@ -251,7 +251,7 @@ export const DOF: Dof[] = [
   { f: 0, cInf: 4, focus: () => FOCUS_LEAD }, { f: 63, cInf: 0.6 }, { f: 170, cInf: 5 }, { f: 236, cInf: 2 }, { f: 287, cInf: 1 }, { f: 351, cInf: 2 }, { f: 422, cInf: 10 },
   { f: 484, cInf: 7, focus: () => FOCUS_LEAD }, { f: 530, cInf: 3 }, { f: 594, cInf: 6 }, { f: 677, cInf: 2 }, { f: 809, cInf: 0.6 }, { f: 891, cInf: 10 }, { f: 1006, cInf: 0.6 },
   { f: 1124, cInf: 3 }, { f: 1180, cInf: 2.5 }, { f: 1247, cInf: 3, focus: () => [TOE[0] + 1, TOE[1] + 1.2, TOE[2] + 1.5] }, { f: 1329, cInf: 10 }, { f: 1393, cInf: 5 }, { f: 1498, cInf: 2, focus: () => [TOE[0] + 3.5, TOE[1] + 1.2, TOE[2] + 2] }, { f: 1607, cInf: 10 },
-  { f: 1723, cInf: 4 }, { f: 1800, cInf: 0.8 }, { f: 1917, cInf: 1 },
+  { f: 1723, cInf: 4 }, { f: 1800, cInf: 0.8 }, { f: 1917, cInf: 3, focus: () => FOCUS_LEAD },
 ];
 
 export const dofAt = (f: number) => {

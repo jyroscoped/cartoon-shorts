@@ -371,7 +371,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
     case "ropes": {
       // engineers on ropes down the naked cliff, marking every crack
       const ry = [LOW + 17, LOW + 13.5, LOW + 15.5];
-      [-7, -3, 1].forEach((x, i) => man(out, cam, i === 1 ? ENGR : CREW[i], [x + 0.3, ry[i] - 0.2, 0.75], t, f >= W.crack - 2 ? "grin" : "stern", { look: i === 2 ? -1 : 1 }, [W.crack], 1.4, true));
+      [-5.2, -3, -0.8].forEach((x, i) => man(out, cam, i === 1 ? ENGR : CREW[i], [x + 0.3, ry[i] - 0.2, 0.75], t, f >= W.crack - 2 ? "grin" : "stern", { look: i === 2 ? -1 : 1 }, [W.crack], 1.4, true));
       break;
     }
     case "question": {
