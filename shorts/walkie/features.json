@@ -1,0 +1,33 @@
+{
+  "name": "walkie",
+  "title": "The London Skyscraper That Melted a Car",
+  "title_words": 7,
+  "hook": "A London skyscraper melted a parked Jaguar.",
+  "hook_words": 7,
+  "ending": "Its staff called it the Vdara death ray.",
+  "lines": 26,
+  "script_words": 250,
+  "duration_s": 64.333,
+  "wps": null,
+  "verifier_r1": 5.1,
+  "verifier_r2": 5.9,
+  "labels": {
+    "hook_type": "surprising-claim",
+    "title_style": "statement",
+    "ending_type": "absurd-fact",
+    "year": 2013,
+    "place": "20 Fenchurch Street, London, UK (and the Vdara, Las Vegas, USA)",
+    "mechanism": "concave glass facade focusing reflected sunlight",
+    "danger_or_death": false,
+    "animal_character": false,
+    "thumb_source": "frame",
+    "thumb_subject": "object and face",
+    "thumb_face_emotion": "surprise",
+    "thumb_text": "none",
+    "thumb_palette": "blue sky, pale glass tower, racing-green car, orange glowing mirror",
+    "variant": "v2",
+    "hook_words": 7,
+    "payoff_s": 37.11,
+    "first_frame_subject": "the parked Jaguar's wing mirror glowing and dripping in the focused sunlight, the shocked driver behind the car, the curved glass tower above"
+  }
+}

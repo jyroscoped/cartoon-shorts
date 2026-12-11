@@ -41,7 +41,7 @@ Status: approved by score (FULL AUTO, auto mode) on 2026-12-10. Ready for BATCH 
 |---|---|---|---|---|---|---|
 | 1 | niagara | The Day the Army Switched Off Niagara Falls | NiagaraShort | short/niagara | v2 | done |
 | 2 | niagaracut | Niagara Falls Was Switched Off Once | NiagaracutShort | short/niagaracut | v2-cut | done |
-| 3 | walkie | The London Skyscraper That Melted a Car | WalkieShort | short/walkie | v2 | building |
+| 3 | walkie | The London Skyscraper That Melted a Car | WalkieShort | short/walkie | v2 | done |
 
 ## Publish queue
 Slots 10:00 and 18:00 PT, at most 2 a day. The user has scheduled every earlier private short in Studio through
@@ -49,4 +49,15 @@ Slots 10:00 and 18:00 PT, at most 2 a day. The user has scheduled every earlier 
 | slot (PT) | name | title | variant | status |
 |---|---|---|---|---|
 | 2026-12-17 10:00 | niagaracut | Niagara Falls Was Switched Off Once | v2-cut | waiting (not uploaded: token expired) |
+| 2026-12-17 18:00 | walkie | The London Skyscraper That Melted a Car | v2 | waiting (not uploaded: token expired) |
 | 2026-12-18 10:00 | niagara | The Day the Army Switched Off Niagara Falls | v2 | waiting (not uploaded: token expired) |
+
+## Summary (BATCH BUILD 2026-12-10, FULL AUTO, TEST-MODE v2)
+| short | title | length | words/s | LUFS / true peak | verifier overall (r1 / r2) | QA | video | branch | upload |
+|---|---|---|---|---|---|---|---|---|---|
+| niagara | The Day the Army Switched Off Niagara Falls | 68.4 s | 3.79 | -15.0 / -1.4 dBFS | 4.5 / 4.0 (frame 0 fixed after r2, re-check PASS) | 0 black, 0 white, 0 frozen; 6 pops, all planned | `out/niagara/final.mp4` | short/niagara | NOT uploaded (token expired), thumbnail frame 10 |
+| niagaracut | Niagara Falls Was Switched Off Once | 38.9 s | 3.60 | -15.0 / -1.4 dBFS | 4.9 / 5.0 | 0 black, 0 white, 0 frozen; 5 pops, all planned | `out/niagaracut/final.mp4` | short/niagaracut | NOT uploaded (token expired), thumbnail frame 10 |
+| walkie | The London Skyscraper That Melted a Car | 64.3 s | 3.99 | -15.0 / -1.4 dBFS | 5.1 / 5.9 | 0 black, 0 white, 0 frozen; 10 pops, all planned | `out/walkie/final.mp4` | short/walkie | NOT uploaded (token expired), thumbnail frame 10 |
+
+To upload: `python scripts/youtube_upload.py auth --no-browser` (open the link in Chrome), then
+`python scripts/youtube_upload.py pending` (private uploads), then set each thumbnail in Studio from `out/<name>/thumbnail.jpg`.
