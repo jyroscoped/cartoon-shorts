@@ -1,0 +1,33 @@
+{
+  "name": "niagara",
+  "title": "The Day the Army Switched Off Niagara Falls",
+  "title_words": 8,
+  "hook": "The US Army once switched off Niagara Falls.",
+  "hook_words": 8,
+  "ending": "The rocks that broke Niagara are the ones keeping it standing.",
+  "lines": 24,
+  "script_words": 254,
+  "duration_s": 68.4,
+  "wps": null,
+  "verifier_r1": 4.5,
+  "verifier_r2": 4.0,
+  "labels": {
+    "hook_type": "surprising-claim",
+    "title_style": "statement",
+    "ending_type": "callback-twist",
+    "year": 1969,
+    "place": "Niagara Falls, New York, USA",
+    "mechanism": "cofferdam flow diversion; talus boulders buttressing the cliff",
+    "danger_or_death": false,
+    "animal_character": false,
+    "thumb_source": "frame",
+    "thumb_subject": "face",
+    "thumb_face_emotion": "surprise",
+    "thumb_text": "none",
+    "thumb_palette": "blue sky, white falls, tan boulders, olive jacket, red switch box",
+    "variant": "v2",
+    "hook_words": 8,
+    "payoff_s": 37.14,
+    "first_frame_subject": "the Army engineer shocked beside his big switch, the American Falls pouring behind him"
+  }
+}

@@ -39,8 +39,8 @@ Status: approved by score (FULL AUTO, auto mode) on 2026-12-10. Ready for BATCH 
 ## Queue
 | # | name | title | composition | branch | variant | status |
 |---|---|---|---|---|---|---|
-| 1 | niagara | The Day the Army Switched Off Niagara Falls | NiagaraShort | short/niagara | v2 | building |
-| 2 | niagaracut | Niagara Falls Was Switched Off Once | NiagaracutShort | short/niagaracut | v2-cut | todo |
+| 1 | niagara | The Day the Army Switched Off Niagara Falls | NiagaraShort | short/niagara | v2 | done |
+| 2 | niagaracut | Niagara Falls Was Switched Off Once | NiagaracutShort | short/niagaracut | v2-cut | building |
 | 3 | walkie | The London Skyscraper That Melted a Car | WalkieShort | short/walkie | v2 | todo |
 
 ## Publish queue
@@ -48,3 +48,4 @@ Slots 10:00 and 18:00 PT, at most 2 a day. The user has scheduled every earlier 
 2026-12-16 (their times, not this table's), so new shorts start on 2026-12-17.
 | slot (PT) | name | title | variant | status |
 |---|---|---|---|---|
+| 2026-12-18 10:00 | niagara | The Day the Army Switched Off Niagara Falls | v2 | waiting (not uploaded: token expired) |
