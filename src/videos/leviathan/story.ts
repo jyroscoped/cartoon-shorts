@@ -273,10 +273,10 @@ export const camAt = (id: number, f: number): Cam => {
 // ---------------- lens ----------------
 export type Dof = { f: number; dur?: number; cInf: number; focus?: (f: number) => V3 };
 export const DOF: Dof[] = [
-  { f: 0, cInf: 5, focus: () => Rv([BR1[0], 1.2, BR1[2]]) }, { f: 92, cInf: 2 }, { f: W.brunel - 4, cInf: 12 }, { f: 236, cInf: 10 }, { f: 358, cInf: 2 },
+  { f: 0, cInf: 5, focus: () => Rv([BR1[0], 1.2, BR1[2]]) }, { f: 92, cInf: 2 }, { f: W.brunel - 4, cInf: 12 }, { f: 236, cInf: 10 }, { f: 358, cInf: 0.6 },
   { f: 426, cInf: 10 }, { f: 534, cInf: 6, focus: () => Rv([18, 1.4, HULL_L - 14]) }, { f: 588, cInf: 10 }, { f: W.ship2 - 6, cInf: 4 }, { f: 658, cInf: 12 }, { f: 712, cInf: 6 },
   { f: 772, cInf: 8, focus: () => Rv([RAM_X[1], 1.4, RAM_Z + 1.6]) }, { f: 868, cInf: 12 }, { f: 926, cInf: 10 }, { f: 998, cInf: 4 }, { f: 1092, cInf: 10 }, { f: 1339, cInf: 9 },
-  { f: 1405, cInf: 3 }, { f: W.almost - 4, cInf: 12 }, { f: 1550, cInf: 2 }, { f: 1636, cInf: 6 }, { f: 1692, cInf: 10 }, { f: 1742, cInf: 5 },
+  { f: 1405, cInf: 3 }, { f: W.almost - 4, cInf: 12 }, { f: 1550, cInf: 2 }, { f: 1636, cInf: 6 }, { f: 1692, cInf: 10 }, { f: 1742, cInf: 4, focus: (f) => shipPt(posesAt(21, f).ship!, [GL / 2 - 3, GF + 1.2, -3.9]) },
 ];
 export const dofAt = (f: number) => {
   let i = 0; while (i + 1 < DOF.length && f >= DOF[i + 1].f) i++;

@@ -472,7 +472,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
     }
     case "mapcard": { const u = q(clamp01((f - 1700) / 44), 40), ph = q(t % 20, 30); card(out, `map${u}|${ph}`, (p) => fxMapCard(p, u, ph), f, 1696); break; }
     case "ending": {
-      onShip(out, cam, SAILOR, P.ship, [GL / 2 - 3, GF + 0.05, -2.0], t, f >= W.together - 2 ? "laugh" : f >= W.tying - 2 ? "grin" : f >= W.wouldnt - 2 ? "smile_closed" : "smile", { look: 1, wave: f >= W.together - 2 ? 0.8 : undefined }, [W.wouldnt, W.tying, W.together], 1.5);
+      onShip(out, cam, SAILOR, P.ship, [GL / 2 - 3, GF + 0.05, -3.9], t, f >= W.together - 2 ? "laugh" : f >= W.tying - 2 ? "grin" : f >= W.wouldnt - 2 ? "smile_closed" : "smile", { look: 1, wave: f >= W.together - 2 ? 0.8 : undefined }, [W.wouldnt, W.tying, W.together], 1.5);
       if (P.ship && f >= W.tying - 3) { const pop = q(easeO((f - W.tying + 3) / 7), 16); fxAt(out, `bow${pop}`, 400, 300, (p) => fxBow(p, pop), toCam(cam, shipPt(P.ship, [GL / 2 + 3, GF + 1.6, 0]), 1), 1.6, 1.2); }
       break;
     }

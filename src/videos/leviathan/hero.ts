@@ -8,7 +8,7 @@ import { Batch, lam, boxGeo, V } from "../../engine/build";
 import { rep, planksHD } from "../../engine/paint";
 import { D0, RIVER, GL, GB, GD, GF, FUN_X, FUN_H, PADDLE_X, PADDLE_R, Z0, RAM_Z, RAM_X, DRUM, BARGE, PropPose, ShipPose, shipPt, V3 } from "./story";
 
-const hullBlack = () => lam("geBlack", () => ({ color: "#262a34" }));
+const hullBlack = () => lam("geBlack", () => ({ color: "#3a4662" }));
 const hullRed = () => lam("hullRed", () => ({ color: "#c8382e" }));
 const white = () => lam("hullWhite", () => ({ color: "#f2f0e8" }));
 const gold = () => lam("goldLine", () => ({ color: "#e8c45a" }));
