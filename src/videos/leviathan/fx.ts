@@ -186,7 +186,7 @@ export const fxGripCard = (p: Pen, u: number, t: number) => {
   p.line(teeth(566, false, 0, ""), INK, 6);
   if (u > 0.2) for (const x of [280, 450, 620]) p.ell(x, 575, 22, 22, RED, 5);
   // bottom panel: moving, lifted a little, gliding
-  const g = p.g, mv = clamp01((u - 0.5) * 3), dx = 200 * ((t * 0.8) % 1) * mv;
+  const g = p.g, mv = clamp01((u - 0.5) * 3), dx = 260 * mv; void t;
   p.poly([[80, 1130], [820, 1130], [820, 1170], [80, 1170]], "#9a7050", 8);
   p.line(teeth(1130, true, 0, ""), INK, 6);
   if (u > 0.5) {
