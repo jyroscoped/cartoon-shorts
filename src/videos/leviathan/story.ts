@@ -208,13 +208,13 @@ export const BR1: V3 = [-6, 0, HULL_L - 1.2], BR2: V3 = [-21, 0, HULL_L - 6], BR
 /** cut keys: [frame, camera] */
 const CAMS: Record<number, Key[]> = {
   // 1 hook: low in the yard, a tiny Brunel shoulder to the gigantic hull
-  1: [{ f: 0, s: cam(0, Rv([BR1[0] - 3.2, 1.0, BR1[2] - 6.8]), Rv([BR1[0] + 0.2, 4.4, BR1[2] + 1]), 60, -0.04, 0.0016, 0.004) }],
+  1: [{ f: 0, s: cam(0, Rv([BR1[0] - 3.5, 1.1, BR1[2] - 8]), Rv([BR1[0] + 0.3, 3.6, BR1[2] + 1]), 60, -0.04, 0.0016, 0.004) }],
   // 2 the yard from the air over the river; cut at "Brunel" to Brunel, the hull behind him
   2: [{ f: 92, s: crane(92, Rv([150, 46, 70]), Rv([110, 34, 40]), Rv([0, 8, Z0]), 50, 70, 0.02) },
     { f: W.brunel - 4, cut: true, s: cam(W.brunel - 4, Rv([BR2[0] - 1.6, 1.65, BR2[2] - 4.6]), Rv([BR2[0], 1.45, BR2[2]]), 40, 0.03, 0.0022, 0.005) }],
   3: [{ f: 236, s: SC(236) }],
   // 4 straight down on the narrow river: the ship is nearly as long as the river is wide
-  4: [{ f: 358, s: cam(358, Rv([0, 170, 70]), Rv([0, 0, -22]), 50, 0, 0.0014, 0.003) }],
+  4: [{ f: 358, s: cam(358, Rv([0, 150, 105]), Rv([0, 0, -62]), 50, 0, 0.0014, 0.003) }],
   5: [{ f: 426, s: SC(426) }],
   // 6 launch day: low in the packed yard, the hull over the crowd
   6: [{ f: 534, s: cam(534, Rv([30, 2.4, HULL_L - 27]), Rv([16, 7, HULL_L]), 54, 0.03, 0.0018, 0.004) }],
@@ -226,7 +226,7 @@ const CAMS: Record<number, Key[]> = {
   // 9 the winches: on a barge in the river, the capstan gang walking round, the hull beyond
   9: [{ f: 712, s: cam(712, Rv([BARGE[0] + 1.5, 4.8, BARGE[2] + 8.5]), Rv([BARGE[0] - 1, 1.8, BARGE[2] - 7]), 52, 0.03, 0.0016, 0.004) }],
   // 10 the hydraulic ram pressing on the hull; it bursts
-  10: [{ f: 772, s: cam(772, Rv([RAM_X[1] + 5.2, 1.5, RAM_Z - 5.6]), Rv([RAM_X[1], 1.4, RAM_Z + 2]), 46, -0.03, 0.002, 0.005) }],
+  10: [{ f: 772, s: cam(772, Rv([RAM_X[1] + 7.5, 2.2, RAM_Z - 3.2]), Rv([RAM_X[1] - 0.5, 1.8, RAM_Z + 2.2]), 50, -0.03, 0.002, 0.005) }],
   // 11 week after week, golden: Brunel on a crate, the hull still there
   11: [{ f: 868, s: cam(868, Rv([BR2[0] + 3.6, 1.3, BR2[2] - 4.8]), Rv([BR2[0] + 0.2, 1.3, BR2[2] + 1.2]), 44, 0.03, 0.0018, 0.004) }],
   // 12 the Birmingham rams: red and gold, gleaming
@@ -236,7 +236,7 @@ const CAMS: Record<number, Key[]> = {
   14: [{ f: 1092, s: SC(1092) }],
   15: [{ f: 1178, s: SC(1178) }],
   // 16 night: lanterns along the ram line, the gang pumping
-  16: [{ f: 1339, s: cam(1339, Rv([RAM_X[1] + 6, 1.8, RAM_Z - 7]), Rv([RAM_X[1] - 1, 2.6, RAM_Z + 2]), 48, 0.03, 0.002, 0.005) }],
+  16: [{ f: 1339, s: cam(1339, Rv([RAM_X[1] + 7.5, 2.4, RAM_Z - 3.6]), Rv([RAM_X[1] - 1, 2.2, RAM_Z + 2.2]), 50, 0.03, 0.002, 0.005) }],
   // 17 at last: from the public quay, the ship slides all the way in and floats; cut at "almost" to Brunel on the bank
   17: [{ f: 1405, s: cam(1405, Rv([-40, 3.4, HW + 16]), Rv([-10, 4.5, -40]), 54, 0.02, 0.0008, 0.002) },
     { f: W.almost - 4, cut: true, s: cam(W.almost - 4, Rv([BR3[0] - 1.6, 1.65, BR3[2] - 4.6]), Rv([BR3[0], 1.45, BR3[2]]), 42, -0.03, 0.002, 0.005) }],
@@ -246,7 +246,7 @@ const CAMS: Record<number, Key[]> = {
   19: [{ f: 1636, s: ride(19, [GL / 2 + 15, GF + 6, -17], [GL / 2 + 1, GF - 2, 0], 46, -0.03, 1636, 0.002) }],
   20: [{ f: 1692, s: SC(1692) }],
   // 21 golden: off her stern quarter as she steams away, a sailor at the rail with the cable
-  21: [{ f: 1742, s: ride(21, [GL / 2 + 7.5, GF + 2.4, -8.5], [GL / 2 - 4, GF + 1.4, -2.6], 42, 0.03, 1742, 0.0014) }],
+  21: [{ f: 1742, s: ride(21, [GL / 2 - 12, GF + 1.9, -2.6], [GL / 2 + 20, GF + 1.2, -3.6], 44, 0.03, 1742, 0.0004) }],
 };
 
 // impact kicks: image offset flips sign every frame, decays to 0 in 7 f
@@ -274,8 +274,8 @@ export const camAt = (id: number, f: number): Cam => {
 export type Dof = { f: number; dur?: number; cInf: number; focus?: (f: number) => V3 };
 export const DOF: Dof[] = [
   { f: 0, cInf: 5, focus: () => Rv([BR1[0], 1.2, BR1[2]]) }, { f: 92, cInf: 2 }, { f: W.brunel - 4, cInf: 12 }, { f: 236, cInf: 10 }, { f: 358, cInf: 2 },
-  { f: 426, cInf: 10 }, { f: 534, cInf: 4 }, { f: 588, cInf: 10 }, { f: W.ship2 - 6, cInf: 4 }, { f: 658, cInf: 12 }, { f: 712, cInf: 6 },
-  { f: 772, cInf: 10 }, { f: 868, cInf: 12 }, { f: 926, cInf: 10 }, { f: 998, cInf: 4 }, { f: 1092, cInf: 10 }, { f: 1339, cInf: 9 },
+  { f: 426, cInf: 10 }, { f: 534, cInf: 6, focus: () => Rv([18, 1.4, HULL_L - 14]) }, { f: 588, cInf: 10 }, { f: W.ship2 - 6, cInf: 4 }, { f: 658, cInf: 12 }, { f: 712, cInf: 6 },
+  { f: 772, cInf: 8, focus: () => Rv([RAM_X[1], 1.4, RAM_Z + 1.6]) }, { f: 868, cInf: 12 }, { f: 926, cInf: 10 }, { f: 998, cInf: 4 }, { f: 1092, cInf: 10 }, { f: 1339, cInf: 9 },
   { f: 1405, cInf: 3 }, { f: W.almost - 4, cInf: 12 }, { f: 1550, cInf: 2 }, { f: 1636, cInf: 6 }, { f: 1692, cInf: 10 }, { f: 1742, cInf: 5 },
 ];
 export const dofAt = (f: number) => {
@@ -291,7 +291,6 @@ export const FOREGROUND: Fg[] = [
   { a: 0, b: 96, kit: "timber", pos: Rv([-11.5, 0, HULL_L - 12]), s: 1.0, yaw: 0.3 },
   { a: 534, b: 592, kit: "barrels", pos: Rv([28, 0, HULL_L - 40]), s: 1.0, yaw: 0.8 },
   { a: 868, b: 930, kit: "crates", pos: Rv([BR2[0] + 1.0, 0, BR2[2] - 3.6]), s: 0.9, yaw: 0.4 },
-  { a: 1339, b: 1409, kit: "timber", pos: Rv([RAM_X[1] + 3.4, 0, RAM_Z - 4]), s: 0.8, yaw: -0.2 },
   { a: 1405, b: W.almost - 4, kit: "post", pos: Rv([-36.5, 0.47, HW + 9]), s: 1.4 },
 ];
 /** per-shot fog (near, far) override: haze layers for depth in the wides */

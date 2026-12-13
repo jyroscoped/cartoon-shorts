@@ -51,13 +51,13 @@ void fbm; void sstep; void glowPlane; void tri; void quad; void jit; void roofHD
 
 /** the shipyard on the far bank: a mud floor, timber stacks, sheds, sheerlegs, the spectators' stands and flags */
 const mudTex = () => ctex("yardMud", 512, 512, (g, r) => {
-  g.fillStyle = "#a88a66"; g.fillRect(0, 0, 512, 512);
-  for (let i = 0; i < 900; i++) { g.fillStyle = r() < 0.5 ? "rgba(90,66,44,0.18)" : "rgba(230,206,170,0.16)"; const w = 4 + r() * 30; g.fillRect(r() * 512, r() * 512, w, w * 0.4); }
-  for (let i = 0; i < 40; i++) { g.strokeStyle = "rgba(80,60,40,0.25)"; g.lineWidth = 2; const y = r() * 512; g.beginPath(); g.moveTo(0, y); g.bezierCurveTo(170, y + 20 * (r() - 0.5), 340, y + 20 * (r() - 0.5), 512, y); g.stroke(); }
+  g.fillStyle = "#8e7a62"; g.fillRect(0, 0, 512, 512);
+  for (let i = 0; i < 1400; i++) { g.fillStyle = r() < 0.5 ? "rgba(70,56,40,0.22)" : "rgba(200,184,160,0.2)"; const w = 2 + r() * 9; g.beginPath(); g.ellipse(r() * 512, r() * 512, w, w * (0.6 + 0.4 * r()), r() * 3, 0, Math.PI * 2); g.fill(); }
+  for (let i = 0; i < 26; i++) { g.fillStyle = "rgba(90,104,110,0.25)"; g.beginPath(); g.ellipse(r() * 512, r() * 512, 20 + r() * 40, 8 + r() * 14, r() * 3, 0, Math.PI * 2); g.fill(); }
 });
 const buildYard = (b: Batch, kit: Kit, r: () => number) => {
   const [lx, , lz] = RIVER, hw = RIVER_W / 2, I = new THREE.Matrix4();
-  b.add(new THREE.BoxGeometry(340, 0.12, 150).translate(lx, D0 - 0.06, lz - hw - 75), lam("yardMud", () => ({ map: rep(mudTex(), 30, 14), color: "#ffffff" })));
+  b.add(new THREE.BoxGeometry(340, 0.12, 150).translate(lx, D0 - 0.06, lz - hw - 75), lam("yardMud", () => ({ map: rep(mudTex(), 44, 20), color: "#ffffff" })));
   // a low timber wharf along the river edge either side of the ways
   for (const s2 of [-1, 1]) b.add(new THREE.BoxGeometry(100, 0.6, 3).translate(lx + s2 * 140, D0 + 0.2, lz - hw - 1.5), lam("wharf", () => ({ map: rep(planksHD(), 10, 0.5), color: "#9a7050" })));
   // timber stacks and barrels round the yard (kept clear of the hull, the ram line and the cameras)

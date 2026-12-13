@@ -384,7 +384,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
     case "sidecard": { const u = q(clamp01((f - 436) / 90), 40), ph = q(t % 20, 30); card(out, `side${u}|${ph}`, (p) => fxSideCard(p, u, ph), f, 430); break; }
     case "crowds": {
       const spots: [number, number][] = [];
-      for (let k = 0; k < 14; k++) spots.push([10 + (k % 7) * 3.4 + (k > 6 ? 1.7 : 0), HULL_L - 12 - (k > 6 ? 4 : 0) - 0.8 * hh(k, 5)]);
+      for (let k = 0; k < 30; k++) { const row = Math.floor(k / 10); spots.push([6 + (k % 10) * 2.6 + row * 1.3 + 0.9 * (hh(k, 7) - 0.5), HULL_L - 9 - row * 3.2 - 1.2 * hh(k, 5)]); }
       yardCrowd(out, cam, t, f, spots, W.crowds, "grin");
       break;
     }
@@ -415,8 +415,8 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
     }
     case "rams": {
       const rx = RAM_X[1];
-      shover(out, cam, FOREMAN, R_RV([rx - 1.9, 0, RAM_Z + 0.4]), t, f >= W.burst - 2 ? "shock" : f >= W.pushing - 2 ? "pained" : "stern", [W.pushing, W.burst]);
-      man(out, cam, GANG[2], R_RV([rx + 2.4, 0, RAM_Z - 1.0]), t, f >= W.burst - 2 ? "shock" : "nervous", { look: -1, headTilt: shake(f, W.burst - 2, W.burst + 14) }, [W.burst], 1.6);
+      shover(out, cam, FOREMAN, R_RV([rx + 1.7, 0, RAM_Z + 1.4]), t, f >= W.burst - 2 ? "shock" : f >= W.pushing - 2 ? "pained" : "stern", [W.pushing, W.burst]);
+      man(out, cam, GANG[2], R_RV([rx + 2.8, 0, RAM_Z + 3.9]), t, f >= W.burst - 2 ? "shock" : "nervous", { look: -1, headTilt: shake(f, W.burst - 2, W.burst + 14) }, [W.burst], 1.6);
       if (f >= W.burst - 1) {
         burstAt(out, cam, f, W.burst - 1, R_RV([rx, 1.3, RAM_Z + 1.8]), 4);
         for (let i = 0; i < 5; i++) { const u = q(clamp01((f - W.burst - i * 2) / 30), 24); if (u > 0 && u < 1) fxAt(out, `spray${i}|${u}`, 300, 300, (p) => fxPuff(p, u, "236,244,250"), toCam(cam, R_RV([rx + 0.6 * Math.sin(i * 2.1), 1.4 + 2.2 * u, RAM_Z + 1.6 + 0.4 * Math.cos(i * 1.3)]), 0.5), 1 + 2 * u, 1 + 2 * u, { soft: true }); }
@@ -445,9 +445,10 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
     case "gripcard": { const u = q(clamp01((f - 1104) / 70), 40), ph = q(t % 20, 30); card(out, `grip${u}|${ph}`, (p) => fxGripCard(p, u, ph), f, 1096); break; }
     case "fridgecard": { const u = q(clamp01((f - 1190) / 202), 50), ph = q(t % 20, 30); card(out, `fridge${u}|${ph}`, (p) => fxFridgeCard(p, u, ph), f, 1182); break; }
     case "night": {
-      RAM_X.slice(0, 2).forEach((rx, k) => shover(out, cam, GANG[k + 3], R_RV([rx - 1.9, 0, RAM_Z + 0.4]), t, f >= W.push2 - 2 ? "pained" : "stern", [W.push2]));
-      man(out, cam, BRUNEL, R_RV([RAM_X[1] + 3.2, 0, RAM_Z - 1.4]), t, f >= W.again3 - 2 ? "dazed" : "stern", { look: -1 }, [W.again3], 1.6);
-      for (const x of [-52, -33]) { const at = toCam(cam, R_RV([x, 2.55, HULL_L - 4.5]), 0.3); fxAt(out, `lglow${q(0.85 + 0.15 * Math.sin(t * 7 + x), 10)}`, 300, 300, (p) => fxPuff(p, 0.15, "255,214,150"), at, 1.6 * (0.9 + 0.1 * Math.sin(t * 7 + x)), 1.6, { soft: true }); }
+      RAM_X.slice(0, 2).forEach((rx, k) => shover(out, cam, GANG[k + 3], R_RV([rx + 1.7, 0, RAM_Z + 1.4]), t, f >= W.push2 - 2 ? "pained" : "stern", [W.push2]));
+      man(out, cam, BRUNEL, R_RV([RAM_X[1] + 3.0, 0, RAM_Z + 3.8]), t, f >= W.again3 - 2 ? "dazed" : "stern", { look: 1 }, [W.again3], 1.6);
+      for (const x of [-52, -33, RAM_X[1] - 1.2]) { const at = toCam(cam, R_RV([x, x === RAM_X[1] - 1.2 ? 2.1 : 2.55, x === RAM_X[1] - 1.2 ? RAM_Z - 0.6 : HULL_L - 4.5]), 0.3); fxAt(out, `lglow${q(0.85 + 0.15 * Math.sin(t * 7 + x), 10)}`, 300, 300, (p) => fxPuff(p, 0.05, "255,190,110"), at, 3.2 * (0.9 + 0.1 * Math.sin(t * 7 + x)), 3.2, { soft: true }); }
+      fxAt(out, `lantern`, 200, 200, (p) => sparkle(p, 100, 100, 60, "#ffd27a"), toCam(cam, R_RV([RAM_X[1] - 1.2, 2.1, RAM_Z - 0.6]), 0.4), 0.4);
       break;
     }
     case "launch": {
@@ -471,7 +472,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
     }
     case "mapcard": { const u = q(clamp01((f - 1700) / 44), 40), ph = q(t % 20, 30); card(out, `map${u}|${ph}`, (p) => fxMapCard(p, u, ph), f, 1696); break; }
     case "ending": {
-      onShip(out, cam, SAILOR, P.ship, [GL / 2 - 5, GF + 0.05, -3.4], t, f >= W.together - 2 ? "laugh" : f >= W.tying - 2 ? "grin" : f >= W.wouldnt - 2 ? "smile_closed" : "smile", { look: 1, wave: f >= W.together - 2 ? 0.8 : undefined }, [W.wouldnt, W.tying, W.together], 1.5);
+      onShip(out, cam, SAILOR, P.ship, [GL / 2 - 3, GF + 0.05, -2.0], t, f >= W.together - 2 ? "laugh" : f >= W.tying - 2 ? "grin" : f >= W.wouldnt - 2 ? "smile_closed" : "smile", { look: 1, wave: f >= W.together - 2 ? 0.8 : undefined }, [W.wouldnt, W.tying, W.together], 1.5);
       if (P.ship && f >= W.tying - 3) { const pop = q(easeO((f - W.tying + 3) / 7), 16); fxAt(out, `bow${pop}`, 400, 300, (p) => fxBow(p, pop), toCam(cam, shipPt(P.ship, [GL / 2 + 3, GF + 1.6, 0]), 1), 1.6, 1.2); }
       break;
     }

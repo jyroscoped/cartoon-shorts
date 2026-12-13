@@ -51,7 +51,7 @@ const slab = (sh: THREE.Shape, y0: number, y1: number, k = 1) =>
 const makeShip = () => {
   const g = new THREE.Group(), b = new Batch(), sh = plan(GL, GB);
   b.add(slab(sh, -GD, GF), hullBlack());
-  b.add(slab(sh, -GD - 0.02, 0.6, 1.006), hullRed());
+  b.add(slab(sh, -2.2, 0.6, 1.006), hullRed());
   b.add(slab(sh, GF - 1.4, GF - 1.0, 1.006), gold());
   b.add(slab(plan(GL - 1.2, GB - 0.8), GF - 0.1, GF + 0.05), deckWood());
   // portholes: three rows along both sides; hull plate seams

@@ -42,7 +42,7 @@ const haloTex = () => ctex("sunHalo", 256, 256, (g) => {
 });
 /** per-shot sun override (camera-relative: az = degrees from the view direction toward screen right, el = elevation) */
 const SUN_SHOT: Record<number, { az?: number; el?: number }> = {
-  11: { az: 35, el: 10 }, 21: { az: 15, el: 7 },
+  11: { az: 40, el: 10 }, 21: { az: 4, el: 7 },
 };
 /** world-fixed sun for the square: [x, z] toward the sun, elevation (deg). From the south-west, behind the usual lens
  *  side (+z), so faces turned to the camera are lit at a rake from screen left, the stand's front is in light, and the
