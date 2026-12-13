@@ -349,7 +349,7 @@ const dust = (out: Stage, cam: CamInfo, f: number, f0: number, at: V3, n = 3, co
 /** the bleachers: seated folk on the five benches */
 const bleachers = (out: Stage, cam: CamInfo, t: number, f: number, react: number, rexpr: Expr) => {
   for (let k = 0; k < 14; k++) {
-    const row = k % 4, x = -8 + (k * 2.3) % 18 + 0.4 * hh(k, 3), z = 20 + row * 0.9, y = 0.45 + row * 0.5;
+    const row = k % 4, x = -7 + (k * 2.3) % 15 + 0.4 * hh(k, 3), z = 20 + row * 0.9 - 0.3, y = 0.45 + row * 0.5 + 0.12;
     const r = f >= react - 2 + (k % 3) * 2;
     add(out, cam, FOLK[k % FOLK.length], Sc([x, y - 0.42, z]), { mode: "sit", expr: r ? (k % 3 === 2 ? "grin" : rexpr) : "smile", blink: lidAt(t, FOLK[k % FOLK.length].i, [react / FPS]), look: 0, headTilt: r ? q(0.08 * Math.sin(t * 10 + k), 20) : 0 }, { near: 1.6, noBlob: true });
   }
@@ -425,12 +425,12 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
       if (f >= W.fosbury2 - 4) {
         jumper(out, cam, DICK_W, P, J[0], f, t, f >= W.flopped + 12 ? "laugh" : f >= W.flopped - 2 ? "stern" : "nervous");
         for (let k = 0; k < 3; k++) stand(out, cam, RIVALS[8 + k], P([-7 - 1.6 * k, 0, -3.4 + 0.6 * k]), t, f >= W.over5 - 2 ? "shock" : "neutral", { look: 1 }, [W.over5], 1.8);
-      } else stand(out, cam, DICK_W, P([-8, 0, 1.6]), t, "nervous", { look: 1 }, [], 1.8);
+      } else stand(out, cam, DICK_W, P([-7.6, 0, 1.6]), t, f >= W.mexico - 2 ? "grin" : "nervous", { look: 1 }, [W.mexico], 1.8);
       break;
     }
     case "gold": {
       stand(out, cam, DICK_W, P(DICK), t, f >= W.record - 2 ? "laugh" : "grin", { look: 1, wave: f >= W.record - 2 ? 0.9 : undefined }, [W.record], 1.8);
-      lensPop(out, cam, f, W.gold - 2, 1580, "medal", (pop) => (p) => fxMedal(p, pop), 3.6, 0.42, -0.15, 0.6, 300, 400);
+      if (f >= W.gold - 3) { const pop = q(easeO((f - W.gold + 3) / 7), 16); fxAt(out, `medal${pop}`, 300, 400, (p) => fxMedal(p, pop), off(cam, P(DICK), 0, 1.05, 0.25), 0.34, 0.45); }
       break;
     }
     case "munich": J.forEach((j, k) => jumper(out, cam, RIVALS[(j.who ?? 3) % RIVALS.length], (d) => P([d[0], d[1], d[2]]), j, f, t, k % 2 ? "grin" : "stern")); break;
@@ -438,8 +438,8 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
     case "ending": {
       const lie = (w: Who, z: number, expr: Expr) => jumper(out, cam, w, P, { f0: -100, dur: 30, style: "flop", h: 2.24, z }, f, t, expr);
       lie(DICK_W, 0, f >= W.copy - 2 ? "laugh" : f >= W.laziest2 - 2 ? "grin" : "smile_closed");
-      if (f >= W.made - 8) lie(RIVALS[4], -1.7, f >= W.copy - 2 ? "grin" : "smile");
-      if (f >= W.sport - 6) lie(RIVALS[6], 1.7, f >= W.copy - 2 ? "laugh" : "smile");
+      if (f >= W.made - 8) lie(RIVALS[4], -1.9, f >= W.copy - 2 ? "grin" : "smile");
+      if (f >= W.sport - 6) lie(RIVALS[6], 1.9, f >= W.copy - 2 ? "laugh" : "smile");
       dust(out, cam, f, W.made - 8, P([2.6, 0.5, -1.7]), 2, "200,220,255");
       dust(out, cam, f, W.sport - 6, P([2.6, 0.5, 1.7]), 2, "200,220,255");
       break;

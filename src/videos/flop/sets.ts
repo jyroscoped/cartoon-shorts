@@ -88,9 +88,13 @@ const buildSchool = (root: THREE.Object3D, kit: Kit) => {
 const crowdTex = () => ctex("crowdStand", 512, 512, (g, r) => {
   g.fillStyle = "#8a8478"; g.fillRect(0, 0, 512, 512);
   const cols = ["#d6323a", "#f4f1ea", "#2f6fc0", "#e8b04a", "#4a8a5a", "#c25a7a", "#3a3a44", "#f2d27a"];
-  for (let y = 8; y < 512; y += 16) for (let x = 4 + (y % 32 ? 6 : 0); x < 512; x += 12) {
-    g.fillStyle = jit(r, cols[Math.floor(r() * cols.length)], 0.1); g.fillRect(x - 4, y, 9, 7);
-    g.fillStyle = ["#f1d2b0", "#c99a6a", "#8a5a3a"][Math.floor(r() * 3)]; g.beginPath(); g.arc(x, y - 2, 3.2, 0, TAU); g.fill();
+  for (let y = 20; y < 512; y += 42) {
+    g.fillStyle = "#cfc6b4"; g.fillRect(0, y + 14, 512, 5);
+    for (let x = 10 + (y % 84 ? 14 : 0); x < 512; x += 28) {
+      if (x % 168 < 20) continue; // aisles
+      g.fillStyle = jit(r, cols[Math.floor(r() * cols.length)], 0.1); g.fillRect(x - 9, y, 19, 14);
+      g.fillStyle = ["#f1d2b0", "#c99a6a", "#8a5a3a"][Math.floor(r() * 3)]; g.beginPath(); g.arc(x, y - 4, 7, 0, TAU); g.fill();
+    }
   }
 });
 const buildStadium = (root: THREE.Object3D, kit: Kit) => {
@@ -100,7 +104,7 @@ const buildStadium = (root: THREE.Object3D, kit: Kit) => {
   apron(b, c, "#c98a5a");
   // the stands: a sloping oval bowl (open cone, seen from inside) with a roof rim and a concrete base wall
   const bowl = new THREE.CylinderGeometry(92, 52, 30, 96, 1, true).scale(1.35, 1, 1).translate(T0[0], D0 + 15.5, T0[2]);
-  b.add(bowl, lam("stands", () => ({ map: rep(crowdTex(), 40, 5), side: THREE.BackSide })));
+  b.add(bowl, lam("stands", () => ({ map: rep(crowdTex(), 24, 3.5), side: THREE.BackSide })));
   b.add(new THREE.CylinderGeometry(52.2, 52.2, 1.6, 96, 1, true).scale(1.35, 1, 1).translate(T0[0], D0 + 0.8, T0[2]), lam("standWall", () => ({ color: "#d8d0c0", side: THREE.BackSide })));
   b.add(new THREE.CylinderGeometry(93, 93, 2.4, 96, 1, true).scale(1.35, 1, 1).translate(T0[0], D0 + 31.5, T0[2]), lam("standRim", () => ({ color: "#efe6d4", side: THREE.DoubleSide })));
   // floodlight towers and flags round the rim

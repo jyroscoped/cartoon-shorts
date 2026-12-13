@@ -66,7 +66,7 @@ export const flyerAt = (j: Jump, f: number): Flyer => {
     return { c: [x, 1.05, z], roll: 0, front: false, run: f >= run0, phase: ((f - run0) / 9) % 1, lying: false };
   }
   const u = clamp01((f - j.f0) / j.dur);
-  const top = j.h + (j.style === "fail" ? 0.05 : 0.38);
+  const top = j.h + (j.style === "fail" ? 0.05 : 0.55);
   const x = -1.6 + (PIT_X0 + 1.4 + 1.6) * u, y = 1.05 + (top - 1.05) * 4 * u * (1 - u) * (u < 0.5 ? 1 : 1) + (landOf(j.h) - 1.05) * smooth((u - 0.5) * 2);
   let roll = 0;
   if (j.style === "straddle") roll = -Math.PI / 2 * smooth(u * 1.7);
@@ -196,7 +196,7 @@ const CAMS: Record<number, Key[]> = {
   // 3 the straddle: the 3/4 jump view, tracking the run, kick and roll
   3: [{ f: 159, s: track(159, JV(Sc).pos, (f) => Sc([Math.max(-5, Math.min(1.5, -1.6 - (W.kick - 4 - f) * (5 / FPS))) * 0.6, 1.5, 0]), 48, 0.03) }],
   // 4 Dick Fosbury, gangly, by the bar
-  4: [{ f: 244, s: cam(244, Sc([DICK[0] - 1.4, 1.6, DICK[2] + 4.4]), Sc([DICK[0], 1.45, DICK[2]]), 40, 0.03, 0.0022, 0.005) }],
+  4: [{ f: 244, s: cam(244, Sc([DICK[0] - 1.4, 1.5, DICK[2] + 4.8]), Sc([DICK[0], 1.15, DICK[2]]), 42, 0.03, 0.0022, 0.005) }],
   // 5 his legs get tangled: the bar comes down with him
   5: [{ f: 325, s: cam(325, JV(Sc, 0.8).pos, JV(Sc).look, 48, -0.03, 0.002, 0.004) }],
   // 6 leaning back a little, then more: the side of the bar
@@ -206,7 +206,7 @@ const CAMS: Record<number, Key[]> = {
   // 8 people laughed: the bleachers; the newspaper pops in
   8: [{ f: 554, s: cam(554, Sc([BLEACH[0] + 2, 2.4, BLEACH[2] - 7]), Sc([BLEACH[0], 1.9, BLEACH[2] + 1]), 50, 0.03, 0.002, 0.004) }],
   // 9 the bar keeps going up: close on the standard and the bar's end
-  9: [{ f: 649, s: cam(649, Sc([-1.6, 1.7, BAR_HALF + 3.2]), Sc([0, 2.0, BAR_HALF]), 44, 0.03, 0.002, 0.005) }],
+  9: [{ f: 649, s: cam(649, Sc([-3.4, 1.6, BAR_HALF + 3.6]), Sc([-0.4, 1.6, BAR_HALF - 0.2]), 48, 0.03, 0.002, 0.005) }],
   // 10 soft foam mats: the mats slide in, Fosbury lands on them
   10: [{ f: 706, s: cam(706, Sc([4.5, 2.6, 8.5]), Sc([2.0, 0.9, 0]), 50, -0.03, 0.0016, 0.004) }],
   // 11 unluckily for everyone else: the rivals watch, dismayed
@@ -215,16 +215,16 @@ const CAMS: Record<number, Key[]> = {
   13: [{ f: 1104, s: SC(1104) }],
   14: [{ f: 1233, s: SC(1233) }],
   // 15 Mexico City: the stadium wide, then the jump view for the flop
-  15: [{ f: 1366, s: cam(1366, St([-30, 16, 40]), St([0, 2, 0]), 50, 0.02, 0.0012, 0.003) },
+  15: [{ f: 1366, s: cam(1366, St([-13, 4.5, 12]), St([-6.5, 1.6, 1.0]), 50, 0.02, 0.0012, 0.003) },
     { f: W.fosbury2 - 4, cut: true, s: cam(W.fosbury2 - 4, JV(St).pos, JV(St).look, 48, 0.03, 0.0016, 0.004) }],
   // 16 gold medal: Fosbury with the medal, the stands behind
-  16: [{ f: 1516, s: cam(1516, St([DICK[0] - 1.2, 1.6, DICK[2] + 4.0]), St([DICK[0], 1.5, DICK[2]]), 42, -0.03, 0.0022, 0.005) }],
+  16: [{ f: 1516, s: cam(1516, St([DICK[0] - 1.2, 1.5, DICK[2] + 4.6]), St([DICK[0], 1.2, DICK[2]]), 42, -0.03, 0.0022, 0.005) }],
   // 17 four years later: a row of bars, everyone flopping
   17: [{ f: 1568, s: cam(1568, St([-14, 3.2, 18]), St([0, 1.5, 0]), 52, 0.02, 0.0014, 0.003) }],
   // 18 today
   18: [{ f: 1682, s: cam(1682, St([-9, 2.0, 11]), St([0.4, 1.5, 0]), 50, -0.03, 0.0016, 0.004) }],
   // 19 golden: Fosbury lying on the mat, the copycats lying beside him
-  19: [{ f: 1748, s: cam(1748, St([2.6, 2.2, 7.5]), St([2.4, 0.7, 0]), 46, 0.03, 0.0014, 0.003) }],
+  19: [{ f: 1748, s: cam(1748, St([2.4, 4.2, 8.4]), St([2.2, 0.9, 0.3]), 48, 0.03, 0.0014, 0.003) }],
 };
 
 // impact kicks: image offset flips sign every frame, decays to 0 in 7 f
