@@ -1,13 +1,11 @@
-# Original score for "A Liner That Really Sucked" (1911: HMS Hawke is sucked into the Olympic; 1912: the New York swings at
-# the Titanic), composed and synthesized here: our own striding 8-bar march in F major (108 bpm) that drops from the C
-# to the F, climbs a Bb arpeggio, steps down a C7 and lands, answered by a Dm climb, a Gm sigh and a C7 run up to the
-# high F, on horn, fife, vibes, pluck and oom-pah, following the picture: musicbox under the hook and a sour horn bend
-# on "rude" | the tune on horn for the docks, a stab on "biggest" | a drive for the Solent, a low Gm stab on the Hawke,
-# a creeping climb as the ships close, silence for "It didn't listen", an eerie climb as she slides and swings |
-# silence, then a hit on "crunch", plucks on "luckily", a falling stab on "unluckily", a sag on "sucked" | the tune
-# on vibes under the cards | a gavel hit for the court, a sag on "pay", a ledger for the shaft | the tune softly as
-# the Titanic leaves, a hit on "snapped", a climb, silence for "It missed by about a metre" | the tune home, a button
-# on "again".
+# Original score for "The Ship That Refused to Launch" (1857-58: the Great Eastern sticks on her sideways launch for
+# three months), composed and synthesized here: our own striding 8-bar march in F major (108 bpm) that leaps up the F
+# chord, sways on Bb, walks down the C7 and climbs home, answered by a Dm sigh, a Gm rise and a C7 climb to the high F,
+# on horn, fife, vibes, pluck and oom-pah, following the picture: musicbox and a thud on "refused" | the tune on horn
+# in the yard, a stab on "heavier", a sliding horn on "sideways" | a hit on "go", silence for "she stopped", creeping
+# climbs for the winches and rams, a crash on "burst", slow musicbox for the weeks | the tune on vibes under the cards,
+# a pulse at night | a long climb and a crash on "floated", a comic button on "late" | the tune at sea | home, a
+# button on "together".
 import os
 import sys
 import importlib.util
@@ -48,24 +46,24 @@ R = M.R
 _r = M._r
 Band, roll, cut, render, TARGET, oompah, snare_bar, melody = M.Band, M.roll, M.cut, M.render, M.TARGET, M.oompah, M.snare_bar, M.melody
 
-# our theme: (bar, beat, length in quarters, midi): bar 1 drops from C to A and F and back to A, 2 climbs Bb-D-F, 3 steps
-# down the C7 (C-Bb-G-E-G), 4 holds the F with a low C pickup; bar 5 climbs D-F-A-D on Dm, 6 sighs D-Bb-G on Gm, 7 runs
-# E-G-Bb-C-E up the C7 and 8 lands on the high F
+# our theme (leviathan): bar 1 leaps up the F chord F-A-C-F and falls back to C, 2 sways D-Bb-F on Bb, 3 walks down
+# the C7 (C-Bb-G-E-C), 4 sits on F and climbs A-C; bar 5 sighs D-C-A-F on Dm, 6 rises G-Bb-D on Gm, 7 climbs C-E-G-E on
+# C7 and 8 lands on the high F with a low F pickup
 THEME = [
-    (1, 0, 1.5, 72), (1, 1.5, .5, 69), (1, 2, 1, 65), (1, 3, 1, 69),
-    (2, 0, 1, 70), (2, 1, 1, 74), (2, 2, 1.5, 77), (2, 3.5, .5, 74),
-    (3, 0, 1, 72), (3, 1, .5, 70), (3, 1.5, .5, 67), (3, 2, 1, 64), (3, 3, 1, 67),
-    (4, 0, 3, 65), (4, 3, 1, 60),
-    (5, 0, 1, 62), (5, 1, 1, 65), (5, 2, 1, 69), (5, 3, 1, 74),
-    (6, 0, 1.5, 74), (6, 1.5, .5, 70), (6, 2, 2, 67),
-    (7, 0, 1, 64), (7, 1, .5, 67), (7, 1.5, .5, 70), (7, 2, 1, 72), (7, 3, 1, 76),
-    (8, 0, 3, 77), (8, 3, 1, 60),
+    (1, 0, 1, 65), (1, 1, .5, 69), (1, 1.5, .5, 72), (1, 2, 1.5, 77), (1, 3.5, .5, 72),
+    (2, 0, 1, 74), (2, 1, 1, 70), (2, 2, 1.5, 65), (2, 3.5, .5, 70),
+    (3, 0, .5, 72), (3, .5, .5, 70), (3, 1, 1, 67), (3, 2, 1, 64), (3, 3, 1, 60),
+    (4, 0, 2, 65), (4, 2, 1, 69), (4, 3, 1, 72),
+    (5, 0, 1.5, 74), (5, 1.5, .5, 72), (5, 2, 1, 69), (5, 3, 1, 65),
+    (6, 0, 1, 67), (6, 1, 1, 70), (6, 2, 2, 74),
+    (7, 0, 1, 72), (7, 1, 1, 76), (7, 2, 1, 79), (7, 3, 1, 76),
+    (8, 0, 3, 77), (8, 3, 1, 65),
 ]
 CHB = {1: ["F"] * 4, 2: ["Bb"] * 4, 3: ["C7"] * 4, 4: ["F"] * 4, 5: ["Dm"] * 4, 6: ["Gm"] * 4, 7: ["C7"] * 4, 8: ["F"] * 4}
 S = T.shot_t
 SECTIONS = [
-    ("hook", 0.0, T.FLASH), ("docks", T.FLASH, S(3)[1]), ("solent", S(4)[0], S(8)[1]), ("crunch", S(9)[0], S(11)[1]),
-    ("explain", S(12)[0], S(16)[1]), ("court", S(17)[0], S(19)[1]), ("april", S(20)[0], S(22)[1]), ("ending", S(23)[0], T.DUR),
+    ("hook", 0.0, T.FLASH), ("yard", T.FLASH, S(6)[1]), ("stuck", S(7)[0], S(13)[1]), ("explain", S(14)[0], S(16)[1]),
+    ("float", S(17)[0], S(17)[1]), ("sea", S(18)[0], S(20)[1]), ("ending", S(21)[0], T.DUR),
 ]
 ALL = [1, 2, 3, 4, 5, 6, 7, 8]
 FC = {"F": [41, 60, 65, 69], "Bb": [34, 62, 65, 70], "C7": [36, 58, 64, 67], "C": [36, 55, 64, 67], "Dm": [38, 57, 62, 65],
@@ -161,129 +159,142 @@ def build():
             b.add("pluck", I.pluck(F(m + 12), vel * 0.5, _r(), dur=0.2), t0 + k * Q / 2 + Q / 4, -0.2 * np.sin(k))
             k += 1
 
-    # ============ HOOK: an F pad and walking plucks, the first bar on musicbox, a sour horn bend on 'rude', a roll into
-    # the flash
+    # ============ HOOK: an F pad and walking plucks, bar 1 on musicbox, a timpani thud and low stab on 'refused', a sour
+    # horn bend on 'wet', ticking plucks for 'three whole months', a roll into the flash
     t0 = 0.05
     pads(b, t0, ["F"], T.FLASH - t0, 0.18, 0.3)
-    chug(t0, T.FLASH - 0.2, 0.18, (53, 60, 57, 60))
-    melody(b, "musicbox", before(theme(t0 + 0.1, [1]), w("rude") - 0.1), 0.3, 12, "musicbox", 0.1)
-    bent(b, w("rude") - 0.04, 69, 0.8, -100, 0.35, 0.34)
+    chug(t0, w("refused") - 0.1, 0.18, (53, 60, 57, 60))
+    melody(b, "musicbox", before(theme(t0 + 0.1, [1]), w("refused") - 0.1), 0.3, 12, "musicbox", 0.1)
+    drum(b, w("refused") - 0.03, 29, 0.5)
+    stab(b, w("refused") - 0.03, [29, 36, 41, 45], 0.36)
+    bent(b, w("wet") - 0.04, 69, 0.7, -100, 0.35, 0.32)
+    for k in range(6):
+        b.add("pluck", I.pluck(F(84 if k % 2 == 0 else 79), 0.2, _r(), dur=0.12), w("three") + k * Q / 2, 0.3 * (1 if k % 2 else -1))
     roll(b, T.FLASH - 0.45, T.FLASH - 0.03, 0.1, 0.4, accent=0.5)
     cut(b, T.FLASH - 0.02)
-    b.cues.append((t0, "hook: an F pad and walking plucks, the first bar on musicbox, a sour horn bend on 'rude', a roll into the flash"))
+    b.cues.append((t0, "hook: an F pad and walking plucks, bar 1 on musicbox, a thud and low stab on 'refused', a sour bend on 'wet', ticking plucks for 'three whole months', a roll into the flash"))
 
-    # ============ DOCKS: the tune on horn over a light oom-pah, glock on 'Olympic', a stab and cymbal on 'biggest'; fife
-    # joins as Captain Smith steams out
+    # ============ YARD: the tune on horn over a light oom-pah, glock on 'Brunel', a stab and cymbal on 'heavier'; a red
+    # cross stab on 'narrow'; a sliding horn on 'sideways' and a comic drop on 'sofa'; fife and a fuller band for launch day
     t1 = T.FLASH + 0.05
-    e1 = S(3)[1] - 0.06
+    e1 = w("river2") - 0.06
     band(b, t1, e1 + 0.4, 0.32, 0.22, "light", 0.2, ALL)
     th = before(theme(t1, ALL), e1 - 0.1)
     horn(b, th, 0.36)
-    melody(b, "fife", [e for e in th if e[0] >= w("captain") - 0.1], 0.2, 12, "fife", -0.1)
-    sparkle(b, w("olympic") - 0.04, (77, 81, 84), 0.3)
-    stab(b, w("biggest") - 0.03, [41, 48, 53, 57, 60], 0.38)
-    b.add("cymbal", I.cymbal(0.18, _r()), w("biggest") - 0.03)
+    sparkle(b, w("brunel") - 0.04, (77, 81, 84), 0.3)
+    stab(b, w("heavier") - 0.03, [34, 41, 46, 50, 53], 0.38)
+    b.add("cymbal", I.cymbal(0.18, _r()), w("heavier") - 0.03)
     cut(b, e1 + 0.03)
-    b.cues.append((t1, "docks: the tune on horn over a light oom-pah, glock on 'Olympic', a stab and cymbal on 'biggest', fife joins as Smith steams out"))
+    pads(b, w("river2") - 0.03, ["Dm", "Gm"], (w("so") - w("river2")) / 2, 0.16, 0.4)
+    stab(b, w("narrow") - 0.03, [38, 45, 50, 53], 0.34)
+    t1b = w("so") - 0.03
+    pads(b, t1b, ["Bb", "C7"], (w("launch") - t1b) / 2, 0.16, 0.5)
+    chug(t1b, w("launch") - 0.1, 0.16, (58, 65, 62, 65))
+    bent(b, w("sideways") - 0.04, 72, 1.2, -500, 0.25, 0.3)
+    b.add("timpani", I.timpani(F(31), 0.4, _r()), w("sofa") - 0.03)
+    t1c = w("launch") - 0.03
+    e1c = S(6)[1] - 0.06
+    band(b, t1c, e1c + 0.3, 0.38, 0.26, "drive", 0.24, [1, 2])
+    th = before(theme(t1c, [1, 2]), e1c - 0.05)
+    horn(b, th, 0.38)
+    melody(b, "fife", th, 0.22, 12, "fife", -0.1)
+    b.add("cymbal", I.cymbal(0.2, _r()), t1c)
+    cut(b, e1c + 0.03)
+    b.cues.append((t1, "yard: the tune on horn over a light oom-pah, glock on 'Brunel', a stab and cymbal on 'heavier'; a stab on 'narrow'; a sliding horn on 'sideways', a thud on 'sofa'; fife and a fuller band for launch day"))
 
-    # ============ SOLENT: a drive with the tune for the two ships, a low Gm stab on 'Hawke'; a creeping climb on
-    # 'closer and closer', a stab on 'steered', silence for "It didn't listen."; then a low eerie climb under Dm as she
-    # slides, glock on 'invisible', faster on 'swung', cut before 'crunch'
-    t2 = S(4)[0] + 0.05
-    e2 = w("closer") - 0.06
-    band(b, t2, e2 + 0.3, 0.32, 0.22, "drive", 0.2, [5, 6, 7, 8])
-    horn(b, before(theme(t2, [5, 6, 7, 8]), e2 - 0.1), 0.34)
-    stab(b, w("hawke") - 0.03, [31, 38, 43, 46, 50], 0.4)
-    drum(b, w("hawke") - 0.03, 31, 0.45)
-    cut(b, e2 + 0.03)
-    climb(w("closer") - 0.03, w("steered") - 0.08, 50, 0.2, 1, 4)
-    pads(b, w("closer") - 0.03, ["Dm"], w("steered") - w("closer"), 0.16, 0.4)
-    stab(b, w("steered") - 0.03, [38, 45, 50, 53], 0.36)
-    cut(b, w("didnt") - 0.1)
-    t3 = w("slid") - 0.03
-    pads(b, t3, ["Dm", "Gm"], (w("swung") - t3) / 2, 0.15, 0.6)
-    climb(t3, w("swung") - 0.05, 45, 0.16, 1, 6)
-    sparkle(b, w("invisible") - 0.04, (81, 84, 89), 0.26)
-    climb(w("swung") - 0.03, w("crunch") - 0.12, 52, 0.2, 1, 2)
-    cut(b, w("crunch") - 0.1)
-    b.cues.append((t2, "solent: a drive and bars 5-8 on horn for the two ships, a low Gm stab on 'Hawke'; a creeping climb on 'closer and closer', a stab on 'steered', silence for 'It didn't listen'; an eerie climb as she slides, glock on 'invisible', quicker on 'swung', cut before 'crunch'"))
-
-    # ============ CRUNCH: timpani, stab and cymbal on 'crunch', a second hit on 'holes'; hopeful plucks on 'luckily', a
-    # falling stab on 'unluckily', a low hit on 'blamed', a horn sag on 'sucked'
-    t4 = w("crunch") - 0.03
-    drum(b, t4, 29, 0.6)
-    stab(b, t4, [29, 36, 41, 48, 53], 0.46)
-    b.add("cymbal", I.cymbal(0.24, _r()), t4)
-    stab(b, w("holes") - 0.03, [34, 41, 46, 50], 0.36)
+    # ============ STUCK: a held breath on 'chains', a timpani hit on 'go', hopeful plucks on 'moved', silence for "Then she
+    # stopped, and would not move again."; a creeping climb for the winches, a stab on 'budge'; a faster climb for the rams,
+    # timpani, stab and cymbal on 'burst'; slow sad musicbox for the weeks; hopeful plucks for 'luckily', a falling stab
+    # on 'unluckily'
+    t2 = S(7)[0] + 0.05
+    pads(b, t2, ["C7"], w("go") - t2, 0.15, 0.6)
+    drum(b, w("go") - 0.03, 36, 0.45)
+    plucks(b, [(w("moved") - 0.03 + k * Q / 2, Q / 2, [65, 69, 72][k % 3]) for k in range(int((w("stopped") - w("moved")) / (Q / 2)))], 0.24)
+    stab(b, w("stopped") - 0.03, [29, 36, 41], 0.4)
+    cut(b, w("stopped") + 0.2)
+    climb(w("brunel3") - 0.03, w("budge") - 0.08, 48, 0.18, 1, 4)
+    stab(b, w("budge") - 0.03, [31, 38, 43, 46], 0.36)
+    climb(w("he") - 0.03, w("burst") - 0.1, 50, 0.2, 1, 2)
+    pads(b, w("he") - 0.03, ["Dm"], w("burst") - w("he"), 0.15, 0.4)
+    cut(b, w("burst") - 0.08)
+    drum(b, w("burst") - 0.03, 29, 0.6)
+    stab(b, w("burst") - 0.03, [29, 36, 41, 48, 53], 0.46)
+    b.add("cymbal", I.cymbal(0.24, _r()), w("burst") - 0.03)
+    t3 = S(11)[0] + 0.1
+    pads(b, t3, ["Dm", "Gm"], (S(11)[1] - t3) / 2, 0.18, 0.6)
+    melody(b, "musicbox", before(theme(t3, [5, 6], stretch=0.7), S(11)[1] - 0.1), 0.26, 0, "musicbox", 0.1)
+    cut(b, S(11)[1] - 0.06)
     t5 = w("luckily") - 0.04
     plucks(b, [(t5 + k * Q / 2, Q / 2, [65, 69, 72, 77][k % 4]) for k in range(int((w("unluckily") - t5) / (Q / 2)))], 0.24)
     pads(b, t5, ["F", "Bb"], (w("unluckily") - t5) / 2, 0.16, 0.5)
+    sparkle(b, w("stronger") - 0.05, (77, 81, 84, 89), 0.28)
     cut(b, w("unluckily") - 0.06)
     stab(b, w("unluckily") - 0.03, [41, 48, 53, 56], 0.38, fall=3.0)
-    pads(b, w("unluckily") + 0.3, ["Dm", "Gm"], (w("sucked") - w("unluckily") - 0.3) / 2, 0.15, 0.6)
-    drum(b, w("blamed") - 0.03, 31, 0.4)
-    bent(b, w("sucked") - 0.04, 65, 1.1, -200, 0.3, 0.34)
-    cut(b, S(11)[1] - 0.06)
-    b.cues.append((t4, "crunch: timpani, stab and cymbal on 'crunch', a hit on 'holes'; hopeful plucks on 'luckily', a falling stab on 'unluckily', a low thud on 'blamed', a horn sag on 'sucked'"))
+    pads(b, w("unluckily") + 0.3, ["Dm", "Gm"], (S(13)[1] - w("unluckily") - 0.3) / 2, 0.15, 0.6)
+    drum(b, w("stopped2") - 0.03, 31, 0.4)
+    cut(b, S(13)[1] - 0.06)
+    b.cues.append((t2, "stuck: a held chord on 'chains', a hit on 'go', hopeful plucks on 'moved', a low stab and silence for 'she stopped'; a creeping climb for the winches, a stab on 'budge'; a faster climb, timpani, stab and cymbal on 'burst'; slow musicbox for the weeks; hopeful plucks and glock for 'luckily', a falling stab on 'unluckily'"))
 
-    # ============ EXPLAIN: the tune on vibes over soft pads and a pluck under the cards; glock on 'gap', 'shoots' and
-    # 'less', a stab on 'shoved', a low hit on 'pull'
-    t6 = S(12)[0] + 0.1
-    e6 = S(16)[1] - 0.1
-    melody(b, "vibes", before(theme(t6, ALL + ALL, stretch=1.1), e6), 0.22, 0, "vibes")
+    # ============ EXPLAIN: the tune on vibes over soft pads under the two cards, a heavy timpani on 'hardest', a glissando
+    # of plucks on 'slides'; the night: low pads and a pulse, a hit on 'push'
+    t6 = S(14)[0] + 0.1
+    e6 = S(15)[1] - 0.1
+    melody(b, "vibes", before(theme(t6, ALL, stretch=1.15), e6), 0.22, 0, "vibes")
     pads(b, t6, ["F", "Bb", "C7", "F", "Dm", "Gm", "C7", "F"], (e6 - t6) / 8, 0.2, 0.8)
     chug(t6, e6, 0.12, (53, 60))
-    for key in ("gap", "shoots", "less"):
-        sparkle(b, w(key) - 0.05, (77, 81, 84, 89), 0.28)
-    stab(b, w("shoved") - 0.03, [34, 41, 46, 50], 0.34)
-    drum(b, w("pull") - 0.03, 29, 0.45)
+    sparkle(b, w("grips") - 0.05, (77, 81, 84), 0.26)
+    drum(b, w("hardest") - 0.03, 29, 0.5)
+    for k in range(8):
+        b.add("pluck", I.pluck(F(65 + k * 2), 0.2, _r(), dur=0.18), w("slides") + k * 0.06, 0.2 * np.sin(k))
     cut(b, e6 + 0.06)
-    b.cues.append((t6, "explain: the tune on vibes over soft pads and a pluck under the cards, glock on 'gap', 'shoots' and 'less', a stab on 'shoved', a low hit on 'pull'"))
+    t7 = S(16)[0] + 0.05
+    e7 = S(16)[1] - 0.06
+    pads(b, t7, ["Dm", "C7"], (e7 - t7) / 2, 0.16, 0.5)
+    k = 0
+    while t7 + k * Q < e7 - 0.05:
+        b.add("timpani", I.timpani(F(38 if k % 2 == 0 else 33), 0.22, _r()), t7 + k * Q)
+        k += 1
+    stab(b, w("push2") - 0.03, [38, 45, 50], 0.32)
+    cut(b, e7)
+    b.cues.append((t6, "explain: the tune on vibes under the two cards, glock on 'grips', timpani on 'hardest', a run of plucks on 'slides'; the night: low pads, a timpani pulse, a stab on 'push'"))
 
-    # ============ COURT: a gavel hit (timpani and stab) on 'court', a falling stab on 'pay'; a ledger of plucks for the
-    # borrowed shaft and a sag on 'delaying'; bars 5-8 slow on horn for April
-    t7 = S(17)[0] + 0.05
-    drum(b, w("court") - 0.03, 36, 0.5)
-    stab(b, w("court") - 0.03, [36, 43, 48, 52], 0.36)
-    pads(b, t7 + 0.4, ["Gm", "C7"], (w("pay") - t7 - 0.4) / 2, 0.15, 0.5)
-    stab(b, w("pay") - 0.03, [41, 48, 53, 57], 0.38, fall=2.0)
-    cut(b, S(17)[1] - 0.06)
-    t8 = S(18)[0] + 0.1
-    pads(b, t8, ["F", "Dm", "Bb", "C7"], (w("delaying") - t8) / 4, 0.15, 0.6)
-    for k in range(10):
-        b.add("pluck", I.pluck(F([53, 57, 60, 62, 65][k % 5]), 0.2, _r(), dur=0.2), w("borrowed") + k * Q / 3, 0.2 * np.sin(k))
-    sparkle(b, w("shaft") - 0.04, (77, 81, 84), 0.26)
-    bent(b, w("delaying") - 0.04, 65, 1.0, -120, 0.3, 0.3)
-    cut(b, S(18)[1] - 0.06)
-    t9 = S(19)[0] + 0.05
-    e9 = S(19)[1] - 0.05
-    horn(b, before(theme(t9, [5, 6], stretch=0.75), e9), 0.3)
-    pads(b, t9, ["Dm", "Gm"], (e9 - t9) / 2, 0.18, 0.6)
-    cut(b, e9 + 0.04)
-    b.cues.append((t7, "court: a gavel hit on 'court', a falling stab on 'pay'; a ledger of plucks for the borrowed shaft, glock on 'shaft', a sag on 'delaying'; bars 5-6 on horn for April"))
+    # ============ FLOAT: a long climb under the last push from 'last', a roll into 'floated' with stab and cymbal, then
+    # the band in full with the tune; a two-note comic button on 'late'
+    t8 = S(17)[0] + 0.05
+    climb(t8, w("floated") - 0.3, 48, 0.2, 1, 3)
+    pads(b, t8, ["C7"], w("floated") - t8, 0.18, 0.6)
+    roll(b, w("floated") - 0.6, w("floated") - 0.05, 0.12, 0.5, accent=0.6)
+    stab(b, w("floated") - 0.03, [41, 48, 53, 57, 65], 0.46)
+    b.add("cymbal", I.cymbal(0.26, _r()), w("floated") - 0.03)
+    drum(b, w("floated") - 0.03, 29, 0.55)
+    e8 = w("late") - 0.06
+    band(b, w("floated") + 0.02, e8 + 0.3, 0.36, 0.24, "drive", 0.22, [1, 2])
+    horn(b, before(theme(w("floated") + 0.02, [1, 2]), e8 - 0.05), 0.38)
+    cut(b, e8 + 0.02)
+    b.add("pluck", I.pluck(F(60), 0.36, _r(), dur=0.3), w("late") - 0.04, 0.0)
+    b.add("pluck", I.pluck(F(53), 0.4, _r(), dur=0.6), w("late") + 0.3, 0.0)
+    b.cues.append((t8, "float: a long climb from 'last', a roll into 'floated' with stab, cymbal and timpani, the band in full; a two-note comic button on 'late'"))
 
-    # ============ APRIL: the tune softly on horn as the Titanic passes the New York, a hit and cymbal on 'snapped', a
-    # quick climb as she swings, silence for "It missed by about a metre."
-    t10 = S(20)[0] + 0.05
-    e10 = w("snapped") - 0.06
-    band(b, t10, e10 + 0.3, 0.28, 0.2, "light", 0.18, [7, 8, 1, 2])
-    horn(b, before(theme(t10, [7, 8, 1, 2]), e10 - 0.1), 0.32)
-    cut(b, e10 + 0.03)
-    stab(b, w("snapped") - 0.03, [36, 43, 48, 52, 58], 0.42)
-    b.add("cymbal", I.cymbal(0.2, _r()), w("snapped") - 0.03)
-    drum(b, w("snapped") - 0.03, 36, 0.45)
-    climb(w("snapped") + 0.3, w("missed") - 0.15, 52, 0.2, 1, 2)
-    cut(b, w("missed") - 0.12)
-    b.cues.append((t10, "april: the tune softly on horn as the Titanic passes the New York, a hit and cymbal on 'snapped', a quick climb as it swings, silence for 'It missed by about a metre'"))
+    # ============ SEA: bars 5-8 broad on horn and fife over the oom-pah at sea, glock on 'special' and 'telegraph'; the map
+    # card with plucks
+    t9 = S(18)[0] + 0.1
+    e9 = S(20)[1] - 0.08
+    band(b, t9, e9 + 0.3, 0.3, 0.22, "light", 0.18, [5, 6, 7, 8])
+    th = before(theme(t9, [5, 6, 7, 8], stretch=1.0), e9 - 0.1)
+    horn(b, th, 0.34)
+    sparkle(b, w("special") - 0.05, (77, 81, 84, 89), 0.28)
+    sparkle(b, w("telegraph") - 0.05, (81, 84, 89), 0.24)
+    cut(b, e9 + 0.03)
+    b.cues.append((t9, "sea: bars 5-8 on horn over the oom-pah at sea, glock on 'special' and 'telegraph'"))
 
-    # ============ ENDING: the tune home on horn and fife over the oom-pah from 'shown everyone the trick', a stab and
-    # cymbal on 'again', a two-note button
-    t11 = w("olympic4") - 0.03
-    stop = w("again") - 0.03
+    # ============ ENDING: the tune home on horn and fife over the oom-pah, a stab and cymbal on 'together', a two-note button
+    t11 = S(21)[0] + 0.05
+    stop = w("together") - 0.03
     band(b, t11, stop, 0.32, 0.22, "light", 0.2, ALL)
-    th = before(theme(t11, [5, 6, 7, 8], stretch=0.8), stop - 0.1)
+    th = before(theme(t11, [1, 2, 3, 4], stretch=0.85), stop - 0.1)
     horn(b, th, 0.36)
-    melody(b, "fife", [e for e in th if e[0] >= w("little") - 0.1], 0.2, 12, "fife", -0.1)
+    melody(b, "fife", [e for e in th if e[0] >= w("ended") - 0.1], 0.2, 12, "fife", -0.1)
+    sparkle(b, w("tying") - 0.05, (77, 81, 84, 89), 0.26)
     cut(b, stop)
     stab(b, stop, [41, 48, 53, 57, 65], 0.44)
     b.add("cymbal", I.cymbal(0.24, _r()), stop)
@@ -292,7 +303,7 @@ def build():
     b.add("pluck", I.pluck(F(65), 0.55, _r(), dur=0.9), d + 0.15, 0.0)
     b.add("pad", I.pad([F(m) for m in FC["F"]], max(0.5, T.DUR - d - 0.3), 0.3, _r(), att=0.05), d + 0.15)
     drum(b, d + 0.15, 29, 0.4)
-    b.cues.append((t11, "ending: the tune home on horn and fife from 'shown everyone the trick', a stab and cymbal on 'again', a two-note button"))
+    b.cues.append((t11, "ending: the tune home on horn and fife, glock on 'tying', a stab and cymbal on 'together', a two-note button"))
 
     end = np.ones(N)
     a = ns(T.DUR - 0.2)

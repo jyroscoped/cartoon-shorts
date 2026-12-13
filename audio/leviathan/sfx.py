@@ -1,10 +1,8 @@
-# Every sound effect + ambience bed of "A Liner That Really Sucked" (1924: Flettner's schooner swaps its sails for two
-# spinning towers) as a cue list timed to the picture (timeline.py), rendered into one stereo SFX stem with the shared
-# rules of audio/sfx.py (events placed SFX_DB = -6 dB under their naive level, beds not reduced). The harbour, the open
-# sea and the deck, the canvas coming down, the towers rising and humming round, the crowd, the ships' horns, the
-# football and the fuel drums are synthesized here.
-
-
+# Every sound effect + ambience bed of "The Ship That Refused to Launch" (1857-58: the Great Eastern sticks on her
+# sideways launch for three months) as a cue list timed to the picture (timeline.py), rendered into one stereo SFX stem
+# with the shared rules of audio/sfx.py (events placed SFX_DB = -6 dB under their naive level, beds not reduced). The
+# Thames shipyard, the crowd, the chain drum, the capstan, the hydraulic rams and the burst, the night yard, the big
+# splash, the open Atlantic and the cable running out are synthesized here.
 import os
 import sys
 import importlib.util
@@ -712,9 +710,43 @@ def swish(r, dur=0.7, lo=500, hi=2600):
     return G.whoosh(dur, r, dur * 0.45, lo, hi, 0.9, dur * 0.3, 0.2)
 
 
+def ram_press(r, dur=2.0):
+    """a hydraulic ram pressing: a pump's slow clanks over a rising hydraulic whine and a groan of the hull"""
+    t = tt(dur)
+    whine = np.sin(2 * np.pi * np.cumsum(220 + 160 * t / dur) / SR) * 0.05 * np.interp(t, [0, 0.3, dur], [0, 1, 1])
+    y = whine + G.creak(dur, r, 30, 55, HULL, scale=0.8)[: len(t)] * 0.5
+    k = 0.1
+    while k < dur - 0.2:
+        c = pump_stroke(r) * 0.4; i = ns(k); y[i:i + len(c)] += c[: len(y) - i]
+        k += 0.55
+    return fades(y, 0.05, 0.2)
+
+
+def yard_bed(dur, r, level=1.0):
+    """the shipyard by the Thames: lapping, a breeze, distant hammers, gulls"""
+    return harbour_bed(dur, r, level)
+
+
+def night_bed(dur, r):
+    """the yard at night: crickets, water, a lantern's hiss"""
+    t = tt(dur)
+    return mx(st(G.crickets(dur, r, 2)) * 0.4, lapping(dur, r, 0.5), st(hp(r.standard_normal(len(t)), 3000, 2) * 0.01))
+
+
+def capstan_walk(dur, r):
+    """men walking a capstan round: pawls clicking, boots, the chain grinding"""
+    y = G.chain_groan(dur, r, 0.4, 0.9, 14, 22)[: ns(dur)] * 0.5
+    k = 0.15
+    while k < dur - 0.1:
+        c = G.clink(r, 1900, 0.04, 0.8) * 0.3; i = ns(k); y[i:i + len(c)] += c[: len(y) - i]
+        c = G.stroll_step(r, 0.4) * 0.3; i = ns(k + 0.2); y[i:i + len(c)] += c[: len(y) - i]
+        k += 0.42
+    return fades(y, 0.1, 0.2)
+
+
 def cues():
     C = []
-    R = rng(1911)
+    R = rng(1857)
     rr = lambda: rng(int(R.integers(1 << 30)))
     add = C.append
     fr = T.fr
@@ -722,12 +754,13 @@ def cues():
     S = lambda i: T.SHOTS[i]
 
     # ------------------------------------------------ beds (not reduced): one bed per place, merged across shots
-    PLACE = {1: "harbour", 2: "harbour", 3: "harbour", 4: "sea", 5: "sea", 6: "sea", 7: "sea", 8: "sea", 9: "sea", 10: "sea", 11: "sea",
-             12: "card", 13: "card", 14: "card", 15: "card", 16: "card", 17: "court", 18: "yard", 19: "card", 20: "harbour", 21: "harbour",
-             22: "harbour", 23: "golden"}
-    GEN = {"harbour": (harbour_bed, -31, "Southampton docks: lapping, gulls, a breeze"), "sea": (sea_bed, -30, "the Solent: open water"),
-           "card": (card_bed, -37, "the explainer cards"), "court": (office_bed, -34, "the courtroom: a quiet room, a clock"),
-           "yard": (lambda d, r: machinery(d, r, 0.6), -31, "the shipyard: machinery and clanks"), "golden": (golden_bed, -33, "the docks at golden hour")}
+    PLACE = {1: "yard", 2: "yard", 3: "card", 4: "yard", 5: "card", 6: "crowd", 7: "yard", 8: "yard", 9: "river", 10: "yard", 11: "golden",
+             12: "yard", 13: "yard", 14: "card", 15: "card", 16: "night", 17: "crowd", 18: "sea", 19: "sea", 20: "card", 21: "golden"}
+    GEN = {"yard": (yard_bed, -31, "the Thames shipyard: lapping, gulls, far hammers"), "card": (card_bed, -37, "the explainer cards"),
+           "crowd": (lambda d, r: mx(yard_bed(d, r), st(B._murmur(d, r, 14))), -29, "launch day: the yard packed with a chattering crowd"),
+           "river": (lambda d, r: lapping(d, r, 1.2), -30, "on the barge: water slapping the hull"),
+           "golden": (golden_bed, -33, "evening: a soft breeze, birds"), "night": (night_bed, -33, "the yard at night: crickets, water"),
+           "sea": (sea_bed, -30, "the open Atlantic: swell and wind")}
     spans = []
     for i in sorted(PLACE):
         a, b = S(i)[0], S(i)[1]
@@ -757,86 +790,80 @@ def cues():
         if T.XFADE[i]:
             ev(S(i)[0], "whoosh_xfade", f"crossfade into shot {i}", lambda r: G.whoosh(0.8, r, 0.32, 300, 1600, 0.9, 0.22, 0.1), -18, 0.15, 0.32)
 
-    # 1 the hook: the liner glides past the rowing boat, which is drawn in
-    ev(4, "gull", "a gull over the docks", lambda r: gull(r, 1650), -24, 0.3)
-    ev(14, "oar", "the rower's oars", oar, -22, 0.1)
-    span(0, S(1)[1], "engines", "the liner's engines, a deep throb", lambda d, r: lp(machinery(d, r, 0.8), 300, 2), -27)
-    ev(W["rude"] - 4, "slurp", "the boat is pulled sideways: a sucking slide and a slap of water", lambda r: am(slide_down(r, 0.7, 900, 300) * 0.5, splash(r, 0.6, 3000)), -17, 0.15)
-    # 2 the biggest ship in the world
-    span(S(2)[0], W["biggest"] - 4, "murmur", "the quay crowd chattering", lambda d, r: B._murmur(d, r, 8), -27)
-    ev(W["olympic"] - 6, "horn", "the Olympic's deep horn", lambda r: big_horn(r, 2.0), -17, 0.4)
-    ev(W["biggest"] - 4, "gasp", "the crowd looks up and gasps", lambda r: gasp(1.0, r), -19, 0.2)
-    ev(W["world"] - 6, "chime", "a sparkle over the funnels", lambda r: chime(r), -24, 0.3)
-    # 3 Captain Smith; she steams out
-    ev(W["captain"] - 3, "bell", "the ship's bell", lambda r: bell(r, 2, 0.4), -22, 0.3)
-    ev(W["steamed"] - 4, "horn", "the horn as she casts off", lambda r: big_horn(r, 1.6), -18, 0.4)
-    ev(W["out"], "cheer", "the crowd cheers her off", lambda r: B._cheer(1.6, r), -21, 0.2)
-    # 4 HMS Hawke
-    span(S(4)[0], S(11)[1], "engines", "engines at sea", lambda d, r: lp(machinery(d, r, 0.6), 300, 2), -29)
-    ev(W["hms"] - 4, "horn", "the cruiser's sharper whistle", lambda r: horn_toot(r, 520, 0.6), -21, 0.4)
-    ev(S(4)[0] + 8, "bow_wave", "the bow cutting a wave", lambda r: splash(r, 1.0, 3000), -22, 0.15)
-    # 5 closer and closer
-    ev(W["closer"] - 6, "swell", "the water squeezing between the hulls", lambda r: swell(r, 1.4, 380, 1100), -20, 0.2)
-    ev(W["closer2"] - 2, "swell", "and closer", lambda r: swell(r, 1.2, 420, 1250), -20, 0.2)
-    # 6 the wheel hauled hard over; it doesn't listen
-    span(W["steered"] - 4, W["didnt"] - 2, "wheel", "the wheel spun hard: creaking spokes", lambda d, r: G.creak(d, r, 90, 160), -20)
-    ev(W["didnt"] - 2, "boing", "the red cross pops up", lambda r: am(pop(r, 900), boing(r, 0.7) * 0.6), -18, 0.15)
-    # 7 slid sideways on an invisible rope
-    ev(W["slid"] - 4, "slide", "the cruiser sliding sideways", lambda r: am(swish(r, 0.9, 300, 1400), slide_down(r, 0.9, 500, 250) * 0.4), -19, 0.15)
-    ev(W["invisible"] - 2, "rope", "the invisible rope reels in", lambda r: zip_up(r, 0.6), -20, 0.15)
-    # 8 she swings her nose straight at the Olympic
-    ev(W["swung"] - 4, "alarm", "the alarm bell rings", lambda r: bell(r, 6, 0.12), -19, 0.3)
-    ev(W["straight"] - 4, "gasp", "the passengers gasp", lambda r: gasp(0.9, r), -18, 0.2)
-    # 9 crunch
-    ev(W["crunch"] - 1, "crunch", "the ram punches into the hull: a boom, tearing steel, a splash", lambda r: am(slam(r), shatter(r) * 0.5, G.bolt_snap(r) * 0.6, G.splash_big(r) * 0.5), -10, 0.35)
-    ev(W["crunch"] + 6, "debris", "plates clanking down", lambda r: am(G.rattle(1.0, r, 30, heavy=True), thump(r) * 0.5), -19, 0.2)
-    ev(W["holes"] - 4, "clank", "a last plate falls in the water", lambda r: am(G.clink(r), plop(r, 1.2)), -20, 0.2)
-    # 10 luckily: afloat
-    ev(W["stayed"] - 6, "swell", "the ships settle in the water", lambda r: swell(r, 1.6, 300, 900), -21, 0.2)
-    ev(W["afloat"], "bubbles", "bubbles at the waterline", lambda r: bubbles_diver(r, 1.2), -24, 0.1)
-    # 11 the navy blames the Olympic; she sucked them in
-    ev(W["blamed"] - 2, "harrumph", "the commander points", lambda r: G.oof(r, "ugh"), -20, 0.1)
-    ev(W["sucked"] - 4, "suck", "a big sucking slurp", lambda r: am(slide_down(r, 0.8, 1200, 200), swish(r, 0.6, 300, 1200) * 0.6), -17, 0.15)
-    # 12-16 the cards
-    for i in (12, 13, 14, 15, 16):
-        ev(S(i)[0] + 2, "pop", f"card {i}", pop, -18, 0.1, 0.0, "card_pop")
-    span(W["water"] - 4, S(12)[1], "flow", "water flowing through the gap, speeding up", lambda d, r: trickle(r, d), -24)
-    ev(W["speeds"] - 3, "zoom", "the water speeds up", lambda r: G.whoosh(0.9, r, 0.4, 600, 3000, 1.0, 0.3, 0.4), -20, 0.1)
-    span(W["put"], W["thumb"] + 6, "hose", "the hose flopping out", lambda d, r: trickle(r, d), -23)
-    ev(W["thumb"] + 6, "spray", "a thumb on the hose: the water shoots", lambda r: fan(1.4, r, 1.0, 1.0), -20, 0.15)
-    ev(W["pushes"] - 3, "push", "the slow side pushes", lambda r: am(thump(r), rub(r, 0.5, 6.0) * 0.4), -20, 0.1)
-    ev(W["less"] - 2, "pop", "the little arrows", lambda r: pop(r, 1800), -22, 0.1)
-    ev(W["raced"] - 4, "rush", "the water racing between", lambda r: G.whoosh(1.3, r, 0.5, 600, 3200, 1.0, 0.3, 0.4), -19, 0.1)
-    ev(W["shoved"] - 3, "shove", "the sea shoves the small ship in", lambda r: am(swish(r, 0.5, 700, 3000), thump(r) * 0.6), -18, 0.15)
-    ev(W["bigger"] - 2, "pop", "small pull", lambda r: pop(r, 1500), -21, 0.1)
-    ev(W["harder"] - 2, "boom", "big pull", lambda r: am(thump(r), swish(r, 0.6, 200, 1200)), -18, 0.15)
-    # 17 the court
-    ev(W["agreed"] - 3, "gavel", "the gavel", knock, -16, 0.25)
-    ev(W["pay"] - 3, "gavel", "the gavel again", knock, -15, 0.25)
-    ev(W["pay"] + 1, "coins", "the money bag lands", lambda r: coin(r, 4), -19, 0.2)
-    # 18 the shaft swung across; 19 the calendar
-    ev(W["borrowed"] - 4, "crane", "the crane winching", lambda r: whir(r, 2.2), -22, 0.15)
-    ev(W["shaft"] + 30, "clank", "the shaft set down", lambda r: am(drum_clunk(r), thump(r) * 0.5), -19, 0.2)
-    ev(S(19)[0] + 2, "pop", "card 19", pop, -18, 0.1, 0.0, "card_pop")
+    # 1 the hook: Brunel shoves the hull, it refuses
+    ev(6, "gull", "a gull over the yard", lambda r: gull(r, 1650), -25, 0.3)
+    ev(W["once"] - 4, "shove", "Brunel's shoulder against the hull: a dull push", G.push_thump, -18, 0.1)
+    ev(W["refused"] - 2, "groan", "the hull groans and doesn't move", lambda r: am(G.creak(0.9, r, 25, 40, HULL, scale=1.0), thump(r) * 0.6), -15, 0.2)
+    ev(W["wet"] - 2, "oof", "Brunel: oof", lambda r: G.oof(r, "oof"), -19, 0.1)
     for k in range(3):
-        ev(W["delaying"] + 8 + 10 * k, "page", "a calendar page torn off", lambda r: swish(r, 0.4, 1500, 5000), -21, 0.1, 0.0, "page")
-    # 20 April: the Titanic leaves
-    ev(W["april"] - 2, "gull", "a gull", lambda r: gull(r, 1500), -25, 0.3)
-    ev(W["titanic2"] - 6, "horn", "the Titanic's horn", lambda r: big_horn(r, 2.0), -18, 0.4)
-    ev(W["finally"], "cheer", "the crowd waves her off", lambda r: B._cheer(1.8, r), -21, 0.2)
-    # 21 the New York's ropes snap
-    span(S(21)[0], W["snapped"] - 2, "creak", "the mooring ropes straining", lambda d, r: G.creak(d, r, 60, 120), -23)
-    ev(W["snapped"] - 1, "snap", "the ropes snap: whip cracks", lambda r: am(G.chain_whip(r), G.bolt_snap(r) * 0.7), -12, 0.3)
-    ev(W["snapped"] + 5, "snap", "another rope goes", lambda r: G.chain_whip(r), -15, 0.3)
-    ev(W["swung2"] - 4, "gasp", "the quay gasps", lambda r: gasp(1.1, r), -18, 0.2)
-    ev(W["right"] - 4, "swell", "the stern swinging through the water", lambda r: swell(r, 1.4, 300, 900), -19, 0.2)
-    # 22 missed by about a metre
-    ev(W["missed"] - 2, "whoosh", "the hull slides past", lambda r: G.whoosh(1.2, r, 0.5, 200, 1400, 1.0, 0.4, 0.3), -18, 0.15)
-    ev(W["metre"] - 2, "phew", "a relieved whistle", lambda r: slide_down(r, 0.5, 1200, 800), -22, 0.1)
-    # 23 golden: the rowing boat drawn in again
-    ev(S(23)[0] + 8, "gull", "a gull", lambda r: gull(r, 1400), -25, 0.3)
-    span(S(23)[0], T.TOTAL - 10, "engines", "the liner's engines", lambda d, r: lp(machinery(d, r, 0.7), 300, 2), -28)
-    ev(W["again"] - 2, "bonk", "the boat bonks the hull", lambda r: am(knock(r), boing(r, 0.8) * 0.5), -16, 0.2)
+        ev(W["three"] + 8 * k, "page", "a calendar page torn off", lambda r: swish(r, 0.4, 1500, 5000), -22, 0.1, 0.0, "page")
+    # 2 the yard; Brunel
+    span(S(2)[0], W["brunel"] - 4, "hammers", "the yard at work: riveters hammering", lambda d, r: lp(crackle(r, d, 6, 1500), 4000, 1) * 0.6, -26)
+    ev(W["brunel"] - 3, "chime", "a sparkle by Brunel", lambda r: chime(r), -24, 0.3)
+    # 3-5 cards and the narrow river
+    ev(S(3)[0] + 2, "pop", "card 3", pop, -18, 0.1, 0.0, "card_pop")
+    ev(W["fields"] - 4, "whistle", "a referee's whistle for the pitches", lambda r: am(G.clink(r, 2900, 0.25, 0.6), slide_down(r, 0.3, 2900, 2700) * 0.5), -21, 0.1)
+    ev(W["heavier"] - 3, "boom", "the weight arrow thuds down", lambda r: am(thump(r), swish(r, 0.6, 200, 1200)), -18, 0.15)
+    ev(W["narrow"] - 2, "boing", "the red cross pops up", lambda r: am(pop(r, 900), boing(r, 0.7) * 0.6), -18, 0.15)
+    ev(S(5)[0] + 2, "pop", "card 5", pop, -18, 0.1, 0.0, "card_pop")
+    ev(W["sideways"] - 2, "slide", "the ship slides sideways down the slope", lambda r: am(swish(r, 0.9, 300, 1400), slide_down(r, 0.9, 500, 250) * 0.4), -19, 0.15)
+    ev(W["sofa"] - 4, "plop", "into the water", lambda r: splash(r, 0.7, 3000), -20, 0.15)
+    # 6 launch day: the crowd
+    ev(W["crowds"] - 2, "cheer", "the crowd cheers", lambda r: B._cheer(1.8, r), -20, 0.2)
+    ev(W["day"] - 6, "horn", "a steam whistle in the yard", lambda r: big_horn(r, 1.2), -21, 0.4)
+    # 7 the chains let go; she moves a few feet
+    ev(W["go"] - 3, "hammer", "the hammer knocks the brake off", lambda r: G.hammer_hit(r, 1.2), -14, 0.25)
+    span(W["go"], S(7)[1], "drum_spin", "the drum spinning, chain running out", lambda d, r: am(G.rattle(d, r, 40, heavy=True), G.chain_groan(d, r, 0.3, 0.8, 18, 30)[: ns(d)] * 0.4), -20)
+    ev(W["moved"] - 4, "slide", "the hull grinds a few feet down the ways", lambda r: am(G.creak(1.2, r, 40, 70, HULL, scale=1.2), scrape(r, 1.0) * 0.6), -15, 0.2)
+    # 8 she stops
+    ev(W["stopped"] - 2, "stop", "a dead thud as she stops", lambda r: am(thump(r), G.creak(0.5, r, 30, 20, HULL, scale=1.0) * 0.6), -14, 0.25)
+    ev(W["stopped"] + 4, "gasp", "the crowd gasps", lambda r: gasp(1.0, r), -20, 0.2)
+    ev(W["not"] - 2, "boing", "the red cross", lambda r: am(pop(r, 900), boing(r, 0.7) * 0.6), -18, 0.15)
+    # 9 the winches
+    span(S(9)[0], W["didnt"] - 2, "capstan", "men walking the capstan round, the chain grinding", capstan_walk, -19)
+    ev(W["budge"] - 3, "stall", "the capstan jams: a clank, a groan", lambda r: am(drum_clunk(r), G.creak(0.6, r, 40, 20, HULL) * 0.6), -16, 0.2)
+    ev(W["budge"] - 3, "boing", "the red cross", lambda r: am(pop(r, 900), boing(r, 0.7) * 0.6), -19, 0.15)
+    # 10 the hydraulic rams burst
+    span(W["hydraulic"] - 4, W["burst"] - 2, "ram", "a hydraulic ram pumping, the hull groaning", lambda d, r: ram_press(r, d), -19)
+    ev(W["burst"] - 1, "burst", "the ram bursts: a metal bang, a hiss and a spray of water", lambda r: am(slam(r) * 0.8, hiss(r, 1.4) * 0.6, G.bolt_snap(r) * 0.7, splash(r, 0.8, 4000) * 0.5), -10, 0.35)
+    ev(W["burst"] + 4, "yelp", "the foreman yelps", lambda r: G.oof(r, "ugh"), -18, 0.1)
+    # 11 week after week
+    ev(S(11)[0] + 10, "sigh", "Brunel sighs", lambda r: G.oof(r, "ugh"), -22, 0.1)
+    for k in range(3):
+        ev(W["week"] + 10 * k, "page", "calendar pages", lambda r: swish(r, 0.4, 1500, 5000), -22, 0.1, 0.0, "page")
+    # 12 luckily: the Birmingham rams
+    ev(W["stronger"] - 3, "clank", "the new rams set down: a heavy clank", lambda r: am(drum_clunk(r), thump(r) * 0.4), -17, 0.2)
+    ev(W["rams2"] - 3, "chime", "a sparkle on the new rams", lambda r: chime(r), -23, 0.3)
+    # 13 unluckily: an inch and stuck again
+    span(W["every"] - 4, W["stopped2"] - 2, "ram", "the new rams shove", lambda d, r: ram_press(r, d), -18)
+    ev(W["stopped2"] - 2, "stop", "she stops again", lambda r: am(thump(r), G.creak(0.6, r, 30, 20, HULL)), -15, 0.2)
+    # 14-15 the cards
+    ev(S(14)[0] + 2, "pop", "card 14", pop, -18, 0.1, 0.0, "card_pop")
+    ev(W["grips"] - 3, "grip", "the rough surfaces lock: a crunchy grip", lambda r: crackle(r, 0.35, 120, 2500), -21, 0.1)
+    ev(W["moving"] - 2, "glide", "the block glides", lambda r: swish(r, 0.7, 500, 2200), -21, 0.1)
+    ev(S(15)[0] + 2, "pop", "card 15", pop, -18, 0.1, 0.0, "card_pop")
+    ev(W["shoving"] - 2, "strain", "pushing the fridge: a strained grunt", lambda r: G.oof(r, "ugh"), -20, 0.1)
+    ev(W["hardest"] - 3, "scrape", "the fridge scrapes an inch", lambda r: scrape(r, 0.5), -19, 0.1)
+    ev(W["slides"] - 3, "glide", "the fridge glides", lambda r: am(swish(r, 0.9, 400, 2000), rub(r, 0.8, 8.0) * 0.3), -19, 0.1)
+    # 16 night
+    span(S(16)[0], S(16)[1], "ram", "the rams pumping at night", lambda d, r: ram_press(r, d), -20)
+    ev(W["push2"] - 3, "groan", "the hull groans", lambda r: G.creak(0.8, r, 25, 40, HULL, scale=1.0), -17, 0.2)
+    # 17 at last she floats
+    span(W["last"] - 4, W["floated"] - 6, "slide", "the hull sliding all the way down the ways", lambda d, r: am(G.creak(d, r, 35, 90, HULL, scale=1.1), lp(colored(ns(d), r, 1.0), 500, 2) * 0.4), -16)
+    ev(W["floated"] - 6, "splash", "a huge splash as she floats", lambda r: am(G.splash_big(r), splash(r, 1.4, 2500) * 0.8), -10, 0.35)
+    ev(W["floated"] + 2, "cheer", "the crowd roars", lambda r: B._cheer(2.4, r), -16, 0.2)
+    ev(W["floated"] + 10, "horn", "ships' whistles salute", lambda r: big_horn(r, 1.8), -20, 0.4)
+    ev(W["late"] - 2, "phew", "Brunel laughs, exhausted", lambda r: laugh(0.9, r, 1), -21, 0.1)
+    # 18-20 at sea; the cable
+    ev(S(18)[0] + 10, "gull", "a gull at sea", lambda r: gull(r, 1450), -25, 0.3)
+    span(S(18)[0], S(19)[1], "paddles", "the paddle wheels churning", lambda d, r: lp(machinery(d, r, 0.6), 400, 2), -27)
+    span(W["cable"] - 4, S(19)[1], "cable", "the cable running out over the sheave", lambda d, r: am(G.chain_groan(d, r, 0.3, 0.6, 20, 26)[: ns(d)], hp(r.standard_normal(ns(d)), 2000, 2) * 0.05), -21)
+    ev(S(20)[0] + 2, "pop", "card 20", pop, -18, 0.1, 0.0, "card_pop")
+    ev(W["seabed"] - 3, "plop", "the cable settles on the seabed", lambda r: bubbles_diver(r, 1.0), -22, 0.1)
+    # 21 golden: tied together
+    ev(S(21)[0] + 8, "gull", "a gull", lambda r: gull(r, 1400), -25, 0.3)
+    ev(W["tying"] - 3, "zip", "the cable tied in a bow", lambda r: zip_up(r, 0.45), -19, 0.15)
+    ev(W["together"] - 2, "horn", "the ship's whistle", lambda r: big_horn(r, 1.4), -19, 0.4)
     return C
 
 
