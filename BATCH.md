@@ -42,7 +42,7 @@ Status: approved by score (FULL AUTO, auto mode) on 2026-12-13. Ready for BATCH 
 ## Queue
 | # | name | title | composition | branch | status |
 |---|---|---|---|---|---|
-| 1 | leviathan | The Ship That Refused to Launch | LeviathanShort | short/leviathan | todo |
+| 1 | leviathan | The Ship That Refused to Launch | LeviathanShort | short/leviathan | building |
 | 2 | flop | He Jumped Backwards and Won | FlopShort | short/flop | todo |
 | 3 | tinfoil | Mary Had a Little Machine | TinfoilShort | short/tinfoil | todo |
 | 4 | xray | X Still Means Unknown | XrayShort | short/xray | todo |

@@ -11,6 +11,9 @@ Use:
   python scripts/youtube_upload.py upload gimli    # uploads out/gimli/final.mp4 as PRIVATE
   python scripts/youtube_upload.py pending         # every finished short (shorts/<n>/RESULT.md + out/<n>/final.mp4)
                                                    # without shorts/<n>/UPLOAD.json
+  python scripts/youtube_upload.py upload gimli --publish-at 2026-12-17T18:00:00Z
+                                                   # still PRIVATE; YouTube makes it public at that time (manual use only:
+                                                   # hands-free runs never pass it)
   --dry-run prints what would be sent and uploads nothing.
 
 Exit codes: 0 done, 2 not authorised / token expired (run `auth`), 1 anything else.
@@ -140,7 +143,7 @@ def finished_not_uploaded():
     return names
 
 
-def upload(name, dry_run):
+def upload(name, dry_run, publish_at=None):
     from googleapiclient.errors import HttpError
     from googleapiclient.http import MediaFileUpload
 
@@ -153,6 +156,8 @@ def upload(name, dry_run):
         raise FileNotFoundError(f"{name}: {video} missing")
     meta = load_meta(name, write=not dry_run)
     status = {"privacyStatus": PRIVACY, "selfDeclaredMadeForKids": False, "embeddable": True}
+    if publish_at:
+        status["publishAt"] = publish_at
     body = {"snippet": {k: meta[k] for k in ("title", "description", "tags", "categoryId")}, "status": status}
     print(f"{name}: {video.stat().st_size / 1e6:.0f} MB, {PRIVACY}, title {meta['title']!r}", flush=True)
     if dry_run:
@@ -183,6 +188,7 @@ def upload(name, dry_run):
         "url": f"https://youtube.com/shorts/{vid}",
         "studio": f"https://studio.youtube.com/video/{vid}/edit",
         "privacy": got,
+        "publishAt": resp.get("status", {}).get("publishAt"),
         "uploadedAt": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
     }
     record.write_text(json.dumps(out, indent=2) + "\n")
@@ -196,6 +202,7 @@ def main():
     ap.add_argument("cmd", choices=["auth", "check", "meta", "upload", "pending"])
     ap.add_argument("names", nargs="*")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--publish-at", help="upload: scheduled publish time, RFC 3339 UTC (the video stays private until then)")
     ap.add_argument("--no-browser", action="store_true", help="auth: print the consent URL instead of opening it")
     a = ap.parse_args()
     try:
@@ -219,8 +226,12 @@ def main():
                 print("nothing to upload")
             if not a.dry_run and names:
                 credentials()  # fail fast, before reading any video
+            if a.publish_at and (a.cmd != "upload" or len(names) != 1):
+                sys.exit("--publish-at needs `upload` with exactly one name")
+            if a.publish_at and dt.datetime.fromisoformat(a.publish_at.replace("Z", "+00:00")) <= dt.datetime.now(dt.timezone.utc):
+                sys.exit("--publish-at must be in the future")
             for n in names:
-                upload(n, a.dry_run)
+                upload(n, a.dry_run, a.publish_at)
     except NotAuthorised as e:
         print(f"{e}: run `python scripts/youtube_upload.py auth --no-browser` and open the link in Chrome",
               file=sys.stderr)
