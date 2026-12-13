@@ -1,0 +1,33 @@
+{
+  "name": "leviathan",
+  "title": "The Ship That Refused to Launch",
+  "title_words": 6,
+  "hook": "The biggest ship in the world once refused to get wet.",
+  "hook_words": 11,
+  "ending": "The ship that wouldn't leave the riverbank ended up tying two continents together.",
+  "lines": 23,
+  "script_words": 249,
+  "duration_s": 63.0,
+  "wps": 4.05,
+  "verifier_r1": 4.4,
+  "verifier_r2": 5.1,
+  "labels": {
+    "hook_type": "surprising-claim",
+    "title_style": "statement",
+    "ending_type": "callback-twist",
+    "year": 1857,
+    "place": "Millwall, London, UK",
+    "mechanism": "static vs sliding friction",
+    "danger_or_death": false,
+    "animal_character": false,
+    "thumb_source": "frame",
+    "thumb_subject": "face",
+    "thumb_face_emotion": "shock",
+    "thumb_text": "none",
+    "thumb_palette": "dark",
+    "variant": "v1",
+    "hook_words": 11,
+    "payoff_s": 42.0,
+    "first_frame_subject": "Brunel, tiny, shoving the giant hull with his shoulder"
+  }
+}
