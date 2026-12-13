@@ -30,7 +30,7 @@
    "title_style": "statement",
    "year": 1970,
    "place": "space / Houston",
-   "last_review": "2026-12-10T21:18Z"
+   "last_review": "2026-12-13T20:26Z"
   },
   {
    "name": "aurora",
@@ -86,8 +86,8 @@
    "likes_per_100": null,
    "feed_tested": false,
    "mature": true,
-   "thumb_impressions": 78.0,
-   "thumb_ctr_pct": 1.3,
+   "thumb_impressions": 95.0,
+   "thumb_ctr_pct": 1.1,
    "duration_s": 68.0,
    "variant": "v1",
    "hook_type": "surprising-claim",
@@ -107,7 +107,7 @@
    "uploaded": "2026-12-03",
    "age_h": 183.6,
    "views": 1235.0,
-   "views_prev_review": 1238.0,
+   "views_prev_review": 1235.0,
    "stayed_pct": 62.0,
    "likes": 37.0,
    "comments": 0.0,
@@ -118,8 +118,8 @@
    "likes_per_100": 3.0,
    "feed_tested": true,
    "mature": true,
-   "thumb_impressions": 235.0,
-   "thumb_ctr_pct": 4.3,
+   "thumb_impressions": 264.0,
+   "thumb_ctr_pct": 4.6,
    "duration_s": 68.0,
    "variant": "v1",
    "hook_type": "famous-thing-flaw",
@@ -139,7 +139,7 @@
    "uploaded": "2026-12-06",
    "age_h": null,
    "views": 979.0,
-   "views_prev_review": null,
+   "views_prev_review": 979.0,
    "stayed_pct": null,
    "likes": null,
    "comments": 0.0,
@@ -158,7 +158,7 @@
    "title_style": "pun",
    "year": 1831,
    "place": "England",
-   "last_review": "2026-12-10T21:18Z"
+   "last_review": "2026-12-13T20:26Z"
   },
   {
    "name": "bus",
@@ -170,8 +170,8 @@
    "scheduled_for": null,
    "uploaded": "2026-12-08",
    "age_h": null,
-   "views": 274.0,
-   "views_prev_review": null,
+   "views": 1059.0,
+   "views_prev_review": 274.0,
    "stayed_pct": null,
    "likes": null,
    "comments": 0.0,
@@ -182,15 +182,15 @@
    "likes_per_100": null,
    "feed_tested": true,
    "mature": false,
-   "thumb_impressions": null,
-   "thumb_ctr_pct": null,
+   "thumb_impressions": 80.0,
+   "thumb_ctr_pct": 0.0,
    "duration_s": 65.3,
    "variant": "v1",
    "hook_type": "famous-thing-flaw",
    "title_style": "character",
    "year": 1952,
    "place": "England",
-   "last_review": "2026-12-10T21:18Z"
+   "last_review": "2026-12-13T20:26Z"
   },
   {
    "name": "chariot",
@@ -222,7 +222,7 @@
    "title_style": "pun",
    "year": 1600,
    "place": "Netherlands",
-   "last_review": "2026-12-10T21:18Z"
+   "last_review": "2026-12-13T20:26Z"
   },
   {
    "name": "chicago",
@@ -233,10 +233,10 @@
    "published": "2026-12-04 12:45",
    "scheduled_for": null,
    "uploaded": "2026-12-04",
-   "age_h": 144.6,
-   "views": 1258.0,
-   "views_prev_review": 1262.0,
-   "stayed_pct": 56.8,
+   "age_h": 215.7,
+   "views": 1260.0,
+   "views_prev_review": 1258.0,
+   "stayed_pct": 57.0,
    "likes": 52.0,
    "comments": 0.0,
    "subs": 1.0,
@@ -245,8 +245,8 @@
    "avg_pct_viewed": 69.0,
    "likes_per_100": 4.13,
    "feed_tested": true,
-   "mature": false,
-   "thumb_impressions": 58.0,
+   "mature": true,
+   "thumb_impressions": 60.0,
    "thumb_ctr_pct": 0.0,
    "duration_s": 68.5,
    "variant": "v1",
@@ -254,19 +254,19 @@
    "title_style": "statement",
    "year": 1860,
    "place": "USA",
-   "last_review": "2026-12-10T21:18Z"
+   "last_review": "2026-12-13T20:26Z"
   },
   {
    "name": "concorde",
    "title": "Concorde Ate Their Hats",
    "video_id": "XqC4CUvX1hY",
    "url": "https://youtube.com/shorts/XqC4CUvX1hY",
-   "status": "Scheduled",
-   "published": null,
-   "scheduled_for": "2026-12-12",
+   "status": "Public",
+   "published": "2026-12-12",
+   "scheduled_for": null,
    "uploaded": "2026-12-08",
    "age_h": null,
-   "views": null,
+   "views": 1047.0,
    "views_prev_review": null,
    "stayed_pct": null,
    "likes": null,
@@ -276,8 +276,8 @@
    "avg_view_s": null,
    "avg_pct_viewed": null,
    "likes_per_100": null,
-   "feed_tested": null,
-   "mature": null,
+   "feed_tested": true,
+   "mature": false,
    "thumb_impressions": null,
    "thumb_ctr_pct": null,
    "duration_s": 65.7,
@@ -286,7 +286,7 @@
    "title_style": "statement",
    "year": 2003,
    "place": "England",
-   "last_review": "2026-12-10T21:18Z"
+   "last_review": "2026-12-13T20:26Z"
   },
   {
    "name": "dragons",
@@ -329,10 +329,10 @@
    "published": "2026-12-04 07:56",
    "scheduled_for": null,
    "uploaded": "2026-12-03",
-   "age_h": 149.4,
+   "age_h": 220.5,
    "views": 1230.0,
-   "views_prev_review": 1231.0,
-   "stayed_pct": 65.6,
+   "views_prev_review": 1230.0,
+   "stayed_pct": 65.5,
    "likes": 31.0,
    "comments": 0.0,
    "subs": 1.0,
@@ -341,8 +341,8 @@
    "avg_pct_viewed": 66.0,
    "likes_per_100": 2.52,
    "feed_tested": true,
-   "mature": false,
-   "thumb_impressions": 72.0,
+   "mature": true,
+   "thumb_impressions": 79.0,
    "thumb_ctr_pct": 0.0,
    "duration_s": 68.0,
    "variant": "v1",
@@ -350,7 +350,7 @@
    "title_style": "question",
    "year": 1773,
    "place": "England",
-   "last_review": "2026-12-10T21:18Z"
+   "last_review": "2026-12-13T20:26Z"
   },
   {
    "name": "frogs",
@@ -382,7 +382,7 @@
    "title_style": "paradox",
    "year": 1791,
    "place": "Italy",
-   "last_review": "2026-12-10T21:18Z"
+   "last_review": "2026-12-13T20:26Z"
   },
   {
    "name": "gimli",
@@ -395,7 +395,7 @@
    "uploaded": "2026-12-03",
    "age_h": 183.7,
    "views": 1162.0,
-   "views_prev_review": 1163.0,
+   "views_prev_review": 1162.0,
    "stayed_pct": 63.0,
    "likes": 25.0,
    "comments": 0.0,
@@ -406,7 +406,7 @@
    "likes_per_100": 2.15,
    "feed_tested": true,
    "mature": true,
-   "thumb_impressions": 77.0,
+   "thumb_impressions": 78.0,
    "thumb_ctr_pct": 0.0,
    "duration_s": 66.5,
    "variant": "v1",
@@ -425,10 +425,10 @@
    "published": "2026-12-05 12:50",
    "scheduled_for": null,
    "uploaded": "2026-12-04",
-   "age_h": 120.5,
+   "age_h": 191.6,
    "views": 1029.0,
-   "views_prev_review": 1027.0,
-   "stayed_pct": 52.5,
+   "views_prev_review": 1029.0,
+   "stayed_pct": 52.6,
    "likes": 25.0,
    "comments": 0.0,
    "subs": 1.0,
@@ -437,16 +437,16 @@
    "avg_pct_viewed": null,
    "likes_per_100": 2.43,
    "feed_tested": true,
-   "mature": false,
-   "thumb_impressions": 65.0,
-   "thumb_ctr_pct": 6.2,
+   "mature": true,
+   "thumb_impressions": 77.0,
+   "thumb_ctr_pct": 5.2,
    "duration_s": 65.0,
    "variant": "v1",
    "hook_type": "year-opener",
    "title_style": "pun",
    "year": 1847,
    "place": "France",
-   "last_review": "2026-12-10T21:18Z"
+   "last_review": "2026-12-13T20:26Z"
   },
   {
    "name": "hovercraft",
@@ -458,8 +458,8 @@
    "scheduled_for": null,
    "uploaded": "2026-12-07",
    "age_h": null,
-   "views": 498.0,
-   "views_prev_review": null,
+   "views": 1092.0,
+   "views_prev_review": 498.0,
    "stayed_pct": null,
    "likes": null,
    "comments": 0.0,
@@ -470,27 +470,27 @@
    "likes_per_100": null,
    "feed_tested": true,
    "mature": false,
-   "thumb_impressions": null,
-   "thumb_ctr_pct": null,
+   "thumb_impressions": 59.0,
+   "thumb_ctr_pct": 6.8,
    "duration_s": 64.0,
    "variant": "v1",
    "hook_type": "year-opener",
    "title_style": "question",
    "year": 1955,
    "place": "England",
-   "last_review": "2026-12-10T21:18Z"
+   "last_review": "2026-12-13T20:26Z"
   },
   {
    "name": "kingfisher",
    "title": "Fixed by a Bird",
    "video_id": "50YyjrDfw_o",
    "url": "https://youtube.com/shorts/50YyjrDfw_o",
-   "status": "Scheduled",
-   "published": null,
-   "scheduled_for": "2026-12-13",
+   "status": "Public",
+   "published": "2026-12-13",
+   "scheduled_for": null,
    "uploaded": "2026-12-09",
    "age_h": null,
-   "views": null,
+   "views": 122.0,
    "views_prev_review": null,
    "stayed_pct": null,
    "likes": null,
@@ -500,8 +500,8 @@
    "avg_view_s": null,
    "avg_pct_viewed": null,
    "likes_per_100": null,
-   "feed_tested": null,
-   "mature": null,
+   "feed_tested": true,
+   "mature": false,
    "thumb_impressions": null,
    "thumb_ctr_pct": null,
    "duration_s": 63.3,
@@ -510,7 +510,7 @@
    "title_style": "statement",
    "year": 1997,
    "place": "Japan",
-   "last_review": "2026-12-10T21:18Z"
+   "last_review": "2026-12-13T20:26Z"
   },
   {
    "name": "liberty",
@@ -542,7 +542,7 @@
    "title_style": "why-question",
    "year": 1886,
    "place": "New York",
-   "last_review": "2026-12-10T21:18Z"
+   "last_review": "2026-12-13T20:26Z"
   },
   {
    "name": "libertycut",
@@ -574,7 +574,7 @@
    "title_style": "statement",
    "year": 1886,
    "place": "New York",
-   "last_review": "2026-12-10T21:18Z"
+   "last_review": "2026-12-13T20:26Z"
   },
   {
    "name": "magdeburg",
@@ -587,7 +587,7 @@
    "uploaded": "2026-12-04",
    "age_h": 93.8,
    "views": 1056.0,
-   "views_prev_review": 958.0,
+   "views_prev_review": 1056.0,
    "stayed_pct": 58.9,
    "likes": 20.0,
    "comments": 0.0,
@@ -606,7 +606,7 @@
    "title_style": "paradox",
    "year": 1654,
    "place": "Germany",
-   "last_review": "2026-12-10T21:18Z"
+   "last_review": "2026-12-13T20:26Z"
   },
   {
    "name": "microwave",
@@ -650,8 +650,8 @@
    "scheduled_for": null,
    "uploaded": "2026-12-07",
    "age_h": null,
-   "views": 1038.0,
-   "views_prev_review": null,
+   "views": 1040.0,
+   "views_prev_review": 1038.0,
    "stayed_pct": null,
    "likes": null,
    "comments": 0.0,
@@ -670,7 +670,7 @@
    "title_style": "number",
    "year": 1746,
    "place": "France",
-   "last_review": "2026-12-10T21:18Z"
+   "last_review": "2026-12-13T20:26Z"
   },
   {
    "name": "niagara",
@@ -741,12 +741,12 @@
    "title": "A Liner That Really Sucked",
    "video_id": "XHNjy6Au_s4",
    "url": "https://youtube.com/shorts/XHNjy6Au_s4",
-   "status": "Scheduled",
-   "published": null,
-   "scheduled_for": "2026-12-10",
+   "status": "Public",
+   "published": "2026-12-10",
+   "scheduled_for": null,
    "uploaded": "2026-12-08",
    "age_h": null,
-   "views": null,
+   "views": 1215.0,
    "views_prev_review": null,
    "stayed_pct": null,
    "likes": null,
@@ -756,29 +756,29 @@
    "avg_view_s": null,
    "avg_pct_viewed": null,
    "likes_per_100": null,
-   "feed_tested": null,
-   "mature": null,
-   "thumb_impressions": null,
-   "thumb_ctr_pct": null,
+   "feed_tested": true,
+   "mature": false,
+   "thumb_impressions": 79.0,
+   "thumb_ctr_pct": 5.1,
    "duration_s": 67.0,
    "variant": "v1",
    "hook_type": "famous-thing-flaw",
    "title_style": "pun",
    "year": 1911,
    "place": "England",
-   "last_review": "2026-12-10T21:18Z"
+   "last_review": "2026-12-13T20:26Z"
   },
   {
    "name": "pendulum",
    "title": "The Pendulum That Never Turned",
    "video_id": "p70sveXUeMw",
    "url": "https://youtube.com/shorts/p70sveXUeMw",
-   "status": "Scheduled",
-   "published": null,
-   "scheduled_for": "2026-12-11",
+   "status": "Public",
+   "published": "2026-12-11",
+   "scheduled_for": null,
    "uploaded": "2026-12-08",
    "age_h": null,
-   "views": null,
+   "views": 1139.0,
    "views_prev_review": null,
    "stayed_pct": null,
    "likes": null,
@@ -788,17 +788,17 @@
    "avg_view_s": null,
    "avg_pct_viewed": null,
    "likes_per_100": null,
-   "feed_tested": null,
-   "mature": null,
-   "thumb_impressions": null,
-   "thumb_ctr_pct": null,
+   "feed_tested": true,
+   "mature": false,
+   "thumb_impressions": 100.0,
+   "thumb_ctr_pct": 2.0,
    "duration_s": 68.0,
    "variant": "v1",
    "hook_type": "question",
    "title_style": "paradox",
    "year": 1851,
    "place": "France",
-   "last_review": "2026-12-10T21:18Z"
+   "last_review": "2026-12-13T20:26Z"
   },
   {
    "name": "pisa",
@@ -842,8 +842,8 @@
    "scheduled_for": null,
    "uploaded": "2026-12-07",
    "age_h": null,
-   "views": 0.0,
-   "views_prev_review": null,
+   "views": 2.0,
+   "views_prev_review": 0.0,
    "stayed_pct": null,
    "likes": null,
    "comments": 0.0,
@@ -862,19 +862,19 @@
    "title_style": "pun",
    "year": 1927,
    "place": "Australia",
-   "last_review": "2026-12-10T21:18Z"
+   "last_review": "2026-12-13T20:26Z"
   },
   {
    "name": "rotor",
    "title": "Can a Chimney Sail a Ship?",
    "video_id": "DFldYRYXKz0",
    "url": "https://youtube.com/shorts/DFldYRYXKz0",
-   "status": "Scheduled",
-   "published": null,
-   "scheduled_for": "2026-12-11",
+   "status": "Public",
+   "published": "2026-12-11",
+   "scheduled_for": null,
    "uploaded": "2026-12-08",
    "age_h": null,
-   "views": null,
+   "views": 546.0,
    "views_prev_review": null,
    "stayed_pct": null,
    "likes": null,
@@ -884,8 +884,8 @@
    "avg_view_s": null,
    "avg_pct_viewed": null,
    "likes_per_100": null,
-   "feed_tested": null,
-   "mature": null,
+   "feed_tested": true,
+   "mature": false,
    "thumb_impressions": null,
    "thumb_ctr_pct": null,
    "duration_s": 69.3,
@@ -894,19 +894,19 @@
    "title_style": "question",
    "year": 1924,
    "place": "Germany",
-   "last_review": "2026-12-10T21:18Z"
+   "last_review": "2026-12-13T20:26Z"
   },
   {
    "name": "shadow",
    "title": "The Librarian Who Measured the World",
    "video_id": "eAH1kmDJ_5k",
    "url": "https://youtube.com/shorts/eAH1kmDJ_5k",
-   "status": "Scheduled",
-   "published": null,
-   "scheduled_for": "2026-12-12",
+   "status": "Public",
+   "published": "2026-12-12",
+   "scheduled_for": null,
    "uploaded": "2026-12-08",
    "age_h": null,
-   "views": null,
+   "views": 1031.0,
    "views_prev_review": null,
    "stayed_pct": null,
    "likes": null,
@@ -916,8 +916,8 @@
    "avg_view_s": null,
    "avg_pct_viewed": null,
    "likes_per_100": null,
-   "feed_tested": null,
-   "mature": null,
+   "feed_tested": true,
+   "mature": false,
    "thumb_impressions": null,
    "thumb_ctr_pct": null,
    "duration_s": 64.8,
@@ -926,7 +926,7 @@
    "title_style": "character",
    "year": -240,
    "place": "Egypt",
-   "last_review": "2026-12-10T21:18Z"
+   "last_review": "2026-12-13T20:26Z"
   },
   {
    "name": "sledge",
@@ -938,8 +938,8 @@
    "scheduled_for": null,
    "uploaded": "2026-12-04",
    "age_h": 88.5,
-   "views": 1022.0,
-   "views_prev_review": 962.0,
+   "views": 1024.0,
+   "views_prev_review": 1022.0,
    "stayed_pct": 67.2,
    "likes": 23.0,
    "comments": 1.0,
@@ -958,7 +958,7 @@
    "title_style": "character",
    "year": -1900,
    "place": "Egypt",
-   "last_review": "2026-12-10T21:18Z"
+   "last_review": "2026-12-13T20:26Z"
   },
   {
    "name": "trumpets",
@@ -971,7 +971,7 @@
    "uploaded": "2026-12-07",
    "age_h": 77.3,
    "views": 388.0,
-   "views_prev_review": 261.0,
+   "views_prev_review": 388.0,
    "stayed_pct": 54.8,
    "likes": 3.0,
    "comments": 0.0,
@@ -982,7 +982,7 @@
    "likes_per_100": 0.77,
    "feed_tested": true,
    "mature": false,
-   "thumb_impressions": 43.0,
+   "thumb_impressions": 50.0,
    "thumb_ctr_pct": 0.0,
    "duration_s": 68.0,
    "variant": "v1",
@@ -990,7 +990,7 @@
    "title_style": "paradox",
    "year": 1845,
    "place": "Netherlands",
-   "last_review": "2026-12-10T21:18Z"
+   "last_review": "2026-12-13T20:26Z"
   },
   {
    "name": "tudor",
@@ -1002,8 +1002,8 @@
    "scheduled_for": null,
    "uploaded": "2026-12-07",
    "age_h": null,
-   "views": 1039.0,
-   "views_prev_review": null,
+   "views": 1040.0,
+   "views_prev_review": 1039.0,
    "stayed_pct": null,
    "likes": null,
    "comments": 0.0,
@@ -1014,15 +1014,15 @@
    "likes_per_100": null,
    "feed_tested": true,
    "mature": false,
-   "thumb_impressions": 12.0,
-   "thumb_ctr_pct": 8.3,
+   "thumb_impressions": 131.0,
+   "thumb_ctr_pct": 3.1,
    "duration_s": null,
    "variant": "v1",
    "hook_type": "question",
    "title_style": "character",
    "year": 1806,
    "place": "USA",
-   "last_review": "2026-12-10T21:18Z"
+   "last_review": "2026-12-13T20:26Z"
   },
   {
    "name": "vasa",
@@ -1097,10 +1097,10 @@
    "published": "2026-12-05 18:28",
    "scheduled_for": null,
    "uploaded": "2026-12-05",
-   "age_h": 114.8,
-   "views": 1047.0,
-   "views_prev_review": 1043.0,
-   "stayed_pct": 64.5,
+   "age_h": 186.0,
+   "views": 1048.0,
+   "views_prev_review": 1047.0,
+   "stayed_pct": 64.6,
    "likes": 29.0,
    "comments": 0.0,
    "subs": 0.0,
@@ -1109,16 +1109,16 @@
    "avg_pct_viewed": null,
    "likes_per_100": 2.77,
    "feed_tested": true,
-   "mature": false,
-   "thumb_impressions": 63.0,
-   "thumb_ctr_pct": 0.0,
+   "mature": true,
+   "thumb_impressions": 77.0,
+   "thumb_ctr_pct": 1.3,
    "duration_s": 66.7,
    "variant": "v1",
    "hook_type": "year-opener",
    "title_style": "character",
    "year": 1834,
    "place": "Scotland",
-   "last_review": "2026-12-10T21:18Z"
+   "last_review": "2026-12-13T20:26Z"
   },
   {
    "name": "weigh",
@@ -1150,7 +1150,7 @@
    "title_style": "question",
    "year": 1797,
    "place": "England",
-   "last_review": "2026-12-10T21:18Z"
+   "last_review": "2026-12-13T20:26Z"
   },
   {
    "name": "whale",
@@ -1163,7 +1163,7 @@
    "uploaded": "2026-12-03",
    "age_h": 183.6,
    "views": 1162.0,
-   "views_prev_review": 1165.0,
+   "views_prev_review": 1162.0,
    "stayed_pct": 60.0,
    "likes": 22.0,
    "comments": 0.0,
@@ -1188,7 +1188,7 @@
  "meta": [
   {
    "label": "dashboard_data.py",
-   "value": "\"\"\"Build analytics/dashboard.json: one row per short for the Shorts performance dashboard.\n\nJoins analytics/metrics.csv (latest known value of each metric per short), analytics/thumbnails.csv\n(latest review), shorts/<name>/features.json (title, labels) and shorts/<name>/UPLOAD.json.\nRun after each Phase R review, then re-upload the file to the dashboard.\n\n    python scripts/dashboard_data.py\n\"\"\"\nimport csv\nimport json\nimport os\nfrom datetime import datetime, timezone\n\nROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))\nA = os.path.join(ROOT, \"analytics\")\n\n# Dates the user scheduled private shorts for in Studio (analytics/reviews/2026-12-10.md).\nSCHEDULED = {\n    \"olympic\": \"2026-12-10\", \"rotor\": \"2026-12-11\", \"pendulum\": \"2026-12-11\", \"shadow\": \"2026-12-12\",\n    \"concorde\": \"2026-12-12\", \"kingfisher\": \"2026-12-13\", \"frogs\": \"2026-12-13\", \"chariot\": \"2026-12-14\",\n    \"liberty\": \"2026-12-14\", \"apollo\": \"2026-12-15\", \"weigh\": \"2026-12-15\", \"libertycut\": \"2026-12-16\",\n}\nNUM = [\"age_h\", \"views\", \"stayed_pct\", \"swiped_pct\", \"likes\", \"comments\", \"subs\", \"watch_h\",\n       \"avg_view_s\", \"avg_pct_viewed\"]\n\n\ndef num(v):\n    try:\n        return float(v) if v not in (\"\", None) else None\n    except ValueError:\n        return None\n\n\ndef main():\n    rows = list(csv.DictReader(open(os.path.join(A, \"metrics.csv\"), encoding=\"utf-8\")))\n    reviews = sorted({r[\"review_utc\"] for r in rows})\n    last_review = reviews[-1]\n    prev_review = reviews[-2] if len(reviews) > 1 else None\n\n    latest = {}\n    for r in rows:  # file is in review order; later rows win, blanks keep the earlier value\n        d = latest.setdefault(r[\"name\"], {\"views_prev\": None})\n        if r[\"review_utc\"] == prev_review and num(r[\"views\"]) is not None:\n            d[\"views_prev\"] = num(r[\"views\"])\n        d[\"visibility\"] = r[\"visibility\"]\n        d[\"last_seen\"] = r[\"review_utc\"]\n        if r[\"published_local\"]:\n            d[\"published\"] = r[\"published_local\"][:16]\n        for k in NUM:\n            if num(r[k]) is not None:\n                d[k] = num(r[k])\n\n    thumbs = {}\n    for t in csv.DictReader(open(os.path.join(A, \"thumbnails.csv\"), encoding=\"utf-8\")):\n        thumbs[t[\"name\"]] = t  # latest review wins\n\n    out = []\n    for name in sorted(os.listdir(os.path.join(ROOT, \"shorts\"))):\n        p = os.path.join(ROOT, \"shorts\", name)\n        fp = os.path.join(p, \"features.json\")\n        if not os.path.isfile(fp):\n            continue\n        f = json.load(open(fp, encoding=\"utf-8\"))\n        up = os.path.join(p, \"UPLOAD.json\")\n        u = json.load(open(up, encoding=\"utf-8\")) if os.path.isfile(up) else {}\n        m = latest.get(name, {})\n        lab = f.get(\"labels\", {})\n        vid = u.get(\"videoId\")\n        if not vid:\n            status = \"Not uploaded\"\n        elif m.get(\"visibility\") == \"public\":\n            status = \"Public\"\n        elif name in SCHEDULED:\n            status = \"Scheduled\"\n        else:\n            status = \"Private\"\n        views = m.get(\"views\")\n        th = thumbs.get(name, {})\n        out.append({\n            \"name\": name,\n            \"title\": f.get(\"title\"),\n            \"video_id\": vid,\n            \"url\": u.get(\"url\"),\n            \"status\": status,\n            \"published\": m.get(\"published\") if status == \"Public\" else None,\n            \"scheduled_for\": SCHEDULED.get(name) if status != \"Public\" else None,\n            \"uploaded\": (u.get(\"uploadedAt\") or \"\")[:10] or None,\n            \"age_h\": m.get(\"age_h\"),\n            \"views\": views,\n            \"views_prev_review\": m.get(\"views_prev\"),\n            \"stayed_pct\": m.get(\"stayed_pct\"),\n            \"likes\": m.get(\"likes\"),\n            \"comments\": m.get(\"comments\"),\n            \"subs\": m.get(\"subs\"),\n            \"watch_h\": m.get(\"watch_h\"),\n            \"avg_view_s\": m.get(\"avg_view_s\"),\n            \"avg_pct_viewed\": m.get(\"avg_pct_viewed\"),\n            \"likes_per_100\": round(100 * m[\"likes\"] / views, 2) if m.get(\"likes\") and views else None,\n            \"feed_tested\": bool(views and views >= 100) if status == \"Public\" else None,\n            \"mature\": bool(m.get(\"age_h\") and m[\"age_h\"] >= 168) if status == \"Public\" else None,\n            \"thumb_impressions\": num(th.get(\"thumb_impressions\")),\n            \"thumb_ctr_pct\": num(th.get(\"thumb_ctr_pct\")),\n            \"duration_s\": round(f[\"duration_s\"], 1) if f.get(\"duration_s\") else None,\n            \"variant\": lab.get(\"variant\") or \"v1\",\n            \"hook_type\": lab.get(\"hook_type\"),\n            \"title_style\": lab.get(\"title_style\"),\n            \"year\": lab.get(\"year\"),\n            \"place\": lab.get(\"place\"),\n            \"last_review\": m.get(\"last_seen\"),\n        })\n\n    meta = [\n        {\"label\": \"dashboard_data.py\", \"value\": open(os.path.abspath(__file__), encoding=\"utf-8\").read(),\n         \"type\": \"code\", \"lang\": \"python\"},\n        {\"label\": \"Inputs\", \"value\": \"analytics/metrics.csv, analytics/thumbnails.csv, shorts/*/features.json, shorts/*/UPLOAD.json\"},\n        {\"label\": \"Latest review\", \"value\": last_review},\n        {\"label\": \"Previous review\", \"value\": prev_review},\n        {\"label\": \"Built\", \"value\": datetime.now(timezone.utc).strftime(\"%Y-%m-%dT%H:%MZ\")},\n    ]\n    dst = os.path.join(A, \"dashboard.json\")\n    json.dump({\"rows\": out, \"meta\": meta}, open(dst, \"w\", encoding=\"utf-8\"), indent=1)\n    print(f\"{len(out)} shorts -> {dst} (latest review {last_review})\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+   "value": "\"\"\"Build analytics/dashboard.json: one row per short for the Shorts performance dashboard.\n\nJoins analytics/metrics.csv (latest known value of each metric per short), analytics/thumbnails.csv\n(latest review), shorts/<name>/features.json (title, labels) and shorts/<name>/UPLOAD.json.\nRun at Phase R step 6 (docs/review.md), which also re-uploads it to the dashboard.\n\n    python scripts/dashboard_data.py\n\"\"\"\nimport csv\nimport json\nimport os\nfrom datetime import datetime, timezone\n\nROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))\nA = os.path.join(ROOT, \"analytics\")\n\n# Dates the user scheduled private shorts for in Studio (analytics/reviews/2026-12-10.md).\nSCHEDULED = {\n    \"olympic\": \"2026-12-10\", \"rotor\": \"2026-12-11\", \"pendulum\": \"2026-12-11\", \"shadow\": \"2026-12-12\",\n    \"concorde\": \"2026-12-12\", \"kingfisher\": \"2026-12-13\", \"frogs\": \"2026-12-13\", \"chariot\": \"2026-12-14\",\n    \"liberty\": \"2026-12-14\", \"apollo\": \"2026-12-15\", \"weigh\": \"2026-12-15\", \"libertycut\": \"2026-12-16\",\n}\nNUM = [\"age_h\", \"views\", \"stayed_pct\", \"swiped_pct\", \"likes\", \"comments\", \"subs\", \"watch_h\",\n       \"avg_view_s\", \"avg_pct_viewed\"]\n\n\ndef num(v):\n    try:\n        return float(v) if v not in (\"\", None) else None\n    except ValueError:\n        return None\n\n\ndef main():\n    rows = list(csv.DictReader(open(os.path.join(A, \"metrics.csv\"), encoding=\"utf-8\")))\n    reviews = sorted({r[\"review_utc\"] for r in rows})\n    last_review = reviews[-1]\n    prev_review = reviews[-2] if len(reviews) > 1 else None\n\n    latest = {}\n    for r in rows:  # file is in review order; later rows win, blanks keep the earlier value\n        d = latest.setdefault(r[\"name\"], {\"views_prev\": None})\n        if r[\"review_utc\"] == prev_review and num(r[\"views\"]) is not None:\n            d[\"views_prev\"] = num(r[\"views\"])\n        d[\"visibility\"] = r[\"visibility\"]\n        d[\"last_seen\"] = r[\"review_utc\"]\n        if r[\"published_local\"]:\n            d[\"published\"] = r[\"published_local\"][:16]\n        for k in NUM:\n            if num(r[k]) is not None:\n                d[k] = num(r[k])\n\n    thumbs = {}\n    for t in csv.DictReader(open(os.path.join(A, \"thumbnails.csv\"), encoding=\"utf-8\")):\n        thumbs[t[\"name\"]] = t  # latest review wins\n\n    out = []\n    for name in sorted(os.listdir(os.path.join(ROOT, \"shorts\"))):\n        p = os.path.join(ROOT, \"shorts\", name)\n        fp = os.path.join(p, \"features.json\")\n        if not os.path.isfile(fp):\n            continue\n        f = json.load(open(fp, encoding=\"utf-8\"))\n        up = os.path.join(p, \"UPLOAD.json\")\n        u = json.load(open(up, encoding=\"utf-8\")) if os.path.isfile(up) else {}\n        m = latest.get(name, {})\n        lab = f.get(\"labels\", {})\n        vid = u.get(\"videoId\")\n        if not vid:\n            status = \"Not uploaded\"\n        elif m.get(\"visibility\") == \"public\":\n            status = \"Public\"\n        elif name in SCHEDULED:\n            status = \"Scheduled\"\n        else:\n            status = \"Private\"\n        views = m.get(\"views\")\n        th = thumbs.get(name, {})\n        out.append({\n            \"name\": name,\n            \"title\": f.get(\"title\"),\n            \"video_id\": vid,\n            \"url\": u.get(\"url\"),\n            \"status\": status,\n            # shorts that went public on the user's schedule have no publish time read yet: use the scheduled date\n            \"published\": (m.get(\"published\") or SCHEDULED.get(name)) if status == \"Public\" else None,\n            \"scheduled_for\": SCHEDULED.get(name) if status != \"Public\" else None,\n            \"uploaded\": (u.get(\"uploadedAt\") or \"\")[:10] or None,\n            \"age_h\": m.get(\"age_h\"),\n            \"views\": views,\n            \"views_prev_review\": m.get(\"views_prev\"),\n            \"stayed_pct\": m.get(\"stayed_pct\"),\n            \"likes\": m.get(\"likes\"),\n            \"comments\": m.get(\"comments\"),\n            \"subs\": m.get(\"subs\"),\n            \"watch_h\": m.get(\"watch_h\"),\n            \"avg_view_s\": m.get(\"avg_view_s\"),\n            \"avg_pct_viewed\": m.get(\"avg_pct_viewed\"),\n            \"likes_per_100\": round(100 * m[\"likes\"] / views, 2) if m.get(\"likes\") and views else None,\n            \"feed_tested\": bool(views and views >= 100) if status == \"Public\" else None,\n            \"mature\": bool(m.get(\"age_h\") and m[\"age_h\"] >= 168) if status == \"Public\" else None,\n            \"thumb_impressions\": num(th.get(\"thumb_impressions\")),\n            \"thumb_ctr_pct\": num(th.get(\"thumb_ctr_pct\")),\n            \"duration_s\": round(f[\"duration_s\"], 1) if f.get(\"duration_s\") else None,\n            \"variant\": lab.get(\"variant\") or \"v1\",\n            \"hook_type\": lab.get(\"hook_type\"),\n            \"title_style\": lab.get(\"title_style\"),\n            \"year\": lab.get(\"year\"),\n            \"place\": lab.get(\"place\"),\n            \"last_review\": m.get(\"last_seen\"),\n        })\n\n    meta = [\n        {\"label\": \"dashboard_data.py\", \"value\": open(os.path.abspath(__file__), encoding=\"utf-8\").read(),\n         \"type\": \"code\", \"lang\": \"python\"},\n        {\"label\": \"Inputs\", \"value\": \"analytics/metrics.csv, analytics/thumbnails.csv, shorts/*/features.json, shorts/*/UPLOAD.json\"},\n        {\"label\": \"Latest review\", \"value\": last_review},\n        {\"label\": \"Previous review\", \"value\": prev_review},\n        {\"label\": \"Built\", \"value\": datetime.now(timezone.utc).strftime(\"%Y-%m-%dT%H:%MZ\")},\n    ]\n    dst = os.path.join(A, \"dashboard.json\")\n    json.dump({\"rows\": out, \"meta\": meta}, open(dst, \"w\", encoding=\"utf-8\"), indent=1)\n    print(f\"{len(out)} shorts -> {dst} (latest review {last_review})\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
    "type": "code",
    "lang": "python"
   },
@@ -1198,15 +1198,15 @@
   },
   {
    "label": "Latest review",
-   "value": "2026-12-10T21:18Z"
+   "value": "2026-12-13T20:26Z"
   },
   {
    "label": "Previous review",
-   "value": "2026-12-07T20:42Z"
+   "value": "2026-12-10T21:18Z"
   },
   {
    "label": "Built",
-   "value": "2026-12-13T20:26Z"
+   "value": "2026-12-13T20:50Z"
   }
  ]
 }

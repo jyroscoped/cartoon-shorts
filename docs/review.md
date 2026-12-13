@@ -31,8 +31,19 @@ Learn from the published shorts, slowly. The rules and the evidence bar are in `
    (labels and automatic fields), move patterns up or down the ladder, and add a Reviews row. Be strict: with few
    mature shorts the right answer is usually "nothing yet".
 5. Act only on `confirmed` patterns, one change per batch, exactly as PATTERNS.md says. Check `implemented` patterns
-   against the newest mature batch, and revert a change that made the primary metric worse. Commit + push the
-   analytics files (and any implemented change) before planning.
+   against the newest mature batch, and revert a change that made the primary metric worse.
+6. **Refresh the dashboard** ("Shorts performance", claude.ai artifact slug `5cce8043-21e4-473d-a009-8a194803ed54`,
+   <https://claude.ai/artifact/CTgymKbiHF1HiGgnyyQcRZ>). If a new short has a publish date set by the user in Studio,
+   add it to `SCHEDULED` in `scripts/dashboard_data.py` first. Then:
+   - `python scripts/dashboard_data.py` (writes `analytics/dashboard.json`, one row per short).
+   - `upload_asset` (claude-artifacts tools) with that slug and two files: `analytics/dashboard.json` as
+     `dashboard.json` and `analytics/metrics.csv` as `metrics.csv`. Note each returned `url` (`/_blob/<id>`).
+   - `db_get` `datasets/shorts` and `datasets/history` for their versions, then one `db_write` with two `update` ops
+     (with `ifVersion`): `datasets/shorts` gets `{source: {url: <dashboard.json url>}, updated: {at, by: "Claude"}}`,
+     `datasets/history` the same with the metrics.csv url. `at` is the time now in UTC ISO (`date -u`).
+   Change nothing else in the dashboard (its page reads both files). If the artifact tools are not available or the
+   write is refused, say so in `reviews/<date>.md` and go on: the dashboard just stays a review behind.
+7. Commit + push the analytics files, `analytics/dashboard.json` (and any implemented change) before planning.
 
 ## Why thumbnails matter
 The Shorts feed autoplays and needs no thumbnail, but every other place a short is found does: search, the home page,
