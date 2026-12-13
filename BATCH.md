@@ -1,63 +1,49 @@
-# Batch of 2 shorts + 1 cut (BATCH PLAN, FULL AUTO, MODE auto, TEST-MODE, 2026-12-10)
-Variant: v2 (TEST-MODE)
+# Batch of 5 shorts (BATCH PLAN, FULL AUTO, MODE auto, 2026-12-13)
+Variant: v1 (default rules; the start line had no TEST-MODE)
 
 ## Phase 0: this machine
-Unchanged since `batches/2026-12-09.md` (Ryzen 5 4500U, 16 GB, integrated GPU). `pipeline.sh preflight` passed with
-one warning: the YouTube token has expired, so uploads wait until the user runs
-`python scripts/youtube_upload.py auth --no-browser` (a later `pending` run catches them up).
-
-## COUNT
-Asked 2. TEST-MODE cap: 6 minus uploaded shorts still waiting = 6 - 12 (all 12 private shorts are now scheduled by the
-user in Studio, Dec 10-16) -> floor 2. COUNT stays 2; the first script also gets a short cut (test-mode section 7),
-so 3 builds.
+Unchanged since `batches/2026-12-10.md` (Ryzen 5 4500U, 16 GB, integrated GPU). `pipeline.sh preflight` passed with
+two warnings: no git identity (commits use `-c user.name=Claude`), and the YouTube token has expired, so uploads wait
+until the user runs `python scripts/youtube_upload.py auth --no-browser` (a later `pending` run catches them up).
 
 ## Phase R
-Run: `analytics/reviews/2026-12-10.md`. First mature shorts (9 of 22 public), but only bigben / whale / gimli have
-stayed % (62.0 / 60.0 / 63.0); the six others were never shown in the feed. Nothing on the ladder; no change made.
+Run: `analytics/reviews/2026-12-13.md`. franklin 65.5 / chicago 57.0 / honeymoon 52.6 / wave 64.6 % stayed became
+mature; 7 mature shorts with data (median 62.0 %), bar needs 8. Nothing on the ladder; no change made. No `watching`
+or `candidate` patterns, so the batch simply varies hook type, title style and ending.
 
-## Phase 1: topics (suggest 5, TEST-MODE scoring: Rank = Appeal x 2 + Vis + Ana + Kit)
-| Topic | 10-word hook | Physics | Era, place | App | Vis | Ana | Kit | Rank | Picked |
+## Phase 1: topics (suggest 8; score out of 10: visual / analogy / jokes / kit fit / freshness, average)
+| Topic | Physics | Era, place | Vis | Ana | Jokes | Kit | Fresh | Avg | Picked |
 |---|---|---|---|---|---|---|---|---|---|
-| The US Army dams off the American Falls to see if it is crumbling, then leaves the fallen rocks because they hold it up ([History.com](https://www.history.com/articles/niagara-falls-dewatering-1969), [CBC](https://www.cbc.ca/archives/when-the-u-s-turned-off-their-part-of-niagara-falls-1.5153072)) | "The US Army once switched off Niagara Falls." (8) | flow diversion (cofferdam), rock erosion and support | 1969, USA | 9 | 9 | 8 | 7 | 42 | yes (+ cut) |
-| London's "Walkie-Talkie" tower focuses sunlight and melts a parked Jaguar ([New Atlas](https://newatlas.com/walkie-talkie-skyscraper-melts-jaguar/28917/), [Popular Science](https://www.popsci.com/science/article/2013-09/why-do-skyscrapers-melt-things/)) | "A London skyscraper melted a parked Jaguar." (7) | concave mirror, focused sunlight | 2013, UK | 8 | 9 | 9 | 7 | 41 | yes |
-| The Slinky: a naval engineer drops a torsion spring and it walks ([Lemelson-MIT](https://lemelson.mit.edu/resources/richard-james), [Smithsonian](https://www.smithsonianmag.com/innovation/accidental-invention-slinky-180973016/)) | "The Slinky was invented by a falling ship part." (9) | spring waves | 1943, USA | 9 | 8 | 7 | 7 | 40 | no: the fall itself is anecdote ("as the story goes"), sources disagree on how it fell |
-| The Great Wall's mortar is made with sticky rice ([National Geographic](https://www.nationalgeographic.com/history/article/100608-sticky-rice-mortar-china-science)) | "The Great Wall of China is glued with rice." (9) | starch-lime mortar | Ming era, China | 9 | 7 | 8 | 6 | 39 | no: the key study sampled Nanjing's city wall, not the Great Wall |
-| NASA loses the Mars Climate Orbiter over pounds vs newtons | "NASA lost a Mars probe to a units mix-up." (9) | unit conversion, orbit | 1999, space | 8 | 7 | 8 | 6 | 37 | no: same mechanism as gimli (units mix-up); space just done (apollo) |
+| Brunel's Great Eastern sticks on her sideways launch for 3 months ([Wikipedia](https://en.wikipedia.org/wiki/SS_Great_Eastern), [Science Museum](https://blog.sciencemuseum.org.uk/getting-a-leviathan-off/)) | static vs sliding friction | 1857-58, London | 9 | 9 | 8 | 8 | 9 | 8.6 | yes (leviathan) |
+| Fosbury goes over the bar backwards and wins Olympic gold ([History.com](https://www.history.com/this-day-in-history/october-20/fosbury-flops-to-an-olympic-record), [Wikipedia](https://en.wikipedia.org/wiki/Fosbury_flop)) | centre of mass | 1968, Mexico City / Oregon | 9 | 8 | 8 | 8 | 9 | 8.4 | yes (flop) |
+| Roentgen's invisible rays and his wife's hand ([APS News](https://www.aps.org/apsnews/2001/11/1895-roentgens-discovery-xrays), [PBS](https://www.pbs.org/newshour/health/i-have-seen-my-death-how-the-world-discovered-the-x-ray)) | X-ray absorption | 1895, Wurzburg | 9 | 8 | 7 | 8 | 9 | 8.2 | yes (xray) |
+| Edison's tinfoil phonograph says "Mary had a little lamb" ([NPS](https://www.nps.gov/edis/learn/historyculture/origins-of-sound-recording-thomas-edison.htm), [Rutgers](https://edison.rutgers.edu/life-of-edison/biographical-essays/tinfoil-phonograph/inventing-sound-recording)) | sound as vibration | 1877, New Jersey | 8 | 9 | 8 | 7 | 9 | 8.2 | yes (tinfoil) |
+| Harrison's H4 watch loses 5 s in 81 days at sea; the Board won't pay ([RMG](https://www.rmg.co.uk/stories/time/harrisons-clocks-longitude-problem), [Linda Hall](https://www.lindahall.org/john-harrison/)) | Earth's rotation, time = longitude | 1761, Atlantic / Jamaica | 7 | 9 | 8 | 7 | 9 | 8.0 | yes (longitude) |
+| Halley's diving bell, refilled with barrels of air ([Wikipedia](https://en.wikipedia.org/wiki/Diving_bell)) | air compression under water | 1691, England | 8 | 8 | 6 | 6 | 9 | 7.4 | no: lower score; underwater sets are weak in the kit |
+| The Wrights build their own wind tunnel because the lift tables were wrong ([Wikipedia](https://en.wikipedia.org/wiki/Wright_brothers)) | lift | 1901, Ohio | 7 | 7 | 7 | 7 | 8 | 7.2 | no: lower score; USA already twice |
+| Barnum marches 21 elephants over the Brooklyn Bridge ([Wikipedia](https://en.wikipedia.org/wiki/Brooklyn_Bridge)) | bridge load | 1884, New York | 9 | 7 | 9 | 7 | 5 | 7.4 | no: too close to broughton (soldiers on a bridge) |
+
+Fizeau's spinning cog wheel was left out because it was already a candidate in `batches/2026-12-06b.md`.
 
 ## Phase 2: scripts (approved by score; `shorts/<name>/SCRIPT.md` with sourced facts)
-| Short | Title | Sentence 1 | Hook type | Ending | Words | Est. at 3.9 w/s | Payoff at |
+| Short | Title | Sentence 1 | Hook type | Title style | Ending | Words | Est. at 3.7 w/s |
 |---|---|---|---|---|---|---|---|
-| niagara | The Day the Army Switched Off Niagara Falls | The US Army once switched off Niagara Falls. | surprising-claim | callback-twist | 254 | 65.1 s | 55 % |
-| niagaracut | Niagara Falls Was Switched Off Once | (same) | surprising-claim | callback-twist | 135 | 34.6 s | 49 % (cut) |
-| walkie | The London Skyscraper That Melted a Car | A London skyscraper melted a parked Jaguar. | surprising-claim | absurd-fact | 250 | 64.1 s | 55 % |
+| leviathan | The Ship That Refused to Launch | The biggest ship in the world once refused to get wet. | surprising-claim | statement | callback-twist | 249 | 67.3 s |
+| flop | He Jumped Backwards and Won | What if the best way over a bar was to go over it backwards? | question | character | number-fact | 249 | 67.3 s |
+| tinfoil | Mary Had a Little Machine | In 1877, a machine spoke for the first time. | year-opener | pun | callback-twist | 252 | 68.1 s |
+| xray | X Still Means Unknown | The first X-ray of a person showed a wedding ring floating on a skeleton. | surprising-claim | paradox | absurd-fact | 245 | 66.2 s |
+| longitude | A Carpenter Beat the Astronomers | Five seconds. | number | character | number-fact | 240 | 64.9 s |
 
-No "Luckily / Unluckily" or "You see," in any script. Openings differ ("The US Army once switched off X" vs
-"A London skyscraper melted Y"); endings differ (callback-twist vs absurd-fact).
+Every script follows the v1 beat formula (Luckily / Unluckily, "You see," analogy). Kept out of every script: deaths
+(the Great Eastern launch injuries), and facts the sources disagree on (listed under each facts table).
 
-Status: approved by score (FULL AUTO, auto mode) on 2026-12-10. Ready for BATCH BUILD.
+Status: approved by score (FULL AUTO, auto mode) on 2026-12-13. Ready for BATCH BUILD.
 
 ## Queue
-| # | name | title | composition | branch | variant | status |
-|---|---|---|---|---|---|---|
-| 1 | niagara | The Day the Army Switched Off Niagara Falls | NiagaraShort | short/niagara | v2 | done |
-| 2 | niagaracut | Niagara Falls Was Switched Off Once | NiagaracutShort | short/niagaracut | v2-cut | done |
-| 3 | walkie | The London Skyscraper That Melted a Car | WalkieShort | short/walkie | v2 | done |
-
-## Publish queue
-Slots 10:00 and 18:00 PT, at most 2 a day. The user has scheduled every earlier private short in Studio through
-2026-12-16 (their times, not this table's), so new shorts start on 2026-12-17.
-| slot (PT) | name | title | variant | status |
-|---|---|---|---|---|
-| 2026-12-17 10:00 | niagaracut | Niagara Falls Was Switched Off Once | v2-cut | waiting (not uploaded: token expired) |
-| 2026-12-17 18:00 | walkie | The London Skyscraper That Melted a Car | v2 | waiting (not uploaded: token expired) |
-| 2026-12-18 10:00 | niagara | The Day the Army Switched Off Niagara Falls | v2 | waiting (not uploaded: token expired) |
-
-## Summary (BATCH BUILD 2026-12-10, FULL AUTO, TEST-MODE v2)
-| short | title | length | words/s | LUFS / true peak | verifier overall (r1 / r2) | QA | video | branch | upload |
-|---|---|---|---|---|---|---|---|---|---|
-| niagara | The Day the Army Switched Off Niagara Falls | 68.4 s | 3.79 | -15.0 / -1.4 dBFS | 4.5 / 4.0 (frame 0 fixed after r2, re-check PASS) | 0 black, 0 white, 0 frozen; 6 pops, all planned | `out/niagara/final.mp4` | short/niagara | NOT uploaded (token expired), thumbnail frame 10 |
-| niagaracut | Niagara Falls Was Switched Off Once | 38.9 s | 3.60 | -15.0 / -1.4 dBFS | 4.9 / 5.0 | 0 black, 0 white, 0 frozen; 5 pops, all planned | `out/niagaracut/final.mp4` | short/niagaracut | NOT uploaded (token expired), thumbnail frame 10 |
-| walkie | The London Skyscraper That Melted a Car | 64.3 s | 3.99 | -15.0 / -1.4 dBFS | 5.1 / 5.9 | 0 black, 0 white, 0 frozen; 10 pops, all planned | `out/walkie/final.mp4` | short/walkie | NOT uploaded (token expired), thumbnail frame 10 |
-
-To upload: `python scripts/youtube_upload.py auth --no-browser` (open the link in Chrome), then
-`python scripts/youtube_upload.py pending` (private uploads), then set each thumbnail in Studio from `out/<name>/thumbnail.jpg`.
+| # | name | title | composition | branch | status |
+|---|---|---|---|---|---|
+| 1 | leviathan | The Ship That Refused to Launch | LeviathanShort | short/leviathan | todo |
+| 2 | flop | He Jumped Backwards and Won | FlopShort | short/flop | todo |
+| 3 | tinfoil | Mary Had a Little Machine | TinfoilShort | short/tinfoil | todo |
+| 4 | xray | X Still Means Unknown | XrayShort | short/xray | todo |
+| 5 | longitude | A Carpenter Beat the Astronomers | LongitudeShort | short/longitude | todo |
