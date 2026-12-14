@@ -294,7 +294,7 @@ export const camAt = (id: number, f: number): Cam => {
 // ---------------- lens ----------------
 export type Dof = { f: number; dur?: number; cInf: number; focus?: (f: number) => V3 };
 export const DOF: Dof[] = [
-  { f: 0, cInf: 4 }, { f: 54, cInf: 12 }, { f: 83, cInf: 4 }, { f: 196, cInf: 10 }, { f: 284, cInf: 10 }, { f: 326, cInf: 12 }, { f: 379, cInf: 8 },
+  { f: 0, cInf: 4 }, { f: 58, cInf: 12 }, { f: 83, cInf: 4 }, { f: 200, cInf: 10 }, { f: 284, cInf: 10 }, { f: 330, cInf: 12 }, { f: 383, cInf: 8 },
   { f: 499, cInf: 4 }, { f: 562, cInf: 4 }, { f: 641, cInf: 12 }, { f: 751, cInf: 3 }, { f: 804, cInf: 13 }, { f: 1024, cInf: 8 }, { f: 1143, cInf: 10 },
   { f: 1695, cInf: 4 }, { f: 1766, cInf: 6 }, { f: 1819, cInf: 9 }, { f: 1914, cInf: 4 }, { f: 1986, cInf: 6 },
 ];
