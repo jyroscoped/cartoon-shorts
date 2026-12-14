@@ -1,8 +1,7 @@
-# Every sound effect + ambience bed of "How Heavy Is the Earth?" (shy Henry Cavendish dodging his housekeeper in his
-# Clapham house, weighing the Earth with a torsion balance in a sealed shed, watching through a telescope in the wall)
-# as a cue list timed to the picture (timeline.py), rendered into one stereo SFX stem with the shared rules of
-# audio/sfx.py (events placed SFX_DB = -6 dB under their naive level, beds not reduced). The paper notes, the scurry up
-# the back stairs, the big lead balls swinging in, the wire twisting, the draught and the telescope are synthesized here.
+# Every sound effect + ambience bed of "Mary Had a Little Machine" (Edison's tinfoil phonograph, Menlo Park 1877) as a
+# cue list timed to the picture (timeline.py), rendered into one stereo SFX stem with the shared rules of
+# audio/sfx.py (events placed SFX_DB = -6 dB under their naive level, beds not reduced). The crank, the foil crinkle,
+# the tear and the playback hiss are synthesized here.
 
 import os
 import sys
@@ -855,9 +854,23 @@ def dusk_bed(dur, r):
     return mx(st(G.breeze(dur, r, 0.35, 0.05, 700)), st(G.bird_chirps(dur, r, 0.2, "sparrow")) * 0.18, st(G.crickets(dur, r, 2)) * 0.05)
 
 
+def crank(r, dur=1.2, rate=9.0):
+    """a geared crank turning: soft ratchet clicks"""
+    n = max(2, int(dur * rate))
+    return press_ticks(r, n, 1.0 / rate)
+
+
+def foil_crinkle(r, dur=0.8):
+    return crackle(r, dur, 140.0, 6000.0)
+
+
+def rip(r, dur=0.35):
+    return mx(scratch(r, dur), crackle(r, dur, 300.0, 7000.0))
+
+
 def cues():
     C = []
-    R = rng(1798)
+    R = rng(1877)
     rr = lambda: rng(int(R.integers(1 << 30)))
     add = C.append
     fr = T.fr
@@ -865,14 +878,14 @@ def cues():
     S = lambda i: T.SHOTS[i]
 
     # ------------------------------------------------ beds (not reduced): one bed per place, merged across shots
-    PLACE = {1: "card", 2: "street", 3: "house", 4: "house", 5: "house", 6: "garden", 7: "card", 8: "lab", 9: "lab", 10: "card",
-             11: "lab", 12: "card", 13: "lab", 14: "lab", 15: "card", 16: "lab", 17: "garden", 18: "garden", 19: "card", 20: "dusk"}
-    GEN = {"street": (street_bed, -31, "a Georgian London street: breeze, a murmur, sparrows"),
-           "house": (lab_bed, -35, "inside the house: room tone, a slow clock"),
-           "garden": (garden_bed, -32, "the Clapham garden: breeze in the trees, sparrows"),
-           "lab": (room, -37, "the sealed experiment room: still room tone"),
-           "card": (card_bed, -37, "the explainer cards"),
-           "dusk": (dusk_bed, -32, "the garden at dusk: breeze, crickets")}
+    PLACE = {1: "lab", 2: "lab", 3: "garden", 4: "lab", 5: "lab", 6: "night", 7: "lab", 8: "lab", 9: "lab", 10: "lab",
+             11: "lab", 12: "lab", 13: "card", 14: "card", 15: "card", 16: "street", 17: "office", 18: "lab"}
+    GEN = {"street": (street_bed, -31, "a New York street of 1877: breeze, a murmur, hooves far off"),
+           "garden": (garden_bed, -32, "Menlo Park: breeze in the trees, birds"),
+           "lab": (lab_bed, -35, "the lab: room tone, a slow clock"),
+           "night": (evening_bed, -33, "the lab at night: crickets outside"),
+           "office": (office_bed, -34, "the magazine office"),
+           "card": (card_bed, -37, "the explainer cards")}
     spans = []
     for i in sorted(PLACE):
         a, b = S(i)[0], S(i)[1]
@@ -896,67 +909,67 @@ def cues():
     for i in T.XFADE:
         if T.XFADE[i]:
             ev(S(i)[0], "whoosh_xfade", f"crossfade into shot {i}", lambda r: G.whoosh(0.8, r, 0.32, 300, 1600, 0.9, 0.22, 0.1), -19, 0.15, 0.32)
-    for i in (1, 7, 10, 12, 15, 19):
+    for i in (13, 14, 15):
         ev(S(i)[0] + 2, "pop", f"card {i}", pop, -19, 0.1, 0.0, "card_pop")
 
-    # 1 the hook: the planet drops onto the scale pan
-    ev(W["planet"] - 2, "thump", "the planet lands on the scale", thump, -14, 0.25)
-    ev(W["planet"] + 4, "tick", "the beam rocks", lambda r: tick(r, 1800), -20, 0.2)
-    # 2 the door: a knock, the door creaks, the shy man peeps out
-    ev(S(2)[0] + 4, "knock", "a knock at the door", knock, -18, 0.25)
-    ev(W["shyest"] - 2, "pop", "an alarmed bubble", pop, -21, 0.1)
-    # 3 the study: coins
-    ev(W["richest"] - 2, "coins", "coins clink in the strongbox", lambda r: coin(r, 3), -18, 0.2)
-    # 4 the notes: paper handed over
-    ev(W["notes"] - 2, "rustle", "a note on the hall table", lambda r: rub(r, 0.5, 3.0), -20, 0.1)
-    ev(W["talking"] - 2, "rustle", "she holds up the note", lambda r: rub(r, 0.4, 3.5), -22, 0.1)
-    # 5 the stairs: the housekeeper's steps, the bang, the scurry up the back stairs
-    for k in range(4):
-        ev(W["dodge"] + 6 + k * 7, "step", "the housekeeper's steps", step, -22, 0.2, 0.0, "steps_keeper")
-    ev(W["housekeeper"] - 2, "bang", "he jumps", lambda r: G.whoosh(0.4, r, 0.05, 600, 3000, 0.8, 0.1, 0.2), -17, 0.15)
+    # 1 the hook: the crank turns, the machine speaks (a scratchy hiss under the words)
+    ev(S(1)[0] + 2, "crank", "the crank turns", lambda r: crank(r, 1.6), -21, 0.15)
+    ev(W["spoke"] - 4, "hiss", "the needle hisses in the groove", lambda r: crackle(r, 1.2, 40.0, 3000.0), -22, 0.15)
+    ev(W["spoke"] - 2, "pop", "the sound waves pop out", pop, -20, 0.1)
+    # 2 the rhyme
+    ev(W["nursery"] - 4, "pop", "the lamb bubble", pop, -20, 0.1)
+    ev(W["rhyme"] - 2, "chime", "a nursery rhyme", lambda r: chime(r, (1568.0, 1976.0, 2349.0)), -22, 0.35)
+    # 3 Menlo Park
+    ev(W["lab"] - 2, "chime", "the lab", lambda r: ting(r, 2093, 0.5, 0.6), -22, 0.3)
+    # 4 the sketch handed over
+    ev(W["handed"] - 2, "rustle", "the sketch handed over", lambda r: rub(r, 0.5, 3.0), -20, 0.1)
+    ev(W["sketch"] - 3, "pop", "the sketch pops up", pop, -20, 0.1)
+    # 5 the parts appear, one sparkle each
+    for k in ("cylinder", "crank", "horn", "needle"):
+        ev(W[k] - 3, "ting", f"the {k}", lambda r: ting(r, 2637, 0.35, 0.5), -23, 0.25, 0.0, "parts_ting")
+    # 6 the night: hammering, the clock, built
+    for k in range(9):
+        ev(S(6)[0] + 4 + k * 6.5, "tap", "the machinist hammers", tin, -21, 0.2, 0.0, "hammer")
+    ev(W["thirty"] - 2, "tick", "the clock", lambda r: tick(r, 2400), -21, 0.2)
+    ev(W["built"] - 2, "chime", "built", lambda r: chime(r, (1568.0, 1976.0, 2349.0)), -20, 0.35)
+    # 7 the tinfoil wrapped
+    ev(W["wrapped"] - 2, "crinkle", "the tinfoil wraps the cylinder", lambda r: foil_crinkle(r, 1.0), -20, 0.15)
+    # 8 he turns the crank and shouts into the horn
+    ev(W["turned"] - 2, "crank", "he turns the crank", lambda r: crank(r, 2.2), -20, 0.15)
+    ev(W["shouted"] - 2, "scratch", "the needle digs in", lambda r: scratch(r, 0.4), -23, 0.15)
+    ev(W["mary"] - 2, "pop", "the lamb bubble", pop, -20, 0.1)
+    # 9 the needle moved back, the crank again
+    ev(W["moved"] - 2, "click", "the needle arm lifts", lambda r: tick(r, 1800), -21, 0.2)
+    ev(W["start"] - 2, "click", "the needle drops at the start", lambda r: tick(r, 1500), -20, 0.2)
+    ev(W["turned2"] - 2, "crank", "he turns it again", lambda r: crank(r, 1.4), -20, 0.15)
+    # 10 the machine says it back: a scratchy hiss and a gasp
+    ev(W["machine3"] - 4, "hiss", "playback hiss", lambda r: crackle(r, 1.5, 50.0, 3000.0), -21, 0.15)
+    ev(W["said2"] - 2, "gasp", "they gasp", lambda r: gasp(0.8, r), -20, 0.2)
+    # 11 luckily: a little cheer
+    ev(W["worked"] - 2, "laugh", "they cheer", lambda r: laugh(1.2, r, 3), -21, 0.25)
+    # 12 the foil tears
+    ev(W["tore"] - 2, "rip", "the tinfoil tears", rip, -17, 0.2)
+    ev(W["gone"] - 2, "slide", "the recording is gone", lambda r: slide_down(r, 0.7, 800, 260), -20, 0.15)
+    # 13 the cup card: a shout, the cup's bottom trembles
+    ev(W["shout"] - 2, "swish", "the shout", lambda r: swish(r, 0.5, 500, 2600), -22, 0.1)
+    ev(W["trembles"] - 2, "boing", "the bottom trembles", lambda r: boing(r, 0.5), -22, 0.15)
+    # 14 the disc card: needle and dents
+    ev(W["trembled"] - 2, "boing", "the disc trembles", lambda r: boing(r, 0.4), -23, 0.15)
+    ev(W["dents"] - 2, "scratch", "dents in the foil", lambda r: scratch(r, 0.6), -22, 0.15)
+    # 15 the play card: the needle runs back over
+    ev(W["shake"] - 2, "scratch", "the dents shake the needle", lambda r: scratch(r, 0.5), -23, 0.15)
+    ev(W["shakes"] - 2, "ting", "the air shakes again", lambda r: ting(r, 2349, 0.4, 0.6), -21, 0.25)
+    # 16 New York: footsteps down the street
     for k in range(8):
-        ev(W["housekeeper"] + 8 + k * 2.4, "step", "he scurries up the stairs", step, -19, 0.2, 0.0, "steps_up")
-    # 6 the garden: a thought pops
-    ev(W["earth"] - 2, "pop", "the scale thought pops", pop, -20, 0.1)
-    # 7 Michell's card: a sinking slide on 'never'
-    ev(W["never"] - 2, "slide", "Michell never got to use it", lambda r: slide_down(r, 0.6, 700, 250), -21, 0.15)
-    # 8 the small balls: a delicate tick as the rod settles
-    ev(W["small"] - 2, "tick", "the small ball", lambda r: tick(r, 2600), -21, 0.2)
-    ev(W["wire"] - 2, "ting", "the thin wire", lambda r: ting(r, 3136, 0.4, 0.5), -22, 0.25)
-    # 9 the big balls swing in
-    ev(W["huge"] - 8, "swing", "the huge lead balls swing in", lambda r: swoosh_swing(r, 1.2), -17, 0.2)
-    ev(W["huge"] - 1, "clunk", "they stop", drum_clunk, -16, 0.25)
-    ev(W["heavy"] - 2, "pop", "the two-men bubble", pop, -21, 0.1)
-    # 10 the pull card
-    ev(W["pull"] - 2, "swish", "the tug arrows", lambda r: swish(r, 0.6, 500, 2400), -22, 0.1)
-    # 11 weaker: a sag
-    ev(W["unluckily"] - 2, "slide", "unluckily", lambda r: slide_down(r, 0.7, 800, 280), -20, 0.15)
-    ev(W["weaker"] - 2, "boing", "dazed", lambda r: boing(r, 0.5), -22, 0.15)
-    # 12 the tug card: a ping on 'phone'
-    ev(W["phone"] - 2, "ting", "a phone", lambda r: ting(r, 2349, 0.4, 0.6), -21, 0.25)
-    # 13 perfectly still: one tiny tick
-    ev(W["still"] - 2, "tick", "perfectly still", lambda r: tick(r, 3000), -24, 0.3)
-    # 14 the twist: a slow creak of the wire, a sparkle on 'hair'
-    ev(W["twisted"] - 6, "creak", "the rod turns", lambda r: scratch(r, 0.7), -22, 0.2)
-    ev(W["hair"] - 2, "chime", "a hair's width", lambda r: chime(r, (2349.0, 2637.0, 3136.0), 0.07), -22, 0.35)
-    # 15 the compare card
-    ev(W["earth3"] - 2, "thump", "the Earth on the scale", thump, -17, 0.25)
-    # 16 the draught: wind, the cross
-    ev(W["draught"] - 4, "wind", "a draught blows through", lambda r: G.whoosh(1.4, r, 0.5, 250, 1400, 0.9, 0.35, 0.15), -18, 0.2)
-    ev(W["walking"] - 2, "boing", "the cross: spoiled", lambda r: boing(r, 0.5), -20, 0.15)
-    for k in range(4):
-        ev(W["person"] + k * 8, "step", "the maid walks past", step, -22, 0.2, 0.0, "steps_maid")
-    # 17 the telescope: the bar on the door, a squeak of the eyepiece
-    ev(W["sealed"] - 2, "clunk", "the iron bar drops", copper_clang, -19, 0.2)
-    ev(W["telescope"] - 2, "squeak", "he puts his eye to the telescope", tap_squeak, -22, 0.2)
-    # 18 the dream
-    ev(W["dream"] - 2, "chime", "a dream experiment", lambda r: chime(r, (1568.0, 1976.0, 2349.0)), -20, 0.35)
-    # 19 the density card
-    ev(W["water"] - 2, "drip", "water", lambda r: drip(r, 900), -19, 0.25)
-    ev(W["value"] - 2, "ding", "today's value", lambda r: ting(r, 2093, 0.6, 0.7), -19, 0.3)
-    # 20 the ending: the check
-    ev(W["weighed"] - 2, "chime", "he weighed the world", lambda r: chime(r, (1568.0, 1976.0, 2349.0)), -20, 0.35)
-    ev(W["room2"] + 6, "knock", "the shed door shuts", knock, -21, 0.25)
+        ev(S(16)[0] + 6 + k * 9, "step", "the team walks", step, -23, 0.2, 0.0, "steps_team")
+    # 17 the office: the crank, the gasp, good night
+    ev(W["turned3"] - 2, "crank", "the crank in the office", lambda r: crank(r, 1.4), -20, 0.15)
+    ev(W["asked"] - 2, "gasp", "the editors gasp", lambda r: gasp(0.8, r), -20, 0.2)
+    ev(W["good"] - 3, "chime", "good night", lambda r: chime(r, (1976.0, 1568.0, 1318.5)), -21, 0.35)
+    # 18 the ending: partly deaf, then the lamb again
+    ev(W["deaf"] - 2, "slide", "partly deaf", lambda r: slide_down(r, 0.6, 700, 300), -21, 0.15)
+    ev(W["marys"] - 2, "pop", "the lamb bubble", pop, -20, 0.1)
+    ev(W["did"] - 2, "chime", "less clearly than the machine did", lambda r: chime(r, (1568.0, 1976.0, 2349.0)), -20, 0.35)
     return C
 
 
