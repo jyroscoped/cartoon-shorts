@@ -1,0 +1,1514 @@
+[
+ {
+  "word": "The",
+  "start": 0.0,
+  "end": 0.06,
+  "line": 1
+ },
+ {
+  "word": "first",
+  "start": 0.06,
+  "end": 0.38,
+  "line": 1
+ },
+ {
+  "word": "man",
+  "start": 0.38,
+  "end": 0.58,
+  "line": 1
+ },
+ {
+  "word": "to",
+  "start": 0.58,
+  "end": 0.64,
+  "line": 1
+ },
+ {
+  "word": "fly",
+  "start": 0.64,
+  "end": 0.94,
+  "line": 1
+ },
+ {
+  "word": "faster",
+  "start": 0.94,
+  "end": 1.46,
+  "line": 1
+ },
+ {
+  "word": "than",
+  "start": 1.46,
+  "end": 1.63,
+  "line": 1
+ },
+ {
+  "word": "sound",
+  "start": 1.63,
+  "end": 2.17,
+  "line": 1
+ },
+ {
+  "word": "needed",
+  "start": 2.17,
+  "end": 2.41,
+  "line": 1
+ },
+ {
+  "word": "a",
+  "start": 2.41,
+  "end": 2.45,
+  "line": 1
+ },
+ {
+  "word": "broom",
+  "start": 2.45,
+  "end": 2.78,
+  "line": 1
+ },
+ {
+  "word": "to",
+  "start": 2.78,
+  "end": 2.89,
+  "line": 1
+ },
+ {
+  "word": "do",
+  "start": 2.89,
+  "end": 3.15,
+  "line": 1
+ },
+ {
+  "word": "it",
+  "start": 3.15,
+  "end": 3.21,
+  "line": 1
+ },
+ {
+  "word": "In",
+  "start": 3.35,
+  "end": 3.42,
+  "line": 2
+ },
+ {
+  "word": "1947",
+  "start": 3.42,
+  "end": 4.59,
+  "line": 2
+ },
+ {
+  "word": "pilots",
+  "start": 4.78,
+  "end": 5.21,
+  "line": 2
+ },
+ {
+  "word": "were",
+  "start": 5.21,
+  "end": 5.3,
+  "line": 2
+ },
+ {
+  "word": "scared",
+  "start": 5.3,
+  "end": 5.63,
+  "line": 2
+ },
+ {
+  "word": "of",
+  "start": 5.63,
+  "end": 5.72,
+  "line": 2
+ },
+ {
+  "word": "something",
+  "start": 5.72,
+  "end": 6.03,
+  "line": 2
+ },
+ {
+  "word": "called",
+  "start": 6.03,
+  "end": 6.27,
+  "line": 2
+ },
+ {
+  "word": "the",
+  "start": 6.27,
+  "end": 6.33,
+  "line": 2
+ },
+ {
+  "word": "sound",
+  "start": 6.33,
+  "end": 6.71,
+  "line": 2
+ },
+ {
+  "word": "barrier",
+  "start": 6.71,
+  "end": 7.08,
+  "line": 2
+ },
+ {
+  "word": "Near",
+  "start": 7.26,
+  "end": 7.4,
+  "line": 3
+ },
+ {
+  "word": "the",
+  "start": 7.4,
+  "end": 7.49,
+  "line": 3
+ },
+ {
+  "word": "speed",
+  "start": 7.49,
+  "end": 7.75,
+  "line": 3
+ },
+ {
+  "word": "of",
+  "start": 7.75,
+  "end": 7.83,
+  "line": 3
+ },
+ {
+  "word": "sound",
+  "start": 7.83,
+  "end": 8.26,
+  "line": 3
+ },
+ {
+  "word": "planes",
+  "start": 8.46,
+  "end": 8.81,
+  "line": 3
+ },
+ {
+  "word": "shook",
+  "start": 8.81,
+  "end": 9.02,
+  "line": 3
+ },
+ {
+  "word": "so",
+  "start": 9.02,
+  "end": 9.2,
+  "line": 3
+ },
+ {
+  "word": "hard",
+  "start": 9.2,
+  "end": 9.54,
+  "line": 3
+ },
+ {
+  "word": "that",
+  "start": 9.54,
+  "end": 9.67,
+  "line": 3
+ },
+ {
+  "word": "pilots",
+  "start": 9.67,
+  "end": 10.1,
+  "line": 3
+ },
+ {
+  "word": "lost",
+  "start": 10.1,
+  "end": 10.38,
+  "line": 3
+ },
+ {
+  "word": "control",
+  "start": 10.38,
+  "end": 10.86,
+  "line": 3
+ },
+ {
+  "word": "So",
+  "start": 11.04,
+  "end": 11.19,
+  "line": 4
+ },
+ {
+  "word": "engineers",
+  "start": 11.19,
+  "end": 11.75,
+  "line": 4
+ },
+ {
+  "word": "built",
+  "start": 11.75,
+  "end": 12.01,
+  "line": 4
+ },
+ {
+  "word": "a",
+  "start": 12.01,
+  "end": 12.05,
+  "line": 4
+ },
+ {
+  "word": "rocket",
+  "start": 12.05,
+  "end": 12.45,
+  "line": 4
+ },
+ {
+  "word": "plane",
+  "start": 12.45,
+  "end": 12.77,
+  "line": 4
+ },
+ {
+  "word": "shaped",
+  "start": 12.77,
+  "end": 13.13,
+  "line": 4
+ },
+ {
+  "word": "like",
+  "start": 13.13,
+  "end": 13.29,
+  "line": 4
+ },
+ {
+  "word": "a",
+  "start": 13.29,
+  "end": 13.33,
+  "line": 4
+ },
+ {
+  "word": "bullet",
+  "start": 13.33,
+  "end": 13.64,
+  "line": 4
+ },
+ {
+  "word": "Its",
+  "start": 13.78,
+  "end": 13.91,
+  "line": 5
+ },
+ {
+  "word": "pilot",
+  "start": 13.91,
+  "end": 14.27,
+  "line": 5
+ },
+ {
+  "word": "was",
+  "start": 14.27,
+  "end": 14.44,
+  "line": 5
+ },
+ {
+  "word": "Chuck",
+  "start": 14.44,
+  "end": 14.72,
+  "line": 5
+ },
+ {
+  "word": "Yeager",
+  "start": 14.72,
+  "end": 15.1,
+  "line": 5
+ },
+ {
+  "word": "He",
+  "start": 15.39,
+  "end": 15.47,
+  "line": 5
+ },
+ {
+  "word": "named",
+  "start": 15.47,
+  "end": 15.78,
+  "line": 5
+ },
+ {
+  "word": "it",
+  "start": 15.78,
+  "end": 15.86,
+  "line": 5
+ },
+ {
+  "word": "after",
+  "start": 15.86,
+  "end": 16.14,
+  "line": 5
+ },
+ {
+  "word": "his",
+  "start": 16.14,
+  "end": 16.27,
+  "line": 5
+ },
+ {
+  "word": "wife",
+  "start": 16.27,
+  "end": 16.58,
+  "line": 5
+ },
+ {
+  "word": "Glennis",
+  "start": 16.58,
+  "end": 17.06,
+  "line": 5
+ },
+ {
+  "word": "A",
+  "start": 17.24,
+  "end": 17.28,
+  "line": 6
+ },
+ {
+  "word": "big",
+  "start": 17.28,
+  "end": 17.54,
+  "line": 6
+ },
+ {
+  "word": "bomber",
+  "start": 17.54,
+  "end": 17.87,
+  "line": 6
+ },
+ {
+  "word": "carried",
+  "start": 17.87,
+  "end": 18.21,
+  "line": 6
+ },
+ {
+  "word": "it",
+  "start": 18.21,
+  "end": 18.3,
+  "line": 6
+ },
+ {
+  "word": "up",
+  "start": 18.3,
+  "end": 18.44,
+  "line": 6
+ },
+ {
+  "word": "and",
+  "start": 18.44,
+  "end": 18.54,
+  "line": 6
+ },
+ {
+  "word": "dropped",
+  "start": 18.54,
+  "end": 18.93,
+  "line": 6
+ },
+ {
+  "word": "it",
+  "start": 18.93,
+  "end": 19.0,
+  "line": 6
+ },
+ {
+  "word": "But",
+  "start": 19.16,
+  "end": 19.26,
+  "line": 7
+ },
+ {
+  "word": "two",
+  "start": 19.26,
+  "end": 19.42,
+  "line": 7
+ },
+ {
+  "word": "nights",
+  "start": 19.42,
+  "end": 19.74,
+  "line": 7
+ },
+ {
+  "word": "before",
+  "start": 19.74,
+  "end": 19.99,
+  "line": 7
+ },
+ {
+  "word": "the",
+  "start": 19.99,
+  "end": 20.07,
+  "line": 7
+ },
+ {
+  "word": "big",
+  "start": 20.07,
+  "end": 20.29,
+  "line": 7
+ },
+ {
+  "word": "flight",
+  "start": 20.29,
+  "end": 20.62,
+  "line": 7
+ },
+ {
+  "word": "Yeager",
+  "start": 20.88,
+  "end": 21.18,
+  "line": 7
+ },
+ {
+  "word": "went",
+  "start": 21.18,
+  "end": 21.38,
+  "line": 7
+ },
+ {
+  "word": "horse",
+  "start": 21.38,
+  "end": 21.72,
+  "line": 7
+ },
+ {
+  "word": "riding",
+  "start": 21.72,
+  "end": 22.08,
+  "line": 7
+ },
+ {
+  "word": "with",
+  "start": 22.08,
+  "end": 22.22,
+  "line": 7
+ },
+ {
+  "word": "Glennis",
+  "start": 22.22,
+  "end": 22.71,
+  "line": 7
+ },
+ {
+  "word": "In",
+  "start": 22.89,
+  "end": 22.96,
+  "line": 8
+ },
+ {
+  "word": "the",
+  "start": 22.96,
+  "end": 23.03,
+  "line": 8
+ },
+ {
+  "word": "dark",
+  "start": 23.03,
+  "end": 23.47,
+  "line": 8
+ },
+ {
+  "word": "he",
+  "start": 23.47,
+  "end": 23.57,
+  "line": 8
+ },
+ {
+  "word": "fell",
+  "start": 23.57,
+  "end": 23.8,
+  "line": 8
+ },
+ {
+  "word": "off",
+  "start": 23.8,
+  "end": 24.04,
+  "line": 8
+ },
+ {
+  "word": "and",
+  "start": 24.04,
+  "end": 24.13,
+  "line": 8
+ },
+ {
+  "word": "hurt",
+  "start": 24.13,
+  "end": 24.33,
+  "line": 8
+ },
+ {
+  "word": "his",
+  "start": 24.33,
+  "end": 24.48,
+  "line": 8
+ },
+ {
+  "word": "ribs",
+  "start": 24.48,
+  "end": 24.89,
+  "line": 8
+ },
+ {
+  "word": "Now",
+  "start": 25.05,
+  "end": 25.26,
+  "line": 9
+ },
+ {
+  "word": "he",
+  "start": 25.26,
+  "end": 25.33,
+  "line": 9
+ },
+ {
+  "word": "was",
+  "start": 25.33,
+  "end": 25.48,
+  "line": 9
+ },
+ {
+  "word": "in",
+  "start": 25.48,
+  "end": 25.6,
+  "line": 9
+ },
+ {
+  "word": "too",
+  "start": 25.6,
+  "end": 25.77,
+  "line": 9
+ },
+ {
+  "word": "much",
+  "start": 25.77,
+  "end": 26.01,
+  "line": 9
+ },
+ {
+  "word": "pain",
+  "start": 26.01,
+  "end": 26.32,
+  "line": 9
+ },
+ {
+  "word": "to",
+  "start": 26.32,
+  "end": 26.41,
+  "line": 9
+ },
+ {
+  "word": "close",
+  "start": 26.41,
+  "end": 26.75,
+  "line": 9
+ },
+ {
+  "word": "the",
+  "start": 26.75,
+  "end": 26.82,
+  "line": 9
+ },
+ {
+  "word": "plane's",
+  "start": 26.82,
+  "end": 27.21,
+  "line": 9
+ },
+ {
+  "word": "door",
+  "start": 27.21,
+  "end": 27.49,
+  "line": 9
+ },
+ {
+  "word": "If",
+  "start": 27.65,
+  "end": 27.75,
+  "line": 10
+ },
+ {
+  "word": "the",
+  "start": 27.75,
+  "end": 27.83,
+  "line": 10
+ },
+ {
+  "word": "doctors",
+  "start": 27.83,
+  "end": 28.26,
+  "line": 10
+ },
+ {
+  "word": "found",
+  "start": 28.26,
+  "end": 28.51,
+  "line": 10
+ },
+ {
+  "word": "out",
+  "start": 28.51,
+  "end": 28.72,
+  "line": 10
+ },
+ {
+  "word": "someone",
+  "start": 28.87,
+  "end": 29.17,
+  "line": 10
+ },
+ {
+  "word": "else",
+  "start": 29.17,
+  "end": 29.35,
+  "line": 10
+ },
+ {
+  "word": "would",
+  "start": 29.35,
+  "end": 29.46,
+  "line": 10
+ },
+ {
+  "word": "fly",
+  "start": 29.46,
+  "end": 29.86,
+  "line": 10
+ },
+ {
+  "word": "So",
+  "start": 30.03,
+  "end": 30.17,
+  "line": 11
+ },
+ {
+  "word": "he",
+  "start": 30.17,
+  "end": 30.23,
+  "line": 11
+ },
+ {
+  "word": "told",
+  "start": 30.23,
+  "end": 30.52,
+  "line": 11
+ },
+ {
+  "word": "only",
+  "start": 30.52,
+  "end": 30.86,
+  "line": 11
+ },
+ {
+  "word": "one",
+  "start": 30.86,
+  "end": 31.1,
+  "line": 11
+ },
+ {
+  "word": "friend",
+  "start": 31.1,
+  "end": 31.54,
+  "line": 11
+ },
+ {
+  "word": "the",
+  "start": 31.54,
+  "end": 31.92,
+  "line": 11
+ },
+ {
+  "word": "engineer",
+  "start": 31.92,
+  "end": 32.38,
+  "line": 11
+ },
+ {
+  "word": "Jack",
+  "start": 32.38,
+  "end": 32.74,
+  "line": 11
+ },
+ {
+  "word": "Ridley",
+  "start": 32.74,
+  "end": 33.12,
+  "line": 11
+ },
+ {
+  "word": "Ridley",
+  "start": 33.28,
+  "end": 33.51,
+  "line": 12
+ },
+ {
+  "word": "grabbed",
+  "start": 33.51,
+  "end": 33.81,
+  "line": 12
+ },
+ {
+  "word": "a",
+  "start": 33.81,
+  "end": 33.85,
+  "line": 12
+ },
+ {
+  "word": "broom",
+  "start": 33.85,
+  "end": 34.25,
+  "line": 12
+ },
+ {
+  "word": "and",
+  "start": 34.25,
+  "end": 34.36,
+  "line": 12
+ },
+ {
+  "word": "sawed",
+  "start": 34.36,
+  "end": 34.66,
+  "line": 12
+ },
+ {
+  "word": "off",
+  "start": 34.66,
+  "end": 34.83,
+  "line": 12
+ },
+ {
+  "word": "the",
+  "start": 34.83,
+  "end": 34.92,
+  "line": 12
+ },
+ {
+  "word": "handle",
+  "start": 34.92,
+  "end": 35.34,
+  "line": 12
+ },
+ {
+  "word": "Yeager",
+  "start": 35.49,
+  "end": 35.77,
+  "line": 13
+ },
+ {
+  "word": "used",
+  "start": 35.77,
+  "end": 36.14,
+  "line": 13
+ },
+ {
+  "word": "it",
+  "start": 36.14,
+  "end": 36.22,
+  "line": 13
+ },
+ {
+  "word": "to",
+  "start": 36.22,
+  "end": 36.32,
+  "line": 13
+ },
+ {
+  "word": "lever",
+  "start": 36.32,
+  "end": 36.62,
+  "line": 13
+ },
+ {
+  "word": "the",
+  "start": 36.62,
+  "end": 36.72,
+  "line": 13
+ },
+ {
+  "word": "door",
+  "start": 36.72,
+  "end": 36.98,
+  "line": 13
+ },
+ {
+  "word": "shut",
+  "start": 36.98,
+  "end": 37.21,
+  "line": 13
+ },
+ {
+  "word": "Luckily",
+  "start": 37.43,
+  "end": 37.76,
+  "line": 14
+ },
+ {
+  "word": "the",
+  "start": 37.76,
+  "end": 37.85,
+  "line": 14
+ },
+ {
+  "word": "plane",
+  "start": 37.85,
+  "end": 38.15,
+  "line": 14
+ },
+ {
+  "word": "worked",
+  "start": 38.15,
+  "end": 38.43,
+  "line": 14
+ },
+ {
+  "word": "perfectly",
+  "start": 38.43,
+  "end": 39.0,
+  "line": 14
+ },
+ {
+  "word": "and",
+  "start": 39.25,
+  "end": 39.4,
+  "line": 14
+ },
+ {
+  "word": "Yeager",
+  "start": 39.4,
+  "end": 39.66,
+  "line": 14
+ },
+ {
+  "word": "flew",
+  "start": 39.66,
+  "end": 39.91,
+  "line": 14
+ },
+ {
+  "word": "faster",
+  "start": 39.91,
+  "end": 40.31,
+  "line": 14
+ },
+ {
+  "word": "than",
+  "start": 40.31,
+  "end": 40.47,
+  "line": 14
+ },
+ {
+  "word": "sound",
+  "start": 40.47,
+  "end": 40.94,
+  "line": 14
+ },
+ {
+  "word": "Unluckily",
+  "start": 41.1,
+  "end": 41.57,
+  "line": 15
+ },
+ {
+  "word": "it",
+  "start": 41.57,
+  "end": 41.64,
+  "line": 15
+ },
+ {
+  "word": "was",
+  "start": 41.64,
+  "end": 41.8,
+  "line": 15
+ },
+ {
+  "word": "top",
+  "start": 41.8,
+  "end": 42.07,
+  "line": 15
+ },
+ {
+  "word": "secret",
+  "start": 42.07,
+  "end": 42.52,
+  "line": 15
+ },
+ {
+  "word": "so",
+  "start": 42.7,
+  "end": 42.87,
+  "line": 15
+ },
+ {
+  "word": "he",
+  "start": 42.87,
+  "end": 42.94,
+  "line": 15
+ },
+ {
+  "word": "couldn't",
+  "start": 42.94,
+  "end": 43.18,
+  "line": 15
+ },
+ {
+  "word": "tell",
+  "start": 43.18,
+  "end": 43.43,
+  "line": 15
+ },
+ {
+  "word": "anybody",
+  "start": 43.43,
+  "end": 43.96,
+  "line": 15
+ },
+ {
+  "word": "You",
+  "start": 44.1,
+  "end": 44.16,
+  "line": 16
+ },
+ {
+  "word": "see",
+  "start": 44.16,
+  "end": 44.48,
+  "line": 16
+ },
+ {
+  "word": "a",
+  "start": 44.48,
+  "end": 44.55,
+  "line": 16
+ },
+ {
+  "word": "plane",
+  "start": 44.55,
+  "end": 44.92,
+  "line": 16
+ },
+ {
+  "word": "pushes",
+  "start": 44.92,
+  "end": 45.19,
+  "line": 16
+ },
+ {
+  "word": "the",
+  "start": 45.19,
+  "end": 45.35,
+  "line": 16
+ },
+ {
+  "word": "air",
+  "start": 45.35,
+  "end": 45.51,
+  "line": 16
+ },
+ {
+  "word": "ahead",
+  "start": 45.51,
+  "end": 45.71,
+  "line": 16
+ },
+ {
+  "word": "of",
+  "start": 45.71,
+  "end": 45.83,
+  "line": 16
+ },
+ {
+  "word": "it",
+  "start": 45.83,
+  "end": 45.92,
+  "line": 16
+ },
+ {
+  "word": "and",
+  "start": 46.19,
+  "end": 46.33,
+  "line": 16
+ },
+ {
+  "word": "each",
+  "start": 46.33,
+  "end": 46.55,
+  "line": 16
+ },
+ {
+  "word": "push",
+  "start": 46.55,
+  "end": 46.84,
+  "line": 16
+ },
+ {
+  "word": "races",
+  "start": 46.84,
+  "end": 47.17,
+  "line": 16
+ },
+ {
+  "word": "away",
+  "start": 47.17,
+  "end": 47.49,
+  "line": 16
+ },
+ {
+  "word": "at",
+  "start": 47.49,
+  "end": 47.58,
+  "line": 16
+ },
+ {
+  "word": "the",
+  "start": 47.58,
+  "end": 47.65,
+  "line": 16
+ },
+ {
+  "word": "speed",
+  "start": 47.65,
+  "end": 47.9,
+  "line": 16
+ },
+ {
+  "word": "of",
+  "start": 47.9,
+  "end": 47.99,
+  "line": 16
+ },
+ {
+  "word": "sound",
+  "start": 47.99,
+  "end": 48.41,
+  "line": 16
+ },
+ {
+  "word": "Fly",
+  "start": 48.57,
+  "end": 48.81,
+  "line": 17
+ },
+ {
+  "word": "that",
+  "start": 48.81,
+  "end": 48.99,
+  "line": 17
+ },
+ {
+  "word": "fast",
+  "start": 48.99,
+  "end": 49.44,
+  "line": 17
+ },
+ {
+  "word": "and",
+  "start": 49.63,
+  "end": 49.77,
+  "line": 17
+ },
+ {
+  "word": "the",
+  "start": 49.77,
+  "end": 49.83,
+  "line": 17
+ },
+ {
+  "word": "pushes",
+  "start": 49.83,
+  "end": 50.22,
+  "line": 17
+ },
+ {
+  "word": "can't",
+  "start": 50.22,
+  "end": 50.47,
+  "line": 17
+ },
+ {
+  "word": "get",
+  "start": 50.47,
+  "end": 50.6,
+  "line": 17
+ },
+ {
+  "word": "out",
+  "start": 50.6,
+  "end": 50.68,
+  "line": 17
+ },
+ {
+  "word": "of",
+  "start": 50.68,
+  "end": 50.76,
+  "line": 17
+ },
+ {
+  "word": "the",
+  "start": 50.76,
+  "end": 50.82,
+  "line": 17
+ },
+ {
+  "word": "way",
+  "start": 50.82,
+  "end": 51.09,
+  "line": 17
+ },
+ {
+  "word": "They",
+  "start": 51.27,
+  "end": 51.34,
+  "line": 18
+ },
+ {
+  "word": "pile",
+  "start": 51.34,
+  "end": 51.65,
+  "line": 18
+ },
+ {
+  "word": "up",
+  "start": 51.65,
+  "end": 51.77,
+  "line": 18
+ },
+ {
+  "word": "into",
+  "start": 51.77,
+  "end": 51.95,
+  "line": 18
+ },
+ {
+  "word": "one",
+  "start": 51.95,
+  "end": 52.26,
+  "line": 18
+ },
+ {
+  "word": "big",
+  "start": 52.26,
+  "end": 52.47,
+  "line": 18
+ },
+ {
+  "word": "wave",
+  "start": 52.47,
+  "end": 52.88,
+  "line": 18
+ },
+ {
+  "word": "like",
+  "start": 53.16,
+  "end": 53.31,
+  "line": 18
+ },
+ {
+  "word": "the",
+  "start": 53.31,
+  "end": 53.38,
+  "line": 18
+ },
+ {
+  "word": "wave",
+  "start": 53.38,
+  "end": 53.78,
+  "line": 18
+ },
+ {
+  "word": "in",
+  "start": 53.78,
+  "end": 53.88,
+  "line": 18
+ },
+ {
+  "word": "front",
+  "start": 53.88,
+  "end": 54.09,
+  "line": 18
+ },
+ {
+  "word": "of",
+  "start": 54.09,
+  "end": 54.15,
+  "line": 18
+ },
+ {
+  "word": "a",
+  "start": 54.15,
+  "end": 54.18,
+  "line": 18
+ },
+ {
+  "word": "speedboat",
+  "start": 54.18,
+  "end": 54.69,
+  "line": 18
+ },
+ {
+  "word": "That",
+  "start": 54.83,
+  "end": 54.93,
+  "line": 19
+ },
+ {
+  "word": "wave",
+  "start": 54.93,
+  "end": 55.21,
+  "line": 19
+ },
+ {
+  "word": "shook",
+  "start": 55.21,
+  "end": 55.45,
+  "line": 19
+ },
+ {
+  "word": "the",
+  "start": 55.45,
+  "end": 55.56,
+  "line": 19
+ },
+ {
+  "word": "old",
+  "start": 55.56,
+  "end": 55.76,
+  "line": 19
+ },
+ {
+  "word": "planes",
+  "start": 55.76,
+  "end": 56.29,
+  "line": 19
+ },
+ {
+  "word": "It's",
+  "start": 56.53,
+  "end": 56.66,
+  "line": 19
+ },
+ {
+  "word": "also",
+  "start": 56.66,
+  "end": 56.91,
+  "line": 19
+ },
+ {
+  "word": "the",
+  "start": 56.91,
+  "end": 57.0,
+  "line": 19
+ },
+ {
+  "word": "boom",
+  "start": 57.0,
+  "end": 57.35,
+  "line": 19
+ },
+ {
+  "word": "you",
+  "start": 57.35,
+  "end": 57.47,
+  "line": 19
+ },
+ {
+  "word": "hear",
+  "start": 57.47,
+  "end": 57.68,
+  "line": 19
+ },
+ {
+  "word": "below",
+  "start": 57.68,
+  "end": 58.11,
+  "line": 19
+ },
+ {
+  "word": "The",
+  "start": 58.29,
+  "end": 58.35,
+  "line": 20
+ },
+ {
+  "word": "bullet",
+  "start": 58.35,
+  "end": 58.62,
+  "line": 20
+ },
+ {
+  "word": "shape",
+  "start": 58.62,
+  "end": 58.87,
+  "line": 20
+ },
+ {
+  "word": "sliced",
+  "start": 58.87,
+  "end": 59.27,
+  "line": 20
+ },
+ {
+  "word": "right",
+  "start": 59.27,
+  "end": 59.55,
+  "line": 20
+ },
+ {
+  "word": "through",
+  "start": 59.55,
+  "end": 59.88,
+  "line": 20
+ },
+ {
+  "word": "it",
+  "start": 59.88,
+  "end": 59.94,
+  "line": 20
+ },
+ {
+  "word": "Yeager",
+  "start": 60.1,
+  "end": 60.35,
+  "line": 21
+ },
+ {
+  "word": "landed",
+  "start": 60.35,
+  "end": 60.69,
+  "line": 21
+ },
+ {
+  "word": "a",
+  "start": 60.69,
+  "end": 60.72,
+  "line": 21
+ },
+ {
+  "word": "hero",
+  "start": 60.72,
+  "end": 61.23,
+  "line": 21
+ },
+ {
+  "word": "nobody",
+  "start": 61.23,
+  "end": 61.72,
+  "line": 21
+ },
+ {
+  "word": "could",
+  "start": 61.72,
+  "end": 61.87,
+  "line": 21
+ },
+ {
+  "word": "know",
+  "start": 61.87,
+  "end": 62.1,
+  "line": 21
+ },
+ {
+  "word": "about",
+  "start": 62.1,
+  "end": 62.37,
+  "line": 21
+ },
+ {
+  "word": "And",
+  "start": 62.53,
+  "end": 62.62,
+  "line": 22
+ },
+ {
+  "word": "the",
+  "start": 62.62,
+  "end": 62.68,
+  "line": 22
+ },
+ {
+  "word": "most",
+  "start": 62.68,
+  "end": 62.94,
+  "line": 22
+ },
+ {
+  "word": "advanced",
+  "start": 62.94,
+  "end": 63.45,
+  "line": 22
+ },
+ {
+  "word": "aircraft",
+  "start": 63.45,
+  "end": 63.89,
+  "line": 22
+ },
+ {
+  "word": "in",
+  "start": 63.89,
+  "end": 63.95,
+  "line": 22
+ },
+ {
+  "word": "the",
+  "start": 63.95,
+  "end": 64.01,
+  "line": 22
+ },
+ {
+  "word": "world",
+  "start": 64.01,
+  "end": 64.36,
+  "line": 22
+ },
+ {
+  "word": "had",
+  "start": 64.54,
+  "end": 64.64,
+  "line": 22
+ },
+ {
+  "word": "flown",
+  "start": 64.64,
+  "end": 65.01,
+  "line": 22
+ },
+ {
+  "word": "with",
+  "start": 65.01,
+  "end": 65.11,
+  "line": 22
+ },
+ {
+  "word": "a",
+  "start": 65.11,
+  "end": 65.15,
+  "line": 22
+ },
+ {
+  "word": "piece",
+  "start": 65.15,
+  "end": 65.43,
+  "line": 22
+ },
+ {
+  "word": "of",
+  "start": 65.43,
+  "end": 65.5,
+  "line": 22
+ },
+ {
+  "word": "broom",
+  "start": 65.5,
+  "end": 65.86,
+  "line": 22
+ },
+ {
+  "word": "inside",
+  "start": 65.86,
+  "end": 66.4,
+  "line": 22
+ }
+]
