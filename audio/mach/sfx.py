@@ -1,9 +1,8 @@
-# Every sound effect + ambience bed of "Concorde Ate Their Hats" (Concorde grows up to 30 cm in flight; the flight
-# engineers' caps get wedged in the cockpit gap) as a cue list timed to the picture (timeline.py), rendered into one stereo
-# SFX stem with the shared rules of audio/sfx.py (events placed SFX_DB = -6 dB under their naive level, beds not reduced).
-# The engines, the rushing air, the cabin and flight deck, the apron, the sonic boom, the hull groan, the paint rollers,
-# the champagne and the clunk of the closing gap are synthesized here.
-
+# Every sound effect + ambience bed of "The Broom That Broke the Sound Barrier" (1947: the rocket plane, the bomber that
+# carries it, the night ride and the fall, the sawn-off broom handle levering the door shut, the sonic boom) as a cue list
+# timed to the picture (timeline.py), rendered into one stereo SFX stem with the shared rules of audio/sfx.py (events
+# placed SFX_DB = -6 dB under their naive level, beds not reduced). The rocket, the bomber's propellers, the desert wind,
+# the hangar, the horses, the saw and the boom are synthesized here.
 
 import os
 import sys
@@ -738,9 +737,70 @@ def steps(r, n=6, gap=0.32):
     return out
 
 
+def desert_bed(dur, r):
+    """the dry lake bed: wind over open ground, a far engine now and then, a lone bird"""
+    t = tt(dur)
+    far = lp(colored(len(t), r, 1.0), 220, 2) * (0.4 + 0.6 * smooth_noise(len(t), r, 0.15)) * 0.25
+    return mx(st(G.breeze(dur, r, 0.8, 0.3, 1100)), st(far), st(G.bird_chirps(dur, r, 0.08, "sparrow")) * 0.12)
+
+
+def hangar_bed(dur, r):
+    """inside the big shed: a boomy room tone, the lamps' hum, a far clank of tools"""
+    t = tt(dur)
+    y = lp(colored(len(t), r, 1.0), 380, 2) * 0.3 + np.sin(2 * np.pi * 120 * t) * 0.012
+    k = r.uniform(0.5, 1.5)
+    while k < dur - 0.4:
+        c = G.clink(r, r.uniform(900, 1700), 0.25, 0.4) * 0.06; i = ns(k); y[i:i + len(c)] += c[: len(y) - i]
+        k += r.uniform(1.6, 3.4)
+    return mx(st(y), B._murmur(dur, r, 3) * 0.07)
+
+
+def night_bed(dur, r):
+    """the desert at night: crickets, a cool breeze, two horses walking"""
+    y = np.zeros(ns(dur))
+    k = 0.1
+    while k < dur - 0.2:
+        c = clop(r, r.uniform(380, 520)) * 0.18; i = ns(k); y[i:i + len(c)] += c[: len(y) - i]
+        k += 0.27 + r.uniform(-0.03, 0.03)
+    return mx(st(G.crickets(dur, r, 3)) * 0.4, st(G.breeze(dur, r, 0.35, 0.08, 700)), st(y))
+
+
+def bomber_bed(dur, r):
+    """the big four-engined bomber: a deep throbbing propeller drone"""
+    t = tt(dur)
+    throb = np.sin(2 * np.pi * 38 * t) * (0.6 + 0.4 * np.sin(2 * np.pi * 3.1 * t))
+    hum = sum(np.sin(2 * np.pi * f * t + r.uniform(0, 6)) / k for k, f in enumerate((76, 114, 152, 228), 1))
+    y = lp(throb * 0.5 + hum * 0.3 + colored(len(t), r, 1.0) * 0.4, 900, 2)
+    return fades(mx(st(y), st(G.breeze(dur, r, 0.6, 0.2, 1500))), 0.3, 0.4)
+
+
+def saw(r, dur=1.0, rate=3.6):
+    """a hand saw through a broom handle: rasping strokes"""
+    t = tt(dur)
+    stroke = np.abs(np.sin(np.pi * rate * t)) ** 0.7
+    y = bp(r.standard_normal(len(t)), 1800, 6000, 1) * stroke + bp(r.standard_normal(len(t)), 500, 1400, 1) * stroke * 0.4
+    return fades(y * 0.6, 0.02, 0.08)
+
+
+def snap_wood(r):
+    """the handle comes free: a dry wooden snap and a clatter"""
+    t = tt(0.25)
+    crack = hp(r.standard_normal(len(t)), 900, 2) * np.exp(-t / 0.012) * 1.6
+    knock_ = modal(0.3, [(480.0, 1.0, 0.05), (1120.0, 0.5, 0.03)], r)
+    return fades(am(crack, knock_ * 0.6), 0.001, 0.08)
+
+
+def rocket(r, dur=2.0):
+    """the rocket lights: a crackling roar building fast"""
+    t = tt(dur)
+    roar = lp(colored(len(t), r, 1.0), 2200, 2) * np.interp(t, [0, 0.25, dur], [0, 1, 0.8])
+    cr = crackle(r, dur, 90, 2400)[: len(t)] * 0.5
+    return fades(roar + cr, 0.01, 0.3)
+
+
 def cues():
     C = []
-    R = rng(1976)
+    R = rng(1947)
     rr = lambda: rng(int(R.integers(1 << 30)))
     add = C.append
     fr = T.fr
@@ -748,14 +808,15 @@ def cues():
     S = lambda i: T.SHOTS[i]
 
     # ------------------------------------------------ beds (not reduced): one bed per place, merged across shots
-    sky = lambda d, r: jet_ext(d, r, 1.0)
-    gold = lambda d, r: jet_ext(d, r, 0.8, 0.7)
-    PLACE = {1: "sky", 2: "airport", 3: "sky", 4: "cabin", 5: "sky", 6: "sky", 7: "sky", 8: "card", 9: "airport", 10: "sky",
-             11: "cabin", 12: "cockpit", 13: "card", 14: "card", 15: "card", 16: "card", 17: "gold", 18: "cockpit", 19: "cockpit",
-             20: "cockpit", 21: "cockpit", 22: "gold", 23: "cockpit"}
-    GEN = {"sky": (sky, -30, "outside: the engines and the rushing air"), "gold": (gold, -32, "outside at golden hour"),
-           "airport": (airport_bed, -32, "the apron"), "cabin": (cabin_bed, -31, "the passenger cabin"),
-           "cockpit": (cockpit_bed, -32, "the flight deck"), "card": (card_bed, -37, "the explainer cards")}
+    sky = lambda d, r: jet_ext(d, r, 1.0, 1.2)
+    gold = lambda d, r: mx(st(G.breeze(d, r, 0.4, 0.06, 700)), st(G.crickets(d, r, 2)) * 0.15)
+    PLACE = {1: "sky", 2: "hangar", 3: "desert", 4: "card", 5: "hangar", 6: "desert", 7: "bomber", 8: "night", 9: "night",
+             10: "hangar", 11: "card", 12: "hangar", 13: "hangar", 14: "hangar", 15: "sky", 16: "desert", 17: "card", 18: "card",
+             19: "desert", 20: "sky", 21: "gold", 22: "gold"}
+    GEN = {"sky": (sky, -30, "outside: the rocket and the rushing air"), "gold": (gold, -34, "the lake bed at evening"),
+           "desert": (desert_bed, -33, "the desert airfield"), "hangar": (hangar_bed, -33, "inside the hangar"),
+           "bomber": (bomber_bed, -29, "the bomber's propellers"), "night": (night_bed, -32, "night ride: crickets, hooves"),
+           "card": (card_bed, -37, "the explainer cards")}
     spans = []
     for i in sorted(PLACE):
         a, b = S(i)[0], S(i)[1]
@@ -782,58 +843,58 @@ def cues():
         ev(f, "whoosh_cut", "camera cut accent", lambda r: G.whoosh(0.45, r, 0.07, 400, 2400, 0.8, 0.13, 0.2), -18, 0.1, 0.07)
     for i in T.XFADE:
         ev(S(i)[0], "whoosh_xfade", f"crossfade into shot {i}", lambda r: G.whoosh(0.8, r, 0.32, 300, 1600, 0.9, 0.22, 0.1), -18, 0.15, 0.32)
-
-    # 1 the hook: the plane stretches
-    ev(W["grow"] - 3, "stretch", "the plane grows: a hull groan rising", lambda r: stretch(r, 1.1, True), -18, 0.2)
-    # 2 the airport: passengers up the steps
-    ev(S(2)[0] + 8, "tannoy", "a departure chime", lambda r: chime(r, (1046.0, 1318.0, 1568.0), 0.18), -25, 0.3)
-    ev(W["passengers"] - 4, "steps", "feet on the boarding steps", lambda r: steps(r, 7, 0.3), -24, 0.1)
-    # 3 twice the speed of sound
-    ev(S(3)[0], "flyby", "the jet tears past", lambda r: G.whoosh(1.3, r, 0.5, 200, 2600, 1.0, 0.4, 0.4), -15, 0.25, 0.5)
-    ev(W["sound"] - 2, "boom", "a sonic boom", sonic_boom, -13, 0.35)
-    # 4 the cabin
-    ev(W["champagne"] - 3, "cork", "a cork pops, the glass fizzes", cork, -18, 0.15)
-    ev(W["champagne"] + 14, "clink", "two glasses clink", lambda r: am(G.clink(r, 3100, 0.12, 1.0), np.r_[np.zeros(ns(0.05)), G.clink(r, 3400, 0.12, 1.0)]), -20, 0.15)
-    ev(W["windows"] - 2, "tap", "a finger taps the tiny window", lambda r: G.clink(r, 1900, 0.06, 0.6), -22, 0.1)
-    # 5 over two thousand km/h
-    ev(W["over"] - 6, "roar", "the engines swell", lambda r: G.whoosh(1.6, r, 0.8, 150, 1200, 1.0, 0.4, 0.4), -17, 0.2)
-    # 6-7 the air piles up, squashes and rubs; the plane heats
-    ev(W["way"] - 10, "air_pile", "the air piling up ahead of the nose", lambda r: G.whoosh(1.8, r, 1.2, 250, 1600, 1.0, 0.3, 0.6), -19, 0.2)
-    ev(W["squashes"] - 3, "squash", "squashed against the nose", lambda r: squelch(r, 0.5), -19, 0.15)
-    ev(W["rubs"] - 3, "rub", "rubbing along the skin", lambda r: rub(r, 1.0, 4.0), -21, 0.1)
-    ev(W["heats"] - 4, "sizzle", "the skin heats up", lambda r: sizzle(r, 1.6), -20, 0.15)
-    # 8 the boiling card
-    ev(S(8)[0] + 2, "pop", "card", pop, -18, 0.1, 0.0, "card_pop")
-    ev(W["boiling"] - 2, "boil", "boiling water bubbling", lambda r: G.bubbles(1.0, r, 40, 300, 1400), -21, 0.1)
-    # 9 the painters
-    span(W["painted"] - 4, W["just"], "roller", "paint rollers on the fuselage", lambda d, r: roller(r, d), -24)
-    ev(W["white"] - 2, "ting", "bright white", lambda r: ting(r, 2637, 0.45, 0.5), -21, 0.3)
-    ev(W["cooler"] - 2, "slide", "the thermometer drops a little", lambda r: slide_down(r, 0.5, 900, 600), -23, 0.2)
-    # 10 it still grew
-    ev(W["grew"] - 3, "stretch", "the hull stretches again", lambda r: stretch(r, 0.9, True), -16, 0.2)
-    # 11 the passengers felt nothing
-    ev(W["nothing"] - 6, "chuckle", "passengers chuckling", lambda r: laugh(1.2, r, 5), -27, 0.2)
-    # 12 the gap opens in the cockpit
-    ev(W["gap"] - 4, "groan", "the hull groans and the bulkhead slides", lambda r: stretch(r, 1.4, True), -15, 0.25)
-    ev(W["opened"] - 2, "slide", "the panel slides back", lambda r: scrape(r, 0.7), -21, 0.15)
-    ev(W["engineer"] - 2, "gulp", "the engineer gulps", lambda r: G.oof(r, "oof", 170), -24, 0.15)
-    # 13-16 the cards
-    for i in (13, 14, 15, 16):
+    for i in (4, 11, 17, 18):
         ev(S(i)[0] + 2, "pop", f"card {i}", pop, -18, 0.1, 0.0, "card_pop")
-    ev(W["budge"] - 3, "strain", "the lid won't budge", lambda r: tap_squeak(r), -21, 0.15)
-    ev(W["run"] - 2, "tap_water", "hot water from the tap", lambda r: trickle(r, 1.2), -22, 0.1)
-    ev(W["twists"] - 2, "twist", "the lid twists off", lambda r: am(tap_squeak(r), np.r_[np.zeros(ns(0.25)), pop(r, 1200)]), -19, 0.15)
-    ev(W["every"] - 2, "ticks", "a tick for every metre", lambda r: press_ticks(r, 10, 0.07), -22, 0.1)
-    # 17-18 it shrinks back, the gap closes
-    ev(W["shrank"] - 3, "shrink", "the hull shrinking back", lambda r: stretch(r, 1.0, False), -18, 0.2)
-    ev(W["closed"] - 2, "clunk", "the bulkhead meets the console", clunk, -16, 0.2)
-    # 19-21 the caps
-    ev(W["idea"] - 2, "ting", "the idea", lambda r: ting(r, 2349, 0.4, 0.5), -21, 0.3)
-    ev(W["tucked"] - 2, "tuck", "a cap slid into the gap", lambda r: rub(r, 0.4, 3.0), -21, 0.1)
-    ev(W["closed2"] - 3, "clunk", "the gap closes on the cap", lambda r: am(clunk(r), squelch(r, 0.35) * 0.6), -15, 0.2)
-    ev(W["stuck"] - 2, "tug", "tugging at the stuck cap", lambda r: am(rub(r, 0.8, 6.0), G.creak(0.8, r, 70, 110, HULL, scale=0.6) * 0.5), -20, 0.15)
-    # 22 one hat richer
-    ev(W["hat"] - 2, "pop", "the hat", pop, -21, 0.1)
+
+    # 1-2 the hook: the rocket plane roars past; the broom handle in the door
+    ev(S(1)[0], "flyby", "the rocket plane tears past", lambda r: G.whoosh(1.6, r, 0.6, 200, 2600, 1.0, 0.4, 0.4), -15, 0.25, 0.0)
+    ev(W["broom"] - 2, "ting", "the broom handle", lambda r: ting(r, 2349, 0.45, 0.5), -21, 0.3)
+    # 3-4 the sound barrier: scared pilots, a plane shaking
+    ev(W["scared"] - 2, "gulp", "a pilot gulps", lambda r: G.oof(r, "oof", 160), -25, 0.15)
+    span(W["planes"], W["control"] + 10, "rattle", "the plane rattling hard", lambda d, r: crackle(r, d, 70, 1800)[: ns(d)], -22)
+    ev(W["shook"] - 2, "shudder", "a violent shudder", lambda r: G.creak(0.8, r, 40, 70, scale=0.8) * 0.8, -19, 0.15)
+    # 5 the bullet-shaped plane
+    ev(W["bullet"] - 2, "ting", "the bullet idea", lambda r: ting(r, 2637, 0.4, 0.5), -22, 0.3)
+    # 6 named after Glennis
+    ev(W["glennis"] - 2, "chime", "a little heart", lambda r: chime(r, (1318.0, 1568.0, 2093.0), 0.08), -24, 0.3)
+    # 7 the bomber drops it
+    ev(W["dropped"] - 2, "release", "the shackles let go", clunk, -17, 0.2)
+    ev(W["dropped"] + 2, "fall", "the plane falls away", lambda r: G.whoosh(1.0, r, 0.3, 300, 1500, 0.9, 0.3, 0.3), -20, 0.2)
+    # 8-9 the night ride and the fall
+    ev(W["horse"] - 2, "snort", "a horse snorts", snort, -24, 0.15)
+    ev(W["dark"] + 2, "whinny", "the horse shies and rears", lambda r: whinny(r, 1.0, rise=True), -18, 0.25)
+    ev(W["fell"] - 2, "thud", "he hits the ground", lambda r: am(G.clink(r, 110, 0.3, 0.3) * 1.4, G.oof(r, "oof", 140) * 0.8), -15, 0.2)
+    ev(W["fell"] + 4, "dizzy", "dizzy stars", lambda r: chime(r, (2093.0, 2637.0, 2349.0, 2794.0), 0.07), -25, 0.3)
+    ev(W["hurt"] - 2, "ouch", "ouch", lambda r: G.oof(r, "oof", 150), -21, 0.15)
+    # 10 too sore to close the door
+    ev(W["close"] - 2, "strain", "he strains at the door", lambda r: G.creak(0.7, r, 120, 200, scale=0.7), -22, 0.15)
+    # 11 the doctor
+    ev(W["someone"] - 2, "slide", "someone else would fly", lambda r: slide_down(r, 0.8, 800, 300), -22, 0.2)
+    # 12 he tells only Ridley
+    ev(W["told"] - 2, "shh", "shh", lambda r: hiss(r, 0.6), -24, 0.1)
+    ev(W["engineer"] - 2, "pop", "the broom idea", pop, -22, 0.1)
+    # 13 the saw
+    span(W["sawed"] - 4, W["handle"], "saw", "sawing the broom handle", lambda d, r: saw(r, d), -20)
+    ev(W["handle"] - 2, "snap", "the handle comes free", snap_wood, -17, 0.2)
+    # 14 the lever
+    ev(W["lever"] - 2, "lever", "the handle levers the door", lambda r: G.creak(0.6, r, 140, 220, scale=0.8), -20, 0.15)
+    ev(W["shut"] - 2, "shut", "the door clunks shut", clunk, -15, 0.2)
+    # 15 faster than sound
+    ev(S(15)[0], "rocket", "the rocket roars", lambda r: rocket(r, 2.4), -17, 0.2)
+    ev(W["sound3"] - 2, "boom", "a sonic boom", sonic_boom, -13, 0.35)
+    # 16 top secret
+    ev(W["secret"] - 2, "zip", "lips zipped", lambda r: zip_up(r, 0.45), -21, 0.1)
+    # 17-18 the waves pile up; the speedboat
+    ev(W["pile"] - 2, "swell", "the pushes pile into one wave", lambda r: swell(r, 1.4, 300, 900), -22, 0.2)
+    ev(W["speedboat"] - 4, "boat", "a speedboat whooshes past", lambda r: am(G.whoosh(1.0, r, 0.4, 200, 1800, 1.0, 0.3, 0.3), splash(r, 0.8) * 0.5), -20, 0.2)
+    # 19 the boom you hear below
+    ev(W["boom"] - 2, "boom", "the double boom on the ground", sonic_boom, -12, 0.4)
+    ev(W["boom"] + 8, "gasp", "the people below gasp", lambda r: gasp(0.9, r), -24, 0.2)
+    # 20 the bullet slices through
+    ev(W["sliced"] - 3, "slice", "slicing through the wave", lambda r: G.whoosh(0.7, r, 0.2, 600, 3200, 0.8, 0.2, 0.3), -18, 0.2)
+    # 21-22 a hero nobody could know about; a piece of broom
+    ev(W["hero"] - 2, "chuckle", "a little cheer", lambda r: laugh(1.0, r, 3), -26, 0.2)
+    ev(W["broom3"] - 2, "ting", "the broom handle", lambda r: ting(r, 2349, 0.45, 0.5), -21, 0.3)
     return C
 
 
