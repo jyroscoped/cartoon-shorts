@@ -329,7 +329,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
     case "hook": {
       stand(out, cam, ROENTGEN, L(RO), t, f >= W.skeleton - 2 ? "shock" : "neutral", { look: 1, headTilt: shake(f, W.skeleton - 2, W.skeleton + 14) }, [W.skeleton], 1.0);
       stand(out, cam, ANNA, L(AN), t, f >= W.skeleton - 2 ? "dazed" : "smile_closed", { look: -1 }, [W.skeleton], 1.0);
-      lensPop(out, cam, f, W.showed - 4, 98, "plate", (pop) => (p) => fxPlate(p, pop, f >= W.ring - 2 && f < W.ring + 14 ? q(Math.sin(Math.PI * (f - W.ring + 2) / 16), 10) : 0), 2.4, 0.22, 0.05, 0.5);
+      lensPop(out, cam, f, W.showed - 4, 98, "plate", (pop) => (p) => fxPlate(p, pop, f >= W.ring - 2 && f < W.ring + 14 ? q(Math.sin(Math.PI * (f - W.ring + 2) / 16), 10) : 0), 2.4, -0.02, 0.42, 0.42);
       break;
     }
     case "platecard": { const u = q(clamp01((f - 93) / 45), 40), ph = q(t % 20, 30); card(out, `plate${u}|${ph}`, (p) => fxPlateCard(p, u, ph), f, 93); break; }
