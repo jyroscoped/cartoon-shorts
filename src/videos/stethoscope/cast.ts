@@ -312,7 +312,7 @@ const stand = (out: Stage, cam: CamInfo, w: Who, at: V3, t: number, expr: Expr, 
   man(out, cam, w, at, t, expr, more, swaps, near);
 /** the doctor's stethoscope drawn over the white coat */
 const stethOn = (out: Stage, cam: CamInfo, at: V3) => fxAt(out, "steth", 300, 400, (p) => fxSteth(p), toCam(cam, [at[0], at[1] + 1.12, at[2]], 0.12), 0.34, 0.45);
-const ln = () => Of(LN), pt = () => Of(PT);
+const ln = () => Of(LN), pt = () => Of([PT[0], 0, PT[2] + 0.3]);
 
 // ---------------- crowd by shot ----------------
 export const stage = (id: number, t: number, cam: CamInfo): Stage => {

@@ -8,7 +8,7 @@ import { PropPose, PAPER, V3 } from "./story";
 
 const shadowAll = (g: THREE.Object3D) => g.traverse((o) => { const m = o as THREE.Mesh; if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
 const paperM = () => lam("paperSheet", () => ({ color: "#f6efdc", side: THREE.DoubleSide }));
-const woodM = () => lam("turnedWood", () => ({ color: "#b07a48" }));
+const woodM = () => lam("turnedWoodO", () => ({ color: "#b8742e" }));
 const woodDk = () => lam("turnedWoodDk", () => ({ color: "#7a5236" }));
 const L = 0.34;
 
@@ -29,7 +29,7 @@ export class Hero {
   private sheet = new THREE.Mesh(new THREE.PlaneGeometry(0.3, 0.22).rotateX(-Math.PI / 2), paperM());
   private tube = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, L, 20, 6, true).rotateZ(Math.PI / 2), paperM());
   private rim = new THREE.Mesh(new THREE.TorusGeometry(0.03, 0.004, 6, 20).rotateY(Math.PI / 2), lam("paperEdge", () => ({ color: "#d8cfb8" })));
-  private wood = makeWood(1.3);
+  private wood = makeWood(0.95);
   private bench: THREE.Group[] = [0, 1, 2, 3].map(() => makeWood(0.9));
   private base: Float32Array;
   constructor() {
@@ -48,11 +48,11 @@ export class Hero {
     }
     if (p.roll > 0.02 && !p.wood) {
       const k = Math.min(1, p.tube);
-      const desk = A([PAPER[0], PAPER[1] + 0.03, PAPER[2]]), held = A([0.82, 1.02, -0.6]);
+      const desk = A([PAPER[0], PAPER[1] + 0.03, PAPER[2]]), held = A([0.8, 0.85, -0.36]);
       const pos: V3 = [desk[0] + (held[0] - desk[0]) * k, desk[1] + (held[1] - desk[1]) * k + 0.25 * Math.sin(Math.PI * k), desk[2] + (held[2] - desk[2]) * k];
       this.tube.visible = true; this.tube.position.set(...pos);
-      this.tube.scale.set(Math.min(1, p.roll * 1.2), Math.max(0.1, p.roll), Math.max(0.1, p.roll));
-      this.tube.rotation.set(0, 0.2 * (1 - k), 0);
+      this.tube.scale.set(Math.min(1, p.roll * 1.2) * (1 + 2.27 * k), Math.max(0.1, p.roll), Math.max(0.1, p.roll));
+      this.tube.rotation.set(0, 0.2 * (1 - k), (0.91 - 1.2 * p.droop) * k);
       // floppy: the far half bends down
       const pa = this.tube.geometry.attributes.position as THREE.BufferAttribute, arr = pa.array as Float32Array;
       for (let i = 0; i < arr.length; i += 3) {
@@ -60,10 +60,10 @@ export class Hero {
         arr[i] = x; arr[i + 1] = this.base[i + 1] - p.droop * 0.12 * u * u; arr[i + 2] = this.base[i + 2];
       }
       pa.needsUpdate = true;
-      this.rim.visible = true; this.rim.position.set(pos[0] + (L / 2) * this.tube.scale.x * Math.cos(this.tube.rotation.y), pos[1], pos[2] - (L / 2) * Math.sin(this.tube.rotation.y));
+      this.rim.visible = k < 0.5; this.rim.position.set(pos[0] + (L / 2) * this.tube.scale.x * Math.cos(this.tube.rotation.y), pos[1], pos[2] - (L / 2) * Math.sin(this.tube.rotation.y));
     }
     // the wooden stethoscope held up in front of him
-    if (p.wood) { this.wood.visible = true; this.wood.position.set(...A([1.05, 1.15, -0.25])); this.wood.rotation.set(0, 0.25, 0.5 + 0.04 * Math.sin(p.t * 2)); }
+    if (p.wood) { this.wood.visible = true; this.wood.position.set(...A([1.25, 1.05, -0.2])); this.wood.rotation.set(0, 0.1, 0.25 + 0.04 * Math.sin(p.t * 2)); }
     // wooden tubes appearing on the bench
     this.bench.forEach((o, k) => { if (p.carve > k / 4) { o.visible = true; o.position.set(...A([-2.2 + k * 0.38, 0.99, -2.55])); o.rotation.set(0, 0.2 * (k % 2 ? 1 : -1), 0); } });
   }

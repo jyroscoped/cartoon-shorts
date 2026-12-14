@@ -76,20 +76,20 @@ export const SHOTS: ShotDef[] = [
   { id: 1, a: 0, b: 180, light: "day", crowd: "hook", pool: 1 },
   { id: 2, a: 180, b: 335, light: "day", crowd: "paris", sunAz: 150 },
   { id: 3, a: 335, b: 470, light: "day", crowd: "earcard" },
-  { id: 4, a: 470, b: 545, light: "day", crowd: "patient", pool: 1 },
-  { id: 5, a: 545, b: 640, light: "day", crowd: "improper", pool: 1 },
-  { id: 6, a: 640, b: 705, light: "day", crowd: "hardly", pool: 1 },
-  { id: 7, a: 705, b: 740, light: "day", crowd: "stuck", pool: 1 },
-  { id: 8, a: 740, b: 795, light: "day", crowd: "remember", pool: 1 },
+  { id: 4, a: 470, b: 545, light: "golden", crowd: "patient", pool: 1 },
+  { id: 5, a: 545, b: 640, light: "golden", crowd: "improper", pool: 1 },
+  { id: 6, a: 640, b: 705, light: "golden", crowd: "hardly", pool: 1 },
+  { id: 7, a: 705, b: 740, light: "golden", crowd: "stuck", pool: 1 },
+  { id: 8, a: 740, b: 795, light: "golden", crowd: "remember", pool: 1 },
   { id: 9, a: 795, b: 965, light: "day", crowd: "beamcard" },
-  { id: 10, a: 965, b: 1098, light: "day", crowd: "roll", pool: 1 },
-  { id: 11, a: 1098, b: 1197, light: "day", crowd: "luckily", pool: 1 },
-  { id: 12, a: 1197, b: 1265, light: "day", crowd: "floppy", pool: 1 },
+  { id: 10, a: 965, b: 1098, light: "golden", crowd: "roll", pool: 1 },
+  { id: 11, a: 1098, b: 1197, light: "golden", crowd: "luckily", pool: 1 },
+  { id: 12, a: 1197, b: 1265, light: "golden", crowd: "floppy", pool: 1 },
   { id: 13, a: 1265, b: 1347, light: "golden", crowd: "carving", pool: 1 },
   { id: 14, a: 1347, b: 1440, light: "day", crowd: "ringcard" },
   { id: 15, a: 1440, b: 1605, light: "day", crowd: "fieldcard" },
   { id: 16, a: 1605, b: 1735, light: "day", crowd: "tubecard" },
-  { id: 17, a: 1735, b: 1862, light: "day", crowd: "named", pool: 1 },
+  { id: 17, a: 1735, b: 1862, light: "golden", crowd: "named", pool: 1 },
   { id: 18, a: 1862, b: 1912, light: "day", crowd: "lookercard" },
   { id: 19, a: 1912, b: TOTAL, light: "day", crowd: "ending", pool: 1 },
 ];
@@ -156,14 +156,14 @@ const CAMS: Record<number, Key[]> = {
   // 1 hook: a doctor today in a bright office, a stethoscope round the neck
   1: [{ f: 0, s: cam(0, Lb([0.9, 1.45, 2.4]), Lb([0.9, 1.25, -0.6]), 44, -0.03, 0.0018, 0.005) }],
   // 2 Paris, 1816: a crane down the church tower to Laennec walking along the fronts
-  2: [{ f: 180, cut: true, s: crane(180, Hm([4, 3.5, 19]), Hm([2.5, 1.6, 9]), Hm([0, 12, 0]), Hm([-0.5, 1.4, 3.0]), 50, 120, 0.02) }],
+  2: [{ f: 180, cut: true, s: crane(180, Hm([4, 3.5, 19]), Hm([3.0, 1.6, 8]), Hm([0, 12, 0]), Hm([-10, 2.2, 2.5]), 50, 120, 0.02) }],
   3: [{ f: 331, s: SC(331) }],
   // 4 the consulting room: the patient on her chair, Laennec beside the desk
-  4: [{ f: 465, s: cam(465, Of([0.8, 1.35, 3.1]), Of([0.9, 1.0, -0.6]), 46, 0.03, 0.0018, 0.004) }],
+  4: [{ f: 465, s: cam(465, Of([0.7, 1.35, 3.1]), Of([0.75, 1.0, -0.6]), 48, 0.03, 0.0018, 0.004) }],
   // 5 close on Laennec, embarrassed
   5: [{ f: 545, cut: true, s: cam(545, Of([1.45, 1.5, 0.85]), Of([1.3, 1.45, -0.45]), 40, -0.03, 0.0026, 0.007) }],
   // 6 over the patient: he'd hardly hear a thing
-  6: [{ f: 640, cut: true, s: cam(640, Of([0.75, 1.3, 2.6]), Of([0.8, 1.05, -0.6]), 46, 0.03, 0.0026, 0.006) }],
+  6: [{ f: 640, cut: true, s: cam(640, Of([0.75, 1.3, 3.0]), Of([0.8, 1.05, -0.5]), 46, 0.03, 0.0026, 0.006) }],
   // 7 wide: stuck
   7: [{ f: 705, cut: true, s: cam(705, Of([-0.6, 1.7, 3.2]), Of([1.0, 1.0, -0.6]), 50, 0.0, 0.0, 0.0) }],
   // 8 remembering: push in on Laennec
@@ -172,16 +172,16 @@ const CAMS: Record<number, Key[]> = {
   // 10 the paper rolled into a tube on the desk, then held to her chest
   10: [{ f: 961, s: cam(961, Of([1.55, 1.5, 1.6]), Of([1.85, 0.95, -0.5]), 46, -0.03, 0.0018, 0.004) }],
   // 11 luckily: close two-shot along the tube
-  11: [{ f: 1098, cut: true, s: cam(1098, Of([0.85, 1.2, 2.5]), Of([0.82, 1.05, -0.6]), 46, 0.03, 0.0026, 0.007) }],
+  11: [{ f: 1098, cut: true, s: cam(1098, Of([0.8, 1.25, 3.0]), Of([0.8, 1.1, -0.5]), 46, 0.03, 0.0026, 0.007) }],
   // 12 unluckily: the floppy tube
-  12: [{ f: 1197, cut: true, s: cam(1197, Of([0.95, 1.15, 0.6]), Of([0.8, 1.0, -0.6]), 40, -0.03, 0.002, 0.005) }],
+  12: [{ f: 1197, cut: true, s: cam(1197, Of([0.8, 1.05, 1.7]), Of([0.8, 0.95, -0.4]), 44, -0.03, 0.002, 0.005) }],
   // 13 three years carving wooden tubes at the bench
   13: [{ f: 1259, s: cam(1259, Of([-0.4, 1.55, 1.0]), Of([-1.3, 1.1, -2.6]), 46, 0.03, 0.0018, 0.004) }],
   14: [{ f: 1342, s: SC(1342) }],
   15: [{ f: 1436, s: SC(1436) }],
   16: [{ f: 1601, s: SC(1601) }],
   // 17 the name: Laennec holds up the wooden stethoscope
-  17: [{ f: 1730, s: cam(1730, Of([1.25, 1.4, 1.6]), Of([1.3, 1.35, -0.45]), 42, 0.03, 0.002, 0.005) }],
+  17: [{ f: 1730, s: cam(1730, Of([1.15, 1.35, 2.0]), Of([1.2, 1.25, -0.45]), 44, 0.03, 0.002, 0.005) }],
   18: [{ f: 1858, s: SC(1858) }],
   // 19 today: the doctor with one round the neck
   19: [{ f: 1906, s: cam(1906, Lb([0.9, 1.4, 2.2]), Lb([0.9, 1.3, -0.6]), 42, -0.03, 0.0018, 0.006) }],

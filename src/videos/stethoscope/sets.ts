@@ -293,7 +293,7 @@ const stairs = (b: Batch, m: THREE.Matrix4, H: number) => {
 /** the office today (STUDY) and Laennec's consulting room (HALL) */
 const buildRooms = (root: THREE.Object3D) => {
   buildRoom(root, STUDY, "office", "#f4f6f8", "rgba(120,160,200,0.10)", false, ROOM_H, "marble", false, { desk: false, hang: false, plain: true });
-  buildRoom(root, HALL, "consult", "#c8d4dc", "rgba(90,110,140,0.12)", false, ROOM_H, "parquet", false, { hang: false });
+  buildRoom(root, HALL, "consult", "#e2c8a4", "rgba(140,90,60,0.12)", false, ROOM_H, "parquet", false, { hang: false });
   const b = new Batch(), r = rng(1816), om = at(HALL), lm = at(STUDY);
   // the patient's chair (seat, back, legs) and a small rug
   const [cx, , cz] = PT;
@@ -301,6 +301,14 @@ const buildRooms = (root: THREE.Object3D) => {
   box(b, om, cx - 0.25, 0.48, cz - 0.24, cx + 0.25, 1.15, cz - 0.18, woodD());
   for (const [x, z] of [[-0.22, -0.2], [0.22, -0.2], [-0.22, 0.2], [0.22, 0.2]] as const) box(b, om, cx + x - 0.025, 0, cz + z - 0.025, cx + x + 0.025, 0.42, cz + z + 0.025, woodD());
   b.add(new THREE.CircleGeometry(1.1, 32).rotateX(-Math.PI / 2).scale(1.3, 1, 0.8).translate(0.8, 0.012, -0.5), lam("rugRed", () => ({ color: "#8a4a4a" })), om);
+  // a fireplace on the left wall with a mantel, glowing coals and two candlesticks; drapes by the window; wainscot panels
+  box(b, om, -3.98, 0, -1.4, -3.6, 1.2, 0.2, lam("mantelStone", () => ({ color: "#e8dcc8" })));
+  box(b, om, -3.97, 0.1, -0.95, -3.58, 0.75, -0.25, lam("hearthDark", () => ({ color: "#2a2020" })));
+  b.add(new THREE.SphereGeometry(0.16, 10, 8).scale(1, 0.5, 1).translate(-3.75, 0.18, -0.6), glow("embers", "#ff7a2a", 2.0), om);
+  box(b, om, -4.0, 1.2, -1.5, -3.5, 1.27, 0.3, lam("mantelTop", () => ({ color: "#d8ccb8" })));
+  for (const z of [-1.2, 0.0]) { b.add(new THREE.CylinderGeometry(0.03, 0.05, 0.25, 10).translate(-3.72, 1.4, z), lam("brass", () => ({ color: "#d9a441" })), om); b.add(new THREE.SphereGeometry(0.04, 8, 6).scale(0.7, 1.2, 0.7).translate(-3.72, 1.57, z), glow("candle", "#ffd27a", 3.0), om); }
+  for (const x of [1.25, 3.55]) box(b, om, x - 0.2, 0.9, -3.52, x + 0.2, 3.4, -3.42, lam("drapeRed", () => ({ color: "#8a2a3a" })));
+  for (let k = 0; k < 7; k++) box(b, om, -3.6 + k * 1.1, 0.15, -3.56, -3.0 + k * 1.1, 0.85, -3.52, lam("wainscot", () => ({ color: "#9a6a44" })));
   // a daybed, a bookcase, a skull-free shelf of jars and a framed landscape (no words)
   box(b, om, -3.4, 0, -3.4, -1.6, 0.45, -2.6, woodD());
   box(b, om, -3.35, 0.45, -3.35, -1.65, 0.58, -2.65, lam("coverGreen", () => ({ color: "#5a7a5a" })));

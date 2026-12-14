@@ -1367,10 +1367,14 @@ export const fxBeamCard = (p: Pen, u: number, t: number) => {
   fit(p, () => {
   p.poly([[140, 860], [960, 860], [960, 960], [140, 960]], WD, 8);
   for (let k = 0; k < 5; k++) p.line([[200 + k * 160, 880], [300 + k * 160, 940]], "#8a5a30", 3, false);
-  p.ell(110, 820, 70, 110, SKN, 7); p.ell(140, 900, 26, 40, SKN, 6);
+  // a child lying with an ear to the left end, another child at the right end holding the pin
+  p.ell(150, 1060, 46, 110, "#3f8a5a", 6); p.ell(110, 905, 62, 62, SKN, 6); p.ell(110, 860, 64, 30, "#5a3b2a", 0);
+  p.ell(150, 905, 18, 26, SKN, 5); p.ell(90, 900, 7, 7, INK, 0); p.arc(95, 930, 14, 8, 20, 160, 4);
+  p.ell(1000, 1080, 50, 120, "#c25a3a", 6); p.ell(1000, 760, 60, 60, SKN, 6); p.ell(1000, 715, 62, 28, "#a0522d", 0);
+  p.ell(980, 760, 7, 7, INK, 0); p.ell(1020, 760, 7, 7, INK, 0); p.arc(1000, 790, 16, 9, 20, 160, 4); p.line([[1000, 960], [940, 830]], INK, 8, false);
   const pin = clamp01((u - 0.3) * 5);
-  if (pin > 0) { const sx = 920 + 18 * Math.sin(t * 30); p.line([[sx, 600], [sx + 30, 855]], "#7a8290", 8, false); p.ell(sx, 590, 18, 18, "#d6323a", 4); }
-  if (u > 0.4) for (let k = 0; k < 4; k++) { const ph = (t * 1.4 + k / 4) % 1; p.arc(900 - 720 * ph, 910, 18, 34, 90, 270, 5, SND); }
+  if (pin > 0) { const sx = 920 + 18 * Math.sin(t * 30); p.line([[sx + 10, 800], [sx + 30, 855]], "#7a8290", 8, false); p.ell(sx + 8, 795, 16, 16, "#d6323a", 4); }
+  if (u > 0.4) for (let k = 0; k < 4; k++) { const ph = (t * 1.4 + k / 4) % 1; p.arc(900 - 720 * ph, 910, 34, 80, 90, 270, 8, SND); }
   if (u > 0.75) { sparkle(p, 170, 700, 40 * clamp01((u - 0.75) * 5), "#fff3b0"); ringsS(p, 160, 880, 2, 90, 28, 0.4, 120, 240, 5); }
   });
 };
@@ -1397,7 +1401,6 @@ export const fxFieldCard = (p: Pen, u: number, t: number) => {
   };
   fig(200, 1.2, true, false); fig(880, 0.9, false, u > 0.6);
   for (let k = 0; k < 6; k++) { const ph = ((t * 0.7 + k / 6) % 1), r = 60 + ph * 600; p.arc(250, 930, r, r, -50, 50, 9 * (1 - ph) ** 2 + 1, `rgba(63,111,181,${(1 - ph) ** 2})`); }
-  if (u > 0.7) { p.ell(950, 800, 50, 50, "#ffffff", 5); p.line([[935, 790], [950, 775], [965, 790], [950, 810], [950, 820]], INK, 5, false); }
   });
 };
 /** line 18-19: the same shake inside a tube: rings squeezed into bands running straight to the ear, which sparkles */
