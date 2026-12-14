@@ -308,7 +308,7 @@ const say = (out: Stage, cam: CamInfo, P: (d: V3) => V3, f: number, f0: number, 
   if (f < f0 - 1 || f > f1) return;
   const pop = q(easeO((f - f0) / 7) * (1 - easeO((f - f1 + 6) / 6)), 16), ph = q(t % 4, 15);
   if (pop < 0.02) return;
-  fxAt(out, `say${kind}${pop}|${ph}`, 500, 420, (p) => fxSay(p, pop, kind, ph), toCam(cam, P([MACH[0] + 0.25, MACH[1] + 0.55, MACH[2] + 0.15]), 0.3), size, size * 0.84);
+  fxAt(out, `say${kind}${pop}|${ph}`, 500, 420, (p) => fxSay(p, pop, kind, ph), toCam(cam, P([MACH[0] + 0.25, MACH[1] + 0.85, MACH[2] + 0.15]), 0.3), size, size * 0.84);
 };
 const stand = (out: Stage, cam: CamInfo, w: Who, at: V3, t: number, expr: Expr, more: Partial<FrontOpts> = {}, swaps: number[] = [], near = 1.2) =>
   man(out, cam, w, at, t, expr, more, swaps, near);
@@ -333,7 +333,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
       break;
     }
     case "menlo": {
-      if (f < W.lab - 4) for (let k = 0; k < 5; k++) walker(out, cam, FOLK[k % FOLK.length], Gd([-8 + ((t * 1.3 + k * 4.2) % 16), 0, 6 + k * 1.5]), 1, 0, 1.3, t, "smile");
+      if (f < W.lab - 4) for (let k = 0; k < 5; k++) walker(out, cam, FOLK[k % FOLK.length], Gd([-8 + ((t * 1.3 + k * 4.2) % 16), 0, 10 + k * 0.6]), 1, 0, 1.3, t, "smile");
       else {
         stand(out, cam, EDISON, Gd([-0.3, 0, 1.6]), t, f >= W.park - 2 ? "grin" : "smile", { look: 1, wave: f >= W.menlo - 2 && f < W.jersey + 10 ? 0.7 : undefined }, [W.park], 1.6);
         sparkAt(out, f, W.lab - 2, off(cam, Gd([-0.3, 0, 1.6]), 0.45, 2.15, 0.3), 0.3);
@@ -375,7 +375,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
     case "saidback": {
       stand(out, cam, EDISON, L(ED), t, f >= W.said2 - 2 ? "shock" : "nervous", { look: 1, headTilt: shake(f, W.said2 - 2, W.said2 + 14) }, [W.said2], 1.0);
       stand(out, cam, KRUESI, L(KR), t, f >= W.said2 - 2 ? "shock" : "neutral", { look: -1 }, [W.said2], 1.0);
-      stand(out, cam, BATCH, L([TABLE[0] + 0.1, 0, TABLE[2] - 1.25]), t, f >= W.said2 - 2 ? "relief_open" : "neutral", { look: -1 }, [W.said2], 1.0);
+      stand(out, cam, BATCH, L([TABLE[0] + 1.0, 0, TABLE[2] - 1.0]), t, f >= W.said2 - 2 ? "relief_open" : "neutral", { look: -1 }, [W.said2], 1.0);
       say(out, cam, L, f, W.said2 - 2, 840, "lamb", t, 0.8);
       break;
     }
@@ -404,7 +404,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
       const O = Of;
       stand(out, cam, EDITORS[0], O([MACH[0] - 0.55, 0, MACH[2] - 0.5]), t, f >= W.night - 2 ? "laugh" : f >= W.asked - 2 ? "shock" : "neutral", { look: 1, headTilt: shake(f, W.asked - 2, W.asked + 14) }, [W.asked, W.night], 1.0);
       stand(out, cam, EDITORS[1], O([MACH[0] + 0.6, 0, MACH[2] - 0.5]), t, f >= W.night - 2 ? "grin" : f >= W.asked - 2 ? "dazed" : "neutral", { look: -1 }, [W.asked, W.night], 1.0);
-      stand(out, cam, EDISON, O([MACH[0] + 0.05, 0, MACH[2] - 1.15]), t, f >= W.asked - 2 ? "grin" : "smile_closed", { look: 1 }, [W.asked], 1.0);
+      stand(out, cam, EDISON, O([MACH[0] + 1.0, 0, MACH[2] - 1.0]), t, f >= W.asked - 2 ? "grin" : "smile_closed", { look: 1 }, [W.asked], 1.0);
       say(out, cam, O, f, W.asked - 2, W.wished - 6, "q", t, 0.7);
       say(out, cam, O, f, W.good - 3, 1760, "moon", t, 0.7);
       break;

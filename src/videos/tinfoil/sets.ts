@@ -70,8 +70,8 @@ const lhouse = (b: Batch, x: number, z: number, w: number, d: number, h: number,
   b.add(new THREE.BoxGeometry(w + 0.1, 0.35, 0.25).translate(0, h - 0.2, 0.05), lam("lcornice", () => ({ color: "#ece4d4" })), m);
   b.add(new THREE.ConeGeometry(Math.SQRT1_2, 1, 4, 1).rotateY(Math.PI / 4).scale(w - 0.4, 2.2, d - 0.4).translate(0, h + 1.0, -d / 2), slate(), m);
   for (const sx of [-1, 1]) {
-    b.add(new THREE.BoxGeometry(1.0, 2.2, 0.7).translate(sx * (w / 2 - 0.6), h + 1.6, -d / 2), wall, m);
-    for (const k of [-0.25, 0.25]) b.add(new THREE.CylinderGeometry(0.11, 0.11, 0.45, 8).translate(sx * (w / 2 - 0.6) + k, h + 2.9, -d / 2), lam("lpot", () => ({ color: "#b8683e" })), m);
+    b.add(new THREE.BoxGeometry(1.0, 2.2, 0.7).translate(sx * (w / 2 - 0.6), h + 1.1, -d / 2), wall, m);
+    for (const k of [-0.25, 0.25]) b.add(new THREE.CylinderGeometry(0.11, 0.11, 0.45, 8).translate(sx * (w / 2 - 0.6) + k, h + 2.4, -d / 2), lam("lpot", () => ({ color: "#b8683e" })), m);
   }
   const n = Math.max(2, Math.round(w / 1.9));
   for (let k = 0; k < n; k++) for (let y = 1.6; y < h - 1.2; y += 3.1) {
@@ -85,7 +85,7 @@ const lhouse = (b: Batch, x: number, z: number, w: number, d: number, h: number,
   if (door) {
     b.add(new THREE.BoxGeometry(1.5, 3.0, 0.12).translate(0, 1.5, 0.05), sash(), m);
     b.add(new THREE.BoxGeometry(1.0, 2.2, 0.14).translate(0, 1.1, 0.06), lam("ldoor", () => ({ color: "#22222a" })), m);
-    b.add(new THREE.CylinderGeometry(0.5, 0.5, 0.15, 16, 1, false, -Math.PI / 2, Math.PI).rotateX(Math.PI / 2).translate(0, 2.45, 0.07), pane(), m);
+    b.add(new THREE.CylinderGeometry(0.5, 0.5, 0.15, 16, 1, false, -Math.PI / 2, Math.PI).rotateX(-Math.PI / 2).translate(0, 2.45, 0.07), pane(), m);
   }
 };
 const buildCity = (root: THREE.Object3D) => {
@@ -176,7 +176,7 @@ const buildGarden = (root: THREE.Object3D) => {
   }
   const flower = ["#e2453c", "#f2d23a", "#e889b0", "#f4f1ea"];
   for (let k = 0; k < 140; k++) {
-    const side = k % 2 ? 1 : -1, z = 0.6 + r() * 18, x = side * (3.6 + r() * 2.4);
+    const side = k % 2 ? 1 : -1, z = 0.6 + r() * 7, x = side * (3.6 + r() * 2.4);
     b.add(new THREE.SphereGeometry(0.28 + r() * 0.15, 10, 8).translate(x, 0.25, z), lam("bushLeaf", () => ({ color: "#5a9a48" })), m);
     b.add(new THREE.SphereGeometry(0.08, 8, 6).translate(x + (r() - 0.5) * 0.3, 0.5, z + (r() - 0.5) * 0.3), lam("flower" + (k % 4), () => ({ color: flower[k % 4] })), m);
   }
@@ -356,7 +356,7 @@ export const fgProp = (name: string, s: number): THREE.Object3D | null => {
     }
   } else if (name === "crate") {
     crate(b, I, 0, 0, 0, 0.7, 0.2); crate(b, I, 0.75, 0.1, 0, 0.6, -0.3); crate(b, I, 0.3, 0.05, 0.7, 0.5, 0.5);
-    barrel(b, I, -0.7, 0.3, 0, 1);
+    barrel(b, I, -0.7, 0.3, 0, 0.8);
   } else return null;
   b.build(g, false);
   g.scale.setScalar(s);

@@ -165,7 +165,7 @@ export const ED: V3 = [TABLE[0] - 0.55, 0, TABLE[2] - 0.55], KR: V3 = [TABLE[0] 
 /** cut keys: [frame, camera] */
 const CAMS: Record<number, Key[]> = {
   // 1 hook: close on the machine, the horn talking, Edison beside it
-  1: [{ f: 0, s: cam(0, Lb([MACH[0] + 0.35, 1.35, MACH[2] + 2.3]), Lb([MACH[0] - 0.2, 1.3, MACH[2] - 0.2]), 46, -0.04, 0.0018, 0.004) }],
+  1: [{ f: 0, s: cam(0, Lb([MACH[0] + 0.4, 1.4, MACH[2] + 2.7]), Lb([MACH[0] - 0.05, 1.35, MACH[2] - 0.2]), 46, -0.04, 0.0018, 0.004) }],
   // 2 the rhyme: a little wider, Edison and his machinist
   2: [{ f: 72, s: cam(72, Lb([MACH[0] + 0.2, 1.45, MACH[2] + 3.4]), Lb([MACH[0], 1.2, MACH[2]]), 48, 0.03, 0.0018, 0.004) }],
   // 3 Menlo Park: a crane down onto the lab's yard; cut at "lab" to Edison by the door
@@ -180,7 +180,7 @@ const CAMS: Record<number, Key[]> = {
   // 7 the tinfoil: Edison wrapping, close
   7: [{ f: 511, s: cam(511, Lb([MACH[0] - 0.1, 1.45, MACH[2] + 2.2]), Lb([MACH[0] - 0.25, 1.2, MACH[2] - 0.2]), 44, 0.03, 0.0018, 0.004) }],
   // 8 he leans into the horn and shouts
-  8: [{ f: 583, s: cam(583, Lb([MACH[0] - 0.2, 1.45, MACH[2] + 2.6]), Lb([MACH[0] - 0.5, 1.3, MACH[2]]), 46, -0.03, 0.0018, 0.004) }],
+  8: [{ f: 583, s: cam(583, Lb([MACH[0] + 0.05, 1.5, MACH[2] + 3.4]), Lb([MACH[0] - 0.1, 1.35, MACH[2] - 0.1]), 46, -0.03, 0.0018, 0.004) }],
   // 9 the needle moved back to the start: very close on the cylinder
   9: [{ f: 692, s: cam(692, Lb([MACH[0] + 0.5, 1.2, MACH[2] + 0.8]), Lb([MACH[0], 1.02, MACH[2]]), 44, 0.03, 0.0014, 0.004) }],
   // 10 it says it back: everyone round the table
@@ -197,7 +197,7 @@ const CAMS: Record<number, Key[]> = {
   // 17 the office: the editors at the desk, the machine on the table
   17: [{ f: 1600, s: cam(1600, Of([MACH[0] + 0.2, 1.6, MACH[2] + 3.8]), Of([MACH[0], 1.25, MACH[2] - 0.2]), 48, 0.03, 0.0018, 0.004) }],
   // 18 golden: Edison bent to the horn, a hand to his ear
-  18: [{ f: 1750, s: cam(1750, Lb([MACH[0] - 0.2, 1.4, MACH[2] + 2.2]), Lb([MACH[0] - 0.5, 1.25, MACH[2]]), 44, -0.03, 0.0014, 0.003) }],
+  18: [{ f: 1750, s: cam(1750, Lb([MACH[0] + 0.05, 1.45, MACH[2] + 3.0]), Lb([MACH[0] - 0.1, 1.3, MACH[2] - 0.1]), 44, -0.03, 0.0014, 0.003) }],
 };
 
 // impact kicks: image offset flips sign every frame, decays to 0 in 7 f
@@ -239,7 +239,7 @@ export const dofAt = (f: number) => {
 export type Fg = { a: number; b: number; kit: string; pos: V3; s?: number; yaw?: number };
 export const FOREGROUND: Fg[] = [
   { a: W.lab - 4, b: 284, kit: "pots", pos: Gd([2.2, 0, 4.4]), s: 1.0 },
-  { a: 1482, b: 1604, kit: "crate", pos: Hm([5.0, 0, 5.4]), s: 1.0, yaw: 0.4 },
+  { a: 1482, b: 1604, kit: "crate", pos: Hm([5.0, 0, 5.4]), s: 0.75, yaw: 0.4 },
 ];
 /** per-shot fog (near, far) override: haze layers for depth in the wides */
 export const FOG_SHOT: Record<number, [number, number]> = { 3: [60, 500], 16: [40, 400] };

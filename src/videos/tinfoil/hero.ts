@@ -52,6 +52,8 @@ const makeMachine = () => {
   const horn = new THREE.Group(), hb = new Batch();
   hb.add(cyl(0.16, 0.035, 0.34, 32, ).translate(0, 0.17, 0), lam("hornBrass", () => ({ color: "#e0b050", side: THREE.DoubleSide })));
   hb.add(cyl(0.161, 0.161, 0.015, 32, ).translate(0, 0.335, 0), brassD());
+  hb.add(cyl(0.15, 0.03, 0.3, 32, ).translate(0, 0.19, 0), lam("hornThroat", () => ({ color: "#3a2a1a", side: THREE.BackSide })));
+  hb.add(new THREE.TorusGeometry(0.162, 0.014, 8, 40).rotateX(Math.PI / 2).translate(0, 0.342, 0), brass());
   hb.build(horn, true); horn.position.set(0, 0.3, 0); horn.rotation.x = 0.95; arm.add(horn);
   const needle = new THREE.Group(), nb = new Batch();
   nb.add(new THREE.ConeGeometry(0.008, 0.03, 8).rotateX(Math.PI).translate(0, 0.27, 0), iron());
