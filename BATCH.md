@@ -43,5 +43,5 @@ Status: approved by score (FULL AUTO, auto mode) on 2026-12-14. Ready for BATCH 
 | 1 | mach | The Broom That Broke the Sound Barrier | MachShort | short/mach | done (NOT uploaded: token expired) |
 | 2 | hatch | Saved by Letting the Sea In | HatchShort | short/hatch | done (NOT uploaded: token expired) |
 | 3 | rubber | Goodyear's Bad Years | RubberShort | short/rubber | done (NOT uploaded: token expired) |
-| 4 | condenser | The Repairman Who Took a Walk | CondenserShort | short/condenser | building |
-| 5 | stethoscope | Why Do Doctors Wear a Tube? | StethoscopeShort | short/stethoscope | todo |
+| 4 | condenser | The Repairman Who Took a Walk | CondenserShort | short/condenser | done (NOT uploaded: token expired) |
+| 5 | stethoscope | Why Do Doctors Wear a Tube? | StethoscopeShort | short/stethoscope | building |

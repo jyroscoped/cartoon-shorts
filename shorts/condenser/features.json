@@ -1,0 +1,33 @@
+{
+  "name": "condenser",
+  "title": "The Repairman Who Took a Walk",
+  "title_words": 6,
+  "hook": "The steam engine, which built the modern world, had one terrible habit.",
+  "hook_words": 12,
+  "ending": "Watts.",
+  "lines": 24,
+  "script_words": 253,
+  "duration_s": 64.167,
+  "wps": null,
+  "verifier_r1": 4.7,
+  "verifier_r2": 5.5,
+  "labels": {
+    "hook_type": "famous-thing-flaw",
+    "title_style": "character",
+    "ending_type": "callback-twist",
+    "year": 1765,
+    "place": "Glasgow, Scotland",
+    "mechanism": "cooling the steam in a separate cold box lets the cylinder stay hot, so each new puff of steam pushes instead of being wasted reheating cold metal",
+    "danger_or_death": false,
+    "animal_character": false,
+    "thumb_source": "frame",
+    "thumb_subject": "face",
+    "thumb_face_emotion": "joy",
+    "thumb_text": "none",
+    "thumb_palette": "warm",
+    "variant": "v1",
+    "payoff_s": 37.7,
+    "first_frame_subject": "the little model steam engine rocking and puffing in a warm-lit workshop",
+    "hook_words": 12
+  }
+}
