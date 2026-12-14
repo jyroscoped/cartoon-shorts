@@ -180,7 +180,7 @@ const CAMS: Record<number, Key[]> = {
   13: [{ f: 932, cut: true, s: cam(932, Lb([1.65, 1.5, 2.3]), Lb([1.75, 1.3, -0.9]), 44, -0.03, 0.002, 0.006) }],
   // 14 luckily: the idea; 15 unluckily: years at the bench
   14: [{ f: 1000, cut: true, s: cam(1000, Lb([1.35, 1.55, 2.4]), Lb([1.55, 1.42, -0.8]), 42, 0.03, 0.002, 0.006) }],
-  15: [{ f: 1083, cut: true, s: cam(1083, Lb([-0.6, 1.6, 2.8]), Lb([-1.2, 1.2, -1.8]), 46, -0.03, 0.0018, 0.004) }],
+  15: [{ f: 1087, cut: true, s: cam(1087, Lb([-0.6, 1.6, 2.8]), Lb([-1.2, 1.2, -1.8]), 46, -0.03, 0.0018, 0.004) }],
   16: [{ f: 1167, s: SC(1167) }],
   17: [{ f: 1310, s: SC(1310) }],
   18: [{ f: 1401, s: SC(1401) }],
@@ -188,7 +188,7 @@ const CAMS: Record<number, Key[]> = {
   // 20 a modern road: cars rush past, low by the tyres
   20: [{ f: 1592, s: cam(1592, Gd([9, 0.7, 11.2]), Gd([-6, 0.8, 5.5]), 46, 0.03, 0.0012, 0.003) }],
   // 21 the tyre shop: a crane up to the giant tyre
-  21: [{ f: 1695, s: crane(1695, Gd([7.5, 0.9, 12.5]), Gd([6.0, 2.2, 10.0]), Gd([3.4, 1.0, 0.5]), Gd([3.2, 1.8, 0]), 46, 70, -0.02) }],
+  21: [{ f: 1695, s: crane(1695, Gd([7.5, 0.9, 12.5]), Gd([6.0, 2.2, 10.0]), Gd([3.4, 1.0, 0.5]), Gd([3.2, 1.8, 0]), 46, 100, -0.02) }],
   // 22 golden: Goodyear himself beside the giant tyre
   22: [{ f: 1794, s: cam(1794, Gd([5.6, 1.5, 9.0]), Gd([3.6, 1.45, 1.0]), 44, 0.03, 0.0016, 0.004) }],
 };
@@ -219,7 +219,7 @@ export type Dof = { f: number; dur?: number; cInf: number; focus?: (f: number) =
 export const DOF: Dof[] = [
   { f: 0, cInf: 9 }, { f: 166, cInf: 3 }, { f: 270, cInf: 8 }, { f: 346, cInf: 8 }, { f: 416, cInf: 9 }, { f: 530, cInf: 10 }, { f: 575, cInf: 9 },
   { f: 646, cInf: 6 }, { f: 696, cInf: 8 }, { f: 746, cInf: 5 }, { f: 800, cInf: 8 }, { f: 900, cInf: 11 }, { f: 932, cInf: 9 }, { f: 1000, cInf: 10 },
-  { f: 1083, cInf: 9 }, { f: 1167, cInf: 10 }, { f: 1592, cInf: 5 }, { f: 1695, cInf: 4 }, { f: 1794, cInf: 8 },
+  { f: 1087, cInf: 9 }, { f: 1167, cInf: 10 }, { f: 1592, cInf: 5 }, { f: 1695, cInf: 4 }, { f: 1794, cInf: 8 },
 ];
 export const dofAt = (f: number) => {
   let i = 0; while (i + 1 < DOF.length && f >= DOF[i + 1].f) i++;
