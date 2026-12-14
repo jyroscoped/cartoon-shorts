@@ -12,9 +12,9 @@
   "verifier_r1": 5.4,
   "verifier_r2": 5.3,
   "labels": {
-    "hook_type": "image-mystery",
-    "title_style": "statement-twist",
-    "ending_type": "callback-twist",
+    "hook_type": "surprising-claim",
+    "title_style": "paradox",
+    "ending_type": "absurd-fact",
     "year": 1895,
     "place": "Wurzburg, Germany",
     "mechanism": "rays pass through soft tissue but are stopped by bone",

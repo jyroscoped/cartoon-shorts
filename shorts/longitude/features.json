@@ -1,0 +1,33 @@
+{
+  "name": "longitude",
+  "title": "A Carpenter Beat the Astronomers",
+  "title_words": 5,
+  "hook": "Five seconds.",
+  "hook_words": 2,
+  "ending": "He was eighty years old.",
+  "lines": 23,
+  "script_words": 240,
+  "duration_s": 67.5,
+  "wps": null,
+  "verifier_r1": 5.6,
+  "verifier_r2": 5.7,
+  "labels": {
+    "hook_type": "number",
+    "title_style": "character",
+    "ending_type": "number-fact",
+    "year": 1761,
+    "place": "England and Jamaica",
+    "mechanism": "the Earth turns 15 degrees an hour, so a clock keeping home time gives longitude",
+    "danger_or_death": false,
+    "animal_character": false,
+    "thumb_source": "frame",
+    "thumb_subject": "face",
+    "thumb_face_emotion": "joy",
+    "thumb_text": "none",
+    "thumb_palette": "warm",
+    "variant": "v1",
+    "hook_words": 2,
+    "payoff_s": 30.3,
+    "first_frame_subject": "old Harrison and William in the lamplit workshop, the pocket watch popping up"
+  }
+}

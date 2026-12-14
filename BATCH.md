@@ -46,4 +46,21 @@ Status: approved by score (FULL AUTO, auto mode) on 2026-12-13. Ready for BATCH 
 | 2 | flop | He Jumped Backwards and Won | FlopShort | short/flop | done (not uploaded: token expired) |
 | 3 | tinfoil | Mary Had a Little Machine | TinfoilShort | short/tinfoil | done (not uploaded: token expired) |
 | 4 | xray | X Still Means Unknown | XrayShort | short/xray | done (not uploaded: token expired) |
-| 5 | longitude | A Carpenter Beat the Astronomers | LongitudeShort | short/longitude | building |
+| 5 | longitude | A Carpenter Beat the Astronomers | LongitudeShort | short/longitude | done (not uploaded: token expired) |
+
+## Summary (FULL AUTO, finished 2026-12-14)
+| Short | Title | Length | Words/s | Loudness / true peak | Verifier overall (r1 / r2) | QA | Video | Branch |
+|---|---|---|---|---|---|---|---|---|
+| leviathan | The Ship That Refused to Launch | 63.0 s | 4.05 | -15.0 LUFS / -1.3 dBFS | 4.4 / 5.1 | clean; 8 pops, all planned | not uploaded (token expired) | short/leviathan |
+| flop | He Jumped Backwards and Won | 62.7 s | 4.07 | -15.0 LUFS / -1.3 dBFS | 5.5 / 4.25 | clean; 10 pops planned; 38 held frames (card holds) | not uploaded (token expired) | short/flop |
+| tinfoil | Mary Had a Little Machine | 67.5 s | 3.81 | -15.0 LUFS / -1.4 dBFS | 5.0 / 5.5 | clean; 8 pops, all planned | not uploaded (token expired) | short/tinfoil |
+| xray | X Still Means Unknown | 67.0 s | 3.71 | -15.0 LUFS / -1.4 dBFS | 5.4 / 5.3 | clean; 11 pops, all planned | not uploaded (token expired) | short/xray |
+| longitude | A Carpenter Beat the Astronomers | 67.5 s | 3.63 | -15.0 LUFS / -1.4 dBFS | 5.6 / 5.7 | clean after one fix (frozen street hold); 10 pops, all planned | not uploaded (token expired) | short/longitude |
+
+Nothing was uploaded: the YouTube token expired before this batch (`invalid_grant`). To catch up, run
+`python scripts/youtube_upload.py auth --no-browser`, open the printed link in Chrome, then
+`python scripts/youtube_upload.py pending`. That uploads every finished short still waiting, all private, including
+the five above and any older ones (niagara, niagaracut, walkie). Then set each custom thumbnail in Studio from
+`out/<name>/thumbnail.jpg` (the frames are listed in each `shorts/<name>/RESULT.md`).
+The verifier scores stayed under 6 for every short. Golden hour, lighting and depth were the weakest areas
+throughout; the fixes not done are listed in each RESULT.md.
