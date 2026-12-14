@@ -384,7 +384,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
             // the broom lies across the bench top (brush to the left), the saw at his right hand
       fxAt(out, `broom|${cut}|${sawing ? sp : -1}`, 300, 900, (p) => fxBroom(p, cut, sp, sawing), H_([BENCH[0] - 0.15, 1.16, BENCH[2] + 0.6]), 0.42, 1.26, { rot: Math.PI / 2 });
       if (f >= W.handle) sparkAt(out, f, W.handle, H_([BENCH[0] + 0.25, 1.25, BENCH[2] + 0.65]), 0.16);
-      if (sawing) for (const k of [0, 0.5]) { const u = q((t * 3 + k) % 1, 8); fxAt(out, `puff${u}|chips`, 300, 300, (p) => fxPuff(p, u, "230,200,150"), H_([BENCH[0] + 0.25, 1.05 - 0.25 * u, BENCH[2] + 0.7]), 0.3, 0.3, { soft: true }); }
+      if (sawing) for (const k of [0, 0.5]) { const u = q((t * 3 + k) % 1, 8); fxAt(out, `puff${u}|chips`, 300, 300, (p) => fxPuff(p, u, "230,200,150"), H_([BENCH[0] + 0.25, 1.05 - 0.25 * u, BENCH[2] + 0.7]), 0.16, 0.16, { soft: true }); }
       break;
     }
     case "lever": {

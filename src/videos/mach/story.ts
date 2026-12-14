@@ -206,7 +206,7 @@ export const DOOR: V3 = [DOOR_X, PARK_Y + 0.12, FR];
 /** cut keys: [frame, camera] */
 const CAMS: Record<number, Key[]> = {
   // 1 hook: the orange rocket plane above the clouds, the shock cone off its nose; a crane in from ahead and below
-  1: [{ f: 0, s: withPlane(1, crane(0, G([19, -3.5, 15]), G([14, -1.8, 11.5]), G([3.2, 0.2, 0]), G([2.6, 0.3, 0]), 40, 80, -0.04)) }],
+  1: [{ f: 0, s: withPlane(1, crane(0, G([16, -3.0, 13]), G([11.5, -1.5, 9.8]), G([2.2, 0.2, 0]), G([1.6, 0.3, 0]), 40, 80, -0.04)) }],
   // 2 the broom: close on the shut door, the sawn-off handle wedged in it (hangar lamp)
   2: [{ f: 66, s: cam(66, H([DOOR[0] + 0.1, DOOR[1] + 0.3, 2.9]), H([DOOR[0] - 0.15, DOOR[1] - 0.05, 0.7]), 42, 0.04, 0.003, 0.008) }],
   // 3 1947, the desert airfield: pilots outside the hangar look up at the sky, worried
@@ -242,7 +242,7 @@ const CAMS: Record<number, Key[]> = {
   // 20 the bullet shape slices through: close along the nose and the cone
   20: [{ f: 1743, s: withPlane(20, cam(1743, G([9.5, 1.6, 7.5]), G([2.6, 0.2, 0]), 40, -0.05, 0.003, 0.008)) }],
   // 21 golden: landed on the lake bed, Yeager beside it, the others far off
-  21: [{ f: 1796, s: cam(1796, A([9.6, 1.5, 11.5]), A([1.6, 1.3, 0.6]), 44, 0.03, 0.002, 0.005) }],
+  21: [{ f: 1796, s: cam(1796, A([10.6, 1.5, 11.8]), A([4.6, 1.3, 4.2]), 44, 0.03, 0.002, 0.005) }],
   // 22 golden, the end: in on the door, the handle still in it
   22: [{ f: 1870, s: crane(1870, A([6.4, 1.6, 6.8]), A([DOOR[0] + 0.2, DOOR[1] + 0.3, 3.3]), A([3.0, 1.3, 0.8]), A([DOOR[0] - 0.15, DOOR[1] - 0.05, 0.72]), 44, 120, 0.03) }],
 };
