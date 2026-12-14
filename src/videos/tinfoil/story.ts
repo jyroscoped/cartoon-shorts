@@ -165,7 +165,7 @@ export const ED: V3 = [TABLE[0] - 0.55, 0, TABLE[2] - 0.55], KR: V3 = [TABLE[0] 
 /** cut keys: [frame, camera] */
 const CAMS: Record<number, Key[]> = {
   // 1 hook: close on the machine, the horn talking, Edison beside it
-  1: [{ f: 0, s: cam(0, Lb([MACH[0] + 0.4, 1.4, MACH[2] + 2.7]), Lb([MACH[0] - 0.05, 1.35, MACH[2] - 0.2]), 46, -0.04, 0.0018, 0.004) }],
+  1: [{ f: 0, s: cam(0, Lb([MACH[0] + 0.35, 1.45, MACH[2] + 3.0]), Lb([MACH[0] - 0.05, 1.35, MACH[2] - 0.2]), 46, -0.04, 0.0018, 0.004) }],
   // 2 the rhyme: a little wider, Edison and his machinist
   2: [{ f: 72, s: cam(72, Lb([MACH[0] + 0.2, 1.45, MACH[2] + 3.4]), Lb([MACH[0], 1.2, MACH[2]]), 48, 0.03, 0.0018, 0.004) }],
   // 3 Menlo Park: a crane down onto the lab's yard; cut at "lab" to Edison by the door
@@ -197,7 +197,7 @@ const CAMS: Record<number, Key[]> = {
   // 17 the office: the editors at the desk, the machine on the table
   17: [{ f: 1600, s: cam(1600, Of([MACH[0] + 0.2, 1.6, MACH[2] + 3.8]), Of([MACH[0], 1.25, MACH[2] - 0.2]), 48, 0.03, 0.0018, 0.004) }],
   // 18 golden: Edison bent to the horn, a hand to his ear
-  18: [{ f: 1750, s: cam(1750, Lb([MACH[0] + 0.05, 1.45, MACH[2] + 3.0]), Lb([MACH[0] - 0.1, 1.3, MACH[2] - 0.1]), 44, -0.03, 0.0014, 0.003) }],
+  18: [{ f: 1750, s: cam(1750, Lb([MACH[0] + 0.05, 1.5, MACH[2] + 3.4]), Lb([MACH[0] - 0.1, 1.3, MACH[2] - 0.1]), 44, -0.03, 0.0014, 0.003) }],
 };
 
 // impact kicks: image offset flips sign every frame, decays to 0 in 7 f

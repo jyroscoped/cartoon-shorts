@@ -308,7 +308,7 @@ const say = (out: Stage, cam: CamInfo, P: (d: V3) => V3, f: number, f0: number, 
   if (f < f0 - 1 || f > f1) return;
   const pop = q(easeO((f - f0) / 7) * (1 - easeO((f - f1 + 6) / 6)), 16), ph = q(t % 4, 15);
   if (pop < 0.02) return;
-  fxAt(out, `say${kind}${pop}|${ph}`, 500, 420, (p) => fxSay(p, pop, kind, ph), toCam(cam, P([MACH[0] + 0.25, MACH[1] + 0.85, MACH[2] + 0.15]), 0.3), size, size * 0.84);
+  fxAt(out, `say${kind}${pop}|${ph}`, 500, 420, (p) => fxSay(p, pop, kind, ph), toCam(cam, P([MACH[0] + 0.05, MACH[1] + 0.8, MACH[2] + 0.15]), 0.3), size * 0.85, size * 0.72);
 };
 const stand = (out: Stage, cam: CamInfo, w: Who, at: V3, t: number, expr: Expr, more: Partial<FrontOpts> = {}, swaps: number[] = [], near = 1.2) =>
   man(out, cam, w, at, t, expr, more, swaps, near);
@@ -367,7 +367,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
     }
     case "shout": {
       stand(out, cam, EDISON, L([MACH[0] - 0.3, 0, MACH[2] - 0.55]), t, f >= W.mary - 2 ? "laugh" : f >= W.shouted - 2 ? "shock" : "grin", { look: 1, headTilt: f >= W.leaned - 2 ? 0.18 : 0, wave: f >= W.turned - 2 && f < W.shouted ? 0.6 : undefined }, [W.shouted, W.mary], 1.0);
-      stand(out, cam, KRUESI, L([MACH[0] + 0.65, 0, MACH[2] - 0.6]), t, "smile_closed", { look: -1 }, [], 1.0);
+      stand(out, cam, KRUESI, L([MACH[0] + 0.5, 0, MACH[2] - 0.6]), t, "smile_closed", { look: -1 }, [], 1.0);
       say(out, cam, L, f, W.mary - 2, 700, "lamb", t, 0.7);
       break;
     }
