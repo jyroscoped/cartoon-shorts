@@ -1,0 +1,33 @@
+{
+  "name": "tinfoil",
+  "title": "Mary Had a Little Machine",
+  "title_words": 5,
+  "hook": "In 1877, a machine spoke for the first time.",
+  "hook_words": 9,
+  "ending": "So he heard Mary's little lamb a bit less clearly than the machine did.",
+  "lines": 23,
+  "script_words": 252,
+  "duration_s": 67.5,
+  "wps": null,
+  "verifier_r1": 5.0,
+  "verifier_r2": 5.5,
+  "labels": {
+    "hook_type": "year-opener",
+    "title_style": "pun",
+    "ending_type": "callback-twist",
+    "year": 1877,
+    "place": "Menlo Park, New Jersey, USA",
+    "mechanism": "sound as vibration recorded as dents",
+    "danger_or_death": false,
+    "animal_character": false,
+    "thumb_source": "frame",
+    "thumb_subject": "face",
+    "thumb_face_emotion": "shock",
+    "thumb_text": "none",
+    "thumb_palette": "warm",
+    "variant": "v1",
+    "hook_words": 9,
+    "payoff_s": 48.4,
+    "first_frame_subject": "Edison beside the phonograph on its table, the horn facing the lens"
+  }
+}
