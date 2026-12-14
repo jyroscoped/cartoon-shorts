@@ -370,7 +370,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
     }
     case "wood": {
       stand(out, cam, HARRISON_Y, L([CASE[0] + 0.75, 0, CASE[2] + 0.55]), t, f >= W.wrong - 2 ? "laugh" : f >= W.wood - 2 ? "grin" : "smile", { look: -1, wave: f >= W.wood - 4 && f < W.hardly ? 0.5 : undefined }, [W.wood, W.wrong], 1.0);
-      sparkAt(out, f, W.wood - 2, toCam(cam, L([CASE[0], 1.85, CASE[2] + 0.2]), 0.2), 0.4);
+      sparkAt(out, f, W.wood - 2, toCam(cam, L([CASE[0] + 0.3, 2.1, CASE[2] + 0.2]), 0.2), 0.25);
       lensPop(out, cam, f, W.hardly - 2, 690, "chk", (pop) => (p) => fxCheck(p, pop), 2.4, 0.3, 0.45, 0.35);
       break;
     }
@@ -387,8 +387,8 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
     }
     case "voyagecard": { const u = cardU(f, W.carried - 10, 90), ph = q(t % 20, 30); card(out, `voy${u}|${ph}`, (p) => fxVoyageCard(p, u, ph), f, 925); break; }
     case "judges": {
-      JUDGES.forEach((j, k) => stand(out, cam, j, Of([BOARD[0] - 0.65 + k * 0.65, 0, BOARD[2] - 0.6]), t, f >= W.not - 2 ? "stern" : f >= W.astronomers2 - 2 ? "smile_closed" : "neutral", { look: k === 2 ? -1 : 1 }, [W.astronomers2, W.not], 1.0));
-      lensPop(out, cam, f, W.not - 3, 1216, "cross", (pop) => (p) => fxCross(p, pop), 2.4, 0.3, 0.45, 0.35);
+      JUDGES.forEach((j, k) => stand(out, cam, j, Of([BOARD[0] - 0.55 + k * 0.55, 0, BOARD[2] - 0.6]), t, f >= W.not - 2 ? "stern" : f >= W.astronomers2 - 2 ? "smile_closed" : "neutral", { look: k === 2 ? -1 : 1 }, [W.astronomers2, W.not], 1.0));
+      lensPop(out, cam, f, W.not - 3, 1216, "cross", (pop) => (p) => fxCross(p, pop), 2.4, 0.3, 0.68, 0.3);
       break;
     }
     case "earthcard": { const u = cardU(f, W.earth - 6, 80), ph = q(t % 20, 30); card(out, `earth${u}|${ph}`, (p) => fxEarthCard(p, u, ph), f, 1212); break; }
@@ -401,16 +401,16 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
       break;
     }
     case "tests": {
-      JUDGES.forEach((j, k) => stand(out, cam, j, Of([BOARD[0] - 0.65 + k * 0.65, 0, BOARD[2] - 0.6]), t, f >= W.then2 - 2 ? "grin" : "stern", { look: k === 2 ? -1 : 1 }, [W.then2], 1.0));
+      JUDGES.forEach((j, k) => stand(out, cam, j, Of([BOARD[0] - 0.55 + k * 0.55, 0, BOARD[2] - 0.6]), t, f >= W.then2 - 2 ? "grin" : "stern", { look: k === 2 ? -1 : 1 }, [W.then2], 1.0));
       const n = f >= W.more - 2 ? 7 : f >= W.tests - 2 ? 4 : 2;
       lensPop(out, cam, f, W.demanded - 3, 1864, `pap${n}`, (pop) => (p) => fxPapers(p, pop, n), 2.4, -0.3, 0.4, 0.4);
       break;
     }
     case "king": {
-      stand(out, cam, KING, Of([BOARD[0] - 0.55, 0, BOARD[2] - 0.6]), t, f >= W.king - 2 ? "grin" : "smile", { look: 1, wave: f >= W.paid - 4 ? 0.5 : undefined }, [W.king], 1.0);
-      stand(out, cam, HARRISON_O, Of([BOARD[0] + 0.55, 0, BOARD[2] - 0.6]), t, f >= W.paid - 2 ? "laugh" : "nervous", { look: -1 }, [W.paid], 1.0);
+      stand(out, cam, KING, Of([BOARD[0] - 0.5, 0, BOARD[2] - 0.6]), t, f >= W.king - 2 ? "grin" : "smile", { look: 1, wave: f >= W.paid - 4 ? 0.5 : undefined }, [W.king], 1.0);
+      stand(out, cam, HARRISON_O, Of([BOARD[0] + 0.5, 0, BOARD[2] - 0.6]), t, f >= W.paid - 2 ? "laugh" : "nervous", { look: -1 }, [W.paid], 1.0);
       const u = f >= W.himself ? q(clamp01((f - W.himself) / 14), 14) : 0;
-      lensPop(out, cam, f, W.paid - 3, 1954, `bag${u}`, (pop) => (p) => fxBag(p, pop, u * 0.999), 2.4, 0.0, 0.4, 0.4);
+      lensPop(out, cam, f, W.paid - 3, 1954, `bag${u}`, (pop) => (p) => fxBag(p, pop, u * 0.999), 2.4, 0.0, 0.68, 0.32);
       break;
     }
     case "ending": {

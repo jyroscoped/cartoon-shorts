@@ -163,12 +163,12 @@ export const Lb = R(STUDY), Of = R(HALL), Hm = R(HOME), Gd = R(GARDEN);
 export const MACH: V3 = [TABLE[0], TABLE_H + 0.3, TABLE[2]];
 export const HA: V3 = [TABLE[0] - 0.85, 0, TABLE[2] - 0.45], WI: V3 = [TABLE[0] + 0.8, 0, TABLE[2] - 0.3];
 const BD: V3 = [BOARD[0], 1.3, BOARD[2]];
-const near = (f0: number, look: V3, fov = 44, roll = 0.03) => cam(f0, [look[0] + 0.05, 1.5, look[2] + 3.2], [look[0], 1.32, look[2] - 0.3], fov, roll, 0.0018, 0.004);
+const near = (f0: number, look: V3, fov = 44, roll = 0.03) => cam(f0, [look[0] + 0.05, 1.55, look[2] + 4.2], [look[0], 1.32, look[2] - 0.3], fov, roll, 0.0018, 0.004);
 
 /** cut keys: [frame, camera] */
 const CAMS: Record<number, Key[]> = {
   // 1 hook: lamplit, old Harrison at the bench holding up the little watch
-  1: [{ f: 0, s: cam(0, Lb([MACH[0] - 0.05, 1.55, MACH[2] + 4.3]), Lb([MACH[0] - 0.05, 1.4, MACH[2] - 0.3]), 50, -0.03, 0.0018, 0.004) }],
+  1: [{ f: 0, s: cam(0, Lb([MACH[0] - 0.05, 1.55, MACH[2] + 4.3]), Lb([MACH[0] - 0.05, 1.4, MACH[2] - 0.3]), 56, -0.03, 0.0018, 0.004) }],
   2: [{ f: 107, s: SC(107) }],
   3: [{ f: 184, s: SC(184) }],
   // 4 London: townsfolk at a poster, a crane down the street
@@ -177,7 +177,7 @@ const CAMS: Record<number, Key[]> = {
   5: [{ f: 446, s: cam(446, Of([0.9, 1.55, 2.4]), Of([0.2, 1.4, -1.2]), 44, -0.03, 0.002, 0.005) }],
   // 6 the village: a crane down onto the cottage; cut at "Harrison" to the workshop
   6: [{ f: 503, s: crane(503, Gd([14, 12, 26]), Gd([8, 4, 18]), Gd([0, 3, 0]), Gd([-0.5, 2, 2]), 50, 50, 0.02) },
-    { f: W.harrison - 4, cut: true, s: near(W.harrison - 4, Lb([MACH[0] - 0.4, 0, MACH[2]]), 46) }],
+    { f: W.harrison - 4, cut: true, s: cam(W.harrison - 4, Lb([MACH[0] - 0.4, 1.5, MACH[2] + 3.2]), Lb([MACH[0] - 0.45, 1.32, MACH[2] - 0.3]), 46, 0.03, 0.0018, 0.004) }],
   // 7 the wooden clock on the back wall, Harrison beside it
   7: [{ f: 586, s: cam(586, Lb([CASE[0] + 0.9, 1.6, CASE[2] + 3.4]), Lb([CASE[0] + 0.5, 1.45, CASE[2] + 0.2]), 46, 0.03, 0.002, 0.005) }],
   // 8 the sea clocks on the bench, a wider view as they multiply
@@ -191,10 +191,10 @@ const CAMS: Record<number, Key[]> = {
   13: [{ f: 1301, s: SC(1301) }],
   14: [{ f: 1450, s: SC(1450) }],
   // 15 home again: William back with the watch, Harrison beside him
-  15: [{ f: 1674, s: cam(1674, Lb([MACH[0] - 0.05, 1.55, MACH[2] + 4.3]), Lb([MACH[0] - 0.05, 1.4, MACH[2] - 0.3]), 50, 0.03, 0.0018, 0.004) }],
+  15: [{ f: 1674, s: cam(1674, Lb([MACH[0] - 0.05, 1.55, MACH[2] + 4.3]), Lb([MACH[0] - 0.05, 1.4, MACH[2] - 0.3]), 56, 0.03, 0.0018, 0.004) }],
   // 16-17 the Board again; then the King
-  16: [{ f: 1781, s: near(1781, Of([BOARD[0] + 0.2, 0, BOARD[2]]), 46, 0.03) }],
-  17: [{ f: 1856, s: near(1856, Of([BOARD[0] - 0.2, 0, BOARD[2]]), 46, -0.03) }],
+  16: [{ f: 1781, s: near(1781, Of(BOARD), 48, 0.03) }],
+  17: [{ f: 1856, s: near(1856, Of(BOARD), 46, -0.03) }],
   // 18 golden: old Harrison and his watch at the window
   18: [{ f: 1946, s: cam(1946, Lb([MACH[0] - 0.3, 1.5, MACH[2] + 3.4]), Lb([MACH[0] - 0.45, 1.35, MACH[2] - 0.3]), 46, -0.03, 0.0014, 0.003) }],
 };

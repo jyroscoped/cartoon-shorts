@@ -88,7 +88,7 @@ const makeBoard = () => {
   b.add(new THREE.BoxGeometry(2.42, 0.4, 0.82).translate(0, 0.56, 0), lam("baize", () => ({ color: "#3f6a4a" })));
   for (const [x, a] of [[-0.7, 0.2], [-0.15, -0.1], [0.5, 0.15], [0.85, -0.25]] as const) b.add(new THREE.BoxGeometry(0.3, 0.008, 0.22).rotateY(a).translate(x, 0.815, 0.05), lam("letterPaper", () => ({ color: "#f4ecd8" })));
   b.add(cyl(0.04, 0.05, 0.07, 12).translate(0.2, 0.845, -0.15), inkM());
-  b.add(cyl(0.004, 0.006, 0.3, 6).rotateZ(0.5).translate(0.26, 0.95, -0.15), lam("quill", () => ({ color: "#f6f2ea" })));
+  b.add(cyl(0.006, 0.014, 0.3, 6).translate(0, 0.15, 0).rotateZ(-0.35).translate(0.2, 0.83, -0.15), lam("quill", () => ({ color: "#f6f2ea" })));
   b.build(g, true); shadowAll(g);
   return g;
 };
