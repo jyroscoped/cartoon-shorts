@@ -1298,12 +1298,12 @@ export const fxCoalCard = (p: Pen, u: number, t: number) => {
 };
 /** the giant light bulb (400 x 600): glass, screw base with a tiny round portrait stamp; lit 0..1 */
 export const fxBigBulb = (p: Pen, lit: number, t: number) => {
-  if (lit > 0.05) for (let k = 0; k < 10; k++) { const a = (k / 10) * TAU + t * 0.4; p.line([[200 + 175 * Math.cos(a), 220 + 175 * Math.sin(a)], [200 + (195 + 25 * lit) * Math.cos(a), 220 + (195 + 25 * lit) * Math.sin(a)]], "#fff3b0", 12 * lit + 2); }
-  p.ell(200, 210, 150, 150, lit > 0.5 ? "#fff3b0" : "#e8f0f4", 9);
-  p.poly([[130, 330], [270, 330], [250, 400], [150, 400]], lit > 0.5 ? "#fff3b0" : "#e8f0f4", 8);
-  p.line([[170, 260], [200, 200], [230, 260]], lit > 0.3 ? "#e8792e" : "#9aa6b4", 7, false);
+  if (lit > 0.05) { p.ell(200, 200, 150 + 30 * lit, 150 + 30 * lit, `rgba(255,236,150,${0.35 * lit})`, 0); for (let k = 0; k < 10; k++) { const a = (k / 10) * TAU + t * 0.4; p.line([[200 + 140 * Math.cos(a), 200 + 140 * Math.sin(a)], [200 + (160 + 25 * lit) * Math.cos(a), 200 + (160 + 25 * lit) * Math.sin(a)]], "#fff3b0", 12 * lit + 2); } }
+  p.ell(200, 210, 120, 120, lit > 0.5 ? "#fff3b0" : "#e8f0f4", 9);
+  p.poly([[140, 310], [260, 310], [250, 400], [150, 400]], lit > 0.5 ? "#fff3b0" : "#e8f0f4", 8);
+  p.line([[170, 250], [200, 190], [230, 250]], lit > 0.3 ? "#e8792e" : "#9aa6b4", 7, false);
   for (let k = 0; k < 4; k++) p.poly([[150, 400 + k * 30], [250, 400 + k * 30], [250, 430 + k * 30], [150, 430 + k * 30]], "#b8bcc4", 5);
   p.poly([[175, 520], [225, 520], [210, 560], [190, 560]], "#3a3638", 5);
   // the stamp: a tiny portrait in a circle (hair tied back, a smile)
-  p.ell(200, 445, 24, 24, "#f4f1ea", 4); p.ell(200, 448, 13, 14, "#f2c8a0", 3); p.ell(200, 438, 14, 8, "#7a5236", 0); p.arc(200, 452, 6, 4, 200, 340, 2);
+  p.ell(200, 460, 46, 46, "#f4f1ea", 5); p.ell(200, 466, 26, 28, "#f2c8a0", 4); p.ell(200, 446, 28, 15, "#7a5236", 0); p.ell(191, 462, 3, 3, INK, 0); p.ell(209, 462, 3, 3, INK, 0); p.arc(200, 470, 10, 6, 20, 160, 3);
 };

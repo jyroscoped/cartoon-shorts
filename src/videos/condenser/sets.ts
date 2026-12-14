@@ -325,8 +325,6 @@ const buildRooms = (root: THREE.Object3D) => {
     for (let k = 0; k < 8; k++) b.add(new THREE.BoxGeometry(0.22, 0.14 + 0.1 * r(), 0.26).translate(-3.78, y + 0.1, -2.3 + k * 0.5), lam("box" + (k % 3), () => ({ color: ["#8a6a4a", "#6a7a8a", "#a88a5a"][k % 3] })), lm);
   }
   // a stool by the engine table, shavings on the floor
-  b.add(new THREE.CylinderGeometry(0.2, 0.2, 0.05, 16).translate(1.0, 0.6, 0.1), woodD(), lm);
-  for (const [x, z] of [[0.88, 0.0], [1.12, 0.0], [1.0, 0.2]] as const) b.add(new THREE.CylinderGeometry(0.02, 0.025, 0.6, 6).translate(x, 0.3, z), woodD(), lm);
   // the lodgings: a bed with a blue cover, a bookcase, papers covered in plain lines
   const om = at(HALL);
   box(b, om, -3.4, 0, -3.4, -1.6, 0.5, -1.4, woodD());

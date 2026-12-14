@@ -88,7 +88,7 @@ export type Crowd = "hook" | "handed" | "college" | "fixed" | "boiler" | "watch"
   | "walk" | "answer" | "luckily" | "years" | "cakecard" | "waitcard" | "boxcard" | "coalcard" | "mills" | "callback" | "ending";
 export type ShotDef = { id: number; a: number; b: number; light: Light; crowd: Crowd; sunAz?: number; sunEl?: number; pool?: number; snow?: number };
 export const SHOTS: ShotDef[] = [
-  { id: 1, a: 0, b: 137, light: "lamp", crowd: "hook" },
+  { id: 1, a: 0, b: 137, light: "golden", crowd: "hook" },
   { id: 2, a: 137, b: 280, light: "day", crowd: "handed", pool: 1 },
   { id: 3, a: 280, b: 340, light: "day", crowd: "college", sunAz: 150 },
   { id: 4, a: 340, b: 425, light: "day", crowd: "fixed", pool: 1 },
@@ -101,7 +101,7 @@ export const SHOTS: ShotDef[] = [
   { id: 11, a: 889, b: 1019, light: "day", crowd: "walk", sunAz: 150, sunEl: 40 },
   { id: 12, a: 1019, b: 1083, light: "day", crowd: "answer", sunAz: 150, sunEl: 40 },
   { id: 13, a: 1083, b: 1155, light: "day", crowd: "luckily", sunAz: 150, sunEl: 40 },
-  { id: 14, a: 1155, b: 1254, light: "lamp", crowd: "years" },
+  { id: 14, a: 1155, b: 1254, light: "golden", crowd: "years" },
   { id: 15, a: 1254, b: 1371, light: "day", crowd: "cakecard" },
   { id: 16, a: 1371, b: 1444, light: "day", crowd: "waitcard" },
   { id: 17, a: 1444, b: 1587, light: "day", crowd: "boxcard" },
@@ -173,9 +173,9 @@ const CAMS: Record<number, Key[]> = {
   // 1 hook: the lamplit workshop at night, the model engine rocking and puffing, the coal scuttle
   1: [{ f: 0, s: cam(0, Lb([1.0, 1.35, 1.2]), Lb([2.2, 1.05, -1.3]), 44, -0.03, 0.0018, 0.005) }],
   // 2 the workshop by day: the professor hands Watt the broken model
-  2: [{ f: 137, cut: true, s: cam(137, Lb([0.2, 1.5, 2.6]), Lb([1.6, 1.1, -1.0]), 46, 0.03, 0.0018, 0.004) }],
+  2: [{ f: 137, cut: true, s: cam(137, Lb([0.4, 1.5, 2.7]), Lb([1.75, 1.1, -0.8]), 48, 0.03, 0.0018, 0.004) }],
   // 3 the old college: a crane up to the tower over the gate
-  3: [{ f: 275, s: crane(275, Hm([4.5, 1.5, 19.5]), Hm([2.5, 3.2, 18.5]), Hm([0, 4.0, 0]), Hm([0, 9.0, 0]), 46, 70, 0.02) }],
+  3: [{ f: 275, s: crane(275, Hm([5, 1.6, 19]), Hm([3, 2.2, 18.5]), Hm([0, 9, 0]), Hm([0, 12.5, 0]), 54, 70, 0.02) }],
   // 4 fixed: the engine runs a few strokes and wheezes to a stop
   4: [{ f: 335, s: cam(335, Lb([0.9, 1.4, 1.6]), Lb([2.0, 1.1, -1.2]), 44, -0.03, 0.0018, 0.005) }],
   // 5 close on the boiler, a feeble puff
@@ -191,7 +191,7 @@ const CAMS: Record<number, Key[]> = {
   // 11 Glasgow Green: Watt walking along the path, a slow side track
   11: [{ f: 883, s: crane(883, Gd([-3.5, 1.5, 12.5]), Gd([1.0, 1.5, 12.0]), Gd([-3.2, 1.3, 6]), Gd([1.4, 1.3, 6]), 46, 136, 0.0) }],
   // 12 the answer hits him: a push in
-  12: [{ f: 1019, cut: true, s: cam(1019, Gd([2.6, 1.45, 9.2]), Gd([1.6, 1.4, 6.0]), 42, -0.03, 0.003, 0.008) }],
+  12: [{ f: 1019, cut: true, s: cam(1019, Gd([2.3, 0.85, 8.8]), Gd([1.6, 1.75, 6.0]), 44, -0.03, 0.003, 0.008) }],
   // 13 luckily: low angle, sky behind
   13: [{ f: 1083, cut: true, s: cam(1083, Gd([1.0, 0.9, 8.9]), Gd([1.7, 1.6, 6.0]), 44, 0.03, 0.0018, 0.004) }],
   // 14 unluckily: the workshop at night, parts everywhere
@@ -205,7 +205,7 @@ const CAMS: Record<number, Key[]> = {
   // 20 the callback: Watt on the Green at golden hour
   20: [{ f: 1725, s: cam(1725, Gd([3.6, 1.5, 11]), Gd([1.4, 1.4, 6.0]), 44, 0.03, 0.0018, 0.004) }],
   // 21 the ending: Watt and the giant light bulb
-  21: [{ f: 1805, s: cam(1805, Gd([2.4, 1.6, 10.8]), Gd([1.9, 1.7, 6.0]), 44, -0.03, 0.0016, 0.004) }],
+  21: [{ f: 1805, s: cam(1805, Gd([2.5, 0.9, 12.6]), Gd([2.3, 2.3, 6.0]), 48, -0.03, 0.0016, 0.004) }],
 };
 void K;
 

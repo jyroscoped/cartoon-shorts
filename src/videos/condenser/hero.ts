@@ -64,7 +64,7 @@ const rod = (col: () => THREE.Material) => { const m = new THREE.Mesh(cyl(0.01, 
 const makeScuttle = () => {
   const g = new THREE.Group(), b = new Batch();
   b.add(cyl(0.2, 0.15, 0.3, 20).translate(0, 0.15, 0), iron());
-  const coal = lam("coalLump", () => ({ color: "#1d1b22" }));
+  const coal = lam("coalLumpB", () => ({ color: "#2a2420" }));
   for (let k = 0; k < 9; k++) b.add(new THREE.IcosahedronGeometry(0.06, 0).translate(0.12 * Math.cos(k * 2.1), 0.3 + 0.03 * (k % 3), 0.12 * Math.sin(k * 2.1)), coal);
   b.build(g, true); shadowAll(g);
   return g;
@@ -79,9 +79,10 @@ export class Hero {
   private spray: THREE.Mesh;
   private sprayM = new THREE.MeshBasicMaterial({ color: "#bfe4ff", transparent: true, opacity: 0.8 });
   private scuttle = makeScuttle();
+  private flames = [0, 1, 2].map((k) => { const m = new THREE.Mesh(new THREE.ConeGeometry(0.018, 0.06, 6).translate(0, 0.03, 0), new THREE.MeshBasicMaterial({ color: k === 1 ? "#ffd23a" : "#ff7a1a" })); return m; });
   constructor() {
     this.spray = new THREE.Mesh(new THREE.ConeGeometry(0.05, 0.12, 12, 1, true), this.sprayM);
-    this.group.add(this.eng.g, this.beam, this.pRod, this.qRod, this.spray, this.scuttle);
+    this.group.add(this.eng.g, this.beam, this.pRod, this.qRod, this.spray, this.scuttle, ...this.flames);
   }
   update(_id: number, p: PropPose) {
     const at = p.place;
@@ -90,7 +91,7 @@ export class Hero {
     if (!at) return;
     const ox = at[0] + ENG[0], oy = at[1], oz = at[2] + ENG[2];
     this.eng.g.position.set(ox, oy, oz);
-    this.scuttle.position.set(ox - 0.9, oy, oz + 0.35);
+    this.scuttle.position.set(ox + 0.85, oy, oz - 0.2);
     // the beam rocks; the cylinder end down = power stroke
     const a = 0.22 * Math.sin(p.phase);
     const py = oy + TABLE_H + BEAM_Y;
@@ -106,7 +107,8 @@ export class Hero {
     const h = p.hot;
     this.eng.cylM.color.copy(COLD).lerp(BRASSC, Math.min(1, h * 2)).lerp(HOT, Math.max(0, h * 2 - 1));
     this.eng.cylM.emissive.copy(HOT).multiplyScalar(Math.max(0, h - 0.6) * 1.2);
-    this.eng.fireM.emissive.setRGB(1.0, 0.54, 0.16).multiplyScalar(0.3 + 2.4 * p.fire * (0.9 + 0.1 * Math.sin(p.t * 9)));
+    this.eng.fireM.emissive.setRGB(0.55, 0.12, 0.02).multiplyScalar(0.4 + 0.6 * p.fire);
+    this.flames.forEach((m, k) => { m.visible = p.fire > 0.05; m.scale.set(1, (0.5 + 0.7 * p.fire) * (0.8 + 0.25 * Math.sin(p.t * 11 + k * 2.1)), 1); m.position.set(ox - 0.33 + 0.03 * k, oy + TABLE_H + 0.05, oz + 0.156); });
     // the spray inside the cylinder mouth, seen through the open top
     this.spray.position.set(ox + CYL_X, oy + TABLE_H + 0.62, oz + 0.0);
     this.spray.scale.setScalar(0.6 + 0.8 * p.spray);

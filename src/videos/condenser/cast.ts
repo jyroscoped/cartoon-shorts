@@ -333,9 +333,9 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
       break;
     }
     case "handed": {
-      stand(out, cam, PROF, L([0.2, 0, -0.5]), t, f >= W.broken - 2 ? "stern" : "neutral", { look: 1, wave: f >= W.handed - 4 && f < W.model + 14 ? 0.6 : undefined }, [W.broken], 1.0);
+      stand(out, cam, PROF, L([2.0, 0, -0.3]), t, f >= W.broken - 2 ? "stern" : "neutral", { look: 1, wave: f >= W.handed - 4 && f < W.model + 14 ? 0.6 : undefined }, [W.broken], 1.0);
       stand(out, cam, WATT, L(WE), t, f >= W.broken - 2 ? "grin" : f >= W.named - 2 ? "smile" : "neutral", { look: 1 }, [W.named, W.broken], 1.0);
-      sayAt(out, cam, f, W.handed - 2, 276, "engine", L([0.2, 0, -0.5]), t, 0.5, -0.3);
+      sayAt(out, cam, f, W.handed - 2, 276, "engine", L([2.0, 0, -0.3]), t, 0.5, -0.3);
       break;
     }
     case "college": {
@@ -398,11 +398,11 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
       break;
     }
     case "ending": {
-      const at = G([1.5, 0, 6]);
+      const at = G([1.6, 0, 6.3]);
       stand(out, cam, WATT, at, t, f >= W.watts - 2 ? "laugh" : f >= W.bulb - 2 ? "shock" : "smile", { look: 1, headTilt: shake(f, W.watts - 2, W.watts + 12) }, [W.bulb, W.watts], 1.0);
       if (f >= W.light - 6) {
         const pop = q(easeO((f - W.light + 6) / 10), 20), lit = q(clamp01((f - W.watts + 2) / 6), 10), ph = q(t % 20, 15);
-        fxAt(out, `bulb${pop}|${lit}|${lit > 0 ? ph : 0}`, 400, 600, (p) => fxBigBulb(p, lit, ph), G([2.25, 1.05 + 0.9 * pop, 6.0]), 1.2 * pop + 0.01, 1.8 * pop + 0.01);
+        fxAt(out, `bulb${pop}|${lit}|${lit > 0 ? ph : 0}`, 400, 600, (p) => fxBigBulb(p, lit, ph), G([2.75, 0.4 + 2.0 * pop, 5.7]), 2.6 * pop + 0.01, 3.9 * pop + 0.01);
       }
       break;
     }
