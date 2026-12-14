@@ -7,7 +7,7 @@ import * as THREE from "three";
 import { Batch, V, lam, boxGeo, quad, Kit, Ray, setSight, inTheWay } from "../../engine/build";
 import { ctex, rng, rep, jit } from "../../engine/paint";
 import { NOINK } from "../../engine/ink";
-import { DECK_Y, AP, HG, HG_X, HG_Z, HG_H, BENCH, PropPose, V3 } from "./story";
+import { DECK_Y, AP, NT, HG, HG_X, HG_Z, HG_H, BENCH, PropPose, V3 } from "./story";
 import { Hero } from "./hero";
 
 const TAU = Math.PI * 2;
@@ -75,7 +75,8 @@ const scrubTex = () => ctex("scrub", 512, 512, (g, r) => {
 /** corrugated metal: vertical ribs */
 const ribTex = (key: string, base: string) => ctex("rib" + key, 256, 256, (g) => {
   g.fillStyle = base; g.fillRect(0, 0, 256, 256);
-  for (let x = 0; x < 256; x += 16) { g.fillStyle = "rgba(255,255,255,0.14)"; g.fillRect(x, 0, 5, 256); g.fillStyle = "rgba(0,0,0,0.13)"; g.fillRect(x + 9, 0, 5, 256); }
+  for (let x = 0; x < 256; x += 16) { g.fillStyle = "rgba(255,255,255,0.28)"; g.fillRect(x, 0, 5, 256); g.fillStyle = "rgba(0,0,0,0.26)"; g.fillRect(x + 9, 0, 5, 256); }
+  g.fillStyle = "rgba(60,40,30,0.18)"; for (let i = 0; i < 6; i++) g.fillRect(0, 40 * i + 20, 256, 3);
 });
 /** a spiky desert tree (our own: a shaggy trunk, a few crooked arms, a tuft of spikes on each) */
 const desertTree = (b: Batch, m: THREE.Matrix4, x: number, z: number, h: number, r: () => number) => {
@@ -114,7 +115,7 @@ const buildDesert = (root: THREE.Object3D) => {
   }
   // the hangar: a long shed with an arched roof, its open front facing +z (dark inside), at (-22, -32)
   const hx = -22, hz = -32, hw = 36, hd = 28, hh = 10;
-  const wall = lam("hangarWall", () => ({ map: rep(ribTex("W", "#b8c0b4"), 10, 3), color: "#ffffff" }));
+  const wall = lam("hangarWall", () => ({ map: rep(ribTex("W", "#b8c0b4"), 22, 4), color: "#ffffff" }));
   const roof = lam("hangarRoof", () => ({ map: rep(ribTex("R", "#8a9a90"), 12, 6), color: "#ffffff" }));
   box(b, m, hx - hw / 2, 0, hz - hd / 2, hx - hw / 2 + 0.3, hh, hz + hd / 2, wall);
   box(b, m, hx + hw / 2 - 0.3, 0, hz - hd / 2, hx + hw / 2, hh, hz + hd / 2, wall);
@@ -124,6 +125,13 @@ const buildDesert = (root: THREE.Object3D) => {
   box(b, m, hx - hw / 2 + 0.3, 0, hz - hd / 2 + 0.3, hx + hw / 2 - 0.3, hh, hz + hd / 2 - 1, lam("hangarDark", () => ({ color: "#2a2a30" })));
   // the big sliding doors pushed to the sides, and a lamp over the door
   for (const s of [-1, 1]) box(b, m, hx + s * (hw / 2 - 4), 0, hz + hd / 2, hx + s * (hw / 2 + 0.2), hh - 0.2, hz + hd / 2 + 0.4, lam("hangarDoor", () => ({ map: rep(ribTex("D", "#9aa8a0"), 3, 3), color: "#ffffff" })));
+  // windows along the hangar's sides and over the doors, a painted round emblem (no lettering), red-white door posts
+  const pane = lam("hangarPane", () => ({ color: "#2c4058" }));
+  for (const s of [-1, 1]) for (let z = hz - hd / 2 + 3; z < hz + hd / 2 - 2; z += 3.2) box(b, m, hx + s * (hw / 2 + 0.02) - 0.05, 6.2, z - 1.0, hx + s * (hw / 2 + 0.02) + 0.05, 7.6, z + 1.0, pane);
+  for (let x = hx - 10; x <= hx + 10; x += 2.6) box(b, m, x - 0.9, 8.0, hz + hd / 2 + 0.31, x + 0.9, 9.2, hz + hd / 2 + 0.36, pane);
+  const emb = new THREE.Mesh(new THREE.CircleGeometry(2.0, 32), lam("hangarEmblem", () => ({ map: emblemTex() })));
+  emb.position.set(AP[0] + hx, 12.2, AP[2] + hz + hd / 2 + 0.4); root.add(emb);
+  for (const s of [-1, 1]) for (let k = 0; k < 5; k++) box(b, m, hx + s * (hw / 2 - 4) - 0.35, k * 1.9, hz + hd / 2 + 0.4, hx + s * (hw / 2 - 4) + 0.35, k * 1.9 + 1.9, hz + hd / 2 + 0.55, lam(k % 2 ? "postW" : "postR", () => ({ color: k % 2 ? "#f2f0ea" : "#c8323a" })));
   // the little control tower: a box on legs with a glass cab
   const tx = 26, tz = -44;
   for (const [dx, dz] of [[-2, -2], [2, -2], [-2, 2], [2, 2]] as const) b.add(new THREE.CylinderGeometry(0.15, 0.15, 9, 6).translate(tx + dx, 4.5, tz + dz), iron(), m);
@@ -158,6 +166,32 @@ const buildDesert = (root: THREE.Object3D) => {
     brush(tb, m, x, z, 0.7 + r() * 0.6);
   }
   tb.build(root, true);
+};
+
+/** a round painted emblem: a blue disc, a white star, a red ring (no lettering) */
+const emblemTex = () => ctex("emblem", 256, 256, (g) => {
+  g.fillStyle = "#c8323a"; g.beginPath(); g.arc(128, 128, 126, 0, TAU); g.fill();
+  g.fillStyle = "#2b4a8a"; g.beginPath(); g.arc(128, 128, 104, 0, TAU); g.fill();
+  g.fillStyle = "#ffffff"; g.beginPath();
+  for (let k = 0; k < 10; k++) { const r = k % 2 ? 36 : 88, a = -Math.PI / 2 + (k * Math.PI) / 5; g.lineTo(128 + r * Math.cos(a), 128 + r * Math.sin(a)); }
+  g.fill();
+});
+/** the night ride's ground: sandy scrub (off the pale lake), and a far ranch with one lit window */
+const buildNight = (root: THREE.Object3D) => {
+  const b = new Batch(), m = at(NT), r = rng(51);
+  b.add(new THREE.CircleGeometry(140, 48).rotateX(-Math.PI / 2).translate(0, 0.03, -40), lam("nightSand", () => ({ map: rep(scrubTex(), 30, 30), color: "#d8c4a0" })), m);
+  for (let i = 0; i < 70; i++) {
+    const x = (r() - 0.5) * 120, z = -r() * 90 + 6;
+    if (Math.abs(x) < 9 && z > -6) continue;
+    if (i % 5 === 0) desertTree(b, m, x, z, 4 + r() * 2.5, r); else brush(b, m, x, z, 0.7 + r() * 0.9);
+  }
+  // the ranch: a low house far off, a warm window and a porch lamp
+  box(b, m, -18, 0, -70, -6, 3.2, -64, lam("ranch", () => ({ color: "#7a6a5a" })));
+  b.add(new THREE.ConeGeometry(9.2, 2.4, 4).rotateY(Math.PI / 4).scale(1, 1, 0.5).translate(-12, 4.4, -67), lam("ranchRoof", () => ({ color: "#5a3a2a" })), m);
+  b.add(new THREE.BoxGeometry(1.6, 1.1, 0.1).translate(-14, 1.7, -63.95), glow("ranchWin", "#ffb860", 2.6), m);
+  b.add(new THREE.BoxGeometry(1.6, 1.1, 0.1).translate(-9.5, 1.7, -63.95), glow("ranchWin", "#ffb860", 2.6), m);
+  b.build(root, true);
+  glowPlane(root, [NT[0] - 12, NT[1] + 2, NT[2] - 63.8], 9, 6, false, 0.5, 0);
 };
 
 // ---------------- inside the hangar ----------------
@@ -226,7 +260,8 @@ const buildHangar = (root: THREE.Object3D) => {
   b.build(root, false);
   // the warm pools under the lamps, the bench light, the daylight spilling in at the doors; dark corners stay dark
   for (const [x, , z] of LAMPS) glowPlane(root, [HG[0] + x, HG[1] + 0.012, HG[2] + z], 5.5, 5.5, true, 0.55);
-  glowPlane(root, [HG[0] + bx, HG[1] + 1.01, HG[2] + bz + 0.1], 2.4, 1.4, true, 0.5);
+  glowPlane(root, [HG[0] + bx, HG[1] + 1.01, HG[2] + bz + 0.1], 3.2, 1.6, true, 0.8);
+  glowPlane(root, [HG[0] + bx, HG[1] + 0.013, HG[2] + bz + 1.4], 4.0, 3.0, true, 0.4);
   glowPlane(root, [HG[0], HG[1] + 0.014, HG[2] + Z - 2.5], 8, 5, true, 0.45);
 };
 
@@ -258,6 +293,7 @@ export const buildSets = (root: THREE.Object3D, _kit: Kit, rays: Ray[]) => {
   setSight(rays);
   buildDesert(root);
   setSight([]);
+  buildNight(root);
   buildDeck(root);
   buildHangar(root);
 };

@@ -42,7 +42,7 @@ const haloTex = () => ctex("sunHalo", 256, 256, (g) => {
   g.putImageData(im, 0, 0);
 });
 /** per-shot sun override (camera-relative: az = degrees from the view direction toward screen right, el = elevation) */
-const SUN_SHOT: Record<number, { az?: number; el?: number }> = { 8: { az: 14, el: 19 }, 9: { az: -10, el: 17 } };
+const SUN_SHOT: Record<number, { az?: number; el?: number }> = { 8: { az: 14, el: 19 }, 9: { az: -10, el: 17 }, 1: { az: 150, el: 40 }, 15: { az: 150, el: 40 }, 20: { az: 145, el: 42 }, 7: { az: 160, el: 35 } };
 /** world-fixed sun for the square: [x, z] toward the sun, elevation (deg). From the south-west, behind the usual lens
  *  side (+z), so faces turned to the camera are lit at a rake from screen left, the stand's front is in light, and the
  *  horses throw their contact shadows to the right; golden: low from the west for long shadows and rim light */
@@ -51,6 +51,7 @@ const SUN_WORLD: Record<number, [number, number, number]> = {};
  *  and a warm evening for the landing */
 const OVR: Partial<Record<LightName, Partial<LightPreset>>> = {
   day: { lit: [1.7, 1.56, 1.32], shade: [0.26, 0.28, 0.46], charTint: [1.0, 0.97, 0.92], sunCol: "#fff2dc", fog: "#e2e6ee" },
+  night: { lit: [0.42, 0.52, 0.88], shade: [0.1, 0.12, 0.27], charTint: [0.72, 0.8, 1.0], sunCol: "#b8c8ff" },
   lamp: { lit: [1.5, 1.3, 1.0], shade: [0.42, 0.33, 0.3], charTint: [1.0, 0.93, 0.84], fog: "#3a3440", fogNear: 40, fogFar: 200 },
   golden: { lit: [1.72, 1.1, 0.6], shade: [0.3, 0.24, 0.42], charTint: [1.0, 0.9, 0.76], sunCol: "#ffc890", fog: "#f2c6a6", sunDisc: "#ffd8a0", fogNear: 70, fogFar: 900 },
 };

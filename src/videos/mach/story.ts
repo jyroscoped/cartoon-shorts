@@ -120,7 +120,7 @@ export const planeAt = (id: number, f: number): PlanePose => {
   const hang: PlanePose = { ...NOPL, show: true, pos: add3(HG, [0, PARK_Y, 0]), gear: true, door: 0 };
   const park: PlanePose = { ...hang, pos: add3(AP, [0, PARK_Y, 0]) };
   switch (id) {
-    case 1: return { ...fly, cone: 1, clouds: t * 70 };
+    case 1: return { ...fly, clouds: t * 70 };
     case 2: return { ...hang, door: 1, handle: true };
     case 3: return { ...park, door: 1 };
     case 5: case 12: case 13: return hang;
@@ -206,7 +206,7 @@ export const DOOR: V3 = [DOOR_X, PARK_Y + 0.12, FR];
 /** cut keys: [frame, camera] */
 const CAMS: Record<number, Key[]> = {
   // 1 hook: the orange rocket plane above the clouds, the shock cone off its nose; a crane in from ahead and below
-  1: [{ f: 0, s: withPlane(1, crane(0, G([15, -3.2, 12]), G([10.5, -1.4, 8.5]), G([0.5, 0.2, 0]), G([0, 0.3, 0]), 40, 80, -0.04)) }],
+  1: [{ f: 0, s: withPlane(1, crane(0, G([19, -3.5, 15]), G([14, -1.8, 11.5]), G([3.2, 0.2, 0]), G([2.6, 0.3, 0]), 40, 80, -0.04)) }],
   // 2 the broom: close on the shut door, the sawn-off handle wedged in it (hangar lamp)
   2: [{ f: 66, s: cam(66, H([DOOR[0] + 0.1, DOOR[1] + 0.3, 2.9]), H([DOOR[0] - 0.15, DOOR[1] - 0.05, 0.7]), 42, 0.04, 0.003, 0.008) }],
   // 3 1947, the desert airfield: pilots outside the hangar look up at the sky, worried
@@ -285,7 +285,7 @@ export const dofAt = (f: number) => {
 /** near framing objects (our own procedural props, sets.ts fgProp), visible while a <= f < b within one shot */
 export type Fg = { a: number; b: number; kit: string; pos: V3; s?: number; yaw?: number };
 export const FOREGROUND: Fg[] = [
-  { a: 100, b: 217, kit: "barrels", pos: A([-1.6, 0, 18.5]), s: 1.0, yaw: 0.3 },
+  { a: 100, b: 217, kit: "barrels", pos: A([-3.4, 0, 16.4]), s: 1.0, yaw: 0.3 },
   { a: 412, b: 515, kit: "chocks", pos: A([7.4, 0, 5.6]), s: 1.0, yaw: 0.2 },
   { a: 896, b: 997, kit: "toolbox", pos: H([-0.6, 0, 6.2]), s: 1.0, yaw: -0.3 },
   { a: 1643, b: 1747, kit: "barrels", pos: A([-2.4, 0, 17.6]), s: 1.0, yaw: -0.2 },

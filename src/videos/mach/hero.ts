@@ -15,7 +15,7 @@ const shadowAll = (g: THREE.Object3D) => g.traverse((o) => { const m = o as THRE
 const dark = () => lam("x1Dark", () => ({ color: "#232a3a" }));
 const black = () => lam("x1Black", () => ({ color: "#24242c" }));
 const chrome = () => lam("x1Chrome", () => ({ color: "#d8dde4" }));
-const ORANGE = "#ff8c1a";
+const ORANGE = "#ff7a08";
 
 /** fuselage radius at x (nose tip at +LEN/2, tail at -LEN/2): a bullet, ogive nose, slight taper to the tail */
 const HL = LEN / 2;
@@ -86,10 +86,10 @@ const makeX1 = () => {
   hole.position.set(DOOR_X, 0.12, FR - 0.025); body.add(hole);
   // the broom handle: wedged through the door seam, angled up and out
   const handle = new THREE.Group(), hb = new Batch();
-  hb.add(new THREE.CylinderGeometry(0.028, 0.028, 0.72, 10).translate(0, 0.36, 0), lam("broomWood", () => ({ color: "#c08a5a" })));
-  hb.add(new THREE.CylinderGeometry(0.029, 0.029, 0.012, 10).translate(0, 0.72, 0), lam("broomCut", () => ({ color: "#f2d9a8" })));
+  hb.add(new THREE.CylinderGeometry(0.036, 0.036, 0.72, 10).translate(0, 0.36, 0), lam("broomWood", () => ({ color: "#c08a5a" })));
+  hb.add(new THREE.CylinderGeometry(0.037, 0.037, 0.012, 10).translate(0, 0.72, 0), lam("broomCut", () => ({ color: "#f2d9a8" })));
   hb.build(handle, false);
-  handle.position.set(DOOR_X - 0.62, -0.2, FR + 0.1); handle.rotation.set(0.12, 0, -1.05);
+  handle.position.set(DOOR_X - 0.75, -0.25, FR + 0.09); handle.rotation.set(0.1, 0, -0.904); // through the latch plate
   body.add(handle);
   // the short landing legs
   const gear = new THREE.Group(), gb = new Batch(), legH = 1.25 - 0.28 - 0.3;
@@ -114,12 +114,13 @@ const makeX1 = () => {
   }
   g.add(flame);
   // the shock cone: a pale see-through cone opening back from the nose tip, with a brighter ring where it meets the air
-  const coneMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(1.0, 1.0, 1.0), transparent: true, opacity: 0.12, side: THREE.DoubleSide, depthWrite: false });
+  const coneMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(1.0, 1.0, 1.0), transparent: true, opacity: 0.08, side: THREE.DoubleSide, depthWrite: false });
   const ringMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(1.0, 1.0, 1.0), transparent: true, opacity: 0.45, side: THREE.DoubleSide, depthWrite: false });
   const cone = new THREE.Group();
   const cm = new THREE.Mesh(new THREE.ConeGeometry(5.2, 7.2, 48, 1, true).rotateZ(Math.PI / 2).translate(HL - 3.6, 0, 0), coneMat);
   const rm = new THREE.Mesh(new THREE.TorusGeometry(5.1, 0.12, 6, 64).rotateY(Math.PI / 2).translate(HL - 7.2, 0, 0), ringMat);
-  for (const m of [cm, rm]) { m.layers.set(NOINK); cone.add(m); }
+  for (const m of [cm]) { m.layers.set(NOINK); cone.add(m); }
+  void rm;
   g.add(cone);
   return { g, door, handle, gear, flame, fm, fc, cone, coneMat, ringMat };
 };

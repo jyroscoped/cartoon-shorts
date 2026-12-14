@@ -271,7 +271,7 @@ const who = (i: number, o: Outfit, okey: string): Who => ({ i, o, okey });
 const YEAO = { jacket: "#7a4a2e", pants: "#8a7a5a", boots: "#3a2a22", hat: "hair", hair: "#4a3424", buttons: "#c9a46a", skin: SKINS[0] } as Outfit;
 const YEA = who(900, YEAO, "yea");
 /** his wife: a blue dress, dark curls */
-const GLEN = who(901, { jacket: "#3f6fb5", pants: "#3f6fb5", boots: "#2b2730", dress: "#3f6fb5", hat: "hair", hair: "#3a2620", buttons: "#f6eedb", skin: SKINS[1] } as Outfit, "glen");
+const GLEN = who(901, { jacket: "#3f6fb5", pants: "#3f6fb5", boots: "#2b2730", dress: "#3f6fb5", hat: "brim", hatCol: "#c8323a", hair: "#3a2620", buttons: "#f6eedb", skin: SKINS[1] } as Outfit, "glen");
 /** the engineer friend: white shirt, grey trousers, spectacles */
 const RID = who(902, { jacket: "#ecebe4", pants: "#4a4e5a", boots: "#2b2730", hat: "hair", hair: "#2b2730", specs: true, buttons: "#c9ced6", skin: SKINS[2], build: "stout" } as Outfit, "rid");
 /** other pilots and engineers: olive and khaki, a few caps */
@@ -315,7 +315,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
     }
     case "scared": {
       // pilots outside the hangar, looking up at the sky, worried
-      const spots: [number, number, number, Expr][] = [[-9.6, 8.6, 0, "nervous"], [-8.2, 9.8, 3, "shock"], [-10.8, 10.2, 1, "nervous"], [-7.2, 8.2, 4, "neutral"]];
+      const spots: [number, number, number, Expr][] = [[-9.4, 9.4, 0, "nervous"], [-8.2, 10.8, 3, "shock"], [-10.4, 11.6, 1, "nervous"], [-7.6, 8.0, 4, "neutral"], [-10.6, 8.2, 2, "shock"], [-9.0, 12.8, 5, "nervous"]];
       spots.forEach(([x, z, k, ex], i) => man(out, cam, CREW[k], A_([x, 0, z]), t, f >= W.scared - 2 ? ex : "neutral", { look: i % 2 ? 1 : -1, headTilt: -0.12 }, [W.scared]));
       if (f >= W.barrier - 2) fxAt(out, "sweat", 200, 200, (p) => fxSweat(p), off(cam, A_([-8.2, 0, 9.8]), 0.2, 1.95, 0.2), 0.14);
       break;
@@ -351,7 +351,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
       const rear = clamp01((f - (W.dark + 4)) / 10) * (1 - clamp01((f - W.off - 10) / 14));
       const off_ = f >= W.fell - 2;
       ridden(out, cam, N_([3.2, 0, 0]), t, rear, 0, off_ ? null : YEA, f >= W.dark + 4 ? "shock" : "smile");
-      ridden(out, cam, N_([1.2, 0, -1.6]), t, 0, 1, GLEN, f >= W.fell ? "shock" : "smile");
+      ridden(out, cam, N_([2.2, 0, -3.4]), t, 0, 1, GLEN, f >= W.fell ? "shock" : "smile");
       if (off_) {
         const at = N_([4.4, 0, 1.0]);
         add(out, cam, YEA, at, { mode: "fall", expr: f >= W.hurt - 2 ? "pained" : "dazed", blink: 0, look: 0 }, { near: 2.0, noBlob: false });
@@ -378,12 +378,13 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
       break;
     }
     case "saw": {
-      const ra = H_([BENCH[0] + 0.4, 0, BENCH[2] + 1.3]);
+      const ra = H_([BENCH[0] + 0.15, 0, BENCH[2] - 0.75]);
       man(out, cam, RID, ra, t, f >= W.handle - 2 ? "grin" : "stern", { look: -1 }, [W.handle], 1.8);
       const cut = q(clamp01((f - W.handle + 2) / 8), 10), sawing = f >= W.sawed - 4 && f < W.handle + 2, sp = q((t * 2.4) % 1, 12);
-      fxAt(out, `broom|${cut}|${sawing ? sp : -1}`, 300, 900, (p) => fxBroom(p, cut, sp, sawing), H_([BENCH[0] - 0.5, 1.82, BENCH[2] + 0.95]), 0.55, 1.65);
-      if (f >= W.handle) sparkAt(out, f, W.handle, H_([BENCH[0] - 0.5, 2.25, BENCH[2] + 1.0]), 0.16);
-      if (sawing) { const u = q((t * 3) % 1, 8); fxAt(out, `puff${u}|chips`, 300, 300, (p) => fxPuff(p, u, "230,200,150"), H_([BENCH[0] - 0.4, 2.2, BENCH[2] + 1.05]), 0.35, 0.35, { soft: true }); }
+            // the broom lies across the bench top (brush to the left), the saw at his right hand
+      fxAt(out, `broom|${cut}|${sawing ? sp : -1}`, 300, 900, (p) => fxBroom(p, cut, sp, sawing), H_([BENCH[0] - 0.15, 1.16, BENCH[2] + 0.6]), 0.42, 1.26, { rot: Math.PI / 2 });
+      if (f >= W.handle) sparkAt(out, f, W.handle, H_([BENCH[0] + 0.25, 1.25, BENCH[2] + 0.65]), 0.16);
+      if (sawing) for (const k of [0, 0.5]) { const u = q((t * 3 + k) % 1, 8); fxAt(out, `puff${u}|chips`, 300, 300, (p) => fxPuff(p, u, "230,200,150"), H_([BENCH[0] + 0.25, 1.05 - 0.25 * u, BENCH[2] + 0.7]), 0.3, 0.3, { soft: true }); }
       break;
     }
     case "lever": {
@@ -399,7 +400,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
     case "secret": {
       const ya = A_([-4.6, 0, 5.4]);
       man(out, cam, YEA, ya, t, f >= W.couldnt - 2 ? "smile_closed" : "whistle", { look: 0 }, [W.couldnt]);
-      const others: [number, number, number][] = [[-6.2, 4.6, 0], [-3.0, 4.4, 3], [-5.8, 3.2, 5]];
+      const others: [number, number, number][] = [[-6.0, 4.8, 0], [-3.2, 4.4, 3], [-5.6, 3.0, 5], [-3.9, 2.6, 2], [-6.9, 3.4, 4]];
       others.forEach(([x, z, k], i) => man(out, cam, CREW[k], A_([x, 0, z]), t, f >= W.anybody - 2 ? "nervous" : "smile", { look: x < -4.6 ? 1 : -1, headTilt: i === 2 ? 0.08 : 0 }, [W.anybody]));
       say(out, cam, f, W.secret, 1321, ya, "zip", 0.55, 0.45, 2.1);
       break;
@@ -418,9 +419,9 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
       break;
     }
     case "landed": {
-      const ya = A_([2.0, 0, 2.6]);
-      man(out, cam, YEA, ya, t, f >= W.nobody - 2 ? "whistle" : "grin", { look: 1, wave: f < W.hero + 20 && f >= W.hero - 2 ? q(0.6 + 0.3 * Math.sin(t * 9), 20) : undefined }, [W.hero, W.nobody]);
-      man(out, cam, RID, A_([0.4, 0, 2.2]), t, "grin", { look: 1 }, []);
+      const ya = A_([5.6, 0, 5.0]);
+      man(out, cam, YEA, ya, t, f >= W.nobody - 2 ? "whistle" : "grin", { look: -1 }, [W.hero, W.nobody]);
+      man(out, cam, RID, A_([4.6, 0, 5.2]), t, "grin", { look: 1 }, []);
       sparkAt(out, f, W.hero - 2, off(cam, ya, 0, 2.2, 0.3), 0.3);
       break;
     }
