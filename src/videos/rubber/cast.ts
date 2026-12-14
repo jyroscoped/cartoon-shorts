@@ -326,7 +326,18 @@ const smokeAt = (out: Stage, cam: CamInfo, t: number, k: number, base: V3) => {
   }
 };
 /** the charred lump held up, bending back and forth */
-const lumpBend = (p: Pen, b: number) => { const pts: [number, number][] = Array.from({ length: 9 }, (_, i) => { const x = 30 + i * 17.5, k = (i - 4) / 4; return [x, 80 + b * 30 * k * k]; }); p.line(pts, "#3a2c26", 34); };
+const lumpBend = (p: Pen, b: number) => {
+  const pts: [number, number][] = Array.from({ length: 9 }, (_, i) => { const x = 18 + i * 20.5, k = (i - 4) / 4; return [x, 80 - b * 34 * (1 - k * k)]; });
+  p.line(pts, "#b8843e", 40); p.line(pts.slice(2, 7), "#3a2c26", 22, false);
+  for (const s of [-1, 1]) p.arc(100 + s * 40, 80 - b * 30, 10, 18, s > 0 ? -60 : 120, s > 0 ? 60 : 240, 4, "#fff3b0");
+};
+/** snow falling in front of the lens */
+const snowAt = (out: Stage, cam: CamInfo, t: number) => {
+  for (let k = 0; k < 26; k++) {
+    const x = (hh(k, 1) - 0.5) * 2.4, y = 1.6 - (((t * (0.25 + 0.15 * hh(k, 2)) + hh(k, 3)) % 1) * 3.2), d = 2.2 + 3 * hh(k, 4);
+    fxAt(out, `flake${k % 3}`, 64, 64, (p) => p.ell(32, 32, 26, 26, "#ffffff", 0), lensAt(cam, d, x + 0.1 * Math.sin(t * 2 + k), y), 0.035 + 0.02 * hh(k, 5));
+  }
+};
 const lumpTop = (): V3 => Lb([STOVE[0] + 0.18, STOVE_H + 0.04, STOVE[2] + 0.02]);
 
 // ---------------- crowd by shot ----------------
@@ -340,7 +351,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
     case "hook": {
       stand(out, cam, GOODYEAR, L(GY), t, f >= W.changed - 2 ? "grin" : f >= W.stove - 2 ? "shock" : "nervous", { look: 1, headTilt: shake(f, W.stove - 2, W.stove + 14) }, [W.stove, W.changed], 1.0);
       smokeAt(out, cam, t, clamp01((f - W.stove) / 10), lumpTop());
-      lensPop(out, cam, f, W.hot - 2, W.changed - 4, "bang", (pop) => (p) => fxBang(p, pop), 2.3, -0.25, 0.4, 0.32);
+      lensPop(out, cam, f, W.hot - 2, W.changed - 4, "bang", (pop) => (p) => fxBang(p, pop), 2.3, 0.3, 0.55, 0.3);
       break;
     }
     case "craze": {
@@ -358,7 +369,9 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
     }
     case "winter": {
       const a = H([-2.2, 0, 3.6]);
-      stand(out, cam, FOLK[2], a, t, f >= W.cracked - 2 ? "shock" : "nervous", { look: -1, headTilt: shake(f, W.cracked - 2, W.cracked + 12) }, [W.cracked], 1.2);
+      stand(out, cam, FOLK[2], a, t, f >= W.cracked - 2 ? "shock" : "pained", { look: -1, headTilt: shake(f, W.cracked - 2, W.cracked + 12) }, [W.cracked], 1.2);
+      snowAt(out, cam, t);
+      if (f % 50 < 22) { const u = q((f % 50) / 22, 12); fxAt(out, `breath${u}`, 300, 300, (p) => fxPuff(p, u, "235,240,248"), off(cam, a, 0.25, 1.85 + 0.2 * u, 0.25), 0.25 + 0.25 * u); }
       lensPop(out, cam, f, W.cracked - 3, 424, "crack", (pop) => (p) => fxCrack(p, pop), 2.2, -0.1, -0.1, 0.5);
       break;
     }
@@ -404,7 +417,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
     case "melt": { smokeAt(out, cam, t, 1, lumpTop()); break; }
     case "bendy": {
       stand(out, cam, GOODYEAR, L(GY), t, f >= W.bendy - 2 ? "grin" : f >= W.charred - 2 ? "shock" : "dazed", { look: 1, lift: f >= W.stayed - 6 ? 0.6 : undefined, mode: f >= W.stayed - 6 ? "lift" : "stand", headTilt: shake(f, W.bendy - 2, W.bendy + 12) }, [W.charred, W.bendy], 1.0);
-      if (f >= W.stayed - 6) fxAt(out, `lumpup${q(Math.sin(t * 9), 10)}`, 200, 160, (p) => lumpBend(p, Math.sin(t * 9)), toCam(cam, L([GY[0] + 0.05, 2.05, GY[2]]), 0.15), 0.34, 0.27);
+      if (f >= W.stayed - 6) fxAt(out, `lumpup${q(Math.sin(t * 9), 10)}`, 200, 160, (p) => lumpBend(p, Math.sin(t * 9)), toCam(cam, L([GY[0], 1.96, GY[2]]), 0.15), 0.5, 0.4);
       else smokeAt(out, cam, t, 1, lumpTop());
       break;
     }

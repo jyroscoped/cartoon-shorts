@@ -9,7 +9,7 @@ import { STOVE, STOVE_H, GARDEN, BIGTYRE, PropPose, V3 } from "./story";
 const ironS = () => lam("stoveIron", () => ({ color: "#3a3638" }));
 const shadowAll = (g: THREE.Object3D) => g.traverse((o) => { const m = o as THREE.Mesh; if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
 const cyl = (r0: number, r1: number, h: number, n = 24) => new THREE.CylinderGeometry(r0, r1, h, n);
-const RUB = lam("tyreRubber", () => ({ color: "#26262a" }));
+const RUB = lam("tyreRubber", () => ({ color: "#141416" }));
 
 /** the stove, origin on the floor under its middle, the hot plate on top */
 const makeStove = () => {
@@ -22,7 +22,7 @@ const makeStove = () => {
   b.add(cyl(0.02, 0.02, 0.12, 8).rotateZ(Math.PI / 2).translate(0.15, 0.5, 0.33), lam("brass", () => ({ color: "#d9a441" })));
   b.build(g, true);
   // the fire behind the little door's grille, and the hot plate (emissive, warmed per frame)
-  const fire = new THREE.Mesh(new THREE.PlaneGeometry(0.22, 0.12), new THREE.MeshLambertMaterial({ color: "#000000", emissive: new THREE.Color("#ff8a2a").multiplyScalar(2.2) }));
+  const fire = new THREE.Mesh(new THREE.PlaneGeometry(0.22, 0.12), new THREE.MeshLambertMaterial({ color: "#000000", emissive: new THREE.Color("#ff8a2a").multiplyScalar(3.2) }));
   fire.position.set(0.15, 0.45, 0.318); g.add(fire);
   const plateM = new THREE.MeshLambertMaterial({ color: "#2a2628", emissive: new THREE.Color("#ff6a1a") });
   const plate = new THREE.Mesh(cyl(0.17, 0.17, 0.02, 32), plateM); plate.position.set(0.18, STOVE_H - 0.025, 0.02); g.add(plate);
@@ -33,7 +33,7 @@ const makeStove = () => {
 /** the lump of rubber: a squashed blob, tan to charred black */
 const makeLump = () => {
   const m = new THREE.MeshLambertMaterial({ color: "#c8a46a" });
-  const geo = new THREE.SphereGeometry(0.14, 20, 14);
+  const geo = new THREE.SphereGeometry(0.19, 20, 14);
   const p = geo.attributes.position as THREE.BufferAttribute;
   for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i); const k = 1 + 0.12 * Math.sin(x * 40 + z * 31) * Math.cos(y * 23); p.setXYZ(i, x * k * 1.2, Math.max(-0.02, y * 0.55 * k), z * k); }
   geo.computeVertexNormals();
@@ -94,7 +94,7 @@ export class Hero {
     this.lump.mesh.visible = !!at && p.lump;
     if (at) {
       this.stove.g.position.set(at[0] + STOVE[0], at[1], at[2] + STOVE[2]);
-      this.stove.plateM.emissive.setRGB(1.0, 0.36, 0.08).multiplyScalar(0.9 + 0.1 * Math.sin(p.t * 7));
+      this.stove.plateM.emissive.setRGB(1.0, 0.36, 0.08).multiplyScalar(2.0 + 0.2 * Math.sin(p.t * 7));
       this.lump.mesh.position.set(at[0] + STOVE[0] + 0.18, at[1] + STOVE_H, at[2] + STOVE[2] + 0.02);
       this.lump.m.color.copy(TAN).lerp(CHAR, p.char);
     }

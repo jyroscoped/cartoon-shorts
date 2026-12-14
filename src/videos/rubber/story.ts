@@ -81,7 +81,7 @@ export const SHOTS: ShotDef[] = [
   { id: 6, a: 530, b: 575, light: "lamp", crowd: "jars" },
   { id: 7, a: 575, b: 650, light: "lamp", crowd: "nothing" },
   { id: 8, a: 650, b: 700, light: "day", crowd: "sold", sunAz: 150 },
-  { id: 9, a: 700, b: 750, light: "lamp", crowd: "prison" },
+  { id: 9, a: 700, b: 750, light: "night", crowd: "prison" },
   { id: 10, a: 750, b: 804, light: "day", crowd: "mind", sunAz: 150 },
   { id: 11, a: 804, b: 900, light: "lamp", crowd: "stove" },
   { id: 12, a: 900, b: 932, light: "lamp", crowd: "melt" },
@@ -92,8 +92,8 @@ export const SHOTS: ShotDef[] = [
   { id: 17, a: 1314, b: 1405, light: "day", crowd: "slidecard" },
   { id: 18, a: 1405, b: 1525, light: "day", crowd: "bridgecard" },
   { id: 19, a: 1525, b: 1596, light: "day", crowd: "springcard" },
-  { id: 20, a: 1596, b: 1699, light: "day", crowd: "road", sunAz: 140 },
-  { id: 21, a: 1699, b: 1798, light: "day", crowd: "shop", sunAz: 140 },
+  { id: 20, a: 1596, b: 1699, light: "day", crowd: "road", sunAz: 160, sunEl: 58 },
+  { id: 21, a: 1699, b: 1798, light: "day", crowd: "shop", sunAz: 160, sunEl: 58 },
   { id: 22, a: 1798, b: TOTAL, light: "golden", crowd: "ending" },
 ];
 /** crossfades (frames) at place/time changes; a white 4-frame flash after the hook */
@@ -157,7 +157,7 @@ const K = (d: V3): V3 => d;
 /** cut keys: [frame, camera] */
 const CAMS: Record<number, Key[]> = {
   // 1 hook: lamplit kitchen, Goodyear by the stove, the lump on the hot plate
-  1: [{ f: 0, s: cam(0, Lb([0.35, 1.45, 2.5]), Lb([2.0, 1.0, -1.1]), 46, -0.03, 0.0018, 0.005) }],
+  1: [{ f: 0, s: cam(0, Lb([0.9, 1.45, 3.0]), Lb([1.95, 1.0, -1.1]), 46, -0.03, 0.0018, 0.005) }],
   // 2 the craze: a crane down into the street, folk in raincoats and boots
   2: [{ f: 162, s: crane(162, Hm([6, 3.6, 13.5]), Hm([4.2, 1.9, 10.2]), Hm([0, 2.6, 2]), Hm([0.4, 1.6, 3.2]), 48, 40, 0.02) }],
   // 3 summer: a man's boots melting on the street
@@ -169,13 +169,13 @@ const CAMS: Record<number, Key[]> = {
   6: [{ f: 530, cut: true, s: cam(530, Lb([-1.15, 1.5, 1.4]), Lb([-1.3, 1.3, -1.9]), 44, -0.03, 0.0024, 0.006) }],
   7: [{ f: 575, cut: true, s: cam(575, Lb([-0.3, 1.5, 2.5]), Lb([-1.2, 1.15, -1.8]), 46, 0.03, 0.0018, 0.004) }],
   // 8 selling the family's things in the street
-  8: [{ f: 646, s: cam(646, Hm([3.0, 1.6, 8.8]), Hm([0.6, 1.4, 3.0]), 46, -0.03, 0.002, 0.005) }],
+  8: [{ f: 646, s: cam(646, Hm([1.2, 1.6, 9.0]), Hm([-0.3, 1.3, 3.0]), 46, -0.03, 0.002, 0.005) }],
   // 9 the debtors' cell, through the bars
   9: [{ f: 696, s: cam(696, Of([0.15, 1.4, 3.4]), Of([0.0, 0.85, -1.2]), 42, 0.03, 0.0022, 0.005) }],
   // 10 people whisper in the street
   10: [{ f: 746, s: cam(746, Hm([4.5, 1.7, 9.5]), Hm([0.5, 1.6, 3]), 46, 0.03, 0.0016, 0.004) }],
   // 11 the kitchen wide, the lump touches the stove; 12 close on the hot plate; 13 charred and bendy
-  11: [{ f: 800, s: cam(800, Lb([0.5, 1.6, 3.4]), Lb([1.9, 1.0, -1.1]), 48, -0.03, 0.0018, 0.004) }],
+  11: [{ f: 800, s: cam(800, Lb([1.0, 1.45, 2.3]), Lb([2.15, 0.95, -1.2]), 44, -0.03, 0.0018, 0.004) }],
   12: [{ f: 900, cut: true, s: cam(900, Lb([2.3, 1.3, 0.55]), Lb([2.45, 0.86, -1.35]), 40, 0.03, 0.0034, 0.008) }],
   13: [{ f: 932, cut: true, s: cam(932, Lb([1.65, 1.5, 2.3]), Lb([1.75, 1.3, -0.9]), 44, -0.03, 0.002, 0.006) }],
   // 14 luckily: the idea; 15 unluckily: years at the bench
@@ -186,7 +186,7 @@ const CAMS: Record<number, Key[]> = {
   18: [{ f: 1401, s: SC(1401) }],
   19: [{ f: 1521, s: SC(1521) }],
   // 20 a modern road: cars rush past, low by the tyres
-  20: [{ f: 1592, s: cam(1592, Gd([13, 3.0, 14.5]), Gd([-5, 0.6, 5.0]), 46, 0.03, 0.0012, 0.003) }],
+  20: [{ f: 1592, s: cam(1592, Gd([9, 0.7, 11.2]), Gd([-6, 0.8, 5.5]), 46, 0.03, 0.0012, 0.003) }],
   // 21 the tyre shop: a crane up to the giant tyre
   21: [{ f: 1695, s: crane(1695, Gd([7.5, 0.9, 12.5]), Gd([6.0, 2.2, 10.0]), Gd([3.4, 1.0, 0.5]), Gd([3.2, 1.8, 0]), 46, 70, -0.02) }],
   // 22 golden: Goodyear himself beside the giant tyre

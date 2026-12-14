@@ -51,7 +51,7 @@ const crate = (b: Batch, m: THREE.Matrix4, x: number, z: number, y = 0, s = 0.6,
 export const hgt = (_x: number, _z: number) => 0;
 
 // ---------------- the city ----------------
-const BRICKS = ["#f2ede2", "#e8d9a8", "#a8483a", "#8a9cae", "#f4efe6", "#c8b48a"];
+const BRICKS = ["#f2ede2", "#9aae8a", "#a8483a", "#8a9cae", "#f4efe6", "#c8a8a0"];
 const brickTex = () => ctex("clapboard", 256, 256, (g, r) => {
   g.fillStyle = "#d8d2c8"; g.fillRect(0, 0, 256, 256);
   for (let y = 0; y < 256; y += 16) { g.fillStyle = jit(r, "#f6f4ee", 0.04); g.fillRect(0, y + 3, 256, 13); }
@@ -119,7 +119,7 @@ const buildStreet = (root: THREE.Object3D) => {
   // plank sidewalks both sides, a dirt road between, hitching posts, a few barrels and crates by the doors
   const plank = lam("walkPlank", () => ({ map: rep(planksHD(), 12, 0.6), color: "#a88a68" }));
   for (const [z0, z1] of [[0, 2.0], [15, 17]] as const) b.add(boxGeo(V(-70, D0 - 0.06, z0), V(70, D0 + 0.1, z1)), plank);
-  b.add(new THREE.PlaneGeometry(140, 13).rotateX(-Math.PI / 2).translate(0, D0 - 0.03, 8.5), lam("dirtRoad", () => ({ map: rep(cobbleHD(), 40, 4), color: "#c0a682" })));
+  b.add(new THREE.PlaneGeometry(140, 13).rotateX(-Math.PI / 2).translate(0, D0 - 0.03, 8.5), lam("dirtRoad", () => ({ map: rep(cobbleHD(), 40, 4), color: "#a89c8c" })));
   for (const x of [-12, -4.5, 9, 17]) { b.add(new THREE.CylinderGeometry(0.08, 0.09, 1.1, 8).translate(x, D0 + 0.55, 2.2), woodD()); b.add(new THREE.CylinderGeometry(0.08, 0.09, 1.1, 8).translate(x + 1.6, D0 + 0.55, 2.2), woodD()); b.add(new THREE.BoxGeometry(1.7, 0.08, 0.08).translate(x + 0.8, D0 + 1.0, 2.2), woodD()); }
   for (const x of [-8, 3.5, 13]) barrel(b, at([0, 0, 0]), x + r(), 1.3, D0 + 0.1, 0.7);
   // the street lamps of the time: plain posts with a lantern box
@@ -188,13 +188,14 @@ const skyView = (key: string, dusk: boolean) => ctex("roomSky" + key, 512, 512, 
   g.fillStyle = gr; g.fillRect(0, 0, 512, 512);
   if (!dusk) { g.fillStyle = "rgba(255,255,255,0.85)"; for (const [x, y, s] of [[120, 140, 50], [170, 130, 40], [360, 210, 60], [410, 200, 44]]) { g.beginPath(); g.arc(x, y, s, 0, TAU); g.fill(); } }
   else { g.fillStyle = "#f4ecd0"; g.beginPath(); g.arc(380, 120, 26, 0, TAU); g.fill(); }
-  // a crowd of brick fronts with slate roofs and chimneys, a grey dome far off
-  g.fillStyle = "#b8bcc4"; g.beginPath(); g.arc(150, 330, 70, Math.PI, 0); g.fill(); g.fillRect(80, 330, 140, 120);
-  for (let x = -20, k = 0; x < 540; x += 58, k++) {
-    const h = 90 + ((k * 37) % 4) * 18, y = 512 - h;
-    g.fillStyle = ["#9a5a44", "#a8684a", "#8a5040"][k % 3]; g.fillRect(x, y, 54, h);
-    g.fillStyle = "#5c6472"; g.fillRect(x, y - 10, 54, 10); g.fillRect(x + 8, y - 34, 12, 26);
-    g.fillStyle = "#f4f1ea"; for (let yy = y + 14; yy < 500; yy += 30) for (let xx = x + 8; xx < x + 48; xx += 18) g.fillRect(xx, yy, 11, 18);
+  // low gabled clapboard houses of 1830s Woburn, trees between them, a white steeple far off
+  g.fillStyle = "#f4f1ea"; g.fillRect(300, 260, 22, 120); g.beginPath(); g.moveTo(296, 262); g.lineTo(311, 200); g.lineTo(326, 262); g.fill();
+  for (let x = -30, k = 0; x < 540; x += 96, k++) {
+    g.fillStyle = "#5f9a4a"; g.beginPath(); g.arc(x + 88, 420, 34, 0, TAU); g.fill();
+    const h = 70 + (k % 2) * 16, y = 512 - h;
+    g.fillStyle = ["#f2ede2", "#a8483a", "#8a9cae", "#e8d9a8", "#9aae8a"][k % 5]; g.fillRect(x, y, 76, h);
+    g.fillStyle = "#6a5a50"; g.beginPath(); g.moveTo(x - 6, y); g.lineTo(x + 38, y - 40); g.lineTo(x + 82, y); g.fill(); g.fillRect(x + 50, y - 46, 10, 26);
+    g.fillStyle = "#3a4a62"; for (const xx of [x + 12, x + 50]) g.fillRect(xx, y + 16, 14, 20);
   }
 });
 /** a shelf of ring binders standing upright (blue, grey, red and buff spines with a white label patch) */
@@ -304,7 +305,7 @@ const stairs = (b: Batch, m: THREE.Matrix4, H: number) => {
 /** Goodyear's kitchen (STUDY: cream walls, plank floor, the bench of jars and pots, shelves, a table, the stove in
  *  hero.ts) and the debtors' cell (HALL: stone walls and floor, a cot, a barred window, a wall of iron bars) */
 const buildRooms = (root: THREE.Object3D) => {
-  buildRoom(root, STUDY, "kitchen", "#ecdcb8", "rgba(150,110,70,0.10)", false, ROOM_H, "parquet", false, { desk: false });
+  buildRoom(root, STUDY, "kitchen", "#ecdcb8", "rgba(150,110,70,0.10)", true, ROOM_H, "parquet", false, { desk: false, hang: false });
   buildRoom(root, HALL, "cell", "#b8aa94", "rgba(0,0,0,0)", true, ROOM_H, "stone", true, { bench: false, desk: false, hang: false, plain: true });
   const b = new Batch(), r = rng(1839), jar = lam("jarGlass", () => ({ color: "#bcd8e6" })), bottle = ["#6a9a5a", "#8a5a3a", "#3f6fb5", "#c9a46a"];
   const lm = at(STUDY), shelf = lam("benchTop", () => ({ map: rep(planksHD(), 0.6, 0.3), color: "#a8784e" }));
@@ -313,11 +314,14 @@ const buildRooms = (root: THREE.Object3D) => {
   b.add(new THREE.SphereGeometry(0.2, 18, 10, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2).translate(-1.3, 1.15, -2.75), lam("bowlClay", () => ({ color: "#c8885a" })), lm);
   b.add(new THREE.CylinderGeometry(0.17, 0.17, 0.02, 18).translate(-1.3, 1.0, -2.75), lam("bowlFill", () => ({ color: "#c8a46a" })), lm);
   b.add(new THREE.CylinderGeometry(0.025, 0.04, 0.3, 8).rotateZ(0.5).translate(-1.15, 1.1, -2.7), woodD(), lm);
-  for (const [x, c] of [[-2.6, "#e8e0d0"], [-2.0, "#f2e6a0"], [-0.9, "#d8d0c4"]] as const) b.add(new THREE.SphereGeometry(0.24, 12, 10).scale(1, 0.9, 0.8).translate(x, 0.22, -2.75), lam("sack" + c, () => ({ color: c })), lm);
+  for (const [x, c] of [[-2.6, "#b8986a"], [-2.0, "#c8a878"], [-0.9, "#a88a60"]] as const) b.add(new THREE.SphereGeometry(0.17, 12, 10).scale(1, 0.9, 0.8).translate(x, 0.15, -2.75), lam("sack" + c, () => ({ color: c })), lm);
   for (const sx of [-1]) for (const y of [1.3, 1.8, 2.3]) {
     box(b, lm, sx * 3.95, y - 0.03, -2.6, sx * 3.95 + 0.35, y, 1.8, shelf);
     for (let k = 0; k < 9; k++) { const z = -2.4 + k * 0.48 + r() * 0.1, hh = 0.16 + r() * 0.14; b.add(new THREE.CylinderGeometry(0.045, 0.05, hh, 10).translate(sx * 3.78, y + hh / 2, z), lam("bottle" + (k % 4), () => ({ color: bottle[k % 4] })), lm); }
   }
+  // a failed batch on the bench: a puddle of melted goo dripping over the edge
+  b.add(new THREE.CircleGeometry(0.28, 20).scale(1.4, 1, 1).rotateX(-Math.PI / 2).translate(-2.3, 0.955, -2.6), lam("gooTan", () => ({ color: "#b8904e" })), lm);
+  for (const x of [-2.55, -2.2]) b.add(new THREE.CapsuleGeometry(0.03, 0.18, 4, 8).translate(x, 0.82, -2.33), lam("gooTan", () => ({ color: "#b8904e" })), lm);
   // a kitchen table with a cloth, two chairs, a basket
   box(b, lm, -0.6, 0.72, 0.6, 0.6, 0.77, 1.4, shelf);
   for (const [x, z] of [[-0.55, 0.65], [0.55, 0.65], [-0.55, 1.35], [0.55, 1.35]] as const) box(b, lm, x - 0.04, 0, z - 0.04, x + 0.04, 0.72, z + 0.04, woodD());
