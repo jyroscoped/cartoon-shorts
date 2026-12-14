@@ -172,7 +172,7 @@ const CAMS: Record<number, Key[]> = {
   2: [{ f: 107, s: SC(107) }],
   3: [{ f: 184, s: SC(184) }],
   // 4 London: townsfolk at a poster, a crane down the street
-  4: [{ f: 334, s: crane(334, Hm([5, 4.5, 13]), Hm([4.2, 1.8, 9.5]), Hm([0.5, 2.4, 2]), Hm([0.6, 1.8, 2.5]), 46, 70, 0.02) }],
+  4: [{ f: 334, s: crane(334, Hm([5, 4.5, 13]), Hm([4.2, 1.8, 9.5]), Hm([0.5, 2.4, 2]), Hm([0.6, 1.8, 2.5]), 46, 118, 0.02) }],
   // 5 the astronomer at his telescope by the window
   5: [{ f: 446, s: cam(446, Of([0.9, 1.55, 2.4]), Of([0.2, 1.4, -1.2]), 44, -0.03, 0.002, 0.005) }],
   // 6 the village: a crane down onto the cottage; cut at "Harrison" to the workshop
