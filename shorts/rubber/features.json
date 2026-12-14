@@ -1,0 +1,33 @@
+{
+  "name": "rubber",
+  "title": "Goodyear's Bad Years",
+  "title_words": 3,
+  "hook": "In 1839, a penniless inventor got his rubber too close to a hot stove, and changed the world.",
+  "hook_words": 18,
+  "ending": "He had nothing to do with it. It was named after him, long after he was gone.",
+  "lines": 23,
+  "script_words": 238,
+  "duration_s": 64.5,
+  "wps": null,
+  "verifier_r1": 5.5,
+  "verifier_r2": 5.9,
+  "labels": {
+    "hook_type": "year-opener",
+    "title_style": "pun",
+    "ending_type": "absurd-fact",
+    "year": 1839,
+    "place": "Woburn, Massachusetts",
+    "mechanism": "heating rubber with sulfur ties its long tangled molecule strings together with tiny sulfur bridges, so it springs back instead of melting or cracking",
+    "danger_or_death": false,
+    "animal_character": false,
+    "thumb_source": "frame",
+    "thumb_subject": "face",
+    "thumb_face_emotion": "joy",
+    "thumb_text": "none",
+    "thumb_palette": "warm",
+    "variant": "v1",
+    "payoff_s": 32.7,
+    "first_frame_subject": "the inventor by his iron stove in a lamplit kitchen",
+    "hook_words": 18
+  }
+}
