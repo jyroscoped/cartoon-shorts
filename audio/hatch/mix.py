@@ -27,13 +27,12 @@ DUCK_DB = -3.0                   # music dip while the voice speaks (key = words
 
 # music level per section, LU relative to the voice in that section (after ducking); "+3 dB music" standard
 # (user standard: bed -10; the science cards sit softer so the explanations stay clear)
-MUSIC_TARGET = {"hook": -10.5, "harbour": -10.5, "voyage": -10.0, "luck": -11.0, "explain": -12.0, "forward": -10.5,
-                "down": -11.0, "finale": -10.0}
+MUSIC_TARGET = {"hook": -10.5, "harbour": -10.5, "sink": -10.5, "idea": -11.0, "explain": -12.0, "escape": -10.0, "finale": -10.5}
 DIPS = []
 _s = T.shot_t
-REPORT = [("hook (1)", 0.0, _s(1)[1]), ("harbour (2-6)", _s(2)[0], _s(6)[1]), ("voyage (7-9)", _s(7)[0], _s(9)[1]),
-          ("luck (10-11)", _s(10)[0], _s(11)[1]), ("cards (12-16)", _s(12)[0], _s(16)[1]), ("forward (17-18)", _s(17)[0], _s(18)[1]),
-          ("down (19-20)", _s(19)[0], _s(20)[1]), ("end (21-22)", _s(21)[0], _s(22)[1])]
+REPORT = [("hook (1-2)", 0.0, _s(2)[1]), ("harbour (3-7)", _s(3)[0], _s(7)[1]), ("sink (8-12)", _s(8)[0], _s(12)[1]),
+          ("idea (13-17)", _s(13)[0], _s(17)[1]), ("cards (18-21)", _s(18)[0], _s(21)[1]), ("escape (22-24)", _s(22)[0], _s(24)[1]),
+          ("end (25-26)", _s(25)[0], _s(26)[1])]
 
 
 def log(*a):

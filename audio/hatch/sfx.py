@@ -1,10 +1,9 @@
-# Every sound effect + ambience bed of "Can a Chimney Sail a Ship?" (1924: Flettner's schooner swaps its sails for two
-# spinning towers) as a cue list timed to the picture (timeline.py), rendered into one stereo SFX stem with the shared
-# rules of audio/sfx.py (events placed SFX_DB = -6 dB under their naive level, beds not reduced). The harbour, the open
-# sea and the deck, the canvas coming down, the towers rising and humming round, the crowd, the ships' horns, the
-# football and the fuel drums are synthesized here.
-
-
+# Every sound effect + ambience bed of "How Do You Escape a Sunken Submarine?" (1851: Bauer and his two helpers on the
+# floor of Kiel harbour) as a cue list timed to the picture (timeline.py), rendered into one stereo SFX stem with the
+# shared rules of audio/sfx.py (events placed SFX_DB = -6 dB under their naive level, beds not reduced). The harbour bottom,
+# the dark iron hull inside, Kiel harbour, the museum; the clang of the hull, the treadwheel, the sinking, the hatch that
+# won't move, the valves and the jets of sea, the hatch flying open, the bubbles, the splashes and the crowd are
+# synthesized here.
 import os
 import sys
 import importlib.util
@@ -712,9 +711,131 @@ def swish(r, dur=0.7, lo=500, hi=2600):
     return G.whoosh(dur, r, dur * 0.45, lo, hi, 0.9, dur * 0.3, 0.2)
 
 
+# ================================================================ Brandtaucher sounds
+def under_bed(dur, r, level=1.0):
+    """the harbour bottom: a deep muffled rumble that slowly breathes, far bubbles, a faint metal tick now and then"""
+    t = tt(dur)
+    rum = lp(colored(len(t), r, 1.0), 260, 2) * (0.6 + 0.4 * smooth_noise(len(t), r, 0.4)) * 0.8
+    hum = np.sin(2 * np.pi * 55 * t + 0.4 * np.sin(2 * np.pi * 0.13 * t)) * 0.03
+    bub = lp(G.bubbles(dur, r, 3, 200, 700, (0.02, 0.08)), 1400, 1) * 0.25
+    return fades(mx(st((rum + hum) * level), widen(bub[: len(t)] * level, r, 11.0, 0.6)), 0.3, 0.4)
+
+
+def hull_bed(dur, r, level=1.0):
+    """inside the iron boat: a close low room tone, the hull creaking, slow drips"""
+    t = tt(dur)
+    y = lp(colored(len(t), r, 1.0), 380, 2) * 0.35 + np.sin(2 * np.pi * 70 * t) * 0.01
+    k = r.uniform(0.4, 1.4)
+    while k < dur - 0.6:
+        c = G.creak(0.5, r, 60, 120, HULL, scale=1.0) * r.uniform(0.05, 0.12); i = ns(k); y[i:i + len(c)] += c[: len(y) - i]
+        k += r.uniform(1.6, 3.4)
+    k = r.uniform(0.2, 0.8)
+    while k < dur - 0.3:
+        c = drip(r, r.uniform(700, 1200)) * 0.05; i = ns(k); y[i:i + len(c)] += c[: len(y) - i]
+        k += r.uniform(0.7, 1.6)
+    return fades(st(y * level), 0.2, 0.3)
+
+
+def iron_clang(r):
+    """a hammer on the iron hull: a dull ringing boom"""
+    ring = modal(1.4, [(180.0, 1.0, 0.45), (437.0, 0.7, 0.3), (791.0, 0.45, 0.2), (1340.0, 0.25, 0.1)], r)
+    return fades(am(ring, G.clink(r, 900, 0.03, 0.6) * 0.5), 0.001, 0.3)
+
+
+def hull_thud(r, big=1.0):
+    """a blow on the inside of the hatch from below: a heavy dead iron thud"""
+    ring = modal(0.8, [(95.0, 1.0, 0.2), (240.0, 0.5, 0.12), (520.0, 0.3, 0.06)], r)
+    return fades(am(ring * big, G.clink(r, 140, 0.2, 0.3) * 1.2 * big), 0.001, 0.2)
+
+
+def wheel_creak(dur, r):
+    """the treadwheel turning: a slow wooden creak in time with the steps and a low gear rumble"""
+    t = tt(dur)
+    y = lp(r.standard_normal(len(t)), 300, 2) * 0.08 * (0.6 + 0.4 * np.sin(2 * np.pi * 1.2 * t) ** 2)
+    k = 0.1
+    while k < dur - 0.4:
+        c = G.creak(0.35, r, 110, 180, scale=1.0) * 0.25; i = ns(k); y[i:i + len(c)] += c[: len(y) - i]
+        c = G.stroll_step(r, 0.4) * 0.25; i = ns(k + 0.2); y[i:i + len(c)] += c[: len(y) - i]
+        k += 0.42
+    return fades(st(y), 0.1, 0.2)
+
+
+def gush(dur, r, level=1.0):
+    """a jet of sea forced in through a valve: a hard hiss over a roaring splatter"""
+    t = tt(dur)
+    env = np.interp(t, [0, 0.08, dur - 0.3, dur], [0, 1, 0.9, 0])
+    jet = bp(r.standard_normal(len(t)), 1200, 7000, 2) * 0.45
+    roar = lp(colored(len(t), r, 1.0), 900, 2) * (0.6 + 0.4 * smooth_noise(len(t), r, 6.0)) * 0.6
+    spl = G.bubbles(dur, r, 30, 300, 1500)[: len(t)] * 0.4
+    return fades(st((jet + roar + spl) * env * level), 0.02, 0.2)
+
+
+def rising_water(dur, r):
+    """the water climbing round them: a slow slosh"""
+    t = tt(dur)
+    y = lp(colored(len(t), r, 1.0), 700, 2) * (0.5 + 0.5 * np.sin(2 * np.pi * 0.35 * t) ** 2) * 0.6
+    y += G.bubbles(dur, r, 4, 250, 900)[: len(t)] * 0.2
+    return fades(st(y), 0.4, 0.4)
+
+
+def valve_wheel(r):
+    """a rusty valve wheel forced round"""
+    return am(G.creak(0.6, r, 220, 380, G.SMALLMETAL, scale=1.0) * 0.8, G.clink(r, 1100, 0.05, 0.5) * 0.3)
+
+
+def sink_groan(r, dur=2.0):
+    """the boat going down: a long falling iron groan and a rush of bubbles"""
+    g = G.creak(dur, r, 90, 40, HULL, scale=1.0) * 0.7
+    t = tt(len(g) / SR)
+    b_ = G.bubbles(len(g) / SR, r, 22, 200, 900)[: len(g)] * 0.5
+    return fades(g + b_, 0.05, 0.4)
+
+
+def silt_thud(r):
+    """the boat hitting the mud: a soft deep whump"""
+    t = tt(1.2)
+    y = lp(r.standard_normal(len(t)), 120, 2) * np.exp(-t / 0.25) * 1.2 + np.sin(2 * np.pi * 48 * t) * np.exp(-t / 0.3) * 0.8
+    return fades(am(y, hull_thud(r, 0.6)), 0.002, 0.3)
+
+
+def hatch_burst(r):
+    """the hatch flying open: an iron clank and a great whoosh of escaping air"""
+    t = tt(2.0)
+    air = lp(colored(len(t), r, 1.0), 2200, 2) * np.exp(-t / 0.6) * 0.9
+    b_ = G.bubbles(2.0, r, 60, 200, 1400)[: len(t)] * 0.7
+    return fades(am(hull_thud(r, 1.0), air + b_), 0.002, 0.4)
+
+
+def rise_bubbles(r, dur=1.6):
+    """men shooting up through the water: a rising rush of bubbles"""
+    t = tt(dur)
+    y = G.bubbles(dur, r, 45, 300, 1600)[: len(t)] * np.interp(t, [0, 0.2, dur], [0.3, 1, 0.6])
+    wh = np.asarray(G.whoosh(dur, r, dur * 0.4, 200, 1200, 0.8, 0.3, 0.2))
+    wh = wh.mean(0) if wh.ndim == 2 else wh
+    y[: len(wh)] += wh[: len(y)] * 0.4
+    return fades(y, 0.02, 0.3)
+
+
+def gasp1(r, f0=180.0):
+    """one man gasping for air"""
+    t = tt(0.45)
+    y = bp(r.standard_normal(len(t)), 500, 3000, 2) * np.interp(t, [0, 0.05, 0.3, 0.45], [0, 1, 0.6, 0])
+    return fades(y * 0.7, 0.005, 0.05)
+
+
+def chains(dur, r):
+    """chains running through a crane block"""
+    out = np.zeros(ns(dur))
+    k = 0.0
+    while k < dur - 0.1:
+        c = G.clink(r, r.uniform(1800, 3200), 0.04, 0.7) * r.uniform(0.2, 0.5); i = ns(k); out[i:i + len(c)] += c[: len(out) - i]
+        k += r.uniform(0.04, 0.09)
+    return fades(out, 0.1, 0.2)
+
+
 def cues():
     C = []
-    R = rng(1924)
+    R = rng(1851)
     rr = lambda: rng(int(R.integers(1 << 30)))
     add = C.append
     fr = T.fr
@@ -722,12 +843,14 @@ def cues():
     S = lambda i: T.SHOTS[i]
 
     # ------------------------------------------------ beds (not reduced): one bed per place, merged across shots
-    PLACE = {1: "harbour", 2: "harbour", 3: "harbour", 4: "harbour", 5: "harbour", 6: "harbour", 7: "harbour", 8: "sea", 9: "sea",
-             10: "deck", 11: "deck", 12: "card", 13: "card", 14: "card", 15: "card", 16: "card", 17: "sea", 18: "card", 19: "harbour",
-             20: "golden", 21: "sea", 22: "beach"}
-    GEN = {"harbour": (harbour_bed, -31, "Kiel harbour: lapping, gulls, a breeze"), "sea": (sea_bed, -30, "the open sea"),
-           "deck": (deck_bed, -30, "on deck: the swell and the towers humming"), "card": (card_bed, -37, "the explainer cards"),
-           "golden": (golden_bed, -33, "the quay at golden hour"), "beach": (beach_bed, -31, "the beach at golden hour")}
+    PLACE = {1: "under", 2: "hull", 3: "harbour", 4: "harbour", 5: "harbour", 6: "hull", 7: "harbour", 8: "under", 9: "under",
+             10: "hull", 11: "hull", 12: "under", 13: "hull", 14: "hull", 15: "hull", 16: "hull", 17: "hull", 18: "card", 19: "card",
+             20: "card", 21: "card", 22: "under", 23: "harbour", 24: "harbour", 25: "golden", 26: "museum"}
+    GEN = {"under": (under_bed, -29, "the harbour bottom: a deep muffled rumble, far bubbles"),
+           "hull": (hull_bed, -32, "inside the iron boat: close room tone, the hull creaking, drips"),
+           "harbour": (harbour_bed, -31, "Kiel harbour: lapping, gulls, a breeze, a far hammer"),
+           "card": (card_bed, -37, "the explainer cards"), "golden": (golden_bed, -33, "the quay at golden hour"),
+           "museum": (museum_bed, -33, "a quiet museum gallery")}
     spans = []
     for i in sorted(PLACE):
         a, b = S(i)[0], S(i)[1]
@@ -755,76 +878,66 @@ def cues():
     for i in T.XFADE:
         ev(S(i)[0], "whoosh_xfade", f"crossfade into shot {i}", lambda r: G.whoosh(0.8, r, 0.32, 300, 1600, 0.9, 0.22, 0.1), -18, 0.15, 0.32)
 
-    # 1 the hook: the sails come down
-    ev(10, "gull", "a gull over the harbour", lambda r: gull(r, 1650), -24, 0.3)
-    ev(W["sails"] - 4, "canvas", "the sails come down: canvas flapping, a rope running out", lambda r: canvas(r, 1.2), -17, 0.2)
-    ev(W["off"] - 2, "thump", "the gaff lands on deck", thump, -19, 0.15)
-    # 2 the towers rise and start to spin
-    ev(W["spinning"] - 6, "rise", "the towers rise out of the deck", lambda r: rise(r, 1.4, True), -16, 0.2)
-    ev(W["chimneys"] - 2, "clank", "the towers lock in place", lambda r: am(drum_clunk(r), thump(r) * 0.6), -17, 0.2)
-    span(W["chimneys"] + 4, S(3)[0] + 6, "hum", "the towers start humming round", lambda d, r: rotor_hum(d, r, 1.0), -25)
-    # 3 the name
-    ev(W["buckau"] - 3, "bell", "the ship's bell", lambda r: bell(r, 2, 0.4), -22, 0.3)
-    span(W["ship2"] - 4, S(3)[1], "hum", "the towers humming", lambda d, r: rotor_hum(d, r, 1.0), -24)
-    # 4 taller than a house; the little electric motors
-    span(W["little"] - 4, S(4)[1], "motor", "the little electric motor whirring at the tower's foot", lambda d, r: am(whir(r, d) * 0.6, rotor_hum(d, r, 1.2)[0]), -21)
-    ev(W["spun"] - 2, "swish", "the tower swishing round", lambda r: swish(r, 0.6), -22, 0.15)
-    ev(W["round"] - 2, "swish", "and round", lambda r: swish(r, 0.6), -23, 0.15)
-    # 5 no sails, no oars
-    ev(W["no"] - 2, "pop", "the struck-out sail pops up", lambda r: pop(r, 1200), -18, 0.1, 0.0, "pop_icon")
-    ev(W["no2"] - 2, "pop", "the struck-out oar pops up", lambda r: pop(r, 1000), -18, 0.1, 0.0, "pop_icon")
-    span(S(5)[0], S(5)[1], "hum", "the towers humming", lambda d, r: rotor_hum(d, r, 0.8), -26)
-    # 6 people stopped and stared
-    span(S(6)[0], W["stared"] - 2, "murmur", "the quay crowd chattering", lambda d, r: B._murmur(d, r, 6), -27)
-    ev(W["stared"] - 4, "gasp", "the crowd gasps", lambda r: gasp(1.1, r), -18, 0.2)
-    # 7 sailed away
-    ev(W["sailed"] - 6, "horn", "the ship's horn", lambda r: ship_horn(r, 1.4), -19, 0.35)
-    ev(W["away"] - 6, "cheer", "the crowd cheers her off", lambda r: B._cheer(1.6, r), -21, 0.2)
-    # 8-9 the North Sea, the Atlantic, New York
-    ev(S(8)[0] + 10, "bow_wave", "the bow cutting a wave", lambda r: splash(r, 1.0, 3000), -21, 0.15)
-    ev(W["crossed2"] - 6, "swell", "a big Atlantic swell", lambda r: swell(r, 1.4, 380, 1100), -19, 0.2)
-    ev(W["atlantic"] + 6, "splash", "spray over the bow", lambda r: splash(r, 0.9, 3500), -21, 0.15)
-    ev(W["newyork"] - 4, "horn", "a harbour horn far off", lambda r: ship_horn(r, 1.6) * 0.8, -22, 0.4)
-    # 10 the wind does the work
-    ev(W["wind"] - 6, "gust", "a gust across the deck", lambda r: G.whoosh(1.4, r, 0.6, 300, 1500, 1.0, 0.4, 0.5), -20, 0.15)
-    # 11 the motors only spin the towers; they don't push
-    ev(W["motors2"] - 2, "motor", "the motor whirring", lambda r: whir(r, 1.8), -22, 0.1)
-    ev(W["dont"] - 2, "boing", "the arrow is struck out", lambda r: am(pop(r, 900), boing(r, 0.7) * 0.6), -18, 0.15)
-    # 12-16 the cards
-    for i in (12, 13, 14, 15, 16):
-        ev(S(i)[0] + 2, "pop", f"card {i}", pop, -18, 0.1, 0.0, "card_pop")
-    ev(W["wind2"] - 2, "wind", "the wind arrows", lambda r: swish(r, 0.9, 300, 1500), -22, 0.1)
-    ev(W["sideways"] - 3, "shove", "the tower shoved sideways", lambda r: am(swish(r, 0.5, 700, 3000), thump(r) * 0.5), -19, 0.15)
-    ev(W["kick"] - 2, "kick", "the boot kicks the ball", kick, -17, 0.15)
-    ev(W["curves"] - 6, "curve", "the ball curving through the air", lambda r: swish(r, 1.0, 500, 3000), -20, 0.15)
-    ev(W["sweeps"] - 3, "sweep", "the air swept along", lambda r: swish(r, 0.9, 400, 2200), -21, 0.1)
-    ev(W["pushes"] - 3, "bump", "the air pushing against the ball", lambda r: am(rub(r, 0.6, 7.0), thump(r) * 0.3), -22, 0.1)
-    ev(W["rushes"] - 4, "rush", "the air rushing past", lambda r: G.whoosh(1.2, r, 0.5, 600, 3200, 1.0, 0.3, 0.4), -20, 0.1)
-    ev(W["shoved2"] - 3, "shove", "the ball shoved toward it", lambda r: am(swish(r, 0.5, 700, 3000), pop(r, 800)), -19, 0.15)
-    ev(W["footballs"] - 4, "stretch", "the ball stretches into a tower", lambda r: rise(r, 1.1, True), -19, 0.15)
-    # 17 the wind blows across and shoves her forward
-    ev(W["blew"] - 4, "gust", "the wind across the towers", lambda r: G.whoosh(1.8, r, 0.8, 250, 1400, 1.0, 0.5, 0.6), -18, 0.2)
-    ev(W["forward"] - 4, "surge", "she surges forward: a whoosh and a bow wave", lambda r: am(G.whoosh(1.0, r, 0.4, 200, 2000, 1.0, 0.3, 0.3), splash(r, 0.9, 3000) * 0.6), -16, 0.2)
-    span(S(17)[0], S(17)[1], "hum", "the towers humming", lambda d, r: rotor_hum(d, r, 0.9), -25)
-    # 18 the fuel card: three drums, then ten
-    ev(S(18)[0] + 2, "pop", "card 18", pop, -18, 0.1, 0.0, "card_pop")
+    # 1 the boat on the harbour floor: bubbles from the turret
+    ev(8, "bubbles", "bubbles rising from the turret", lambda r: bubbles_diver(r, 1.6), -24, 0.2)
+    # 2 Bauer spins the valve, the sea bursts in
+    ev(W["let"] - 4, "valve", "the valve wheel forced round", valve_wheel, -19, 0.15)
+    span(W["sea"] - 3, S(2)[1] + 2, "gush", "a jet of sea bursting in", lambda d, r: gush(d, r), -18)
+    # 3-5 Kiel 1851
+    ev(W["kiel"] - 4, "bell", "a church bell across the harbour", lambda r: bell(r, 2, 0.5), -24, 0.4)
+    ev(W["iron"] - 1, "clang", "Bauer's hammer on the iron hull", iron_clang, -15, 0.25)
+    # 6 the treadwheel
+    span(S(6)[0], S(6)[1], "wheel", "the treadwheel creaking round under the blacksmith's steps", wheel_creak, -22)
+    # 7 the helpers stroll in; a hammer tap on 'blacksmith'
+    for k in range(4):
+        ev(S(7)[0] + 10 + 9 * k, "step", "the helpers' footsteps on the quay", step, -27, 0.1, 0.0, "steps")
+    ev(W["blacksmith"] + 2, "tap", "the blacksmith twirls his hammer", lambda r: G.clink(r, 800, 0.08, 0.5), -24, 0.15)
+    # 8 down she goes
+    ev(W["went"] - 4, "groan", "the boat going down: a falling iron groan and a rush of bubbles", lambda r: sink_groan(r, 2.0), -17, 0.25)
+    ev(W["down2"] - 4, "bubbles", "bubbles streaming up", lambda r: bubbles_diver(r, 1.4), -22, 0.2)
+    # 9 landed
+    ev(W["landed"] - 1, "thud", "the boat hits the mud", silt_thud, -14, 0.3)
+    # 10-11 the hatch won't move
+    for key in ("pushed2", "wouldnt", "pushed3", "harder"):
+        ev(W[key] + 2, "thud", "shoving up on the hatch: a dead iron thud", lambda r: hull_thud(r, 0.8), -18, 0.2, 0.0, "hatch_thud")
+    ev(W["nothing"] - 2, "creak", "the hull creaks, nothing gives", lambda r: G.creak(0.7, r, 50, 90, HULL, scale=1.0), -21, 0.2)
+    # 12 the whole sea on top
+    ev(W["whole"] - 4, "groan", "a deep pressure groan", lambda r: G.creak(1.4, r, 40, 30, HULL, scale=1.0), -19, 0.3)
+    # 13 the idea: a little ting
+    ev(W["idea"] - 2, "ting", "the idea", lambda r: ting(r, 2637, 0.4, 0.5), -22, 0.25)
+    # 14 the valves: two wheels and two jets
+    ev(W["open"] - 4, "valve", "the valve wheel forced round", valve_wheel, -19, 0.15, 0.0, "valve")
+    span(W["water"] - 3, S(15)[1] + 2, "gush", "the sea jetting in through the valves", lambda d, r: gush(d, r, 1.0), -17)
+    # 15 mad: a gasp
+    ev(W["thought"] - 2, "gasp", "the helpers gasp", lambda r: am(gasp1(r), gasp1(r)), -22, 0.15)
+    # 16-17 the water rises; shivers
+    span(S(16)[0], S(17)[1], "slosh", "water sloshing up round their legs", rising_water, -25)
     for k in range(3):
-        ev(W["twelve"] - 4 + 12 * k, "drum", "a fuel drum", drum_clunk, -21, 0.15, 0.0, "drum")
-    for k in range(10):
-        ev(W["normal"] + 4 + 8 * k, "drum", "a fuel drum", drum_clunk, -22, 0.15, 0.0, "drum")
-    # 19 the towers come down, the sails go back up
-    ev(W["came"] - 6, "lower", "the towers lowering into the deck", lambda r: rise(r, 1.2, False), -17, 0.2)
-    ev(W["down"] - 2, "thump", "the towers bottom out", thump, -18, 0.15)
-    ev(W["sails3"] - 8, "canvas", "the sails hauled back up", lambda r: canvas(r, 1.0), -19, 0.2)
-    # 20 almost a century: a soft bell and a gull
-    ev(W["century"] - 4, "bell", "a slow harbour bell", lambda r: bell(r, 1, 0.5), -25, 0.4)
-    ev(W["that"] + 4, "gull", "a gull", lambda r: gull(r, 1500), -26, 0.3)
-    # 21 2018: the tanker, its towers going up
-    ev(W["tanker"] - 6, "horn", "the tanker's deep horn", lambda r: lp(ship_horn(r, 1.8), 600, 2), -18, 0.4)
-    ev(W["put2"] - 4, "rise", "the tanker's towers rise", lambda r: rise(r, 1.6, True) * 1.0, -16, 0.25)
-    span(W["towers4"], S(21)[1], "hum", "the big towers humming round", lambda d, r: rotor_hum(d, r, 1.0), -24)
-    # 22 Flettner on the beach
-    ev(S(22)[0] + 20, "gull", "a gull", lambda r: gull(r, 1400), -25, 0.3)
+        ev(W["freezing"] + 4 + 12 * k, "chatter", "teeth chattering", lambda r: am(*[np.concatenate([np.zeros(ns(0.05 * j)), G.clink(r, 3000 + 300 * j, 0.01, 0.5) * 0.3]) for j in range(4)]), -28, 0.1, 0.0, "chatter")
+    # 18-21 the cards
+    for i in (18, 19, 20, 21):
+        ev(S(i)[0] + 2, "pop", f"card {i}", pop, -18, 0.1, 0.0, "card_pop")
+    ev(W["pressing"] - 3, "press", "the water pressing down", lambda r: press_swirl(r, 1.2), -21, 0.1)
+    ev(W["air"] - 3, "puff", "the air pushing back", lambda r: swish(r, 0.5, 700, 2500), -22, 0.1)
+    ev(W["crowd"] - 3, "shove", "the crowd leaning on the door", lambda r: mx(thump(r), B._murmur(0.8, r, 4) * 0.3), -21, 0.1)
+    ev(W["squeezed"] - 3, "squeeze", "the air squeezed smaller", lambda r: rise(r, 1.2, True), -21, 0.1)
+    ev(W["matched"] - 3, "ting", "matched", lambda r: ting(r, 1976, 0.4, 0.5), -21, 0.15)
+    ev(W["door2"] - 2, "creak", "the door swings open", lambda r: G.creak(0.6, r, 200, 320, scale=1.0), -20, 0.15)
+    # 22 the hatch swings open: a burst of air, the men shoot up
+    ev(W["swung"] - 1, "burst", "the hatch flies open in a burst of air", hatch_burst, -12, 0.3)
+    ev(W["shot"] - 8, "rise", "the three shoot up in a rush of bubbles", lambda r: rise_bubbles(r, 1.6), -16, 0.2)
+    # 23 the surface
+    ev(W["surface"] - 3, "splash", "three heads burst through the surface", lambda r: splash(r, 1.0, 4000), -14, 0.25)
+    ev(W["surface"] + 3, "splash", "another head breaks the surface", lambda r: splash(r, 0.8, 3500), -17, 0.25, 0.0, "splash2")
+    ev(W["escaping"] - 4, "gasp", "gasping for air", lambda r: am(gasp1(r), gasp1(r)), -20, 0.15)
+    # 24 the crowd cheers
+    span(S(24)[0], W["recorded"] - 2, "murmur", "the quay crowd chattering", lambda d, r: B._murmur(d, r, 6), -27)
+    ev(W["recorded"] - 4, "cheer", "the crowd cheers", lambda r: B._cheer(1.8, r), -19, 0.2)
+    # 25 the boat raised: chains and streaming water
+    span(S(25)[0], S(25)[1], "chains", "chains running through the crane block", chains, -25)
+    ev(W["up"] - 4, "stream", "water streaming off the hull", lambda r: trickle(r, 1.6), -21, 0.15)
+    # 26 the museum: a delighted kid
+    ev(W["oldest"] - 2, "ting", "a museum sparkle", lambda r: ting(r, 2637, 0.4, 0.5), -24, 0.3)
     return C
 
 
