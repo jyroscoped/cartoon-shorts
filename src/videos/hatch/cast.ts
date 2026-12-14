@@ -557,8 +557,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
       man(out, cam, WITT, Q(-4.55, HW + 3.0), t, "relief", { look: 1 }, [], 1.6);
       man(out, cam, THOM, Q(-2.65, HW + 3.1), t, "relief_open", { look: -1 }, [], 1.6);
       for (const [k, x, z] of [[0, -5.2, HW + 1.2], [2, -4.4, HW + 0.6], [3, -2.9, HW + 0.7], [4, -2.0, HW + 1.3], [5, -6.0, HW + 1.9], [6, -1.3, HW + 2.0]] as const)
-        man(out, cam, FOLK[k], Q(x, z), t, k % 2 ? "laugh" : "grin", { look: x < -3.6 ? 1 : -1, wave: q(Math.sin(t * 9 + k * 1.3), 30) }, [], 1.6);
-      for (const [w, x] of [[BAUER, -3.6], [WITT, -4.8], [THOM, -2.4]] as const) { const ph = q((t * 0.9 + x) % 1, 20); fxAt(out, `drip${ph}`, 300, 300, (p) => fxSweat(p, ph), off(cam, Q(x, HW + 2.8), 0, 1.4, 0.3), 0.6); void w; }
+        man(out, cam, FOLK[k], Q(x, z), t, f >= W.recorded - 4 ? "laugh" : "grin", { look: x < -3.6 ? 1 : -1, wave: f >= W.recorded - 4 ? q(0.75 + 0.25 * Math.sin(t * 9 + k * 1.3), 30) : q(0.4 * Math.sin(t * 9 + k * 1.3), 30) }, [W.recorded - 4], 1.6);
       sparkAt(out, f, W.recorded - 2, off(cam, bAt, 0.55, 2.45, 0.3), 0.4);
       break;
     }
@@ -574,7 +573,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
       const kAt = R_MU([2.3, 0, 5.0]);
       man(out, cam, KID, kAt, t, f >= W.oldest - 2 ? "laugh" : "grin", { look: -1, wave: f >= W.oldest - 2 ? 0.9 : 0.5 }, [W.oldest], 1.4);
       man(out, cam, MUM, R_MU([3.35, 0, 4.6]), t, "smile", { look: -1 }, [], 1.4);
-      man(out, cam, OLD, R_MU([1.2, 0, 5.5]), t, f >= W.world - 2 ? "grin" : "smile_closed", { look: 1 }, [W.world], 1.4);
+      void OLD;
       sparkAt(out, f, W.oldest - 2, R_MU([-1.4, 3.0, 1.0]), 0.8);
       sparkAt(out, f, W.world - 2, R_MU([1.6, 3.2, 1.0]), 0.9);
       break;
