@@ -1,0 +1,33 @@
+{
+  "name": "hatch",
+  "title": "Saved by Letting the Sea In",
+  "title_words": 6,
+  "hook": "How do you escape from a sunken submarine?",
+  "hook_words": "How do you escape from a sunken submarine?",
+  "ending": "Today it's the oldest submarine in the world.",
+  "lines": 24,
+  "script_words": 254,
+  "duration_s": 69.267,
+  "wps": null,
+  "verifier_r1": 5.4,
+  "verifier_r2": 5.4,
+  "labels": {
+    "hook_type": "question",
+    "title_style": "paradox",
+    "ending_type": "absurd-fact",
+    "year": 1851,
+    "place": "Kiel, Germany",
+    "mechanism": "the sea outside pushes the hatch shut harder than the air inside pushes it open; letting water in squeezes the air until the two pushes match and the hatch opens",
+    "danger_or_death": true,
+    "animal_character": false,
+    "thumb_source": "frame",
+    "thumb_subject": "face",
+    "thumb_face_emotion": "joy",
+    "thumb_text": "none",
+    "thumb_palette": "warm",
+    "variant": "v1",
+    "payoff_s": 57.0,
+    "first_frame_subject": "the sunken submarine on the harbour floor",
+    "hook_words": 7
+  }
+}
