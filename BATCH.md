@@ -45,5 +45,5 @@ Status: approved by score (FULL AUTO, auto mode) on 2026-12-13. Ready for BATCH 
 | 1 | leviathan | The Ship That Refused to Launch | LeviathanShort | short/leviathan | done (not uploaded: token expired) |
 | 2 | flop | He Jumped Backwards and Won | FlopShort | short/flop | done (not uploaded: token expired) |
 | 3 | tinfoil | Mary Had a Little Machine | TinfoilShort | short/tinfoil | done (not uploaded: token expired) |
-| 4 | xray | X Still Means Unknown | XrayShort | short/xray | building |
-| 5 | longitude | A Carpenter Beat the Astronomers | LongitudeShort | short/longitude | todo |
+| 4 | xray | X Still Means Unknown | XrayShort | short/xray | done (not uploaded: token expired) |
+| 5 | longitude | A Carpenter Beat the Astronomers | LongitudeShort | short/longitude | building |

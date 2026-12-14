@@ -1,0 +1,33 @@
+{
+  "name": "xray",
+  "title": "X Still Means Unknown",
+  "title_words": 4,
+  "hook": "The first X-ray of a person showed a wedding ring floating on a skeleton.",
+  "hook_words": 14,
+  "ending": "Over a century later, we still call them the unknown rays.",
+  "lines": 22,
+  "script_words": 245,
+  "duration_s": 67.0,
+  "wps": null,
+  "verifier_r1": 5.4,
+  "verifier_r2": 5.3,
+  "labels": {
+    "hook_type": "image-mystery",
+    "title_style": "statement-twist",
+    "ending_type": "callback-twist",
+    "year": 1895,
+    "place": "Wurzburg, Germany",
+    "mechanism": "rays pass through soft tissue but are stopped by bone",
+    "danger_or_death": false,
+    "animal_character": false,
+    "thumb_source": "frame",
+    "thumb_subject": "face",
+    "thumb_face_emotion": "shock",
+    "thumb_text": "none",
+    "thumb_palette": "cool",
+    "variant": "v1",
+    "hook_words": 10,
+    "payoff_s": 27.2,
+    "first_frame_subject": "Roentgen and Anna at the glowing tube, the plate of a hand with a ring popping up"
+  }
+}
