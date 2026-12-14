@@ -1,0 +1,33 @@
+{
+  "name": "mach",
+  "title": "The Broom That Broke the Sound Barrier",
+  "title_words": 7,
+  "hook": "The first man to fly faster than sound needed a broom to do it.",
+  "hook_words": 14,
+  "ending": "And the most advanced aircraft in the world had flown with a piece of broom inside.",
+  "lines": 22,
+  "script_words": 252,
+  "duration_s": 67.4,
+  "wps": null,
+  "verifier_r1": 5.5,
+  "verifier_r2": 4.9,
+  "labels": {
+    "hook_type": "surprising-claim",
+    "title_style": "statement",
+    "ending_type": "callback-twist",
+    "year": 1947,
+    "place": "California desert, USA",
+    "mechanism": "near the speed of sound the pushes of air a plane makes cannot get out of its way and pile into one shock wave (the sonic boom)",
+    "danger_or_death": false,
+    "animal_character": true,
+    "thumb_source": "frame",
+    "thumb_subject": "face",
+    "thumb_face_emotion": "joy",
+    "thumb_text": "none",
+    "thumb_palette": "warm",
+    "variant": "v1",
+    "hook_words": 14,
+    "payoff_s": 33.3,
+    "first_frame_subject": "the orange rocket plane flying high above the clouds"
+  }
+}
