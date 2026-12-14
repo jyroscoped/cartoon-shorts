@@ -396,7 +396,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
     }
     case "kiel": {
       // townsfolk strolling the quay; Bauer by his boat
-      for (let k = 0; k < 4; k++) walker(out, cam, FOLK[k], Q(-4 + ((t * 0.6 * (k % 2 ? 1 : -1) + k * 5) % 14 + 14) % 14, HW + 4.6 + (k % 2) * 1.4), k % 2 ? 1 : -1, 0, 0.6, t, "smile_closed");
+      for (let k = 0; k < 4; k++) walker(out, cam, FOLK[k], Q(-6 + ((t * 0.6 * (k % 2 ? 1 : -1) + k * 5) % 12 + 12) % 12, HW + 2.6 + (k % 2) * 1.2), k % 2 ? 1 : -1, 0, 0.6, t, "smile_closed");
       man(out, cam, BAUER, Q(2.6, HW + 1.5), t, "smile", { look: -1 }, [], 1.6);
       sparkAt(out, f, W.kiel - 2, toCam(cam, Q(-8, HW - 30).map((v, i) => (i === 1 ? v + 22 : v)) as V3, 4), 3);
       break;
@@ -446,7 +446,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
     }
     case "landed": {
       for (const [dx, dz, k] of [[-2.4, 0.9, 0], [0.4, 1.2, 3], [2.8, 0.8, 6], [-0.8, -1.0, 2]] as const)
-        puff(out, f, W.landed - 1 + k, 34, R_UW([dx, 0.7, dz]), 3.2 - k * 0.2);
+        puff(out, f, W.landed - 1 + k, 34, R_UW([dx, 0.35, dz + 0.8]), 2.6 - k * 0.2, "128,118,96");
       bubblesAt(out, t, turret(), 3.6, 0.7, 3, 5);
       if (f >= W.landed) { fish(out, cam, t, f, W.landed, W.landed + 26, R_UW([1.2, 1.6, 3.0]), R_UW([6.0, 2.6, 3.4]), "#e8792e", 0.5); fish(out, cam, t, f, W.landed, W.landed + 30, R_UW([-0.6, 2.0, 3.2]), R_UW([-5.8, 3.4, 2.6]), "#f2c84a", 0.38); }
       break;
@@ -500,7 +500,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
       man(out, cam, BAUER, bAt, t, f >= W.freezing - 2 ? "stern" : "smile_closed", { look: 1 }, [W.freezing], 1.0);
       man(out, cam, WITT, wAt, t, f >= W.freezing - 2 ? "pained" : "nervous", { look: -1, headTilt: f >= W.freezing ? q(0.04 * Math.sin(t * 40), 20) : 0 }, [W.freezing], 1.0);
       man(out, cam, THOM, tAt, t, f >= W.rose - 2 ? "nervous" : "dazed", { look: -1, headTilt: f >= W.freezing ? q(0.04 * Math.sin(t * 37 + 1), 20) : 0 }, [W.rose], 1.0);
-      bubble(out, cam, bAt, f, W.hours - 4, "clock", t, 0.7, W.freezing - 2);
+      bubble(out, cam, bAt, f, W.hours - 4, "clock", t, 0.55, W.freezing - 2);
       if (f >= W.freezing - 2) { shiverAt(out, cam, t, wAt, 1.6, 0.7); shiverAt(out, cam, t + 0.5, tAt, 1.6, 0.7); }
       break;
     }
@@ -554,9 +554,9 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
       // dripping wet on the quay; the people of Kiel cheer
       const bAt = Q(-3.6, HW + 2.6);
       man(out, cam, BAUER, bAt, t, f >= W.recorded - 2 ? "laugh" : "grin", { look: 0, wave: f >= W.recorded - 2 ? 0.8 : undefined }, [W.recorded], 1.6);
-      man(out, cam, WITT, Q(-4.8, HW + 2.9), t, "relief", { look: 1 }, [], 1.6);
-      man(out, cam, THOM, Q(-2.4, HW + 3.0), t, "relief_open", { look: -1 }, [], 1.6);
-      for (const [k, x, z] of [[0, -6.4, HW + 4.2], [2, -5.4, HW + 5.0], [3, -1.2, HW + 4.6], [4, -0.2, HW + 3.8], [5, -7.4, HW + 3.4]] as const)
+      man(out, cam, WITT, Q(-4.55, HW + 3.0), t, "relief", { look: 1 }, [], 1.6);
+      man(out, cam, THOM, Q(-2.65, HW + 3.1), t, "relief_open", { look: -1 }, [], 1.6);
+      for (const [k, x, z] of [[0, -5.2, HW + 1.2], [2, -4.4, HW + 0.6], [3, -2.9, HW + 0.7], [4, -2.0, HW + 1.3], [5, -6.0, HW + 1.9], [6, -1.3, HW + 2.0]] as const)
         man(out, cam, FOLK[k], Q(x, z), t, k % 2 ? "laugh" : "grin", { look: x < -3.6 ? 1 : -1, wave: q(Math.sin(t * 9 + k * 1.3), 30) }, [], 1.6);
       for (const [w, x] of [[BAUER, -3.6], [WITT, -4.8], [THOM, -2.4]] as const) { const ph = q((t * 0.9 + x) % 1, 20); fxAt(out, `drip${ph}`, 300, 300, (p) => fxSweat(p, ph), off(cam, Q(x, HW + 2.8), 0, 1.4, 0.3), 0.6); void w; }
       sparkAt(out, f, W.recorded - 2, off(cam, bAt, 0.55, 2.45, 0.3), 0.4);
@@ -571,10 +571,10 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
       break;
     }
     case "ending": {
-      const kAt = R_MU([0.9, 0, 3.6]);
+      const kAt = R_MU([2.3, 0, 5.0]);
       man(out, cam, KID, kAt, t, f >= W.oldest - 2 ? "laugh" : "grin", { look: -1, wave: f >= W.oldest - 2 ? 0.9 : 0.5 }, [W.oldest], 1.4);
-      man(out, cam, MUM, R_MU([1.9, 0, 4.2]), t, "smile", { look: -1 }, [], 1.4);
-      man(out, cam, OLD, R_MU([-1.3, 0, 3.4]), t, f >= W.world - 2 ? "grin" : "smile_closed", { look: 1 }, [W.world], 1.4);
+      man(out, cam, MUM, R_MU([3.35, 0, 4.6]), t, "smile", { look: -1 }, [], 1.4);
+      man(out, cam, OLD, R_MU([1.2, 0, 5.5]), t, f >= W.world - 2 ? "grin" : "smile_closed", { look: 1 }, [W.world], 1.4);
       sparkAt(out, f, W.oldest - 2, R_MU([-1.4, 3.0, 1.0]), 0.8);
       sparkAt(out, f, W.world - 2, R_MU([1.6, 3.2, 1.0]), 0.9);
       break;

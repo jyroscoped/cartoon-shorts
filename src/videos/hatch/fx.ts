@@ -44,7 +44,8 @@ export const fxPuff = (p: Pen, u: number, col = "255,255,255") => {
   for (const [dx, dy, k] of [[-40, 10, 0.8], [30, -10, 1], [0, -40, 0.7]] as const) p.ell(150 + dx * (0.6 + u), 150 + dy * (0.6 + u), r * k, r * k * 0.85, `rgba(${col},${a})`, 0);
 };
 /** one air bubble: a pale ring with a glint */
-const bub = (p: Pen, x: number, y: number, r: number) => {
+const bub = (p: Pen, x: number, y: number, r: number, W = 1e9, H = 1e9) => {
+  if (y - r < 3 || x - r < 3 || x + r > W - 3 || y + r > H - 3) return; // never cut by the sprite's edge
   p.ell(x, y, r, r, "rgba(225,255,250,0.45)", Math.max(2, r * 0.16));
   p.ell(x - r * 0.35, y - r * 0.35, r * 0.25, r * 0.18, "rgba(255,255,255,0.95)", 0);
 };
@@ -52,14 +53,14 @@ const bub = (p: Pen, x: number, y: number, r: number) => {
 export const fxBubbles = (p: Pen, ph: number, n = 9, k = 1) => {
   for (let i = 0; i < n; i++) {
     const v = (ph + i / n) % 1, x = 150 + 70 * Math.sin(i * 2.3 + v * 7) * (0.4 + v), y = 580 - 560 * v, r = k * (10 + 22 * hsh(i, 3)) * (0.7 + 0.5 * v);
-    bub(p, x, y, r);
+    bub(p, x, y, r, 300, 600);
   }
 };
 /** a big burst of air (500 x 500): many bubbles bursting outward and up, u = age */
 export const fxAirBurst = (p: Pen, u: number) => {
   for (let i = 0; i < 26; i++) {
     const a = -Math.PI / 2 + (hsh(i, 1) - 0.5) * 2.2, d = 40 + 230 * u * (0.5 + hsh(i, 2)), r = (16 + 34 * hsh(i, 4)) * (1 - 0.4 * u);
-    bub(p, 250 + d * Math.cos(a), 330 + d * Math.sin(a) - 120 * u, r);
+    bub(p, 250 + d * Math.cos(a), 330 + d * Math.sin(a) - 120 * u, r, 500, 500);
   }
 };
 /** a little cartoon fish (300 x 200), facing right, tail wagging with ph */

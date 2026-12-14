@@ -107,7 +107,7 @@ const makeSub = () => {
 const makeInside = () => {
   const g = new THREE.Group();
   g.position.set(IN[0], IN[1], IN[2]);
-  const water = new THREE.Mesh(new THREE.BoxGeometry(IN_L - 0.2, 1, 1), lam("inWater", () => ({ color: "#3e9fb2", transparent: true, opacity: 0.74 })));
+  const water = new THREE.Mesh(new THREE.BoxGeometry(IN_L - 0.2, 1, 1), lam("inWater", () => ({ color: "#2f7f96", transparent: true, opacity: 0.9 })));
   water.castShadow = false; water.receiveShadow = true;
   const ripple = new THREE.Mesh(new THREE.PlaneGeometry(IN_L - 0.2, 1).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({
     map: rep(ctex("inRipple", 256, 256, (cg, r) => { cg.clearRect(0, 0, 256, 256); cg.strokeStyle = "rgba(220,250,255,0.55)"; cg.lineWidth = 3; for (let i = 0; i < 26; i++) { const x = r() * 256, y = r() * 256, w = 20 + r() * 50; cg.beginPath(); cg.moveTo(x, y); cg.quadraticCurveTo(x + w / 2, y - 6, x + w, y); cg.stroke(); } }), 6, 2),

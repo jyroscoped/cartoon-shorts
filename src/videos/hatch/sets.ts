@@ -166,14 +166,21 @@ const shaftTex = () => ctex("lightShaft", 128, 512, (g) => {
 let caustic: THREE.Mesh | null = null;
 const shafts: { m: THREE.Mesh; k: number }[] = [];
 const rock = (b: Batch, m: THREE.Matrix4, x: number, z: number, s: number, seed: number) => {
-  const g = new THREE.DodecahedronGeometry(s, 0).scale(1.3, 0.62, 1).rotateY(seed * 2.1).translate(x, s * 0.22, z);
+  const g = new THREE.IcosahedronGeometry(s, 2).scale(1.3, 0.55, 1).rotateY(seed * 2.1).translate(x, s * 0.22, z);
   b.add(g, lam("rockUW" + (seed % 3), () => ({ color: ["#6a7a72", "#7c8a7e", "#5e6c68"][seed % 3] })), m);
 };
 const weed = (b: Batch, m: THREE.Matrix4, x: number, z: number, h: number, seed: number) => {
   const cols = ["#3f8a4a", "#5aa84e", "#2f6e48", "#8ab84a"];
   for (let k = 0; k < 5; k++) {
     const a = seed * 1.7 + k * 1.3, hh = h * (0.6 + 0.4 * hash(seed, k)), lean = 0.12 * Math.sin(a);
-    b.add(new THREE.ConeGeometry(0.07 + 0.04 * hash(k, seed), hh, 5).translate(0, hh / 2, 0).rotateZ(lean).rotateX(0.1 * Math.cos(a)).translate(x + 0.18 * Math.cos(a), 0, z + 0.18 * Math.sin(a)), lam("weed" + (k % 4), () => ({ color: cols[k % 4] })), m);
+    // a curved kelp ribbon: a tapering tube along a gentle S-curve
+    const bend = 0.35 * (hash(seed, k + 9) - 0.5) + lean, pts: THREE.Vector3[] = [];
+    for (let j = 0; j <= 6; j++) { const u = j / 6; pts.push(V(Math.sin(u * 2.4 + a) * 0.12 + bend * u * u * hh, u * hh, Math.cos(u * 2.0 + a) * 0.06)); }
+    const tg = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 14, 0.06 + 0.03 * hash(k, seed), 6, false);
+    const tp = tg.attributes.position as THREE.BufferAttribute;
+    for (let i = 0; i < tp.count; i++) { const y = tp.getY(i), c = pts[Math.min(6, Math.round((y / hh) * 6))]; const f = 1 - 0.75 * Math.min(1, Math.max(0, y / hh)); tp.setX(i, c.x + (tp.getX(i) - c.x) * f); tp.setZ(i, c.z + (tp.getZ(i) - c.z) * f); }
+    tg.computeVertexNormals();
+    b.add(tg.translate(x + 0.18 * Math.cos(a), 0, z + 0.18 * Math.sin(a)), lam("weed" + (k % 4), () => ({ color: cols[k % 4] })), m);
   }
 };
 const buildUnder = (root: THREE.Object3D) => {
@@ -199,7 +206,7 @@ const buildUnder = (root: THREE.Object3D) => {
   for (const [x, z, h] of [[-5.6, -2.4, 2.6], [-6.4, -1.4, 3.2], [5.8, -2.8, 2.2], [6.8, -1.6, 2.8], [-2.8, -3.8, 1.8], [3.2, -4.2, 2.4], [-8.4, 2.6, 2.2], [8.6, 3.4, 2.0]] as const) weed(b, m, x, z, h, Math.round(x * 7 + z));
   for (const [x, z, s] of [[-4.6, -3.2, 0.9], [4.6, -3.6, 1.2], [-7.2, 1.4, 0.7], [7.4, -0.4, 0.8], [2.2, -5.2, 0.6], [-1.6, 4.6, 0.5]] as const) rock(b, m, x, z, s, Math.round(s * 10));
   // old pier piles rising out of sight, crusted with mussels (far back, half lost in the murk)
-  for (let k = 0; k < 4; k++) {
+  for (let k = 0; k < 0; k++) {
     const x = -20 + k * 5.2, z = -24 - (k % 2) * 1.6;
     b.add(new THREE.CylinderGeometry(0.3, 0.34, UW_H + 2, 10).translate(x, (UW_H + 2) / 2, z), lam("pileUW", () => ({ map: rep(timberTex(), 1, 4), color: "#6a5a48" })), m);
     for (let j = 0; j < 4; j++) b.add(new THREE.SphereGeometry(0.36, 8, 6).scale(1, 0.5, 1).translate(x, 0.6 + j * 0.9, z), lam("mussels", () => ({ color: "#2a2e3e" })), m);
@@ -230,7 +237,7 @@ const buildUnder = (root: THREE.Object3D) => {
 
 // ---------------- inside the boat (a cutaway: the near half of the hull is left off) ----------------
 const wallTex = () => ctex("insideIron", 512, 512, (g, r) => {
-  g.fillStyle = "#6e7a78"; g.fillRect(0, 0, 512, 512);
+  g.fillStyle = "#4e5a66"; g.fillRect(0, 0, 512, 512);
   for (let i = 0; i < 200; i++) { g.fillStyle = r() < 0.5 ? "rgba(255,255,240,0.05)" : "rgba(0,0,0,0.07)"; g.fillRect(r() * 512, r() * 512, 10 + r() * 40, 6 + r() * 20); }
   for (let k = 0; k < 10; k++) { const x = r() * 512, y = r() * 512, h = 60 + r() * 120, gr = g.createLinearGradient(x, y, x, y + h); gr.addColorStop(0, "rgba(140,80,40,0.4)"); gr.addColorStop(1, "rgba(140,80,40,0)"); g.fillStyle = gr; g.fillRect(x, y, 10, h); }
   g.strokeStyle = "#3a4442"; g.lineWidth = 6;
@@ -273,13 +280,14 @@ const buildInside = (root: THREE.Object3D) => {
   for (const s of [-1, 1]) b.add(new THREE.BoxGeometry(0.06, top + 0.2, 0.06).translate(HATCH_X + 0.42 + s * 0.0, (top + 0.2) / 2, s * 0.24), woodD(), m);
   for (let y = 0.35; y < top; y += 0.36) b.add(new THREE.BoxGeometry(0.05, 0.05, 0.5).translate(HATCH_X + 0.42, y, 0), woodD(), m);
   // the lantern hanging from the roof, and its warm light on the walls and floor
-  const lx = -1.0;
+  const lx = -0.55;
   b.add(new THREE.CylinderGeometry(0.01, 0.01, 0.4, 4).translate(lx, top - 0.25, -0.5), iron(), m);
   b.add(new THREE.BoxGeometry(0.2, 0.26, 0.2).translate(lx, top - 0.58, -0.5), glow("lantern", "#ffcf7a", 2.4), m);
   b.add(new THREE.ConeGeometry(0.17, 0.12, 4).rotateY(Math.PI / 4).translate(lx, top - 0.4, -0.5), iron(), m);
   b.add(new THREE.BoxGeometry(0.24, 0.03, 0.24).translate(lx, top - 0.73, -0.5), iron(), m);
   lanternGlow = glowPlane(root, [ix + lx, iy + 0.02, iz - 0.1], 4.2, 3.0, true, 0.5);
-  glowPlane(root, [ix + lx, iy + top - 0.9, iz - IN_R + 0.35], 3.4, 2.4, false, 0.4, 0);
+  glowPlane(root, [ix + lx, iy + top - 0.9, iz - IN_R + 0.35], 4.4, 3.4, false, 0.75, 0);
+  glowPlane(root, [ix + lx, iy + top - 0.6, iz - 0.45], 1.2, 1.2, false, 0.9, 0);
   // the things the three brought down: a bench along the far wall, a bucket, coils of rope, tools, a crate
   b.add(new THREE.BoxGeometry(2.4, 0.08, 0.38).translate(-0.6, 0.48, -1.0), wood(), m);
   for (const x of [-1.6, 0.4]) b.add(new THREE.BoxGeometry(0.08, 0.48, 0.3).translate(x, 0.24, -1.0), woodD(), m);
@@ -298,6 +306,13 @@ const museumWall = () => ctex("museumWall", 512, 512, (g, r) => {
   g.fillStyle = "#7a4a34"; g.fillRect(0, 380, 512, 132); g.fillStyle = "#a8674a"; g.fillRect(0, 380, 512, 10);
   g.strokeStyle = "rgba(60,30,20,0.4)"; g.lineWidth = 4; for (let x = 0; x < 512; x += 128) g.strokeRect(x + 12, 404, 104, 90);
 });
+const warmShaft = () => ctex("warmShaft", 128, 512, (g) => {
+  for (let x = 0; x < 128; x++) {
+    const e = Math.sin((x / 127) * Math.PI) ** 2;
+    const gr = g.createLinearGradient(0, 0, 0, 512); gr.addColorStop(0, `rgba(255,214,150,${0.5 * e})`); gr.addColorStop(1, "rgba(255,200,130,0)");
+    g.fillStyle = gr; g.fillRect(x, 0, 1, 512);
+  }
+});
 const buildMuseum = (root: THREE.Object3D) => {
   const b = new Batch(), [mx, my, mz] = MU, m = new THREE.Matrix4().setPosition(mx, my, mz);
   const WX = 16, ZB = -7, ZF = 12, H = 8;
@@ -307,7 +322,10 @@ const buildMuseum = (root: THREE.Object3D) => {
   // tall arched windows on the back wall, glowing with the evening sun
   for (const x of [-11, -5.5, 5.5, 11]) {
     b.add(new THREE.BoxGeometry(2.4, 4.4, 0.1).translate(x, 4.4, ZB + 0.2), glow("museumWin", "#ffd9a0", 1.3), m);
-    b.add(new THREE.CylinderGeometry(1.2, 1.2, 0.1, 20, 1, false, 0, Math.PI).rotateX(Math.PI / 2).rotateZ(Math.PI / 2).rotateY(Math.PI / 2).translate(x, 6.6, ZB + 0.2), glow("museumWin", "#ffd9a0", 1.3), m);
+    b.add(new THREE.CircleGeometry(1.2, 20, 0, Math.PI).translate(x, 6.6, ZB + 0.26), glow("museumWin", "#ffd9a0", 1.3), m);
+    // a warm shaft of evening light slanting in from each window
+    const sh = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 9).translate(0, -4.5, 0).rotateX(-0.75), new THREE.MeshBasicMaterial({ map: warmShaft(), transparent: true, opacity: 0.5, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }));
+    sh.position.set(mx + x, my + 6.8, mz + ZB + 0.4); sh.layers.set(NOINK); root.add(sh);
     for (const yy of [3.0, 4.6]) b.add(new THREE.BoxGeometry(2.4, 0.08, 0.14).translate(x, yy, ZB + 0.24), woodD(), m);
     b.add(new THREE.BoxGeometry(0.08, 4.4, 0.14).translate(x, 4.4, ZB + 0.24), woodD(), m);
     glowPlane(root, [mx + x * 0.9, my + 0.02, mz + ZB + 5.6], 3.0, 7.5, true, 0.42);

@@ -220,13 +220,13 @@ const Q = (x: number, y: number, z: number): V3 => L([S0 + x, y, z]);
 /** cut keys: [frame, camera] */
 const CAMS: Record<number, Key[]> = {
   // 1 hook: the iron boat lying on the bottom of the harbour, light from far above, a slow push in
-  1: [{ f: 0, s: cam(0, U([-5.6, 1.9, 11.2]), U([-0.3, 1.5, 0]), 44, -0.03, 0.003, 0.006) }],
+  1: [{ f: 0, s: cam(0, U([-6.6, 2.4, 15.5]), U([-0.3, 2.4, 0]), 44, -0.03, 0.003, 0.006) }],
   // 2 inside: Bauer at the valve wheel, the sea spraying in; the two helpers behind
   2: [{ f: 54, s: cam(54, I([VALVE_X + 0.35, 1.45, 2.4]), I([VALVE_X - 0.05, 1.15, -0.9]), 50, 0.02, 0.003, 0.008) }],
   // 3 Kiel harbour in 1851: along the quay, ships and warehouses, the iron boat moored in the foreground
   3: [{ f: 83, s: crane(83, Q(15, 4.6, HW + 10), Q(12.5, 3.6, HW + 8.6), Q(1, 0.9, HW - 4), Q(1, 0.9, HW - 4), 48, 110, -0.02) }],
   // 4 Bauer on the quay beside his boat, proud
-  4: [{ f: 196, s: cam(196, Q(6.4, 1.8, HW + 6.6), Q(3.2, 1.35, HW + 1.6), 46, 0.02, 0.0024, 0.006) }],
+  4: [{ f: 196, s: cam(196, Q(4.6, 0.95, HW + 4.4), Q(3.2, 1.65, HW + 1.6), 44, 0.02, 0.0024, 0.006) }],
   // 5 the iron hull close up (rivets, plates); Bauer knocks on it
   5: [{ f: 284, s: cam(284, Q(6.4, 2.0, HW + 5.6), Q(3.4, 0.95, HW - 1.2), 46, -0.03, 0.003, 0.008) }],
   // 6 inside, aft: the treadwheel turning the propeller shaft, the blacksmith walking it
@@ -263,7 +263,7 @@ const CAMS: Record<number, Key[]> = {
   // 23 the surface of the harbour: SPLASH, three heads come up gasping
   23: [{ f: 1766, s: cam(1766, L([S0 - 6, 1.5, 6.5]), L([S0 - 9, 0.7, -1.2]), 48, -0.02, 0.002, 0.005) }],
   // 24 on the quay, dripping: the first escape ever recorded; the people of Kiel cheer
-  24: [{ f: 1819, s: cam(1819, Q(-2.6, 1.6, HW + 8.4), Q(-3.6, 1.35, HW + 2.6), 46, 0.02, 0.0018, 0.004) }],
+  24: [{ f: 1819, s: cam(1819, Q(-3.0, 1.7, HW + 10.4), Q(-3.6, 1.3, HW + 2.2), 50, 0.02, 0.0018, 0.004) }],
   // 25 golden, years later: the floating crane lifts the boat out of the harbour, streaming
   25: [{ f: 1914, s: crane(1914, Q(2, 2.0, HW + 12), Q(0, 2.6, HW + 10.5), Q(-14, 2.6, -1), Q(-14, 3.8, -1), 46, 70, -0.02) }],
   // 26 golden: the museum hall, the old iron boat on its cradle, visitors; the oldest submarine in the world

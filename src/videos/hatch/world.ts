@@ -223,6 +223,8 @@ export class World {
 
   update(id: number, f: number, cam: THREE.PerspectiveCamera, scene: THREE.Scene) {
     const t = f / FPS, s = SHOTS[id - 1], L: LightPreset = { ...LIGHTS[s.light], ...OVR[s.light] };
+    // the museum hall is lit by the evening windows: warm amber shade instead of the open-air violet
+    if (id === 26) Object.assign(L, { shade: [0.5, 0.36, 0.24], lit: [1.6, 1.2, 0.74], fog: "#e8b880" });
     // ---- camera ----
     const c = camAt(id, f);
     cam.position.set(...c.pos); cam.up.set(0, 1, 0); cam.lookAt(...c.look); cam.rotateZ(c.roll);
