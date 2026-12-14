@@ -43,7 +43,7 @@ Status: approved by score (FULL AUTO, auto mode) on 2026-12-13. Ready for BATCH 
 | # | name | title | composition | branch | status |
 |---|---|---|---|---|---|
 | 1 | leviathan | The Ship That Refused to Launch | LeviathanShort | short/leviathan | done (not uploaded: token expired) |
-| 2 | flop | He Jumped Backwards and Won | FlopShort | short/flop | building |
-| 3 | tinfoil | Mary Had a Little Machine | TinfoilShort | short/tinfoil | todo |
+| 2 | flop | He Jumped Backwards and Won | FlopShort | short/flop | done (not uploaded: token expired) |
+| 3 | tinfoil | Mary Had a Little Machine | TinfoilShort | short/tinfoil | building |
 | 4 | xray | X Still Means Unknown | XrayShort | short/xray | todo |
 | 5 | longitude | A Carpenter Beat the Astronomers | LongitudeShort | short/longitude | todo |
