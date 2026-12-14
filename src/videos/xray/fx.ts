@@ -1016,7 +1016,6 @@ export const fxPlateCard = (p: Pen, u: number, t: number) => {
 };
 /** what the screen shows when his hand is in the way (400 x 400): a glowing green square, the dark bones, moving */
 export const fxScreenBones = (p: Pen, u: number, t: number) => {
-  p.poly([[10, 10], [390, 10], [390, 390], [10, 390]], GLOWG, 0);
   boneHand(p, 200, 230, 0.75 * clamp01(u * 3), false, t, "#2a4a3a");
 };
 /** a big glowing X mark with a question tick (400 x 400), popping in: the unknown */

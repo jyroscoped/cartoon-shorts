@@ -59,14 +59,14 @@ const NOP: Poses = { place: null, wrap: 1, on: 0, screen: 0, book: false, plate:
 const ramp = (f: number, f0: number, d = 8) => smooth((f - f0) / d);
 export const posesAt = (id: number, f: number): Poses => {
   switch (id) {
-    case 1: return { ...NOP, place: STUDY, on: 1, screen: 0.3, plate: true };
+    case 1: return { ...NOP, place: STUDY, wrap: 0, on: 1, screen: 0.3, plate: true };
     case 3: return { ...NOP, place: STUDY, wrap: 0, on: 1 };
     case 4: return { ...NOP, place: STUDY, wrap: ramp(f, W.wrapped, W.cardboard - W.wrapped), on: 0 };
     case 5: return { ...NOP, place: STUDY, on: ramp(f, W.switched - 2, 4), screen: ramp(f, W.began - 2, 14) };
     case 7: return { ...NOP, place: STUDY, on: 1, screen: 1, book: f >= W.book - 3 };
     case 8: case 9: return { ...NOP, place: STUDY, on: 1, screen: 1 };
-    case 10: case 11: return { ...NOP, place: STUDY, on: id === 10 ? 1 : 0, plate: true };
-    case 17: return { ...NOP, place: STUDY, on: 1, screen: 0.8 };
+    case 10: case 11: return { ...NOP, place: STUDY, wrap: 0, on: id === 10 ? 1 : 0, plate: true };
+    case 17: return { ...NOP, place: STUDY, wrap: 0, on: 1, screen: 0.8 };
     default: return NOP;
   }
 };
@@ -160,7 +160,7 @@ const SC_: V3 = [SCREEN[0], 1.25, SCREEN[2]];
 /** cut keys: [frame, camera] */
 const CAMS: Record<number, Key[]> = {
   // 1 hook: lamplit, Roentgen holding up the plate beside the glowing tube
-  1: [{ f: 0, s: cam(0, Lb([MACH[0] - 0.1, 1.5, MACH[2] + 3.0]), Lb([MACH[0] - 0.3, 1.35, MACH[2] - 0.3]), 46, -0.03, 0.0018, 0.004) }],
+  1: [{ f: 0, s: cam(0, Lb([MACH[0] - 0.05, 1.5, MACH[2] + 3.6]), Lb([MACH[0] - 0.05, 1.35, MACH[2] - 0.3]), 48, -0.03, 0.0018, 0.004) }],
   2: [{ f: 89, s: SC(89) }],
   // 3 Wurzburg: a crane down onto the institute; cut at "Wilhelm" to the lab, the tube glowing on the table
   3: [{ f: 138, s: crane(138, Gd([14, 12, 26]), Gd([8, 4, 18]), Gd([0, 3, 0]), Gd([-0.5, 2, 2]), 50, 80, 0.02) },
@@ -179,7 +179,7 @@ const CAMS: Record<number, Key[]> = {
   9: [{ f: 867, s: cam(867, Lb([SC_[0] + 1.6, 1.5, SC_[2] + 3.0]), Lb([SC_[0] + 1.0, 1.4, SC_[2] + 0.6]), 44, 0.03, 0.002, 0.005) }],
   // 10-11 Anna at the table, her hand on the plate
   10: [{ f: 967, s: cam(967, Lb([MACH[0] + 0.05, 1.5, MACH[2] + 3.2]), Lb([MACH[0], 1.3, MACH[2] - 0.3]), 46, 0.03, 0.0018, 0.004) }],
-  11: [{ f: 1061, s: cam(1061, Lb([MACH[0] + 0.25, 1.5, MACH[2] + 3.0]), Lb([MACH[0] + 0.1, 1.35, MACH[2] - 0.4]), 44, -0.03, 0.0018, 0.004) }],
+  11: [{ f: 1061, s: cam(1061, Lb([MACH[0] + 0.05, 1.55, MACH[2] + 3.8]), Lb([MACH[0] + 0.0, 1.45, MACH[2] - 0.4]), 48, -0.03, 0.0018, 0.004) }],
   12: [{ f: 1209, s: SC(1209) }],
   13: [{ f: 1375, s: SC(1375) }],
   // 14 the hospital: a doctor holds a plate to the window, the patient in bed
@@ -188,7 +188,7 @@ const CAMS: Record<number, Key[]> = {
   // 16 the street: townsfolk talking, two bubbles
   16: [{ f: 1741, s: cam(1741, Hm([4.5, 1.7, 9.5]), Hm([0.5, 1.8, 2]), 46, 0.03, 0.0016, 0.004) }],
   // 17 golden: Roentgen by the glowing tube at the window
-  17: [{ f: 1887, s: cam(1887, Lb([MACH[0] + 0.05, 1.5, MACH[2] + 3.2]), Lb([MACH[0] - 0.15, 1.35, MACH[2] - 0.3]), 44, -0.03, 0.0014, 0.003) }],
+  17: [{ f: 1887, s: cam(1887, Lb([MACH[0] + 0.05, 1.5, MACH[2] + 3.4]), Lb([MACH[0] - 0.15, 1.35, MACH[2] - 0.3]), 46, -0.03, 0.0014, 0.003) }],
 };
 
 // impact kicks: image offset flips sign every frame, decays to 0 in 7 f

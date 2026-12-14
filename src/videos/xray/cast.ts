@@ -315,7 +315,7 @@ const stand = (out: Stage, cam: CamInfo, w: Who, at: V3, t: number, expr: Expr, 
 const screenFx = (out: Stage, cam: CamInfo, f: number, f0: number, t: number) => {
   if (f < f0) return;
   const u = q(clamp01((f - f0) / 20), 20), ph = q(t % 4, 30);
-  fxAt(out, `scrb${u}|${ph}`, 400, 400, (p) => fxScreenBones(p, u, ph), toCam(cam, Lb([SCREEN[0] + 0.04, 1.25, SCREEN[2]]), 0.05), 0.5, 0.45);
+  fxAt(out, `scrb${u}|${ph}`, 400, 400, (p) => fxScreenBones(p, u, ph), toCam(cam, Lb([SCREEN[0] + 0.04, 1.25, SCREEN[2]]), 0.05), 0.4, 0.36);
 };
 
 // ---------------- crowd by shot ----------------
@@ -381,7 +381,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
       stand(out, cam, ROENTGEN, L(RO), t, f >= W.seen - 2 ? "nervous" : "grin", { look: 1 }, [W.seen], 1.0);
       stand(out, cam, ANNA, L(AN), t, f >= W.seen - 2 ? "shock" : f >= W.picture - 2 ? "neutral" : "smile", { look: -1, headTilt: shake(f, W.death - 2, W.death + 14) }, [W.picture, W.seen], 1.0);
       lensPop(out, cam, f, W.picture - 3, W.reportedly - 2, "plate", (pop) => (p) => fxPlate(p, pop), 2.3, -0.05, 0.25, 0.5);
-      sayAt(out, cam, f, W.said - 2, 1215, "skull", L(AN), t, 0.6, -0.1);
+      sayAt(out, cam, f, W.said - 2, 1215, "skull", L(AN), t, 0.5, -0.3);
       break;
     }
     case "rayscard": { const u = q(clamp01((f - (W.rays2 - 6)) / 150), 40), ph = q(t % 20, 30); card(out, `rays${u}|${ph}`, (p) => fxSkinCard(p, u, ph), f, 1213); break; }
