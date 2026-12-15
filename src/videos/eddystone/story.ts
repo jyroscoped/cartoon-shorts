@@ -194,7 +194,7 @@ const CAMS: Record<number, Key[]> = {
   15: [{ f: 1137, cut: true, s: cam(1137, Rk([2.6, 4.4, 18.5]), Rk([0.1, 3.5, 1]), 48, -0.05, 0.003, 0.007) }],
   // 16 a stack of blocks on the beach; 17 a finished jigsaw; 18 the pieces hold on (card)
   16: [{ f: 1173, s: cam(1173, Bc([1.3, 1.6, 7.6]), Bc([0.3, 1.15, 0]), 48, 0.03, 0.0022, 0.005) }],
-  17: [{ f: 1287, cut: true, s: cam(1287, Py([0.6, 1.6, 4.8]), Py([0.36, 1.2, -0.6]), 48, -0.03, 0.0026, 0.007) }],
+  17: [{ f: 1287, cut: true, s: cam(1287, Py([0.57, 1.58, 4.42]), Py([0.36, 1.2, -0.6]), 50, -0.03, 0.0026, 0.007) }],
   18: [{ f: 1363, cut: true, s: SC(1363) }],
   // 19 one ring of stones seen from above; 20 the sea eats the rock; 21 the gallery shakes
   19: [{ f: 1422, s: cam(1422, Rk([4.4, 11.0, 12.0]), Rk([0, 2.8, 0.2]), 47, 0.04, 0.0022, 0.005) }],
