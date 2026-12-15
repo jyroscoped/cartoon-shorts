@@ -74,16 +74,16 @@ const gait = (ph: number): [number, number] => {
 
 export const elephantFront = (p: Pen, o: BeastOpts) => {
   const ph = o.phase, lt = o.light ?? -2.2, bob = o.moving === false ? 0 : 12 * Math.cos(2 * TAU * ph), sw = o.sway ?? Math.sin(TAU * ph), cx = 1100 + 14 * sw;
-  const lift = (off: number) => (o.moving === false ? 0 : 92 * gait(ph + off)[1]);
+  const lift = (off: number) => (o.moving === false ? 0 : 125 * gait(ph + off)[1]);
   // hind legs
-  for (const [s, off] of [[-1, 0.5], [1, 0]] as const) { const x = 1100 + s * 205, y = 1430 - lift(off) * 0.8; p.poly(smoothPoly([[x - 95, 930], [x + 95, 930], [x + 90, y - 20], [x + 70, y], [x - 70, y], [x - 90, y - 20]]), SKIN_DD, OL); }
+  for (const [s, off] of [[-1, 0.5], [1, 0]] as const) { const x = 1100 + s * 205, y = 1430 - lift(off) * 0.8; p.poly(smoothPoly([[x - 95, 930], [x + 95, 930], [x + 90, y - 20], [x + 70, y], [x - 70, y], [x - 90, y - 20]]), SKIN_D, OL); toes(p, x, y, 176); }
   // body
   const body = smoothPoly([[cx, 300 + bob], [cx + 270, 350 + bob], [cx + 430, 560 + bob], [cx + 455, 790 + bob], [cx + 370, 1010 + bob], [cx + 150, 1110 + bob], [cx - 150, 1110 + bob], [cx - 370, 1010 + bob], [cx - 455, 790 + bob], [cx - 430, 560 + bob], [cx - 270, 350 + bob]]);
   form(p, body, SKIN, lt, 470);
   cloth(p, body, cx - 520, cx + 520, 200, 800 + bob, o.jumbo ? TEAL : RED); p.poly(body, null, OL);
   // front legs
   for (const [s, off] of [[-1, 0.25], [1, 0.75]] as const) {
-    const x = 1100 + s * 245, y = SOLE - lift(off), k = lift(off) / 92;
+    const x = 1100 + s * 245, y = SOLE - lift(off), k = lift(off) / 125;
     const leg = smoothPoly([[x - 118, 900 + bob], [x + 118, 900 + bob], [x + 108, 1180], [x + 122, y - 34], [x + 104, y], [x - 104, y], [x - 122, y - 34], [x - 108, 1180]]);
     form(p, leg, SKIN, lt, 250); p.arc(x, 1185 - 40 * k, 70, 18, 20, 160, 8, SKIN_DD); toes(p, x, y, 230);
   }

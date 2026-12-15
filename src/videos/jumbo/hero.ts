@@ -149,8 +149,8 @@ export class Hero {
     this.hats.visible = id === 4;
     this.modelGood.visible = id === 18 && f < W.withthe - 3; this.modelRust.visible = id === 18 && f >= W.withthe - 3;
     this.poke.visible = id === 21 || id === 15; this.poke.rotation.z = 0.22 * Math.sin((f - W.rotten2) * 0.9) * Math.exp(-clamp01((f - W.rotten2) / 60) * 2.4);
-    if (id === 15) this.poke.position.set(CX + 0.1, cableY(5) + 0.1, 5); else this.poke.position.set(-CX + 0.1, cableY(1) + 0.1, 1.0);
-    this.poke.scale.setScalar(id === 15 ? 0.01 + 1.7 * easeOut((f - W.hiding + 4) / 10) : 1.7);
+    if (id === 15) this.poke.position.set(CX + 0.1, cableY(5) + 0.1, 5); else this.poke.position.set(-CX + 0.1, cableY(0.4) + 0.15, 0.3);
+    this.poke.scale.setScalar(id === 15 ? 0.01 + 1.7 * easeOut((f - W.hiding + 4) / 10) : 2.7);
     this.reel.visible = id === 19 && f < W.goodw - 3;
     this.modern.visible = id === 20;
     for (const c of this.cars) { c.g.visible = id === 20 && f < W.still - 5; c.g.position.set(c.x, DY, c.z0 + (c.v * (f - a)) / FPS); c.g.rotation.y = c.v > 0 ? Math.PI : 0; }

@@ -117,7 +117,7 @@ export const herd = (id: number, f: number): Beast[] => {
   const hz = headZ(id, f), out: Beast[] = [];
   if (!isFinite(hz)) return out;
   for (let k = 0; k < 20; k++) out.push({ i: k, kind: "ele", x: LANES[k % 2] + 0.25 * Math.sin(k * 2.3), z: hz + 2.9 * k, s: 0.96 + 0.09 * Math.sin(k * 1.7) });
-  for (let k = 0; k < 17; k++) out.push({ i: 30 + k, kind: "camel", x: (k % 2 ? -2.2 : -4.9) + 0.25 * Math.sin(k * 1.9), z: hz + 62 + 1.75 * k, s: 0.95 });
+  for (let k = 0; k < 17; k++) out.push({ i: 30 + k, kind: "camel", x: (k % 2 ? -3.5 : -5.6) + 0.15 * Math.sin(k * 1.9), z: hz + 58 + 2.15 * k, s: 0.95 });
   out.push({ i: 60, kind: "jumbo", x: LANES[0] + 0.5, z: hz + 97, s: 1.42 });
   return out;
 };
@@ -170,7 +170,7 @@ const lead = (id: number, f0: number, pos: V3, look: V3, fov: number, roll: numb
 /** cut keys: [frame, camera] */
 const CAMS: Record<number, Key[]> = {
   // 1 hook: the herd marching right at us; the long bridge full of elephants
-  1: [{ f: 0, s: lead(1, 0, [-2.2, DY + 1.15, -8.4], [-2.8, DY + 1.95, 0], 48, -0.04) }, { f: W.toprove - 4, cut: true, s: cam(W.toprove - 4, [19, DY + 6.5, 0], [0.5, DY + 2.2, 25], 50, 0.03, 0.003, 0.006) }],
+  1: [{ f: 0, s: lead(1, 0, [-1.1, DY + 1.2, -8.6], [-3.1, DY + 1.95, 0], 49, -0.04) }, { f: W.toprove - 4, cut: true, s: cam(W.toprove - 4, [19, DY + 6.5, 0], [0.5, DY + 2.2, 25], 50, 0.03, 0.003, 0.006) }],
   // 2 1883: the bridge over the harbour; the towers and the web of cables from the deck
   2: [{ f: 112, s: cam(112, [23, 31, 120], [-5, 17, 0], 54, -0.02, 0.0024, 0.004) }, { f: W.longest - 3, cut: true, s: cam(W.longest - 3, [3.4, DY + 1.9, 22], [1.2, DY + 10.5, 58], 56, 0.03, 0.003, 0.005) }],
   // 3 the stairs
@@ -184,7 +184,7 @@ const CAMS: Record<number, Key[]> = {
   // 7 the bridge bosses
   7: [{ f: 587, s: cam(587, OF([0.9, 1.7, 4.6]), OF([0.08, 1.55, -1.4]), 50, 0.03) }, { f: W.suddenly - 3, cut: true, s: cam(W.suddenly - 3, OF([-0.8, 1.6, 4.0]), OF([-0.12, 1.66, -1.6]), 46, -0.04, 0.003, 0.008) }],
   // 8 out of the arch; the camels
-  8: [{ f: 658, s: cam(658, [-2.3, DY + 1.5, 35.5], [-3.1, DY + 4.2, 56], 50, 0.03) }, { f: W.seventeen - 3, cut: true, s: cam(W.seventeen - 3, [5.9, DY + 2.0, 15.6], [-3.3, DY + 1.5, 20.4], 45, -0.04) }],
+  8: [{ f: 658, s: cam(658, [-2.3, DY + 1.5, 35.5], [-3.1, DY + 4.2, 56], 50, 0.03) }, { f: W.seventeen - 3, cut: true, s: cam(W.seventeen - 3, [2.2, DY + 1.9, 21.9], [-4.9, DY + 1.75, 21.3], 58, -0.04) }],
   // 9 Jumbo
   9: [{ f: 759, s: (f) => { const z = headZ(9, f) + 97; return dolly([8.6, DY + 2.7, z - 6.6], [-2.6, DY + 2.0, z - 0.2], pushK(f, 759, 0.0026, 0.005), { fov: 50, roll: -0.03 }); } },
     { f: W.sixt - 3, cut: true, s: (f) => { const z = headZ(9, f) + 97; return dolly([-2.2, DY + 0.75, z - 8.6], [-2.95, DY + 2.35, z], pushK(f, W.sixt - 3, 0.0032, 0.008), { fov: 47, roll: 0.05 }); } }],
@@ -193,7 +193,7 @@ const CAMS: Record<number, Key[]> = {
   // 11 the bridge does not move
   11: [{ f: 866, s: cam(866, [-19, DY + 6.5, -52], [0.3, DY + 2.6, -26], 50, -0.03, 0.003, 0.006) }],
   // 12 the cable over the deck; cut open
-  12: [{ f: 902, s: cam(902, [2.6, DY + 1.75, -1.6], [5.95, DY + 1.95, 5.4], 48, 0.04) }, { f: W.bundle - 3, cut: true, s: cam(W.bundle - 3, CT([3.6, 1.2, 9.4]), CT([0.15, 0.05, 0]), 46, -0.05, 0.003, 0.005) }],
+  12: [{ f: 902, s: cam(902, [2.6, DY + 1.75, -1.6], [5.95, DY + 1.95, 5.4], 48, 0.04) }, { f: W.bundle - 3, cut: true, s: cam(W.bundle - 3, CT([3.3, 1.2, 8.6]), CT([0, 0.3, 0]), 47, -0.05, 0.003, 0.005) }],
   // 13 one hair; the whole ponytail
   13: [{ f: 1031, s: cam(1031, CI([0.5, 1.7, 12.0]), CI([0.62, 1.45, 6.5]), 43, 0.03, 0.0028, 0.006) }, { f: W.pull2 - 3, cut: true, s: cam(W.pull2 - 3, CI([0.2, 1.55, 13.0]), CI([0.62, 1.35, 6.5]), 45, -0.04, 0.003, 0.007) }],
   // 14 Jumbo hung from the bundle, then spread thin
@@ -211,7 +211,7 @@ const CAMS: Record<number, Key[]> = {
   // 20 today; still up there
   20: [{ f: 1772, s: cam(1772, [23, DY + 8, 3], [0, DY + 3.6, 33], 52, -0.03, 0.0026, 0.004) }, { f: W.still - 5, cut: true, s: cam(W.still - 5, CT([2.6, 1.6, 6.0]), CT([0.5, 0.35, 0]), 38, 0.05, 0.003, 0.007) }],
   // 21 the herd again; Jumbo and one rusty wire
-  21: [{ f: 1858, s: lead(21, 1858, [-1.9, DY + 2.1, -10.2], [-2.5, DY + 2.5, 0], 49, 0.03) }, { f: W.rotten2 - 4, cut: true, s: cam(W.rotten2 - 4, [-0.9, DY + 1.75, -8.4], [-4.9, DY + 2.6, 1.2], 47, -0.05, 0.0028, 0.006) }],
+  21: [{ f: 1858, s: lead(21, 1858, [-1.9, DY + 2.1, -10.2], [-2.5, DY + 2.5, 0], 49, 0.03) }, { f: W.rotten2 - 4, cut: true, s: cam(W.rotten2 - 4, [-0.7, DY + 1.75, -8.8], [-4.5, DY + 2.6, 1.2], 50, -0.05, 0.0028, 0.006) }],
 };
 
 // impact kicks: image offset flips sign every frame, decays to 0 in 7 f

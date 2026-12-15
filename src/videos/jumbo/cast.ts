@@ -2,7 +2,7 @@
 // Our own caricatures, not likenesses. The sprite machinery is in castlib.ts, the animals in beasts.ts.
 import { ENGINEER, MEMBER, townsfolk, tourist, builder, fxBurst, SKINS, Outfit, Expr, FrontOpts } from "../../engine/toon";
 import { fxVerdict, fxMoney, fxCoin, fxToy, fxHair, fxTail } from "./fx";
-import { W, SHOTS, FPS, V3, D0, DY, HW, CX, LANES, VW, STAIR, CIRCUS, OFFICE, STUDY, YARD, CUT, RIG, stepY, herd, paradeShift, headZ, cableY, clamp01 } from "./story";
+import { W, SHOTS, FPS, V3, D0, DY, HW, CX, LANES, VW, STRIDE, STAIR, CIRCUS, OFFICE, STUDY, YARD, CUT, RIG, stepY, herd, paradeShift, headZ, cableY, clamp01 } from "./story";
 import { Stage, CamInfo, Who, who, setLight, add, man, walker, beast, bang, spark, dust, fxAt, toCam, off, IN, F_, q, hh, easeO, smooth01, lidAt, cheerWave } from "./castlib";
 import type { Mood } from "./beasts";
 export type { Stage, CamInfo };
@@ -20,7 +20,8 @@ const CREW: Who[] = [0, 1].map((v) => who(1400 + v, builder(v), `crew${v}`));
 
 /** the marching animals of a procession shot */
 const parade = (out: Stage, cam: CamInfo, id: number, f: number, t: number, mood: (i: number, kind: string) => Mood, shift = 0, skip?: (z: number) => boolean) => {
-  const dist = VW * ((f - SHOTS[id - 1].a) / FPS) - 100 * id;
+  // the hook opens with the leader's foot in the air
+  const dist = VW * ((f - SHOTS[id - 1].a) / FPS) + (id === 1 ? (0.56 - hh(0, 4)) * STRIDE * 0.96 : -100 * id);
   for (const b of herd(id, f)) { const z = b.z + shift; if (z > 168 || z < -168 || skip?.(z)) continue; beast(out, cam, { ...b, y: DY + 0.02, z }, 0, -1, dist, t, mood(b.i, b.kind)); }
 };
 const burst = (out: Stage, f: number, f0: number, at: V3, size: number, n = 14) => {
@@ -80,7 +81,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
       if (money) {
         const k = pop(f, W.offered - 2), c = q(Math.cos((f - W.five) * 0.35), 8);
         fxAt(out, `money${k}`, 400, 400, fxMoney, off(cam, bx, 0.56, 1.8, 0.25), 0.5 * k + 0.01);
-        if (f >= W.five - 2) for (let j = 0; j < 5; j++) { const u = (((f - W.five) / 26 + j * 0.2) % 1 + 1) % 1; fxAt(out, `coin${c}`, 160, 160, (p) => fxCoin(p, c), off(cam, bx, 0.56 + 0.3 * Math.cos(j * 2.4) * u, 2.0 + 0.75 * Math.sin(Math.PI * u) - 0.3 * u, 0.3), 0.15); }
+        if (f >= W.five - 2) for (let j = 0; j < 5; j++) { const u = (((f - W.five) / 26 + j * 0.2) % 1 + 1) % 1; fxAt(out, `coin${c}`, 160, 160, (p) => fxCoin(p, c), off(cam, bx, 0.5 - 1.0 * u, 2.05 + 0.75 * Math.sin(Math.PI * u) - 0.3 * u, 0.3), 0.15); }
       }
       if (walk) for (let j = 0; j < 3; j++) spark(out, cam, f, W.star - 1 + 5 * j, IN(CIRCUS, [1.2 + 0.9 * j, 4.2 - 0.3 * (j % 2), -1.9]), 0.6);
       break;
@@ -220,8 +221,8 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
       }
       const all = f >= W.all - 2;
       beast(out, cam, { i: 60, kind: "jumbo", x: -3.75, y: DY + 0.02, z: 1.8, s: 1.42 }, 0, -1, 0, t, all ? "worried" : "shock", { moving: false, side: false, look: 1 });
-      man(out, cam, BARNUM, [-2.5, DY + 0.02, -1.2], t, all ? "nervous" : "shock", { look: all ? 0 : 1 }, [W.all], 2);
-      spark(out, cam, f, W.rotten2 - 1, [-CX + 1.1, cableY(1) + 0.3, 0.9], 0.6); bang(out, f, W.rotten2 - 2, [-6.2, DY + 4.4, 1.0], 0.7);
+      man(out, cam, BARNUM, [-2.15, DY + 0.02, -0.9], t, all ? "nervous" : "shock", { look: all ? 0 : 1 }, [W.all], 2);
+      spark(out, cam, f, W.rotten2 - 1, [-CX + 0.9, cableY(0.4) + 0.5, 0.2], 0.6); bang(out, f, W.rotten2 - 2, [-6.2, DY + 4.4, 1.0], 0.7);
       break;
     }
   }
