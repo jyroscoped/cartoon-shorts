@@ -29,3 +29,6 @@ Golden rim light on the cherry-tree canopy, finer branches, thicker astronaut li
 
 ## Notes
 - Left in place (outside `out/`, FULL AUTO rule): `audio/goddard/stem_*.wav` and `mix.wav` (ignored by git); untracked `audio/libertycut/`, `audio/pisa/`, `voice/*`, `scripts/__pycache__/*.pyc` are not from this run.
+
+## Upload
+NOT uploaded: YouTube answered `uploadLimitExceeded` on 2026-12-15 04:40 PT (nothing was sent). `python scripts/youtube_upload.py upload goddard` sends it PRIVATE once the limit resets. Thumbnail NOT set: frame 145, file `out/goddard/thumbnail.jpg`, set it in Studio after the upload: Content > Shorts > the short > Thumbnail > Upload file.
