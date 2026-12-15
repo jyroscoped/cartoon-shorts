@@ -40,6 +40,8 @@ export const fxSay = (p: Pen, pop: number, kind: string, t = 0) => popIn(p, pop,
 });
 /** his snore: a bubble at the nose that swells and shrinks (200 x 200) */
 export const fxSnore = (p: Pen, s: number) => { const r = 24 + 62 * s; p.ell(40 + r, 160 - r, r, r, "#bfe6f6", 7); p.ell(40 + r * 1.35, 160 - r * 1.35, r * 0.2, r * 0.26, "#ffffff", 0); };
+/** an arm reaching forward to the steering crank (200 x 200) */
+export const fxArm = (p: Pen, col: string) => { const a: P2[] = [[14, 66], [72, 150], [138, 136]]; p.line(a, INK, 24, false); p.line(a, col, 13, false); p.ell(146, 134, 13, 13, INK, 0); };
 /** one gold coin turning (120 x 120) */
 export const fxCoin = (p: Pen, c: number) => { const w = Math.max(0.16, Math.abs(c)); p.ell(60, 60, 46 * w, 46, "#f0b840", 8); if (w > 0.4) p.ell(60, 60, 30 * w, 30, "#ffd76a", 5); };
 /** her purse (300 x 300), open = 0..1 */
@@ -71,7 +73,7 @@ export const fxList = (p: Pen, u: number) => {
     else if (k === 3) { p.poly([[c + 8, y - 56], [c - 30, y + 8], [c - 4, y + 8], [c - 12, y + 54], [c + 34, y - 12], [c + 6, y - 12]], "#ffd24a", 7); }
     else if (k === 4) drop(p, c, y + 4, 46, 7);
     else if (k === 5) { p.poly([[c - 58, y + 42], [c + 54, y + 42], [c + 54, y - 36]], "#8fae64", 7); carIcon(p, c - 8, y + 22, 15, 4); }
-    else { p.poly([[c - 52, y + 36], [c - 52, y - 4], [c + 50, y - 4], [c + 50, y + 36]], "#b03a3e", 7); p.poly([[c - 58, y - 46], [c - 34, y - 46], [c - 34, y + 36], [c - 58, y + 36]], "#b03a3e", 7); }
+    else { for (const q of [-40, 40]) p.line([[c + q, y + 22], [c + q * 1.15, y + 54]], INK, 11, false); p.poly([[c - 56, y - 2], [c + 56, y - 2], [c + 56, y + 24], [c - 56, y + 24]], "#b03a3e", 7); p.poly([[c - 46, y - 52], [c + 46, y - 52], [c + 46, y - 6], [c - 46, y - 6]], "#d86a5a", 7); for (const q of [-20, 20]) p.ell(c + q, y - 30, 6, 6, "#ffe27a", 4); }
   }
   g.restore(); p.poly([[18, 12], [402, 12], [402, 48], [18, 48]], "#c89258", 9);
   p.poly([[30, L - 24], [390, L - 24], [390, L + 34], [30, L + 34]], "#efe2c0", 10); p.ell(390, L + 5, 14, 29, "#d8c69c", 8); p.ell(30, L + 5, 14, 29, "#d8c69c", 8);
@@ -103,7 +105,7 @@ const face = (p: Pen, x: number, y: number, s: number, m: Mouth, shut = false) =
   else if (m === "o") p.ell(x, y + 48 * s, 17 * s, 21 * s, "#7a2430", 8 * s);
   else p.line([[x - 40 * s, y + 46 * s], [x - 20 * s, y + 34 * s], [x, y + 46 * s], [x + 20 * s, y + 34 * s], [x + 40 * s, y + 46 * s]], INK, 9 * s, false);
 };
-const bg = (p: Pen, a: string, b: string) => { const g = p.g, gr = g.createLinearGradient(0, 0, 0, 1400); gr.addColorStop(0, a); gr.addColorStop(1, b); g.fillStyle = gr; g.fillRect(0, 0, 900, 1400); };
+const bg = (p: Pen, a: string, b: string) => { const g = p.g, gr = g.createLinearGradient(0, 0, 0, 1400); gr.addColorStop(0, a); gr.addColorStop(1, b); g.fillStyle = gr; g.fillRect(-170, -400, 1240, 2200); };
 const arrow = (p: Pen, x: number, y: number, a: number, L: number, w: number, col: string) => {
   const g = p.g; g.save(); g.translate(x, y); g.rotate(a); p.poly([[0, -w / 2], [L - w * 0.9, -w / 2], [L - w * 0.9, -w], [L, 0], [L - w * 0.9, w], [L - w * 0.9, w / 2], [0, w / 2]], col, 11); g.restore();
 };
@@ -118,7 +120,7 @@ export const fxHeat = (p: Pen, u: number, heat: number, push: number) => {
   p.poly([[cx - 230, cy - 140], [cx + 170, cy - 140], [cx + 190, cy - 110], [cx + 190, cy + 190], [cx + 170, cy + 220], [cx - 230, cy + 220], [cx - 250, cy + 190], [cx - 250, cy - 110]], mixC("#a9b4c2", "#f0805a", 0.75 * hk), 14);
   for (const x of [-214, -184, 124, 154]) p.line([[cx + x, cy - 130], [cx + x, cy + 210]], INK, 9, false);
   face(p, cx - 30, cy + 20, 1.5, pk > 0.5 ? "strain" : "o", pk > 0.5); if (hk > 0.4) { drop(p, cx + 92, cy - 84 + 16 * Math.sin(u * 30), 30); drop(p, cx - 150, cy - 70 - 16 * Math.sin(u * 30), 26); }
-  p.line([[60, cy + 326], [840, cy + 326]], INK, 13, false);
+  p.line([[-200, cy + 326], [1100, cy + 326]], INK, 13, false);
 };
 /** cut-open cylinder: wall, piston at k (0 down .. 1 up), both tinted by heat, the piston swollen by s */
 const cut = (p: Pen, cx: number, top: number, heat: number, k: number, s: number, shut: boolean, m: Mouth) => {

@@ -46,7 +46,7 @@ const SUN_SHOT: Record<number, { az?: number; el?: number }> = {};
 const SUN_WORLD: Record<number, [number, number, number]> = {};
 /** this short's light: a warm (not orange) afternoon with deeper cool shade, and a honey (not orange) golden hour */
 const OVR: Partial<Record<LightName, Partial<LightPreset>>> = {
-  night: { lit: [1.5, 0.86, 0.46], shade: [0.15, 0.17, 0.36], lift: [0.015, 0.02, 0.05], charTint: [1.0, 0.85, 0.7], sunCol: "#ffb070", fog: "#24305c", hemiI: 0.5 },
+  night: { lit: [0.6, 0.66, 1.02], shade: [0.16, 0.18, 0.38], lift: [0.015, 0.02, 0.05], charTint: [0.92, 0.9, 1.0], sunCol: "#b8c8ff", fog: "#24305c", hemiI: 0.5 },
   lamp: { lit: [1.55, 1.05, 0.58], shade: [0.11, 0.09, 0.14], hemiI: 0.28 },
   day: { lit: [1.72, 1.52, 1.22], shade: [0.14, 0.14, 0.27], lift: [0.018, 0.02, 0.045], charTint: [1.0, 0.95, 0.9], sunCol: "#fff0d8", fog: "#cdd6de" },
   golden: { lit: [1.75, 1.18, 0.62], shade: [0.46, 0.32, 0.46], lift: [0.05, 0.03, 0.07], charTint: [1.0, 0.88, 0.7], sunCol: "#ffb060", fog: "#f4b88e", sunDisc: "#ffd08a", fogNear: 90, fogFar: 900 },

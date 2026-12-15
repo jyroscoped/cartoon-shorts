@@ -66,6 +66,7 @@ const chassis = () => part((b) => {
   // exhaust
   pipe(b, [[-1.4, 0.72, -0.1], [-1.6, 0.6, -0.1], [-1.72, 0.45, -0.05]], 0.045, ironD());
   // the lantern on the steering post
+  tube(b, [0.985, 0.98, 0], [1.1, 0.95, 0.09], 0.026, ironD(), 8); tube(b, [0.975, 1.08, 0], [1.1, 1.08, 0.09], 0.026, ironD(), 8);
   b.add(new THREE.BoxGeometry(0.13, 0.17, 0.13).translate(1.1, 1.02, 0.1), ironD(), I); b.add(new THREE.SphereGeometry(0.058, 12, 8).translate(1.15, 1.02, 0.14), hot("Lantern", "#ffd98a", 1.6), I);
 });
 /** the spark wire, drawn bare; the two brake blocks on their lever */
@@ -90,13 +91,13 @@ const nowCar = () => part((b) => {
   b.add(new THREE.SphereGeometry(0.11, 14, 10).translate(1.6, 0.68, 0.48), hot("Head", "#fff2c8", 1.3), I); bx(b, -0.4, 0.8, 0.7, -0.2, 0.83, 0.73, steel());
 });
 /** the windows of the village after dark */
-const litWindows = () => part((b) => { for (const h of VHOUSES) if (h.k !== "shoe") for (const [x, y, w, hh] of winsOf(h)) b.add(new THREE.PlaneGeometry(w - 0.06, hh - 0.06).translate(x, y, VZ + 0.1), hot("Win", "#ffc25e", 1.15), I); });
+const litWindows = () => part((b) => { for (const h of VHOUSES) if (h.k !== "shoe") for (const [x, y, w, hh] of winsOf(h)) b.add(new THREE.PlaneGeometry(w - 0.06, hh - 0.06).translate(x, y, VZ + 0.1), hot("Win", "#ffc25e", 1.7), I); });
 const crateB = () => part((b) => { b.add(new THREE.BoxGeometry(0.62, 0.46, 0.5).translate(0, 0.23, 0), woodM(), I); for (const y of [0.05, 0.41]) b.add(new THREE.BoxGeometry(0.65, 0.07, 0.53).translate(0, y, 0), lam("crateE", () => ({ color: "#8a6040" })), I); });
 
 // ---------------- smoke and steam: round puffs, each cluster with one drawn contour ----------------
 const HM: Record<string, THREE.Material> = {};
 const hullM = (col: string) => (HM[col] ??= new THREE.MeshBasicMaterial({ color: col, side: THREE.BackSide }));
-const PUFF = { W: ["#f2f6f8", "#7f93a6", 0.5], G: ["#6f6a78", "#4a4656", 0.35], B: ["#59b4e6", "#2f7fb8", 0.5], Y: ["#f0cc62", "#a07a2a", 0.3] } as const;
+const PUFF = { W: ["#f2f6f8", "#7f93a6", 0.5], G: ["#b4aebc", "#8a8496", 0.5], B: ["#59b4e6", "#2f7fb8", 0.5], Y: ["#f0cc62", "#a07a2a", 0.3] } as const;
 type PuffK = keyof typeof PUFF;
 const puffM = (k: PuffK) => lam("puff" + k, () => ({ color: PUFF[k][0], emissive: new THREE.Color(PUFF[k][1]).multiplyScalar(PUFF[k][2]) }));
 class Puffs {
@@ -108,7 +109,7 @@ class Puffs {
   begin() { this.n = 0; for (const m of this.ms) m.visible = false; }
   put(p: V3, r: number, col: PuffK = "W", sy = 0.92) {
     if (r < 0.01 || this.n >= this.ms.length) return;
-    const m = this.ms[this.n++]; m.visible = true; m.position.set(...p); m.scale.set(r, r * sy, r); m.material = puffM(col);
+    const m = this.ms[this.n++]; m.visible = true; m.position.set(...p); m.scale.set(r, r * sy, r); m.material = puffM(col); (m.children[0] as THREE.Mesh).material = hullM(col === "G" ? "#5e586c" : "#2a2a44");
   }
 }
 
@@ -121,7 +122,10 @@ export class Hero {
   constructor() {
     this.car.add(this.body, this.wR, this.wR2, this.wF, this.fly, this.wire, this.garter, this.brake, this.lining);
     this.wR.position.set(RW[0], RW[1], 0.64); this.wR2.position.set(RW[0], RW[1], -0.64); this.wF.position.set(FW[0], FW[1], 0); this.fly.position.set(-1.12, 0.5, 0.1);
-    this.stream = new THREE.Mesh(cyl(0.035, 0.055, 1, 12).translate(0, -0.5, 0), puffM("B")); this.stream.layers.set(NOINK); const o = new THREE.Mesh(this.stream.geometry, hullM("#2a2a44")); o.scale.set(1.4, 1, 1.4); o.layers.set(NOINK); this.stream.add(o);
+    { // the pour: from the bucket's lip in a bow down into the neck of the tank
+      const bow = new THREE.CatmullRomCurve3([V(-1.1, 1.87, 0.42), V(-1.0, 1.9, 0.38), V(-0.88, 1.82, 0.29), V(-0.81, 1.66, 0.22), V(-0.8, 1.5, 0.2)]);
+      this.stream = new THREE.Mesh(new THREE.TubeGeometry(bow, 24, 0.045, 12), puffM("B")); this.stream.layers.set(NOINK); const o = new THREE.Mesh(new THREE.TubeGeometry(bow, 24, 0.062, 12), hullM("#2a2a44")); o.layers.set(NOINK); this.stream.add(o);
+    }
     this.group.add(this.car, this.bucket, this.stream, this.hay, this.now, this.lit, this.step, this.puffs.g); this.lit.position.set(...VILL);
     this.group.traverse((q) => { const m = q as THREE.Mesh; if (m.isMesh) { m.castShadow = !m.layers.isEnabled(NOINK); m.receiveShadow = true; } });
     this.all = [this.car, this.bucket, this.stream, this.hay, this.now, this.lit, this.step];
@@ -147,14 +151,14 @@ export class Hero {
     const trail = (x: number, y: number, z: number, col: PuffK, gap: number, life: number, r: number, back: number, up: number, f0 = -999, seed = 0, local = false) => {
       for (let k = Math.floor(f / gap); k * gap > f - life; k--) {
         const b = k * gap; if (b < f0) break;
-        const u = (f - b) / life, q = carAt(crowd, local ? f : b), rr = r * (0.35 + 0.95 * Math.sqrt(u)) * (1 - u * u * 0.95) * (0.75 + 0.5 * hash(k, seed));
+        const u = (f - b) / life, q = carAt(crowd, local ? f : b), rr = r * (0.35 + 0.95 * Math.sqrt(u)) * (1 - u * u * 0.95) * (0.5 + 0.9 * hash(k, seed));
         const ql = Math.cos(q.pitch), qs = Math.sin(q.pitch);
-        this.puffs.put([q.p[0] + x * ql - y * qs - back * u + (hash(k, seed + 1) - 0.5) * 0.25 * u, q.p[1] + x * qs + y * ql + up * u, q.p[2] + z + (hash(k, seed + 2) - 0.5) * 0.3 * u], rr, col);
+        this.puffs.put([q.p[0] + x * ql - y * qs - back * u + (hash(k, seed + 1) - 0.5) * 0.25 * u, q.p[1] + x * qs + y * ql + up * u * (0.55 + 0.9 * hash(k, seed + 5)), q.p[2] + z + (hash(k, seed + 2) - 0.5) * 0.3 * u], rr, col);
       }
     };
     switch (crowd) {
       case "hook": trail(-1.75, 0.5, 0, "G", 4, 30, 0.2, 1.1, 0.75); break;
-      case "leave": if (f > 430) trail(-1.75, 0.55, 0, "G", 1, 34, 0.3, 0.7, 1.5, 432); break;
+      case "leave": if (f > 430) trail(-1.75, 0.55, 0, "G", 2, 30, 0.34, 0.6, 2.0, 432); break;
       case "wide": trail(-1.75, 0.5, 0, "G", 3, 46, 0.3, 1.2, 2.0); break;
       case "tests": {
         this.put(this.hay, A(YARD, [1.72 + 0.1 * smooth((f - 552) / 5), 0, 0.9]), 1, -0.06 * Math.max(0, Math.sin((f - 552) * 0.4)) * Math.exp(-Math.max(0, f - 552) / 8)); trail(-1.75, 0.5, 0, "G", 4, 26, 0.18, 0.9, 0.7);
@@ -167,8 +171,8 @@ export class Hero {
       case "thirsty": trail(-1.0, 1.6, 0, "W", 5, 34, 0.15, 0.8, 1.1, -999, 2); trail(-1.75, 0.5, 0, "G", 6, 24, 0.14, 0.6, 0.5); break;
       case "fill": {
         this.put(this.step, A(VILL, [-1.42, 0, 0.62])); const on = smooth((f - W.fill + 6) / 8), e = smooth((f - W.stop - 2) / 8);
-        this.put(this.bucket, A(VILL, [-1.1, 1.92, 0.42]), 1, -0.3 - 1.5 * on * (1 - e));
-        if (on > 0.5 && e < 0.6) { this.put(this.stream, A(VILL, [-0.88, 1.86, 0.3])); this.stream.scale.set(1 + 0.2 * Math.sin(f * 1.3), 0.36, 1); for (let k = 0; k < 5; k++) { const u = (f / 10 + k / 5) % 1, a = hash(k, 2) * TAU; this.puffs.put(A(VILL, [-0.8 + Math.cos(a) * 0.26 * u, 1.55 + 0.5 * u - 0.9 * u * u, 0.25 + Math.sin(a) * 0.2 * u]), 0.035 * (1.1 - u), "B"); } }
+        this.put(this.bucket, A(VILL, [-1.17, 2.06, 0.42]), 1, -0.3 - 1.5 * on * (1 - e));
+        if (on > 0.5 && e < 0.6) { this.put(this.stream, VILL); for (let k = 0; k < 5; k++) { const u = (f / 10 + k / 5) % 1, a = hash(k, 2) * TAU; this.puffs.put(A(VILL, [-0.8 + Math.cos(a) * 0.26 * u, 1.55 + 0.5 * u - 0.9 * u * u, 0.25 + Math.sin(a) * 0.2 * u]), 0.035 * (1.1 - u), "B"); } }
         break;
       }
       case "boil": {

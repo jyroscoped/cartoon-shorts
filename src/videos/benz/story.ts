@@ -58,7 +58,7 @@ export type Crowd = "hook" | "sneak" | "proud" | "nobody" | "paid" | "leave" | "
 /** pool: a lit room by day; storm: unused here (world.ts reads it) */
 export type ShotDef = { id: number; a: number; b: number; light: Light; crowd: Crowd; sunAz?: number; sunEl?: number; pool?: number; storm?: number };
 export const SHOTS: ShotDef[] = [
-  { id: 1, a: 0, b: 46, light: "golden", crowd: "hook", sunAz: 112, sunEl: 22 },
+  { id: 1, a: 0, b: 46, light: "golden", crowd: "hook", sunAz: 128, sunEl: 22 },
   { id: 2, a: 46, b: 138, light: "golden", crowd: "sneak", sunAz: 128, sunEl: 24 },
   { id: 3, a: 138, b: 238, light: "day", crowd: "proud", sunAz: 125, sunEl: 42 },
   { id: 4, a: 238, b: 273, light: "day", crowd: "nobody", sunAz: 125, sunEl: 42 },
@@ -109,7 +109,7 @@ export const Yd = R(YARD), Vl = R(VILL), Sh = R(SHOP), Hm = R(HOME);
 export const Rd = (x: number, dy = 0, z = 0): V3 => [ROAD[0] + x, ROAD[1] + roadY(x) + dy, ROAD[2] + z];
 /** where the car stands in each shot: ground point under its middle, its pitch, and how far its wheels have rolled */
 export type CarPose = { p: V3; pitch: number; run: number; on: boolean };
-const onRoad = (x: number): CarPose => ({ p: Rd(x), pitch: roadPitch(x), run: x, on: true });
+const onRoad = (x: number): CarPose => ({ p: Rd(x, 0.045), pitch: roadPitch(x), run: x, on: true });
 const onYard = (x: number, z = 0): CarPose => ({ p: Yd([x, 0, z]), pitch: 0, run: x, on: true });
 const inVill = (x: number, z = 0): CarPose => ({ p: Vl([x, 0, z]), pitch: 0, run: x, on: true });
 export const carAt = (crowd: Crowd, f: number): CarPose => {
@@ -189,7 +189,7 @@ const ride = (cr: Crowd, f0: number, dp: V3, dl: V3, fov: number, roll = 0, rate
 };
 const CAMS: Record<number, Key[]> = {
   // 1 the car comes chugging at dawn; 2 past the sleeping husband
-  1: [{ f: 0, s: ride("hook", 0, [2.6, 1.8, 6.6], [0.0, 1.15, 0], 48, -0.04, 0.003, 0.007) }],
+  1: [{ f: 0, s: ride("hook", 0, [1.3, 1.8, 7.0], [0.0, 1.15, 0], 48, -0.04, 0.003, 0.007) }],
   2: [{ f: 46, cut: true, s: cam(46, Yd([0.0, 1.9, 9.0]), Yd([-0.6, 1.6, 0]), 48, 0.03, 0.002, 0.005) }],
   // 3-4 a car nobody wants
   3: [{ f: 138, cut: true, s: cam(138, Yd([-0.6, 1.8, 8.4]), Yd([0.25, 1.5, 0]), 48, -0.03, 0.002, 0.005) }],
@@ -198,12 +198,12 @@ const CAMS: Record<number, Key[]> = {
   5: [{ f: 273, cut: true, s: cam(273, Hm([0.5, 1.6, 2.7]), Hm([0.0, 1.35, -0.9]), 46, -0.03, 0.0024, 0.006) }],
   6: [{ f: 361, s: cam(361, Yd([-0.4, 1.8, 8.6]), Yd([-0.05, 1.5, 0]), 48, 0.03, 0.002, 0.005) }],
   // 7 sixty-six miles; 8 a short test
-  7: [{ f: 470, cut: true, s: crane(470, Rd(0, 2.4, 12), Rd(4, 4.6, 19), Rd(3, 1.3, 0), [ROAD[0] + 8.2, ROAD[1] + 3.6, ROAD[2]], 50, 50, -0.02) }],
+  7: [{ f: 470, cut: true, s: crane(470, Rd(0, 2.4, 12), Rd(5, 3.4, 14), Rd(3, 1.3, 0), [ROAD[0] + 7.6, ROAD[1] + 2.5, ROAD[2]], 50, 50, -0.02) }],
   8: [{ f: 524, cut: true, s: cam(524, Yd([0.8, 1.8, 8.4]), Yd([0.3, 1.35, 0.8]), 48, 0.04, 0.0024, 0.006) }],
   // 9-11 the fuel pipe and the wire
   9: [{ f: 571, s: ride("pipe", 571, [-0.3, 1.7, 6.9], [-0.15, 1.25, 0], 48, -0.03) }],
-  10: [{ f: 632, cut: true, s: cam(632, Rd(8 - 0.9, 1.6, 5.4), Rd(8 - 1.02, 1.16, 0.4), 44, 0.04, 0.003, 0.008) }],
-  11: [{ f: 677, cut: true, s: cam(677, Rd(8 - 1.5, 1.55, 5.3), Rd(8 - 1.12, 1.14, 0.4), 44, -0.04, 0.0026, 0.006) }],
+  10: [{ f: 632, cut: true, s: cam(632, Rd(8 - 0.95, 1.6, 6.9), Rd(8 - 1.12, 1.2, 0.4), 44, 0.04, 0.0026, 0.006) }],
+  11: [{ f: 677, cut: true, s: cam(677, Rd(8 - 1.4, 1.55, 7.2), Rd(8 - 1.2, 1.2, 0.4), 44, -0.04, 0.002, 0.005) }],
   // 12 up the hill; 13 down the hill
   12: [{ f: 760, cut: true, s: ride("push", 760, [-0.6, 1.5, 8.8], [-0.75, 1.1, 0], 48, -0.06) }],
   13: [{ f: 845, cut: true, s: ride("down", 845, [0.6, 1.5, 8.4], [-0.35, 1.15, 0], 48, 0.06, 0.003, 0.008) }],
@@ -222,7 +222,7 @@ const CAMS: Record<number, Key[]> = {
   25: [{ f: 1746, s: cam(1746, Hm([0.25, 1.6, 3.8]), Hm([0.03, 1.2, -0.9]), 48, -0.03, 0.002, 0.005) }],
   // 26 the pharmacy; 27 the first gas station
   26: [{ f: 1811, cut: true, s: cam(1811, Sh([0.3, 1.6, 3.7]), Sh([-0.02, 1.3, -0.9]), 47, 0.03, 0.0024, 0.006) }],
-  27: [{ f: 1882, s: crane(1882, Vl([7.6, 1.8, 7.4]), Vl([5.8, 2.8, 12.6]), Vl([7.2, 1.5, 0]), Vl([6.15, 2.1, 0]), 48, 80, 0.02) }],
+  27: [{ f: 1882, s: crane(1882, Vl([7.0, 1.8, 9.0]), Vl([5.8, 2.8, 12.6]), Vl([6.8, 1.5, 0]), Vl([6.15, 2.1, 0]), 48, 80, 0.02) }],
 };
 
 // impact kicks: image offset flips sign every frame, decays to 0 in 7 f
@@ -249,7 +249,7 @@ export const camAt = (id: number, f: number): Cam => {
 export type Dof = { f: number; dur?: number; cInf: number; focus?: (f: number) => V3 };
 export const DOF: Dof[] = [
   { f: 0, cInf: 8 }, { f: 46, cInf: 5 }, { f: 238, cInf: 11 }, { f: 273, cInf: 11 }, { f: 361, cInf: 5 }, { f: 470, cInf: 1 }, { f: 524, cInf: 6 }, { f: 571, cInf: 9 }, { f: 632, cInf: 13 }, { f: 760, cInf: 6 },
-  { f: 845, cInf: 7 }, { f: 925, cInf: 7 }, { f: 1044, cInf: 11 }, { f: 1100, cInf: 7 }, { f: 1175, cInf: 11 }, { f: 1519, cInf: 10 }, { f: 1582, cInf: 9 }, { f: 1636, cInf: 4 }, { f: 1708, cInf: 11 }, { f: 1882, cInf: 4 },
+  { f: 845, cInf: 7 }, { f: 925, cInf: 7 }, { f: 1044, cInf: 11 }, { f: 1100, cInf: 7 }, { f: 1175, cInf: 11 }, { f: 1519, cInf: 10 }, { f: 1582, cInf: 9 }, { f: 1636, cInf: 4 }, { f: 1708, cInf: 11 }, { f: 1746, cInf: 2 }, { f: 1811, cInf: 8 }, { f: 1882, cInf: 4 },
 ];
 export const dofAt = (f: number) => {
   let i = 0; while (i + 1 < DOF.length && f >= DOF[i + 1].f) i++;
@@ -263,6 +263,8 @@ export type Fg = { a: number; b: number; kit: string; pos: V3; s?: number; yaw?:
 export const FOREGROUND: Fg[] = [
   { a: 46, b: 138, kit: "pots", pos: [YARD[0] + 1.25, D0, YARD[2] + 4.2], s: 1, yaw: 0.2 },
   { a: 138, b: 238, kit: "pots", pos: [YARD[0] - 1.55, D0, YARD[2] + 4.3], s: 1, yaw: 0.6 },
+  { a: 470, b: 524, kit: "flowers", pos: [ROAD[0] + 4.2, D0, ROAD[2] + 6.4], s: 1.5, yaw: 0.2 },
+  { a: 470, b: 524, kit: "flowers", pos: [ROAD[0] + 7.6, D0, ROAD[2] + 7.0], s: 1.3, yaw: 1.2 },
   { a: 571, b: 632, kit: "flowers", pos: [ROAD[0] + 8.5, D0, ROAD[2] + 3.4], s: 1, yaw: 0.2 },
   { a: 1100, b: 1175, kit: "flowers", pos: [VILL[0] - 1.55, D0, VILL[2] + 4.0], s: 1, yaw: 0.2 },
   { a: 1582, b: 1641, kit: "flowers", pos: [ROAD[0] + 165.6, D0, ROAD[2] + 3.2], s: 1, yaw: 0.8 },
