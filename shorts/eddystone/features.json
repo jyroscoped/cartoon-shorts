@@ -1,0 +1,33 @@
+{
+  "name": "eddystone",
+  "title": "The Lighthouse That Outlived Its Rock",
+  "title_words": 6,
+  "hook": "This lighthouse was so strong that the rock underneath it gave up first.",
+  "hook_words": 13,
+  "ending": "It's still out there, right next to its replacement, refusing to leave.",
+  "lines": 21,
+  "script_words": 253,
+  "duration_s": 68.2,
+  "wps": 3.77,
+  "verifier_r1": 6.3,
+  "verifier_r2": null,
+  "labels": {
+    "hook_type": "surprising-claim",
+    "title_style": "paradox",
+    "ending_type": "absurd-fact",
+    "year": 1759,
+    "place": "Plymouth, England",
+    "mechanism": "interlocking dovetailed stones share the load: to move one, a wave has to move the whole ring",
+    "danger_or_death": false,
+    "animal_character": false,
+    "thumb_source": "frame",
+    "thumb_subject": "landmark",
+    "thumb_face_emotion": "none",
+    "thumb_text": "none",
+    "thumb_palette": "cool",
+    "variant": "v1",
+    "payoff_s": 38.9,
+    "first_frame_subject": "a red and white striped lighthouse on a rock in a storm, a wave rising in front of it",
+    "hook_words": 13
+  }
+}

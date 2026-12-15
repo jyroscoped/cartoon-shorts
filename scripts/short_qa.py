@@ -47,6 +47,8 @@ med = np.array([np.median(diff[max(0, i - 8):i + 9]) for i in range(len(diff))])
 pops = [i + 1 for i in range(len(diff)) if diff[i] > 3 * med[i] + 1.0 and (i + 1) not in planned]
 black = [i for i in range(n) if stats["mean"][i] < 0.04]
 white = [i for i in range(n) if stats["mean"][i] > 0.93 and i not in planned]
+# one flat colour over the whole frame (a camera inside a wall): seen on eddystone, 13 plum frames that "black" missed
+flat = [i for i in range(n) if stats["std"][i] < 0.06 and i not in planned]
 frozen, run_start = [], None
 for i in range(len(diff)):
     if diff[i] < 0.02:
@@ -54,7 +56,7 @@ for i in range(len(diff)):
     else:
         if run_start is not None and i - run_start >= 12: frozen.append((run_start, i))
         run_start = None
-R.append(f"FRAMES {n}; black {black[:20]}; unplanned white {white[:20]}; frozen spans >=12f {frozen[:20]}")
+R.append(f"FRAMES {n}; black {black[:20]}; unplanned white {white[:20]}; flat colour {flat[:20]}; frozen spans >=12f {frozen[:20]}")
 R.append(f"POPS (unplanned frame-diff spikes > 3x local median): {pops[:40]}")
 R.append(f"MOTION mean diff {diff.mean():.2f}; frames with diff<0.3 (held): {int((diff < 0.3).sum())} ({(diff < 0.3).mean() * 100:.0f}%)")
 

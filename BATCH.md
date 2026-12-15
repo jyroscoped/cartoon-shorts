@@ -26,7 +26,7 @@ Nothing on the ladder; no change made. The batch varies hook type, title style a
 |---|---|---|---|---|---|
 | goddard | The Apology That Took 49 Years | year-opener | statement | number-fact | 254 |
 | eddystone | The Lighthouse That Outlived Its Rock | surprising-claim | paradox | absurd-fact | 253 |
-| benz | Mom Took the Car | question | character | callback-twist | 257 |
+| benz | Mom Took the Car | question | character | callback-twist | 255 |
 
 Status: approved by score (FULL AUTO, auto mode) on 2026-12-15. Ready for BATCH BUILD.
 
@@ -34,5 +34,5 @@ Status: approved by score (FULL AUTO, auto mode) on 2026-12-15. Ready for BATCH 
 | # | name | title | composition | branch | status |
 |---|---|---|---|---|---|
 | 1 | goddard | The Apology That Took 49 Years | GoddardShort | short/goddard | done: `out/goddard/final.mp4`; NOT uploaded (YouTube upload limit); thumbnail frame 145 |
-| 2 | eddystone | The Lighthouse That Outlived Its Rock | EddystoneShort | short/eddystone | building |
-| 3 | benz | Mom Took the Car | BenzShort | short/benz | todo |
+| 2 | eddystone | The Lighthouse That Outlived Its Rock | EddystoneShort | short/eddystone | done: `out/eddystone/final.mp4`; NOT uploaded (YouTube upload limit); thumbnail frame 1112 |
+| 3 | benz | Mom Took the Car | BenzShort | short/benz | building |

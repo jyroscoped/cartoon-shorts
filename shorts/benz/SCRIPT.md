@@ -33,7 +33,7 @@ Kept out on purpose: the visit to her mother (not in the pages read), the exact 
 3. In 1888, in Germany, Karl Benz had built a car, but nobody wanted one.
 4. His wife Bertha had paid for most of it, and she was done waiting.
 5. So at dawn one morning, she and her two teenage sons took the car.
-6. They were going sixty-six miles. Until then, cars had only done short tests.
+6. They were going sixty-six miles. Cars had only done short tests.
 7. First, the fuel pipe got blocked. She poked it clean with her hatpin.
 8. Then a wire needed insulating. She used her garter.
 9. The hills were too steep, so the boys got out and pushed.
@@ -52,4 +52,4 @@ Kept out on purpose: the visit to her mother (not in the pages read), the exact 
 22. And the fuel? She'd bought it on the way, at a pharmacy.
 23. Today, it's known as the first gas station in the world.
 
-Word count: 257 (est. 69.5 s at 3.7 w/s).
+Word count: 255 (voice 65.6 s, 3.9 w/s).
