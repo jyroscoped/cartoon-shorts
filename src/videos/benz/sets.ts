@@ -271,7 +271,8 @@ const buildYard = (root: THREE.Object3D, kit: Kit) => {
   b.add(boxGeo(V(-60, -0.6, -60), V(60, 0, 40), 5), cobbles(), m);
   const hx = 0.6, hw = 7.2, hh = 5.6, col = "#f6dfae", x0 = hx - hw / 2, x1 = hx + hw / 2;
   timbered(b, m, hx, hw, hh, YZ, 6, col, "#b4533a", false);
-  box(b, m, x0, 0, YZ - 0.2, KW[0], hh, YZ, plaster(col), 3); box(b, m, KW[1], 0, YZ - 0.2, x1, hh, YZ, plaster(col), 3); box(b, m, KW[0], 0, YZ - 0.2, KW[1], KW[2], YZ, plaster(col), 3); box(b, m, KW[0], KW[3], YZ - 0.2, KW[1], hh, YZ, plaster(col), 3);
+  // the wall round the window; its only upright seams end behind the middle beam (y 2.8)
+  box(b, m, x0, 0, YZ - 0.2, KW[0], 2.8, YZ, plaster(col), 3); box(b, m, KW[1], 0, YZ - 0.2, x1, 2.8, YZ, plaster(col), 3); box(b, m, KW[0], 0, YZ - 0.2, KW[1], KW[2], YZ, plaster(col), 3); box(b, m, x0, 2.8, YZ - 0.2, x1, hh, YZ, plaster(col), 3); box(b, m, KW[0], KW[3], YZ - 0.2, KW[1], 2.8, YZ, plaster(col), 3);
   // the room behind the open window, its frame, sill, pillow, curtains and open casements
   box(b, m, KW[0] - 1, 0, YZ - 2.2, KW[1] + 1, 3.4, YZ - 2.1, lam("bedroom", () => ({ color: "#5c5a86" }))); box(b, m, KW[0] - 0.4, KW[2] - 0.3, YZ - 1.4, KW[1] + 0.4, KW[2] - 0.25, YZ - 0.2, woodD());
   for (const [a, c, d, e] of [[KW[0] - 0.1, KW[0], KW[2] - 0.1, KW[3] + 0.1], [KW[1], KW[1] + 0.1, KW[2] - 0.1, KW[3] + 0.1], [KW[0] - 0.1, KW[1] + 0.1, KW[3], KW[3] + 0.1]] as const) box(b, m, a, d, YZ - 0.2, c, e, YZ + 0.07, trimW());
@@ -323,7 +324,8 @@ const buildVillage = (root: THREE.Object3D, kit: Kit) => {
   // street lanterns, barrels, pots, a church tower and hills behind
   for (const x of [-8.4, 3.7, 10.0, 16.4]) { b.add(new THREE.CylinderGeometry(0.05, 0.08, 2.9, 12).translate(x, 1.45, -3.4), iron(), m); b.add(new THREE.BoxGeometry(0.26, 0.36, 0.26).translate(x, 3.05, -3.4), glow("street", "#ffd58a", 1.3), m); b.add(new THREE.ConeGeometry(0.26, 0.2, 4).rotateY(Math.PI / 4).translate(x, 3.33, -3.4), iron(), m); }
   for (const [x, z, s] of [[-8.0, -4.4, 1], [-7.5, -4.2, 0.8], [2.9, -4.4, 1], [15.7, -4.4, 1]] as const) barrel(b, m, x, z, 0, s); for (const [x, k] of [[-3.0, 0], [4.35, 2], [9.4, 3], [10.7, 0], [-9.1, 2]] as const) pot(b, m, x, -4.55, 1.05, r, k);
-  b.add(boxGeo(V(-2.2, 0, -26), V(2.2, 15, -22), 3), plaster("#f0e6d4"), m); b.add(new THREE.ConeGeometry(3.4, 9, 4).rotateY(Math.PI / 4).translate(0, 19.5, -24), roofT("#6a6472"), m); b.add(new THREE.CylinderGeometry(1.1, 1.1, 0.12, 30).rotateX(Math.PI / 2).translate(0, 12.4, -21.96), trimW(), m); tubeB(b, m, [0, 12.4, -21.85], [0.1, 13.2, -21.85], 0.07, 0.05, iron(), 8); tubeB(b, m, [0, 12.4, -21.85], [0.55, 12.2, -21.85], 0.07, 0.05, iron(), 8);
+  b.add(boxGeo(V(-2.2, 0, -26), V(2.2, 15, -22), 3), plaster("#f0e6d4"), m); b.add(new THREE.ConeGeometry(3.4, 9, 4).rotateY(Math.PI / 4).translate(0, 19.5, -24), roofT("#6a6472"), m); b.add(new THREE.CylinderGeometry(1.1, 1.1, 0.12, 30).rotateX(Math.PI / 2).translate(0, 12.4, -21.96), trimW(), m); tubeB(b, m, [0, 12.4, -21.85], [0.68, 12.8, -21.85], 0.07, 0.05, iron(), 8); tubeB(b, m, [0, 12.4, -21.85], [-0.45, 12.67, -21.85], 0.08, 0.06, iron(), 8); // ten past ten, with hour marks: never an L
+  for (let k = 0; k < 12; k++) { const a = (k / 12) * TAU; tubeB(b, m, [Math.cos(a) * 0.86, 12.4 + Math.sin(a) * 0.86, -21.86], [Math.cos(a) * 1.0, 12.4 + Math.sin(a) * 1.0, -21.86], 0.04, 0.04, iron(), 6); }
   for (let k = 0; k < 14; k++) prop(b, kit, ["tree_default", "tree_oak"][k % 2], VILL[0] - 40 + k * 6 + r() * 3, D0, VILL[2] - 16 - r() * 8, 7 + r() * 3, r() * 6);
   for (const [x, w, h] of [[-90, 110, 26], [70, 130, 32]] as const) b.add(new THREE.SphereGeometry(1, 40, 16).scale(w, h, 50).translate(x, -4, -150), hillG("#86a866"), m);
   b.build(root, true);

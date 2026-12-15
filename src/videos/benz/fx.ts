@@ -42,6 +42,10 @@ export const fxSay = (p: Pen, pop: number, kind: string, t = 0) => popIn(p, pop,
 export const fxSnore = (p: Pen, s: number) => { const r = 24 + 62 * s; p.ell(40 + r, 160 - r, r, r, "#bfe6f6", 7); p.ell(40 + r * 1.35, 160 - r * 1.35, r * 0.2, r * 0.26, "#ffffff", 0); };
 /** an arm reaching forward to the steering crank (200 x 200) */
 export const fxArm = (p: Pen, col: string) => { const a: P2[] = [[14, 66], [72, 150], [138, 136]]; p.line(a, INK, 24, false); p.line(a, col, 13, false); p.ell(146, 134, 13, 13, INK, 0); };
+/** a straight arm with its hand at the right end (300 x 100), laid from a shoulder to whatever it holds */
+export const fxReach = (p: Pen, col: string) => { const a: P2[] = [[16, 46], [150, 58], [276, 50]]; p.line(a, INK, 26, false); p.line(a, col, 14, false); p.ell(278, 50, 15, 15, INK, 0); };
+/** today's driver behind the side window (200 x 200) */
+export const fxDriver = (p: Pen) => { p.ell(100, 104, 70, 74, "#c88a5c", 10); p.poly([[30, 92], [40, 46], [84, 22], [134, 28], [168, 66], [170, 94], [120, 62], [66, 64]], "#2a2226", 8); p.ell(96, 104, 8, 12, INK, 0); p.ell(142, 104, 8, 12, INK, 0); p.poly([[92, 134], [148, 134], [138, 156], [104, 156]], "#ffffff", 6); };
 /** one gold coin turning (120 x 120) */
 export const fxCoin = (p: Pen, c: number) => { const w = Math.max(0.16, Math.abs(c)); p.ell(60, 60, 46 * w, 46, "#f0b840", 8); if (w > 0.4) p.ell(60, 60, 30 * w, 30, "#ffd76a", 5); };
 /** her purse (300 x 300), open = 0..1 */
@@ -97,7 +101,7 @@ export const fxBottle = (p: Pen, pop: number, full = 1) => popIn(p, pop, 80, 200
 type Mouth = "flat" | "grin" | "strain" | "o";
 const face = (p: Pen, x: number, y: number, s: number, m: Mouth, shut = false) => {
   for (const q of [-1, 1]) {
-    if (shut) p.line([[x + q * 40 * s - 18 * s, y - 16 * s], [x + q * 40 * s + 12 * s * q * -1, y - 6 * s], [x + q * 40 * s - 18 * s, y + 4 * s]].map(([a, b]) => [q > 0 ? a : 2 * (x + q * 40 * s) - a, b] as P2), INK, 9 * s, false);
+    if (shut) p.line([[x + q * 57 * s, y - 24 * s], [x + q * 27 * s, y - 8 * s], [x + q * 57 * s, y + 8 * s]], INK, 9 * s, false); // squeezed shut: > <
     else p.ell(x + q * 40 * s, y - 8 * s, 11 * s, 16 * s, INK, 0);
   }
   if (m === "flat") p.line([[x - 22 * s, y + 42 * s], [x + 22 * s, y + 42 * s]], INK, 9 * s, false);

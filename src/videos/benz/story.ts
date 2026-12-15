@@ -198,7 +198,7 @@ const CAMS: Record<number, Key[]> = {
   5: [{ f: 273, cut: true, s: cam(273, Hm([0.5, 1.6, 2.7]), Hm([0.0, 1.35, -0.9]), 46, -0.03, 0.0024, 0.006) }],
   6: [{ f: 361, s: cam(361, Yd([-0.4, 1.8, 8.6]), Yd([-0.05, 1.5, 0]), 48, 0.03, 0.002, 0.005) }],
   // 7 sixty-six miles; 8 a short test
-  7: [{ f: 470, cut: true, s: crane(470, Rd(0, 2.4, 12), Rd(5, 3.4, 14), Rd(3, 1.3, 0), [ROAD[0] + 7.6, ROAD[1] + 2.5, ROAD[2]], 50, 50, -0.02) }],
+  7: [{ f: 470, cut: true, s: crane(470, Rd(0, 2.4, 12), Rd(5, 3.4, 14), Rd(3, 1.3, 0), [ROAD[0] + 7.6, ROAD[1] + 3.3, ROAD[2]], 50, 50, -0.02) }],
   8: [{ f: 524, cut: true, s: cam(524, Yd([0.8, 1.8, 8.4]), Yd([0.3, 1.35, 0.8]), 48, 0.04, 0.0024, 0.006) }],
   // 9-11 the fuel pipe and the wire
   9: [{ f: 571, s: ride("pipe", 571, [-0.3, 1.7, 6.9], [-0.15, 1.25, 0], 48, -0.03) }],
@@ -222,7 +222,7 @@ const CAMS: Record<number, Key[]> = {
   25: [{ f: 1746, s: cam(1746, Hm([0.25, 1.6, 3.8]), Hm([0.03, 1.2, -0.9]), 48, -0.03, 0.002, 0.005) }],
   // 26 the pharmacy; 27 the first gas station
   26: [{ f: 1811, cut: true, s: cam(1811, Sh([0.3, 1.6, 3.7]), Sh([-0.02, 1.3, -0.9]), 47, 0.03, 0.0024, 0.006) }],
-  27: [{ f: 1882, s: crane(1882, Vl([7.0, 1.8, 9.0]), Vl([5.8, 2.8, 12.6]), Vl([6.8, 1.5, 0]), Vl([6.15, 2.1, 0]), 48, 80, 0.02) }],
+  27: [{ f: 1882, s: crane(1882, Vl([7.0, 1.8, 9.0]), Vl([5.3, 2.6, 14.4]), Vl([6.8, 1.5, 0]), Vl([5.65, 3.1, 0]), 48, 60, 0.02) }],
 };
 
 // impact kicks: image offset flips sign every frame, decays to 0 in 7 f
@@ -263,8 +263,6 @@ export type Fg = { a: number; b: number; kit: string; pos: V3; s?: number; yaw?:
 export const FOREGROUND: Fg[] = [
   { a: 46, b: 138, kit: "pots", pos: [YARD[0] + 1.25, D0, YARD[2] + 4.2], s: 1, yaw: 0.2 },
   { a: 138, b: 238, kit: "pots", pos: [YARD[0] - 1.55, D0, YARD[2] + 4.3], s: 1, yaw: 0.6 },
-  { a: 470, b: 524, kit: "flowers", pos: [ROAD[0] + 4.2, D0, ROAD[2] + 6.4], s: 1.5, yaw: 0.2 },
-  { a: 470, b: 524, kit: "flowers", pos: [ROAD[0] + 7.6, D0, ROAD[2] + 7.0], s: 1.3, yaw: 1.2 },
   { a: 571, b: 632, kit: "flowers", pos: [ROAD[0] + 8.5, D0, ROAD[2] + 3.4], s: 1, yaw: 0.2 },
   { a: 1100, b: 1175, kit: "flowers", pos: [VILL[0] - 1.55, D0, VILL[2] + 4.0], s: 1, yaw: 0.2 },
   { a: 1582, b: 1641, kit: "flowers", pos: [ROAD[0] + 165.6, D0, ROAD[2] + 3.2], s: 1, yaw: 0.8 },

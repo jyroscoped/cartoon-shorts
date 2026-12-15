@@ -4,7 +4,7 @@
 // blob. Effects are unlit cards. Cards, effects and blobs live on the NOINK layer so the world ink pass never outlines them.
 import * as THREE from "three";
 import { Pen, bodyFront, bodySide, fxShadow, fxContact, fxBurst, SKINS, Outfit, Expr, FrontOpts, SideOpts } from "../../engine/toon";
-import { sparkle, fxSay, fxArm, fxSnore, fxCoin, fxPurse, fxPin, fxSpark, fxDrop, fxTelegram, fxList, fxBottle, fxHide, fxBrake, fxHeat, fxJam, fxJacket } from "./fx";
+import { sparkle, fxSay, fxArm, fxReach, fxDriver, fxSnore, fxCoin, fxPurse, fxPin, fxSpark, fxDrop, fxTelegram, fxList, fxBottle, fxHide, fxBrake, fxHeat, fxJam, fxJacket } from "./fx";
 import { FPS, D0, SHOTS, V3, clamp01, W, CARD_AT, VILL, Crowd, carAt, carPt, bobAt, Yd, Vl, Sh, Hm, Rd } from "./story";
 import { hgt } from "./sets";
 import { NOINK } from "../../engine/ink";
@@ -310,13 +310,18 @@ const sayAt = (out: Stage, cam: CamInfo, f: number, f0: number, f1: number, kind
 const stand = (out: Stage, cam: CamInfo, w: Who, at: V3, t: number, expr: Expr, more: Partial<FrontOpts> = {}, swaps: number[] = [], near = 1.0, scale = 1, noBlob = false) =>
   add(out, cam, w, at, { mode: "stand", expr, blink: lidAt(t, w.i, swaps.map((s) => s / FPS)), look: 0, ...more }, { near, scale, noBlob });
 /** someone in the car: the feet are hidden in the seat box; the card leans with the car on a hill */
-const SEAT: Record<string, V3> = { ber: [0.4, 0.4, -0.02], eug: [-0.5, 0.66, 0.06], ric: [-0.04, 0.8, -0.3], karl: [0.1, 0.38, 0] };
+const SEAT: Record<string, V3> = { ber: [0.4, 0.4, -0.02], eug: [-0.5, 0.66, 0.06], ric: [-0.04, 0.8, -0.3], karl: [0.4, 0.38, 0] };
 const KID = 1.08;
 const ride = (out: Stage, cam: CamInfo, crowd: Crowd, f: number, t: number, w: Who, expr: Expr, more: Partial<FrontOpts> = {}, swaps: number[] = []) =>
 {
   add(out, cam, w, carPt(crowd, f, SEAT[w.okey]), { mode: "stand", expr, blink: lidAt(t, w.i, swaps.map((s) => s / FPS)), look: 1, ...more }, { near: 1, scale: w === EUG || w === RIC ? KID : 1, noBlob: true, roll: carAt(crowd, f).pitch });
   // the hand on the steering crank
   const sl = w === BER ? "#c23f6c" : w === KARL ? "#3f6f9a" : ""; if (sl) fxAt(out, "steer" + sl, 200, 200, (p) => fxArm(p, sl), carPt(crowd, f, [0.7, 1.4, 0.34]), 0.46, 0.46, { rot: q(carAt(crowd, f).pitch, 60) });
+};
+/** an arm from a shoulder to what it holds, drawn just in front of its owner */
+const reach = (out: Stage, col: string, a: V3, b: V3) => {
+  const L = Math.hypot(b[0] - a[0], b[1] - a[1]) * 1.15;
+  fxAt(out, "reach" + col, 300, 100, (p) => fxReach(p, col), [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, Math.max(a[2], b[2])], L, 0.135, { rot: q(Math.atan2(b[1] - a[1], b[0] - a[0]), 90) });
 };
 /** Karl asleep at his window, snoring */
 const sleeping = (out: Stage, cam: CamInfo, f: number) => {
@@ -366,7 +371,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
       const op = q(smooth01((f - W.paid + 6) / 8) * (1 - smooth01((f - W.done + 2) / 6)), 10); fxAt(out, `purse${op}`, 300, 300, (p) => fxPurse(p, op), Hm([0.3, 0.98, -0.2]), 0.4);
       for (let k = 0; k < 9; k++) { // coins hop from the purse into a pile
         const u = clamp01((f - W.paid + 2 - k * 4) / 12); if (u <= 0) continue;
-        const ex = -0.14 - (k % 3) * 0.13, ey = 0.84 + Math.floor(k / 3) * 0.045, c = q(u < 1 ? Math.cos(u * 12) : 1, 8);
+        const ex = -0.14 - (k % 3) * 0.13, ey = 0.885 + Math.floor(k / 3) * 0.045, c = q(u < 1 ? Math.cos(u * 12) : 1, 8);
         fxAt(out, `coin${c}`, 120, 120, (p) => fxCoin(p, c), Hm([0.28 + (ex - 0.28) * u, 1.12 + (ey - 1.12) * u + 0.42 * Math.sin(Math.PI * u), -0.02 + 0.01 * k]), 0.13);
       }
       sayAt(out, cam, f, W.most - 4, W.done - 1, "car", at, t, 0.74, 0.3, 2.12);
@@ -381,16 +386,17 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
     case "pipe": { const bad = f >= W.blocked - 3 || f >= 606; trio(bad ? "shock" : "grin", bad ? "shock" : "laugh", bad ? "nervous" : "grin", { look: bad ? -1 : 1 }, { look: bad ? -1 : 1 }, { look: bad ? -1 : 1 }, [603]); break; }
     case "poke": { // the long pin goes into the end of the fuel pipe
       const k = Math.max(0, Math.sin((f - W.poked + 4) * 0.55)), in_ = f >= W.poked - 4 && f < W.clean + 4 ? 0.14 * k : 0, done = f >= W.clean - 2;
-      stand(out, cam, BER, Rd(8 - 0.38, 0, 1.12), t, f >= W.hatpin - 2 ? "grin" : done ? "smile" : "stern", { look: -1, wave: 0.15 }, [W.clean, W.hatpin]);
-      stand(out, cam, RIC, Rd(8 - 1.9, 0, 1.0), t, done ? "laugh" : "nervous", { look: 1 }, [W.clean], 1, KID);
+      stand(out, cam, BER, Rd(8 - 0.38, 0.05, 1.12), t, f >= W.hatpin - 2 ? "grin" : done ? "smile" : "stern", { look: -1 }, [W.clean, W.hatpin]);
+      stand(out, cam, RIC, Rd(8 - 1.9, 0.05, 1.0), t, done ? "laugh" : "nervous", { look: 1 }, [W.clean], 1, KID);
       const up = smooth01((f - W.clean - 2) / 10), g = 16; fxAt(out, `pin${g}`, 420, 120, (p) => fxPin(p, 1), Rd(8 - 0.86 - in_ - 0.16 * up, 1.38 + 0.34 * up, 0.95), 0.62, 0.177, { rot: q(Math.PI * 1 + 0.0 - 0.9 * up, 60) });
+      { const px = 8 - 0.86 - in_ - 0.16 * up + 0.22 * Math.cos(0.9 * up), py = 1.38 + 0.34 * up - 0.22 * Math.sin(0.9 * up); reach(out, "#c23f6c", Rd(8 - 0.52, 1.1, 1.24), Rd(px, py, 1.24)); }
       if (f >= W.hatpin - 1) glint(out, f, W.hatpin - 1, 14, Rd(8 - 0.9, 1.8, 1.0), 0.6);
       break;
     }
     case "wire": { // the bare wire sparks until a garter goes round it
       const on = f < W.garter - 1, a = f % 5 < 3;
-      stand(out, cam, BER, Rd(8 - 0.46, 0, 1.12), t, f >= W.garter - 2 ? "grin" : f >= W.used - 2 ? "smile" : "stern", { look: -1, wave: f >= W.used - 3 ? 0.2 : undefined }, [W.used, W.garter]);
-      stand(out, cam, EUG, Rd(8 - 2.05, 0, 1.0), t, f >= W.garter - 2 ? "laugh" : on ? "shock" : "smile", { look: 1, tilt: on ? shake(f, 684, 742, 4) : 0 }, [W.garter], 1, KID);
+      stand(out, cam, BER, Rd(8 - 0.46, 0.05, 1.12), t, f >= W.garter - 2 ? "grin" : f >= W.used - 2 ? "smile" : "stern", { look: -1, wave: f >= W.used - 3 ? 0.2 : undefined }, [W.used, W.garter]);
+      stand(out, cam, EUG, Rd(8 - 2.05, 0.05, 1.0), t, f >= W.garter - 2 ? "laugh" : on ? "shock" : "smile", { look: 1, tilt: on ? shake(f, 684, 742, 4) : 0 }, [W.garter], 1, KID);
       if (on && a && f >= 680) { const r = q(0.65 + 0.3 * hh(f, 2), 10), an = q(f * 1.3, 4); fxAt(out, `spark${r}|${an}`, 300, 300, (p) => fxSpark(p, r, an), Rd(8 - 1.22, 1.2 + bobAt(C, f), 0.66), 0.5); }
       if (f >= W.garter - 1) glint(out, f, W.garter - 1, 14, Rd(8 - 1.22, 1.22, 0.8), 0.9, "#ffd8e2");
       break;
@@ -399,7 +405,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
       const c = carAt(C, f), ph = q(((f - 760) / 22) % 1, 24), hv = 0.02 * Math.abs(Math.sin(f * 0.28));
       ride(out, cam, C, f, t, BER, f >= W.boys - 2 ? "grin" : "nervous", { look: f >= W.boys ? -1 : 1, wave: f >= W.boys - 4 ? wv(0.4, 0.5) : undefined }, [W.boys]);
       for (const [w, dx, dz, k] of [[RIC, -2.0, -0.35, 0.3], [EUG, -2.12, 0.5, 0]] as const) {
-        const x = c.run + dx, at = Rd(x, hv * k * 3, dz), e: Expr = f >= W.pushed - 2 ? "pained" : "stern";
+        const x = c.run + dx, at = Rd(x, 0.05 + hv * k * 3, dz), e: Expr = f >= W.pushed - 2 ? "pained" : "stern";
         add(out, cam, w, at, { mode: "stroll", phase: q((ph + k) % 1, 24), expr: e, look: 1 }, { near: 1, scale: KID, roll: c.pitch * 0.7, side: { dx: 1, dz: 0, so: { mode: "push", pose: 1, phase: q((ph + k) % 1, 24), stride: 0.4, expr: e } } });
         if (f >= W.out - 2) dropOver(`p${k}`, [at[0] - 0.24, at[1] + 1.5, at[2] + 0.2], W.out + k * 14, 0.2);
       }
@@ -422,7 +428,8 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
     }
     case "fill": {
       const ok = f >= W.fill - 2;
-      stand(out, cam, EUG, Vl([-1.42, 0.46, 0.64]), t, f >= W.stop - 2 ? "laugh" : ok ? "grin" : "smile", { look: 1, wave: 0.95 }, [W.fill, W.stop], 1, KID, true);
+      stand(out, cam, EUG, Vl([-1.42, 0.46, 0.64]), t, f >= W.stop - 2 ? "laugh" : ok ? "grin" : "smile", { look: 1 }, [W.fill, W.stop], 1, KID, true);
+      reach(out, "#e8943a", Vl([-1.2, 1.3, 0.84]), Vl([-1.14, 1.92, 0.84]));
       ride(out, cam, C, f, t, RIC, ok ? "laugh" : "smile", { look: -1 }, [W.fill]);
       ride(out, cam, C, f, t, BER, f >= W.water - 2 ? "grin" : "relief_open", { look: -1, wave: f >= W.every - 3 ? wv(0.4) : undefined }, [W.water]);
       break;
@@ -443,7 +450,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
       card(out, `jack${u}`, (p) => fxJacket(p, u, w, st, k), f, 1300); break;
     }
     case "sweat": { // a boy of today runs, and sweats
-      const x = 178 + 0.1 * (f - 1519), at = Rd(x, 0.05 * Math.abs(Math.sin(f * 0.42)), 0.1), ph = q(((f - 1519) / 15) % 1, 24), e: Expr = f >= W.run - 2 ? "grin" : f >= W.sweat - 2 ? "pained" : "smile";
+      const x = 178 + 0.1 * (f - 1519), at = Rd(x, 0.05 + 0.05 * Math.abs(Math.sin(f * 0.42)), 0.1), ph = q(((f - 1519) / 15) % 1, 24), e: Expr = f >= W.run - 2 ? "grin" : f >= W.sweat - 2 ? "pained" : "smile";
       add(out, cam, RUN, at, { mode: "stroll", phase: ph, expr: e, look: 1, blink: lidAt(t, 930, [W.sweat / FPS, W.run / FPS]) }, { near: 1, scale: 1.15, side: { dx: 1, dz: 0, so: { mode: "march", phase: ph, stride: 1.25, expr: e, blink: lidAt(t, 930, [W.sweat / FPS, W.run / FPS]) } } });
       if (f >= W.sweat - 3) for (let k = 0; k < 6; k++) { const u = ((f - W.sweat) / 16 + k / 6) % 1; if ((f - W.sweat) / 16 + k / 6 - u > 0 || k === 0) fxAt(out, "dropF", 200, 260, (p) => fxDrop(p, 1), [at[0] - 0.22 - 0.7 * u, at[1] + 1.32 + 0.35 * Math.sin(k * 2.4) * 0.5 + 0.3 * u - 0.7 * u * u, at[2] + 0.2], 0.14 * (1 - 0.5 * u), 0.18 * (1 - 0.5 * u), { rot: 1.0 }); }
       break;
@@ -474,10 +481,11 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
     }
     case "station": {
       const gas = f >= W.gas - 2, u = easeO((f - W.known) / 34);
-      stand(out, cam, PHAR, Vl([5.72, 0, 1.95]), t, gas ? "laugh" : f >= W.known ? "shock" : "grin", { look: f >= W.known && !gas ? -1 : f < W.known ? 1 : 0, wave: f < W.known ? 0.85 : gas ? wv(0.5) : undefined }, [W.known, W.gas]);
+      stand(out, cam, PHAR, Vl([5.72, 0, 1.95]), t, gas ? "laugh" : f >= W.known ? "shock" : "grin", { look: f >= W.known && !gas ? -1 : f < W.known ? 1 : 0, wave: gas ? wv(0.5) : undefined }, [W.known, W.gas]);
       trio(gas ? "laugh" : "smile", gas ? "laugh" : "grin", gas ? "shock" : "grin", { look: f >= W.known ? -1 : 0, wave: gas ? wv(0.45) : undefined }, { look: -1 }, { look: -1 }, [W.known, W.gas]);
       if (f < W.known + 4) fxAt(out, "bottleP", 160, 300, (p) => fxBottle(p, 1, 0.6), Vl([6.3, 1.74, 1.5]), 0.2, 0.375, { rot: -2.1 });
-      if (f >= W.known) add(out, cam, RUN, Vl([-1.2 + 5.2 * u + 0.02, 0.2, 1.42]), { mode: "stand", expr: "neutral", look: 0 }, { near: 999 });
+      if (f < W.known + 4) reach(out, "#f4f1ea", Vl([5.88, 1.1, 2.1]), Vl([6.16, 1.66, 2.1]));
+      if (f >= W.known) fxAt(out, "driver", 200, 200, (p) => fxDriver(p), Vl([-1.2 + 5.2 * u, 1.2, 1.42]), 0.4, 0.4);
       break;
     }
   }
