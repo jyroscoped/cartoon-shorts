@@ -120,3 +120,5 @@ review_utc,name,video_id,visibility,published_local,age_h,views,stayed_pct,swipe
 2026-12-13T20:26Z,libertycut,vI757xpuJ0c,private,,,,,,,,,,,,,scheduled by user in Studio
 2026-12-14T17:10Z,magdeburg,T4_fyW1dBFg,public,2026-12-06 15:28,193,1000,59.7,40.3,20,0,0,7.2,,,,day-7 snapshot (Studio shows 1.0K)
 2026-12-14T17:10Z,sledge,HhZsETnszdY,public,2026-12-06 20:50,188,1000,66.7,33.3,23,0,1,7.4,,,,day-7 snapshot (Studio shows 1.0K)
+2026-12-15T07:40Z,trumpets,SipytSKuUWw,public,2026-12-07 07:58,184,388,53.8,46.2,6,0,0,2.2,,,,day-7 snapshot
+2026-12-15T07:40Z,tudor,_zV8hL_1e28,public,2026-12-08 12:28,155,1000,65.8,34.2,41,0,1,7.1,,,,Studio shows 1.0K
