@@ -31,3 +31,6 @@ Dashed ink on window frames, shutters and the pharmacy counter (the weakest area
 
 ## Notes
 - Left in place (outside `out/`, FULL AUTO rule): `audio/benz/stem_*.wav`, `mix.wav` and `__pycache__`; untracked `audio/libertycut/`, `audio/pisa/`, older `voice/*` and `scripts/__pycache__/*.pyc` are not from this run.
+
+## Upload
+NOT uploaded: YouTube answered `uploadLimitExceeded` on 2026-12-15 05:58 PT (nothing was sent). `python scripts/youtube_upload.py upload benz` sends it PRIVATE once the limit resets. Thumbnail NOT set: frame 890, file `out/benz/thumbnail.jpg`, set it in Studio after the upload: Content > Shorts > the short > Thumbnail > Upload file.
