@@ -31,11 +31,11 @@ differ), and whether erosion or cracks finished the rock (both are given; the sc
 
 ## Script
 1. This lighthouse was so strong that the rock underneath it gave up first.
-2. The Eddystone rocks hide far out at sea, off the south coast of England, and ships kept smashing into them.
+2. The Eddystone rocks hide far out at sea, off the south of England, and ships kept smashing into them.
 3. The first lighthouse there was swept away in a storm.
 4. The second was made of wood, and it burned down.
-5. So in 1756, an engineer named John Smeaton asked himself, what does a storm never knock over?
-6. An oak tree. So he drew a tower like a trunk, wide and heavy at the bottom, slim at the top.
+5. So in 1756, the engineer John Smeaton asked, what does a storm never knock over?
+6. An oak tree. So he drew a tower like a trunk, wide and heavy at the bottom.
 7. Then he cut the stones like jigsaw pieces, locked into each other, and into the rock itself.
 8. Meanwhile, the navy kept kidnapping workers to be sailors.
 9. So every builder carried a medal that basically said, please don't take me.
@@ -43,13 +43,13 @@ differ), and whether erosion or cracks finished the rock (both are given; the sc
 11. Unluckily, the rock didn't.
 12. You see, if you just stack blocks up, a wave only has to push out one.
 13. But try pulling one piece out of a finished jigsaw.
-14. You can't, because all its neighbours are holding on to it.
+14. You can't, because all its neighbours hold on.
 15. To move one stone, the sea had to move them all.
 16. So the tower held, and the sea wore away the rock below it instead.
 17. Soon, every big wave made the whole lighthouse shake.
-18. So they built a new one on the rock next door, and took the old one apart.
-19. The top half went back to land, and it's still there today.
+18. So they built a new one next door, and took the old one apart.
+19. The top half moved back to land.
 20. But the bottom half wouldn't come apart, so they just gave up.
 21. It's still out there, right next to its replacement, refusing to leave.
 
-Word count: 271 (est. 73.2 s at 3.7 w/s).
+Word count: 253 (est. 68.4 s at 3.7 w/s).

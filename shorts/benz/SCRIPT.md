@@ -30,10 +30,10 @@ Kept out on purpose: the visit to her mother (not in the pages read), the exact 
 ## Script
 1. Who went on the world's first road trip?
 2. A mom, who didn't tell her husband she was taking the car.
-3. In 1888, in Germany, Karl Benz had built an automobile, but nobody wanted to buy one.
+3. In 1888, in Germany, Karl Benz had built a car, but nobody wanted one.
 4. His wife Bertha had paid for most of it, and she was done waiting.
-5. So one morning, at dawn, she and her two teenage sons took the car, and drove off.
-6. They were going sixty-six miles. Until then, cars had only done short test drives.
+5. So at dawn one morning, she and her two teenage sons took the car.
+6. They were going sixty-six miles. Until then, cars had only done short tests.
 7. First, the fuel pipe got blocked. She poked it clean with her hatpin.
 8. Then a wire needed insulating. She used her garter.
 9. The hills were too steep, so the boys got out and pushed.
@@ -44,7 +44,7 @@ Kept out on purpose: the visit to her mother (not in the pages read), the exact 
 14. Unluckily, it kept boiling all that water away.
 15. You see, an engine makes far more heat than push.
 16. If that heat stays inside, the metal swells up and jams.
-17. So this engine wore a jacket of water, and as the water boiled, the steam carried the heat away.
+17. So this engine wore a jacket of water, and the steam carried the heat away.
 18. It's the same reason you sweat when you run.
 19. The car wasn't broken. It was sweating.
 20. After dark, they finally made it, and Bertha sent Karl a telegram.
@@ -52,4 +52,4 @@ Kept out on purpose: the visit to her mother (not in the pages read), the exact 
 22. And the fuel? She'd bought it on the way, at a pharmacy.
 23. Today, it's known as the first gas station in the world.
 
-Word count: 267 (est. 72.2 s at 3.7 w/s).
+Word count: 257 (est. 69.5 s at 3.7 w/s).
