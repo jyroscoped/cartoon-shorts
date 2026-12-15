@@ -10,7 +10,7 @@
 | Speech margin | voice over music+SFX: hook 9.7, reef 10.3, towers 10.3, study 10.9, oak 10.3, yard 10.3, navy 10.4, storms 9.6, blocks 10.8, course 10.7, shake 10.1, new tower 10.4, ending 10.0 LU |
 | QA | silences 0, black 0, unplanned white 0, frozen spans 0, held frames 0; 4 pop frames, all planned |
 | Verifier round 1 | mean 6.3: day 7, golden/night 7, lighting 6, ink 6.5, textures 6, characters 5.5, depth 6.5, composition 6 (no round 2 needed: mean >= 6, no area under 5) |
-| Payoff | "Unluckily, the rock didn't" at 37.9 s (56 %); the stump that stayed at 64 s |
+| Payoff | "Unluckily, the rock didn't" at 38.9 s (57 %); the stump that stayed at 63.9 s |
 | Lead | John Smeaton: our own caricature (tricorne, teal coat), no likeness |
 | Final | `out/eddystone/final.mp4` |
 
@@ -33,3 +33,6 @@ A bigger keeper or closer camera at 4 and 60, a visibly undercut rock at 1555, a
 ## Notes
 - Removed `src/sandboxes/ed/` (outside `out/`): my own untracked preview entry, made in this run.
 - Left in place (outside `out/`, FULL AUTO rule): `audio/eddystone/stem_*.wav`, `mix.wav` and `__pycache__`; untracked `audio/libertycut/`, `audio/pisa/`, `voice/*`, `scripts/__pycache__/*.pyc` are not from this run.
+
+## Upload
+NOT uploaded: YouTube answered `uploadLimitExceeded` on 2026-12-15 05:08 PT (nothing was sent). `python scripts/youtube_upload.py upload eddystone` sends it PRIVATE once the limit resets. Thumbnail NOT set: frame 1112, file `out/eddystone/thumbnail.jpg`, set it in Studio after the upload: Content > Shorts > the short > Thumbnail > Upload file.
