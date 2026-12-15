@@ -44,4 +44,15 @@ Status: approved by score (FULL AUTO, auto mode) on 2026-12-14. Ready for BATCH 
 | 2 | hatch | Saved by Letting the Sea In | HatchShort | short/hatch | done (NOT uploaded: token expired) |
 | 3 | rubber | Goodyear's Bad Years | RubberShort | short/rubber | done (NOT uploaded: token expired) |
 | 4 | condenser | The Repairman Who Took a Walk | CondenserShort | short/condenser | done (NOT uploaded: token expired) |
-| 5 | stethoscope | Why Do Doctors Wear a Tube? | StethoscopeShort | short/stethoscope | building |
+| 5 | stethoscope | Why Do Doctors Wear a Tube? | StethoscopeShort | short/stethoscope | done (NOT uploaded: token expired) |
+
+## Summary (batch finished 2026-12-14)
+| # | name | length | verifier r1 / r2 | thumbnail frame | final | upload |
+|---|---|---|---|---|---|---|
+| 1 | mach | 67.4 s | 5.5 / 4.9 | 1060 | `out/mach/final.mp4` | NOT uploaded: token expired |
+| 2 | hatch | 69.3 s | 5.4 / 5.4 | 900 | `out/hatch/final.mp4` | NOT uploaded: token expired |
+| 3 | rubber | 64.5 s | 5.5 / 5.9 | 995 | `out/rubber/final.mp4` | NOT uploaded: token expired |
+| 4 | condenser | 64.2 s | 4.7 / 5.5 | 1900 | `out/condenser/final.mp4` | NOT uploaded: token expired |
+| 5 | stethoscope | 68.0 s | 4.3 / 5.8 | 1850 | `out/stethoscope/final.mp4` | NOT uploaded: token expired |
+
+All five mixed to -15.0 LUFS with a -1.5 dBTP ceiling and at least 8.6 LU of voice margin in every section. Uploads waiting: once the YouTube sign-in is approved, `python scripts/youtube_upload.py pending` uploads all five PRIVATE with their thumbnails. Per-short notes, and what the verifier asked for that was not done, are in each `shorts/<name>/RESULT.md`.

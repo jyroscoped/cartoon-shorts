@@ -1,0 +1,33 @@
+{
+  "name": "stethoscope",
+  "title": "Why Do Doctors Wear a Tube?",
+  "title_words": 6,
+  "hook": "Two hundred years.",
+  "hook_words": 3,
+  "ending": "Two hundred years later, doctors still hang one around their necks.",
+  "lines": 22,
+  "script_words": 241,
+  "duration_s": 68.0,
+  "wps": null,
+  "verifier_r1": 4.3,
+  "verifier_r2": 5.8,
+  "labels": {
+    "hook_type": "number",
+    "title_style": "question",
+    "ending_type": "number-fact",
+    "year": 1816,
+    "place": "Paris, France",
+    "mechanism": "a rolled tube pressed to the chest carries the heart's sound straight down the tube into the doctor's ear instead of letting it spread out and fade, so it sounds louder than an ear on the chest",
+    "danger_or_death": false,
+    "animal_character": false,
+    "thumb_source": "frame",
+    "thumb_subject": "face",
+    "thumb_face_emotion": "joy",
+    "thumb_text": "none",
+    "thumb_palette": "warm",
+    "variant": "v1",
+    "payoff_s": 37.9,
+    "first_frame_subject": "a smiling doctor today in a white coat with a stethoscope round his neck in a bright office",
+    "hook_words": 3
+  }
+}
