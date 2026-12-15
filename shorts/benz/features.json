@@ -1,0 +1,33 @@
+{
+  "name": "benz",
+  "title": "Mom Took the Car",
+  "title_words": 4,
+  "hook": "Who went on the world's first road trip?",
+  "hook_words": 8,
+  "ending": "Today, it's known as the first gas station in the world.",
+  "lines": 23,
+  "script_words": 255,
+  "duration_s": 66.667,
+  "wps": 3.89,
+  "verifier_r1": 5.9,
+  "verifier_r2": 5.75,
+  "labels": {
+    "hook_type": "question",
+    "title_style": "character",
+    "ending_type": "callback-twist",
+    "year": 1888,
+    "place": "Baden, Germany",
+    "mechanism": "evaporative cooling: boiling water carries the engine heat away as steam, like sweat",
+    "danger_or_death": false,
+    "animal_character": false,
+    "thumb_source": "frame",
+    "thumb_subject": "character",
+    "thumb_face_emotion": "fear",
+    "thumb_text": "none",
+    "thumb_palette": "mixed",
+    "variant": "v1",
+    "payoff_s": 39.3,
+    "first_frame_subject": "a mother and her two sons laughing on a green three-wheeled car on a country road at dawn",
+    "hook_words": 8
+  }
+}

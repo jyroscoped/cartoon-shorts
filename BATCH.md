@@ -35,4 +35,16 @@ Status: approved by score (FULL AUTO, auto mode) on 2026-12-15. Ready for BATCH 
 |---|---|---|---|---|---|
 | 1 | goddard | The Apology That Took 49 Years | GoddardShort | short/goddard | done: `out/goddard/final.mp4`; NOT uploaded (YouTube upload limit); thumbnail frame 145 |
 | 2 | eddystone | The Lighthouse That Outlived Its Rock | EddystoneShort | short/eddystone | done: `out/eddystone/final.mp4`; NOT uploaded (YouTube upload limit); thumbnail frame 1112 |
-| 3 | benz | Mom Took the Car | BenzShort | short/benz | building |
+| 3 | benz | Mom Took the Car | BenzShort | short/benz | done: `out/benz/final.mp4`; NOT uploaded (YouTube upload limit); thumbnail frame 890 |
+
+## Summary (batch finished 2026-12-15)
+| # | short | title | length | words/s | loudness / true peak (QA) | verifier r1 / r2 | QA | thumbnail frame | link | branch |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | goddard | The Apology That Took 49 Years | 69.9 s | 3.66 | -15.0 LUFS / -1.3 dBFS | 6.0 / 6.4 | clean, 5 planned pops | 145 | not uploaded (limit) | short/goddard |
+| 2 | eddystone | The Lighthouse That Outlived Its Rock | 68.2 s | 3.77 | -15.0 LUFS / -1.4 dBFS | 6.3 / not needed | clean, 4 planned pops | 1112 | not uploaded (limit) | short/eddystone |
+| 3 | benz | Mom Took the Car | 66.7 s | 3.89 | -15.0 LUFS / -1.4 dBFS | 5.9 / 5.75 | clean, 0 pops | 890 | not uploaded (limit) | short/benz |
+
+- Uploads: YouTube answered `uploadLimitExceeded` for all three on 2026-12-15 (last try 05:58 PT); nothing was sent. Once the limit resets run `python scripts/youtube_upload.py upload goddard`, then `eddystone`, then `benz` (all PRIVATE). Do not run `pending` before the scheduled retry of the eight older shorts (2026-12-16 00:08 PT) has finished: two runs at once made duplicates earlier.
+- Thumbnails: none set yet, they need the uploaded video. Files: `out/<name>/thumbnail.jpg`.
+- benz did not reach a mean of 6 in two rounds; the fixes after round 2 were not scored again. Weakest area: ink (5).
+- `scripts/short_qa.py` now also lists flat-colour frames, after eddystone's first render had 13 that the black-frame check missed.
