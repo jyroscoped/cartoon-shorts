@@ -48,8 +48,8 @@ const SUN_WORLD: Record<number, [number, number, number]> = {};
 /** this short's light: a warm (not orange) afternoon with deeper cool shade, and a honey (not orange) golden hour */
 const OVR: Partial<Record<LightName, Partial<LightPreset>>> = {
   lamp: { lit: [1.55, 1.05, 0.58], shade: [0.11, 0.09, 0.14], hemiI: 0.28 },
-  day: { lit: [1.72, 1.52, 1.22], shade: [0.14, 0.14, 0.27], charTint: [1.0, 0.95, 0.9], sunCol: "#fff0d8", fog: "#cdd6de" },
-  golden: { lit: [1.85, 1.05, 0.45], shade: [0.42, 0.24, 0.14], charTint: [1.0, 0.88, 0.7], sunCol: "#ffb060", fog: "#f4b88e", sunDisc: "#ffd08a", fogNear: 90, fogFar: 900 },
+  day: { lit: [1.72, 1.52, 1.22], shade: [0.14, 0.14, 0.27], lift: [0.018, 0.02, 0.045], charTint: [1.0, 0.95, 0.9], sunCol: "#fff0d8", fog: "#cdd6de" },
+  golden: { lit: [1.75, 1.18, 0.62], shade: [0.46, 0.32, 0.46], lift: [0.05, 0.03, 0.07], charTint: [1.0, 0.88, 0.7], sunCol: "#ffb060", fog: "#f4b88e", sunDisc: "#ffd08a", fogNear: 90, fogFar: 900 },
 };
 const SKY: Partial<Record<LightName, { c: string[]; e: number[] }>> = {
   day: { c: ["#d6dde4", "#bccfe4", "#94b6de", "#6c9ad6", "#5086cc"], e: [0, 3, 9, 18, 40] },

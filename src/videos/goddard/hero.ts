@@ -6,6 +6,7 @@
 import * as THREE from "three";
 import { Batch, V, lam, boxGeo } from "../../engine/build";
 import { ctex, rng } from "../../engine/paint";
+import { NOINK } from "../../engine/ink";
 import { FARM, LAB, WORK, PARK, SPACE, PAD, NEWS, MOON, ORCH, W, LIFT, CRASH, CRASH_X, THROW, THROW2, IGN, flightAt, skateAt, moonshotAt, clamp01, smooth, PropPose, V3 } from "./story";
 
 const TAU = Math.PI * 2;
@@ -127,7 +128,7 @@ class Puffs {
   begin() { this.n = 0; for (const m of this.ms) m.visible = false; }
   put(p: V3, r: number, col: "W" | "G" | "S" | "Y" = "W") {
     if (r < 0.01 || this.n >= this.ms.length) return;
-    const m = this.ms[this.n++]; m.visible = true; m.position.set(...p); m.scale.set(r, r * 0.92, r);
+    const m = this.ms[this.n++]; m.visible = true; m.layers.set(col === "S" ? NOINK : 0); m.position.set(...p); m.scale.set(r, r * 0.92, r);
     m.material = col === "W" ? lam("puffW", () => ({ color: "#e6e8ee" })) : col === "G" ? lam("puffG", () => ({ color: "#9a9ca8" })) : col === "S" ? lam("puffS", () => ({ color: "#dfe9f6" })) : hot("puffY", "#ffb04a", 1.3);
   }
 }
@@ -140,7 +141,7 @@ const cabbage = () => part((b) => {
 export class Hero {
   group = new THREE.Group();
   private rk = new LiquidRocket();
-  private rk2 = new LiquidRocket();
+  private rk2 = new LiquidRocket(); private crater: THREE.Group;
   private saturn = moonRocket(); private sFl: Flame[] = [];
   private puffs = new Puffs(150);
   private cabs = Array.from({ length: 9 }, () => cabbage());
@@ -152,6 +153,9 @@ export class Hero {
   constructor() {
     const G = this.group;
     this.toy = new LiquidRocket();
+    // the hole it makes: a ring of thrown soil
+    this.crater = part((b) => { for (let k = 0; k < 13; k++) { const a = (k / 13) * TAU, q = 0.8 + 0.25 * hash(k, 2); b.add(new THREE.DodecahedronGeometry(0.2 + 0.12 * hash(k, 5), 0).scale(1.2, 0.8, 1).translate(Math.cos(a) * q, 0.06, Math.sin(a) * q * 0.7), lam(k % 3 ? "soilC" : "soilD", () => ({ color: k % 3 ? "#8a6a52" : "#6e5240" })), I); } });
+    G.add(this.crater);
     G.add(this.rk.g, this.rk2.g, this.toy.g, this.saturn, this.puffs.g, ...this.cabs);
     for (let i = 0; i < 5; i++) { const f = new Flame(this.saturn); const [x, z] = ([[1.3, 1.3], [-1.3, 1.3], [1.3, -1.3], [-1.3, -1.3], [0, 0]] as const)[i]; f.g.position.set(x, 0.2, z); this.sFl.push(f); }
     // the skateboard: a red deck with turned-up ends, four yellow wheels
@@ -210,7 +214,7 @@ export class Hero {
   }
   update(_id: number, p: PropPose) {
     const { f, t, crowd } = p;
-    for (const o of [this.rk.g, this.rk2.g, this.toy.g, this.saturn, this.board, this.ball, this.tankEng, this.glowDisc, this.needle, this.pumpW, this.powder, this.can, this.flask, this.earth, this.moon, this.press, ...this.cabs]) o.visible = false;
+    for (const o of [this.crater, this.rk.g, this.rk2.g, this.toy.g, this.saturn, this.board, this.ball, this.tankEng, this.glowDisc, this.needle, this.pumpW, this.powder, this.can, this.flask, this.earth, this.moon, this.press, ...this.cabs]) o.visible = false;
     this.puffs.begin();
     this.rk.flame.set(0, 0, t); this.rk2.flame.set(0, 0, t); this.toy.flame.set(0, 0, t);
     const A = (o: V3, d: V3): V3 => [o[0] + d[0], o[1] + d[1], o[2] + d[2]];
@@ -271,6 +275,7 @@ export class Hero {
           const L = 2.75, lean = 2.75 + wob, bx = CRASH_X - Math.sin(lean) * L * 0.98;
           this.rk.show(A(FARM, [bx, -0.35 - Math.cos(lean) * L, 0]), lean);
         } else this.rk.show(A(FARM, fl.pos), fl.lean + wob);
+        if (down) { this.crater.visible = true; this.crater.position.set(...A(FARM, [CRASH_X - 0.05, 0.02, 0.1])); this.crater.scale.setScalar(smooth((f - CRASH + 1) / 4) + 0.01); }
         this.rk.flame.set(0.13 * flick, 0.85 * flick, t);
         // a trail of round smoke left along the path, and the first burst at the frame
         for (let i = 0; i < 46; i++) {
@@ -279,9 +284,9 @@ export class Hero {
           const q = flightAt(f0), top: V3 = [q.pos[0] + Math.sin(q.lean) * 1.4, q.pos[1] + Math.cos(q.lean) * 1.4, 0], j = hash(i, 2) - 0.5;
           this.puffs.put(A(FARM, [top[0] + j * 0.5 - age * 0.5, Math.max(0.2, top[1] - 0.2 - age * 0.35 + (hash(i, 6) - 0.5) * 0.3), j * 0.7]), (0.14 + 0.34 * Math.min(1, age * 1.6)) * (age > 0.9 ? Math.max(0, 1 - (age - 0.9) / 0.7) : 1), i % 3 ? "W" : "G");
         }
-        if (down) for (let i = 0; i < 26; i++) { // snow and steam thrown up by the crash
+        if (down) for (let i = 0; i < 44; i++) { // snow and steam thrown up by the crash
           const tt = (f - CRASH) / 30, a = hash(i, 1) * TAU, v = 1.2 + 2.2 * hash(i, 7), y = (2.2 + 3.4 * hash(i, 9)) * tt - 4.6 * tt * tt, age = tt / 1.2;
-          if (y > -0.1) this.puffs.put(A(FARM, [CRASH_X + Math.cos(a) * (0.2 + v * tt), 0.15 + y, Math.sin(a) * (0.2 + v * tt)]), 0.2 * (1 - age * 0.6), i % 4 ? "S" : "G");
+          if (y > -0.1) this.puffs.put(A(FARM, [CRASH_X + Math.cos(a) * (0.2 + v * tt), 0.15 + y, -0.35 - Math.abs(Math.sin(a)) * (0.2 + v * tt)]), (0.05 + 0.11 * hash(i, 11) ** 2) * (1 - age * 0.5), "S");
         }
         if (down) for (let i = 0; i < 6; i++) { const age = ((f - CRASH) / 44 + i / 6) % 1; if ((f - CRASH) / 44 > age - 0.02) this.puffs.put(A(FARM, [CRASH_X - 0.2 + 0.4 * age * Math.sin(i * 2), 0.6 + 2.0 * age, -0.2]), 0.1 + 0.16 * age * (1 - Math.max(0, age - 0.7) * 3), "G"); }
         cabsAt((i) => { // the nearest cabbages jump and roll
@@ -331,7 +336,7 @@ export class Hero {
       }
       case "ending": { // the Earth over the grey hills
         this.earth.visible = true; this.earth.scale.setScalar(8.5); this.earth.position.set(...A(MOON, [-9, 27, -78])); this.earth.rotation.set(0.35, 0.8 + t * 0.04, 0.25);
-        this.toy.show(A(MOON, [0.98, -0.1, -0.35]), 0.16, 0.6); break;
+        this.toy.show(A(MOON, [0.8, -0.1, -0.35]), 0.16, 0.6); break;
       }
       default: break;
     }

@@ -89,7 +89,7 @@ export const SHOTS: ShotDef[] = [
   { id: 1, a: 0, b: 78, light: "day", crowd: "hook", sunAz: 130, sunEl: 42 },
   { id: 2, a: 78, b: 154, light: "day", crowd: "laughed", sunAz: 130, sunEl: 42 },
   { id: 3, a: 154, b: 213, light: "day", crowd: "name", pool: 1 },
-  { id: 4, a: 213, b: 313, light: "golden", crowd: "tree", sunAz: 140, sunEl: 20 },
+  { id: 4, a: 213, b: 313, light: "golden", crowd: "tree", sunAz: 80, sunEl: 20 },
   { id: 5, a: 313, b: 398, light: "day", crowd: "editor", pool: 1 },
   { id: 6, a: 398, b: 453, light: "day", crowd: "editor2", pool: 1 },
   { id: 7, a: 453, b: 509, light: "day", crowd: "school", pool: 1 },
@@ -215,7 +215,7 @@ const CAMS: Record<number, Key[]> = {
   // 22 nothing in the way: the rocket coasts past the Earth
   22: [{ f: 1556, cut: true, s: (f) => { const u = (f - 1556) / 83; return { pos: Sp([2.6 - 1.2 * u, 0.9 + 0.5 * u, 7.4 - 0.8 * u]), look: Sp([0.2 + 0.5 * u, 0.35 + 0.5 * u, 0]), fov: 50, roll: -0.06 + 0.04 * u }; } }],
   // 23 July 1969: three men and a very big rocket
-  23: [{ f: 1634, s: crane(1634, Pd([3.0, 5.0, 87]), Pd([0.5, 1.6, 79.2]), Pd([0.5, 22, 0]), Pd([0.1, 3.1, 60]), 52, 62, 0.02) }],
+  23: [{ f: 1634, s: crane(1634, Pd([3.0, 5.0, 87]), Pd([0.5, 1.9, 80.7]), Pd([0.5, 22, 0]), Pd([0.1, 4.0, 60]), 52, 62, 0.02) }],
   // 24 lift-off: the camera tilts up with it
   24: [{ f: 1709, cut: true, s: (f) => { const h = moonshotAt(f - 3), u = smooth((f - 1709) / 133); return { pos: Pd([13 - 3 * u, 2.2 + h * 0.3, 74 - 4 * u]), look: Pd([1.2, 17 + h * 0.97, 0]), fov: 50, roll: 0.02 }; } }],
   // 25-26 the newspaper, the next day
@@ -251,7 +251,7 @@ export const DOF: Dof[] = [
   { f: 0, cInf: 7 }, { f: 78, cInf: 12 }, { f: 154, cInf: 10 }, { f: 208, cInf: 5 }, { f: 309, cInf: 9 }, { f: 398, cInf: 12 }, { f: 453, cInf: 7 },
   { f: 505, cInf: 8 }, { f: 564, cInf: 11 }, { f: 636, cInf: 10 }, { f: 687, cInf: 8 }, { f: 770, cInf: 11 }, { f: 884, cInf: 2 },
   { f: 1015, cInf: 9 }, { f: 1089, cInf: 2 }, { f: 1181, cInf: 8 }, { f: 1236, cInf: 10 }, { f: 1400, cInf: 8 }, { f: 1508, cInf: 3 },
-  { f: 1634, cInf: 1 }, { f: 1838, cInf: 8 }, { f: 1933, cInf: 12 }, { f: 2031, cInf: 4 },
+  { f: 1634, cInf: 0 }, { f: 1838, cInf: 8 }, { f: 1933, cInf: 12 }, { f: 2031, cInf: 4 },
 ];
 export const dofAt = (f: number) => {
   let i = 0; while (i + 1 < DOF.length && f >= DOF[i + 1].f) i++;

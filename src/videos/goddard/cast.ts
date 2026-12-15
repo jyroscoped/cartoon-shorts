@@ -281,24 +281,24 @@ const GODF = who(900, { jacket: "#3a5078", pants: "#3a3a46", boots: "#2b2730", h
 /** Goddard in his shirt sleeves at night */
 const GODW = who(900, { jacket: "#e8e0cc", pants: "#4a4450", boots: "#2b2730", hat: "hair", hair: "#3a2a24", fringe: 0.2, moustache: "#3a2a24", buttons: "#8a5a3a", skin: SKINS[0] } as Outfit, "godw");
 /** the boy he was: seventeen, a mop of brown hair, a green waistcoat */
-const BOY = who(901, { jacket: "#4f8a5e", pants: "#6a4a3a", boots: "#3a2a24", hat: "hair", hair: "#4a3224", buttons: "#f4ecd8", skin: SKINS[0] } as Outfit, "boy");
+const BOY = who(901, { jacket: "#4f8a5e", pants: "#6a4a3a", boots: "#3a2a24", hat: "hair", fringe: 0.27, hair: "#4a3224", buttons: "#f4ecd8", skin: SKINS[0] } as Outfit, "boy");
 /** the newspaper's editor: stout, a grey waistcoat, a ginger moustache; white-haired in 1969 */
 const EDI = who(902, { jacket: "#56789c", pants: "#3b3f52", boots: "#2b2730", hat: "hair", hair: "#b5602e", fringe: 0.24, moustache: "#b5602e", buttons: "#f4f1ea", skin: SKINS[1], build: "stout" } as Outfit, "edi");
 const EDO = who(902, { jacket: "#56789c", pants: "#3b3f52", boots: "#2b2730", hat: "hair", hair: "#dcdcd8", fringe: 0.24, moustache: "#dcdcd8", buttons: "#f4f1ea", skin: SKINS[1], build: "stout" } as Outfit, "edo");
-const CLERK = who(903, { jacket: "#c25a4a", pants: "#4a4a5a", boots: "#2b2730", hat: "hair", hair: "#2a2226", buttons: "#f4f1ea", skin: SKINS[3] } as Outfit, "clerk");
-const CLERK2 = who(905, { jacket: "#d9a441", pants: "#4a4a5a", boots: "#2b2730", hat: "hair", hair: "#6a4030", dress: "#5a8a7a", skin: SKINS[0] } as Outfit, "clerk2");
+const CLERK = who(903, { jacket: "#c25a4a", pants: "#4a4a5a", boots: "#2b2730", hat: "hair", fringe: 0.25, hair: "#2a2226", buttons: "#f4f1ea", skin: SKINS[3] } as Outfit, "clerk");
+const CLERK2 = who(905, { jacket: "#d9a441", pants: "#4a4a5a", boots: "#2b2730", hat: "hair", fringe: 0.27, hair: "#6a4030", dress: "#5a8a7a", skin: SKINS[0] } as Outfit, "clerk2");
 /** Aunt Effie: a plum dress, a cream bonnet */
-const EFFIE = who(904, { jacket: "#a0506e", pants: "#a0506e", boots: "#2b2730", hat: "bonnet", hatCol: "#f0e2bc", hair: "#b8b0a8", dress: "#a0506e", skin: SKINS[1] } as Outfit, "effie");
+const EFFIE = who(904, { jacket: "#a0506e", pants: "#a0506e", boots: "#2b2730", hat: "bonnet", hatCol: "#f0e2bc", hair: "#9c9ca8", dress: "#a0506e", skin: SKINS[1] } as Outfit, "effie");
 /** New Yorkers of 1920 */
 const FOLK: Who[] = Array.from({ length: 9 }, (_, v) => who(1100 + v, { jacket: ["#3f6f9a", "#a8503e", "#4f7a54", "#c08a3a", "#6a5a8a", "#3a4660"][v % 6], pants: ["#3b3f52", "#5a5a62"][v % 2], boots: "#2b2730",
   hat: ["brim", "cap", "bonnet"][v % 3], cap: ["#8a6a4a", "#5a6a7a"][v % 2], hatCol: v % 3 === 2 ? ["#d88a9a", "#8ab0c8"][v % 2] : ["#4a3a34", "#8a8478"][v % 2], hair: ["#5a3b2a", "#2a2226", "#a8683a"][v % 3],
   dress: v % 3 === 2 ? ["#c25a7a", "#5a8a9a"][v % 2] : undefined, moustache: v % 3 === 0 && v % 2 === 0 ? "#3a2a24" : undefined, skin: SKINS[v % 4], build: v % 4 === 3 ? "stout" : "adult" } as Outfit, `folk${v}`));
 /** schoolchildren */
-const KIDS: Who[] = Array.from({ length: 5 }, (_, v) => who(1200 + v, { jacket: ["#d8584a", "#3f7ab5", "#e0a83a", "#5a9a6a", "#9a6ab0"][v], pants: "#4a4a5a", boots: "#2b2730", hat: "hair", hair: ["#4a3224", "#d8a24a", "#2a2226", "#a8502e", "#6a4a34"][v], buttons: "#f4f1ea", skin: SKINS[(v * 3) % 4], build: "kid" } as Outfit, `kid${v}`));
+const KIDS: Who[] = Array.from({ length: 5 }, (_, v) => who(1200 + v, { jacket: ["#d8584a", "#3f7ab5", "#e0a83a", "#5a9a6a", "#9a6ab0"][v], pants: "#4a4a5a", boots: "#2b2730", hat: "hair", fringe: 0.27, hair: ["#4a3224", "#d8a24a", "#2a2226", "#a8502e", "#6a4a34"][v], buttons: "#f4f1ea", skin: SKINS[(v * 3) % 4], build: "kid" } as Outfit, `kid${v}`));
 /** the girl on the skateboard, today */
 const SKT = who(906, { jacket: "#f08a2c", pants: "#3b5b9a", boots: "#f4f1ea", hat: "cap", cap: "#2f9a8a", hair: "#4a3224", buttons: "#fff3d8", skin: SKINS[3], build: "kid" } as Outfit, "skt");
 /** the three men of July 1969 and the reader on the Moon */
-const CREW: Who[] = [0, 1, 2].map((v) => who(1300 + v, { jacket: "#eef1f5", pants: "#dfe4ea", boots: "#7a8694", hat: "hair", hair: ["#a8784a", "#3a2a24", "#c8a468"][v], buttons: "#c8d2dc", skin: SKINS[[0, 1, 2][v]] } as Outfit, `crew${v}`));
+const CREW: Who[] = [0, 1, 2].map((v) => who(1300 + v, { jacket: "#eef1f5", pants: "#dfe4ea", boots: "#7a8694", hat: "hair", fringe: 0.25, hair: ["#a8784a", "#3a2a24", "#c8a468"][v], buttons: "#c8d2dc", skin: SKINS[[0, 1, 2][v]] } as Outfit, `crew${v}`));
 
 // ---------------- moments ----------------
 const sparkAt = (out: Stage, f: number, f0: number, at: V3, size = 0.35) => {
@@ -326,13 +326,13 @@ const stand = (out: Stage, cam: CamInfo, w: Who, at: V3, t: number, expr: Expr, 
   man(out, cam, w, at, t, expr, more, swaps, near);
 /** someone holding an open newspaper: lift 0 = at the belly .. 1 = in front of the face */
 const reader = (out: Stage, cam: CamInfo, w: Who, at: V3, t: number, expr: Expr, lift: number, more: Partial<FrontOpts> = {}, swaps: number[] = [], pic: "joke" | "right" = "joke", s = 1) => {
-  stand(out, cam, w, at, t, expr, { prop: "paper", ...more }, swaps);
-  const y = (w.o.build === "kid" ? 0.7 : 0.98) + 0.62 * lift;
+  stand(out, cam, w, at, t, expr, { ...more }, swaps);
+  const y = (w.o.build === "kid" ? 0.6 : 0.84) + 0.76 * lift;
   fxAt(out, `paper${pic}`, 400, 500, (p) => fxPaper(p, pic), toCam(cam, [at[0], at[1] + y, at[2]], 0.16), 0.62 * s, 0.78 * s, { rot: q(0.05 * Math.sin(w.i * 2.3) + (expr === "laugh" ? 0.04 * Math.sin(t * 16 + w.i) : 0), 60) });
 };
 /** a space helmet and a chest pack over someone (head centre at 1.63 m, or 1.21 m for a child) */
 const suitUp = (out: Stage, cam: CamInfo, at: V3, kid = false, pack = true) => {
-  fxAt(out, "helmet", 400, 400, (p) => fxHelmet(p), toCam(cam, [at[0], at[1] + (kid ? 1.15 : 1.49), at[2]], 0.1), kid ? 0.74 : 0.78, undefined, { soft: true });
+  fxAt(out, "helmet", 400, 400, (p) => fxHelmet(p), toCam(cam, [at[0], at[1] + (kid ? 1.07 : 1.39), at[2]], 0.1), kid ? 0.74 : 0.78, undefined, { soft: true });
   if (pack) fxAt(out, "pack", 300, 300, (p) => fxPack(p), toCam(cam, [at[0], at[1] + 1.03, at[2]], 0.08), 0.34);
 };
 
@@ -345,14 +345,14 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
   switch (s.crowd) {
     case "hook": case "laughed": {
       const cu = s.crowd === "laughed", up = 1 - smooth01((f - (W.made - 6)) / 7); // the wall of papers drops on "made fun"
-      const spots: [number, number, number][] = [[-1.5, 4.0, 0], [1.45, 4.1, 1], [-0.62, 3.3, 2], [0.72, 3.35, 3], [-2.3, 3.2, 4], [2.35, 3.25, 5], [0.05, 2.6, 6], [-3.2, 4.2, 7], [1.55, 2.4, 8]];
+      const spots: [number, number, number][] = [[-1.5, 4.0, 0], [1.45, 4.1, 1], [-1.0, 3.3, 2], [0.8, 3.35, 3], [-2.3, 3.2, 4], [2.35, 3.25, 5], [-0.1, 2.6, 6], [-3.2, 4.2, 7], [1.55, 2.4, 8]];
       spots.forEach(([x, z, v]) => {
         const laugh = f >= W.made - 2;
-        reader(out, cam, FOLK[v], Hm([x, 0, z]), t, laugh ? (v % 3 === 1 ? "grin" : "laugh") : "neutral", cu ? 0 : up * (0.85 + 0.15 * (v % 2)), { tilt: laugh ? shake(f + v * 3, 0, 9999, 2.5) : 0 }, [W.made]);
+        reader(out, cam, FOLK[v], Hm([x, z <= 3.25 ? 0.1 : 0, z]), t, laugh ? (v % 3 === 1 ? "grin" : "laugh") : "neutral", cu ? 0 : up * (0.85 + 0.15 * (v % 2)), { tilt: laugh ? shake(f + v * 3, 0, 9999, 2.5) : 0 }, [W.made]);
       });
       const at = Hm([0, 0, 5.2]);
       stand(out, cam, GOD, at, t, f >= W.moon - 2 ? "smile" : f >= W.saying - 2 ? "neutral" : f >= W.made - 2 ? "nervous" : "smile", { look: f < W.made ? 0 : f < W.saying ? -1 : 1, wave: f >= W.rocket - 4 ? 0.3 : undefined }, [W.made, W.saying, W.moon]);
-      if (cu) sayAt(out, cam, f, W.rocket - 3, 153, "moon", at, t, 0.78, 0.36, 2.22);
+      if (cu) sayAt(out, cam, f, W.rocket - 3, 153, "moon", at, t, 0.56, 0.1, 2.12);
       break;
     }
     case "name": {
@@ -361,9 +361,9 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
       break;
     }
     case "tree": {
-      const at = Or([SEAT[0], SEAT[1] - 0.44, SEAT[2] + 0.12]);
+      const at = Or([SEAT[0], SEAT[1] - 0.12, SEAT[2] + 0.12]);
       add(out, cam, BOY, at, { mode: "sit", expr: f >= W.sitting - 2 ? "smile" : "neutral", blink: lidAt(t, 901, [W.sitting / FPS]), look: 1 }, { near: 1, noBlob: true, scale: 0.92 });
-      sayAt(out, cam, f, W.space - 4, 318, "mars", at, t, 0.98, 0.42, 1.78);
+      sayAt(out, cam, f, W.space - 4, 318, "mars", at, t, 0.95, 0.4, 1.74);
       break;
     }
     case "editor": case "editor2": {
@@ -463,7 +463,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
     }
     case "ending": {
       const at = Mn([0, 0, 0]), dn = smooth01((f - W.fortynine + 5) / 9);
-      stand(out, cam, CREW[0], at, t, f >= W.late - 2 ? "laugh" : "smile", { prop: "paper", look: 0, headTilt: shake(f, W.late - 2, 9999, 4) }, [W.late]);
+      stand(out, cam, CREW[0], at, t, f >= W.late - 2 ? "laugh" : "smile", { look: 0, headTilt: shake(f, W.late - 2, 9999, 4) }, [W.late]);
       suitUp(out, cam, at, false, false);
       fxAt(out, "paperright", 400, 500, (p) => fxPaper(p, "right"), toCam(cam, [at[0], at[1] + 1.62 - 0.92 * dn, at[2]], 0.3), 0.6, 0.76, { rot: q(0.04 * Math.sin(t * 2), 40) });
       break;

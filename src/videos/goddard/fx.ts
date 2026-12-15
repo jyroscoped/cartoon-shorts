@@ -50,6 +50,7 @@ export const fxPaper = (p: Pen, pic: "joke" | "right") => {
   p.poly([[46, 118], [244, 115], [244, 300], [46, 303]], NIGHT, 6);
   moonIcon(p, 198, 160, 30); rocketIcon(p, 118, 226, 0.56, 0.75, 0.7);
   if (pic === "right") tick(p, 290, 420, 44, 20);
+  for (const [x, y] of [[22, 285], [380, 278]] as const) p.ell(x, y, 17, 17, INK, 0); // the hands
 };
 // ---------------- bubbles ----------------
 /** a thought / speech bubble (500 x 420), popping in, with a picture: "moon", "mars", "noair", "nospace", "school", "right", "sorry" */

@@ -343,6 +343,9 @@ const buildFarm = (root: THREE.Object3D) => {
   for (let k = 0; k < 46; k++) pine(b, m, -80 + r() * 160, -38 - r() * 60, 1.5 + r() * 1.3);
   for (const [x, z, s] of [[-17.5, -10, 1.9], [4.6, -13, 1.6], [24, -14, 2.0], [-25, -4, 1.7]] as const) bareTree(b, m, x, z, s, Math.round(x * 7 + 400));
   for (let k = 0; k < 26; k++) b.add(new THREE.SphereGeometry(1, 16, 8).scale(0.7 + r() * 1.1, 0.14 + r() * 0.12, 0.4 + r() * 0.3).translate(-22 + r() * 50, 0.02, -6.4 + r() * 1.8), snowP(), m);
+  // footprints across the snow to the rocket, low drifts in the foreground
+  for (let k = 0; k < 15; k++) for (const s of [-1, 1]) { const x = 4.2 - k * 0.36 + s * 0.12, z = 9.4 - k * 0.56 + s * 0.14; b.add(new THREE.CircleGeometry(0.11, 14).rotateX(-Math.PI / 2).scale(0.8, 1, 1.5).translate(x, 0.02, z), lam("footSnow", () => ({ color: "#9fb0cc" })), m); }
+  for (const [x, z, w] of [[-2.6, 4.6, 1.5], [2.6, 3.4, 1.1], [-0.6, 6.2, 0.9], [3.6, 6.0, 1.3], [-4.6, 2.6, 1.4]] as const) b.add(new THREE.SphereGeometry(1, 24, 8).scale(w, 0.13, 0.42).translate(x, 0, z), snowP(), m);
   // the launch frame: two iron A-frames and a crossbar, open at the front
   const ir = lam("frameIron", () => ({ color: "#4e5868" }));
   for (const x of [-0.62, 0.62]) { tubeB(b, m, [x * 1.35, 0, -0.75], [x, 2.35, -0.22], 0.035, 0.035, ir); tubeB(b, m, [x * 1.35, 0, 0.3], [x, 2.35, -0.22], 0.035, 0.035, ir); tubeB(b, m, [x * 1.26, 0.6, -0.62], [x * 1.26, 0.6, 0.17], 0.028, 0.028, ir); }
@@ -361,10 +364,15 @@ const buildFarm = (root: THREE.Object3D) => {
   b.build(root, true);
 };
 
+/** painted leaf dabs for the cherry tree */
+const leafTex = () => ctex("leafDabs", 512, 512, (g, q) => {
+  g.fillStyle = "#f4efe6"; g.fillRect(0, 0, 512, 512);
+  for (let i = 0; i < 420; i++) { g.save(); g.translate(q() * 512, q() * 512); g.rotate(q() * TAU); g.fillStyle = q() < 0.5 ? "rgba(150,90,40,0.20)" : "rgba(255,255,240,0.55)"; g.beginPath(); g.ellipse(0, 0, 15, 7, 0, 0, TAU); g.fill(); g.restore(); }
+});
 // ---------------- the orchard ----------------
 const buildOrchard = (root: THREE.Object3D, kit: Kit) => {
   const b = new Batch(), m = at(ORCH), r = rng(1899);
-  disc(b, m, 300, lam("orchGrass", () => ({ map: rep(grassHD(), 70, 70), color: "#a9b870" })), 0.0);
+  disc(b, m, 300, lam("orchGrass", () => ({ map: rep(grassHD(), 70, 70), color: "#c4b264" })), 0.0);
   for (const [x, z, w, h, c] of [[-60, -110, 90, 20, "#8fa860"], [50, -130, 110, 26, "#7f9c62"], [130, -90, 80, 18, "#93a866"]] as const) b.add(new THREE.SphereGeometry(1, 32, 12).scale(w, h, 40).translate(x, -3, z), lam("orchHill" + c, () => ({ color: c })), m);
   // the big cherry tree: a forked trunk, the boy's branch to the right, round leaf clumps full of cherries
   const bark = lam("barkCherry", () => ({ color: "#8a5a48" }));
@@ -372,18 +380,18 @@ const buildOrchard = (root: THREE.Object3D, kit: Kit) => {
   L([0, -0.1, 0], [0.12, 1.7, 0], 0.46, 0.33); L([0.12, 1.65, 0], [-0.55, 3.6, -0.25], 0.32, 0.22); L([0.12, 1.65, 0], [0.75, 3.35, 0.15], 0.28, 0.2);
   L([0.72, 3.3, 0.15], [SEAT[0] + 1.35, SEAT[1] + 0.12, SEAT[2]], 0.16, 0.1); L([-0.55, 3.55, -0.25], [-1.6, 4.9, -0.5], 0.2, 0.1); L([-0.55, 3.55, -0.25], [0.15, 5.6, -0.6], 0.2, 0.1); L([0.75, 3.3, 0.15], [1.5, 5.2, -0.7], 0.14, 0.08);
   for (const [x, z] of [[0.5, 0.35], [-0.5, 0.3], [0.1, -0.6], [-0.35, -0.4]] as const) L([x * 0.4, 0.35, z * 0.4], [x * 1.5, -0.08, z * 1.5], 0.2, 0.1);
-  const leaf = ["#6f9f48", "#86b04e", "#5a8a44"].map((c, i) => lam("leafCh" + i, () => ({ color: c }))), ch = lam("cherryRed", () => ({ color: "#d8303a" }));
-  const C: [number, number, number, number][] = [[-1.9, 5.3, -0.6, 1.25], [-0.6, 6.2, -0.9, 1.45], [0.9, 6.6, -1.0, 1.35], [2.2, 6.1, -1.0, 1.15], [-2.7, 4.3, -0.4, 0.9], [-1.3, 4.6, -1.3, 1.1], [2.9, 4.5, -0.9, 0.85], [0.3, 5.5, -1.7, 1.2], [1.9, 5.1, -1.9, 1.0], [2.75, 3.35, 0.35, 0.55], [-1.5, 3.6, 0.3, 0.6]];
+  const leaf = ["#e6a23c", "#f0be4e", "#d8843a"].map((c, i) => lam("leafCh" + i, () => ({ map: leafTex(), color: c }))), ch = lam("cherryRed", () => ({ color: "#d8303a" }));
+  const C: [number, number, number, number][] = [[-1.9, 5.3, -0.6, 1.25], [-0.6, 6.2, -0.9, 1.45], [0.9, 6.6, -1.0, 1.35], [2.2, 6.1, -1.0, 1.15], [-2.7, 4.3, -0.4, 0.9], [-1.3, 4.6, -1.3, 1.1], [0.3, 6.5, -1.9, 1.2], [-1.5, 3.6, 0.3, 0.6]];
   C.forEach(([x, y, z, s], i) => {
     b.add(new THREE.IcosahedronGeometry(s, 3).translate(x, y, z), leaf[i % 3], m);
     for (let k = 0; k < 4; k++) { const a = r() * TAU; b.add(new THREE.IcosahedronGeometry(s * 0.55, 2).translate(x + Math.cos(a) * s * 0.8, y + (r() - 0.35) * s, z + Math.sin(a) * s * 0.6), leaf[(i + k) % 3], m); }
-    for (let k = 0; k < 11; k++) { const a = r() * Math.PI, e = (r() - 0.45) * 2.2; ball(b, m, x + Math.cos(a) * s * 1.06 * Math.cos(e), y + Math.sin(e) * s * 1.06, z + Math.sin(a) * s * 1.1 * Math.cos(e), 0.085, ch, 1, 1, 1, 10); }
+    for (let k = 0; k < 5; k++) { const a = r() * Math.PI, e = (r() - 0.45) * 2.2; ball(b, m, x + Math.cos(a) * s * 1.06 * Math.cos(e), y + Math.sin(e) * s * 1.06, z + Math.sin(a) * s * 1.1 * Math.cos(e), 0.085, ch, 1, 1, 1, 10); }
   });
   // the ladder he climbed, a basket of cherries
-  const ld = lam("ladderW", () => ({ color: "#d0a06a" })); for (const s of [-0.22, 0.22]) tubeB(b, m, [1.6 + s, 0, 1.5], [1.25 + s * 0.8, 3.45, 0.62], 0.04, 0.035, ld, 8);
-  for (let k = 1; k < 9; k++) { const u = k / 9.4; tubeB(b, m, [1.39 - 0.35 * u, 3.45 * u, 1.5 - 0.88 * u], [1.81 - 0.35 * u, 3.45 * u, 1.5 - 0.88 * u], 0.028, 0.028, ld, 8); }
-  b.add(new THREE.CylinderGeometry(0.34, 0.25, 0.36, 16).translate(2.7, 0.18, 2.0), lam("basketW", () => ({ color: "#b98a52" })), m);
-  for (let k = 0; k < 22; k++) { const a = r() * TAU, d = r() * 0.27; ball(b, m, 2.7 + d * Math.cos(a), 0.39 + 0.05 * (0.27 - d), 2.0 + d * Math.sin(a), 0.075, ch, 1, 1, 1, 10); }
+  const ld = lam("ladderW", () => ({ color: "#d0a06a" })); for (const s of [-0.22, 0.22]) tubeB(b, m, [2.5 + s, 0, 1.5], [2.15 + s * 0.8, 3.45, 0.62], 0.04, 0.035, ld, 8);
+  for (let k = 1; k < 9; k++) { const u = k / 9.4; tubeB(b, m, [2.29 - 0.35 * u, 3.45 * u, 1.5 - 0.88 * u], [2.71 - 0.35 * u, 3.45 * u, 1.5 - 0.88 * u], 0.028, 0.028, ld, 8); }
+  b.add(new THREE.CylinderGeometry(0.34, 0.25, 0.36, 16).translate(3.4, 0.18, 2.0), lam("basketW", () => ({ color: "#b98a52" })), m);
+  for (let k = 0; k < 22; k++) { const a = r() * TAU, d = r() * 0.27; ball(b, m, 3.4 + d * Math.cos(a), 0.39 + 0.05 * (0.27 - d), 2.0 + d * Math.sin(a), 0.075, ch, 1, 1, 1, 10); }
   // rows of small trees, a stone wall, flowers in the grass
   for (let j = 0; j < 4; j++) for (let i = -4; i <= 5; i++) { const x = i * 8 + (j % 2) * 4, z = -14 - j * 9; prop(b, kit, i % 2 ? "tree_default" : "tree_fat", ORCH[0] + x, D0, ORCH[2] + z, 4.2 + r(), r() * 6); }
   for (let k = 0; k < 60; k++) ball(b, m, -28 + k * 0.95, 0.18 + (k % 3) * 0.1, -9.5 + r() * 0.3, 0.3 + r() * 0.14, lam("wallStone" + (k % 3), () => ({ color: ["#b5aea2", "#a39c92", "#c4bdb0"][k % 3] })), 1.3, 0.8, 1, 10);
@@ -497,7 +505,7 @@ const buildRooms = (root: THREE.Object3D) => {
   for (let k = 0; k < 12; k++) b.add(new THREE.BoxGeometry(0.34, 0.42, 0.02).rotateZ((r() - 0.5) * 0.3).translate(-3.05 + (k % 6) * 0.42, k < 6 ? 2.55 : 1.9, -3.52), k % 4 === 1 ? lam("pinBlue", () => ({ color: "#8fb8d8" })) : paperS, nm);
   box(b, nm, 0.2, 0, -3.5, 1.1, 1.5, -2.9, lam("cabGreen", () => ({ color: "#5f8270" }))); for (const y of [0.35, 0.8, 1.25]) b.add(new THREE.BoxGeometry(0.22, 0.05, 0.05).translate(0.65, y, -2.87), brassM, nm);
   for (const x of [-3.2, -2.2]) { box(b, nm, x - 0.4, 0.68, -2.7, x + 0.4, 0.75, -2.0, top); for (const s of [-0.35, 0.35]) box(b, nm, x + s - 0.03, 0, -2.65, x + s + 0.03, 0.68, -2.05, woodD()); box(b, nm, x - 0.18, 0.75, -2.5, x + 0.18, 0.9, -2.2, blk); }
-  b.add(new THREE.CylinderGeometry(0.3, 0.3, 0.05, 28).rotateX(Math.PI / 2).translate(0.65, 2.6, -3.55), lam("clockFace", () => ({ color: "#f4f1ea" })), nm); b.add(new THREE.BoxGeometry(0.03, 0.2, 0.02).translate(0.65, 2.68, -3.51), blk, nm); b.add(new THREE.BoxGeometry(0.15, 0.03, 0.02).translate(0.71, 2.6, -3.51), blk, nm);
+  b.add(new THREE.CylinderGeometry(0.3, 0.3, 0.05, 28).rotateX(Math.PI / 2).translate(1.2, 2.75, -3.55), lam("clockFace", () => ({ color: "#f4f1ea" })), nm); b.add(new THREE.BoxGeometry(0.03, 0.2, 0.02).translate(1.2, 2.83, -3.51), blk, nm); b.add(new THREE.BoxGeometry(0.15, 0.03, 0.02).translate(1.26, 2.75, -3.51), blk, nm);
   // ---- the laboratory: the vacuum tank (a steel boiler on cradles with a big round window), its gauge, the pump and its hose
   const st = lam("tankSteel", () => ({ color: "#8fa3b4" })), sd = lam("tankDark", () => ({ color: "#5c6a7a" })), T: V3 = [0.62, 1.16, -1.6];
   b.add(new THREE.CylinderGeometry(0.62, 0.62, 2.1, 36).rotateZ(Math.PI / 2).translate(...T), st, lm);
