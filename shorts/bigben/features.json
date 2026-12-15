@@ -22,6 +22,7 @@
     "place": "England",
     "mechanism": "brittle-impact",
     "danger_or_death": false,
-    "animal_character": false
+    "animal_character": false,
+    "opening_subject": "static"
   }
 }

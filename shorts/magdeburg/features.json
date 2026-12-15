@@ -22,6 +22,7 @@
     "place": "Germany",
     "mechanism": "air pressure",
     "danger_or_death": false,
-    "animal_character": true
+    "animal_character": true,
+    "opening_subject": "doer"
   }
 }

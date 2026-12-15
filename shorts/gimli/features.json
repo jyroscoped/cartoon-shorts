@@ -22,6 +22,7 @@
     "place": "Canada",
     "mechanism": "gliding",
     "danger_or_death": true,
-    "animal_character": false
+    "animal_character": false,
+    "opening_subject": "static"
   }
 }

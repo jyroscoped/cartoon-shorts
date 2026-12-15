@@ -26,6 +26,7 @@
     "thumb_subject": "face",
     "thumb_face_emotion": "joy",
     "thumb_text": "none",
-    "thumb_palette": "warm"
+    "thumb_palette": "warm",
+    "opening_subject": "static"
   }
 }

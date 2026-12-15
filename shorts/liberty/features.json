@@ -30,6 +30,7 @@
     "variant": "v2",
     "hook_words": 8,
     "payoff_s": 32.33,
-    "first_frame_subject": "Statue of Liberty (copper, full figure on pedestal)"
+    "first_frame_subject": "Statue of Liberty (copper, full figure on pedestal)",
+    "opening_subject": "static"
   }
 }

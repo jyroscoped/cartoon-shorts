@@ -22,6 +22,7 @@
     "place": "USA",
     "mechanism": "screw jack",
     "danger_or_death": false,
-    "animal_character": false
+    "animal_character": false,
+    "opening_subject": "static"
   }
 }

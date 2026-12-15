@@ -22,6 +22,7 @@
     "place": "USA",
     "mechanism": "explosion",
     "danger_or_death": true,
-    "animal_character": true
+    "animal_character": true,
+    "opening_subject": "static"
   }
 }

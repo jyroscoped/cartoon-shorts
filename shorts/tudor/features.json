@@ -26,6 +26,7 @@
     "thumb_subject": "face",
     "thumb_face_emotion": "fear",
     "thumb_text": "none",
-    "thumb_palette": "bright-contrast"
+    "thumb_palette": "bright-contrast",
+    "opening_subject": "doer"
   }
 }

@@ -26,6 +26,7 @@
     "thumb_subject": "character",
     "thumb_face_emotion": "shock",
     "thumb_text": "none",
-    "thumb_palette": "bright-contrast"
+    "thumb_palette": "bright-contrast",
+    "opening_subject": "static"
   }
 }

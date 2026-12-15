@@ -10,7 +10,7 @@ https://github.com/jyroscoped/cartoon-shorts (branch `claude/cartoon-short` or a
 | build the next queued short | `Follow AUTOMATE.md in BATCH BUILD mode.` | this file only |
 | everything hands-free, uploads PRIVATE | `Follow AUTOMATE.md in FULL AUTO mode. COUNT: 5.` | this file + `docs/full-auto.md` (+ plan, review) |
 | pick a stopped FULL AUTO run back up | `Follow AUTOMATE.md in FULL AUTO mode. RESUME ONLY.` | this file + `docs/full-auto.md` |
-| any line above with the v2 test rules | the same line ending in `TEST-MODE.`, e.g. `Follow AUTOMATE.md in FULL AUTO mode. COUNT: 4. TEST-MODE.` | as that line + `docs/test-mode.md` |
+| any line above with the v3 test rules | the same line ending in `TEST-MODE.`, e.g. `Follow AUTOMATE.md in FULL AUTO mode. COUNT: 4. TEST-MODE.` | as that line + `docs/test-mode.md` |
 
 `TOPIC` = a story idea, or `suggest 5`. `MODE` = `two-stops` (you approve the topic and the script) or `auto` (Claude
 picks the top-scoring topic and approves its own script; it still stops if a fact cannot be sourced).

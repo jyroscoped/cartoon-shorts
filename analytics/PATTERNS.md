@@ -33,7 +33,8 @@ note per review in `reviews/`. What each short *is* (hook, title, era, mechanism
 | thumb_face_emotion | shock, fear, joy, anger, calm, none |
 | thumb_text | none, or the number of words on it |
 | thumb_palette | bright-contrast, warm, cool, dark, muted |
-| variant | v1 (default rules; no label = v1), v2 (built in TEST-MODE, `docs/test-mode.md`), v2-cut (30-45 s cut of a v2 short) |
+| variant | v1 (default rules; no label = v1), v2 (TEST-MODE before 2026-12-15), v3 (TEST-MODE from 2026-12-15, `docs/test-mode.md`), v2-cut / v3-cut (30-45 s cut of that parent) |
+| opening_subject | doer (a person, crowd, animal or moving contraption is biggest in the first 2 s), static (a building, ship, aircraft, statue or landscape is) |
 
 Automatic fields (from `scripts/short_features.py`): title words, hook words and seconds, script words, duration, words/s,
 verifier overall per round. A new label may be added when a review suspects it matters. Backfill it for every short.
@@ -63,7 +64,8 @@ rules...), record the commit here, and set the status to `implemented`.
 ## Patterns
 | # | pattern | feature | status | evidence (review: data) |
 |---|---|---|---|---|
-| (none yet) | | | | |
+| 1 | Opening on a big static thing loses more viewers at the swipe than opening on a doer | opening_subject | noted (tested only in TEST-MODE v3) | 2026-12-15b: v1 stayed median 60.0 % (11 static) vs 65.7 % (12 doer), p about 0.10; under the 10-point bar; labelled after seeing the results |
+| 2 | Famous subjects hold viewers longer but do not stop the swipe | subject known by name | noted | 2026-12-15b: v1 average viewed median 75 % (5 famous) vs 60.5 % (18); stayed 59.8 vs 63.8 % |
 
 ## Reviews
 | date | mature shorts | summary |
@@ -78,3 +80,4 @@ rules...), record the commit here, and set the status to `implemented`.
 | 2026-12-13 | 13 of 28 public (7 with data) | franklin 65.5 / chicago 57.0 / honeymoon 52.6 / wave 64.6 % stayed join bigben / whale / gimli: median 62.0 %, all capped at ~1,000-1,260 views. Bar point 1 not met (7 < 8). Nothing on the ladder. See `reviews/2026-12-13.md`. |
 | 2026-12-14 | 15 of 30 public (9 with data) | magdeburg 59.7 / sledge 66.7 % stayed: 9 mature with data, median 62.0 %, bar point 1 met. Every split (hook type, ending) differs by under 3 points. Nothing on the ladder. See `reviews/2026-12-14.md`. |
 | 2026-12-15 | 16 of 31 public (10 with data) | trumpets 53.8 % stayed (388 views) became mature: 10 mature with data, median 61.0 %. Title and ending splits differ by under 3 points. Nothing on the ladder. See `reviews/2026-12-15.md`. |
+| 2026-12-15b | all 24 feed-tested shorts read (not only mature) | TEST-MODE check: liberty (v2) 57.9 % stayed, 91 % viewed, 1,036 views against v1 medians 62.0 / 65 / 1,053. Two patterns noted; TEST-MODE revised to v3. See `reviews/2026-12-15b.md`. |

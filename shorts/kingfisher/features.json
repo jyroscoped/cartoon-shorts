@@ -27,6 +27,7 @@
     "thumb_face_emotion": "shock",
     "thumb_text": "none",
     "thumb_palette": "warm",
-    "variant": "v1"
+    "variant": "v1",
+    "opening_subject": "static"
   }
 }
