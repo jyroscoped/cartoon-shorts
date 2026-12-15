@@ -1,0 +1,33 @@
+{
+  "name": "goddard",
+  "title": "The Apology That Took 49 Years",
+  "title_words": 6,
+  "hook": "In 1920, The New York Times made fun of a scientist for saying a rocket could reach the moon.",
+  "hook_words": 19,
+  "ending": "It was only forty-nine years late.",
+  "lines": 21,
+  "script_words": 254,
+  "duration_s": 69.933,
+  "wps": 3.66,
+  "verifier_r1": 6.0,
+  "verifier_r2": 6.4,
+  "labels": {
+    "hook_type": "year-opener",
+    "title_style": "statement",
+    "ending_type": "number-fact",
+    "year": 1920,
+    "place": "Massachusetts, USA",
+    "mechanism": "action and reaction: a rocket throws hot gas out of the back and the gas shoves it forward, so it needs no air to push against",
+    "danger_or_death": false,
+    "animal_character": false,
+    "thumb_source": "frame",
+    "thumb_subject": "face",
+    "thumb_face_emotion": "calm",
+    "thumb_text": "none",
+    "thumb_palette": "warm",
+    "variant": "v1",
+    "payoff_s": 36.8,
+    "first_frame_subject": "a nervous scientist in a brown coat on a 1920 street while people with newspapers laugh at him",
+    "hook_words": 19
+  }
+}

@@ -33,6 +33,6 @@ Status: approved by score (FULL AUTO, auto mode) on 2026-12-15. Ready for BATCH 
 ## Queue
 | # | name | title | composition | branch | status |
 |---|---|---|---|---|---|
-| 1 | goddard | The Apology That Took 49 Years | GoddardShort | short/goddard | building |
-| 2 | eddystone | The Lighthouse That Outlived Its Rock | EddystoneShort | short/eddystone | todo |
+| 1 | goddard | The Apology That Took 49 Years | GoddardShort | short/goddard | done: `out/goddard/final.mp4`; NOT uploaded (YouTube upload limit); thumbnail frame 145 |
+| 2 | eddystone | The Lighthouse That Outlived Its Rock | EddystoneShort | short/eddystone | building |
 | 3 | benz | Mom Took the Car | BenzShort | short/benz | todo |
