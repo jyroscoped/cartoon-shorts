@@ -1,5 +1,5 @@
-// The whole film as one three.js scene: sky, the sets (sets.ts: the courtyard before the Library of Alexandria, the
-// Library room and the well at Syene), the stick and its drawn noon shadow posed every frame from the story (hero.ts),
+// The whole film as one three.js scene: sky, the sets (sets.ts: a New York street, the snowy farm, the orchard, a park, the
+// launch pad, the Moon, four rooms), the rockets and other props posed every frame from the story (hero.ts),
 // smoke, clouds and the cast.
 // update(id, f, camera) poses everything for shot `id` at frame f (pure function of id + f).
 import * as THREE from "three";
@@ -16,7 +16,7 @@ import { FPS, SHOTS, camAt, V3, FOREGROUND, ShotDef, propPose, FOG_SHOT, aurAt }
 import { ShortProps, buildSets, fgProp, SMOKE } from "./sets";
 
 // ---------------- assets ----------------
-const KENNEY = ["lantern", "stall-red", "stall-green", "cart", "banner-red", "banner-green", "tree_oak", "tree_fat", "tree_default", "tree_cone"];
+const KENNEY = ["tree_oak", "tree_fat", "tree_default"];
 let kitP: Promise<Kit> | null = null;
 export const loadKit = () => {
   if (!kitP) {
@@ -43,11 +43,8 @@ const haloTex = () => ctex("sunHalo", 256, 256, (g) => {
 });
 /** per-shot sun override (camera-relative: az = degrees from the view direction toward screen right, el = elevation) */
 const SUN_SHOT: Record<number, { az?: number; el?: number }> = {};
-/** world-fixed sun: [x, z] toward the sun, elevation (deg). The stick's drawn shadow falls along (-1, 0, -0.3), so the sun
- *  stands at +x, +0.3z: high at Alexandria's noon, straight overhead at Syene (no shadows), low and golden at the end */
-const SUN_WORLD: Record<number, [number, number, number]> = {
-  22: [0.45, 0.89, 14], // golden: a low sun over the camera shoulder, warming the tyre shop front
-};
+/** world-fixed sun: [x, z] toward the sun, elevation (deg) */
+const SUN_WORLD: Record<number, [number, number, number]> = {};
 /** this short's light: a warm (not orange) afternoon with deeper cool shade, and a honey (not orange) golden hour */
 const OVR: Partial<Record<LightName, Partial<LightPreset>>> = {
   lamp: { lit: [1.55, 1.05, 0.58], shade: [0.11, 0.09, 0.14], hemiI: 0.28 },
@@ -107,7 +104,7 @@ export class World {
         aur: { value: 0 }, at: { value: 0 }, stars: { value: 0 } },
       vertexShader: "varying vec3 vP; void main(){ vP = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
       fragmentShader: `uniform vec3 c0, c1, c2, c3, c4; uniform vec4 e; uniform float aur, at, stars; varying vec3 vP;
-        float h1(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+        float h1(vec2 p){ vec3 q = fract(vec3(p.xyx) * 0.1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
         void main(){ vec3 d = normalize(vP); float el = asin(clamp(d.y, -1.0, 1.0)); float az = atan(d.z, d.x);
           vec3 c = mix(c0, c1, smoothstep(0.0, e.x, el));
           c = mix(c, c2, smoothstep(e.x, e.y, el));
@@ -116,7 +113,7 @@ export class World {
           // stars: sparse hashed points, fading toward the horizon
           vec2 g = floor(vec2(az * 520.0, el * 520.0));
           float sv = h1(g);
-          c += stars * step(0.9975, sv) * smoothstep(0.06, 0.35, el) * (0.35 + 0.65 * h1(g + 7.0)) * vec3(0.85, 0.9, 1.0);
+          c += stars * step(0.9975, sv) * (stars > 1.2 ? 1.0 : smoothstep(0.06, 0.35, el)) * (0.35 + 0.65 * h1(g + 7.0)) * vec3(0.85, 0.9, 1.0);
           // aurora: rippling curtains of vertical rays, green at the base, red-magenta above
           if (aur > 0.0) {
             float wav = sin(az * 5.1 + at * 0.4) * 0.5 + sin(az * 9.3 - at * 0.25) * 0.3 + sin(az * 2.2 + 1.3) * 0.4;
@@ -212,12 +209,12 @@ export class World {
 
   update(id: number, f: number, cam: THREE.PerspectiveCamera, scene: THREE.Scene) {
     const t = f / FPS, s = SHOTS[id - 1], L: LightPreset = { ...LIGHTS[s.light], ...OVR[s.light] };
-    if (s.pool && s.light !== "golden") { L.shade = [0.34, 0.31, 0.3]; L.lit = [1.5, 1.42, 1.24]; } // 1790s rooms: warm window light, deep warm shade at the edges // the lab by day: warm window light, warm (not navy) shade
-    if (s.snow) { L.lit = [1.32, 1.36, 1.46]; L.shade = [0.36, 0.39, 0.5]; L.fog = "#d6dce6"; L.sunI = L.sunI * 0.5; } // February: grey, cold, snowing
+    if (s.pool && s.light !== "golden") { L.shade = [0.6, 0.53, 0.46]; L.lit = [1.58, 1.48, 1.28]; } // rooms by day: warm window light, warm (not navy) shade
+    if (s.space) { L.lit = [1.62, 1.56, 1.46]; L.shade = [0.13, 0.15, 0.27]; L.lift = [0.02, 0.025, 0.06]; L.charTint = [1.0, 0.98, 0.95]; L.sunCol = "#fff6e4"; L.sunI = 2.6; L.hemiI = 0.5; L.fog = "#0c1230"; }
     // ---- camera ----
     const c = camAt(id, f);
     cam.position.set(...c.pos); cam.up.set(0, 1, 0); cam.lookAt(...c.look); cam.rotateZ(c.roll);
-    cam.fov = c.fov; cam.near = 0.2; cam.far = 6000; cam.updateProjectionMatrix(); cam.updateMatrixWorld();
+    cam.fov = c.fov; cam.near = 0.2; cam.far = s.space ? 1300 : 6000; cam.updateProjectionMatrix(); cam.updateMatrixWorld();
     const focus = V(...c.look), dist = cam.position.distanceTo(focus);
     cam.layers.enable(NOINK); // sky, clouds, smoke and sun sprites live on the no-ink layer but are still rendered
     // ---- light rig (lighting.md 9.4): camera-relative sun frozen per shot, two-tone uniforms, shadow fit ----
@@ -237,12 +234,12 @@ export class World {
     CHAR.uBodyGrad.value = L.bodyGrad; CHAR.uSideTint.value.set(...L.sideTint);
     // ---- sky, fog (colour = horizon colour, linear fogNear -> fogFar), sun disc + halo, clouds ----
     const su = this.skyMat.uniforms;
-    const skyL = s.snow ? { c: ["#d8dde6", "#ccd3de", "#bfc8d6", "#b2bccc", "#a6b1c4"], e: [0, 4, 10, 20, 40] } : SKY[s.light] ?? K.sky;
+    const skyL = s.space ? { c: ["#141c44", "#111838", "#0d132e", "#0a0f26", "#080c20"], e: [0, 6, 16, 34, 60] } : SKY[s.light] ?? K.sky;
     skyL.c.forEach((h, i) => untone(h, su["c" + i].value));
     const e = skyL.e.map((deg) => THREE.MathUtils.degToRad(deg));
     su.e.value.set(e[1], e[2], e[3], e[4]);
     const night = s.light === "night" || s.light === "lamp";
-    su.aur.value = aurAt(id, f); su.at.value = t; su.stars.value = night ? 1 : 0;
+    su.aur.value = aurAt(id, f); su.at.value = t; su.stars.value = s.space ? 1.6 : night ? 1 : 0;
     this.sky.position.copy(cam.position);
     untone(L.fog, this.fog.color); this.fog.near = FOG_SHOT[id]?.[0] ?? L.fogNear; this.fog.far = FOG_SHOT[id]?.[1] ?? L.fogFar;
     scene.fog = this.fog; scene.background = null;

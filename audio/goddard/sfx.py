@@ -1,6 +1,6 @@
-# Every sound effect + ambience bed of "Goodyear's Bad Years" (Charles Goodyear, Woburn 1839) as a cue list timed to
-# the picture (timeline.py), rendered into one stereo SFX stem with the shared rules of audio/sfx.py (events placed
-# SFX_DB = -6 dB under their naive level, beds not reduced). The stove sizzle and the passing cars are synthesized here.
+# Every sound effect + ambience bed of "The Apology That Took 49 Years" (Goddard) as a cue list timed to the picture
+# (timeline.py), rendered into one stereo SFX stem with the shared rules of audio/sfx.py (events placed SFX_DB = -6 dB
+# under their naive level, beds not reduced). The rocket roars, the press and the typewriters are synthesized here.
 
 import os
 import sys
@@ -905,9 +905,39 @@ def mill_bed(dur, r):
     return mx(st(thud), st(G.breeze(dur, r, 0.5, 0.1, 900)), st(G.bird_chirps(dur, r, 0.25, "sparrow")) * 0.2)
 
 
+def roar(dur, r, lo=40, hi=900, pts=((0, 0), (0.06, 1), (0.8, 0.9), (1.0, 0.0))):
+    """a rocket burning: filtered noise with a flutter, envelope given in fractions of `dur`"""
+    t = tt(dur)
+    y = bp(r.standard_normal(len(t)), lo, hi, 2) + 0.35 * bp(r.standard_normal(len(t)), hi, hi * 4, 1)
+    y *= 1 + 0.35 * lp(r.standard_normal(len(t)), 30, 2) * 4
+    return fades(y * np.interp(t / dur, *zip(*pts)), 0.01, 0.1)
+
+
+def space_bed(dur, r):
+    """space: almost nothing, a very soft low tone and a far shimmer"""
+    t = tt(dur)
+    return st(0.2 * np.sin(2 * np.pi * 55 * t) * (0.6 + 0.4 * np.sin(2 * np.pi * 0.2 * t)) + 0.05 * np.sin(2 * np.pi * 220.5 * t) * np.sin(2 * np.pi * 0.13 * t) ** 2)
+
+
+def snow_bed(dur, r):
+    """the winter farm: a cold thin breeze, a sparrow now and then"""
+    return mx(st(G.breeze(dur, r, 0.55, 0.1, 1100)), st(G.bird_chirps(dur, r, 0.12, "sparrow")) * 0.14)
+
+
+def news_bed(dur, r):
+    """the newspaper office: room tone and typewriters in the next room"""
+    y = np.zeros(ns(dur))
+    k = 0.2
+    while k < dur - 0.2:
+        c = G.clink(r, r.uniform(1500, 2300), 0.012, 0.5) * r.uniform(0.04, 0.09)
+        i = ns(k); y[i:i + len(c)] += c[: len(y) - i]
+        k += r.choice([0.09, 0.11, 0.13, 0.5, 0.9], p=[0.35, 0.3, 0.2, 0.1, 0.05])
+    return mx(room(dur, r), st(y))
+
+
 def cues():
     C = []
-    R = rng(1816)
+    R = rng(1926)
     rr = lambda: rng(int(R.integers(1 << 30)))
     add = C.append
     fr = T.fr
@@ -915,78 +945,111 @@ def cues():
     S = lambda i: T.SHOTS[i]
 
     # ------------------------------------------------ beds (not reduced): one bed per place, merged across shots
-    PLACE = {1: "office", 2: "street", 3: "card", 4: "room", 5: "room", 6: "room", 7: "room", 8: "room", 9: "card", 10: "room",
-             11: "room", 12: "room", 13: "room", 14: "card", 15: "card", 16: "card", 17: "room", 18: "card", 19: "office"}
-    GEN = {"street": (street_bed, -31, "a Paris street, 1816: breeze, a murmur, birds"),
-           "room": (workshop_bed, -35, "Laennec's consulting room: room tone, birds outside"),
-           "office": (lab_bed, -36, "a doctor's office today: a soft hum"),
-           "card": (card_bed, -37, "the explainer cards")}
+    PLACE = {1: "street", 2: "street", 3: "lab", 4: "orchard", 5: "news", 6: "news", 7: "lab", 8: "lab", 9: "lab", 10: "lab", 11: "night",
+             12: "night", 13: "night", 14: "farm", 15: "farm", 16: "farm", 17: "farm", 18: "card", 19: "card", 20: "park", 21: "space", 22: "space",
+             23: "pad", 24: "pad", 25: "news", 26: "news", 27: "space"}
+    GEN = {"street": (street_bed, -30, "New York, 1920: breeze, a murmur, birds"), "lab": (workshop_bed, -35, "the laboratory / the schoolroom"),
+           "orchard": (golden_bed, -31, "the orchard in the evening"), "news": (news_bed, -33, "the newspaper office: typewriters next door"),
+           "night": (lab_bed, -36, "the workshop at night: a clock"), "farm": (snow_bed, -31, "the winter farm: thin cold breeze"),
+           "card": (card_bed, -37, "the explainer cards"), "park": (park_bed, -31, "a park today"), "space": (space_bed, -38, "space: nearly nothing"),
+           "pad": (beach_bed, -32, "the launch pad by the sea")}
+    seq = sorted(PLACE)
+    i0 = 0
+    while i0 < len(seq):
+        j = i0
+        while j + 1 < len(seq) and PLACE[seq[j + 1]] == PLACE[seq[i0]]:
+            j += 1
+        a, b = fr(S(seq[i0])[0]), fr(S(seq[j])[1])
+        g, lvl, desc = GEN[PLACE[seq[i0]]]
+        d = b - a
+        add(Cue(a, "bed_" + PLACE[seq[i0]], desc, (lambda r=rr(), g=g, d=d: (fades(g(d, r), 0.12, 0.12), 0.0)), lvl, kind="bed", send=0.0))
+        i0 = j + 1
+
     def ev(f, name, desc, gen, lvl, send=0.15, anchor=0.0, group=None):
         add(Cue(fr(f), name, desc, (lambda r=rr(), g=gen, an=anchor: (g(r), an)), lvl, send=send, group=group or name))
 
-    # ------------------------------------------------ cuts, crossfades, flash, cards
+    # ------------------------------------------------ cuts, crossfades, flash
     add(Cue(T.FLASH, "flash", "white flash out of the hook: whoosh + low boom", lambda: B._flash(rng(5)), -12, send=0.2))
     for f in T.CUTS:
-        ev(f, "whoosh_cut", "camera cut accent", lambda r: G.whoosh(0.45, r, 0.07, 400, 2400, 0.8, 0.13, 0.2), -18, 0.1, 0.07)
+        ev(f, "whoosh_cut", "camera cut accent", lambda r: G.whoosh(0.45, r, 0.07, 400, 2400, 0.8, 0.13, 0.2), -19, 0.1, 0.07)
     for i in T.XFADE:
         if T.XFADE[i]:
-            ev(S(i)[0], "whoosh_xfade", f"crossfade into shot {i}", lambda r: G.whoosh(0.8, r, 0.32, 300, 1600, 0.9, 0.22, 0.1), -19, 0.15, 0.32)
-    for i in (3, 9, 14, 15, 16, 18):
-        ev(S(i)[0] + 2, "pop", f"card {i}", pop, -19, 0.1, 0.0, "card_pop")
+            ev(S(i)[0], "whoosh_xfade", f"crossfade into shot {i}", lambda r: G.whoosh(0.8, r, 0.32, 300, 1600, 0.9, 0.22, 0.1), -20, 0.15, 0.32)
+    rustle = lambda d: (lambda r: swish(r, d, 1500, 5000))
 
-    def heartbeat(f0, f1, lvl=-22, group="beats"):
-        f = f0
-        while f < f1:
-            ev(f, "lub", "heartbeat", thump, lvl, 0.1, 0.0, group); ev(f + 7, "dub", "heartbeat", thump, lvl - 4, 0.1, 0.0, group); f += 25
-
-    # 1 hook: a far heartbeat, the paper roll pops
-    heartbeat(10, 170, -28, "beats_hook")
-    ev(W["roll"] - 3, "pop", "the paper roll", pop, -20, 0.1)
-    ev(W["paper"] - 2, "rustle", "paper", lambda r: swish(r, 0.5, 1500, 5000), -23, 0.1)
-    # 2 Paris: steps, a church bell, a cart
-    for k in range(8):
-        ev(232 + k * 12, "step", "Laennec walks", step, -24, 0.2, 0.0, "steps_laen")
-    ev(W["paris"] - 4, "bell", "a church bell", lambda r: bell(r, 2, 0.6), -26, 0.35)
-    ev(W["awkward"] - 2, "pop", "the question bubble", pop, -21, 0.1)
-    # 3 the ear card: the head bumps the chest, a faint heartbeat
-    ev(W["pressed"] + 10, "thump", "head on chest", thump, -22, 0.1)
-    heartbeat(W["chest"] - 10, 470, -27, "beats_ear")
-    # 4-8 the room
-    ev(W["sick"] - 3, "pop", "the sick heart", pop, -20, 0.1)
-    ev(W["head"] - 2, "pop", "the improper bubble", pop, -21, 0.1)
-    ev(W["improper"] - 2, "slide", "improper", lambda r: slide_down(r, 0.5, 800, 400), -23, 0.15)
-    ev(W["hardly"] - 4, "pop", "the faint heart bubble", pop, -21, 0.1)
-    for k in range(4):
-        ev(W["stuck"] + k * 5, "tick", "stuck", lambda r: tick(r, 2400), -24, 0.2, 0.0, "ticks_stuck")
-    ev(W["remembered"] - 3, "chime", "the idea", lambda r: chime(r, (1568.0, 1976.0, 2349.0, 3136.0)), -20, 0.35)
-    # 9 the beam: knock, the pin scratching, the scratch heard loud
-    ev(W["wooden"] - 2, "knock", "the beam", knock, -22, 0.2)
+    # 1-2 the laughing readers
+    ev(W["made"] - 6, "rustle", "the papers drop", rustle(0.5), -19, 0.1)
+    ev(W["fun"] - 3, "laugh", "the street laughs", lambda r: laugh(2.2, r, 12), -17, 0.25)
+    ev(W["rocket"] - 3, "pop", "the Moon bubble", pop, -20, 0.1)
+    # 3-4 his name, the cherry tree
+    ev(W["goddard"] - 2, "chime", "Goddard", lambda r: chime(r, (1568.0, 1976.0, 2349.0)), -22, 0.35)
+    ev(W["space"] - 4, "pop", "the red planet bubble", pop, -20, 0.1)
+    ev(W["sitting"] - 2, "creak", "the branch", lambda r: scrape(r, 0.35), -27, 0.15)
+    # 5-7 the editor, the schoolroom
+    ev(W["paper"] - 3, "rustle", "the newspaper", rustle(0.4), -22, 0.1)
+    ev(W["couldnt"] - 1, "laugh", "the office laughs", lambda r: laugh(1.4, r, 3), -21, 0.2)
+    ev(W["work"] - 3, "pop", "the crossed-out rocket", pop, -20, 0.1)
+    ev(W["air"] - 3, "pop", "the no-air bubble", pop, -20, 0.1)
+    ev(W["knew"] - 2, "laugh", "the schoolchildren laugh", lambda r: laugh(0.9, r, 5), -20, 0.2)
+    # 8-10 the vacuum tank
     for k in range(5):
-        ev(W["scratch"] + k * 6, "scratch", "the pin scratches", lambda r: scratch(r, 0.2), -24, 0.15, 0.0, "scratch_pin")
-    ev(W["loud"] - 2, "scratch", "loud and clear", lambda r: scratch(r, 0.4), -19, 0.15)
-    # 10 rolling the paper
-    ev(W["grabbed"] - 2, "rustle", "he grabs the paper", lambda r: swish(r, 0.4, 1500, 5000), -22, 0.1)
-    ev(W["rolled"] - 2, "rustle", "rolling it", lambda r: swish(r, 0.9, 1200, 4500), -21, 0.1)
-    ev(W["chest2"] - 4, "tap", "the tube on her chest", tap, -23, 0.15)
-    # 11 luckily: loud heartbeats
-    ev(W["heart2"] - 3, "pop", "the loud heart", pop, -20, 0.1)
-    heartbeat(W["heard"], 1195, -19, "beats_loud")
-    # 12-13 floppy, carving
-    ev(W["floppy"] - 2, "droop", "floppy", lambda r: slide_down(r, 0.6, 600, 200), -21, 0.15)
+        ev(W["but"] + k * 13, "pump", "the air pump", pump_stroke, -25, 0.15, 0.0, "pump_slow")
+    ev(W["fired"] - 2, "fire", "the little engine lights", lambda r: roar(2.1, r, 90, 1400), -18, 0.15)
     for k in range(6):
-        ev(1272 + k * 12, "carve", "carving wood", lambda r: scrape(r, 0.3), -23, 0.15, 0.0, "carve")
-    ev(W["three"] - 4, "pop", "the clock bubble", pop, -21, 0.1)
-    # 14-16 cards
-    ev(W["shake"] - 2, "drum", "the little drum shakes", drum_clunk, -22, 0.15)
-    ev(W["shouting"] - 2, "shout", "a far shout", lambda r: laugh(0.5, r, 1), -26, 0.3)
-    ev(W["works"] - 2, "pop", "the question", pop, -21, 0.1)
-    ev(W["ear3"] - 2, "chime", "straight into the ear", lambda r: chime(r, (2093.0, 2637.0, 3136.0)), -21, 0.35)
-    # 17-18 the name
-    ev(W["greek"] - 4, "pop", "the chest-and-eye bubble", pop, -21, 0.1)
-    ev(W["stethoscope"] - 2, "chime", "Stethoscope", lambda r: chime(r, (1568.0, 1976.0, 2349.0, 3136.0)), -20, 0.35)
-    ev(W["looker"] - 2, "boing", "chest-looker", lambda r: boing(r, 0.5), -22, 0.15)
-    # 19 ending
-    ev(W["necks"] + 4, "boing", "the button", lambda r: boing(r, 0.6), -22, 0.15)
+        ev(W["air2"] + k * 5, "pump", "pumping the air out", pump_stroke, -24, 0.15, 0.0, "pump_fast")
+    ev(W["worked"] - 2, "fire", "it burns harder", lambda r: roar(0.8, r, 90, 1800), -19, 0.15)
+    ev(W["better"] - 2, "chime", "even better", lambda r: chime(r, (1568.0, 1976.0, 2349.0, 3136.0)), -19, 0.35)
+    # 11-13 the workshop at night
+    for k in range(4):
+        ev(696 + k * 15, "clang", "hammer on pipe", copper_clang, -23, 0.25, 0.0, "hammer")
+    ev(W["rocket3"] - 4, "pop", "the last part drops in", pop, -21, 0.1)
+    ev(W["burned"] - 3, "sizzle", "gunpowder burns", lambda r: sizzle(r, 1.0), -19, 0.15)
+    ev(W["gasoline"] - 4, "tin", "the petrol can", tin, -21, 0.15)
+    ev(W["liquid"] - 4, "hiss", "cold vapour", lambda r: hiss(r, 1.2), -24, 0.15)
+    # 14-15 the farm
+    ev(W["set"] + 6, "thump", "the rocket lands on its stand", thump, -18, 0.2)
+    ev(W["set"] + 7, "clang", "the pipes ring", copper_clang, -24, 0.3)
+    ev(W["plumbing"] - 5, "pop", "the tap", pop, -20, 0.1)
+    for k in range(2):
+        ev(W["plumbing"] + 4 + k * 8, "drip", "drip", drip, -23, 0.25, 0.0, "drips")
+    # 16-17 the flight and the cabbages
+    ev(1093, "launch", "the rocket goes: a tearing roar", lambda r: roar(2.75, r, 70, 1500, ((0, 0), (0.04, 1), (0.6, 0.7), (0.85, 0.3), (1, 0))), -13, 0.25)
+    ev(1095, "rise", "up", lambda r: rise(r, 1.3, True), -24, 0.2)
+    ev(W["two"] - 3, "pop", "the stopwatch", pop, -21, 0.1)
+    for k in range(5):
+        ev(W["two"] + 2 + k * 6, "tick", "tick", tick, -23, 0.15, 0.0, "ticks")
+    ev(1162, "slide", "down it comes", lambda r: slide_down(r, 1.05, 1200, 220), -21, 0.2)
+    ev(1194, "crash", "into the cabbages", lambda r: mx(slam(r), thump(r)), -11, 0.3)
+    ev(1196, "squelch", "cabbage", squelch, -18, 0.15)
+    for k, f in enumerate((1214, 1222, 1229)):
+        ev(f, "plop", "a cabbage lands", plop, -20 - k, 0.15, 0.0, "cabbages")
+    # 18-19 the cards
+    ev(W["doesnt"] - 3, "pop", "the push arrow", pop, -21, 0.1)
+    ev(W["doesnt"] + 4, "thump", "crossed out", thump, -20, 0.1)
+    ev(W["all"] - 6, "whoosh_air", "the air blows away", lambda r: G.whoosh(0.8, r, 0.3, 300, 1800, 0.9, 0.2, 0.2), -22, 0.15)
+    ev(W["throws"] - 2, "fire", "hot gas pours out", lambda r: roar(2.9, r, 80, 1300), -22, 0.15)
+    ev(W["gas"] - 3, "pop", "arrow down", pop, -21, 0.1)
+    ev(W["shoves"] - 3, "rise", "the rocket is shoved up", lambda r: rise(r, 0.8, True), -19, 0.2)
+    # 20-22 the skateboard
+    ev(W["ball"] - 5, "swish", "the throw", lambda r: swish(r, 0.45), -17, 0.1)
+    ev(W["ball"] + 14, "thump", "the ball lands", thump, -18, 0.2)
+    ev(W["ball"] - 2, "wheels", "wheels rolling back", lambda r: fades(bp(r.standard_normal(ns(1.8)), 200, 1300, 1) * np.linspace(1, 0.4, ns(1.8)), 0.05, 0.3), -22, 0.1)
+    ev(1520, "swish", "the same throw in space", lambda r: lp(swish(r, 0.5), 900, 2), -23, 0.3)
+    ev(1560, "fire", "the rocket coasts past", lambda r: lp(roar(2.6, r, 60, 500), 500, 2), -25, 0.3)
+    # 23-24 July 1969
+    for k in range(6):
+        ev(1642 + k * 11, "step", "three astronauts walk", step, -25, 0.15, 0.0, "steps_crew")
+    ev(1706, "liftoff", "the Moon rocket: a huge low roar", lambda r: roar(4.7, r, 28, 520, ((0, 0), (0.05, 1), (0.6, 0.8), (0.9, 0.5), (1, 0))), -10, 0.3)
+    ev(W["like"] - 4, "pop", "the little rocket beside it", pop, -20, 0.1)
+    # 25-26 the correction
+    for k in range(9):
+        ev(1846 + k * 10, "press", "the printing press", lambda r: mx(drum_clunk(r) * 0.6, swish(r, 0.18, 900, 3000) * 0.3), -25, 0.15, 0.0, "press")
+    ev(W["correction"] - 2, "droop", "the sweat drop", lambda r: slide_down(r, 0.45, 800, 420), -23, 0.15)
+    ev(W["work2"] - 4, "pop", "the right rocket", pop, -20, 0.1)
+    ev(W["regrets"] - 2, "droop", "he bows", lambda r: slide_down(r, 0.6, 600, 260), -22, 0.15)
+    # 27 the Moon
+    ev(W["fortynine"] - 5, "rustle", "the paper comes down", rustle(0.5), -20, 0.1)
+    ev(W["late"] + 2, "boing", "the button", lambda r: boing(r, 0.5), -22, 0.15)
     return C
 
 

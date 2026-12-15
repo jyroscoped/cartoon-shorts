@@ -4,8 +4,8 @@
 // blob. Effects are unlit cards. Cards, effects and blobs live on the NOINK layer so the world ink pass never outlines them.
 import * as THREE from "three";
 import { Pen, bodyFront, bodySide, fxShadow, fxContact, fxBurst, SKINS, Outfit, Expr, FrontOpts, SideOpts } from "../../engine/toon";
-import { sparkle, fxSay, fxBang, fxPuff, fxIdea, fxCheck, fxSteth, fxPaperRoll, fxSickHeart, fxLoudHeart, fxEarCard, fxBeamCard, fxRingCard, fxFieldCard, fxTubeCard, fxLookerCard } from "./fx";
-import { FPS, D0, SHOTS, V3, clamp01, W, CARD_AT, STUDY, HALL, TOTAL, ROOM_H, PT, LN, DOCM, Lb, Gd, Hm, Of, propPose } from "./story";
+import { sparkle, fxSay, fxPaper, fxTap, fxWatch, fxDrop, fxHa, fxHelmet, fxPack, fxRocketCard } from "./fx";
+import { FPS, D0, SHOTS, V3, clamp01, W, CARD_AT, SEAT, CRASH, CRASH_X, THROW, THROW2, skateAt, Hm, Fm, Or, Pk, Pd, Mn, Sp, Nw, Lb, Cl, Wk } from "./story";
 import { hgt } from "./sets";
 import { NOINK } from "../../engine/ink";
 import type { LightName } from "../../engine/lights";
@@ -247,8 +247,6 @@ const smooth01 = (x: number) => { const u = clamp01(x); return u * u * (3 - 2 * 
 
 
 // ---------------- places ----------------
-const R_ = (o: V3) => (d: V3): V3 => [o[0] + d[0], o[1] + d[1], o[2] + d[2]];
-const Sm = R_(STUDY), Hl = R_(HALL);
 /** ground height under (x, z): flat everywhere */
 const gyAt = (x: number, z: number) => D0 + hgt(x, z);
 /** a point offset from `at`: `r` metres toward screen right, `up` metres up, `fwd` metres toward the lens */
@@ -276,15 +274,31 @@ const walker = (out: Stage, cam: CamInfo, w: Who, at: V3, dx: number, dz: number
 
 // ---------------- the cast (our own caricatures, not likenesses) ----------------
 const who = (i: number, o: Outfit, okey: string): Who => ({ i, o, okey });
-/** Laennec: young and slight, dark hair, a bottle-green coat with brass buttons */
-const LAEN = who(900, { jacket: "#2f5a4a", pants: "#3a3e4a", boots: "#2b2730", hat: "hair", hair: "#2a1e1a", buttons: "#e8c860", skin: SKINS[0] } as Outfit, "laen");
-/** the patient: a young woman in a lilac dress, auburn hair */
-const PAT = who(901, { jacket: "#9a7ab8", pants: "#9a7ab8", boots: "#2b2730", hat: "hair", hair: "#a0522d", dress: "#9a7ab8", skin: SKINS[1] } as Outfit, "pat");
-/** a doctor today: white coat over blue scrubs */
-const DOC = who(902, { jacket: "#f4f6f8", pants: "#3a6a9a", boots: "#2b2730", hat: "hair", hair: "#3a2a22", buttons: "#9aa4b0", skin: SKINS[3] } as Outfit, "doc");
-/** Parisians of 1816: tricorns, bonnets, brims */
-const FOLK: Who[] = Array.from({ length: 8 }, (_, v) => who(1100 + v, { jacket: ["#7a3a3a", "#3a5a8a", "#4a6a4a", "#8a6a3a", "#5a4a6a", "#2a2830"][v % 6], pants: ["#3b3f52", "#5a5a62"][v % 2], boots: "#2b2730",
-  hat: v % 3 === 0 ? "tophat" : v % 3 === 1 ? "bonnet" : "brim", hatCol: v % 3 === 0 ? "#1d1b26" : "#e8dcc0", hair: "#5a3b2a", dress: v % 3 === 1 ? ["#c25a7a", "#7a8a9a"][v % 2] : undefined, skin: SKINS[v % 4] } as Outfit, `folk${v}`));
+/** Goddard: a slight professor, thinning dark hair high on the head, a neat moustache, a brown suit with a red tie */
+const GOD = who(900, { jacket: "#7a5a44", pants: "#4a4450", boots: "#2b2730", hat: "hair", hair: "#3a2a24", fringe: 0.2, moustache: "#3a2a24", buttons: "#e8c860", skin: SKINS[0] } as Outfit, "god");
+/** Goddard on the farm: a long dark blue coat and a flat cap */
+const GODF = who(900, { jacket: "#3a5078", pants: "#3a3a46", boots: "#2b2730", hat: "cap", cap: "#6a5a48", hair: "#3a2a24", moustache: "#3a2a24", buttons: "#e8c860", skin: SKINS[0] } as Outfit, "godf");
+/** Goddard in his shirt sleeves at night */
+const GODW = who(900, { jacket: "#e8e0cc", pants: "#4a4450", boots: "#2b2730", hat: "hair", hair: "#3a2a24", fringe: 0.2, moustache: "#3a2a24", buttons: "#8a5a3a", skin: SKINS[0] } as Outfit, "godw");
+/** the boy he was: seventeen, a mop of brown hair, a green waistcoat */
+const BOY = who(901, { jacket: "#4f8a5e", pants: "#6a4a3a", boots: "#3a2a24", hat: "hair", hair: "#4a3224", buttons: "#f4ecd8", skin: SKINS[0] } as Outfit, "boy");
+/** the newspaper's editor: stout, a grey waistcoat, a ginger moustache; white-haired in 1969 */
+const EDI = who(902, { jacket: "#56789c", pants: "#3b3f52", boots: "#2b2730", hat: "hair", hair: "#b5602e", fringe: 0.24, moustache: "#b5602e", buttons: "#f4f1ea", skin: SKINS[1], build: "stout" } as Outfit, "edi");
+const EDO = who(902, { jacket: "#56789c", pants: "#3b3f52", boots: "#2b2730", hat: "hair", hair: "#dcdcd8", fringe: 0.24, moustache: "#dcdcd8", buttons: "#f4f1ea", skin: SKINS[1], build: "stout" } as Outfit, "edo");
+const CLERK = who(903, { jacket: "#c25a4a", pants: "#4a4a5a", boots: "#2b2730", hat: "hair", hair: "#2a2226", buttons: "#f4f1ea", skin: SKINS[3] } as Outfit, "clerk");
+const CLERK2 = who(905, { jacket: "#d9a441", pants: "#4a4a5a", boots: "#2b2730", hat: "hair", hair: "#6a4030", dress: "#5a8a7a", skin: SKINS[0] } as Outfit, "clerk2");
+/** Aunt Effie: a plum dress, a cream bonnet */
+const EFFIE = who(904, { jacket: "#a0506e", pants: "#a0506e", boots: "#2b2730", hat: "bonnet", hatCol: "#f0e2bc", hair: "#b8b0a8", dress: "#a0506e", skin: SKINS[1] } as Outfit, "effie");
+/** New Yorkers of 1920 */
+const FOLK: Who[] = Array.from({ length: 9 }, (_, v) => who(1100 + v, { jacket: ["#3f6f9a", "#a8503e", "#4f7a54", "#c08a3a", "#6a5a8a", "#3a4660"][v % 6], pants: ["#3b3f52", "#5a5a62"][v % 2], boots: "#2b2730",
+  hat: ["brim", "cap", "bonnet"][v % 3], cap: ["#8a6a4a", "#5a6a7a"][v % 2], hatCol: v % 3 === 2 ? ["#d88a9a", "#8ab0c8"][v % 2] : ["#4a3a34", "#8a8478"][v % 2], hair: ["#5a3b2a", "#2a2226", "#a8683a"][v % 3],
+  dress: v % 3 === 2 ? ["#c25a7a", "#5a8a9a"][v % 2] : undefined, moustache: v % 3 === 0 && v % 2 === 0 ? "#3a2a24" : undefined, skin: SKINS[v % 4], build: v % 4 === 3 ? "stout" : "adult" } as Outfit, `folk${v}`));
+/** schoolchildren */
+const KIDS: Who[] = Array.from({ length: 5 }, (_, v) => who(1200 + v, { jacket: ["#d8584a", "#3f7ab5", "#e0a83a", "#5a9a6a", "#9a6ab0"][v], pants: "#4a4a5a", boots: "#2b2730", hat: "hair", hair: ["#4a3224", "#d8a24a", "#2a2226", "#a8502e", "#6a4a34"][v], buttons: "#f4f1ea", skin: SKINS[(v * 3) % 4], build: "kid" } as Outfit, `kid${v}`));
+/** the girl on the skateboard, today */
+const SKT = who(906, { jacket: "#f08a2c", pants: "#3b5b9a", boots: "#f4f1ea", hat: "cap", cap: "#2f9a8a", hair: "#4a3224", buttons: "#fff3d8", skin: SKINS[3], build: "kid" } as Outfit, "skt");
+/** the three men of July 1969 and the reader on the Moon */
+const CREW: Who[] = [0, 1, 2].map((v) => who(1300 + v, { jacket: "#eef1f5", pants: "#dfe4ea", boots: "#7a8694", hat: "hair", hair: ["#a8784a", "#3a2a24", "#c8a468"][v], buttons: "#c8d2dc", skin: SKINS[[0, 1, 2][v]] } as Outfit, `crew${v}`));
 
 // ---------------- moments ----------------
 const sparkAt = (out: Stage, f: number, f0: number, at: V3, size = 0.35) => {
@@ -293,7 +307,7 @@ const sparkAt = (out: Stage, f: number, f0: number, at: V3, size = 0.35) => {
   const pop = q(Math.sin(Math.PI * u), 12);
   fxAt(out, `spk${pop}`, 200, 200, (p) => sparkle(p, 100, 100, 70 * pop + 2, "#fff3b0"), at, size);
 };
-const shake = (f: number, f0: number, f1: number) => (f < f0 || f > f1 ? 0 : q(0.14 * Math.sin((f - f0) * 0.75), 20));
+const shake = (f: number, f0: number, f1: number, a = 7) => (f < f0 || f > f1 ? 0 : q(a * Math.sin((f - f0) * 0.75), 4));
 /** a pop-in icon floating in front of the lens (d metres ahead), from f0 to f1 */
 const lensPop = (out: Stage, cam: CamInfo, f: number, f0: number, f1: number, key: string, draw: (pop: number) => (p: Pen) => void, d: number, r: number, u: number, size: number) => {
   if (f < f0 - 1 || f > f1) return;
@@ -301,18 +315,26 @@ const lensPop = (out: Stage, cam: CamInfo, f: number, f0: number, f1: number, ke
   if (pop < 0.02) return;
   fxAt(out, `${key}${pop}`, 400, 400, draw(pop), lensAt(cam, d, r, u), size);
 };
-/** a speech bubble over someone standing at `at`, from f0 to f1 */
-const sayAt = (out: Stage, cam: CamInfo, f: number, f0: number, f1: number, kind: string, at: V3, t: number, size = 0.62, r = 0.35) => {
+/** a picture bubble over someone standing at `at`, from f0 to f1 */
+const sayAt = (out: Stage, cam: CamInfo, f: number, f0: number, f1: number, kind: string, at: V3, t: number, size = 0.62, r = 0.35, up = 2.25) => {
   if (f < f0 - 1 || f > f1) return;
   const pop = q(easeO((f - f0) / 7) * (1 - easeO((f - f1 + 6) / 6)), 16), ph = q(t % 4, 15);
   if (pop < 0.02) return;
-  fxAt(out, `say${kind}${pop}|${ph}`, 500, 420, (p) => fxSay(p, pop, kind, ph), off(cam, at, r, 2.25, 0.3), size, size * 0.84);
+  fxAt(out, `say${kind}${pop}|${ph}`, 500, 420, (p) => fxSay(p, pop, kind, ph), off(cam, at, r, up, 0.3), size, size * 0.84);
 };
-const stand = (out: Stage, cam: CamInfo, w: Who, at: V3, t: number, expr: Expr, more: Partial<FrontOpts> = {}, swaps: number[] = [], near = 1.2) =>
+const stand = (out: Stage, cam: CamInfo, w: Who, at: V3, t: number, expr: Expr, more: Partial<FrontOpts> = {}, swaps: number[] = [], near = 1.0) =>
   man(out, cam, w, at, t, expr, more, swaps, near);
-/** the doctor's stethoscope drawn over the white coat */
-const stethOn = (out: Stage, cam: CamInfo, at: V3) => fxAt(out, "steth", 300, 400, (p) => fxSteth(p), toCam(cam, [at[0], at[1] + 1.12, at[2]], 0.12), 0.34, 0.45);
-const ln = () => Of(LN), pt = () => Of([PT[0], 0, PT[2] + 0.3]);
+/** someone holding an open newspaper: lift 0 = at the belly .. 1 = in front of the face */
+const reader = (out: Stage, cam: CamInfo, w: Who, at: V3, t: number, expr: Expr, lift: number, more: Partial<FrontOpts> = {}, swaps: number[] = [], pic: "joke" | "right" = "joke", s = 1) => {
+  stand(out, cam, w, at, t, expr, { prop: "paper", ...more }, swaps);
+  const y = (w.o.build === "kid" ? 0.7 : 0.98) + 0.62 * lift;
+  fxAt(out, `paper${pic}`, 400, 500, (p) => fxPaper(p, pic), toCam(cam, [at[0], at[1] + y, at[2]], 0.16), 0.62 * s, 0.78 * s, { rot: q(0.05 * Math.sin(w.i * 2.3) + (expr === "laugh" ? 0.04 * Math.sin(t * 16 + w.i) : 0), 60) });
+};
+/** a space helmet and a chest pack over someone (head centre at 1.63 m, or 1.21 m for a child) */
+const suitUp = (out: Stage, cam: CamInfo, at: V3, kid = false, pack = true) => {
+  fxAt(out, "helmet", 400, 400, (p) => fxHelmet(p), toCam(cam, [at[0], at[1] + (kid ? 1.15 : 1.49), at[2]], 0.1), kid ? 0.74 : 0.78, undefined, { soft: true });
+  if (pack) fxAt(out, "pack", 300, 300, (p) => fxPack(p), toCam(cam, [at[0], at[1] + 1.03, at[2]], 0.08), 0.34);
+};
 
 // ---------------- crowd by shot ----------------
 export const stage = (id: number, t: number, cam: CamInfo): Stage => {
@@ -320,87 +342,134 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
   const s = SHOTS[id - 1], f = F_(t);
   LNAME = s.light;
   findSun(cam, SUN);
-  const L = Lb, H = Hm, O = Of;
-  const patient = (e: Expr = "neutral", o: FrontOpts = {}) => stand(out, cam, PAT, pt(), t, e, { mode: "sit", look: 1, ...o }, [], 1.0);
   switch (s.crowd) {
-    case "hook": case "ending": {
-      const at = L(DOCM);
-      const e: Expr = s.crowd === "ending" ? (f >= W.necks - 2 ? "laugh" : "grin") : f >= W.paper - 2 ? "grin" : "smile";
-      stand(out, cam, DOC, at, t, e, { look: 1, wave: s.crowd === "ending" && f >= W.hang - 4 ? 0.7 : undefined }, [W.paper, W.necks], 1.0);
-      stethOn(out, cam, at);
-      if (s.crowd === "hook") lensPop(out, cam, f, W.roll - 3, 178, "roll", (pop) => (p) => fxPaperRoll(p, pop), 2.2, 0.3, 0.5, 0.32);
+    case "hook": case "laughed": {
+      const cu = s.crowd === "laughed", up = 1 - smooth01((f - (W.made - 6)) / 7); // the wall of papers drops on "made fun"
+      const spots: [number, number, number][] = [[-1.5, 4.0, 0], [1.45, 4.1, 1], [-0.62, 3.3, 2], [0.72, 3.35, 3], [-2.3, 3.2, 4], [2.35, 3.25, 5], [0.05, 2.6, 6], [-3.2, 4.2, 7], [1.55, 2.4, 8]];
+      spots.forEach(([x, z, v]) => {
+        const laugh = f >= W.made - 2;
+        reader(out, cam, FOLK[v], Hm([x, 0, z]), t, laugh ? (v % 3 === 1 ? "grin" : "laugh") : "neutral", cu ? 0 : up * (0.85 + 0.15 * (v % 2)), { tilt: laugh ? shake(f + v * 3, 0, 9999, 2.5) : 0 }, [W.made]);
+      });
+      const at = Hm([0, 0, 5.2]);
+      stand(out, cam, GOD, at, t, f >= W.moon - 2 ? "smile" : f >= W.saying - 2 ? "neutral" : f >= W.made - 2 ? "nervous" : "smile", { look: f < W.made ? 0 : f < W.saying ? -1 : 1, wave: f >= W.rocket - 4 ? 0.3 : undefined }, [W.made, W.saying, W.moon]);
+      if (cu) sayAt(out, cam, f, W.rocket - 3, 153, "moon", at, t, 0.78, 0.36, 2.22);
       break;
     }
-    case "paris": {
-      const x = -3 + clamp01((f - 230) / 105) * 3;
-      if (f > 230) walker(out, cam, LAEN, H([x, 0, 3.0]), 1, 0, 1.1, t, f >= W.awkward - 2 ? "nervous" : "smile");
-      for (let k = 0; k < 6; k++) walker(out, cam, FOLK[k], H([-8 + ((t * 1.1 + k * 3.1) % 16), 0, 4.2 + (k % 3) * 1.3]), k % 2 ? 1 : -1, 0, 1.0, t, "smile");
-      if (f > 230) sayAt(out, cam, f, W.awkward - 2, 335, "q", H([x, 0, 3.0]), t, 0.5, 0.3);
+    case "name": {
+      const at = Lb([-1.05, 0, -0.35]);
+      stand(out, cam, GOD, at, t, f >= W.goddard - 2 ? "grin" : "smile", { look: 0, wave: f >= W.robert - 4 && f < W.goddard + 22 ? q(0.5 * Math.sin(f * 0.5), 12) : undefined }, [W.goddard]);
       break;
     }
-    case "earcard": { const u = q(clamp01((f - (W.pressed - 30)) / 60), 40), ph = q(t % 20, 30); card(out, `ear${u}|${ph}`, (p) => fxEarCard(p, u, ph), f, 335); break; }
-    case "patient": {
-      patient(f >= W.sick - 2 ? "nervous" : "smile");
-      stand(out, cam, LAEN, ln(), t, "neutral", { look: -1 }, [W.woman], 1.0);
-      lensPop(out, cam, f, W.sick - 3, 545, "sick", (pop) => (p) => fxSickHeart(p, pop, t), 2.2, -0.3, 0.45, 0.32);
+    case "tree": {
+      const at = Or([SEAT[0], SEAT[1] - 0.44, SEAT[2] + 0.12]);
+      add(out, cam, BOY, at, { mode: "sit", expr: f >= W.sitting - 2 ? "smile" : "neutral", blink: lidAt(t, 901, [W.sitting / FPS]), look: 1 }, { near: 1, noBlob: true, scale: 0.92 });
+      sayAt(out, cam, f, W.space - 4, 318, "mars", at, t, 0.98, 0.42, 1.78);
       break;
     }
-    case "improper": {
-      stand(out, cam, LAEN, ln(), t, f >= W.improper - 2 ? "shock" : "nervous", { look: -1, headTilt: shake(f, W.improper - 2, W.improper + 12) }, [W.improper], 1.0);
-      sayAt(out, cam, f, W.head - 2, 640, "improper", ln(), t, 0.55, -0.32);
+    case "editor": case "editor2": {
+      const at = Nw([0, 0, -1.0]), b2 = s.crowd === "editor2";
+      reader(out, cam, EDI, at, t, b2 ? (f >= W.push - 2 ? "grin" : "stern") : f >= W.couldnt - 2 ? "laugh" : "grin", b2 ? -0.1 : 0, { look: b2 ? 0 : 1, headTilt: b2 ? 0 : shake(f, W.couldnt - 2, W.couldnt + 14, 5) }, [W.couldnt, W.push]);
+      stand(out, cam, CLERK, Nw([-1.75, 0, -1.9]), t, f >= W.couldnt ? "laugh" : "smile", { look: 1 }, [W.couldnt]);
+      stand(out, cam, CLERK2, Nw([1.45, 0, -2.0]), t, f >= W.couldnt ? "grin" : "neutral", { look: -1 }, [W.couldnt]);
+      if (!b2) sayAt(out, cam, f, W.work - 3, 397, "nospace", at, t, 0.74, 0.34);
+      else sayAt(out, cam, f, W.air - 3, 452, "noair", at, t, 0.62, 0.22, 2.12);
       break;
     }
-    case "hardly": {
-      patient("neutral", { look: 1 });
-      stand(out, cam, LAEN, ln(), t, f >= W.hardly - 2 ? "dazed" : "nervous", { look: -1 }, [W.hardly], 1.0);
-      sayAt(out, cam, f, W.hardly - 4, 705, "muffled", ln(), t, 0.5, 0.32);
+    case "school": {
+      ([[-1.25, -0.62], [0.1, -0.77], [1.45, -0.62], [-0.6, -1.92], [0.85, -1.92]] as const).forEach(([x, z], v) => {
+        const up = f >= W.even + 2 + v * 4;
+        stand(out, cam, KIDS[v], Cl([x, 0, z]), t, f >= W.knew - 2 ? "laugh" : up ? "grin" : "neutral", { look: 0, wave: up ? q(0.6 * Math.sin(f * 0.45 + v * 2), 12) : undefined }, [W.even + 2 + v * 4, W.knew]);
+      });
       break;
     }
-    case "stuck": {
-      patient("neutral");
-      stand(out, cam, LAEN, ln(), t, f >= W.stuck - 2 ? "dazed" : "nervous", { look: -1 }, [W.stuck], 1.0);
+    case "tank": case "tankcu": case "better": {
+      const bt = s.crowd === "better", at = s.crowd === "tankcu" ? Lb([-0.55, 0, -0.1]) : Lb([bt ? -0.34 : -0.42, 0, -0.45]);
+      const e: Expr = bt ? (f >= W.better - 2 ? "laugh" : f >= W.worked - 2 ? "grin" : "shock") : s.crowd === "tankcu" ? (f >= W.pumped ? "shock" : "stern") : f >= W.tested - 2 ? "grin" : "neutral";
+      if (s.crowd !== "tankcu") stand(out, cam, GOD, at, t, e, { look: 1, wave: bt && f >= W.better - 4 ? q(0.5 * Math.sin(f * 0.6), 12) : undefined }, [W.tested, W.worked, W.better]);
+      if (bt) { sparkAt(out, f, W.better - 2, Lb([1.5, 1.95, -0.5]), 0.5); sparkAt(out, f, W.better + 5, Lb([0.95, 1.6, -0.45]), 0.4); }
       break;
     }
-    case "remember": {
-      stand(out, cam, LAEN, ln(), t, f >= W.remembered - 2 ? "grin" : "nervous", { look: -1 }, [W.remembered], 1.0);
-      lensPop(out, cam, f, W.remembered - 3, 795, "idea", (pop) => (p) => fxIdea(p, pop, t), 2.2, -0.25, 0.5, 0.4);
-      sayAt(out, cam, f, W.trick - 4, 795, "beam", ln(), t, 0.55, 0.32);
+    case "building": {
+      const at = Wk([-0.95, 0, -0.35]), hit = Math.max(0, Math.sin((f - 692) * 0.42));
+      stand(out, cam, GODW, at, t, f >= W.rocket3 - 2 ? "grin" : "stern", { look: 1, prop: ["hammer", q(f >= W.rocket3 + 4 ? 0.1 : hit, 14)] }, [W.rocket3]);
+      for (let k = 0; k < 4; k++) sparkAt(out, f, 696 + k * 15, Wk([-0.28, 1.35 + (k % 2) * 0.3, -0.4]), 0.42);
       break;
     }
-    case "beamcard": { const u = q(clamp01((f - (W.put - 4)) / 150), 40), ph = q(t % 20, 30); card(out, `beam${u}|${ph}`, (p) => fxBeamCard(p, u, ph), f, 795); break; }
-    case "roll": {
-      patient("neutral", { look: 1 });
-      stand(out, cam, LAEN, ln(), t, f >= W.put2 - 2 ? "smile" : f >= W.grabbed - 2 ? "grin" : "neutral", { look: f >= W.put2 - 6 ? -1 : 1 }, [W.grabbed, W.put2], 1.0);
+    case "powder": case "liquid": {
+      stand(out, cam, GODW, Wk([s.crowd === "powder" ? 2.78 : 2.2, 0, -1.4]), t, s.crowd === "powder" ? (f >= W.burned - 2 ? "dazed" : "neutral") : f >= W.oxygen - 2 ? "laugh" : "grin", { look: s.crowd === "powder" ? 0 : 1 }, [W.burned, W.oxygen]);
       break;
     }
-    case "luckily": {
-      patient("smile", { look: 1 });
-      stand(out, cam, LAEN, ln(), t, f >= W.louder - 2 ? "shock" : "smile", { look: -1, headTilt: -0.15 }, [W.louder], 1.0);
-      lensPop(out, cam, f, W.heart2 - 3, 1197, "loud", (pop) => (p) => fxLoudHeart(p, pop, t), 2.4, 0.0, 0.62, 0.34);
+    case "farm": case "plumbing": {
+      const at = Fm([-1.35, 0, 0.55]), pl = s.crowd === "plumbing";
+      stand(out, cam, GODF, at, t, pl ? (f >= W.plumbing - 2 ? "nervous" : "grin") : f >= W.upp ? "grin" : "neutral", { look: 1, wave: !pl && f >= W.he - 2 && f < W.snow + 20 ? 0.2 : undefined }, [W.upp, W.plumbing]);
+      const ef = pl ? Fm([0.4, 0, -1.6]) : Fm([1.7, 0, -0.6]);
+      stand(out, cam, EFFIE, ef, t, pl ? (f >= W.looked + 4 ? "dazed" : "neutral") : "smile", { look: -1, headTilt: pl ? q(7 * smooth01((f - W.looked) / 8), 4) : 0, wave: !pl && f >= W.aunt - 4 ? q(0.5 * Math.sin(f * 0.45), 12) : undefined }, [W.looked]);
+      if (pl) lensPop(out, cam, f, W.plumbing - 5, 1089, "tap", (pop) => (p) => fxTap(p, pop, q(t % 4, 15)), 2.6, 0.38, 0.68, 0.62);
       break;
     }
-    case "floppy": {
-      patient("neutral", { look: 1 });
-      stand(out, cam, LAEN, ln(), t, f >= W.floppy - 2 ? "dazed" : "nervous", { look: -1 }, [W.floppy], 1.0);
+    case "flight": {
+      stand(out, cam, GODF, Fm([-2.2, 0, 1.0]), t, f >= W.flew - 2 ? "laugh" : "nervous", { look: 1, mode: f >= W.flew - 2 && f < W.unluckily + 12 ? "lift" : "stand" }, [W.flew]);
+      stand(out, cam, EFFIE, Fm([-3.2, 0, 0.2]), t, f >= W.flew - 2 ? "shock" : "nervous", { look: 1 }, [W.flew]);
+      const u = q(clamp01((f - W.two) / 26), 26);
+      lensPop(out, cam, f, W.two - 4, 1181, `watch${u}`, (pop) => (p) => fxWatch(p, pop, u), 2.6, -0.4, -0.72, 0.56);
       break;
     }
-    case "carving": {
-      stand(out, cam, LAEN, O([-1.3, 0, -1.9]), t, f >= W.years2 - 2 ? "grin" : "stern", { look: -1 }, [W.three], 1.0);
-      sayAt(out, cam, f, W.three - 4, 1347, "clock", O([-1.3, 0, -1.9]), t, 0.5, 0.35);
+    case "crash": {
+      burst(out, f, CRASH - 1, 11, Fm([CRASH_X, 0.9, 0.5]), 3.6, "#fff3b0");
+      // they come running over the snow
+      const x = CRASH_X - 5.2 + 3.6 * smooth01((f - 1199) / 30), run = f < 1229;
+      for (const [w, dx, dz] of [[GODF, 0, -1.9], [EFFIE, -1.05, -2.5]] as const) {
+        if (run) walker(out, cam, w, Fm([x + dx, 0, dz]), 1, 0, 3.4, t, "shock");
+        else stand(out, cam, w, Fm([x + dx, 0, dz]), t, w === GODF ? "grin" : "shock", { look: 1 }, [1229]);
+      }
       break;
     }
-    case "ringcard": { const u = q(clamp01((f - (W.sound - 6)) / 70), 40), ph = q(t % 20, 30); card(out, `ring${u}|${ph}`, (p) => fxRingCard(p, u, ph), f, 1347); break; }
-    case "fieldcard": { const u = q(clamp01((f - (W.open - 6)) / 150), 40), ph = q(t % 20, 30); card(out, `field${u}|${ph}`, (p) => fxFieldCard(p, u, ph), f, 1440); break; }
-    case "tubecard": { const u = q(clamp01((f - (W.inside - 6)) / 120), 40), ph = q(t % 20, 30); card(out, `tube${u}|${ph}`, (p) => fxTubeCard(p, u, ph), f, 1605); break; }
-    case "named": {
-      stand(out, cam, LAEN, ln(), t, f >= W.stethoscope - 2 ? "laugh" : "grin", { look: 1, wave: f >= W.stethoscope - 4 && f < W.stethoscope + 20 ? 0.6 : undefined }, [W.stethoscope], 1.0);
-      sayAt(out, cam, f, W.greek - 2, 1862, "chesteye", ln(), t, 0.55, -0.3);
-      if (f >= W.stethoscope - 2) sparkAt(out, f, W.stethoscope - 2, Of([1.05, 1.3, -0.25]));
+    case "pushcard": { const u = q((f - 1240) / 30, 30), ph = q(t % 20, 30), m = { a: (W.doesnt - 4 - 1240) / 30, b: (W.all - 10 - 1240) / 30, c: 0 }; card(out, `pcard${u}|${ph}`, (p) => fxRocketCard(p, 1, u, ph, m), f, 1240); break; }
+    case "thrustcard": { const u = q((f - 1309) / 30, 30), ph = q(t % 20, 30), m = { a: (W.throws - 2 - 1309) / 30, b: (W.gas - 3 - 1309) / 30, c: (W.shoves - 3 - 1309) / 30 }; card(out, `tcard${u}|${ph}`, (p) => fxRocketCard(p, 2, u, ph, m), f, 1290); break; }
+    case "skate": case "skatespace": {
+      const sp = s.crowd === "skatespace", T0 = sp ? THROW2 : THROW, x = skateAt(f, T0, sp).x, o: V3 = sp ? Sp([300 + x, 0.16, 0]) : Pk([x, 0.16, 0]);
+      const gone = f >= T0, e: Expr = sp ? (gone ? "grin" : "smile") : f >= W.roll - 2 ? "laugh" : gone ? "shock" : f >= W.heavy - 4 ? "stern" : "smile";
+      stand(out, cam, SKT, o, t, e, { look: gone && f < W.roll - 2 ? 1 : 0, wave: gone ? q(f < T0 + 8 ? 1 : 0.4 * Math.sin(f * 0.4), 10) : -0.6, tilt: gone ? q(-7 * Math.exp(-(f - T0) / 20), 2) : f >= W.throwit ? 4 : 0 }, [W.heavy, THROW, W.roll], 1.0);
+      if (sp) { out.fx = out.fx.filter((e2) => !e2.key.startsWith("blob")); suitUp(out, cam, o, true, false); }
+      if (!sp && gone && f < T0 + 60) for (let k = 0; k < 2; k++) fxAt(out, "dash", 200, 60, (p) => p.line([[20, 30], [180, 30]], "#ffffff", 12), Pk([x + 0.55 + k * 0.14, 0.2 + k * 0.2, 0.05]), 0.32, 0.1);
       break;
     }
-    case "lookercard": { const u = q(clamp01((f - 1862) / 48), 40), ph = q(t % 20, 30); card(out, `looker${u}|${ph}`, (p) => fxLookerCard(p, u, ph), f, 1862); break; }
+    case "coast": break;
+    case "crew": {
+      const z = 70.5 + 2.0 * clamp01((f - 1639) / 70);
+      CREW.forEach((w, v) => {
+        const at = Pd([0.35 + (v - 1) * 1.0, 0.05, z - (v === 1 ? -0.35 : 0)]), on = f >= W.three - 4 + v * 5;
+        add(out, cam, w, at, { mode: "stroll", phase: q(((t * 0.9 + v * 0.13) % 1 + 1) % 1, 24), expr: on ? "grin" : "smile", blink: lidAt(t, w.i), look: 0, wave: on ? q(0.6 * Math.sin(f * 0.45 + v), 12) : undefined }, { near: 1 });
+        suitUp(out, cam, at);
+      });
+      break;
+    }
+    case "liftoff": break;
+    case "press": {
+      stand(out, cam, EDO, Nw([0.02, 0, 0.35]), t, f >= W.correction - 2 ? "pained" : f >= W.printed - 2 ? "nervous" : "dazed", { look: 1 }, [W.printed, W.correction]);
+      fxAt(out, "paperright", 400, 500, (p) => fxPaper(p, "right"), toCam(cam, Nw([0.02, 0.93, 0.35]), 0.16), 0.62 * easeO((f - W.times2 + 4) / 8) + 0.01, 0.78 * easeO((f - W.times2 + 4) / 8) + 0.01);
+      stand(out, cam, CLERK, Nw([-0.75, 0, -1.3]), t, f >= W.printed ? "grin" : "neutral", { look: 1 }, [W.printed]);
+      lensPop(out, cam, f, W.correction - 2, 1933, "dropP", (pop) => (p) => { p.g.save(); p.g.translate(100, 70); fxDrop(p, pop); p.g.restore(); }, 2.3, 0.02, 0.43, 0.26);
+      break;
+    }
+    case "sorry": {
+      const at = Nw([0, 0, -1.0]), bow = smooth01((f - W.regrets + 3) / 10);
+      reader(out, cam, EDO, at, t, f >= W.regrets - 2 ? "pained" : f >= W.work2 - 2 ? "nervous" : "neutral", -0.1, { look: f >= W.regrets - 2 ? 0 : 1, headTilt: q(9 * bow, 3), tilt: q(4 * bow, 2) }, [W.work2, W.regrets], "right");
+      stand(out, cam, CLERK, Nw([-1.45, 0, -2.0]), t, f >= W.error - 2 ? "laugh" : "grin", { look: 1 }, [W.error]);
+      stand(out, cam, CLERK2, Nw([1.35, 0, -2.1]), t, f >= W.error - 2 ? "laugh" : "smile", { look: -1 }, [W.error]);
+      sayAt(out, cam, f, W.work2 - 4, 2000, "right", at, t, 0.66, 0.24, 2.14);
+      lensPop(out, cam, f, W.regrets - 2, 2036, "dropS", (pop) => (p) => { p.g.save(); p.g.translate(100, 70); fxDrop(p, pop); p.g.restore(); }, 2.0, 0.31, 0.3, 0.24);
+      break;
+    }
+    case "ending": {
+      const at = Mn([0, 0, 0]), dn = smooth01((f - W.fortynine + 5) / 9);
+      stand(out, cam, CREW[0], at, t, f >= W.late - 2 ? "laugh" : "smile", { prop: "paper", look: 0, headTilt: shake(f, W.late - 2, 9999, 4) }, [W.late]);
+      suitUp(out, cam, at, false, false);
+      fxAt(out, "paperright", 400, 500, (p) => fxPaper(p, "right"), toCam(cam, [at[0], at[1] + 1.62 - 0.92 * dn, at[2]], 0.3), 0.6, 0.76, { rot: q(0.04 * Math.sin(t * 2), 40) });
+      break;
+    }
   }
   return out;
 };
 export { FPS };
-void after; void sparkAt; void burst; void smooth01; void gyAt; void Sm; void Hl; void fxSay; void sparkle; void fxBang; void fxCheck; void fxPuff; void TOTAL; void HALL; void STUDY; void Gd; void D0; void ROOM_H; void CARD_AT; void propPose;
+void after; void gyAt; void fxHa; void D0;
