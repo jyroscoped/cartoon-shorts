@@ -44,7 +44,7 @@ Status: approved by score (FULL AUTO, auto mode) on 2026-12-15. Ready for BATCH 
 |---|---|---|---|---|---|---|
 | 1 | jumbo | Why 21 Elephants Crossed the Brooklyn Bridge | JumboShort | short/jumbo | v3 | done (not uploaded: upload limit) |
 | 2 | jumbocut | 21 Elephants vs the Brooklyn Bridge | JumbocutShort | short/jumbocut | v3-cut | done (not uploaded: upload limit) |
-| 3 | lawnchair | He Flew a Lawn Chair to 16,000 Feet | LawnchairShort | short/lawnchair | v3 | building |
+| 3 | lawnchair | He Flew a Lawn Chair to 16,000 Feet | LawnchairShort | short/lawnchair | v3 | done (not uploaded: upload limit) |
 
 ## Publish queue
 Corrected 2026-12-16: the first five are scheduled in Studio by the user at these times (set 2026-12-15); never move them.
@@ -71,3 +71,22 @@ uploaded by its slot, skip it.
 | 2026-12-26 10:00 | eddystone | The Lighthouse That Outlived Its Rock | v1 | waiting |
 | 2026-12-26 18:00 | benz | Mom Took the Car | v1 | waiting (not uploaded: upload limit) |
 | 2026-12-27 10:00 | jumbocut | 21 Elephants vs the Brooklyn Bridge | v3-cut | waiting (not uploaded: upload limit) |
+| 2026-12-27 18:00 | lawnchair | He Flew a Lawn Chair to 16,000 Feet | v3 | waiting (not uploaded: upload limit) |
+
+Next 6 slots. Publish exactly one short per slot:
+- 2026-12-17 14:00 niagaracut (already scheduled in Studio)
+- 2026-12-18 08:00 leviathan (already scheduled in Studio)
+- 2026-12-18 16:00 walkie (already scheduled in Studio)
+- 2026-12-19 15:00 flop (already scheduled in Studio)
+- 2026-12-20 12:00 niagara (already scheduled in Studio)
+- 2026-12-21 10:00 tinfoil (publish by hand)
+
+## Summary of the run (finished 2026-12-16)
+| short | title | length | words/s | loudness / true peak (QA) | verifier | QA | thumbnail frame | link | branch |
+|---|---|---|---|---|---|---|---|---|---|
+| jumbo | Why 21 Elephants Crossed the Brooklyn Bridge | 66.4 s | 3.90 | -15.0 LUFS / -1.4 dBFS | r1 7.8, hook pass | clean | 800 | not uploaded | short/jumbo |
+| jumbocut | 21 Elephants vs the Brooklyn Bridge | 41.7 s | 3.63 | -15.0 LUFS / -1.4 dBFS | r1 7.8, hook pass | clean, 1 planned pop | 1190 | not uploaded | short/jumbocut |
+| lawnchair | He Flew a Lawn Chair to 16,000 Feet | 69.7 s | 3.65 | -15.0 LUFS / -1.3 dBFS | r1 7.2, hook fail, then pass after fixes | clean, 2 planned pops | 56 | not uploaded | short/lawnchair |
+
+Uploads still open: YouTube refused with `uploadLimitExceeded` on 2026-12-16 about 17:48 PT. Not before 2026-12-17 17:48 PT,
+one at a time, oldest first: benz, jumbo, jumbocut, lawnchair. Each then needs its thumbnail in Studio and its records.
