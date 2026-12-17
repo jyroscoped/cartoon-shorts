@@ -154,7 +154,7 @@ export class Hero {
       m.castShadow = true; m.receiveShadow = false; m.rotation.set(0.4 * Math.sin(i), i * 1.3, 0.3 * Math.cos(i * 2));
       const neck = new THREE.Mesh(new THREE.ConeGeometry(0.09, 0.16, 10).translate(0, -B.r * 1.1 - 0.02, 0), mat);
       g.add(m, neck); g.position.set(...B.p);
-      const str = build((bb) => { const pts = stringPath(i); for (let k = 1; k < pts.length; k++) rod(bb, pts[k - 1], pts[k], 0.008, strM, undefined, 5); });
+      const str = build((bb) => { const pts = stringPath(i), len = pts.reduce((L, q, k) => L + (k ? Math.hypot(q[0] - pts[k - 1][0], q[1] - pts[k - 1][1], q[2] - pts[k - 1][2]) : 0), 0), e = pts[pts.length - 1]; if (len > 1.05 * Math.hypot(pts[0][0] - e[0], pts[0][1] - e[1], pts[0][2] - e[2])) return; /* squeezed between too many balloons: it runs inside the bunch */ for (let k = 1; k < pts.length; k++) rod(bb, pts[k - 1], pts[k], 0.008, strM, undefined, 5); });
       this.lines.add(str); G.add(g);
       this.balls.push({ g, m, mat, str });
     });

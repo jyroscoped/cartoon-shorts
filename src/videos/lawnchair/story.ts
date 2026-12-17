@@ -173,7 +173,7 @@ const fly = (id: number, f0: number, pos: V3, look: V3, fov: number, roll = 0, r
 /** cut keys: [frame, camera] */
 const CAMS: Record<number, Key[]> = {
   // 1 hook: Larry in his chair high over the city, then back to all forty-two balloons
-  1: [{ f: 0, s: fly(1, 0, [1.3, 2.1, 3.9], [0.05, 1.3, 0], 50, -0.05) }, { f: 59, dur: 19, s: fly(1, 59, [5.5, 9.5, 21], [0.3, 6.2, 0], 56, 0.03) }],
+  1: [{ f: 0, s: (f) => { const c = fly(1, 0, [1.3, 2.1, 3.9], [-0.1, 1.3, 0], 50, -0.05)(f), r = rigAt(1, f)!, d = 0.8 * (chairPos(r)[0] - r.base[0]); return { ...c, pos: add3(c.pos, [d, 0, 0]), look: add3(c.look, [d, 0, 0]) }; } }, { f: 59, dur: 19, s: fly(1, 59, [5.5, 9.5, 21], [0.3, 6.2, 0], 56, 0.03) }],
   // 2 he always wanted to fly
   2: [{ f: 71, s: cam(71, YA([-1.6, 1.15, 5.4]), YA([0.25, 2.05, 0]), 50, 0.04) }],
   // 3 the eye test
