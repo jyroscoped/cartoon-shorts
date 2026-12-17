@@ -30,3 +30,7 @@
 
 ## Notes
 - Not deleted (outside `out/`, FULL AUTO rule): `audio/mach/stem_*.wav`, `mix.wav` (ignored by git); untracked `audio/libertycut/`, `audio/pisa/`, `scripts/__pycache__/*.pyc`, `voice/hatch/` left alone.
+
+## Upload
+- Update 2026-12-16 (replaces any "NOT uploaded" note above): uploaded PRIVATE, https://youtube.com/shorts/2kHGO8IciEs; custom thumbnail not set yet.
+- PUBLISH_AT: 2026-12-21 18:00 PT (planned)

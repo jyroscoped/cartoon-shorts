@@ -42,6 +42,29 @@ Status: approved by score (FULL AUTO, auto mode) on 2026-12-15. Ready for BATCH 
 ## Queue
 | # | name | title | composition | branch | variant | status |
 |---|---|---|---|---|---|---|
-| 1 | jumbo | Why 21 Elephants Crossed the Brooklyn Bridge | JumboShort | short/jumbo | v3 | building |
-| 2 | jumbocut | 21 Elephants vs the Brooklyn Bridge | JumbocutShort | short/jumbocut | v3-cut | todo |
+| 1 | jumbo | Why 21 Elephants Crossed the Brooklyn Bridge | JumboShort | short/jumbo | v3 | done (not uploaded: upload limit) |
+| 2 | jumbocut | 21 Elephants vs the Brooklyn Bridge | JumbocutShort | short/jumbocut | v3-cut | building |
 | 3 | lawnchair | He Flew a Lawn Chair to 16,000 Feet | LawnchairShort | short/lawnchair | v3 | todo |
+
+## Publish queue
+Slots 10:00 and 18:00 PT, at most 2 a day. Older private shorts come first; jumbo (highest verifier mean, 7.8) takes the next
+Friday slot. Everything stays private until the user publishes it by hand. If a short is not uploaded by its slot, skip it.
+| slot (PT) | name | title | variant | status |
+|---|---|---|---|---|
+| 2026-12-17 10:00 | niagaracut | Niagara Falls Was Switched Off Once | v2-cut | waiting |
+| 2026-12-17 18:00 | walkie | The London Skyscraper That Melted a Car | v2 | waiting |
+| 2026-12-18 10:00 | niagara | The Day the Army Switched Off Niagara Falls | v2 | waiting |
+| 2026-12-18 18:00 | jumbo | Why 21 Elephants Crossed the Brooklyn Bridge | v3 | waiting (not uploaded: upload limit) |
+| 2026-12-19 10:00 | leviathan | The Ship That Refused to Launch | v1 | waiting |
+| 2026-12-19 18:00 | flop | He Jumped Backwards and Won | v1 | waiting |
+| 2026-12-20 10:00 | tinfoil | Mary Had a Little Machine | v1 | waiting |
+| 2026-12-20 18:00 | xray | X Still Means Unknown | v1 | waiting |
+| 2026-12-21 10:00 | longitude | A Carpenter Beat the Astronomers | v1 | waiting |
+| 2026-12-21 18:00 | mach | The Broom That Broke the Sound Barrier | v1 | waiting |
+| 2026-12-22 10:00 | hatch | Saved by Letting the Sea In | v1 | waiting |
+| 2026-12-22 18:00 | rubber | Goodyear's Bad Years | v1 | waiting |
+| 2026-12-23 10:00 | condenser | The Repairman Who Took a Walk | v1 | waiting |
+| 2026-12-23 18:00 | stethoscope | Why Do Doctors Wear a Tube? | v1 | waiting |
+| 2026-12-24 10:00 | goddard | The Apology That Took 49 Years | v1 | waiting |
+| 2026-12-24 18:00 | eddystone | The Lighthouse That Outlived Its Rock | v1 | waiting |
+| 2026-12-25 10:00 | benz | Mom Took the Car | v1 | waiting (not uploaded: upload limit) |

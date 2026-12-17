@@ -33,3 +33,5 @@ Not uploaded yet: the YouTube token was expired. The sign-in (`python scripts/yo
 
 ## Notes
 - Not deleted (outside `out/`, FULL AUTO rule): `audio/hatch/stem_*.wav`, `mix.wav` (ignored by git); untracked `audio/libertycut/`, `audio/pisa/`, `scripts/__pycache__/*.pyc`, `voice/` left alone.
+- Update 2026-12-16 (replaces any "NOT uploaded" note above): uploaded PRIVATE, https://youtube.com/shorts/Y2KTtvHa4jc; custom thumbnail not set yet.
+- PUBLISH_AT: 2026-12-22 10:00 PT (planned)
