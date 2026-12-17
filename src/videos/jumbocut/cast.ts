@@ -140,10 +140,10 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
         burst(out, f, W.snaps - 1, C(cx, cy, 0.3), 0.7);
       } else {
         const pull = smooth01((f - W.pull2) / 16), all = f >= W.entire - 3 ? easeO((f - W.entire + 3) / 14) : 0, bx = 0.02 - 0.2 * all, px = 1.5 - 0.38 * all, r = 0.6 * all;
-        const hand: V3 = [bx + 0.49, 1.3 - 0.1 * all, 0], hop = 0.12 * Math.sin(Math.PI * all) + 0.1 * all, root: V3 = [px - 1.6 * Math.sin(r) - 0.24 * Math.cos(r), hop + 1.6 * Math.cos(r) - 0.2 * Math.sin(r), 0];
+        const hand: V3 = [bx + 0.57, 0.98 - 0.06 * all, 0], hop = 0.12 * Math.sin(Math.PI * all) + 0.1 * all, root: V3 = [px - 1.6 * Math.sin(r) - 0.24 * Math.cos(r), hop + 1.6 * Math.cos(r) - 0.2 * Math.sin(r), 0];
         const lx: Expr = all > 0 ? "shock" : pull > 0.5 ? "nervous" : "neutral", bxp: Expr = all > 0 ? "laugh" : "stern", pose = q(0.5 + 0.5 * pull, 12);
         add(out, cam, LADY, C(px, hop), { mode: "stand", expr: lx }, { near: 2, roll: q(r, 60), noBlob: all > 0.3, side: { dx: 1, dz: 0, so: { mode: "stand", expr: lx, blink: lidAt(t, LADY.i) } } });
-        add(out, cam, BARNUM, C(bx, 0, 0.1), { mode: "stand", expr: bxp }, { near: 2, roll: q(0.12 * all, 30), side: { dx: 1, dz: 0, so: { mode: "push", pose, expr: bxp, blink: lidAt(t, BARNUM.i), hand: [527, 372] } } });
+        add(out, cam, BARNUM, C(bx, 0, 0.1), { mode: "stand", expr: bxp }, { near: 2, roll: q(0.12 * all, 30), side: { dx: 1, dz: 0, so: { mode: "push", pose, expr: bxp, blink: lidAt(t, BARNUM.i), hand: [564, 522] } } });
         const cx = (hand[0] + root[0]) / 2, cy = (hand[1] + root[1]) / 2, P = (v: V3): [number, number] => [600 + (v[0] - cx) * 1000, 250 - (v[1] - cy) * 1000], a = P(root).map(Math.round), b = P(hand).map(Math.round), ta = q(0.4 + 0.6 * pull, 8);
         fxAt(out, `tail${a}|${b}|${ta}`, 1200, 500, (p) => fxTail(p, a[0], a[1], b[0], b[1], ta), C(cx, cy, 0.2), 1.2, 0.5);
         dust(out, f, W.entire - 1, 16, C(px + 0.1, 0.12, 0.2), 0.7);

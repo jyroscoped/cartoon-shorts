@@ -107,7 +107,7 @@ export const elephantFront = (p: Pen, o: BeastOpts) => {
   if (o.jumbo) { p.poly(smoothPoly([H(-20, 190), H(-60, 60), H(0, 8), H(60, 60), H(20, 190)]), "#f6ead2", 9); p.ell(cx, 190 + hy, 34, 26, GOLD, 8); }
   // trunk
   const tk = o.mood === "shock" ? 1 : 0, T = (x: number, y: number): P2 => [cx + x, y + hy];
-  const mid: P2[] = tk ? [T(0, 560), T(10, 760), T(70 + 30 * sw, 900), T(190, 880), T(240, 760)] : [T(0, 560), T(6 * sw, 780), T(40 * sw, 980), T(78 * sw + 10, 1150), T(60 * sw + 74, 1270)];
+  const mid: P2[] = tk ? [T(0, 560), T(-8, 800), T(96 + 24 * sw, 1010), T(270, 985), T(340, 820)] : [T(0, 560), T(6 * sw, 780), T(40 * sw, 980), T(78 * sw + 10, 1150), T(60 * sw + 74, 1270)];
   const tp = tubePts(mid, [236, 205, 158, 118, 96]); // open at the root, so the trunk grows out of the face
   p.poly(tp, SKIN, 0); const nn = tp.length / 2, dk = Math.cos(lt) < 0 ? -1 : 1, edge: P2[] = [];
   for (let i = 9; i < nn; i++) edge.push(dk > 0 ? tp[i] : tp[2 * nn - 1 - i]);
