@@ -1,0 +1,890 @@
+[
+ {
+  "word": "Twenty-one",
+  "start": 0.0,
+  "end": 0.43,
+  "line": 1
+ },
+ {
+  "word": "elephants",
+  "start": 0.43,
+  "end": 0.87,
+  "line": 1
+ },
+ {
+  "word": "once",
+  "start": 0.87,
+  "end": 1.17,
+  "line": 1
+ },
+ {
+  "word": "marched",
+  "start": 1.17,
+  "end": 1.45,
+  "line": 1
+ },
+ {
+  "word": "across",
+  "start": 1.45,
+  "end": 1.73,
+  "line": 1
+ },
+ {
+  "word": "the",
+  "start": 1.73,
+  "end": 1.8,
+  "line": 1
+ },
+ {
+  "word": "Brooklyn",
+  "start": 1.8,
+  "end": 2.14,
+  "line": 1
+ },
+ {
+  "word": "Bridge",
+  "start": 2.14,
+  "end": 2.5,
+  "line": 1
+ },
+ {
+  "word": "to",
+  "start": 2.69,
+  "end": 2.8,
+  "line": 1
+ },
+ {
+  "word": "prove",
+  "start": 2.8,
+  "end": 3.04,
+  "line": 1
+ },
+ {
+  "word": "it",
+  "start": 3.04,
+  "end": 3.1,
+  "line": 1
+ },
+ {
+  "word": "wouldn't",
+  "start": 3.1,
+  "end": 3.34,
+  "line": 1
+ },
+ {
+  "word": "fall",
+  "start": 3.34,
+  "end": 3.53,
+  "line": 1
+ },
+ {
+  "word": "down",
+  "start": 3.53,
+  "end": 3.87,
+  "line": 1
+ },
+ {
+  "word": "The",
+  "start": 4.0,
+  "end": 4.06,
+  "line": 2
+ },
+ {
+  "word": "bridge",
+  "start": 4.06,
+  "end": 4.38,
+  "line": 2
+ },
+ {
+  "word": "was",
+  "start": 4.38,
+  "end": 4.53,
+  "line": 2
+ },
+ {
+  "word": "brand",
+  "start": 4.53,
+  "end": 4.89,
+  "line": 2
+ },
+ {
+  "word": "new",
+  "start": 4.89,
+  "end": 5.22,
+  "line": 2
+ },
+ {
+  "word": "and",
+  "start": 5.4,
+  "end": 5.56,
+  "line": 2
+ },
+ {
+  "word": "people",
+  "start": 5.56,
+  "end": 5.87,
+  "line": 2
+ },
+ {
+  "word": "didn't",
+  "start": 5.87,
+  "end": 6.09,
+  "line": 2
+ },
+ {
+  "word": "trust",
+  "start": 6.09,
+  "end": 6.39,
+  "line": 2
+ },
+ {
+  "word": "it",
+  "start": 6.39,
+  "end": 6.5,
+  "line": 2
+ },
+ {
+  "word": "So",
+  "start": 6.66,
+  "end": 6.79,
+  "line": 3
+ },
+ {
+  "word": "in",
+  "start": 6.79,
+  "end": 6.86,
+  "line": 3
+ },
+ {
+  "word": "1884",
+  "start": 6.86,
+  "end": 7.61,
+  "line": 3
+ },
+ {
+  "word": "the",
+  "start": 7.61,
+  "end": 7.7,
+  "line": 3
+ },
+ {
+  "word": "circus",
+  "start": 7.7,
+  "end": 8.05,
+  "line": 3
+ },
+ {
+  "word": "boss",
+  "start": 8.05,
+  "end": 8.31,
+  "line": 3
+ },
+ {
+  "word": "P",
+  "start": 8.31,
+  "end": 8.57,
+  "line": 3
+ },
+ {
+  "word": "T",
+  "start": 8.57,
+  "end": 9.02,
+  "line": 3
+ },
+ {
+  "word": "Barnum",
+  "start": 9.35,
+  "end": 9.75,
+  "line": 3
+ },
+ {
+  "word": "sent",
+  "start": 9.75,
+  "end": 9.95,
+  "line": 3
+ },
+ {
+  "word": "out",
+  "start": 9.95,
+  "end": 10.08,
+  "line": 3
+ },
+ {
+  "word": "his",
+  "start": 10.08,
+  "end": 10.2,
+  "line": 3
+ },
+ {
+  "word": "whole",
+  "start": 10.2,
+  "end": 10.45,
+  "line": 3
+ },
+ {
+  "word": "herd",
+  "start": 10.45,
+  "end": 10.83,
+  "line": 3
+ },
+ {
+  "word": "and",
+  "start": 10.96,
+  "end": 11.05,
+  "line": 4
+ },
+ {
+  "word": "at",
+  "start": 11.05,
+  "end": 11.11,
+  "line": 4
+ },
+ {
+  "word": "the",
+  "start": 11.11,
+  "end": 11.18,
+  "line": 4
+ },
+ {
+  "word": "very",
+  "start": 11.18,
+  "end": 11.45,
+  "line": 4
+ },
+ {
+  "word": "back",
+  "start": 11.45,
+  "end": 11.94,
+  "line": 4
+ },
+ {
+  "word": "six",
+  "start": 11.94,
+  "end": 12.19,
+  "line": 4
+ },
+ {
+  "word": "tons",
+  "start": 12.19,
+  "end": 12.47,
+  "line": 4
+ },
+ {
+  "word": "of",
+  "start": 12.47,
+  "end": 12.55,
+  "line": 4
+ },
+ {
+  "word": "Jumbo",
+  "start": 12.55,
+  "end": 13.01,
+  "line": 4
+ },
+ {
+  "word": "Thousands",
+  "start": 13.19,
+  "end": 13.57,
+  "line": 5
+ },
+ {
+  "word": "of",
+  "start": 13.57,
+  "end": 13.63,
+  "line": 5
+ },
+ {
+  "word": "people",
+  "start": 13.63,
+  "end": 14.01,
+  "line": 5
+ },
+ {
+  "word": "held",
+  "start": 14.01,
+  "end": 14.28,
+  "line": 5
+ },
+ {
+  "word": "their",
+  "start": 14.28,
+  "end": 14.4,
+  "line": 5
+ },
+ {
+  "word": "breath",
+  "start": 14.4,
+  "end": 14.8,
+  "line": 5
+ },
+ {
+  "word": "The",
+  "start": 14.95,
+  "end": 15.01,
+  "line": 6
+ },
+ {
+  "word": "bridge",
+  "start": 15.01,
+  "end": 15.4,
+  "line": 6
+ },
+ {
+  "word": "didn't",
+  "start": 15.4,
+  "end": 15.61,
+  "line": 6
+ },
+ {
+  "word": "even",
+  "start": 15.61,
+  "end": 15.83,
+  "line": 6
+ },
+ {
+  "word": "flinch",
+  "start": 15.83,
+  "end": 16.28,
+  "line": 6
+ },
+ {
+  "word": "Because",
+  "start": 16.41,
+  "end": 16.67,
+  "line": 7
+ },
+ {
+  "word": "each",
+  "start": 16.67,
+  "end": 16.96,
+  "line": 7
+ },
+ {
+  "word": "giant",
+  "start": 16.96,
+  "end": 17.33,
+  "line": 7
+ },
+ {
+  "word": "cable",
+  "start": 17.33,
+  "end": 17.76,
+  "line": 7
+ },
+ {
+  "word": "is",
+  "start": 17.76,
+  "end": 17.91,
+  "line": 7
+ },
+ {
+  "word": "really",
+  "start": 17.91,
+  "end": 18.21,
+  "line": 7
+ },
+ {
+  "word": "a",
+  "start": 18.21,
+  "end": 18.25,
+  "line": 7
+ },
+ {
+  "word": "bundle",
+  "start": 18.25,
+  "end": 18.75,
+  "line": 7
+ },
+ {
+  "word": "of",
+  "start": 18.95,
+  "end": 19.02,
+  "line": 7
+ },
+ {
+  "word": "more",
+  "start": 19.02,
+  "end": 19.2,
+  "line": 7
+ },
+ {
+  "word": "than",
+  "start": 19.2,
+  "end": 19.33,
+  "line": 7
+ },
+ {
+  "word": "five",
+  "start": 19.33,
+  "end": 19.69,
+  "line": 7
+ },
+ {
+  "word": "thousand",
+  "start": 19.69,
+  "end": 20.12,
+  "line": 7
+ },
+ {
+  "word": "steel",
+  "start": 20.12,
+  "end": 20.44,
+  "line": 7
+ },
+ {
+  "word": "wires",
+  "start": 20.44,
+  "end": 20.95,
+  "line": 7
+ },
+ {
+  "word": "Pull",
+  "start": 21.11,
+  "end": 21.28,
+  "line": 8
+ },
+ {
+  "word": "one",
+  "start": 21.28,
+  "end": 21.5,
+  "line": 8
+ },
+ {
+  "word": "hair",
+  "start": 21.5,
+  "end": 21.86,
+  "line": 8
+ },
+ {
+  "word": "and",
+  "start": 21.86,
+  "end": 21.95,
+  "line": 8
+ },
+ {
+  "word": "it",
+  "start": 21.95,
+  "end": 22.02,
+  "line": 8
+ },
+ {
+  "word": "snaps",
+  "start": 22.02,
+  "end": 22.51,
+  "line": 8
+ },
+ {
+  "word": "Pull",
+  "start": 22.81,
+  "end": 22.98,
+  "line": 8
+ },
+ {
+  "word": "a",
+  "start": 22.98,
+  "end": 23.01,
+  "line": 8
+ },
+ {
+  "word": "whole",
+  "start": 23.01,
+  "end": 23.28,
+  "line": 8
+ },
+ {
+  "word": "ponytail",
+  "start": 23.28,
+  "end": 23.95,
+  "line": 8
+ },
+ {
+  "word": "and",
+  "start": 23.95,
+  "end": 24.05,
+  "line": 8
+ },
+ {
+  "word": "you'll",
+  "start": 24.05,
+  "end": 24.18,
+  "line": 8
+ },
+ {
+  "word": "get",
+  "start": 24.18,
+  "end": 24.35,
+  "line": 8
+ },
+ {
+  "word": "the",
+  "start": 24.35,
+  "end": 24.43,
+  "line": 8
+ },
+ {
+  "word": "entire",
+  "start": 24.43,
+  "end": 24.79,
+  "line": 8
+ },
+ {
+  "word": "person",
+  "start": 24.79,
+  "end": 25.21,
+  "line": 8
+ },
+ {
+  "word": "But",
+  "start": 25.35,
+  "end": 25.44,
+  "line": 9
+ },
+ {
+  "word": "the",
+  "start": 25.44,
+  "end": 25.51,
+  "line": 9
+ },
+ {
+  "word": "bridge",
+  "start": 25.51,
+  "end": 25.87,
+  "line": 9
+ },
+ {
+  "word": "was",
+  "start": 25.87,
+  "end": 26.01,
+  "line": 9
+ },
+ {
+  "word": "hiding",
+  "start": 26.01,
+  "end": 26.35,
+  "line": 9
+ },
+ {
+  "word": "something",
+  "start": 26.35,
+  "end": 26.79,
+  "line": 9
+ },
+ {
+  "word": "A",
+  "start": 27.1,
+  "end": 27.14,
+  "line": 9
+ },
+ {
+  "word": "crooked",
+  "start": 27.14,
+  "end": 27.51,
+  "line": 9
+ },
+ {
+  "word": "dealer",
+  "start": 27.51,
+  "end": 27.84,
+  "line": 9
+ },
+ {
+  "word": "had",
+  "start": 27.84,
+  "end": 27.96,
+  "line": 9
+ },
+ {
+  "word": "slipped",
+  "start": 27.96,
+  "end": 28.31,
+  "line": 9
+ },
+ {
+  "word": "in",
+  "start": 28.31,
+  "end": 28.47,
+  "line": 9
+ },
+ {
+  "word": "rotten",
+  "start": 28.47,
+  "end": 28.71,
+  "line": 9
+ },
+ {
+  "word": "wire",
+  "start": 28.71,
+  "end": 29.14,
+  "line": 9
+ },
+ {
+  "word": "But",
+  "start": 29.26,
+  "end": 29.35,
+  "line": 10
+ },
+ {
+  "word": "it",
+  "start": 29.35,
+  "end": 29.41,
+  "line": 10
+ },
+ {
+  "word": "was",
+  "start": 29.41,
+  "end": 29.55,
+  "line": 10
+ },
+ {
+  "word": "built",
+  "start": 29.55,
+  "end": 29.81,
+  "line": 10
+ },
+ {
+  "word": "six",
+  "start": 29.81,
+  "end": 30.1,
+  "line": 10
+ },
+ {
+  "word": "times",
+  "start": 30.1,
+  "end": 30.47,
+  "line": 10
+ },
+ {
+  "word": "stronger",
+  "start": 30.47,
+  "end": 30.85,
+  "line": 10
+ },
+ {
+  "word": "than",
+  "start": 30.85,
+  "end": 30.98,
+  "line": 10
+ },
+ {
+  "word": "it",
+  "start": 30.98,
+  "end": 31.05,
+  "line": 10
+ },
+ {
+  "word": "had",
+  "start": 31.05,
+  "end": 31.24,
+  "line": 10
+ },
+ {
+  "word": "to",
+  "start": 31.24,
+  "end": 31.3,
+  "line": 10
+ },
+ {
+  "word": "be",
+  "start": 31.3,
+  "end": 31.59,
+  "line": 10
+ },
+ {
+  "word": "With",
+  "start": 31.93,
+  "end": 32.04,
+  "line": 10
+ },
+ {
+  "word": "the",
+  "start": 32.04,
+  "end": 32.11,
+  "line": 10
+ },
+ {
+  "word": "bad",
+  "start": 32.11,
+  "end": 32.4,
+  "line": 10
+ },
+ {
+  "word": "wire",
+  "start": 32.4,
+  "end": 32.86,
+  "line": 10
+ },
+ {
+  "word": "it",
+  "start": 32.86,
+  "end": 32.95,
+  "line": 10
+ },
+ {
+  "word": "was",
+  "start": 32.95,
+  "end": 33.07,
+  "line": 10
+ },
+ {
+  "word": "still",
+  "start": 33.07,
+  "end": 33.32,
+  "line": 10
+ },
+ {
+  "word": "four",
+  "start": 33.32,
+  "end": 33.71,
+  "line": 10
+ },
+ {
+  "word": "Nobody",
+  "start": 33.9,
+  "end": 34.3,
+  "line": 11
+ },
+ {
+  "word": "ever",
+  "start": 34.3,
+  "end": 34.48,
+  "line": 11
+ },
+ {
+  "word": "took",
+  "start": 34.48,
+  "end": 34.69,
+  "line": 11
+ },
+ {
+  "word": "the",
+  "start": 34.69,
+  "end": 34.76,
+  "line": 11
+ },
+ {
+  "word": "rotten",
+  "start": 34.76,
+  "end": 35.11,
+  "line": 11
+ },
+ {
+  "word": "wire",
+  "start": 35.11,
+  "end": 35.43,
+  "line": 11
+ },
+ {
+  "word": "out",
+  "start": 35.43,
+  "end": 35.64,
+  "line": 11
+ },
+ {
+  "word": "It's",
+  "start": 35.91,
+  "end": 36.04,
+  "line": 11
+ },
+ {
+  "word": "still",
+  "start": 36.04,
+  "end": 36.31,
+  "line": 11
+ },
+ {
+  "word": "up",
+  "start": 36.31,
+  "end": 36.41,
+  "line": 11
+ },
+ {
+  "word": "there",
+  "start": 36.41,
+  "end": 36.6,
+  "line": 11
+ },
+ {
+  "word": "today",
+  "start": 36.6,
+  "end": 37.04,
+  "line": 11
+ },
+ {
+  "word": "So",
+  "start": 37.19,
+  "end": 37.3,
+  "line": 12
+ },
+ {
+  "word": "those",
+  "start": 37.3,
+  "end": 37.55,
+  "line": 12
+ },
+ {
+  "word": "elephants",
+  "start": 37.55,
+  "end": 37.98,
+  "line": 12
+ },
+ {
+  "word": "did",
+  "start": 37.98,
+  "end": 38.19,
+  "line": 12
+ },
+ {
+  "word": "prove",
+  "start": 38.19,
+  "end": 38.43,
+  "line": 12
+ },
+ {
+  "word": "the",
+  "start": 38.43,
+  "end": 38.49,
+  "line": 12
+ },
+ {
+  "word": "bridge",
+  "start": 38.49,
+  "end": 38.79,
+  "line": 12
+ },
+ {
+  "word": "was",
+  "start": 38.79,
+  "end": 38.89,
+  "line": 12
+ },
+ {
+  "word": "safe",
+  "start": 38.89,
+  "end": 39.32,
+  "line": 12
+ },
+ {
+  "word": "Rotten",
+  "start": 39.61,
+  "end": 39.87,
+  "line": 12
+ },
+ {
+  "word": "wire",
+  "start": 39.87,
+  "end": 40.3,
+  "line": 12
+ },
+ {
+  "word": "and",
+  "start": 40.3,
+  "end": 40.4,
+  "line": 12
+ },
+ {
+  "word": "all",
+  "start": 40.4,
+  "end": 40.69,
+  "line": 12
+ }
+]
