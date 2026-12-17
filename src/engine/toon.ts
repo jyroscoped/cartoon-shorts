@@ -568,6 +568,11 @@ export type FrontOpts = {
   prop?: Prop; tilt?: number; headTilt?: number; wave?: number;
   /** canvas angle the key light comes FROM (painted crescent + thick outline side) */
   light?: number; facing?: -1 | 0 | 1; seed?: number;
+  /** sit mode on a chair: length of the hanging shins in head heights (0 = sitting on the floor) */
+  shins?: number;
+  /** pose an arm freely: the hand at [x in u from the body axis, y in head heights below the shoulder], the elbow the same
+   *  way, and something drawn in the hand (id names the drawing: it is part of the sprite's cache key) */
+  hands?: { side: -1 | 1; at: [number, number]; elbow?: [number, number]; id?: string; draw?: (p: Pen, x: number, y: number, u: number) => void; back?: boolean }[];
 };
 
 const footStroke = (p: Pen, a: P2, b: P2, w: number, col: string) => {
@@ -577,13 +582,14 @@ const footStroke = (p: Pen, a: P2, b: P2, w: number, col: string) => {
 
 export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   const { phase = 0, expr = "neutral", mode = "march", look = 0, blink = false, lift = 60, prop = null, tilt = 0, headTilt = 0, wave,
-    light = DEF_LIGHT, facing = 0, seed = 1 } = opts;
+    light = DEF_LIGHT, facing = 0, seed = 1, shins = 0, hands } = opts;
   const Bd = BUILD[o.build ?? "adult"], skin = o.skin ?? SKIN, two = Math.PI * 2, lid = lidOf(blink);
   const H = headBlob(seed, Bd.a, facing), W = 2 * H.a, HH = 2 * H.b, u = W / 100;
   const tall = (1 + Bd.torso + Bd.legs) * HH, sole = 975;
   // body bob 5 % (march) / 3 % (stroll) of the height, lowest at contact (phase 0 and 0.5)
   const bob = mode === "march" ? 0.025 * tall * Math.cos(2 * two * phase) : mode === "stroll" ? 0.015 * tall * Math.cos(2 * two * phase) : 0;
-  const torsoBot = mode === "sit" ? sole - 0.2 * HH : sole - Bd.legs * HH + bob;
+  const seat = mode === "sit" ? sole - shins * HH : sole;
+  const torsoBot = mode === "sit" ? seat - 0.2 * HH : sole - Bd.legs * HH + bob;
   const chin = torsoBot - Bd.torso * HH, hc = chin - H.b, crown = hc - H.b, hipY = torsoBot - 0.12 * HH;
   const thick = thickAngle(light), ow = 5 * u;
   const legCol = mix(o.pants, INK, 0.55), armCol = mix(o.jacket, INK, 0.5), footCol = o.boots;
@@ -592,9 +598,13 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   p.rot = null;
   if (mode === "sit") {
     for (const side of [-1, 1]) {
-      const h: P2 = [300 + side * 15 * u, hipY], k: P2 = [300 + side * 36 * u, hipY + 0.2 * HH], f: P2 = [300 + side * 44 * u, sole - 8 * u];
+      const h: P2 = [300 + side * 15 * u, hipY], k: P2 = [300 + side * 36 * u, hipY + 0.2 * HH], f: P2 = [300 + side * (shins ? 34 : 44) * u, seat - 8 * u];
       p.stroke(curve(h, k, f), legW, legCol);
-      footStroke(p, [f[0] - side * 2 * u, f[1]], [f[0] + side * 12 * u, f[1] - 5 * u], footW, footCol);
+      if (shins) {
+        const a: P2 = [f[0] + side * 2 * u, sole - 4 * u];
+        p.stroke([f, a], legW, legCol);
+        footStroke(p, [a[0] - side * 3 * u, a[1]], [a[0] + side * 13 * u, a[1] + 0.5 * u], footW, footCol);
+      } else footStroke(p, [f[0] - side * 2 * u, f[1]], [f[0] + side * 12 * u, f[1] - 5 * u], footW, footCol);
     }
   } else if (mode === "fall") {
     const legs: [P2, P2, P2][] = [
@@ -668,6 +678,15 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
       const Hd = lerp2([tcx + 1.15 * T.a + 14 * u, S[1] - 0.55 * HH], [tcx + 1.45 * T.a + 22 * u, S[1] + 0.35 * HH], k);
       arms.push({ pts: [S, E, Hd], front: true });
     } else arms.push({ pts: hang(1, sw), front: false });
+  }
+  const held: { a: Arm; h: NonNullable<FrontOpts["hands"]>[number] }[] = [];
+  for (const h of hands ?? []) {
+    const i = arms.findIndex((a) => (a.pts[0][0] - tcx) * h.side > 0);
+    if (i >= 0) arms.splice(i, 1);
+    const S = sh(h.side), hd: P2 = [300 + h.at[0] * u, S[1] + h.at[1] * HH];
+    const el: P2 = h.elbow ? [300 + h.elbow[0] * u, S[1] + h.elbow[1] * HH] : [(S[0] + hd[0]) / 2 + h.side * 14 * u, (S[1] + hd[1]) / 2 + 0.08 * HH];
+    const a: Arm = { pts: [S, el, hd], front: false };
+    if (h.back) arms.push(a); else held.push({ a, h });
   }
   const drawArm = (a: Arm) => { p.stroke(curve(a.pts[0], a.pts[1], a.pts[2]), 5.2 * u, armCol); p.dot(a.pts[2][0], a.pts[2][1], 5.5 * u); };
   // behind the body: rifle, sword, arms
@@ -749,6 +768,7 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
       p.dot(hx, hy, 5.5 * u);
     }
   }
+  for (const { a, h } of held) { if (!h.draw) { drawArm(a); continue; } p.stroke(curve(a.pts[0], a.pts[1], a.pts[2]), 5.2 * u, armCol); h.draw(p, a.pts[2][0], a.pts[2][1], u); p.dot(a.pts[2][0], a.pts[2][1], 5.5 * u); }
   if (prop === "shako") { // carried by the left hand
     const [hx, hy] = arms[0].pts[2];
     p.poly([[hx - 14 * u, hy + 3 * u], [hx + 14 * u, hy + 3 * u], [hx + 16 * u, hy + 30 * u], [hx - 16 * u, hy + 30 * u]], "#3a3d47", 2.2 * u);
