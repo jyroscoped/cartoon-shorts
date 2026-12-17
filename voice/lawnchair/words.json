@@ -1,0 +1,1508 @@
+[
+ {
+  "word": "This",
+  "start": 0.0,
+  "end": 0.09,
+  "line": 1
+ },
+ {
+  "word": "truck",
+  "start": 0.09,
+  "end": 0.26,
+  "line": 1
+ },
+ {
+  "word": "driver",
+  "start": 0.26,
+  "end": 0.49,
+  "line": 1
+ },
+ {
+  "word": "flew",
+  "start": 0.49,
+  "end": 0.68,
+  "line": 1
+ },
+ {
+  "word": "a",
+  "start": 0.68,
+  "end": 0.71,
+  "line": 1
+ },
+ {
+  "word": "lawn",
+  "start": 0.71,
+  "end": 0.99,
+  "line": 1
+ },
+ {
+  "word": "chair",
+  "start": 0.99,
+  "end": 1.27,
+  "line": 1
+ },
+ {
+  "word": "three",
+  "start": 1.38,
+  "end": 1.58,
+  "line": 1
+ },
+ {
+  "word": "miles",
+  "start": 1.58,
+  "end": 1.9,
+  "line": 1
+ },
+ {
+  "word": "into",
+  "start": 1.9,
+  "end": 2.02,
+  "line": 1
+ },
+ {
+  "word": "the",
+  "start": 2.02,
+  "end": 2.1,
+  "line": 1
+ },
+ {
+  "word": "sky",
+  "start": 2.1,
+  "end": 2.46,
+  "line": 1
+ },
+ {
+  "word": "Larry",
+  "start": 2.65,
+  "end": 2.87,
+  "line": 2
+ },
+ {
+  "word": "Walters",
+  "start": 2.87,
+  "end": 3.29,
+  "line": 2
+ },
+ {
+  "word": "had",
+  "start": 3.29,
+  "end": 3.39,
+  "line": 2
+ },
+ {
+  "word": "always",
+  "start": 3.39,
+  "end": 3.83,
+  "line": 2
+ },
+ {
+  "word": "wanted",
+  "start": 3.83,
+  "end": 4.16,
+  "line": 2
+ },
+ {
+  "word": "to",
+  "start": 4.16,
+  "end": 4.22,
+  "line": 2
+ },
+ {
+  "word": "fly",
+  "start": 4.22,
+  "end": 4.61,
+  "line": 2
+ },
+ {
+  "word": "but",
+  "start": 4.85,
+  "end": 5.02,
+  "line": 2
+ },
+ {
+  "word": "his",
+  "start": 5.02,
+  "end": 5.22,
+  "line": 2
+ },
+ {
+  "word": "eyes",
+  "start": 5.22,
+  "end": 5.56,
+  "line": 2
+ },
+ {
+  "word": "weren't",
+  "start": 5.56,
+  "end": 5.78,
+  "line": 2
+ },
+ {
+  "word": "good",
+  "start": 5.78,
+  "end": 5.94,
+  "line": 2
+ },
+ {
+  "word": "enough",
+  "start": 5.94,
+  "end": 6.3,
+  "line": 2
+ },
+ {
+  "word": "So",
+  "start": 6.48,
+  "end": 6.6,
+  "line": 3
+ },
+ {
+  "word": "in",
+  "start": 6.6,
+  "end": 6.67,
+  "line": 3
+ },
+ {
+  "word": "1982",
+  "start": 6.67,
+  "end": 7.64,
+  "line": 3
+ },
+ {
+  "word": "he",
+  "start": 7.88,
+  "end": 7.99,
+  "line": 3
+ },
+ {
+  "word": "went",
+  "start": 7.99,
+  "end": 8.18,
+  "line": 3
+ },
+ {
+  "word": "to",
+  "start": 8.18,
+  "end": 8.27,
+  "line": 3
+ },
+ {
+  "word": "an",
+  "start": 8.27,
+  "end": 8.34,
+  "line": 3
+ },
+ {
+  "word": "army",
+  "start": 8.34,
+  "end": 8.7,
+  "line": 3
+ },
+ {
+  "word": "surplus",
+  "start": 8.7,
+  "end": 9.16,
+  "line": 3
+ },
+ {
+  "word": "store",
+  "start": 9.16,
+  "end": 9.54,
+  "line": 3
+ },
+ {
+  "word": "and",
+  "start": 9.54,
+  "end": 9.66,
+  "line": 3
+ },
+ {
+  "word": "bought",
+  "start": 9.66,
+  "end": 9.88,
+  "line": 3
+ },
+ {
+  "word": "weather",
+  "start": 9.88,
+  "end": 10.13,
+  "line": 3
+ },
+ {
+  "word": "balloons",
+  "start": 10.13,
+  "end": 10.76,
+  "line": 3
+ },
+ {
+  "word": "each",
+  "start": 11.03,
+  "end": 11.27,
+  "line": 3
+ },
+ {
+  "word": "one",
+  "start": 11.27,
+  "end": 11.44,
+  "line": 3
+ },
+ {
+  "word": "taller",
+  "start": 11.44,
+  "end": 11.78,
+  "line": 3
+ },
+ {
+  "word": "than",
+  "start": 11.78,
+  "end": 11.96,
+  "line": 3
+ },
+ {
+  "word": "him",
+  "start": 11.96,
+  "end": 12.19,
+  "line": 3
+ },
+ {
+  "word": "He",
+  "start": 12.36,
+  "end": 12.42,
+  "line": 4
+ },
+ {
+  "word": "tied",
+  "start": 12.42,
+  "end": 12.72,
+  "line": 4
+ },
+ {
+  "word": "forty-two",
+  "start": 12.72,
+  "end": 13.27,
+  "line": 4
+ },
+ {
+  "word": "of",
+  "start": 13.27,
+  "end": 13.35,
+  "line": 4
+ },
+ {
+  "word": "them",
+  "start": 13.35,
+  "end": 13.5,
+  "line": 4
+ },
+ {
+  "word": "to",
+  "start": 13.5,
+  "end": 13.6,
+  "line": 4
+ },
+ {
+  "word": "a",
+  "start": 13.6,
+  "end": 13.63,
+  "line": 4
+ },
+ {
+  "word": "garden",
+  "start": 13.63,
+  "end": 14.06,
+  "line": 4
+ },
+ {
+  "word": "chair",
+  "start": 14.06,
+  "end": 14.48,
+  "line": 4
+ },
+ {
+  "word": "and",
+  "start": 14.74,
+  "end": 14.89,
+  "line": 4
+ },
+ {
+  "word": "tied",
+  "start": 14.89,
+  "end": 15.17,
+  "line": 4
+ },
+ {
+  "word": "the",
+  "start": 15.17,
+  "end": 15.23,
+  "line": 4
+ },
+ {
+  "word": "chair",
+  "start": 15.23,
+  "end": 15.56,
+  "line": 4
+ },
+ {
+  "word": "to",
+  "start": 15.56,
+  "end": 15.68,
+  "line": 4
+ },
+ {
+  "word": "his",
+  "start": 15.68,
+  "end": 15.83,
+  "line": 4
+ },
+ {
+  "word": "Jeep",
+  "start": 15.83,
+  "end": 16.2,
+  "line": 4
+ },
+ {
+  "word": "The",
+  "start": 16.35,
+  "end": 16.41,
+  "line": 5
+ },
+ {
+  "word": "plan",
+  "start": 16.41,
+  "end": 16.75,
+  "line": 5
+ },
+ {
+  "word": "was",
+  "start": 16.75,
+  "end": 16.88,
+  "line": 5
+ },
+ {
+  "word": "to",
+  "start": 16.88,
+  "end": 16.98,
+  "line": 5
+ },
+ {
+  "word": "float",
+  "start": 16.98,
+  "end": 17.32,
+  "line": 5
+ },
+ {
+  "word": "up",
+  "start": 17.32,
+  "end": 17.44,
+  "line": 5
+ },
+ {
+  "word": "three",
+  "start": 17.44,
+  "end": 17.7,
+  "line": 5
+ },
+ {
+  "word": "hundred",
+  "start": 17.7,
+  "end": 18.04,
+  "line": 5
+ },
+ {
+  "word": "feet",
+  "start": 18.04,
+  "end": 18.35,
+  "line": 5
+ },
+ {
+  "word": "with",
+  "start": 18.51,
+  "end": 18.71,
+  "line": 5
+ },
+ {
+  "word": "sandwiches",
+  "start": 18.71,
+  "end": 19.39,
+  "line": 5
+ },
+ {
+  "word": "Then",
+  "start": 19.55,
+  "end": 19.67,
+  "line": 6
+ },
+ {
+  "word": "the",
+  "start": 19.67,
+  "end": 19.73,
+  "line": 6
+ },
+ {
+  "word": "rope",
+  "start": 19.73,
+  "end": 19.98,
+  "line": 6
+ },
+ {
+  "word": "snapped",
+  "start": 19.98,
+  "end": 20.43,
+  "line": 6
+ },
+ {
+  "word": "Larry",
+  "start": 20.6,
+  "end": 20.83,
+  "line": 7
+ },
+ {
+  "word": "shot",
+  "start": 20.83,
+  "end": 21.1,
+  "line": 7
+ },
+ {
+  "word": "up",
+  "start": 21.1,
+  "end": 21.33,
+  "line": 7
+ },
+ {
+  "word": "eight",
+  "start": 21.33,
+  "end": 21.48,
+  "line": 7
+ },
+ {
+  "word": "hundred",
+  "start": 21.48,
+  "end": 21.79,
+  "line": 7
+ },
+ {
+  "word": "feet",
+  "start": 21.79,
+  "end": 22.02,
+  "line": 7
+ },
+ {
+  "word": "a",
+  "start": 22.02,
+  "end": 22.06,
+  "line": 7
+ },
+ {
+  "word": "minute",
+  "start": 22.06,
+  "end": 22.29,
+  "line": 7
+ },
+ {
+  "word": "Helium",
+  "start": 22.46,
+  "end": 22.78,
+  "line": 8
+ },
+ {
+  "word": "is",
+  "start": 22.78,
+  "end": 22.91,
+  "line": 8
+ },
+ {
+  "word": "much",
+  "start": 22.91,
+  "end": 23.15,
+  "line": 8
+ },
+ {
+  "word": "lighter",
+  "start": 23.15,
+  "end": 23.46,
+  "line": 8
+ },
+ {
+  "word": "than",
+  "start": 23.46,
+  "end": 23.6,
+  "line": 8
+ },
+ {
+  "word": "air",
+  "start": 23.6,
+  "end": 23.94,
+  "line": 8
+ },
+ {
+  "word": "so",
+  "start": 24.19,
+  "end": 24.33,
+  "line": 8
+ },
+ {
+  "word": "the",
+  "start": 24.33,
+  "end": 24.46,
+  "line": 8
+ },
+ {
+  "word": "air",
+  "start": 24.46,
+  "end": 24.67,
+  "line": 8
+ },
+ {
+  "word": "shoves",
+  "start": 24.67,
+  "end": 25.01,
+  "line": 8
+ },
+ {
+  "word": "the",
+  "start": 25.01,
+  "end": 25.08,
+  "line": 8
+ },
+ {
+  "word": "balloon",
+  "start": 25.08,
+  "end": 25.45,
+  "line": 8
+ },
+ {
+  "word": "upward",
+  "start": 25.45,
+  "end": 25.89,
+  "line": 8
+ },
+ {
+  "word": "It's",
+  "start": 26.04,
+  "end": 26.17,
+  "line": 9
+ },
+ {
+  "word": "like",
+  "start": 26.17,
+  "end": 26.34,
+  "line": 9
+ },
+ {
+  "word": "holding",
+  "start": 26.34,
+  "end": 26.68,
+  "line": 9
+ },
+ {
+  "word": "a",
+  "start": 26.68,
+  "end": 26.71,
+  "line": 9
+ },
+ {
+  "word": "beach",
+  "start": 26.71,
+  "end": 27.04,
+  "line": 9
+ },
+ {
+  "word": "ball",
+  "start": 27.04,
+  "end": 27.34,
+  "line": 9
+ },
+ {
+  "word": "under",
+  "start": 27.34,
+  "end": 27.47,
+  "line": 9
+ },
+ {
+  "word": "water",
+  "start": 27.47,
+  "end": 27.91,
+  "line": 9
+ },
+ {
+  "word": "and",
+  "start": 28.12,
+  "end": 28.26,
+  "line": 9
+ },
+ {
+  "word": "letting",
+  "start": 28.26,
+  "end": 28.55,
+  "line": 9
+ },
+ {
+  "word": "go",
+  "start": 28.55,
+  "end": 28.84,
+  "line": 9
+ },
+ {
+  "word": "Larry",
+  "start": 28.98,
+  "end": 29.23,
+  "line": 10
+ },
+ {
+  "word": "had",
+  "start": 29.23,
+  "end": 29.38,
+  "line": 10
+ },
+ {
+  "word": "forty-two",
+  "start": 29.38,
+  "end": 29.93,
+  "line": 10
+ },
+ {
+  "word": "beach",
+  "start": 29.93,
+  "end": 30.17,
+  "line": 10
+ },
+ {
+  "word": "balls",
+  "start": 30.17,
+  "end": 30.6,
+  "line": 10
+ },
+ {
+  "word": "He",
+  "start": 30.75,
+  "end": 30.82,
+  "line": 11
+ },
+ {
+  "word": "passed",
+  "start": 30.82,
+  "end": 31.13,
+  "line": 11
+ },
+ {
+  "word": "one",
+  "start": 31.13,
+  "end": 31.34,
+  "line": 11
+ },
+ {
+  "word": "thousand",
+  "start": 31.34,
+  "end": 31.7,
+  "line": 11
+ },
+ {
+  "word": "feet",
+  "start": 31.7,
+  "end": 32.02,
+  "line": 11
+ },
+ {
+  "word": "Then",
+  "start": 32.24,
+  "end": 32.47,
+  "line": 11
+ },
+ {
+  "word": "ten",
+  "start": 32.47,
+  "end": 32.72,
+  "line": 11
+ },
+ {
+  "word": "thousand",
+  "start": 32.72,
+  "end": 33.19,
+  "line": 11
+ },
+ {
+  "word": "At",
+  "start": 33.35,
+  "end": 33.45,
+  "line": 12
+ },
+ {
+  "word": "sixteen",
+  "start": 33.45,
+  "end": 33.87,
+  "line": 12
+ },
+ {
+  "word": "thousand",
+  "start": 33.87,
+  "end": 34.3,
+  "line": 12
+ },
+ {
+  "word": "he",
+  "start": 34.3,
+  "end": 34.39,
+  "line": 12
+ },
+ {
+  "word": "was",
+  "start": 34.39,
+  "end": 34.54,
+  "line": 12
+ },
+ {
+  "word": "freezing",
+  "start": 34.54,
+  "end": 35.02,
+  "line": 12
+ },
+ {
+  "word": "and",
+  "start": 35.31,
+  "end": 35.44,
+  "line": 12
+ },
+ {
+  "word": "airline",
+  "start": 35.44,
+  "end": 35.91,
+  "line": 12
+ },
+ {
+  "word": "pilots",
+  "start": 35.91,
+  "end": 36.32,
+  "line": 12
+ },
+ {
+  "word": "were",
+  "start": 36.32,
+  "end": 36.43,
+  "line": 12
+ },
+ {
+  "word": "reporting",
+  "start": 36.43,
+  "end": 36.91,
+  "line": 12
+ },
+ {
+  "word": "a",
+  "start": 36.91,
+  "end": 36.95,
+  "line": 12
+ },
+ {
+  "word": "man",
+  "start": 36.95,
+  "end": 37.23,
+  "line": 12
+ },
+ {
+  "word": "in",
+  "start": 37.23,
+  "end": 37.31,
+  "line": 12
+ },
+ {
+  "word": "a",
+  "start": 37.31,
+  "end": 37.35,
+  "line": 12
+ },
+ {
+  "word": "chair",
+  "start": 37.35,
+  "end": 37.69,
+  "line": 12
+ },
+ {
+  "word": "There",
+  "start": 37.84,
+  "end": 37.93,
+  "line": 13
+ },
+ {
+  "word": "was",
+  "start": 37.93,
+  "end": 38.06,
+  "line": 13
+ },
+ {
+  "word": "only",
+  "start": 38.06,
+  "end": 38.28,
+  "line": 13
+ },
+ {
+  "word": "one",
+  "start": 38.28,
+  "end": 38.49,
+  "line": 13
+ },
+ {
+  "word": "way",
+  "start": 38.49,
+  "end": 38.73,
+  "line": 13
+ },
+ {
+  "word": "down",
+  "start": 38.73,
+  "end": 39.15,
+  "line": 13
+ },
+ {
+  "word": "Fewer",
+  "start": 39.3,
+  "end": 39.6,
+  "line": 13
+ },
+ {
+  "word": "balloons",
+  "start": 39.6,
+  "end": 40.18,
+  "line": 13
+ },
+ {
+  "word": "So",
+  "start": 40.37,
+  "end": 40.48,
+  "line": 14
+ },
+ {
+  "word": "Larry",
+  "start": 40.48,
+  "end": 40.78,
+  "line": 14
+ },
+ {
+  "word": "pulled",
+  "start": 40.78,
+  "end": 41.08,
+  "line": 14
+ },
+ {
+  "word": "out",
+  "start": 41.08,
+  "end": 41.21,
+  "line": 14
+ },
+ {
+  "word": "a",
+  "start": 41.21,
+  "end": 41.25,
+  "line": 14
+ },
+ {
+  "word": "pellet",
+  "start": 41.25,
+  "end": 41.58,
+  "line": 14
+ },
+ {
+  "word": "gun",
+  "start": 41.58,
+  "end": 41.95,
+  "line": 14
+ },
+ {
+  "word": "and",
+  "start": 42.17,
+  "end": 42.31,
+  "line": 14
+ },
+ {
+  "word": "carefully",
+  "start": 42.31,
+  "end": 42.72,
+  "line": 14
+ },
+ {
+  "word": "started",
+  "start": 42.72,
+  "end": 43.15,
+  "line": 14
+ },
+ {
+  "word": "popping",
+  "start": 43.15,
+  "end": 43.44,
+  "line": 14
+ },
+ {
+  "word": "them",
+  "start": 43.44,
+  "end": 43.61,
+  "line": 14
+ },
+ {
+  "word": "It",
+  "start": 43.76,
+  "end": 43.84,
+  "line": 15
+ },
+ {
+  "word": "worked",
+  "start": 43.84,
+  "end": 44.32,
+  "line": 15
+ },
+ {
+  "word": "Then",
+  "start": 44.32,
+  "end": 44.47,
+  "line": 15
+ },
+ {
+  "word": "he",
+  "start": 44.47,
+  "end": 44.57,
+  "line": 15
+ },
+ {
+  "word": "dropped",
+  "start": 44.57,
+  "end": 44.86,
+  "line": 15
+ },
+ {
+  "word": "the",
+  "start": 44.86,
+  "end": 44.94,
+  "line": 15
+ },
+ {
+  "word": "gun",
+  "start": 44.94,
+  "end": 45.29,
+  "line": 15
+ },
+ {
+  "word": "All",
+  "start": 45.44,
+  "end": 45.59,
+  "line": 16
+ },
+ {
+  "word": "he",
+  "start": 45.59,
+  "end": 45.66,
+  "line": 16
+ },
+ {
+  "word": "could",
+  "start": 45.66,
+  "end": 45.8,
+  "line": 16
+ },
+ {
+  "word": "do",
+  "start": 45.8,
+  "end": 45.93,
+  "line": 16
+ },
+ {
+  "word": "now",
+  "start": 45.93,
+  "end": 46.13,
+  "line": 16
+ },
+ {
+  "word": "was",
+  "start": 46.13,
+  "end": 46.26,
+  "line": 16
+ },
+ {
+  "word": "sit",
+  "start": 46.26,
+  "end": 46.47,
+  "line": 16
+ },
+ {
+  "word": "there",
+  "start": 46.47,
+  "end": 46.75,
+  "line": 16
+ },
+ {
+  "word": "while",
+  "start": 46.97,
+  "end": 47.08,
+  "line": 16
+ },
+ {
+  "word": "the",
+  "start": 47.08,
+  "end": 47.16,
+  "line": 16
+ },
+ {
+  "word": "chair",
+  "start": 47.16,
+  "end": 47.43,
+  "line": 16
+ },
+ {
+  "word": "slowly",
+  "start": 47.43,
+  "end": 47.82,
+  "line": 16
+ },
+ {
+  "word": "sank",
+  "start": 47.82,
+  "end": 48.22,
+  "line": 16
+ },
+ {
+  "word": "straight",
+  "start": 48.38,
+  "end": 48.66,
+  "line": 17
+ },
+ {
+  "word": "into",
+  "start": 48.66,
+  "end": 48.83,
+  "line": 17
+ },
+ {
+  "word": "some",
+  "start": 48.83,
+  "end": 49.05,
+  "line": 17
+ },
+ {
+  "word": "power",
+  "start": 49.05,
+  "end": 49.34,
+  "line": 17
+ },
+ {
+  "word": "lines",
+  "start": 49.34,
+  "end": 49.79,
+  "line": 17
+ },
+ {
+  "word": "The",
+  "start": 49.99,
+  "end": 50.08,
+  "line": 17
+ },
+ {
+  "word": "neighborhood",
+  "start": 50.08,
+  "end": 50.58,
+  "line": 17
+ },
+ {
+  "word": "went",
+  "start": 50.58,
+  "end": 50.83,
+  "line": 17
+ },
+ {
+  "word": "dark",
+  "start": 50.83,
+  "end": 51.25,
+  "line": 17
+ },
+ {
+  "word": "Larry",
+  "start": 51.4,
+  "end": 51.63,
+  "line": 18
+ },
+ {
+  "word": "climbed",
+  "start": 51.63,
+  "end": 51.99,
+  "line": 18
+ },
+ {
+  "word": "down",
+  "start": 51.99,
+  "end": 52.26,
+  "line": 18
+ },
+ {
+  "word": "without",
+  "start": 52.26,
+  "end": 52.45,
+  "line": 18
+ },
+ {
+  "word": "a",
+  "start": 52.45,
+  "end": 52.48,
+  "line": 18
+ },
+ {
+  "word": "scratch",
+  "start": 52.48,
+  "end": 53.02,
+  "line": 18
+ },
+ {
+  "word": "The",
+  "start": 53.21,
+  "end": 53.33,
+  "line": 18
+ },
+ {
+  "word": "police",
+  "start": 53.33,
+  "end": 53.72,
+  "line": 18
+ },
+ {
+  "word": "were",
+  "start": 53.72,
+  "end": 53.82,
+  "line": 18
+ },
+ {
+  "word": "waiting",
+  "start": 53.82,
+  "end": 54.22,
+  "line": 18
+ },
+ {
+  "word": "One",
+  "start": 54.39,
+  "end": 54.54,
+  "line": 19
+ },
+ {
+  "word": "official",
+  "start": 54.54,
+  "end": 54.94,
+  "line": 19
+ },
+ {
+  "word": "said",
+  "start": 54.94,
+  "end": 55.23,
+  "line": 19
+ },
+ {
+  "word": "they",
+  "start": 55.23,
+  "end": 55.38,
+  "line": 19
+ },
+ {
+  "word": "knew",
+  "start": 55.38,
+  "end": 55.67,
+  "line": 19
+ },
+ {
+  "word": "he'd",
+  "start": 55.67,
+  "end": 55.83,
+  "line": 19
+ },
+ {
+  "word": "broken",
+  "start": 55.83,
+  "end": 56.21,
+  "line": 19
+ },
+ {
+  "word": "the",
+  "start": 56.21,
+  "end": 56.27,
+  "line": 19
+ },
+ {
+  "word": "law",
+  "start": 56.27,
+  "end": 56.64,
+  "line": 19
+ },
+ {
+  "word": "They",
+  "start": 56.98,
+  "end": 57.06,
+  "line": 19
+ },
+ {
+  "word": "just",
+  "start": 57.06,
+  "end": 57.26,
+  "line": 19
+ },
+ {
+  "word": "had",
+  "start": 57.26,
+  "end": 57.42,
+  "line": 19
+ },
+ {
+  "word": "to",
+  "start": 57.42,
+  "end": 57.48,
+  "line": 19
+ },
+ {
+  "word": "work",
+  "start": 57.48,
+  "end": 57.75,
+  "line": 19
+ },
+ {
+  "word": "out",
+  "start": 57.75,
+  "end": 57.92,
+  "line": 19
+ },
+ {
+  "word": "which",
+  "start": 57.92,
+  "end": 58.15,
+  "line": 19
+ },
+ {
+  "word": "one",
+  "start": 58.15,
+  "end": 58.38,
+  "line": 19
+ },
+ {
+  "word": "He",
+  "start": 58.51,
+  "end": 58.57,
+  "line": 20
+ },
+ {
+  "word": "was",
+  "start": 58.57,
+  "end": 58.7,
+  "line": 20
+ },
+ {
+  "word": "fined",
+  "start": 58.7,
+  "end": 59.01,
+  "line": 20
+ },
+ {
+  "word": "fifteen",
+  "start": 59.01,
+  "end": 59.34,
+  "line": 20
+ },
+ {
+  "word": "hundred",
+  "start": 59.34,
+  "end": 59.64,
+  "line": 20
+ },
+ {
+  "word": "dollars",
+  "start": 59.64,
+  "end": 60.16,
+  "line": 20
+ },
+ {
+  "word": "and",
+  "start": 60.44,
+  "end": 60.58,
+  "line": 20
+ },
+ {
+  "word": "his",
+  "start": 60.58,
+  "end": 60.72,
+  "line": 20
+ },
+ {
+  "word": "chair",
+  "start": 60.72,
+  "end": 61.09,
+  "line": 20
+ },
+ {
+  "word": "is",
+  "start": 61.09,
+  "end": 61.23,
+  "line": 20
+ },
+ {
+  "word": "now",
+  "start": 61.23,
+  "end": 61.57,
+  "line": 20
+ },
+ {
+  "word": "in",
+  "start": 61.57,
+  "end": 61.67,
+  "line": 20
+ },
+ {
+  "word": "the",
+  "start": 61.67,
+  "end": 61.74,
+  "line": 20
+ },
+ {
+  "word": "Smithsonian",
+  "start": 61.74,
+  "end": 62.39,
+  "line": 20
+ },
+ {
+  "word": "When",
+  "start": 62.52,
+  "end": 62.61,
+  "line": 21
+ },
+ {
+  "word": "they",
+  "start": 62.61,
+  "end": 62.72,
+  "line": 21
+ },
+ {
+  "word": "asked",
+  "start": 62.72,
+  "end": 63.04,
+  "line": 21
+ },
+ {
+  "word": "him",
+  "start": 63.04,
+  "end": 63.2,
+  "line": 21
+ },
+ {
+  "word": "why",
+  "start": 63.2,
+  "end": 63.35,
+  "line": 21
+ },
+ {
+  "word": "he",
+  "start": 63.35,
+  "end": 63.45,
+  "line": 21
+ },
+ {
+  "word": "did",
+  "start": 63.45,
+  "end": 63.66,
+  "line": 21
+ },
+ {
+  "word": "it",
+  "start": 63.66,
+  "end": 63.75,
+  "line": 21
+ },
+ {
+  "word": "he",
+  "start": 63.75,
+  "end": 63.84,
+  "line": 21
+ },
+ {
+  "word": "said",
+  "start": 63.84,
+  "end": 64.16,
+  "line": 21
+ },
+ {
+  "word": "a",
+  "start": 64.43,
+  "end": 64.48,
+  "line": 21
+ },
+ {
+  "word": "man",
+  "start": 64.48,
+  "end": 64.79,
+  "line": 21
+ },
+ {
+  "word": "can't",
+  "start": 64.79,
+  "end": 65.04,
+  "line": 21
+ },
+ {
+  "word": "just",
+  "start": 65.04,
+  "end": 65.23,
+  "line": 21
+ },
+ {
+  "word": "sit",
+  "start": 65.23,
+  "end": 65.36,
+  "line": 21
+ },
+ {
+  "word": "around",
+  "start": 65.36,
+  "end": 65.83,
+  "line": 21
+ },
+ {
+  "word": "Which",
+  "start": 65.98,
+  "end": 66.13,
+  "line": 22
+ },
+ {
+  "word": "is",
+  "start": 66.13,
+  "end": 66.21,
+  "line": 22
+ },
+ {
+  "word": "strange",
+  "start": 66.21,
+  "end": 66.8,
+  "line": 22
+ },
+ {
+  "word": "because",
+  "start": 66.8,
+  "end": 67.25,
+  "line": 22
+ },
+ {
+  "word": "that's",
+  "start": 67.25,
+  "end": 67.51,
+  "line": 22
+ },
+ {
+  "word": "exactly",
+  "start": 67.51,
+  "end": 68.02,
+  "line": 22
+ },
+ {
+  "word": "how",
+  "start": 68.02,
+  "end": 68.25,
+  "line": 22
+ },
+ {
+  "word": "he",
+  "start": 68.25,
+  "end": 68.32,
+  "line": 22
+ },
+ {
+  "word": "flew",
+  "start": 68.32,
+  "end": 68.7,
+  "line": 22
+ }
+]
