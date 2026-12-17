@@ -36,6 +36,11 @@ plan the slots; the user publishes by hand.
   timing studies favour). So never two shorts less than **8 h** apart, **at most 2 per calendar day (PT)**, never
   between 21:00 and 05:00 PT. Put the strongest finished short (highest verifier overall) in the next
   Thursday, Friday or Saturday slot.
+- **Studio is the truth.** The user also schedules shorts in Studio, at times outside the two slots. Before writing or
+  changing the queue, read Content > Shorts in Studio (read only; a scheduled row shows its time in the Visibility
+  popup, close it without saving). Copy those shorts into the table at their Studio times with status
+  `scheduled in Studio`, never move them, and put other shorts only in slots at least 8 h from every one of them. The
+  limit of 2 per day counts them too. If Studio cannot be read, say so above the table.
 - Already-private shorts from earlier batches (oldest first) go into the queue before new ones. Never queue a short
   in the same slot as another, and never suggest publishing several at once.
 - Never delete and re-upload a short that stalled. Its story may come back later as a new cut with a new hook.
@@ -84,7 +89,7 @@ score each:
 
 ## 5. First 3 seconds (Phase 4, story.ts and the first shot)
 - Frame 0 is **already moving** and shows the doer **in the middle of the strange action**. Never an establishing wide
-  shot, title card, slow fade-in or black. The establishing shot, if any, comes after the hook.
+  shot, title card, diagram card (scales, map, chart), slow fade-in or black. The establishing shot, if any, comes after the hook.
 - **The biggest thing in frame for the first 2 s is the doer or the moving contraption**, readable at phone size (check
   the still at about 150 px wide). A building, ship, aircraft, statue, waterfall or landscape is the background, never
   the subject on its own. If the story is about a landmark, open on a person doing the strange thing to it, close up,

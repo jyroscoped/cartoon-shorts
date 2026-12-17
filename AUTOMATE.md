@@ -160,6 +160,18 @@ Phases 1 (topic) and 2 (script) are in `docs/plan.md`. The approved script is `s
    Exit code 2 = not authorised or token expired: skip the upload (a later `pending` run catches it up), note it in
    RESULT.md, and tell the user to run `python scripts/youtube_upload.py auth --no-browser` and open the printed link
    in Chrome. Add the video link to RESULT.md and commit both json files.
+   - **One uploader at a time.** Before `upload` or `pending`, check that no other session or scheduled task is uploading
+     or is due to within the hour (session list, scheduled tasks, `out/yt_*.log` still growing). Two overlapping runs on
+     2026-12-14 put five shorts on the channel twice: UPLOAD.json is only written when an upload ends, so it does not
+     protect against a run that has already started.
+   - **`uploadLimitExceeded`** (exit 1 with a traceback) is YouTube's daily upload limit, not a bug: it came after 10
+     uploads on 2026-12-14 and again after 10 on 2026-12-16. Stop, do not retry the same day and do not sign in again;
+     write "NOT uploaded (upload limit)" in RESULT.md and catch up at least 24 h after the last refused try, at most 10
+     shorts per 24 h, oldest first.
+   - **A late upload is finished only when its records are.** After any catch-up upload: set the custom thumbnail (step
+     5), replace the old "NOT uploaded" / "thumbnail NOT set" lines in RESULT.md, and commit UPLOAD.json, youtube.json
+     and RESULT.md on `claude/cartoon-short`. If another session has a different branch checked out in this folder, do
+     not switch it: list the uncommitted files in your summary. The next run commits them first.
 5. Choose the thumbnail frame with care: no generated images, just the best real frame of `final.mp4`. Outside the
    Shorts feed (search, home, channel, subscriptions) the thumbnail is all a viewer sees. Look at 6-10 candidate
    frames (`ffmpeg -ss <s> -i out/<name>/final.mp4 -frames:v 1 out/<name>/thumb/<frame>.jpg`) and pick the one that

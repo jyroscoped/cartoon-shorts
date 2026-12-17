@@ -19,7 +19,9 @@ the same line, or with `RESUME ONLY.`, carries on from where the last one stoppe
    A YouTube warning is not a failure: the build goes on and uploads are caught up later.
 3. `bash scripts/pipeline.sh lock`. Exit 4 = another run is active (heartbeat under 4 h old): end this run.
 4. `python scripts/youtube_upload.py pending`: upload any finished short that missed its upload (exit 2 = still not
-   authorised: go on). Commit + push the new UPLOAD.json files.
+   authorised: go on). First apply "One uploader at a time" and the upload-limit rule in AUTOMATE.md Phase 6 step 4: skip
+   `pending` if another upload run is active or due, or if the limit was hit less than 24 h ago. Then set the missing
+   thumbnails, and commit + push the new UPLOAD.json files and the updated RESULT.md files.
 
 **Main loop**
 Retitle the session each time the loop moves to planning or to another short ("Session names", AUTOMATE.md).
