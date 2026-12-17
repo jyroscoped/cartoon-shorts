@@ -88,7 +88,7 @@ Level convention: every EVENT has a naive level (LU vs the voice stem, as the ev
 | 2 | 0.067 | 2.0 | creak | the chair swings | -18 | -24.0 | -39.0 | +0.00 |
 | 3 | 0.333 | 10.0 | gull | a startled gull | -18 | -24.0 | -39.0 | +0.00 |
 | 4 | 0.633 | 19.0 | squeak | the balloons rub together | -18 | -24.0 | -39.0 | +0.00 |
-| 5 | 1.367 | 41.0 | pullback | back to all the balloons | -15 | -21.0 | -36.0 | +0.00 |
+| 5 | 1.933 | 58.0 | pullback | back to all the balloons | -15 | -21.0 | -36.0 | +0.00 |
 | 6 | 2.400 | 72.0 | amb_yard (bed, integrated) | the garden (shot 2) | -31 | -31.0 | -46.0 | +0.00 |
 | 7 | 2.533 | 76.0 | flash | white flash out of the hook: whoosh + low boom | -9 | -15.0 | -30.0 | +0.00 |
 | 8 | 3.333 | 100.0 | toy | the toy plane dips and climbs | -21 | -27.0 | -42.0 | +0.00 |

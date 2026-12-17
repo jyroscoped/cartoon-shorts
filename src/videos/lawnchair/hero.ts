@@ -60,12 +60,25 @@ export const balloonAt = (r: Rig, i: number): V3 => {
   return [c[0] + x * k - y * s, c[1] + x * s + y * k, c[2] + z];
 };
 const KNOTS: V3[] = [[-0.62, 3.0, -0.05], [0.62, 3.0, -0.05]];
+/** string of balloon i: from its neck down to its knot, bent around every balloon in its way */
+const stringPath = (i: number): V3[] => {
+  const B = BALLOONS[i], N = 22, a: V3 = [B.p[0], B.p[1] - B.r * 1.1 - 0.08, B.p[2]], b = KNOTS[B.p[0] < 0 ? 0 : 1];
+  const P = Array.from({ length: N + 1 }, (_, k) => a.map((v, c) => v + (b[c] - v) * (k / N)) as V3);
+  for (let it = 0; it < 160; it++) {
+    for (let k = 1; k < N; k++) for (let c = 0; c < 3; c++) P[k][c] += 0.5 * ((P[k - 1][c] + P[k + 1][c]) / 2 - P[k][c]);
+    for (let k = 1; k < N; k++) for (const o of BALLOONS) { const d = [0, 1, 2].map((c) => P[k][c] - o.p[c]), L = Math.hypot(...d) || 1e-3, R = o.r * 1.1 + 0.07; if (L < R) for (let c = 0; c < 3; c++) P[k][c] = o.p[c] + (d[c] / L) * R; }
+  }
+  return P;
+};
 const BCOL = ["#f6ecd6", "#f6ecd6", "#e8654e", "#f6ecd6", "#f2c04a", "#f6ecd6", "#6fb8c4"];
 const latex = (c: string) => lam("latex" + c, () => ({ color: c }));
 const balloonGeo = (r: number) => {
-  const b = new THREE.SphereGeometry(r, 30, 22); const p = b.attributes.position;
+  const b = new THREE.SphereGeometry(r, 44, 30); const p = b.attributes.position;
   for (let i = 0; i < p.count; i++) { const y = p.getY(i) / r; if (y < 0) { const k = 1 - 0.16 * y * y; p.setX(i, p.getX(i) * k); p.setZ(i, p.getZ(i) * k); p.setY(i, y * r * 1.1); } }
-  b.computeVertexNormals(); return b;
+  b.computeVertexNormals();
+  const n = b.attributes.normal; // weld the normals along the uv seam (else a hard line in the shading)
+  for (let j = 0; j <= 30; j++) { const a = j * 45, z = a + 44, v = V(n.getX(a) + n.getX(z), n.getY(a) + n.getY(z), n.getZ(a) + n.getZ(z)).normalize(); n.setXYZ(a, v.x, v.y, v.z); n.setXYZ(z, v.x, v.y, v.z); }
+  return b;
 };
 const beachTex = () => ctex("beachGores", 512, 256, (g) => {
   const c = ["#e8453c", "#fdf8ec", "#f5c23c", "#fdf8ec", "#3a8fd0", "#fdf8ec"];
@@ -117,7 +130,7 @@ const deckTex = () => ctex("cloudDeck", 1024, 1024, (g, r) => {
 
 export class Hero {
   group = new THREE.Group();
-  private chair: THREE.Group; private lines: THREE.Group; private balls: { g: THREE.Group; m: THREE.Mesh; mat: THREE.Material; str: THREE.Mesh }[] = [];
+  private chair: THREE.Group; private lines: THREE.Group; private balls: { g: THREE.Group; m: THREE.Mesh; mat: THREE.Material; str: THREE.Object3D }[] = [];
   private spare: THREE.Group; private single: THREE.Group; private tank: THREE.Group;
   private rope = new Line(14, 0.022, col("ropeTan", "#d8b070")); private stub = new Line(6, 0.022, col("ropeTan", "#d8b070"));
   private strands: Line[] = [0, 1, 2].map(() => new Line(3, 0.008, col("ropeTan", "#d8b070")));
@@ -141,8 +154,7 @@ export class Hero {
       m.castShadow = true; m.receiveShadow = false; m.rotation.set(0.4 * Math.sin(i), i * 1.3, 0.3 * Math.cos(i * 2));
       const neck = new THREE.Mesh(new THREE.ConeGeometry(0.09, 0.16, 10).translate(0, -B.r * 1.1 - 0.02, 0), mat);
       g.add(m, neck); g.position.set(...B.p);
-      const k = KNOTS[B.p[0] < 0 ? 0 : 1], a = V(...k), d = V(B.p[0], B.p[1] - B.r * 1.1, B.p[2]).sub(a), L = d.length(), str = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, L, 5, 1).translate(0, L / 2, 0), strM);
-      str.position.copy(a); str.quaternion.setFromUnitVectors(UP, d.divideScalar(L));
+      const str = build((bb) => { const pts = stringPath(i); for (let k = 1; k < pts.length; k++) rod(bb, pts[k - 1], pts[k], 0.008, strM, undefined, 5); });
       this.lines.add(str); G.add(g);
       this.balls.push({ g, m, mat, str });
     });

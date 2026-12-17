@@ -500,7 +500,7 @@ def cues():
     ev(2, "creak", "the chair swings", chair_creak, -18, 0.2)
     ev(10, "gull", "a startled gull", lambda r: gull(r, 1650), -18, 0.3)
     ev(W["lawn"] - 2, "squeak", "the balloons rub together", lambda r: rubber(r, 0.35), -18, 0.2)
-    ev(W["three"], "pullback", "back to all the balloons", lambda r: fizz_up(r, 1.0, 160, 620), -15, 0.25)
+    ev(58, "pullback", "back to all the balloons", lambda r: fizz_up(r, 0.7, 160, 620), -15, 0.25)
     # 2-3
     ev(W["always"] - 2, "toy", "the toy plane dips and climbs", lambda r: zip_up(r, 0.5), -21, 0.2)
     ev(W["fly"] - 2, "chime", "fly: a sparkle", chime, -17, 0.3)

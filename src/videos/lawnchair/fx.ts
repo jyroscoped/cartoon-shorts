@@ -83,7 +83,7 @@ export const sandwich = (bites: number): Held => (p, x, y, u) => turned(p, x, y 
   // the bites: everything right of a scalloped edge is gone
   const ex = 40 - 13 * bites, edge: P2[] = []; if (bites) for (let k = 0; k <= 24; k++) edge.push([ex - 8 * Math.abs(Math.sin((k / 24) * Math.PI * 3)), -40 + (66 * k) / 24]);
   const g = p.g; g.save(); if (bites) { g.beginPath(); g.moveTo(-60, -44); for (const [a, b] of edge) g.lineTo(a, b); g.lineTo(-60, 30); g.closePath(); g.clip(); }
-  p.poly([[-34, 4], [34, 4], [30, 20], [-30, 20]], "#d99a52", 2.6); p.poly([[-38, -4], [-20, 4], [0, -2], [20, 5], [38, -4], [34, 8], [-34, 8]], "#7cb34a", 2.4); p.poly([[-33, -9], [33, -9], [36, -2], [-36, -2]], "#e2604a", 2.2);
+  p.poly([[-35, -10], [35, -10], [33, 8], [-33, 8]], "#f0c86a", 2.4); p.poly([[-34, 4], [34, 4], [30, 20], [-30, 20]], "#d99a52", 2.6); p.poly([[-38, -4], [-20, 4], [0, -2], [20, 5], [38, -4], [34, 8], [-34, 8]], "#7cb34a", 2.4); p.poly([[-33, -9], [33, -9], [36, -2], [-36, -2]], "#e2604a", 2.2);
   p.poly([[-34, -9], [-30, -26], [-12, -33], [12, -33], [30, -26], [34, -9]], "#e8b068", 2.8);
   g.restore(); if (bites) p.stroke(edge.filter(([, b]) => b > -32 && b < 20), 2.8);
 });

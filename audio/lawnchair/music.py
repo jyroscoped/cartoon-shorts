@@ -139,7 +139,7 @@ def build():
     e = T.FLASH - 0.03
     waltz(b, 0.0, e, [1, 2, 3], 0.44, 0.32, 0.32)
     melody(b, "fife", before(theme(0.0, [1, 2, 3]), e - 0.15), 0.38, 0, "fife", 0.1)
-    b.add("cymbal", I.cymbal(0.2, _r()), w("three") - 0.04)
+    b.add("cymbal", I.cymbal(0.2, _r()), fr(60))
     sparkle(b, w("sky") - 0.04)
     cut(b, e)
     cue(0.0, "hook: the waltz on fife over oom-pah-pah, a cymbal as the picture opens to all the balloons, glock on 'sky'")

@@ -7,7 +7,7 @@ import { balloonAt } from "./hero";
 import { Stage, CamInfo, Who, who, setLight, add, man, walker, bang, spark, dust, fxAt, toCam, off, IN, F_, q, easeO, smooth01, lidAt } from "./castlib";
 export type { Stage, CamInfo };
 
-const LARRY_O: Outfit = { jacket: "#3f74b8", pants: "#5a4a3a", boots: "#3a2a20", hat: "cap", cap: "#e2453c", hair: "#6b4426", moustache: "#6b4426", specs: true, buttons: "#f0c648", skin: SKINS[0] };
+const LARRY_O: Outfit = { jacket: "#3f74b8", pants: "#5a4a3a", boots: "#3a2a20", hat: "cap", cap: "#e2453c", hair: "#6b4426", moustache: "#6b4426", specs: true, noBrows: true, buttons: "#f0c648", skin: SKINS[0] };
 const LARRY = who(900, LARRY_O, "larry");
 const COLD = who(900, { ...LARRY_O, skin: "#cfe2f2", moustache: "#eef7fc" }, "larrycold");
 const FRIEND = who(901, { jacket: "#e8a03c", pants: "#4a5a72", boots: "#3a2a20", hat: "hair", hair: "#3a2a20", skin: SKINS[3] }, "friend");
@@ -32,7 +32,7 @@ const sitter = (out: Stage, cam: CamInfo, rig: Rig, t: number, expr: Expr, hands
   add(out, cam, w, at, { mode: "sit", shins: 0.75, expr, blink: lidAt(t, w.i, swaps.map((s) => s / FPS)), look: 0, hands, ...more }, { near: 1.8, roll: q(rig.sway, 120), noBlob: true });
   return at;
 };
-const waveHand = (t: number, side: -1 | 1 = 1): Hand => H(side, side * (46 + 9 * Math.sin(t * 11)), -0.86, undefined, undefined, [side * 52, -0.2]);
+const waveHand = (t: number, side: -1 | 1 = 1): Hand => H(side, side * (76 + 9 * Math.sin(t * 11)), -0.78, undefined, undefined, [side * 66, -0.06]);
 
 export const stage = (id: number, t: number, cam: CamInfo): Stage => {
   const out: Stage = { places: [], fx: [] }, s = SHOTS[id - 1], f = F_(t), rig = rigAt(id, f);
@@ -41,7 +41,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
   switch (s.crowd) {
     case "hook": {
       const a = sitter(out, cam, rig!, t, f < W.lawn ? "laugh" : f < W.miles ? "grin" : "laugh", [REST[0], waveHand(t)], {}, LARRY, [W.lawn, W.miles]);
-      gull(IN(a, [-1.75 + 0.012 * f, 0.55 + 0.1 * Math.sin(t * 4), -1.4]), 1, 1.1, true);
+      gull(IN(a, [-1.85 + 0.002 * f, 0.75 + 0.1 * Math.sin(t * 4), -1.0]), 1, 1.1, true);
       break;
     }
     case "dream": {
@@ -151,15 +151,15 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
       break;
     }
     case "gun": {
-      const pull = smooth01((f - W.pulled + 2) / 12), rot = q(-0.4 - 0.9 * smooth01((f - W.gun) / 14), 12), shot = POPS.some((x) => f >= x - 1 && f < x + 3), kick = shot ? 0.1 : 0;
-      sitter(out, cam, rig!, t, shot ? "shock" : f >= W.gun - 2 ? "stern" : "smile", pull > 0.05 ? [REST[0], H(1, 60, 0.4 - 0.85 * pull + kick, `gun${rot}`, gunHeld(rot), [66, 0.15])] : REST, { look: 1 }, LARRY, [W.gun]);
+      const pull = smooth01((f - W.pulled + 2) / 12), rot = q(-0.4 - 0.65 * smooth01((f - W.gun) / 14), 12), shot = POPS.some((x) => f >= x - 1 && f < x + 3), kick = shot ? 0.1 : 0;
+      sitter(out, cam, rig!, t, shot ? "shock" : f >= W.gun - 2 ? "stern" : "smile", pull > 0.05 ? [REST[0], H(1, 60 + 22 * pull, 0.4 - 0.95 * pull + kick, `gun${rot}`, gunHeld(rot), [72, 0.05])] : REST, { look: 1 }, LARRY, [W.gun]);
       if (f < W.carefully - 5) spark(out, cam, f, W.gun - 1, off(cam, chairPos(rig!), 0.7, 1.45, 0.3), 0.35);
       POPS.forEach((x, k) => { const b = balloonAt(rig!, 41 - k); burst(out, f, x, toCam(cam, b, 1.4), 2.4, 10); dust(out, f, x, 14, toCam(cam, b, 1.5), 1.4, "255,250,235"); });
       break;
     }
     case "drop": {
       const gone = f >= W.dropped - 1;
-      const a = sitter(out, cam, rig!, t, gone ? "shock" : "laugh", gone ? [H(-1, -60, 0.44), H(1, 72, 0.25)] : [REST[0], H(1, 56, -0.55 + 0.08 * Math.sin(t * 14), "gunup", gunHeld(-1.2), [62, 0])], { look: gone ? 1 : 0 }, LARRY, [W.dropped]);
+      const a = sitter(out, cam, rig!, t, gone ? "shock" : "laugh", gone ? [H(-1, -60, 0.44), H(1, 72, 0.25)] : [REST[0], H(1, 80, -0.6 + 0.08 * Math.sin(t * 14), "gunup", gunHeld(-1.0), [68, 0])], { look: gone ? 1 : 0 }, LARRY, [W.dropped]);
       bang(out, f, W.dropped + 6, off(cam, a, -0.6, 1.75, 0.3), 0.42);
       break;
     }

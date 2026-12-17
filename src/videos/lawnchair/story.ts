@@ -173,13 +173,13 @@ const fly = (id: number, f0: number, pos: V3, look: V3, fov: number, roll = 0, r
 /** cut keys: [frame, camera] */
 const CAMS: Record<number, Key[]> = {
   // 1 hook: Larry in his chair high over the city, then back to all forty-two balloons
-  1: [{ f: 0, s: fly(1, 0, [1.3, 2.1, 3.9], [0.05, 1.3, 0], 50, -0.05) }, { f: W.three + 2, dur: 30, s: fly(1, W.three, [5.5, 9.5, 21], [0.3, 6.2, 0], 56, 0.03) }],
+  1: [{ f: 0, s: fly(1, 0, [1.3, 2.1, 3.9], [0.05, 1.3, 0], 50, -0.05) }, { f: 59, dur: 19, s: fly(1, 59, [5.5, 9.5, 21], [0.3, 6.2, 0], 56, 0.03) }],
   // 2 he always wanted to fly
   2: [{ f: 71, s: cam(71, YA([-1.6, 1.15, 5.4]), YA([0.25, 2.05, 0]), 50, 0.04) }],
   // 3 the eye test
   3: [{ f: 139, s: cam(139, EY([0.7, 1.6, 5.0]), EY([-0.3, 1.5, -1.2]), 51, -0.04, 0.003, 0.007) }],
   // 4 the army surplus store; the counter
-  4: [{ f: 187, s: cam(187, SH([1.9, 1.8, 4.8]), SH([-0.1, 1.6, -1.6]), 50, 0.02, 0.0028, 0.004) }, { f: W.bought - 3, cut: true, s: cam(W.bought - 3, SH([-0.3, 1.65, 4.2]), SH([0.14, 1.45, -0.7]), 50, -0.05, 0.003, 0.007) }],
+  4: [{ f: 187, s: cam(187, SH([1.9, 1.8, 4.8]), SH([-0.1, 1.6, -1.6]), 50, 0.02, 0.0028, 0.004) }, { f: W.bought - 3, cut: true, s: cam(W.bought - 3, SH([-0.1, 1.65, 4.6]), SH([0.4, 1.45, -0.7]), 50, -0.05, 0.003, 0.007) }],
   // 5 one balloon, taller than him
   5: [{ f: 324, s: cam(324, YA([1.2, 1.1, 7.2]), YA([0.5, 1.6, 0]), 49, 0.03, 0.003, 0.006) }],
   // 6 forty-two of them on one garden chair; the rope to the Jeep
@@ -207,7 +207,7 @@ const CAMS: Record<number, Key[]> = {
   // 17 only one way down; fewer balloons
   17: [{ f: 1133, s: fly(17, 1133, [2.0, 4.1, 4.4], [-0.15, 0.95, -0.2], 54, 0.05, 0.0028, 0.005) }, { f: W.fewer - 4, cut: true, s: fly(17, W.fewer - 4, [-1.2, 0.5, 6.2], [0.15, 3.8, 0], 62, -0.04, 0.003, 0.006) }],
   // 18 the pellet gun; pop, pop
-  18: [{ f: 1209, s: fly(18, 1209, [-0.8, 1.65, 3.6], [0.12, 1.4, 0], 46, -0.03, 0.003, 0.006) }, { f: W.carefully - 5, cut: true, s: fly(18, W.carefully - 5, [2.4, 1.2, 8.6], [0.3, 4.6, 0], 60, 0.05, 0.0028, 0.005) }],
+  18: [{ f: 1209, s: fly(18, 1209, [-0.8, 1.65, 3.6], [0.12, 1.4, 0], 46, -0.03, 0.003, 0.006) }, { f: W.carefully - 5, cut: true, s: fly(18, W.carefully - 5, [1.5, 0.7, 5.2], [0.25, 3.0, 0], 66, 0.05, 0.0028, 0.005) }],
   // 19 it worked; then he dropped the gun
   19: [{ f: 1311, s: fly(19, 1311, [1.1, 2.1, 4.2], [0.1, 1.3, 0], 48, 0.03) }, { f: W.dropped - 4, dur: 20, s: fly(19, W.dropped - 4, [0.9, 3.5, 4.3], [0.15, 0.55, 0], 54, 0.06) }],
   // 20 sinking through the evening
@@ -217,7 +217,7 @@ const CAMS: Record<number, Key[]> = {
   // 22 the neighbours' living room
   22: [{ f: 1499, s: cam(1499, LI([0.6, 1.65, 4.5]), LI([0, 1.45, -1.4]), 50, -0.03, 0.003, 0.006) }],
   // 23 down without a scratch; the police
-  23: [{ f: 1540, s: cam(1540, ST([2.0, 1.7, 7.6]), ST([0.15, 2.05, 0]), 52, -0.03) }, { f: W.thepolice - 4, cut: true, s: cam(W.thepolice - 4, ST([-0.9, 1.5, 6.4]), ST([0.2, 1.6, 0.6]), 52, 0.05, 0.003, 0.007) }],
+  23: [{ f: 1540, s: cam(1540, ST([2.0, 1.7, 7.6]), ST([0.15, 2.05, 0]), 52, -0.03) }, { f: W.thepolice - 4, cut: true, s: cam(W.thepolice - 4, ST([-0.9, 1.35, 6.2]), ST([0.2, 2.0, 0.6]), 52, 0.05, 0.003, 0.007) }],
   // 24 which law?
   24: [{ f: 1625, s: cam(1625, OF([0.9, 1.75, 4.4]), OF([-0.05, 1.55, -1.1]), 48, 0.02) }, { f: W.theyjust - 4, cut: true, s: cam(W.theyjust - 4, OF([-0.9, 1.75, 3.5]), OF([0.05, 1.6, -1.1]), 48, -0.05, 0.003, 0.007) }],
   // 25 the fine
@@ -252,7 +252,7 @@ export const camAt = (id: number, f: number): Cam => {
 // ---------------- lens ----------------
 export type Dof = { f: number; dur?: number; cInf: number; focus?: (f: number) => V3 };
 export const DOF: Dof[] = [
-  { f: 0, cInf: 7 }, { f: W.three + 2, dur: 24, cInf: 0 }, { f: 76, cInf: 9 }, { f: 143, cInf: 9 }, { f: 191, cInf: 7 }, { f: W.bought - 3, cInf: 12 },
+  { f: 0, cInf: 7 }, { f: 59, dur: 14, cInf: 0 }, { f: 76, cInf: 9 }, { f: 143, cInf: 9 }, { f: 191, cInf: 7 }, { f: W.bought - 3, cInf: 12 },
   { f: 328, cInf: 10 }, { f: 368, cInf: 0 }, { f: W.tied2 - 4, cInf: 10 }, { f: 488, cInf: 2 }, { f: W.withs - 3, cInf: 13 }, { f: 583, cInf: 14 },
   { f: 615, cInf: 0 }, { f: 671, cInf: 9 }, { f: 779, cInf: 9 }, { f: 867, cInf: 0 }, { f: 919, cInf: 5 }, { f: W.thenten - 3, cInf: 0 },
   { f: 998, cInf: 12 }, { f: 1056, cInf: 9 }, { f: 1104, cInf: 0 }, { f: 1133, cInf: 5 }, { f: W.fewer - 4, cInf: 2 }, { f: 1209, cInf: 11 }, { f: W.carefully - 5, cInf: 0 },

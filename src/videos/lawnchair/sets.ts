@@ -3,7 +3,7 @@
 // living room, the officials' office, a museum hall and an airliner's cockpit. Things that move are in hero.ts.
 import * as THREE from "three";
 import { Batch, V, lam, boxGeo, quad, tri, Kit, Ray, setSight, inTheWay, prop } from "../../engine/build";
-import { ctex, rng, planksHD, rep, grassHD, stoneHD, cobbleHD } from "../../engine/paint";
+import { ctex, rng, planksHD, rep, grassHD, stoneHD } from "../../engine/paint";
 import { NOINK } from "../../engine/ink";
 import { YARD, JEEP, POOL, SCALE, SKY, STREET, SHOP, EYE, LIVING, OFFICE, MUSEUM, COCKPIT, WIRE_Y, PropPose, V3 } from "./story";
 import { TAU, at, box, wood, woodD, iron, crate, shell, books, glow, glowPlane, ROOM_GLOWS } from "./setlib";
@@ -74,7 +74,14 @@ const palm = (b: Batch, x: number, y: number, z: number, h: number, seed: number
     b.add(g, k % 2 ? g1 : g2);
   }
 };
-const asphalt = () => lam("asphalt", () => ({ map: rep(cobbleHD(), 1, 1), color: "#8a8690" }));
+const asphaltTex = () => ctex("asphaltHD", 1024, 1024, (g, r) => {
+  g.fillStyle = "#77747f"; g.fillRect(0, 0, 1024, 1024);
+  for (let i = 0; i < 2600; i++) { g.fillStyle = i % 3 ? "rgba(50,46,62,0.35)" : "rgba(190,186,200,0.35)"; g.beginPath(); g.arc(r() * 1024, r() * 1024, 1 + r() * 2.2, 0, TAU); g.fill(); }
+  for (let i = 0; i < 5; i++) { g.fillStyle = "rgba(60,56,72,0.22)"; g.beginPath(); g.ellipse(120 + r() * 780, 120 + r() * 780, 60 + r() * 70, 30 + r() * 40, r() * 3, 0, TAU); g.fill(); } // old patches
+  g.strokeStyle = "rgba(40,34,50,0.75)"; g.lineWidth = 4; g.lineCap = "round";
+  for (let i = 0; i < 5; i++) { let x = 100 + r() * 800, y = 100 + r() * 800; g.beginPath(); g.moveTo(x, y); for (let k = 0; k < 7; k++) { x += (r() - 0.35) * 70; y += (r() - 0.5) * 80; g.lineTo(x, y); } g.stroke(); } // cracks
+});
+const asphalt = () => lam("asphalt", () => ({ map: rep(asphaltTex(), 1, 1) }));
 /** a street along x between z0 and z1: asphalt, kerbs, pavements, a dashed line */
 const road = (b: Batch, o: V3, z0: number, z1: number, X = 160) => {
   const m = at(o), k = col("kerb", "#d6cdbd");
