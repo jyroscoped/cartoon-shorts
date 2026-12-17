@@ -33,4 +33,4 @@ Pops (frame-diff spikes) in QA: 380 (the cylinder sparkle), 419 (the horn sparkl
 - NOT uploaded: the YouTube token has expired (uploader: "Token has been expired or revoked"). Run `python scripts/youtube_upload.py auth --no-browser`, open the printed link in Chrome, then `python scripts/youtube_upload.py pending` uploads it (private).
 - thumbnail NOT set: frame 60, file `out/tinfoil/thumbnail.jpg`, set it in Studio: Content > Shorts > the short > Thumbnail > Upload file (after the upload).
 - Update 2026-12-16 (replaces any "NOT uploaded" note above): uploaded PRIVATE, https://youtube.com/shorts/i_GJPKI_77A; custom thumbnail not set yet.
-- PUBLISH_AT: 2026-12-20 10:00 PT (planned)
+- PUBLISH_AT: 2026-12-21 10:00 PT (planned)

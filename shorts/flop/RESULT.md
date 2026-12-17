@@ -31,4 +31,4 @@ Pops (frame-diff spikes) in QA: 739, 740, 741, 742, 745 (the blue foam mats slid
 ## Upload
 - NOT uploaded: the YouTube token has expired (uploader: "Token has been expired or revoked"). Run `python scripts/youtube_upload.py auth --no-browser`, open the printed link in Chrome, then `python scripts/youtube_upload.py pending` uploads it (private).
 - thumbnail NOT set: frame 30, file `out/flop/thumbnail.jpg`, set it in Studio: Content > Shorts > the short > Thumbnail > Upload file (after the upload).
-- PUBLISH_AT: 2026-12-19 18:00 PT (planned)
+- PUBLISH_AT: 2026-12-19 15:00 PT (planned)

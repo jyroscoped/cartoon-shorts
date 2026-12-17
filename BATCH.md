@@ -43,8 +43,8 @@ Status: approved by score (FULL AUTO, auto mode) on 2026-12-15. Ready for BATCH 
 | # | name | title | composition | branch | variant | status |
 |---|---|---|---|---|---|---|
 | 1 | jumbo | Why 21 Elephants Crossed the Brooklyn Bridge | JumboShort | short/jumbo | v3 | done (not uploaded: upload limit) |
-| 2 | jumbocut | 21 Elephants vs the Brooklyn Bridge | JumbocutShort | short/jumbocut | v3-cut | building |
-| 3 | lawnchair | He Flew a Lawn Chair to 16,000 Feet | LawnchairShort | short/lawnchair | v3 | todo |
+| 2 | jumbocut | 21 Elephants vs the Brooklyn Bridge | JumbocutShort | short/jumbocut | v3-cut | done (not uploaded: upload limit) |
+| 3 | lawnchair | He Flew a Lawn Chair to 16,000 Feet | LawnchairShort | short/lawnchair | v3 | building |
 
 ## Publish queue
 Corrected 2026-12-16: the first five are scheduled in Studio by the user at these times (set 2026-12-15); never move them.
@@ -70,3 +70,4 @@ uploaded by its slot, skip it.
 | 2026-12-25 18:00 | goddard | The Apology That Took 49 Years | v1 | waiting |
 | 2026-12-26 10:00 | eddystone | The Lighthouse That Outlived Its Rock | v1 | waiting |
 | 2026-12-26 18:00 | benz | Mom Took the Car | v1 | waiting (not uploaded: upload limit) |
+| 2026-12-27 10:00 | jumbocut | 21 Elephants vs the Brooklyn Bridge | v3-cut | waiting (not uploaded: upload limit) |

@@ -33,4 +33,4 @@
 
 ## Upload
 - Update 2026-12-16 (replaces any "NOT uploaded" note above): uploaded PRIVATE, https://youtube.com/shorts/2kHGO8IciEs; custom thumbnail not set yet.
-- PUBLISH_AT: 2026-12-21 18:00 PT (planned)
+- PUBLISH_AT: 2026-12-22 18:00 PT (planned)

@@ -37,4 +37,4 @@ A bigger keeper or closer camera at 4 and 60, a visibly undercut rock at 1555, a
 ## Upload
 NOT uploaded: YouTube answered `uploadLimitExceeded` on 2026-12-15 05:08 PT (nothing was sent). `python scripts/youtube_upload.py upload eddystone` sends it PRIVATE once the limit resets. Thumbnail NOT set: frame 1112, file `out/eddystone/thumbnail.jpg`, set it in Studio after the upload: Content > Shorts > the short > Thumbnail > Upload file.
 - Update 2026-12-16 (replaces any "NOT uploaded" note above): uploaded PRIVATE, https://youtube.com/shorts/C3UFwPt1bDI; thumbnail set in Studio.
-- PUBLISH_AT: 2026-12-24 18:00 PT (planned)
+- PUBLISH_AT: 2026-12-26 10:00 PT (planned)

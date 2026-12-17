@@ -31,4 +31,4 @@ Pops (frame-diff spikes) in the first QA run: 252, 266 (the football pitches pop
 ## Upload
 - NOT uploaded: the YouTube token has expired (uploader exit 2). Run `python scripts/youtube_upload.py auth --no-browser`, open the printed link in Chrome, then `python scripts/youtube_upload.py pending` uploads it (private).
 - thumbnail NOT set: frame 700, file `out/leviathan/thumbnail.jpg`, set it in Studio: Content > Shorts > the short > Thumbnail > Upload file (after the upload).
-- PUBLISH_AT: 2026-12-19 10:00 PT (planned)
+- PUBLISH_AT: 2026-12-18 08:00 PT (planned)

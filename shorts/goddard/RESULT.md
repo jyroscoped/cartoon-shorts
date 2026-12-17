@@ -33,4 +33,4 @@ Golden rim light on the cherry-tree canopy, finer branches, thicker astronaut li
 ## Upload
 NOT uploaded: YouTube answered `uploadLimitExceeded` on 2026-12-15 04:40 PT (nothing was sent). `python scripts/youtube_upload.py upload goddard` sends it PRIVATE once the limit resets. Thumbnail NOT set: frame 145, file `out/goddard/thumbnail.jpg`, set it in Studio after the upload: Content > Shorts > the short > Thumbnail > Upload file.
 - Update 2026-12-16 (replaces any "NOT uploaded" note above): uploaded PRIVATE, https://youtube.com/shorts/SiVjnwo3080; thumbnail set in Studio.
-- PUBLISH_AT: 2026-12-24 10:00 PT (planned)
+- PUBLISH_AT: 2026-12-25 18:00 PT (planned)

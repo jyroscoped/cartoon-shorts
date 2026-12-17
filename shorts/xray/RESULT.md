@@ -32,4 +32,4 @@ Pops (frame-diff spikes) in QA: 98-101 (the plate card popping in after the flas
 - NOT uploaded: the YouTube token has expired (uploader: "Token has been expired or revoked"). Run `python scripts/youtube_upload.py auth --no-browser`, open the printed link in Chrome, then `python scripts/youtube_upload.py pending` uploads it (private).
 - thumbnail NOT set: frame 820, file `out/xray/thumbnail.jpg`, set it in Studio: Content > Shorts > the short > Thumbnail > Upload file (after the upload).
 - Update 2026-12-16 (replaces any "NOT uploaded" note above): uploaded PRIVATE, https://youtube.com/shorts/97w9Z9csbWo; custom thumbnail not set yet.
-- PUBLISH_AT: 2026-12-20 18:00 PT (planned)
+- PUBLISH_AT: 2026-12-21 18:00 PT (planned)
