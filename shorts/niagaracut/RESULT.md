@@ -22,6 +22,6 @@
 - Not deleted (outside `out/`, FULL AUTO rule): `audio/niagaracut/stem_*.wav`, `mix.wav` (ignored by git); untracked `audio/libertycut/`, `audio/pisa/`, `scripts/__pycache__/*.pyc`, `voice/` left alone.
 
 ## Upload
-- NOT uploaded: the YouTube token has expired (uploader exit 2). Run `python scripts/youtube_upload.py auth --no-browser`, open the printed link in Chrome, then `python scripts/youtube_upload.py pending` uploads it (private).
-- thumbnail NOT set: frame 10, file `out/niagaracut/thumbnail.jpg`, set it in Studio: Content > Shorts > the short > Thumbnail > Upload file (after the upload).
+- Uploaded: https://youtube.com/shorts/3ygCVDHgZPE (public since December 2026).
+- Thumbnail: chosen frame 10, file `out/niagaracut/thumbnail.jpg`; YouTube shows its own frame, not ours (2026-12-30).
 - PUBLISH_AT: 2026-12-17 14:00 PT (planned; the cut goes first this pair, its parent niagara 24 h later)

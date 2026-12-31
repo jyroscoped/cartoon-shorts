@@ -21,9 +21,8 @@ what they see and hear first: sections 3, 4 and 5. These changes are a test buil
   niagara, walkie and the cuts libertycut, niagaracut): never relabel those. Everything else is v1. Write
   `Variant: v3 (TEST-MODE)` in the header of `BATCH.md`, add a `variant` column to the queue table, and set
   `"variant": "v3"` in the `labels` of each short's `features.json` (v1 shorts: `"variant": "v1"`, or no label).
-- **Mismatch rule.** A BATCH BUILD or FULL AUTO line **without** TEST-MODE that reaches a `v3` row stops: in BATCH BUILD
-  tell the user "this row is v3: re-run with TEST-MODE"; in FULL AUTO end the run with that line in the summary. A line
-  **with** TEST-MODE that reaches a `v1` row builds it with the v1 content rules (its script is already approved) but
+- **Mismatch rule.** (A line without TEST-MODE that reaches a `v3` row stops: that rule is in AUTOMATE.md and
+  `docs/full-auto.md`.) A line **with** TEST-MODE that reaches a `v1` row builds it with the v1 content rules (its script is already approved) but
   uses the TEST-MODE title and publish-queue rules below; it stays labelled v1.
 
 ## 1. Publish queue and spacing (planning and after every upload)
@@ -34,8 +33,7 @@ plan the slots; the user publishes by hand.
   and write `PUBLISH_AT: <slot>` into `shorts/<name>/RESULT.md`.
 - Slots: **10:00 PT and 18:00 PT** each day (8 h apart; 18:00 PT = 21:00 ET, inside the evening window the 2026
   timing studies favour). So never two shorts less than **8 h** apart, **at most 2 per calendar day (PT)**, never
-  between 21:00 and 05:00 PT. Put the strongest finished short (highest verifier overall) in the next
-  Thursday, Friday or Saturday slot.
+  between 21:00 and 05:00 PT. Fill the slots in queue order; never use the verifier score to choose one.
 - **Studio is the truth.** The user also schedules shorts in Studio, at times outside the two slots. Before writing or
   changing the queue, read Content > Shorts in Studio (read only; a scheduled row shows its time in the Visibility
   popup, close it without saving). Copy those shorts into the table at their Studio times with status
@@ -47,8 +45,8 @@ plan the slots; the user publishes by hand.
 - End every run summary with the next 6 slots: "Publish exactly one short per slot: <slot> <name> ...".
 
 ## 2. How many shorts (planning)
-`COUNT` is capped at **6 minus the number of uploaded shorts still waiting in the publish queue**, with a floor of 2.
-If the cap lowers COUNT, say so in `BATCH.md`. Use the saved time on the hook step in section 4.
+The backlog cap in `docs/plan.md` applies (6 minus the shorts finished or queued but not yet public, no minimum). Use the
+saved time on the hook step in section 4.
 
 ## 3. Topic scoring (replaces the Phase 1 scoring in `docs/plan.md`)
 Research `suggest <COUNT + 3>` true stories as before (visible physical cause and effect, everyday analogy, twist), and
@@ -125,7 +123,10 @@ Run `python scripts/youtube_upload.py meta <name>`, then edit `shorts/<name>/you
 - In `analytics/reviews/<date>.md` add a **v1 vs v2 vs v3** table: median stayed %, median average % viewed, median 48 h views,
   escaped count. For
   the cut pairs: both stayed %, average % viewed and 48 h views side by side.
-- **Revert test (decided in advance):** once 8 v3 shorts (not counting cuts) are 48 h old, if v3's median stayed % and
-  median 48 h views are **both** not above the v1 medians, write "v3 failed the revert test" in `PATTERNS.md` and tell
-  the user to stop using TEST-MODE. If either is above, write "v3 passed" and recommend making v3 the default.
+- **Revert test (decided in advance, repaired 2026-12-30):** judge v3 once 12 v3 shorts (no cuts) have a 48 h reading, on
+  mean stayed %, with average % viewed second. Do not use views: they do not follow quality here, and the old test passed
+  74 % of the time even with no effect. Compare with v1 shorts published since 2026-12-17, because stayed % has been rising
+  over time without any rule change. v3 passes if its mean stayed % is at least 4 points higher with one-sided p <= 0.10
+  (as in `analytics/PATTERNS.md`): recommend making v3 the default. If it is lower than v1, write "v3 failed the revert
+  test" in `PATTERNS.md` and tell the user to stop using TEST-MODE. In between, write "undecided" and tell the user.
 - The publish-spacing rule is distribution hygiene, not a content pattern: it does not need the PATTERNS.md ladder.

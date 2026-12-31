@@ -29,6 +29,6 @@ Pops (frame-diff spikes) in QA: 739, 740, 741, 742, 745 (the blue foam mats slid
 - Not deleted (outside `out/`, FULL AUTO rule): `audio/flop/stem_*.wav`, `mix.wav` (ignored by git); untracked `audio/libertycut/`, `audio/pisa/`, `scripts/__pycache__/*.pyc`, `voice/` left alone.
 
 ## Upload
-- NOT uploaded: the YouTube token has expired (uploader: "Token has been expired or revoked"). Run `python scripts/youtube_upload.py auth --no-browser`, open the printed link in Chrome, then `python scripts/youtube_upload.py pending` uploads it (private).
-- thumbnail NOT set: frame 30, file `out/flop/thumbnail.jpg`, set it in Studio: Content > Shorts > the short > Thumbnail > Upload file (after the upload).
+- Uploaded: https://youtube.com/shorts/dUYb8k-6Sk0 (public since December 2026).
+- Thumbnail: chosen frame 30, file `out/flop/thumbnail.jpg`; YouTube shows its own frame, not ours (2026-12-30).
 - PUBLISH_AT: 2026-12-19 15:00 PT (planned)
