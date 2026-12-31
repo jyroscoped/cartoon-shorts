@@ -91,7 +91,7 @@ const buildSnow = (root: THREE.Object3D) => {
 };
 
 const soft = (key: string, a: string, c: string, dots: string) => ctex("soft" + key, 512, 768, (g, r) => { const gr = g.createLinearGradient(0, 0, 0, 768); gr.addColorStop(0, a); gr.addColorStop(1, c); g.fillStyle = gr; g.fillRect(0, 0, 512, 768); for (let k = 0; k < 24; k++) { const x = r() * 512, y = r() * 768, q = 16 + r() * 44, rg = g.createRadialGradient(x, y, q * 0.7, x, y, q); rg.addColorStop(0, dots); rg.addColorStop(1, "rgba(255,255,255,0)"); g.fillStyle = rg; g.beginPath(); g.arc(x, y, q, 0, TAU); g.fill(); } });
-const buildSoft = (root: THREE.Object3D) => { for (const [o, key, a, c, d] of [[SLICE, "slice", "#8fc8ee", "#dff2fb", "rgba(255,255,255,0.3)"], [JET, "jet", "#ffd9a0", "#f7a878", "rgba(255,255,255,0.26)"]] as const) { const m = new THREE.Mesh(new THREE.PlaneGeometry(40, 36), new THREE.MeshBasicMaterial({ map: soft(key, a, c, d), fog: false })); m.position.set(o[0], 4, o[2] - 10); m.layers.set(NOINK); root.add(m); } };
+const buildSoft = (root: THREE.Object3D) => { for (const [o, key, a, c, d] of [[SLICE, "slice", "#8fc8ee", "#dff2fb", "rgba(255,255,255,0.3)"], [JET, "jet", "#5aa2e4", "#cfe8f8", "rgba(255,255,255,0.4)"]] as const) { const m = new THREE.Mesh(new THREE.PlaneGeometry(40, 36), new THREE.MeshBasicMaterial({ map: soft(key, a, c, d), fog: false })); m.position.set(o[0], 4, o[2] - 10); m.layers.set(NOINK); root.add(m); } };
 
 // ---------------- foreground framing props (story.ts FOREGROUND) ----------------
 export const fgProp = (name: string, s: number): THREE.Object3D | null => {
@@ -99,7 +99,7 @@ export const fgProp = (name: string, s: number): THREE.Object3D | null => {
   if (name === "post") { b.add(new THREE.CylinderGeometry(0.15, 0.17, 1.6, 14).translate(0, 0.8, 0), woodD()); b.add(new THREE.CylinderGeometry(0.19, 0.19, 0.1, 14).translate(0, 1.6, 0), wood()); }
   else if (name === "tubes") { b.add(new THREE.CylinderGeometry(0.24, 0.2, 0.75, 20).translate(0, 0.38, 0), col("binB", "#2f78c8")); for (let k = 0; k < 7; k++) { const a = k * 0.9; rod(b, [0.1 * Math.cos(a), 0.4, 0.1 * Math.sin(a)], [0.24 * Math.cos(a), 1.15 + 0.09 * (k % 3), 0.2 * Math.sin(a)], 0.032, k % 3 === 1 ? red : col("carbon", "#3d4250")); } }
   else if (name === "cone") { b.add(new THREE.ConeGeometry(0.22, 0.75, 20).translate(0, 0.42, 0), red); b.add(new THREE.CylinderGeometry(0.105, 0.15, 0.15, 20).translate(0, 0.45, 0), wh); b.add(boxGeo(V(-0.27, 0, -0.27), V(0.27, 0.06, 0.27)), red); }
-  else if (name === "bucket") { b.add(new THREE.CylinderGeometry(0.2, 0.15, 0.32, 20).translate(0, 0.16, 0), col("binB", "#2f78c8")); b.add(new THREE.TorusGeometry(0.2, 0.02, 8, 24).rotateX(Math.PI / 2).translate(0, 0.32, 0), wh); b.add(new THREE.ConeGeometry(0.17, 0.2, 18).translate(0, 0.4, 0), col("sandC", "#ecd39a")); b.add(new THREE.CylinderGeometry(0.17, 0.2, 0.3, 18).translate(0.5, 0.15, 0.1), col("sandC", "#ecd39a")); }
+  else if (name === "bucket") { b.add(new THREE.CylinderGeometry(0.2, 0.15, 0.32, 20).translate(0, 0.16, 0), col("binB", "#2f78c8")); b.add(new THREE.TorusGeometry(0.2, 0.02, 8, 24).rotateX(Math.PI / 2).translate(0, 0.32, 0), wh); b.add(new THREE.ConeGeometry(0.17, 0.2, 18).translate(0, 0.4, 0), col("sandC", "#ecd39a")); }
   else return null;
   b.build(g, false); g.scale.setScalar(s);
   g.traverse((o) => { const mm = o as THREE.Mesh; if (mm.isMesh) { mm.receiveShadow = true; mm.matrixAutoUpdate = true; } });
