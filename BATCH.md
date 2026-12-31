@@ -41,4 +41,19 @@ Status: approved by score (FULL AUTO, auto mode) on 2026-12-30. Ready for BATCH 
 | 1 | blondin | Breakfast on a Tightrope | BlondinShort | short/blondin | done |
 | 2 | velcro | The Dog Behind Velcro | VelcroShort | short/velcro | done |
 | 3 | albatross | He Pedalled a Plane to France | AlbatrossShort | short/albatross | done |
-| 4 | otis | Going Down? Not This Time | OtisShort | short/otis | building |
+| 4 | otis | Going Down? Not This Time | OtisShort | short/otis | done |
+
+## Run summary (2026-12-31)
+| Short | Length | Voice speed | Loudness | Look score (round 1, round 2) | QA | Upload | Thumbnail |
+|---|---|---|---|---|---|---|---|
+| blondin | 63.7 s | 3.88 w/s | -15.0 LUFS | 5.5, 6.1 | clean | waiting | NOT set: frame 26, `out/blondin/thumbnail.jpg` |
+| velcro | 66.5 s | 4.05 w/s | -15.0 LUFS | 6.6, 6.9 | clean | waiting | NOT set: frame 60, `out/velcro/thumbnail.jpg` |
+| albatross | 66.5 s | 3.90 w/s | -15.0 LUFS | 6.0, 6.6 | clean | waiting | NOT set: frame 1648, `out/albatross/thumbnail.jpg` |
+| otis | 64.0 s | 3.88 w/s | -15.0 LUFS | 6.4, 6.4 | clean | waiting | NOT set: frame 884, `out/otis/thumbnail.jpg` |
+
+- Uploads: none, the YouTube token is expired or revoked. After `python scripts/youtube_upload.py auth --no-browser`, eight wait:
+  benz, jumbo, jumbocut, lawnchair, blondin, velcro, albatross, otis (the guard allows 10 in 24 h).
+- Backlog: eight finished shorts are not public, over the cap of 6. This batch was planned before that rule.
+- albatross and otis: the frames look round 2 called broken were fixed afterwards, judged by eye and not scored again. Details in each `RESULT.md`.
+- Studio review: 12 public shorts show another thumbnail than the chosen one (flop, mach, niagara, niagaracut, walkie, longitude,
+  hatch, rubber, condenser, stethoscope, tinfoil, xray). Nothing was changed.
