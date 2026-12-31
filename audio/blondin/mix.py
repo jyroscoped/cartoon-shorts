@@ -1,4 +1,4 @@
-# Final mix of "He Flew a Lawn Chair to 16,000 Feet" (lawnchair): the voice (gain only) + original D major waltz
+# Final mix of "Breakfast on a Tightrope" (blondin): the voice (gain only) + original F major galop
 # (ducked under speech, per-section level automation relative to the voice) + synthesized SFX stem. Master gain to -15
 # LUFS integrated, own 4x-oversampled look-ahead limiter for <= -1 dBTP, exactly T.DUR s / 48 kHz / stereo / 24-bit.
 # Writes mix.wav + stem_voice/music/sfx.wav (at mix gain, pre-limiter), cues.md (every SFX event, music map,
@@ -27,16 +27,11 @@ DUCK_DB = -3.0                   # music dip while the voice speaks (key = words
 
 # music level per section, LU relative to the voice in that section (after ducking); "+3 dB music" standard
 # (user standard: bed -10; the science cards sit softer so the explanations stay clear)
-MUSIC_TARGET = {"hook": -10.0, "dream": -10.5, "store": -10.5, "tying": -10.0, "plan": -10.5, "launch": -10.0, "why": -11.5, "pool": -10.5,
-                "climb": -10.0, "cold": -11.5, "down": -11.0, "gun": -10.5, "sink": -11.0, "wires": -11.0, "police": -11.0, "law": -10.5,
-                "museum": -10.0, "ending": -10.0}
+MUSIC_TARGET = {"hook": -10.0, "arrive": -10.5, "idea": -10.5, "rope": -10.0, "crowd": -10.0, "bottle": -10.5, "easy": -10.5, "tricks": -10.5, "stove": -10.0,
+                "heap": -10.5, "harry": -10.5, "wobble": -11.0, "secret": -11.0, "why": -11.5, "fix": -11.0, "again": -10.0, "break": -10.5, "ending": -10.0}
 DIPS = []
 _s = lambda i: T.shot_t(i)
-REPORT = [("hook (1)", 0.0, _s(1)[1]), ("dream+eyes (2-3)", _s(2)[0], _s(3)[1]), ("store (4)", *_s(4)), ("tying (5-6)", _s(5)[0], _s(6)[1]),
-          ("plan (7)", *_s(7)), ("rope+launch (8-9)", _s(8)[0], _s(9)[1]), ("why (10)", *_s(10)), ("pool (11-12)", _s(11)[0], _s(12)[1]),
-          ("climb (13)", *_s(13)), ("cold+pilots (14-16)", _s(14)[0], _s(16)[1]), ("down (17)", *_s(17)), ("gun (18-19)", _s(18)[0], _s(19)[1]),
-          ("sink (20)", *_s(20)), ("wires+dark (21-22)", _s(21)[0], _s(22)[1]), ("police (23)", *_s(23)), ("law (24-25)", _s(24)[0], _s(25)[1]),
-          ("museum+press (26-27)", _s(26)[0], _s(27)[1]), ("ending (28)", *_s(28))]
+REPORT = [(n, a, b) for (n, a, b) in __import__("music").SECTIONS]
 
 
 def log(*a):
@@ -209,6 +204,23 @@ def main():
     v_ref = integrated(v)
     log(f"voice: {v_ref:.2f} LUFS (as stereo), TP {true_peak(v):.2f} dBTP")
 
+    # music and effects render at the same time: the music in a second process (it only fills the cache)
+    if "--music" not in sys.argv and not os.path.exists(os.path.join(CACHE, "music_raw.npy")):
+        child = subprocess.Popen([sys.executable, os.path.abspath(__file__), "--music"], cwd=HERE)
+    else:
+        child = None
+    C_holder = {}
+
+    def _s():
+        import sfx
+        out, C = sfx.render(v_ref)
+        C_holder["C"] = C
+        return out
+    if child:
+        s_st = cached("sfx", _s)
+        if child.wait():
+            sys.exit("music render failed")
+
     # ---------------- music
     import music
     b = music.build()
@@ -217,6 +229,8 @@ def main():
         out, levels = music.render(b, ref=-20.0)
         return out
     m_raw = cached("music_raw", _m)
+    if "--music" in sys.argv:
+        return
     log("music rendered", f"{lufs(m_raw):.2f} LUFS raw")
     dk = duck_db(spans)
     m_d = m_raw * dbg(dk)[None, :]
@@ -227,12 +241,6 @@ def main():
 
     # ---------------- sfx
     import sfx
-    C_holder = {}
-
-    def _s():
-        out, C = sfx.render(v_ref)
-        C_holder["C"] = C
-        return out
     s_st = cached("sfx", _s)
     if "C" not in C_holder:                      # cache hit: rebuild the cue list (levels are deterministic)
         C_holder["C"] = sfx.cues()
@@ -318,7 +326,7 @@ def write_cues(C, b, st_, rows, eb, v_ref, G):
         f = lambda x: "-" if x <= -98 else f"{x:.1f}"
         w(f"| {r[0]} | {r[1]:.2f}-{r[2]:.2f} | {f(r[3])} | {f(r[4])} | {f(r[5])} | {f(r[6])} | {r[7]:.1f} | {r[9]:.1f} | {r[8]:.1f} |")
     w("")
-    w("## Music map (original floating waltz, D major, 3/4, 152 bpm)")
+    w("## Music map (original circus galop, F major, 2/4, 126 bpm)")
     w("Music target per section, LU under the voice (after a -3 dB speech duck keyed from words.json): " +
       ", ".join(f"{k} {v:+.1f}" for k, v in MUSIC_TARGET.items()) + ". Applied section gains (dB): " +
       ", ".join(f"{k} {v:+.1f}" for k, v in st_["sec_gains"].items()) + ".")

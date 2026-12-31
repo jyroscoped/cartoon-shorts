@@ -44,7 +44,7 @@ const smoke = (out: Stage, f: number, o: V3) => { for (let k = 0; k < 6; k++) { 
 /** the omelette in the pan or turning over in the air above it */
 const flip = (out: Stage, cam: CamInfo, at: V3, f: number, f0: number, hx: number, hy: number, n = 26) => {
   const u = clamp01((f - f0) / n), [x, y] = handXY(hx, hy);
-  on(out, cam, at, 0, `om${Math.round(u * 24)}`, 400, 400, (p) => fxOmelette(p, u * Math.PI * 2), x + 0.33, y + 0.1 + 0.62 * Math.sin(Math.PI * u), 0.36, 0.2);
+  on(out, cam, at, 0, `om${Math.round(u * 24)}`, 400, 400, (p) => fxOmelette(p, u * Math.PI * 2), x + 0.25, y + 0.1 + 0.62 * Math.sin(Math.PI * u), 0.36, 0.2);
 };
 
 /** the two crowds: rows of people along a rim beside the rope's frame (left rim: s = -1) */
@@ -75,8 +75,8 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
   };
   switch (s.crowd) {
     case "hook": {
-      const at = roper(out, cam, r, t, f < W.omelette ? "grin" : f < W.tightrope ? "laugh" : "grin", [H(-1, -44, 0.5), H(1, 50, -0.02, `pan${f >= 6 && f < 34}`, pan(-0.06, !(f >= 6 && f < 34)), [60, 0.3])], {}, [W.omelette]);
-      toque(out, cam, at, r.roll); if (f >= 6 && f < 34) flip(out, cam, at, f, 6, 50, -0.02, 28); const o = RP(r.s, 0.92, 0, 0); smoke(out, f, o);
+      const at = roper(out, cam, r, t, f < W.omelette ? "grin" : f < W.tightrope ? "laugh" : "grin", [H(-1, -44, 0.5), H(1, 44, -0.02, `pan${f >= 6 && f < 34}`, pan(-0.06, !(f >= 6 && f < 34)), [60, 0.3])], {}, [W.omelette]);
+      toque(out, cam, at, r.roll); if (f >= 6 && f < 34) flip(out, cam, at, f, 6, 44, -0.02, 28); const o = RP(r.s, 0.92, 0, 0); smoke(out, f, o);
       if (f >= W.tightrope) { gull(IN(at, [-3.4 + 0.02 * f, -0.6, 1.5]), 1, 1.2, true); crowdAt(out, cam, -1, t, awed); }
       break;
     }
@@ -146,8 +146,8 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
     case "stove": {
       if (f < CUT12) { crowdAt(out, cam, -1, t, awed, 40); roper(out, cam, r, t, f >= W.stove - 2 ? "pained" : "stern", undefined, {}, [W.stove], PACKED); break; }
       const has = f >= W.made - 4, u0 = W.made + 2, fly = f >= u0 && f < u0 + 22, o = RP(r.s, 0.92, 0, 0);
-      const at = roper(out, cam, r, t, f >= W.omelette2 - 2 ? "laugh" : has ? "smile" : f >= W.fire - 1 ? "grin" : "neutral", has ? [H(-1, -44, 0.5), H(1, 50, -0.02, `pan${fly}`, pan(-0.06, !fly), [60, 0.3])] : [H(-1, -44, 0.5), H(1, 40, 0.42)], {}, [W.fire, W.omelette2]);
-      toque(out, cam, at, r.roll); if (fly) flip(out, cam, at, f, u0, 50, -0.02, 22);
+      const at = roper(out, cam, r, t, f >= W.omelette2 - 2 ? "laugh" : has ? "smile" : f >= W.fire - 1 ? "grin" : "neutral", has ? [H(-1, -44, 0.5), H(1, 44, -0.02, `pan${fly}`, pan(-0.06, !fly), [60, 0.3])] : [H(-1, -44, 0.5), H(1, 40, 0.42)], {}, [W.fire, W.omelette2]);
+      toque(out, cam, at, r.roll); if (fly) flip(out, cam, at, f, u0, 44, -0.02, 22);
       if (f >= W.lit) { smoke(out, f, o); const k = Math.floor(f / 3) % 4, g = pop(f, W.fire - 3); if (!has) for (const d of [-0.12, 0.1]) fxAt(out, `fl${k}`, 200, 260, (p) => fxFlame(p, k + (d > 0 ? 1 : 0)), toCam(cam, IN(o, [d, 0.78 + 0.2 * g, 0]), 0.1), 0.26 * g, 0.36 * g); }
       if (f >= W.omelette2) spark(out, cam, f, W.omelette2, onBody(cam, at, 0, 0.55, 1.5), 0.35);
       break;

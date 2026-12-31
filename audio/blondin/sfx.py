@@ -1,6 +1,6 @@
-# Every sound effect + ambience bed of "He Flew a Lawn Chair to 16,000 Feet" (lawnchair) as a cue list timed to the
+# Every sound effect + ambience bed of "Breakfast on a Tightrope" (blondin) as a cue list timed to the
 # picture (timeline.py), rendered into one stereo SFX stem with the shared rules of audio/sfx.py (events placed SFX_DB =
-# -6 dB under their naive level, beds not reduced). Balloons, wind, jet, sparks and radio are synthesized here.
+# -6 dB under their naive level, beds not reduced). The falls, the rope, the stove, the crowds and the steam whistle are synthesized here.
 
 import os
 import sys
@@ -280,32 +280,18 @@ def cheer(r, dur=1.0):
 
 
 
-# ================================================================ balloons, sky, street
-def balloon_pop(r, big=1.0):
-    """a big weather balloon bursting: a sharp crack, a low thump, a flap of rubber"""
-    t = tt(0.6)
-    y = hp(r.standard_normal(len(t)), 900, 1) * np.exp(-t / 0.012) * 2.2
-    y += np.sin(2 * np.pi * (70 + 120 * np.exp(-t / 0.02)) * t) * np.exp(-t / 0.07) * 1.5 * big
-    y += bp(r.standard_normal(len(t)), 300, 1400, 1) * np.abs(np.sin(2 * np.pi * 23 * t)) * np.exp(-t / 0.14) * 0.5
-    return fades(y, 0.0003, 0.1)
-
-
-def rubber(r, dur=0.4, f0=420.0, f1=760.0):
-    """a squeak of stretched latex"""
+# ================================================================ falls, rope, stove, boat
+def falls_roar(dur, r, level=1.0, env=None):
+    """a big waterfall: a deep rumble under a broad hiss, slowly surging"""
     t = tt(dur)
-    f = f0 * (f1 / f0) ** (t / dur) * (1 + 0.03 * smooth_noise(len(t), r, 30.0))
-    ph = 2 * np.pi * np.cumsum(f) / SR
-    y = sum(np.sin(h * ph) / h for h in range(1, 7)) * (0.7 + 0.3 * np.sign(np.sin(2 * np.pi * 37 * t)))
-    return fades(bp(y, 500, 3800, 1) * np.sin(np.pi * t / dur) ** 0.7, 0.01, 0.06)
-
-
-def hiss(r, dur=0.9):
-    """helium from the bottle, the note rising as the balloon fills"""
-    t = tt(dur)
-    y = hp(r.standard_normal(len(t)), 3000, 2) * (0.6 + 0.4 * t / dur)
-    f = 240 + 260 * t / dur
-    y += np.sin(2 * np.pi * np.cumsum(f) / SR) * 0.12
-    return fades(y, 0.03, 0.1)
+    low = lp(colored(len(t), r, 1.0), 160, 2) * 1.6
+    mid = bp(colored(len(t), r, 0.5), 250, 2600, 1) * 0.8
+    air = hp(lp(r.standard_normal(len(t)), 7000, 1), 1800, 2) * 0.18
+    surge = 0.82 + 0.18 * smooth_noise(len(t), r, 0.4)
+    y = (low + mid + air) * surge * level
+    if env is not None:
+        y = y * env
+    return widen(y, r, 11.0, 0.6)
 
 
 def fizz_up(r, dur=0.8, f0=180.0, f1=900.0):
@@ -316,142 +302,102 @@ def fizz_up(r, dur=0.8, f0=180.0, f1=900.0):
     return fades(am(y, G.whoosh(dur, r, dur * 0.4, 300, 2600, 0.9, 0.2, 0.2)), 0.02, 0.2)
 
 
-def jet_by(r, dur=1.4):
-    """an airliner crossing: a roar that swells and drops in pitch, a faint turbine whine on top"""
-    t = tt(dur)
-    k = t / dur
-    env = np.exp(-((k - 0.42) / 0.26) ** 2)
-    roar = lp(colored(len(t), r, 1.0), 1500, 1) * 1.6
-    f = 2300 * (1.12 - 0.3 / (1 + np.exp(-(k - 0.45) * 14)))
-    whine = np.sin(2 * np.pi * np.cumsum(f) / SR) * 0.07 + np.sin(2 * np.pi * np.cumsum(f * 0.502) / SR) * 0.08
-    x = fades((roar + whine) * env, 0.05, 0.2)
-    p = np.linspace(0.8, -0.8, len(x))
-    return np.vstack([x * np.sqrt((1 - p) / 2), x * np.sqrt((1 + p) / 2)])
-
-
-def radio_talk(r, dur=1.0):
-    """a pilot on the radio: squelch click, a nasal mumble, squelch tail (no words)"""
-    y = G.babble(dur, r, 128, 1.0, 6.0, 0.9, fmax=3000)
-    y = bp(y / max(1e-9, np.abs(y).max()), 500, 2400, 2)
-    y = np.tanh(y * 5) * 0.5 + bp(r.standard_normal(len(y)), 900, 3000, 1) * 0.06
-    c = hp(r.standard_normal(ns(0.05)), 1500, 1) * 0.5
-    return fades(np.concatenate([c, y, c * 0.8]), 0.002, 0.02)
-
-
-def zap(r, dur=0.5):
-    """power-line arcing: a harsh mains buzz torn into bursts, with bright snaps"""
-    t = tt(dur)
-    buzz = np.sign(np.sin(2 * np.pi * 120 * t)) * (0.5 + 0.5 * np.sign(smooth_noise(len(t), r, 28.0)))
-    y = bp(buzz, 300, 5200, 1) * 0.9 + hp(r.standard_normal(len(t)), 3500, 2) * (np.abs(np.sin(2 * np.pi * 60 * t)) ** 6) * 0.9
-    return fades(am(y * np.exp(-t / (dur * 0.6)), crackle(r, dur * 0.8, 90, 3000) * 0.8), 0.001, 0.08)
-
-
-def power_down(r, dur=0.8):
-    """lamps and fridge dying away"""
-    t = tt(dur)
-    f = 240 * (0.22) ** (t / dur)
-    ph = 2 * np.pi * np.cumsum(f) / SR
-    y = sum(np.sin(h * ph) / h for h in range(1, 8)) * (1 - t / dur) ** 0.8
-    return fades(am(G.clink(r, 700, 0.08, 0.5) * 0.8, lp(y, 1600, 1)), 0.003, 0.15)
-
-
-def siren(r, dur=0.7):
-    """a short dying police siren, a little way off"""
-    t = tt(dur)
-    f = 520 + 420 * np.sin(np.pi * np.minimum(1, t / dur * 1.15)) ** 0.8
-    ph = 2 * np.pi * np.cumsum(f) / SR
-    y = sum(np.sin(h * ph) / h ** 1.2 for h in range(1, 8))
-    return fades(lp(y, 2600, 1), 0.04, 0.2)
-
-
-def teeth(r, dur=0.9):
-    """chattering teeth"""
-    out = np.zeros(ns(dur + 0.1))
-    k = 0.0
-    while k < dur:
-        c = G.clink(r, r.uniform(1500, 2000), 0.03, 0.4) * r.uniform(0.5, 1.0); i = ns(k); out[i:i + len(c)] += c[: len(out) - i]
-        k += 0.062 if int(k / 0.35) % 2 == 0 else 0.07
-    return out
-
-
-def shiver(r, dur=0.7):
-    return am(G.babble(dur, r, 210, 1.05, 11.0, 1.0, fmax=1800) * np.abs(np.sin(2 * np.pi * 9 * tt(dur)))[: ns(dur)], np.zeros(1))
-
-
 def bite(r):
     """a crunchy bite"""
     return am(crackle(r, 0.12, 160, 1800), bp(r.standard_normal(ns(0.14)), 500, 2400, 1) * np.exp(-tt(0.14) / 0.04) * 0.8)
 
 
-def page(r):
-    return fades(hp(r.standard_normal(ns(0.22)), 2200, 1) * np.sin(np.pi * tt(0.22) / 0.22) ** 2 * (0.6 + 0.4 * smooth_noise(ns(0.22), r, 60.0)), 0.01, 0.04)
+def boing(r, f=150.0, dur=0.7):
+    """a tight rope plucked and wobbling"""
+    t = tt(dur)
+    f_ = f * (1 + 0.10 * np.sin(2 * np.pi * 7 * t) * np.exp(-t / 0.25))
+    ph = 2 * np.pi * np.cumsum(f_) / SR
+    y = sum(np.sin(h * ph) / h ** 1.1 for h in range(1, 7)) * np.exp(-t / (dur * 0.35))
+    return fades(y, 0.002, 0.1)
 
 
-def chair_creak(r, dur=0.5):
-    """webbing and aluminium"""
-    return am(G.creak(dur, r, 70, 130, scale=1.4), np.concatenate([np.zeros(ns(0.1)), ting(r, 1850, 0.06, 0.4) * 0.3]))
+def rope_creak(r, dur=0.4):
+    return G.creak(dur, r, 80, 140, scale=1.3)
 
 
-def heave(r):
-    """small air people pushing: a little high 'hup'"""
-    return am(G.oof(r, "oof", 330, 1.35), np.concatenate([np.zeros(ns(0.03)), G.oof(r, "oof", 392, 1.45) * 0.8]))
+def sizzle(r, dur=0.8):
+    y = hp(r.standard_normal(ns(dur)), 3500, 2) * (0.5 + 0.5 * smooth_noise(ns(dur), r, 24.0))
+    return fades(am(y * 0.5, crackle(r, dur * 0.9, 70, 2600) * 0.7), 0.03, 0.2)
+
+
+def fwoomp(r):
+    """a fire catching"""
+    t = tt(0.7)
+    return fades(am(lp(r.standard_normal(len(t)), 500, 1) * np.sin(np.pi * np.minimum(1, t / 0.5)) ** 1.5, crackle(r, 0.6, 70, 1800) * 0.4), 0.02, 0.2)
+
+
+def iron_clank(r, f=420.0):
+    return modal(0.6, [(f, 1.0, 0.12), (f * 2.71, 0.6, 0.08), (f * 4.9, 0.35, 0.04)], r)
+
+
+def cork(r):
+    t = tt(0.12)
+    y = np.sin(2 * np.pi * np.cumsum(500 + 900 * t / 0.12) / SR) * np.exp(-t / 0.03)
+    return fades(am(y * 1.4, hp(r.standard_normal(ns(0.02)), 1200, 1) * 0.8), 0.0005, 0.03)
+
+
+def gulps(r, n=3):
+    out = np.zeros(ns(0.2 * n + 0.2))
+    for k in range(n):
+        c = drip(r, 300 + 30 * k); i = ns(0.19 * k); out[i:i + len(c)] += c
+    return out
+
+
+def steam_toot(r, dur=0.8):
+    """the boat's whistle: two reedy notes in steam"""
+    t = tt(dur)
+    y = sum(np.sin(2 * np.pi * f * h * t) / h for f in (392.0, 494.0) for h in (1, 2, 3))
+    y += bp(r.standard_normal(len(t)), 1200, 5000, 1) * 0.5
+    return fades(y * np.minimum(1, t / 0.08), 0.03, 0.15)
+
+
+def spin(r, dur=1.6, rate=6.0):
+    """a bar whirling round: fast little swishes"""
+    t = tt(dur)
+    y = bp(r.standard_normal(len(t)), 500, 2600, 1) * np.abs(np.sin(np.pi * rate * t)) ** 3
+    return fades(y, 0.05, 0.3)
+
+
+def wheel(r, dur=1.1):
+    """a barrow wheel squeaking round on hemp"""
+    out = np.zeros(ns(dur + 0.3))
+    k = 0.0
+    while k < dur:
+        t = tt(0.14); f = 1150 + 250 * np.sin(np.pi * t / 0.14)
+        c = fades(np.sin(2 * np.pi * np.cumsum(f) / SR) * 0.5, 0.02, 0.05); i = ns(k); out[i:i + len(c)] += c; k += 0.27
+    return am(out, G.creak(dur, r, 60, 90, scale=1.0) * 0.5)
 
 
 # ---------------- beds
-def card_bed(dur, r):
-    return st(G.breeze(dur, r, 0.4, 0.06, 900))
+def rope_bed(dur, r):
+    """high over the gorge: the falls, a steady wind"""
+    return mx(falls_roar(dur, r, 0.8), st(G.breeze(dur, r, 0.7, 0.25, 1200)) * 0.7)
 
 
-def yard_bed(dur, r):
-    """a garden in summer: birds, a far lawn mower"""
+def rim_bed(dur, r):
+    """at the lookout: the falls a little way off, birds, people"""
+    return mx(falls_roar(dur, r, 0.45), st(G.bird_chirps(dur, r, 0.4, "sparrow")) * 0.3, B._murmur(dur, r, 5) * 0.25)
+
+
+def crowd_bed(dur, r):
+    return mx(falls_roar(dur, r, 0.4), B._murmur(dur, r, 14) * 0.9)
+
+
+def boat_bed(dur, r):
+    """down on the river: water on the hull, the engine chuffing"""
     t = tt(dur)
-    mower = lp(np.sign(np.sin(2 * np.pi * 52 * t + 2 * smooth_noise(len(t), r, 1.0))), 420, 1) * 0.05
-    return mx(st(G.breeze(dur, r, 0.35, 0.05, 800)), st(G.bird_chirps(dur, r, 0.5, "sparrow")) * 0.35, st(mower))
-
-
-def sky_bed(dur, r):
-    """high up: a steady open wind"""
-    return mx(st(G.breeze(dur, r, 0.9, 0.3, 1300)), st(chairs(dur, r)) * 0.12)
-
-
-def chairs(dur, r):
-    y = np.zeros(ns(dur)); k = r.uniform(0.2, 0.8)
-    while k < dur - 0.6:
-        c = G.creak(0.4, r, 50, 80, scale=1.2); i = ns(k); y[i:i + len(c)] += c[: len(y) - i]; k += r.uniform(1.2, 2.4)
-    return y
-
-
-def cold_bed(dur, r):
-    """thin, whistling wind"""
-    t = tt(dur)
-    w = bp(r.standard_normal(len(t)), 900, 1300, 2) * (0.5 + 0.5 * smooth_noise(len(t), r, 1.6))
-    return mx(st(G.breeze(dur, r, 1.0, 0.45, 1500)), st(w) * 0.5)
-
-
-def pool_bed(dur, r):
-    return mx(lapping(dur, r, 1.0), st(G.bird_chirps(dur, r, 0.4, "sparrow")) * 0.2)
-
-
-def cockpit_bed(dur, r):
-    t = tt(dur)
-    return mx(st(lp(colored(len(t), r, 1.0), 700, 1)), st(np.sin(2 * np.pi * 218 * t) * 0.04))
-
-
-def shop_bed(dur, r):
-    return mx(st(G.breeze(dur, r, 0.3, 0.04, 500)), st(G.creak(dur, r, 20, 30, scale=0.6)[: ns(dur)]) * 0.05)
-
-
-def dusk_bed(dur, r):
-    return mx(golden_bed(dur, r), st(np.sin(2 * np.pi * 120 * tt(dur))) * 0.015)
-
-
-def hall_bed(dur, r):
-    return mx(B._murmur(dur, r, 6) * 0.4, st(G.breeze(dur, r, 0.3, 0.04, 600)))
+    chuff = bp(r.standard_normal(len(t)), 150, 900, 1) * np.maximum(0, np.sin(2 * np.pi * 2.6 * t)) ** 3
+    return mx(falls_roar(dur, r, 0.6), lapping(dur, r, 0.8), st(chuff) * 0.4)
 
 
 def cues():
     C = []
-    R = rng(1982)
+    R = rng(1859)
     rr = lambda: rng(int(R.integers(1 << 30)))
     add = C.append
     fr = T.fr
@@ -459,32 +405,14 @@ def cues():
     S = lambda i: T.SHOTS[i]
 
     # ------------------------------------------------ beds (not reduced)
-    beds = [
-        (0, S(2)[0] + 4, "amb_hook", "open wind over the city (hook)", sky_bed, -29),
-        (S(2)[0] - 4, S(3)[0] + 4, "amb_yard", "the garden (shot 2)", yard_bed, -31),
-        (S(3)[0] - 4, S(5)[0] + 4, "amb_rooms", "eye test and store (shots 3-4)", shop_bed, -35),
-        (S(5)[0] - 4, S(7)[0] + 4, "amb_evening", "the garden in the evening (shots 5-6)", golden_bed, -32),
-        (S(7)[0] - 4, S(9)[0] + 4, "amb_morning", "the garden in the morning (shots 7-8)", yard_bed, -31),
-        (S(9)[0] - 4, S(10)[0] + 4, "amb_launch", "wind rushing past (shot 9)", sky_bed, -27),
-        (S(10)[0] - 4, S(11)[0] + 4, "amb_why", "a calm garden (shot 10)", calm_bed, -34),
-        (S(11)[0] - 4, S(12)[0] + 4, "amb_pool", "the pool (shot 11)", pool_bed, -31),
-        (S(12)[0] - 4, S(14)[0] + 4, "amb_sky", "climbing (shots 12-13)", sky_bed, -29),
-        (S(14)[0] - 4, S(15)[0] + 4, "amb_cold", "freezing wind (shot 14)", cold_bed, -28),
-        (S(15)[0] - 4, S(16)[0] + 4, "amb_cockpit", "in the cockpit (shot 15)", cockpit_bed, -31),
-        (S(16)[0] - 4, S(20)[0] + 4, "amb_high", "three miles up (shots 16-19)", sky_bed, -29),
-        (S(20)[0] - 4, S(21)[0] + 4, "amb_sink", "a soft evening wind (shot 20)", card_bed, -32),
-        (S(21)[0] - 4, S(22)[0] + 4, "amb_street", "the street at dusk (shot 21)", dusk_bed, -32),
-        (S(22)[0] - 4, W["dark"] - 1, "amb_living", "the neighbours' room (shot 22)", room, -33),
-        (S(23)[0] - 4, S(24)[0] + 4, "amb_police", "the dark street (shot 23)", golden_bed, -32),
-        (S(24)[0] - 4, S(26)[0] + 4, "amb_office", "the officials' office: a clock (shots 24-25)", study_bed, -34),
-        (S(26)[0] - 4, S(27)[0] + 4, "amb_museum", "the museum hall (shot 26)", hall_bed, -31),
-        (S(27)[0] - 4, S(28)[0] + 4, "amb_press", "reporters in the garden (shot 27)", street_bed, -32),
-        (S(28)[0] - 4, T.TOTAL, "amb_end", "a warm wind at sunset (shot 28)", card_bed, -31),
-    ]
-    for (a, b, name, desc, gen, lvl) in beds:
-        a = max(0, a)
+    row = [(1, "hook", rope_bed, -28), (2, "rim", rim_bed, -31), (4, "gorge", rope_bed, -29), (6, "crowd", crowd_bed, -28), (7, "rope", rope_bed, -29), (9, "rim2", rim_bed, -31),
+           (10, "dusk", rope_bed, -30), (13, "rim3", rim_bed, -31), (14, "rope2", rope_bed, -29), (18, "park", calm_bed, -34), (20, "rope3", rope_bed, -30),
+           (22, "street", golden_bed, -32), (23, "rope4", rope_bed, -30), (24, "boat", boat_bed, -29), (25, "end", rope_bed, -29)]
+    for k, (i, name, gen, lvl) in enumerate(row):
+        a = max(0, S(i)[0] - 4)
+        b = S(row[k + 1][0])[0] + 4 if k + 1 < len(row) else T.TOTAL
         d = fr(b) - fr(a)
-        add(Cue(fr(a), name, desc, B._cut((lambda d=d, g=gen, r=rr(): (g(d, r), 0.0)), d, 0.25, 0.35), lvl, "bed", send=0.0, group=name))
+        add(Cue(fr(a), "amb_" + name, f"ambience from shot {i}", B._cut((lambda d=d, g=gen, r=rr(): (g(d, r), 0.0)), d, 0.25, 0.35), lvl, "bed", send=0.0, group="amb_" + name))
 
     def ev(f, name, desc, gen, lvl, send=0.15, anchor=0.0, group=None):
         add(Cue(fr(max(0, f)), name, desc, (lambda r=rr(), g=gen, an=anchor: (g(r), an)), lvl, send=send, group=group or name))
@@ -496,107 +424,89 @@ def cues():
     for i in T.XFADE:
         ev(S(i)[0], "whoosh_xfade", f"crossfade into shot {i}", lambda r: G.whoosh(0.8, r, 0.32, 300, 1600, 0.9, 0.22, 0.1), -19, 0.15, 0.32)
 
-    # 1 hook: he is already up there
-    ev(2, "creak", "the chair swings", chair_creak, -18, 0.2)
-    ev(10, "gull", "a startled gull", lambda r: gull(r, 1650), -18, 0.3)
-    ev(W["lawn"] - 2, "squeak", "the balloons rub together", lambda r: rubber(r, 0.35), -18, 0.2)
-    ev(58, "pullback", "back to all the balloons", lambda r: fizz_up(r, 0.7, 160, 620), -15, 0.25)
+    # 1 hook
+    ev(0, "sizzle", "the omelette in the pan", lambda r: sizzle(r, 0.9), -16, 0.05)
+    ev(6, "flip", "up it goes", lambda r: zip_up(r, 0.35), -18, 0.15)
+    ev(33, "plop", "back in the pan", lambda r: am(iron_clank(r, 620) * 0.5, sizzle(r, 0.5)), -13, 0.1)
+    ev(W["tightrope"] - 1, "boing", "it is a rope", boing, -11, 0.3)
+    ev(W["high"] + 2, "gull", "a startled gull", lambda r: gull(r, 1650), -18, 0.3)
     # 2-3
-    ev(W["always"] - 2, "toy", "the toy plane dips and climbs", lambda r: zip_up(r, 0.5), -21, 0.2)
-    ev(W["fly"] - 2, "chime", "fly: a sparkle", chime, -17, 0.3)
-    ev(W["good"] - 2, "no", "not good enough: the cross", lambda r: am(knock(r), np.concatenate([np.zeros(ns(0.12)), knock(r)]), pop(r, 800) * 0.6), -13, 0.2)
-    # 4 the store
-    for k in range(5):
-        ev(S(4)[0] + 6 + 9 * k, "steps", "he walks in", lambda r: step(r), -21, 0.1)
-    ev(W["bought"] - 2, "coins", "he pays", lambda r: coins(r, 4), -17, 0.2)
-    ev(W["balloons"] - 3, "squeak", "out comes a limp balloon", lambda r: rubber(r, 0.45, 300, 520), -15, 0.2)
-    # 5-6 balloons
-    ev(S(5)[0] + 2, "hiss", "helium", lambda r: hiss(r, 0.55), -19, 0.1)
-    ev(W["taller"] - 2, "squeak", "taller than him: '!'", lambda r: am(rubber(r, 0.35, 380, 900), pop(r, 1300) * 0.7), -14, 0.2)
-    for k in range(9):
-        ev(W["tied"] + 4 * k, "bonk", "one more balloon joins", lambda r, k=k: am(rubber(r, 0.14, 420 + 45 * k, 560 + 60 * k), ting(r, 784 * 1.0595 ** (2 * k), 0.12, 0.35)), -18, 0.2)
-    ev(W["tied2"] - 2, "rope", "the rope is pulled tight", lambda r: G.creak(0.4, r, 110, 170, scale=1.2), -17, 0.15)
-    ev(W["jeep"] - 1, "jeep", "his Jeep: two pats on the bonnet", lambda r: am(G.push_thump(r), np.concatenate([np.zeros(ns(0.13)), G.push_thump(r)])), -15, 0.15)
-    # 7 the plan
-    ev(W["theplan"] - 1, "pop", "the thought pops up", lambda r: pop(r, 1500), -18, 0.15)
-    ev(W["float"] - 2, "float", "floating gently", lambda r: swell(r, 1.0, 420, 840), -19, 0.25)
-    ev(W["sandwiches"] - 1, "bite", "a bite", bite, -14, 0.1)
-    ev(W["sandwiches"] + 5, "chime", "perfect", lambda r: ting(r, 2349, 0.3, 0.5), -21, 0.3)
-    # 8 the rope
-    ev(W["thenrope"] - 2, "fray", "strands ping apart", lambda r: am(G.creak(0.4, r, 150, 260, scale=1.2), twang(r, 900, 0.2) * 0.4, np.concatenate([np.zeros(ns(0.16)), twang(r, 1200, 0.2) * 0.5])), -14, 0.15)
-    ev(W["snapped"] - 1, "snap", "the rope snaps", lambda r: am(snap(r, 1.4), twang(r, 190, 0.5) * 0.9, G.push_thump(r) * 0.7), -7, 0.3)
-    # 9 up
-    ev(S(9)[0], "launch", "and he is gone", lambda r: fizz_up(r, 1.1, 150, 1100), -10, 0.25)
-    ev(W["shot"] + 2, "gasp", "the neighbours", lambda r: gasp(0.7, r), -19, 0.2)
-    ev(W["up"] + 3, "yell", "he yells", lambda r: G.whoa(r, 250, 0.6), -16, 0.3)
-    # 10 why
-    ev(W["lighter"] - 4, "tip", "the scale tips", lambda r: am(G.creak(0.35, r, 90, 140, scale=0.8), zip_up(r, 0.35) * 0.4), -17, 0.2)
-    ev(W["lighter"] + 8, "ting", "up it goes", lambda r: ting(r, 1760, 0.35, 0.5), -20, 0.3)
+    for k in range(6):
+        ev(114 + 9 * k, "steps", "he arrives", step, -21, 0.1)
+    ev(W["blondin"] - 2, "chime", "here he is", chime, -19, 0.3)
+    ev(W["waterfalls"] - 4, "roar", "the falls", lambda r: falls_roar(1.4, r, 1.0) * np.sin(np.pi * tt(1.4) / 1.4) ** 0.8, -14, 0.1)
+    ev(W["admired"] - 2, "ooh", "people admire the view", lambda r: gasp(0.7, r), -20, 0.2)
+    ev(W["wanted"] - 3, "pop", "a thought", lambda r: pop(r, 1500), -17, 0.15)
+    ev(W["walk"] - 2, "chime2", "his idea", chime, -17, 0.3)
+    # 4 the rope
+    ev(W["stretched"] - 4, "heave", "heave", lambda r: am(G.oof(r, "oof", 130, 1.0), rope_creak(r, 0.5)), -15, 0.15)
+    ev(W["gorge"] - 2, "taut", "the rope snaps tight", lambda r: am(boing(r, 95, 0.9), G.push_thump(r) * 0.5), -9, 0.3)
+    ev(W["football"] - 2, "sweep", "the whole length", lambda r: fizz_up(r, 0.9, 200, 700), -18, 0.25)
+    ev(W["sixteen"] - 2, "drop", "a long way down", lambda r: slide_down(r, 0.7, 900, 220), -17, 0.3)
+    ev(W["up"] - 1, "toot", "the tour boat", steam_toot, -19, 0.3)
+    # 5-6
+    ev(W["pole"] - 1, "pole", "just a pole", lambda r: am(knock(r), ting(r, 1760, 0.3, 0.4) * 0.6), -13, 0.2)
+    ev(W["thousands"] - 4, "crowd", "thousands of people", lambda r: cheer(r, 1.0), -18, 0.25)
+    ev(W["watch"] - 2, "gasp", "they hold their breath", lambda r: gasp(0.6, r), -17, 0.25)
+    # 7 the bottle
+    ev(W["sat"] - 1, "sit", "down he sits", lambda r: am(boing(r, 130, 0.6), G.push_thump(r) * 0.4), -11, 0.25)
+    ev(W["lowered"] - 2, "line", "the line runs out", lambda r: slide_down(r, 0.9, 1100, 380), -18, 0.25)
+    ev(W["boat"] - 2, "toot", "the boat answers", lambda r: steam_toot(r, 0.5), -18, 0.3)
     for k in range(4):
-        ev(W["sotheair"] + 3 * k, "pop", "air people pop in", lambda r, k=k: pop(r, 1000 + 220 * k), -22, 0.15)
-    ev(W["shoves"] - 1, "heave", "a shove", heave, -12, 0.2)
-    ev(W["upward"] - 2, "heave", "and upward", lambda r: fizz_up(r, 0.6, 240, 900), -17, 0.2)
-    # 11 the beach ball
-    ev(W["ball"] - 2, "squeak", "pushing the ball down", lambda r: rubber(r, 0.4, 520, 360), -17, 0.1)
-    ev(W["under"] - 2, "bubbles", "under water", lambda r: trickle(r, 0.8), -16, 0.1)
-    ev(W["go"] - 1, "whoop", "it shoots out", lambda r: am(splash(r, 0.8), fizz_up(r, 0.5, 260, 1200) * 0.8), -9, 0.25)
-    # 12-13
-    for k in range(7):
-        ev(W["fortytwo2"] - 2 + k, "flip", "balloons turn into beach balls", lambda r, k=k: am(pop(r, 700 + 160 * k), rubber(r, 0.1, 500 + 60 * k, 700 + 60 * k) * 0.5), -20, 0.2)
-    ev(W["passed"] - 2, "gull", "gulls left behind", lambda r: gull(r, 1500), -18, 0.3)
-    ev(W["onet"] + 8, "gull", "another", lambda r: gull(r, 1250), -21, 0.3)
-    ev(W["thenten"] - 3, "rise", "through the clouds", lambda r: fizz_up(r, 1.0, 200, 700), -16, 0.3)
-    # 14 cold
-    ev(S(14)[0] + 4, "teeth", "chattering teeth", lambda r: teeth(r, 1.1), -18, 0.1)
-    ev(W["freezing"] - 2, "shiver", "a shiver and a tinkle of ice", lambda r: am(shiver(r, 0.6), chime(r, (2637.0, 3136.0, 3951.0), 0.05) * 0.4), -17, 0.2)
-    # 15-16
-    ev(W["pilots"] - 3, "double", "the pilots look again: '!'", lambda r: pop(r, 1400), -16, 0.15)
-    ev(W["reporting"] - 3, "radio", "on the radio", lambda r: radio_talk(r, 0.75), -17, 0.05)
-    ev(S(16)[0] - 4, "jet", "the airliner goes by", lambda r: jet_by(r, 1.5), -12, 0.2)
-    # 17
-    ev(W["down"] - 2, "gulp", "a long way down", lambda r: slide_down(r, 0.6, 620, 170), -18, 0.25)
-    ev(W["balloons2"] - 2, "idea", "an idea", chime, -16, 0.3)
-    # 18 pops
-    ev(W["pulled"] - 1, "pull", "out comes the pellet gun", lambda r: G.whoosh(0.3, r, 0.1, 500, 2500, 0.9, 0.1, 0.1), -17, 0.1, 0.1)
-    ev(W["gun"] - 1, "click", "click", lambda r: am(G.clink(r, 1500, 0.06, 0.7), np.concatenate([np.zeros(ns(0.07)), G.clink(r, 1100, 0.06, 0.7)])), -15, 0.1)
-    for f in (W["carefully"] + 8, W["popping"] - 1, W["them"] - 1):
-        ev(f, "balloon_pop", "a balloon bursts", balloon_pop, -7, 0.3)
-    # 19 the gun
-    ev(W["itworked"] - 1, "chime", "it worked", chime, -16, 0.3)
-    ev(W["dropped"] - 1, "fall", "the gun falls away", lambda r: slide_down(r, 0.9, 900, 180), -14, 0.3)
-    # 20
-    ev(W["allhe"] + 4, "creak", "only the chair creaks", chair_creak, -17, 0.2)
-    ev(W["sit"] + 6, "creak", "again", chair_creak, -19, 0.2)
-    ev(W["sank"] - 2, "sag", "sinking", lambda r: slide_down(r, 0.6, 380, 190), -19, 0.2)
-    # 21-22 the wires
-    ev(W["power"] - 2, "zap", "into the power lines", lambda r: zap(r, 0.6), -8, 0.25)
-    ev(W["power"] + 5, "zap", "and again", lambda r: zap(r, 0.35), -13, 0.25)
-    ev(W["neighborhood"] + 2, "tv", "the neighbours laugh at the television", lambda r: laugh(0.6, r, 5), -22, 0.1)
-    ev(W["dark"] - 2, "dark", "the lights go out", power_down, -10, 0.15)
-    ev(W["dark"] + 4, "pop", "a '?'", lambda r: pop(r, 900), -20, 0.1)
-    # 23 police
-    ev(W["climbed"] - 2, "rope", "down the rope", lambda r: G.creak(0.5, r, 90, 150, scale=1.1), -18, 0.15)
-    ev(W["down2"] + 3, "land", "two feet on the ground", lambda r: G.push_thump(r), -15, 0.1)
-    ev(W["scratch"] - 2, "chime", "without a scratch", chime, -17, 0.3)
-    ev(W["thepolice"] - 3, "siren", "the police", lambda r: siren(r, 0.7), -15, 0.3)
-    ev(W["waiting"] - 2, "pop", "'!'", lambda r: pop(r, 1100), -19, 0.1)
-    # 24-25 the law
-    ev(W["knew"] - 1, "knock", "a knuckle on the desk", lambda r: knock(r), -16, 0.2)
-    ev(W["law"] - 2, "knock", "the law", lambda r: am(knock(r), np.concatenate([np.zeros(ns(0.11)), knock(r)])), -16, 0.2)
-    for k in range(4):
-        ev(W["theyjust"] + 7 * k, "page", "leafing through the law books", page, -18, 0.1)
-    ev(W["which"] - 2, "pop", "which one? a '?'", lambda r: pop(r, 950), -17, 0.1)
-    ev(W["fined"] - 1, "stamp", "fined", lambda r: G.hammer_hit(r, 0.6), -13, 0.2)
-    ev(W["dollars"] - 3, "coins", "he pays up", lambda r: coins(r, 7), -16, 0.2)
-    # 26-27
-    ev(W["smithsonian"] - 2, "sparkle", "in the Smithsonian", chime, -15, 0.35)
-    for f in (W["when"] + 4, W["asked"] + 8, W["why"] + 2):
-        ev(f, "camera", "a camera flash", lambda r: am(G.clink(r, 2100, 0.05, 0.6), page(r) * 0.4), -18, 0.1)
-    ev(W["around"] - 1, "laugh", "the reporters laugh", lambda r: laugh(0.55, r, 6), -20, 0.15)
-    # 28
-    ev(W["strange"] - 2, "bite", "the last sandwich", bite, -15, 0.1)
-    ev(W["exactly"] - 4, "pullback", "back to all the balloons", lambda r: fizz_up(r, 1.2, 150, 520), -17, 0.3)
-    ev(W["flew2"] + 10, "gull", "one last gull", lambda r: gull(r, 1400), -17, 0.35)
+        ev(W["pulled"] - 8 + 6 * k, "pull", "hand over hand", lambda r, k=k: twang(r, 240 + 50 * k, 0.16, True), -19, 0.15)
+    ev(W["bottle"] - 1, "bottle", "a bottle", lambda r: am(ting(r, 1960, 0.3, 0.6), np.concatenate([np.zeros(ns(0.05)), cork(r)])), -11, 0.25)
+    # 8-9
+    ev(W["drink"] - 3, "gulp", "glug glug", gulps, -13, 0.1)
+    for k in range(3):
+        ev(W["strolled"] + 7 * k, "ropestep", "strolling on", lambda r: am(step(r), rope_creak(r, 0.2) * 0.6), -19, 0.15)
+    ev(764, "cheer", "the crowd loves it", lambda r: cheer(r, 1.0), -18, 0.25)
+    ev(W["too"] - 2, "sigh", "too easy", lambda r: slide_down(r, 0.35, 420, 300), -20, 0.15)
+    # 10-12
+    ev(W["blindfolded"] - 1, "wrap", "a blindfold", lambda r: am(G.whoosh(0.3, r, 0.1, 600, 3000, 0.9, 0.1, 0.1), pop(r, 900) * 0.6), -13, 0.15, 0.08)
+    ev(W["blindfolded"] + 5, "gull2", "the gull cannot believe it", lambda r: gull(r, 1350), -16, 0.3)
+    ev(866, "wheel", "the squeaky wheel", wheel, -16, 0.15)
+    ev(W["wheelbarrow"] - 1, "bonk", "a wheelbarrow", lambda r: am(knock(r), iron_clank(r, 520) * 0.4), -13, 0.2)
+    ev(W["stove"] - 1, "clank", "a stove on his back", lambda r: am(iron_clank(r, 260), G.oof(r, "oof", 120, 1.0) * 0.6), -9, 0.2)
+    ev(W["lit"] - 1, "match", "a match", lambda r: fades(hp(r.standard_normal(ns(0.3)), 2500, 1) * np.exp(-tt(0.3) / 0.1), 0.01, 0.1), -17, 0.1)
+    ev(W["fire"] - 1, "fire", "the fire catches", fwoomp, -11, 0.15)
+    ev(W["made"] - 1, "sizzle2", "the omelette", lambda r: sizzle(r, 0.8), -15, 0.05)
+    ev(W["made"] + 2, "flip2", "flip", lambda r: zip_up(r, 0.3), -18, 0.15)
+    ev(W["omelette2"] - 1, "chime3", "perfect", chime, -15, 0.3)
+    # 13-16 the manager
+    ev(W["things"] - 3, "hmm", "nothing left", lambda r: G.whoa(r, 130, 0.35), -19, 0.1)
+    ev(W["carry"] - 2, "idea", "a look at Harry", lambda r: ting(r, 1568, 0.4, 0.5), -15, 0.3)
+    ev(W["manager"] - 1, "yelp", "his manager", lambda r: am(boing(r, 110, 0.7), np.concatenate([np.zeros(ns(0.03)), G.whoa(r, 260, 0.4)]) * 0.9), -8, 0.3)
+    for f in (W["harry"] - 4, W["exactly"], W["told"] - 4):
+        ev(f, "creak", "careful steps", lambda r: rope_creak(r, 0.3), -18, 0.15)
+    for k, f in ((0, W["wobble"]), (1, W["wobble2"])):
+        ev(f - 1, "wobble", "wobble", lambda r, k=k: am(boing(r, 120 - 14 * k, 0.9), rope_creak(r, 0.5) * 0.7), -9, 0.3)
+        ev(f + 1, "whoa", "whoa", lambda r, k=k: am(G.whoa(r, 140, 0.5), np.concatenate([np.zeros(ns(0.05)), G.whoa(r, 230, 0.5)])), -15, 0.25)
+    # 17-20 the pole
+    ev(W["secret"] - 2, "gleam", "the secret", chime, -16, 0.3)
+    ev(W["pole2"] - 1, "pole", "the pole", lambda r: am(knock(r), ting(r, 1318, 0.4, 0.4) * 0.6), -13, 0.2)
+    ev(W["pencil"] - 1, "tick", "a pencil on a finger", lambda r: G.clink(r, 1900, 0.08, 0.6), -16, 0.1)
+    ev(W["falls"] - 6, "fall", "over it goes", lambda r: slide_down(r, 0.3, 1200, 500), -17, 0.15)
+    ev(W["falls"] + 8, "clatter", "on the stones", lambda r: am(G.clink(r, 1500, 0.08, 0.7), np.concatenate([np.zeros(ns(0.09)), G.clink(r, 1300, 0.08, 0.5)])), -14, 0.15)
+    ev(W["broom"] - 2, "broom", "a broom", lambda r: am(knock(r), rub(r, 0.25, 6) * 0.5), -15, 0.1)
+    ev(W["tips"] - 3, "sway", "it tips slowly", lambda r: G.creak(0.9, r, 40, 60, scale=0.8), -18, 0.15)
+    ev(W["catch"] - 1, "catch", "caught", lambda r: ting(r, 1760, 0.4, 0.5), -15, 0.3)
+    ev(W["far"] - 7, "spin", "near weights whirl", lambda r: spin(r, 1.5, 6.0), -16, 0.1)
+    ev(W["hard"] - 4, "slow", "far weights creep", lambda r: G.creak(0.9, r, 30, 45, scale=1.4), -16, 0.15)
+    ev(W["pole3"] - 1, "pole", "the long pole", knock, -16, 0.2)
+    ev(W["wobbled"] - 4, "wobble", "a slow wobble", lambda r: am(boing(r, 80, 1.1), rope_creak(r, 0.8) * 0.6), -13, 0.3)
+    ev(W["fix"] - 1, "fix", "fixed", chime, -16, 0.3)
+    # 21-22
+    ev(W["again2"] - 2, "cheer", "again", lambda r: cheer(r, 0.9), -18, 0.25)
+    ev(W["again3"] - 2, "cheer", "and again", lambda r: cheer(r, 1.1), -16, 0.25)
+    ev(W["house"] - 1, "gleam", "Niagara House", chime, -14, 0.3)
+    # 23-25
+    ev(W["and"], "sizzle3", "breakfast", lambda r: sizzle(r, 0.7), -18, 0.05)
+    ev(W["lowered2"] - 5, "line2", "down it goes", lambda r: slide_down(r, 1.3, 1100, 260), -18, 0.25)
+    ev(W["boat2"] - 2, "bell", "breakfast is served", lambda r: ting(r, 2093, 0.5, 0.6), -14, 0.3)
+    ev(1803, "munch", "munching", lambda r: am(bite(r), np.concatenate([np.zeros(ns(0.28)), bite(r)])), -17, 0.05)
+    ev(W["tipped"] - 1, "oops", "nobody tipped", lambda r: am(pop(r, 700), slide_down(r, 0.4, 500, 240) * 0.7), -14, 0.15)
+    ev(W["never2"] - 7, "wobble", "one last wobble", lambda r: am(boing(r, 120, 0.7), G.whoa(r, 150, 0.35) * 0.6), -13, 0.3)
+    ev(W["did"] - 1, "cheer", "he never did", lambda r: cheer(r, 1.2), -15, 0.3)
     return C
 
 

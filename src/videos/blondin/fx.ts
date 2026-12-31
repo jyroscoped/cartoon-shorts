@@ -93,8 +93,8 @@ export const fxFlame = (p: Pen, k: number) => {
 export type Held = (p: Pen, x: number, y: number, u: number) => void;
 /** a black iron frying pan, its handle in the hand, the pan to the right; egg = the omelette lies in it */
 export const pan = (rot: number, egg: boolean): Held => (p, x, y, u) => turned(p, x, y, rot, u, () => {
-  p.poly([[-8, -4], [36, -5], [36, 4], [-8, 4]], "#4a4652", 2.6); if (egg) p.ell(66, -8, 27, 9, "#ffd44e", 2.4);
-  p.poly([[32, -7], [100, -7], [92, 10], [40, 10]], "#3a3642", 2.8);
+  p.poly([[-8, -4], [24, -5], [24, 4], [-8, 4]], "#4a4652", 2.6); if (egg) p.ell(49, -8, 23, 8, "#ffd44e", 2.4);
+  p.poly([[20, -7], [78, -7], [71, 10], [27, 10]], "#3a3642", 2.8);
 });
 export const bottle = (rot: number): Held => (p, x, y, u) => turned(p, x, y, rot, u, () => {
   p.poly([[-10, 16], [10, 16], [10, -12], [4, -24], [4, -42], [-4, -42], [-4, -24], [-10, -12]], "#3f7a52", 2.8); p.poly([[-9.5, -4], [9.5, -4], [9.5, 9], [-9.5, 9]], "#f6ecd0", 1.8); p.poly([[-4.5, -48], [4.5, -48], [4.5, -41], [-4.5, -41]], "#c89a5a", 2);

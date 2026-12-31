@@ -204,6 +204,6 @@ export class Gorge {
   tick(t: number, gold: boolean) {
     this.lowT.offset.set(0.004 * t, 0.05 * t); this.upT.offset.set(0, 0.12 * t); this.fallT.offset.set(0, 0.55 * t);
     this.fallM.color.set(gold ? "#f6c79c" : "#d6eaf4");
-    for (const m of this.mist) { m.s.position.set(m.x + 1.5 * Math.sin(t * 0.4 + m.k), m.y + 2 * Math.sin(t * 0.5 + m.k * 1.7), m.z); m.s.material.opacity = 0.5 + 0.14 * Math.sin(t * 0.8 + m.k * 2.3); m.s.material.color.set(gold ? "#ffd9b8" : "#ffffff"); }
+    for (const m of this.mist) { m.s.position.set(m.x + 1.5 * Math.sin(t * 0.4 + m.k), m.y + 2 * Math.sin(t * 0.5 + m.k * 1.7), m.z); m.s.material.opacity = 0.34 + 0.1 * Math.sin(t * 0.8 + m.k * 2.3); m.s.material.color.set(gold ? "#ffd9b8" : "#ffffff"); }
   }
 }

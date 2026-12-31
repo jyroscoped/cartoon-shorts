@@ -270,7 +270,7 @@ export const dofAt = (f: number) => {
 // ---------------- near framing objects (world positions) ----------------
 export type Fg = { kit: string; pos: V3; a: number; b: number; s?: number; yaw?: number };
 export const FOREGROUND: Fg[] = [
-  { kit: "trunk", pos: O([-0.75, 0, 2.9]), a: 112, b: CUT2, s: 1.0, yaw: 0.4 },
+  { kit: "trunk", pos: O([0.8, 0, 3.3]), a: 112, b: CUT2, s: 1.0, yaw: 0.4 },
   { kit: "post", pos: O([-1.9, 0, 3.4]), a: 255, b: CUT3, s: 1.0 },
   { kit: "coil", pos: [70.6, 0, 86.5], a: 348, b: CUT4B, s: 1.2 },
   { kit: "coil", pos: O([-1.6, 0, 2.6]), a: 988, b: 1040, s: 0.8 },

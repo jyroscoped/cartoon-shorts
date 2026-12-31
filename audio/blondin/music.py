@@ -1,6 +1,6 @@
-# Original score for "He Flew a Lawn Chair to 16,000 Feet" (lawnchair), composed and synthesized here: our own 8-bar
-# floating waltz in D major for fife, horn, vibes, pluck, tuba and brushes at 152 bpm. It stops dead for the snapped rope,
-# the dropped gun and the blackout, and comes home with the whole band for the last picture.
+# Original score for "Breakfast on a Tightrope" (blondin), composed and synthesized here: our own 8-bar circus galop in
+# F major (a tune that keeps slipping a semitone and catching itself) for fife, glock, horn, vibes, pluck, tuba and snare
+# at 126 bpm. It holds its breath for the stove, the wobbles and the falling pencil, and ends on a tidy button.
 import os
 import sys
 import importlib.util
@@ -23,8 +23,8 @@ try:
     _spec.loader.exec_module(M)
 finally:
     sys.modules["timeline"] = T
-M.Q = Q = 60 / 152          # quarter note (s): a light, floating waltz
-BAR = 3 * Q
+M.Q = Q = 60 / 126          # quarter note (s): a galop in two
+BAR = 2 * Q
 M.TARGET.update({"horn": -1.5, "fife": -1.5, "musicbox": -1.5, "stab": -3.0, "pah": -8.0, "tuba": -3.5})
 N = ns(T.DUR)
 fr = T.fr
@@ -34,30 +34,27 @@ R = M.R
 _r = M._r
 Band, roll, cut, render, TARGET, melody = M.Band, M.roll, M.cut, M.render, M.TARGET, M.melody
 
-# our theme: (bar, beat, length in quarters, midi), D major: each idea leans back and then floats up a third or a sixth
+# our theme: (bar, beat, length in quarters, midi), F major: it steps down a semitone, wobbles back and jumps
 THEME = [
-    (1, 0, 1.5, 69), (1, 1.5, .5, 74), (1, 2, 1, 78), (2, 0, 2, 76), (2, 2, 1, 74),
-    (3, 0, 1.5, 71), (3, 1.5, .5, 74), (3, 2, 1, 79), (4, 0, 2, 78), (4, 2, 1, 69),
-    (5, 0, 1.5, 81), (5, 1.5, .5, 79), (5, 2, 1, 78), (6, 0, 1, 79), (6, 1, 1, 76), (6, 2, 1, 71),
-    (7, 0, 1, 73), (7, 1, 1, 76), (7, 2, 1, 79), (8, 0, 2, 74), (8, 2, 1, 78),
+    (1, 0, .5, 72), (1, .5, .5, 71), (1, 1, .5, 72), (1, 1.5, .5, 77), (2, 0, 1, 81), (2, 1, .5, 77), (2, 1.5, .5, 72),
+    (3, 0, .5, 79), (3, .5, .5, 78), (3, 1, .5, 79), (3, 1.5, .5, 82), (4, 0, 1.5, 81), (4, 1.5, .5, 77),
+    (5, 0, .5, 74), (5, .5, .5, 73), (5, 1, .5, 74), (5, 1.5, .5, 81), (6, 0, .5, 79), (6, .5, .5, 82), (6, 1, .5, 79), (6, 1.5, .5, 74),
+    (7, 0, .5, 76), (7, .5, .5, 79), (7, 1, .5, 82), (7, 1.5, .5, 76), (8, 0, 1, 77), (8, 1, .5, 72), (8, 1.5, .5, 77),
 ]
-CHB = {1: "D", 2: "D", 3: "G", 4: "D", 5: "Bm", 6: "Em", 7: "A7", 8: "D"}
-CW = {"D": dict(oom=(38, 45), pah=[57, 62, 66]), "G": dict(oom=(43, 38), pah=[59, 62, 67]), "A7": dict(oom=(45, 40), pah=[57, 61, 67]),
-      "Em": dict(oom=(40, 47), pah=[55, 59, 64]), "Bm": dict(oom=(47, 42), pah=[59, 62, 66]), "Gm": dict(oom=(43, 38), pah=[58, 62, 67])}
-FC = {"D": [38, 57, 62, 66], "G": [43, 55, 59, 62], "A7": [45, 55, 61, 64], "Em": [40, 55, 59, 64], "Bm": [47, 54, 59, 62], "Gm": [43, 55, 58, 62],
-      "Dm": [38, 57, 62, 65], "Bb": [46, 53, 58, 62]}
+CHB = {1: "F", 2: "F", 3: "C7", 4: "F", 5: "Dm", 6: "Gm", 7: "C7", 8: "F"}
+CW = {"F": dict(oom=(41, 36), pah=[57, 60, 65]), "C7": dict(oom=(36, 43), pah=[58, 60, 64]), "Dm": dict(oom=(38, 45), pah=[57, 62, 65]), "Gm": dict(oom=(43, 38), pah=[58, 62, 67])}
+FC = {"F": [41, 57, 60, 65], "C7": [48, 55, 58, 64], "Dm": [38, 57, 62, 65], "Gm": [43, 55, 58, 62], "Bb": [46, 53, 58, 62], "Bbm": [46, 53, 58, 61], "Db": [49, 56, 61, 65], "A7": [45, 55, 61, 64]}
 S = T.shot_t
 SECTIONS = [
-    ("hook", 0.0, T.FLASH), ("dream", T.FLASH, S(3)[1]), ("store", *S(4)), ("tying", S(5)[0], S(6)[1]), ("plan", *S(7)),
-    ("launch", S(8)[0], S(9)[1]), ("why", *S(10)), ("pool", S(11)[0], S(12)[1]), ("climb", *S(13)), ("cold", S(14)[0], S(16)[1]),
-    ("down", *S(17)), ("gun", S(18)[0], S(19)[1]), ("sink", *S(20)), ("wires", S(21)[0], S(22)[1]), ("police", *S(23)),
-    ("law", S(24)[0], S(25)[1]), ("museum", S(26)[0], S(27)[1]), ("ending", S(28)[0], T.DUR),
+    ("hook", 0.0, T.FLASH), ("arrive", T.FLASH, S(2)[1]), ("idea", *S(3)), ("rope", S(4)[0], S(5)[1]), ("crowd", *S(6)), ("bottle", S(7)[0], S(8)[1]),
+    ("easy", *S(9)), ("tricks", S(10)[0], S(11)[1]), ("stove", *S(12)), ("heap", *S(13)), ("harry", S(14)[0], S(15)[1]), ("wobble", *S(16)), ("secret", *S(17)),
+    ("why", S(18)[0], S(19)[1]), ("fix", *S(20)), ("again", S(21)[0], S(22)[1]), ("break", S(23)[0], S(24)[1]), ("ending", S(25)[0], T.DUR),
 ]
 ALL = [1, 2, 3, 4, 5, 6, 7, 8]
 
 
 def theme(t0, bars, transpose=0, stretch=1.0):
-    ev = [(t0 + (bars.index(b) * 3 + beat) * Q * stretch, d * Q * stretch, m + transpose) for (b, beat, d, m) in THEME if b in bars]
+    ev = [(t0 + (bars.index(b) * 2 + beat) * Q * stretch, d * Q * stretch, m + transpose) for (b, beat, d, m) in THEME if b in bars]
     return sorted(ev)
 
 
@@ -90,25 +87,28 @@ def drum(b, t, m=38, vel=0.6):
     b.add("timpani", I.timpani(F(m), vel, _r()), t)
 
 
-def sparkle(b, t, notes=(81, 86, 90), vel=0.3, p=0.2):
+def sparkle(b, t, notes=(84, 89, 93), vel=0.3, p=0.2):
     for k, m in enumerate(notes):
         b.add("glock", I.glock(F(m), vel, _r()), t + 0.07 * k, p)
 
 
-def waltz(b, t0, t1, bars=ALL, vel=0.42, pah=0.3, brush=0.3, low="tuba"):
-    """oom-pah-pah under the theme's chords from t0 until t1 (a bar more is allowed; the caller cuts)"""
+def galop(b, t0, t1, bars=ALL, vel=0.42, pah=0.3, sn=0.3, low="tuba"):
+    """oom-pah, oom-pah under the theme's chords from t0 until t1 (a bar more is allowed; the caller cuts)"""
     k = 0
     while t0 + k * BAR < t1 - 0.05:
         c, t = CW[CHB[bars[k % len(bars)]]], t0 + k * BAR
-        if low == "tuba":
-            b.add("tuba", I.brass(F(c["oom"][k % 2]), 0.34, vel, _r(), "tuba"), t, -0.1)
-        else:
-            b.add("pluck", I.pluck(F(c["oom"][k % 2] + 12), vel, _r(), dur=0.7), t, -0.1)
-        for beat in (1, 2):
+        for h in (0, 1):
+            u = t + h * Q
+            if low == "tuba":
+                b.add("tuba", I.brass(F(c["oom"][h]), 0.2, vel * (1 - 0.1 * h), _r(), "tuba"), u, -0.1)
+            else:
+                b.add("pluck", I.pluck(F(c["oom"][h] + 12), vel, _r(), dur=0.4), u, -0.1)
             for j, m in enumerate(c["pah"]):
-                b.add("pah", I.brass(F(m), 0.16, pah * (1.0 if beat == 1 else 0.85), _r(), "horn", scoop=-12), t + beat * Q + 0.004 * j, 0.32 - 0.12 * j)
-            if brush:
-                b.add("snare", I.brush(brush, _r()), t + beat * Q, 0.05)
+                b.add("pah", I.brass(F(m), 0.11, pah, _r(), "horn", scoop=-12), u + Q / 2 + 0.004 * j, 0.32 - 0.12 * j)
+            if sn:
+                b.add("snare", I.brush(sn, _r()), u + Q / 2, 0.05)
+                if h:
+                    b.add("snare", I.brush(sn * 0.6, _r()), u + 0.75 * Q, 0.05)
         k += 1
     return t0 + k * BAR
 
@@ -118,8 +118,8 @@ def stab(b, t, notes, vel=0.4, fall=0.0, scoop=-6):
         b.add("stab", I.brass(F(mm), 0.45 if not fall else 0.6, vel, _r(), "stab", scoop=scoop, fall=fall), t, 0.0)
 
 
-def run_up(b, t0, t1, lo=62, n=16, vel=0.28, kind="pluck"):
-    """a D major scale climbing from t0 to t1"""
+def run_up(b, t0, t1, lo=65, n=16, vel=0.28, kind="pluck"):
+    """an F major scale climbing from t0 to t1"""
     sc = [0, 2, 4, 5, 7, 9, 11]
     for k in range(n):
         m, t = lo + 12 * (k // 7) + sc[k % 7], t0 + (t1 - t0) * k / n
@@ -135,196 +135,222 @@ def build():
     cue = lambda t, d: b.cues.append((t, d))
     A, Z = (lambda i: S(i)[0] + 0.04), (lambda i: S(i)[1] - 0.05)
 
-    # hook: the waltz is already floating
-    e = T.FLASH - 0.03
-    waltz(b, 0.0, e, [1, 2, 3], 0.44, 0.32, 0.32)
-    melody(b, "fife", before(theme(0.0, [1, 2, 3]), e - 0.15), 0.38, 0, "fife", 0.1)
-    b.add("cymbal", I.cymbal(0.2, _r()), fr(60))
-    sparkle(b, w("sky") - 0.04)
-    cut(b, e)
-    cue(0.0, "hook: the waltz on fife over oom-pah-pah, a cymbal as the picture opens to all the balloons, glock on 'sky'")
+    tune = lambda bars, t, e, **k: before(theme(t, bars, **k), e)
 
-    # dream and eye test: musicbox; a sour chord on "good"
-    t, g, e = T.FLASH + 0.05, w("good") - 0.06, Z(3)
-    pads(b, t, ["D", "G"], (g - t) / 2, 0.22, 0.4)
-    melody(b, "musicbox", before(theme(t, [5, 6, 7, 8], stretch=1.1), g - 0.1), 0.3, 0, "musicbox", 0.1)
-    sparkle(b, w("fly") - 0.04, (86, 90, 93))
-    cut(b, g)
-    stab(b, g, [38, 50, 53, 56], 0.34, fall=2.0)
-    cut(b, e)
-    cue(t, "dream: the tune on musicbox, glock on 'fly', a falling sour stab on 'good enough'")
-
-    # store: pluck bass and brushes
-    t, e = A(4), Z(4)
-    waltz(b, t, e, [1, 2, 3, 4], 0.42, 0.22, 0.26, "pluck")
-    plucks(b, before(theme(t, [1, 2, 3, 4], -0), e), 0.36)
-    stab(b, w("balloons") - 0.04, [50, 57, 62, 66], 0.32)
-    cut(b, e)
-    cue(t, "store: the tune on pluck over brushes, a small chord on 'balloons'")
-
-    # tying: the band grows balloon by balloon
-    t, tt_, t2, e = A(5), w("taller") - 0.05, w("tied") - 0.05, Z(6)
-    pads(b, t, ["A7"], tt_ - t, 0.22, 0.2)
-    sparkle(b, tt_, (78, 81, 86, 90))
-    pads(b, tt_, ["D"], t2 - tt_, 0.22, 0.2)
-    waltz(b, t2, e, [5, 6, 7, 8], 0.46, 0.34, 0.34)
-    horn(b, before(theme(t2, [5, 6, 7, 8]), e), 0.4, -12)
-    run_up(b, t2, t2 + 1.4, 62, 14, 0.28)
-    stab(b, w("jeep") - 0.04, [38, 50, 57, 62, 66], 0.36)
-    cut(b, e)
-    cue(t2, "tying: the full waltz with horn, a scale climbing as the balloons join, a chord on 'Jeep'")
-
-    # plan: lazy and content
-    t, e = A(7), Z(7)
-    waltz(b, t, e, [1, 2, 3, 4], 0.34, 0.2, 0.2, "pluck")
-    melody(b, "vibes", before(theme(t, [1, 2, 3, 4]), e), 0.32, 0, "vibes")
-    cut(b, e)
-    cue(t, "plan: a lazy vibes waltz")
-
-    # rope and launch: a held tremble, silence on the snap, then everything goes up
-    ts, t9, e = w("snapped") - 0.05, A(9), Z(9)
-    roll(b, A(8), ts - 0.03, 0.06, 0.34)
+    # hook: the galop in full swing, a dead stop on "tightrope", then a high tremble
+    ts, e = w("tightrope") - 0.05, T.FLASH - 0.03
+    galop(b, 0.0, ts, [1, 2], 0.46, 0.34, 0.36)
+    melody(b, "fife", tune([1, 2], 0.0, ts - 0.1), 0.4, 0, "fife", 0.1)
     cut(b, ts)
-    waltz(b, t9, e, [5, 7, 8], 0.5, 0.38, 0.4)
-    melody(b, "fife", before(theme(t9, [5, 7, 8]), e), 0.4, 0, "fife", 0.1)
-    run_up(b, t9, t9 + 1.3, 62, 20, 0.34)
-    b.add("cymbal", I.cymbal(0.24, _r()), t9)
-    drum(b, t9, 38, 0.6)
+    stab(b, ts, [41, 53, 57, 60, 65], 0.42)
+    pads(b, ts + 0.3, ["Db", "C7"], (e - ts - 0.3) / 2, 0.3, 0.2)
+    sparkle(b, w("high") - 0.04, (84, 85, 84, 88), 0.24)
     cut(b, e)
-    cue(ts, "launch: a snare tremble, silence when the rope snaps, then the band and a racing scale")
+    cue(0.0, "hook: the galop on fife, a chord on 'tightrope', then dizzy pads and glock as the camera opens")
 
-    # why: clear and soft
-    t, tp, e = A(10), w("shoves") - 0.05, Z(10)
-    pads(b, t, ["D", "Em", "A7"], (tp - t) / 3, 0.24, 0.5)
-    ostinato(b, t, tp, [62, 69, 74, 64, 71, 76], 0.24)
-    stab(b, tp, [38, 50, 57, 62], 0.32)
-    pads(b, tp, ["G"], e - tp, 0.26, 0.2)
-    run_up(b, tp + 0.05, e, 67, 9, 0.28)
+    # arrive: the tune at a stroll on vibes, plucked bass
+    t, e = T.FLASH + 0.05, Z(2)
+    galop(b, t, w("waterfalls") - 0.1, ALL, 0.36, 0.2, 0.22, "pluck")
+    melody(b, "vibes", tune(ALL, t, w("waterfalls") - 0.1), 0.32, 0, "vibes")
+    cut(b, w("waterfalls") - 0.06)
+    pads(b, w("waterfalls") - 0.04, ["Bb"], e - w("waterfalls"), 0.34, 0.1)
+    b.add("cymbal", I.cymbal(0.24, _r()), w("waterfalls") - 0.04)
     cut(b, e)
-    cue(t, "why: pads and a slow pluck figure, a push chord on 'shoves', a run upward")
+    cue(t, "arrive: vibes over plucks; a wide chord and a cymbal for the falls")
 
-    # pool and beach balls
-    t, tg, t2, e = A(11), w("go") - 0.05, A(12), Z(12)
-    waltz(b, t, w("under"), [1, 2], 0.36, 0.22, 0.24, "pluck")
-    plucks(b, before(theme(t, [1, 2, 3]), w("under")), 0.34)
-    cut(b, w("under") - 0.02)
-    roll(b, w("under") + 0.1, tg - 0.03, 0.05, 0.3)
+    # idea
+    t, tw, e = A(3), w("wanted") - 0.05, Z(3)
+    pads(b, t, ["F", "Gm"], (tw - t) / 2, 0.24, 0.4)
+    horn(b, tune([5, 6], t, tw, stretch=1.5), 0.3, -12, 0.0, "soft")
+    cut(b, tw)
+    melody(b, "glock", tune([1, 2], tw + 0.1, e), 0.3, 0, "glock", 0.1)
+    cut(b, e)
+    cue(t, "idea: soft horn for the view, the galop tune on glock when he has his idea")
+
+    # rope and pole: a pull that gives, then the band grows; one held note for the height
+    t, tg, tx, t5, e = A(4), w("gorge") - 0.05, w("sixteen") - 0.05, A(5), Z(5)
+    roll(b, t, tg - 0.03, 0.06, 0.3)
+    ostinato(b, t, tg - 0.1, [41, 48, 53, 48], 0.3, Q / 2)
     cut(b, tg)
-    stab(b, tg, [50, 57, 62, 66, 74], 0.4)
-    waltz(b, t2, e, [7, 8], 0.46, 0.34, 0.34)
-    melody(b, "fife", before(theme(t2, [7, 8]), e), 0.38, 0, "fife", 0.1)
-    sparkle(b, w("beachballs") - 0.04)
-    cut(b, e)
-    cue(t, "pool: pluck waltz, it holds its breath under water, a bright chord on 'go'; the band for forty-two beach balls")
-
-    # climb: up a key
-    t, tt_, e = A(13), w("thenten") - 0.06, Z(13)
-    waltz(b, t, tt_, [1, 2], 0.42, 0.3, 0.3)
-    horn(b, before(theme(t, [1, 2]), tt_), 0.36, -12)
-    cut(b, tt_)
-    pads(b, tt_, ["Bb", "D"], (e - tt_) / 2, 0.3, 0.2)
-    run_up(b, tt_, e - 0.1, 70, 9, 0.22, "glock")
-    cut(b, e)
-    cue(t, "climb: horn waltz, then an open B flat to D as he comes out above the clouds")
-
-    # cold, pilots, jet
-    t, t2, t3, e = A(14), A(15), w("aman") - 0.05, Z(16)
-    for k in range(int((t2 - t) / (Q / 2))):
-        b.add("glock", I.glock(F([86, 89, 88, 93][k % 4]), 0.14, _r()), t + k * Q / 2, 0.3 * np.sin(k))
-    pads(b, t, ["Dm"], t2 - t, 0.2, 0.3)
-    cut(b, t2 - 0.04)
-    ostinato(b, t2, t3 - 0.1, [50, 57, 62], 0.3, Q)
-    cut(b, t3)
-    stab(b, w("chair4") - 0.04, [50, 57, 62, 66], 0.36)
-    cut(b, e)
-    cue(t, "cold: a shivering glock over D minor; a stiff pluck for the pilots, a pause for 'a man in a', a chord on 'chair'")
-
-    # only one way down
-    t, ti, e = A(17), w("balloons2") - 0.05, Z(17)
-    pads(b, t, ["Gm", "Dm"], (ti - t) / 2, 0.24, 0.4)
-    b.add("tuba", I.brass(F(38), 0.7, 0.3, _r(), "tuba", scoop=-30, fall=3.0), w("down") - 0.03, -0.1)
-    cut(b, ti)
-    sparkle(b, ti, (81, 85, 88, 93), 0.34)
-    pads(b, ti, ["A7"], e - ti, 0.24, 0.1)
-    cut(b, e)
-    cue(t, "down: minor pads, a sagging tuba on 'down', an idea on 'balloons'")
-
-    # the pellet gun: tiptoe, stops for each pop; the tune when it works; silence for the dropped gun
-    t, e1, t2, td, e = A(18), w("carefully") + fr(6), A(19), w("dropped") - 0.05, Z(19)
-    ostinato(b, t, e1 - 0.05, [50, 57, 53, 57, 50, 56], 0.32, Q)
-    cut(b, e1)
-    ostinato(b, e1 + 0.45, w("popping") - 0.1, [62, 65, 69], 0.26, Q)
-    cut(b, w("popping") - 0.06)
-    waltz(b, t2, td, [1, 2], 0.42, 0.3, 0.3)
-    melody(b, "fife", before(theme(t2, [1, 2]), td), 0.36, 0, "fife", 0.1)
-    cut(b, td)
-    stab(b, w("gun2") - 0.02, [38, 50, 53, 56], 0.3, fall=3.0)
-    cut(b, e)
-    cue(t, "gun: tiptoe pluck with holes for the pops, the waltz on 'it worked', dead stop on 'dropped'")
-
-    # sinking: the tune slow and low
-    t, e = A(20), Z(20)
-    pads(b, t, ["D", "G", "Em", "A7"], (e - t) / 4, 0.24, 0.5)
-    horn(b, before(theme(t, [1, 2, 3, 4], stretch=1.25), e), 0.32, -12, 0.0, "soft")
-    cut(b, e)
-    cue(t, "sink: the tune slow on soft horn")
-
-    # wires and the dark room
-    t, tz, t2, td, e = A(21), w("power") - 0.07, A(22), w("dark") - 0.07, Z(22)
-    roll(b, t, tz - 0.03, 0.06, 0.34)
-    cut(b, tz)
-    stab(b, tz + 0.02, [38, 44, 50, 56], 0.36)
-    cut(b, t2 - 0.06)
-    waltz(b, t2, td, [1, 2], 0.3, 0.2, 0.2, "pluck")
-    cut(b, td)
-    cue(t, "wires: a snare tremble into the sparks; a parlour waltz that dies when the lights go out")
-
-    # police
-    t, tp, e = A(23), w("thepolice") - 0.06, Z(23)
-    plucks(b, before(theme(t, [5, 6, 7, 8]), tp), 0.36)
-    waltz(b, t, tp, [5, 6, 7, 8], 0.32, 0.2, 0.2, "pluck")
-    cut(b, tp)
-    for k, m in enumerate((38, 37, 38)):
-        b.add("tuba", I.brass(F(m), 0.24, 0.32, _r(), "tuba", scoop=-16), w("waiting") - 0.04 + k * Q, -0.1)
-    cut(b, e)
-    cue(t, "police: the tune on pluck, silence, three low tuba steps on 'waiting'")
-
-    # the law: a pompous tuba; the fine
-    t, t2, t3, e = A(24), w("theyjust") - 0.05, A(25), Z(25)
-    horn(b, before(theme(t, [1, 2, 3, 4], stretch=1.1), t2), 0.32, -24)
-    waltz(b, t, t2, [1, 2, 3, 4], 0.34, 0.18, 0.0)
-    cut(b, t2)
-    ostinato(b, t2, w("which") - 0.1, [50, 53, 57, 56, 53, 50], 0.28, Q * 0.75)
-    cut(b, w("which") - 0.06)
-    stab(b, w("fined") - 0.04, [38, 50, 53, 56], 0.34, fall=1.0)
-    ostinato(b, w("fifteen"), e, [62, 66, 69], 0.28, Q)
-    cut(b, e)
-    cue(t, "law: the tune pompous and low, a puzzled pluck through the law books that stops on 'which', a stab on 'fined'")
-
-    # museum and reporters
-    t, t2, tq, e = A(26), A(27), w("he2") - 0.06, Z(27)
-    pads(b, t, ["D", "A7"], (t2 - t) / 2, 0.26, 0.3)
-    horn(b, before(theme(t, [5, 6, 7, 8]), t2), 0.38, -12)
-    sparkle(b, w("smithsonian") - 0.04, (81, 86, 90, 93), 0.32)
-    waltz(b, t2, tq, [1, 2], 0.36, 0.24, 0.24, "pluck")
-    cut(b, tq)
-    pads(b, tq + 0.1, ["G", "A7"], (e - tq) / 2, 0.2, 0.4)
-    cut(b, w("around") + 0.1)
-    cue(t, "museum: noble horn, glock on 'Smithsonian'; a light waltz for the reporters, pads under his answer, silence after 'around'")
-
-    # ending: the waltz home
-    t, tx, d = A(28), w("exactly") - 0.08, w("flew2") + 0.34
-    melody(b, "vibes", before(theme(t, [1, 2, 3, 4]), tx), 0.3, 0, "vibes")
-    waltz(b, t, tx, [1, 2, 3, 4], 0.36, 0.24, 0.24, "pluck")
+    galop(b, tg, tx, ALL, 0.44, 0.32, 0.32)
+    horn(b, tune(ALL, tg, tx), 0.38, -12)
     cut(b, tx)
-    waltz(b, tx, d + 0.1, [7, 8], 0.46, 0.34, 0.34)
-    melody(b, "fife", before(theme(tx, [7]), d - 0.05), 0.4, 0, "fife", 0.1)
-    cut(b, d + 0.3)
-    for m in (50, 57, 62, 66):
-        b.add("pluck", I.pluck(F(m), 0.46, _r(), dur=1.0), d + 0.36, 0.0)
-    b.add("tuba", I.brass(F(38), 0.4, 0.42, _r(), "tuba", scoop=-16), d + 0.36, -0.1)
-    sparkle(b, d + 0.4, (86, 90, 93))
-    cue(t, "ending: vibes, then the full waltz as the picture opens, a warm D major button after 'flew'")
+    pads(b, tx, ["Dm"], t5 - tx - 0.05, 0.3, 0.1)
+    b.add("tuba", I.brass(F(38), 0.9, 0.3, _r(), "tuba", scoop=-20, fall=4.0), tx, -0.1)
+    cut(b, t5 - 0.05)
+    plucks(b, tune([1, 2], t5, w("pole") - 0.1), 0.36)
+    stab(b, w("pole") - 0.04, [53, 57, 60, 65], 0.32)
+    cut(b, e)
+    cue(t, "rope: a snare pull, the band when it goes tight, a falling tuba for the height; plucks and a small chord for the pole")
+
+    # crowd
+    t, e = A(6), Z(6)
+    galop(b, t, w("watch") - 0.05, [5, 6], 0.46, 0.36, 0.4)
+    melody(b, "fife", tune([5, 6], t, w("watch") - 0.1), 0.38, 0, "fife", 0.1)
+    cut(b, w("watch") - 0.05)
+    roll(b, w("watch"), e, 0.05, 0.2)
+    cut(b, e)
+    cue(t, "crowd: the full band, then a held snare as they watch")
+
+    # bottle and drink: lazy vibes, plucks going down and up the line
+    t, tl, tp, tb, t8, e = A(7), w("lowered") - 0.05, w("pulled") - 0.3, w("bottle") - 0.05, A(8), Z(8)
+    melody(b, "vibes", tune([1, 2, 3, 4], t, tl), 0.32, 0, "vibes")
+    galop(b, t, w("sat") - 0.1, [1, 2], 0.34, 0.2, 0.2, "pluck")
+    n = 14
+    for k in range(n):
+        b.add("pluck", I.pluck(F(84 - k * 2 + (k % 2)), 0.3, _r(), dur=0.4), tl + k * (tp - tl) / n, 0.3)
+    run_up(b, tp, tb, 65, 7, 0.32)
+    stab(b, tb, [53, 57, 60, 65], 0.36)
+    pads(b, t8, ["F"], w("strolled") - 0.1 - t8, 0.24, 0.1)
+    cut(b, w("strolled") - 0.08)
+    galop(b, w("strolled") - 0.05, e, [1, 2], 0.42, 0.3, 0.3)
+    melody(b, "fife", tune([1, 2], w("strolled") - 0.05, e), 0.38, 0, "fife", 0.1)
+    cut(b, e)
+    cue(t, "bottle: vibes, plucks that walk down the line and back up, a chord on 'bottle'; the galop when he strolls on")
+
+    # too easy: the tune yawns
+    t, e = A(9), Z(9)
+    galop(b, t, w("too") - 0.1, [5], 0.38, 0.26, 0.26)
+    cut(b, w("too") - 0.1)
+    for (dt, m) in ((0.0, 65), (0.28, 64), (0.56, 62)):
+        b.add("horn", I.brass(F(m - 12), 0.32, 0.34, _r(), "horn", scoop=-10, fall=1.5), w("too") - 0.02 + dt, 0.0)
+    cut(b, e)
+    cue(t, "easy: a bar of galop, then a yawning horn on 'too easy'")
+
+    # blindfold and wheelbarrow
+    t, tb, t11, tw, e = A(10), w("blindfolded") - 0.05, A(11), w("wheelbarrow") - 0.05, Z(11)
+    ostinato(b, t, tb - 0.05, [53, 56, 60, 56], 0.3, Q / 2)
+    cut(b, tb)
+    stab(b, tb, [41, 53, 56, 60], 0.32)
+    melody(b, "vibes", tune([5], tb + 0.35, t11), 0.3, 0, "vibes")
+    cut(b, t11 - 0.05)
+    galop(b, t11, tw, [1, 2], 0.42, 0.3, 0.3)
+    plucks(b, tune([1, 2], t11, tw), 0.36)
+    stab(b, tw, [53, 57, 60, 65], 0.34)
+    cut(b, e)
+    cue(t, "tricks: tiptoe plucks, a minor chord on 'blindfolded', the galop on plucks behind the wheelbarrow")
+
+    # stove
+    t, tv, tf, tm, to, e = A(12), w("stove") - 0.05, w("fire") - 0.05, w("made") - 0.05, w("omelette2") - 0.05, Z(12)
+    for k, m in enumerate((41, 40, 39, 38)):
+        b.add("tuba", I.brass(F(m), 0.2, 0.36, _r(), "tuba", scoop=-16), t + k * (tv - t) / 4, -0.1)
+    cut(b, tv)
+    drum(b, tv, 41, 0.6)
+    roll(b, tv + 0.25, tf - 0.03, 0.05, 0.3)
+    cut(b, tf)
+    run_up(b, tf, to, 65, 14, 0.34)
+    pads(b, tf, ["C7"], to - tf, 0.24, 0.1)
+    cut(b, to)
+    stab(b, to, [41, 53, 57, 60, 65], 0.42)
+    sparkle(b, to + 0.05)
+    cut(b, e)
+    cue(t, "stove: heavy tuba steps, a drum on 'stove', a scale climbing from the fire to a big chord on 'omelette'")
+
+    # nothing left to carry
+    t, tc, e = A(13), w("carry") - 0.05, Z(13)
+    plucks(b, tune([5, 6], t, tc), 0.32)
+    galop(b, t, tc, [5, 6], 0.32, 0.18, 0.18, "pluck")
+    cut(b, tc)
+    pads(b, tc, ["Db"], e - tc, 0.26, 0.05)
+    cut(b, e)
+    cue(t, "heap: plucks that stop on 'carry' with a sly chord")
+
+    # manager, Harry
+    t, tm, t2, e = A(14), w("manager") - 0.05, A(15), Z(15)
+    roll(b, t, tm - 0.02, 0.05, 0.26)
+    cut(b, tm)
+    stab(b, tm, [41, 47, 53, 56, 62], 0.4)
+    cut(b, t2 - 0.05)
+    galop(b, t2, e, [5, 6, 7, 8], 0.36, 0.22, 0.2, "pluck")
+    horn(b, tune([5, 6, 7, 8], t2, e), 0.32, -12, 0.0, "soft")
+    cut(b, e)
+    cue(t, "harry: a crooked chord on 'manager'; a careful galop on soft horn")
+
+    # wobble: the band slips twice
+    t, tw, t2, e = A(16), w("wobble") - 0.05, w("wobble2") - 0.05, Z(16)
+    ostinato(b, t, tw - 0.1, [53, 56, 59, 56], 0.28, Q / 2)
+    pads(b, t, ["Bbm"], tw - t, 0.2, 0.3)
+    cut(b, tw)
+    for k, tt0 in enumerate((tw, t2)):
+        for m in (53, 56, 59):
+            b.add("stab", I.brass(F(m - k), 0.5, 0.32, _r(), "stab", scoop=30, fall=2.5), tt0, 0.0)
+        b.add("tuba", I.brass(F(41 - k), 0.45, 0.34, _r(), "tuba", scoop=40, fall=3.0), tt0, -0.1)
+    cut(b, e)
+    cue(t, "wobble: nervous plucks, silence, two sliding chords on the two wobbles")
+
+    # the secret
+    t, e = A(17), Z(17)
+    pads(b, t, ["Bb", "C7"], (w("pole2") - t) / 2, 0.26, 0.3)
+    stab(b, w("pole2") - 0.04, [53, 57, 60, 65], 0.34)
+    sparkle(b, w("secret") - 0.04)
+    cut(b, e)
+    cue(t, "secret: two open pads, glock on 'secret', a chord on 'pole'")
+
+    # why: pencil fast, broom slow, weights
+    t, tf, t2, t3, tm, e = A(18), w("falls") - 0.2, fr(T.W["broom"] - 6), A(19), w("middle") - 0.05, Z(19)
+    ostinato(b, t, tf, [65, 69, 72, 77], 0.26, Q / 2)
+    cut(b, tf)
+    for k, m in enumerate((84, 80, 77, 74, 71)):
+        b.add("glock", I.glock(F(m), 0.3, _r()), tf + 0.05 * k, 0.2)
+    cut(b, t2 - 0.05)
+    pads(b, t2, ["Dm", "Gm", "C7"], (t3 - t2) / 3, 0.24, 0.5)
+    ostinato(b, t2, t3 - 0.1, [53, 60, 65, 60], 0.24, Q)
+    ostinato(b, t3, tm, [77, 74, 72, 69, 65, 69, 72, 74], 0.24, Q / 4)
+    cut(b, tm)
+    horn(b, tune([1, 2], tm, e, stretch=1.4), 0.3, -24, 0.0, "soft")
+    pads(b, tm, ["C7"], e - tm, 0.22, 0.2)
+    cut(b, e)
+    cue(t, "why: quick plucks and a tumble for the pencil, slow ones for the broom; fast figures for the near weights, a low slow horn for the far ones")
+
+    # time to fix it
+    t, tw, tf, e = A(20), w("wobbled") - 0.1, w("fix") - 0.05, Z(20)
+    galop(b, t, tw, [1, 2, 3], 0.36, 0.22, 0.22, "pluck")
+    melody(b, "vibes", tune([1, 2, 3], t, tw), 0.3, 0, "vibes")
+    cut(b, tw)
+    pads(b, tw, ["Bbm", "F"], (tf - tw) / 2, 0.28, 0.3)
+    stab(b, tf, [53, 57, 60, 65], 0.36)
+    cut(b, e)
+    cue(t, "fix: vibes galop, a slow leaning chord that comes back to F on 'fix'")
+
+    # again and again
+    t, th, e = A(21), w("house") - 0.05, Z(22)
+    galop(b, t, th, ALL, 0.46, 0.34, 0.36)
+    melody(b, "fife", tune(ALL, t, w("never") - 0.05), 0.38, 0, "fife", 0.1)
+    horn(b, tune(ALL, t, th), 0.34, -12)
+    cut(b, th)
+    stab(b, th, [41, 53, 57, 60, 65], 0.38)
+    sparkle(b, th + 0.04)
+    cut(b, e)
+    cue(t, "again: the whole band; a warm chord on 'House'")
+
+    # breakfast goes down; nobody tipped
+    t, tl, t2, tt_, e = A(23), w("lowered2") - 0.05, A(24), w("tipped") - 0.05, Z(24)
+    galop(b, t, tl, [5, 6], 0.34, 0.2, 0.2, "pluck")
+    melody(b, "vibes", tune([5, 6], t, tl), 0.32, 0, "vibes")
+    cut(b, tl)
+    n = 14
+    for k in range(n):
+        b.add("glock", I.glock(F(96 - 2 * k + (k % 2)), 0.22, _r()), tl + k * (w("boat2") - tl) / n, 0.2)
+    stab(b, w("boat2") - 0.04, [53, 57, 60, 65], 0.3)
+    cut(b, t2 - 0.05)
+    plucks(b, tune([1, 2], t2, tt_ - 0.05), 0.32)
+    cut(b, tt_)
+    b.add("tuba", I.brass(F(36), 0.3, 0.36, _r(), "tuba", scoop=-16, fall=3.0), tt_ + 0.02, -0.1)
+    cut(b, e)
+    cue(t, "breakfast: vibes, glock walking down with the pan, plucks; one flat tuba note on 'tipped'")
+
+    # ending: he never did
+    t, tx, d = A(25), w("never2") - 0.1, w("did") + 0.24
+    galop(b, t, tx, [5, 6], 0.36, 0.22, 0.24, "pluck")
+    melody(b, "vibes", tune([5, 6], t, tx), 0.32, 0, "vibes")
+    cut(b, tx)
+    for m in (41, 53, 57, 60, 65):
+        b.add("stab", I.brass(F(m), 0.3, 0.4, _r(), "stab", scoop=-6), d, 0.0)
+    b.add("tuba", I.brass(F(36), 0.16, 0.4, _r(), "tuba", scoop=-10), d + Q / 2 + 0.1, -0.1)
+    b.add("tuba", I.brass(F(41), 0.4, 0.44, _r(), "tuba", scoop=-16), d + Q + 0.1, -0.1)
+    stab(b, d + Q + 0.1, [53, 57, 60, 65], 0.4)
+    sparkle(b, d + Q + 0.12)
+    cue(t, "ending: vibes, a breath held on 'never', then the tidy oom-pah button after 'did'")
     end = np.ones(N)
     a = ns(T.DUR - 0.2)
     end[a:] = np.linspace(1, 0, N - a) ** 1.5
