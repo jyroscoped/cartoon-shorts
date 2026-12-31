@@ -14,7 +14,7 @@ const WEAV = (v: number) => who(710 + v, { jacket: ["#c86a3a", "#4f8a6a", "#b048
 const KINDW = who(716, { jacket: "#e0a83a", pants: "#4a5a72", boots: "#3a2a20", hat: "hair", hair: "#8a4a2a", dress: "#e0a83a", buttons: "#c8503c", skin: SKINS[3] }, "kindw");
 const FOLK: Who[] = Array.from({ length: 12 }, (_, v) => who(1500 + v, { jacket: ["#c8503c", "#3f74b8", "#5f9a5a", "#e0a83a", "#8a5a9a", "#d98a5a"][v % 6], pants: ["#4a4658", "#5a4a3a", "#4a5a72"][v % 3], boots: "#3a2a20", hat: v % 3 === 1 ? "cap" : "hair", cap: ["#3a4a6a", "#c0453a", "#6a5a3a", "#4f7a4a"][v % 4], hair: ["#3a2a20", "#b5652a", "#e0c06a", "#5a3b2a", "#8a8078"][v % 5], skin: SKINS[v % 4], ...(v % 4 === 2 ? { dress: ["#c25a7a", "#5a8fc2", "#d9a441"][v % 3] } : {}), ...(v % 5 === 3 ? { moustache: "#5a3a26" } : {}) } as Outfit, `vfolk${v}`));
 const TOT = who(730, { jacket: "#f0c23a", pants: "#4a7ab8", boots: "#f4f1ea", hat: "hair", hair: "#b5652a", fringe: 0.2, build: "kid", skin: SKINS[1] }, "tot");
-const ASTRO = who(740, { jacket: "#f4f6f8", pants: "#565c74", boots: "#c8ced8", hat: "hair", hair: "#5a3b2a", buttons: HOOKC, belt: "#c8ced8", skin: SKINS[0], build: "stout" }, "astro");
+const ASTRO = who(740, { jacket: "#f4f6f8", arm: "#3a3f58", pants: "#565c74", boots: "#c8ced8", hat: "hair", hair: "#5a3b2a", buttons: HOOKC, belt: "#c8ced8", skin: SKINS[0], build: "stout" }, "astro");
 
 type Hand = NonNullable<FrontOpts["hands"]>[number];
 const H = (side: -1 | 1, x: number, y: number, id?: string, draw?: Held, elbow?: [number, number]): Hand => ({ side, at: [q(x, 2), q(y, 60)], id, draw, elbow });
@@ -24,7 +24,7 @@ const pop = (f: number, f0: number, n = 8) => q(easeO((f - f0) / n), 20);
 const dog = (out: Stage, cam: CamInfo, at: V3, t: number, o: DogOpts, m: { mirror?: boolean; scale?: number; roll?: number; noBlob?: boolean } = {}) => {
   const d = Math.hypot(cam.pos.x - at[0], cam.pos.y - at[1] - 0.5, cam.pos.z - at[2]), k = d < 3.4 ? 3 : d < 7 ? 1.8 : 0.8, o2: DogOpts = { blink: lidAt(t, 77), ...o };
   for (const key of ["wag", "phase", "tilt", "scratch", "ear"] as const) if (o2[key] !== undefined) o2[key] = q(o2[key]!, key === "phase" ? 16 : 10);
-  const p = { key: `dog|${JSON.stringify(o2)}`, draw: (pen: Parameters<typeof drawDog>[0]) => drawDog(pen, o2), x: at[0], y: at[1], z: at[2], scale: m.scale ?? 1, mirror: m.mirror, roll: m.roll, size: [600 * k, 1000 * k, k] as [number, number, number] };
+  const p = { key: `dog|${JSON.stringify(o2)}`, draw: (pen: Parameters<typeof drawDog>[0]) => drawDog(pen, o2), x: at[0], y: at[1] + 0.035 * (m.scale ?? 1), z: at[2], scale: m.scale ?? 1, mirror: m.mirror, roll: m.roll, size: [600 * k, 1000 * k, k] as [number, number, number] };
   out.places.push(p); if (!m.noBlob) blob(out, at[0], at[1], at[2], 1.25 * (m.scale ?? 1));
 };
 /** burrs stuck on somebody's clothes: [dx, dy] metres from the feet */
@@ -163,12 +163,12 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
     case "words": man(out, cam, OLD, S([0, 0, -0.1]), t, f >= W.hook2 - 2 ? "laugh" : "grin", { look: 0, hands: [H(-1, -52, 0.3), H(1, 52, 0.3)] }, [W.hook2]); if (f >= W.hook2 - 2) spark(out, cam, f, W.hook2 - 2, S([0.02, 1.2, 0.95]), 0.36); break;
     case "moon": {
       const hop = 0.42 * Math.abs(Math.sin((f - 1758) * 0.085)), at = MO([-0.1 + 0.006 * (f - 1763), hop, 0]);
-      add(out, cam, ASTRO, at, { mode: "stand", expr: f >= W.moon ? "laugh" : "grin", blink: lidAt(t, 740), look: 0, hands: [H(1, 60, -0.25, "pack", pack, [70, 0.15]), H(-1, -62, 0.0)] }, { near: 1.4, noBlob: true, roll: 0.05 * Math.sin(f * 0.1) }); blob(out, at[0], MOON[1], at[2], 1.1, 0.8);
+      add(out, cam, ASTRO, at, { mode: "stand", expr: f >= W.moon ? "laugh" : "grin", blink: lidAt(t, 740), look: 0, hands: [H(1, 84, 0.2, "pack", pack), H(-1, -62, 0.0)] }, { near: 1.4, noBlob: true, roll: 0.05 * Math.sin(f * 0.1) }); blob(out, at[0], MOON[1], at[2], 1.1, 0.8);
       fxAt(out, "helmet", 600, 600, fxHelmet, off(cam, at, 0, 1.34, 0.1), 0.92);
       break;
     }
     case "nasa": {
-      const spots: [number, number, number][] = [[-0.95, -0.8, 1], [1.0, -0.9, 3], [-0.45, -1.7, 5], [0.62, -1.9, 0], [-1.35, -2.4, 7], [1.5, -2.5, 8], [0.05, -2.8, 9], [-0.9, -3.4, 10], [0.95, -3.5, 11]];
+      const spots: [number, number, number][] = [[-0.95, -0.8, 1], [1.0, -0.9, 3], [-0.45, -1.7, 5], [0.62, -1.9, 0], [-1.35, -2.4, 7], [1.5, -2.5, 8], [0.05, -2.8, 9], [-2.45, -3.4, 10], [0.95, -3.5, 11]];
       spots.forEach(([x, z, v], k) => man(out, cam, FOLK[v], HI([x, 0.03 * Math.abs(Math.sin(t * 8 + k)), z]), t, k % 2 ? "laugh" : "grin", { look: k % 2 ? -0.5 : 0.5, hands: [H(-1, -44, -0.85 - 0.1 * Math.sin(t * 11 + k)), H(1, 44, -0.85 + 0.1 * Math.sin(t * 11 + k))] }));
       man(out, cam, OLD, HI([0.24, 0, 0.1]), t, f >= W.nasa - 2 ? "stern" : "neutral", { look: 0, hands: [H(-1, 14, 0.22), H(1, -14, 0.3)] }, [W.nasa]); dog(out, cam, HI([-0.52, 0, 0.55]), t, { view: "front", wag: 0, burrs: 0, expr: f >= W.nasa - 2 ? "fed" : "calm", old: true });
       break;

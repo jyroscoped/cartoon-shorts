@@ -51,7 +51,7 @@ const front = (p: Pen, o: DogOpts) => {
   FRONT.slice(0, o.burrs ?? 0).filter((b) => b[1] < 745).forEach(([x, y, r], k) => burr(p, x, y, r, k));
   g.restore();
   FRONT.slice(0, o.burrs ?? 0).filter((b) => b[1] >= 745).forEach(([x, y, r], k) => burr(p, x, y, r, k + 0.3));
-  if (sc !== undefined) { limb(p, [[372, 930], [452, 880], [470, 800], [424 + 12 * sc, 738 + 16 * sc]], 34, COAT); p.ell(418 + 12 * sc, 730 + 16 * sc, 27, 21, CREAM, OL * 0.9); }
+  if (sc !== undefined) { p.ell(398, 916, 60, 50, COAT, OL); limb(p, [[420, 896], [474, 862], [482, 796], [424 + 12 * sc, 738 + 16 * sc]], 34, COAT); p.ell(400, 914, 48, 38, COAT, 0); p.ell(418 + 12 * sc, 730 + 16 * sc, 27, 21, CREAM, OL * 0.9); }
 };
 
 const side = (p: Pen, o: DogOpts) => {
