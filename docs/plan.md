@@ -23,15 +23,21 @@ One short uses a whole session's context, so a batch runs as a queue file plus o
 
 Where branches and files live: "Where things live" in AUTOMATE.md.
 
+**Backlog cap (every mode).** COUNT is at most 6 minus the shorts that are finished or queued but not yet public. If that
+is 0 or less, still do Phase R, then plan nothing: catch up uploads, thumbnails and records, end the run and say so. If
+the cap lowers COUNT, say so in `BATCH.md`.
+
 1. Phase 0 once (AUTOMATE.md), then Phase R (`docs/review.md`). Then Phase 1 with `suggest <COUNT + 3>`: pick COUNT topics
    that differ in era, place and physics (no two shorts on the same mechanism), and show the table. Never repeat a
    topic or mechanism already in `shorts/*/SCRIPT.md` or `batches/*.md`. Only `confirmed`/`implemented` patterns in
-   `analytics/PATTERNS.md` may steer the choice. For `watching` and `candidate` patterns, make the batch vary on that
-   feature (e.g. mixed hook types) so the next reviews can test it.
+   `analytics/PATTERNS.md` may steer the choice. If a pattern is `testing`, alternate that one feature
+   short by short in the batch and keep the rest as usual.
 2. Phase 2 for every chosen topic: write `shorts/<name>/SCRIPT.md` for each (facts + sources + script, word count).
    STOP once for all scripts together in `two-stops` mode (approve, edit, or swap a topic). `<name>` is one short
    lowercase word that is not already a folder in `shorts/`.
 3. On `claude/cartoon-short`: if `BATCH.md` exists and every row is `done` or `failed`, `git mv` it to
    `batches/<its plan date>.md`. Write the new `BATCH.md`: Phase 0 notes, the topic table, a script table, and a
    queue with one row per short: `| # | name | title | composition | branch | status |`, status `todo`.
+   Status is exactly one of `todo`, `building`, `building-2`, `done`, `failed` (a short note in brackets may follow `done`
+   or `failed`). Notes such as "approved by score" go above the table, never in it: a build only takes `todo` rows.
    Commit and push.

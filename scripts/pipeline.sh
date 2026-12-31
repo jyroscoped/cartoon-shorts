@@ -55,7 +55,7 @@ beat)
 unlock)
   rm -f "$LOCK"; log "lock released" ;;
 status)
-  if [ -f BATCH.md ]; then grep -E '^\| [0-9]+ \|' BATCH.md | awk -F'|' 'NF==8 {gsub(/ /,"",$3); gsub(/ /,"",$7); print $3, $7}'
+  if [ -f BATCH.md ]; then grep -E '^\| [0-9]+ \|' BATCH.md | awk -F'|' 'NF>=8 {s=$(NF-1); gsub(/ /,"",$3); gsub(/^ +| +$/,"",s); print $3, s}'
   else echo "no BATCH.md (next run plans a new batch)"; fi
   python scripts/youtube_upload.py pending --dry-run 2>/dev/null | grep -E '^[a-z0-9_-]+: |nothing' ;;
 stop)

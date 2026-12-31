@@ -139,9 +139,11 @@ Phases 1 (topic) and 2 (script) are in `docs/plan.md`. The approved script is `s
   ending) and side-by-side sheets against `~/kit/references/frames/*.jpg` (in `out/`, never committed).
 - Verifier: a fresh agent (Opus, max effort) reads the sheets and returns, in <=200 words, scores out of 10 for
   colour day / colour golden / lighting / ink / textures / characters / depth / composition plus a numbered fix list.
-- Apply the fixes. Run round 2 (re-render the stills, fresh verifier) **only if the overall score (mean of the
-  areas) is below 6, or any single area is below 5**; otherwise go straight to Phase 6. Show a scores table per
-  round that ran. A fix that belongs to every short (lighting, ink, textures) goes into `src/engine/`.
+- The verifier catches faults; it does not rank shorts. Its scores have not predicted stayed %, average % viewed or views
+  (39 shorts, 2026-12-30), so never use them to choose a topic, a short or a publish slot.
+- Apply the fixes. Run round 2 (re-render the stills, fresh verifier) **only if any area is below 5 or something is
+  visibly broken**; otherwise go straight to Phase 6. Two rounds at most. Show a scores table per round that
+  ran. A fix that belongs to every short (lighting, ink, textures) goes into `src/engine/`.
 
 ## Phase 6: final render, mux, QA, deliver
 1. `bash scripts/finish_short.sh <name>` in the background (re-run it after any failure: finished 400-frame chunks
@@ -155,8 +157,10 @@ Phases 1 (topic) and 2 (script) are in `docs/plan.md`. The approved script is `s
 4. Upload, always PRIVATE: `python scripts/youtube_upload.py upload <name>`. Title, description and source links come
    from `shorts/<name>/SCRIPT.md` (saved to `shorts/<name>/youtube.json`, edit it before uploading if needed); the
    video id goes to `shorts/<name>/UPLOAD.json` so nothing is sent twice. The script has no public or unlisted
-   option, and nothing else may upload: never use YouTube Studio or a browser to upload or change visibility (Studio is
-   used for one thing only: setting the thumbnail, step 5).
+   option, and nothing else may upload. In Studio you may read any page. Never change anything there: no visibility,
+   scheduling, details, comments or thumbnails.
+   Every upload must send `privacyStatus: private` explicitly. Never remove it: since 2026-11-02 YouTube's default for API
+   uploads is public. Stop if the reply is not `private` (the script does).
    Exit code 2 = not authorised or token expired: skip the upload (a later `pending` run catches it up), note it in
    RESULT.md, and tell the user to run `python scripts/youtube_upload.py auth --no-browser` and open the printed link
    in Chrome. Add the video link to RESULT.md and commit both json files.
@@ -164,6 +168,8 @@ Phases 1 (topic) and 2 (script) are in `docs/plan.md`. The approved script is `s
      or is due to within the hour (session list, scheduled tasks, `out/yt_*.log` still growing). Two overlapping runs on
      2026-12-14 put five shorts on the channel twice: UPLOAD.json is only written when an upload ends, so it does not
      protect against a run that has already started.
+     The script also holds a lock while it uploads and refuses after 10 uploads in 24 h (exit 3): then stop and catch up
+     later, never work around it.
    - **`uploadLimitExceeded`** (exit 1 with a traceback) is YouTube's daily upload limit, not a bug: it came after 10
      uploads on 2026-12-14 and again after 10 on 2026-12-16. Stop, do not retry the same day and do not sign in again;
      write "NOT uploaded (upload limit)" in RESULT.md and catch up at least 24 h after the last refused try, at most 10
@@ -179,24 +185,26 @@ Phases 1 (topic) and 2 (script) are in `docs/plan.md`. The approved script is `s
    story's moment of tension; bold contrast; readable at about 150 px wide; subject inside the centre 4:5 area; no
    flash, blur or mid-transition frame; true to the story. Save it as `out/<name>/thumbnail.jpg` (not committed),
    write `"thumbnail": {"frame": <n>, "why": "<one line>"}` into `shorts/<name>/youtube.json`, and fill the `thumb_*`
-   labels in `features.json` (`thumb_source: frame`). **Then set it in YouTube Studio yourself** (the user asked for
-   this; the upload script cannot set thumbnails): with Claude in Chrome open
-   `https://studio.youtube.com/video/<videoId>/edit`, upload `out/<name>/thumbnail.jpg` as the custom thumbnail
-   (the file input under Thumbnail; use `file_upload`, never click the native picker), save, and check the new
-   thumbnail shows. Touch nothing else in Studio: visibility stays private, nothing is scheduled or published. Put
-   "thumbnail set in Studio" in RESULT.md. If Chrome or the extension is not connected, or Studio refuses (custom
-   thumbnails need a verified channel), do not retry in a loop: write "thumbnail NOT set: frame <n>, file
-   `out/<name>/thumbnail.jpg`, set it in Studio: Content > Shorts > the short > Thumbnail > Upload file" in RESULT.md
-   and in the run summary.
+   labels in `features.json` (`thumb_source: frame`). **Then set it through the API** (not in Studio):
+   `python scripts/youtube_upload.py thumbnail <name>`. It uses the upload permission and refuses in the first 30 min after
+   the upload, because a thumbnail set before YouTube has finished processing may not stick (build the next short
+   meanwhile). Once the short is public, run `python scripts/youtube_upload.py checkthumb <name>`: it compares the public
+   image with `out/<name>/thumbnail.jpg`. Keep `thumb_source: frame` only if it says "match"; if it says "different", set
+   `thumb_source: auto` and run `thumbnail <name>` once more. Write "thumbnail set (API)" in RESULT.md. If the command
+   fails, do not retry in a loop: write "thumbnail NOT set: frame <n>, file `out/<name>/thumbnail.jpg`" in RESULT.md and in
+   the run summary. Keep this step short: thumbnails brought about 66 clicks in 28 days, against 35.7K views.
 
 ## BATCH BUILD mode: one queued short per fresh session
 1. On `claude/cartoon-short` (`git checkout claude/cartoon-short && git pull --ff-only`): take the first `todo` row
    of `BATCH.md`, set it to `building`, commit + push (so two sessions never take the same short).
+   If the row's `variant` is v3 and the start line lacks TEST-MODE, stop and say "this row is v3: re-run with TEST-MODE".
    Rename the session for this short ("Session names" above).
 2. `bash scripts/new_short.sh <name> <prev>` with prev = the short of the last `done` row (its branch
    `short/<prev>`), then Phases 3-6 with no stops (the script is already approved). Voice and audio outputs go to
    `voice/<name>/` and `audio/<name>/` so shorts never overwrite each other.
-3. Finish on `short/<name>`: QA table in `shorts/<name>/RESULT.md`, commit + push. Then on `claude/cartoon-short`
+3. Finish on `short/<name>`: QA table in `shorts/<name>/RESULT.md` (it must contain the rows `| Duration | <n> s |`,
+   `| Words / speed | <n> words, <n> w/s |` and `| Verifier round 1 | overall <mean>: <area> <score>, ... |`, exactly in this
+   form: `scripts/short_features.py` reads them), commit + push. Then on `claude/cartoon-short`
    (pull first): `git checkout short/<name> -- shorts/<name>/`, upload and choose the thumbnail frame as in Phase 6 steps 4-5, then
    `python scripts/short_features.py <name>` and fill every empty `labels` field in `shorts/<name>/features.json`
    (vocabulary in `analytics/PATTERNS.md`). Set the row to `done`, commit + push. Merge any shared-code changes

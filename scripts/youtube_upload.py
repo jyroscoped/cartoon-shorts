@@ -14,22 +14,30 @@ Use:
   python scripts/youtube_upload.py upload gimli --publish-at 2026-12-17T18:00:00Z
                                                    # still PRIVATE; YouTube makes it public at that time (manual use only:
                                                    # hands-free runs never pass it)
+  python scripts/youtube_upload.py thumbnail gimli    # sets out/gimli/thumbnail.jpg on the uploaded video (30+ min after upload)
+  python scripts/youtube_upload.py checkthumb gimli   # public video: is that picture live? prints match / different
   --dry-run prints what would be sent and uploads nothing.
 
-Exit codes: 0 done, 2 not authorised / token expired (run `auth`), 1 anything else.
+Exit codes: 0 done, 2 not authorised / token expired (run `auth`), 3 refused by our own guard (another upload is running,
+or 10 uploads in the last 24 h: stop and catch up later), 1 anything else (checkthumb: 1 = a picture is different).
 Credentials never live in the repo: client_secret.json, token.json and authorized_at sit in ~/.config/yt-shorts/
 (or $YT_SHORTS_CONFIG). shorts/<name>/UPLOAD.json records the video id so nothing is ever sent twice.
 
 Notes: the OAuth app is in Google's "Testing" status, so a token lasts about 7 days; `check` warns from day 6.
-Videos from an API project YouTube has not audited stay private anyway. Make one public by hand in YouTube Studio.
+Since 2026-11-02 YouTube no longer forces uploads from unaudited API projects to private, and its default is PUBLIC: the
+explicit "privacyStatus: private" below is the only thing that keeps an upload private. Never remove it. Make a video
+public by hand in YouTube Studio.
 """
 import argparse
+import contextlib
 import datetime as dt
+import io
 import json
 import os
 import re
 import sys
 import time
+import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -41,10 +49,62 @@ SCOPES = ["https://www.googleapis.com/auth/youtube.upload"]
 CATEGORY_EDUCATION = "27"
 PRIVACY = "private"  # fixed on purpose: hands-free runs must never publish
 TOKEN_DAYS = 7
+MAX_PER_DAY = 10  # YouTube refused the 11th upload within 24 h on 2026-12-14 and 2026-12-16
+LOCK = CONF / "upload.lock"  # outside the repo, so every checkout and session on this machine sees it
+UPLOAD_LOG = CONF / "uploads.jsonl"
+LOCK_STALE_S = 30 * 60  # the lock is touched after every 8 MB chunk
+THUMB_WAIT_S = 30 * 60  # a Shorts thumbnail set before processing has finished may not stick
+THUMB_MATCH = 12.0  # mean grey difference (0-255) up to which two pictures count as the same
 
 
 class NotAuthorised(Exception):
     pass
+
+
+class Refused(Exception):
+    pass
+
+
+@contextlib.contextmanager
+def upload_lock():
+    """One uploader at a time on this machine."""
+    CONF.mkdir(parents=True, exist_ok=True)
+    mine = f"pid {os.getpid()} since {dt.datetime.now().isoformat(timespec='seconds')}"
+    for _ in range(2):
+        try:
+            with open(LOCK, "x") as f:
+                f.write(mine)
+            break
+        except FileExistsError:
+            try:
+                age, holder = time.time() - LOCK.stat().st_mtime, LOCK.read_text()
+            except FileNotFoundError:
+                continue  # released a moment ago
+            if age < LOCK_STALE_S:
+                raise Refused(f"another upload is running ({holder}, active {age / 60:.0f} min ago)")
+            print(f"taking over a stale upload lock ({holder}, silent for {age / 60:.0f} min)")
+            LOCK.unlink(missing_ok=True)
+    else:
+        raise Refused("another upload took the lock")
+    try:
+        yield
+    finally:
+        if LOCK.exists() and LOCK.read_text() == mine:
+            LOCK.unlink()
+
+
+def uploads_last_24h():
+    """Uploads in the last 24 h, from this machine's log and the UPLOAD.json records (each video once)."""
+    seen = {}
+    if UPLOAD_LOG.exists():
+        for line in UPLOAD_LOG.read_text(encoding="utf-8").splitlines():
+            r = json.loads(line)
+            seen[r["videoId"]] = r["uploadedAt"]
+    for p in (ROOT / "shorts").glob("*/UPLOAD.json"):
+        r = json.loads(p.read_text(encoding="utf-8"))
+        seen[r["videoId"]] = r["uploadedAt"]
+    since = dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=24)
+    return sum(dt.datetime.fromisoformat(t) > since for t in seen.values())
 
 
 def credentials(interactive=False):
@@ -163,6 +223,9 @@ def upload(name, dry_run, publish_at=None):
     if dry_run:
         print(json.dumps(body, indent=2, ensure_ascii=False))
         return
+    n = uploads_last_24h()
+    if n >= MAX_PER_DAY:
+        raise Refused(f"{name}: {n} uploads in the last 24 h (limit {MAX_PER_DAY})")
     yt = youtube()
     media = MediaFileUpload(str(video), mimetype="video/mp4", chunksize=8 * 1024 * 1024, resumable=True)
     req = yt.videos().insert(part="snippet,status", body=body, media_body=media, notifySubscribers=False)
@@ -170,6 +233,7 @@ def upload(name, dry_run, publish_at=None):
     while resp is None:
         try:
             _, resp = req.next_chunk()
+            LOCK.touch()
         except HttpError as e:
             if e.resp.status in (500, 502, 503, 504) and retries < 8:
                 retries += 1
@@ -192,14 +256,62 @@ def upload(name, dry_run, publish_at=None):
         "uploadedAt": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
     }
     record.write_text(json.dumps(out, indent=2) + "\n")
+    with open(UPLOAD_LOG, "a", encoding="utf-8") as f:
+        f.write(json.dumps({"name": name, "videoId": vid, "uploadedAt": out["uploadedAt"]}) + "\n")
     print(f"{name}: uploaded {out['url']} ({got})")
     if got != PRIVACY:
         raise RuntimeError(f"{name}: YouTube reports privacy {got!r}, expected private: fix it in Studio now")
 
 
+def uploaded(name):
+    record = ROOT / "shorts" / name / "UPLOAD.json"
+    if not record.exists():
+        raise FileNotFoundError(f"{name}: not uploaded yet (no {record.relative_to(ROOT)})")
+    thumb = ROOT / "out" / name / "thumbnail.jpg"
+    if not thumb.exists():
+        raise FileNotFoundError(f"{name}: {thumb} missing")
+    return json.loads(record.read_text(encoding="utf-8")), thumb
+
+
+def set_thumbnail(name, dry_run):
+    """Custom thumbnail through thumbnails.set (Shorts since 2026-11-03; the youtube.upload scope is enough)."""
+    from googleapiclient.http import MediaFileUpload
+
+    rec, thumb = uploaded(name)
+    # Reading the processing status needs a wider permission than this token has, so wait a fixed time instead.
+    age = (dt.datetime.now(dt.timezone.utc) - dt.datetime.fromisoformat(rec["uploadedAt"])).total_seconds()
+    if age < THUMB_WAIT_S:
+        raise Refused(f"{name}: uploaded {age / 60:.0f} min ago, YouTube may still be processing it; "
+                      f"set the thumbnail in {(THUMB_WAIT_S - age) / 60:.0f} min")
+    print(f"{name}: {thumb.relative_to(ROOT)} ({thumb.stat().st_size / 1e6:.1f} MB) -> {rec['videoId']}")
+    if dry_run:
+        return
+    media = MediaFileUpload(str(thumb), mimetype="image/jpeg")
+    youtube().thumbnails().set(videoId=rec["videoId"], media_body=media).execute(num_retries=3)
+    print(f"{name}: thumbnail sent; run `checkthumb {name}` once the short is public")
+
+
+def check_thumbnail(name):
+    """True if the picture viewers get is the one we chose, judged on small grey copies."""
+    from PIL import Image, ImageChops, ImageStat
+
+    rec, thumb = uploaded(name)
+    # hqdefault exists for every video and holds the vertical picture in its middle 9:16 strip. (oardefault, the full
+    # vertical picture, is missing exactly when a custom thumbnail is set.)
+    with urllib.request.urlopen(f"https://i.ytimg.com/vi/{rec['videoId']}/hqdefault.jpg", timeout=30) as r:
+        live = Image.open(io.BytesIO(r.read()))
+    w = live.height * 9 / 16
+    live = live.crop((round((live.width - w) / 2), 0, round((live.width + w) / 2), live.height))
+    a, b = (im.convert("L").resize((36, 64), Image.LANCZOS) for im in (live, Image.open(thumb)))
+    diff = ImageStat.Stat(ImageChops.difference(a, b)).mean[0]
+    same = diff <= THUMB_MATCH
+    print(f"{name}: {'match' if same else 'different'} (grey difference {diff:.1f}, limit {THUMB_MATCH:g})")
+    return same
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["auth", "check", "meta", "upload", "pending"])
+    ap.add_argument("cmd", choices=["auth", "check", "meta", "upload", "pending", "thumbnail", "checkthumb"])
     ap.add_argument("names", nargs="*")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--publish-at", help="upload: scheduled publish time, RFC 3339 UTC (the video stays private until then)")
@@ -220,6 +332,12 @@ def main():
         elif a.cmd == "meta":
             for n in a.names or finished_not_uploaded():
                 print(f"{meta_path(n)}:\n{json.dumps(load_meta(n), indent=2, ensure_ascii=False)}")
+        elif a.cmd == "thumbnail":
+            for n in a.names or ap.error("thumbnail needs a name"):
+                set_thumbnail(n, a.dry_run)
+        elif a.cmd == "checkthumb":
+            if not all([check_thumbnail(n) for n in a.names or ap.error("checkthumb needs a name")]):
+                sys.exit(1)
         else:
             names = a.names if a.cmd == "upload" else finished_not_uploaded()
             if not names:
@@ -230,12 +348,16 @@ def main():
                 sys.exit("--publish-at needs `upload` with exactly one name")
             if a.publish_at and dt.datetime.fromisoformat(a.publish_at.replace("Z", "+00:00")) <= dt.datetime.now(dt.timezone.utc):
                 sys.exit("--publish-at must be in the future")
-            for n in names:
-                upload(n, a.dry_run, a.publish_at)
+            with contextlib.nullcontext() if a.dry_run or not names else upload_lock():
+                for n in names:
+                    upload(n, a.dry_run, a.publish_at)
     except NotAuthorised as e:
         print(f"{e}: run `python scripts/youtube_upload.py auth --no-browser` and open the link in Chrome",
               file=sys.stderr)
         sys.exit(2)
+    except Refused as e:
+        print(f"refused: {e}", file=sys.stderr)
+        sys.exit(3)
 
 
 if __name__ == "__main__":
