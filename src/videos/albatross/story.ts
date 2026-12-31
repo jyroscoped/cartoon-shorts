@@ -108,7 +108,7 @@ export const planeAt = (id: number, f: number): Fly => {
     case "slow": return { ...p, y: 2.2 };
     case "coast": return { ...p, x: FRANCE[0] - 40 + 0.13 * u, y: 1.7 };
     case "land": { const g = u / 41, e = 1 - (1 - clamp01(g)) ** 2.2; return { ...p, x: FRANCE[0] - 5.5 + 5.5 * e, y: 0.62 + 0.75 * (1 - smooth((f - 1712) / 14)), pitch: 0.05 * (1 - e), turn: p.turn * 0.0 + 2 * e, spin: 5 * e }; }
-    case "three": case "ending": return { ...p, x: FRANCE[0], y: 0.62, z: -4.8, roll: 0.05, pitch: 0, turn: 0.1, spin: 0.2 };
+    case "three": case "ending": return { ...p, x: FRANCE[0] + 2.5, y: 0.62, z: -4.8, roll: 0.05, pitch: 0, turn: 0.1, spin: 0.2 };
     case "hook": case "low": case "bottle": case "radio": case "haze": case "pair": case "cramp": return p;
     default: return { ...p, on: false };
   }
@@ -160,7 +160,7 @@ const CAMS: Record<number, Key[]> = {
   // 1 hook: a cyclist at work, white cliffs going by; then the whole plane over the sea
   1: [{ f: 0, s: fly(1, 0, [0.35, 1.15, 3.0], [0.1, 1.12, 0], 42, -0.03, 0.0026, 0.006) }, { f: W.through - 6, dur: 20, s: fly(1, W.through - 6, [9.5, 0.9, 15.5], [-0.6, 1.9, 0], 52, 0.03, 0.002, 0.003) }],
   // 2 the wing against an airliner's
-  2: [{ f: 116, cut: true, s: cam(116, FI([5.0, 9.5, 31]), FI([0, 4.2, -6]), 58, 0.02, 0.003, 0.006) }],
+  2: [{ f: 116, cut: true, s: cam(116, FI([34, 28, -8.4]), FI([3.6, 1.0, -9.4]), 62, 0.02, 0.0009, 0.0015) }],
   // 3 tubes, foam, film
   3: [{ f: 182, s: cam(182, S([-0.6, 1.55, 3.7]), S([0.05, 1.4, 0]), 46, 0.03, 0.003, 0.006) }, { f: CUT3, cut: true, s: cam(CUT3, S([0.7, 1.55, 3.4]), S([0.05, 1.42, 0]), 45, -0.04, 0.003, 0.006) }, { f: CUT3C, cut: true, s: cam(CUT3C, S([-0.5, 1.5, 3.1]), S([0, 1.42, 0]), 45, 0.04, 0.0034, 0.007) }],
   // 4 on the scales with a ten-year-old
@@ -206,7 +206,7 @@ const CAMS: Record<number, Key[]> = {
   // 24 the snowshoe
   24: [{ f: 1421, cut: true, s: cam(1421, N([0.7, 1.5, 5.4]), N([0.02, 1.15, 0]), 48, -0.03, 0.003, 0.006) }],
   // 25 the weight spread along the wing
-  25: [{ f: 1472, s: fly(25, 1472, [19, 3.2, 5.5], [0, 1.6, -0.4], 56, 0.03, 0.0028, 0.005, 0.5) }],
+  25: [{ f: 1472, s: fly(25, 1472, [-14, 6.6, 7.6], [0.3, 1.0, 0], 54, 0.03, 0.0028, 0.005, 0.5) }],
   // 26 one pair of legs
   26: [{ f: 1540, cut: true, s: fly(26, 1540, [0.5, 0.95, 3.0], [0.06, 0.95, 0], 45, -0.04, 0.0032, 0.006) }],
   // 27 cramp
@@ -220,7 +220,7 @@ const CAMS: Record<number, Key[]> = {
   // 31 pilot, passenger, engine
   31: [{ f: 1820, s: cam(1820, FR([-0.7, 1.55, 3.9]), FR([0.03, 1.38, 0]), 46, -0.03, 0.003, 0.007) }, { f: CUT31B, cut: true, s: cam(CUT31B, FR([0.7, 1.5, 3.5]), FR([0.03, 1.42, 0]), 45, 0.04, 0.003, 0.007) }, { f: CUT31C, cut: true, s: cam(CUT31C, FR([-0.3, 1.1, 3.9]), FR([0.0, 1.2, 0]), 46, -0.05, 0.004, 0.009) }],
   // 32 all three lie down
-  32: [{ f: 1912, cut: true, s: cam(1912, FR([0.9, 1.4, 5.2]), FR([0.05, 1.15, 0]), 48, 0.03, 0.0026, 0.005) }, { f: W.down2 + 4, dur: 30, s: cam(W.down2 + 4, FR([1.9, 2.3, 6.6]), FR([-0.05, 1.25, -1]), 50, -0.02, 0.0022, 0.003) }],
+  32: [{ f: 1912, cut: true, s: cam(1912, FR([0.9, 1.4, 5.2]), FR([0.05, 1.15, 0]), 48, 0.03, 0.0026, 0.005) }, { f: W.down2 + 4, dur: 30, s: cam(W.down2 + 4, FR([1.1, 1.9, 5.4]), FR([-0.1, 1.2, -1]), 50, -0.02, 0.0022, 0.003) }],
 };
 
 // impact kicks: image offset flips sign every frame, decays to 0 in 7 f

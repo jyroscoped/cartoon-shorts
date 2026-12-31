@@ -82,3 +82,10 @@ export const fxGoggles = (p: Pen) => { p.stroke([[20, 96], [380, 96]], 26); p.st
 export const fxShades = (p: Pen) => { p.stroke([[60, 84], [340, 84]], 15); for (const x of [138, 262]) { p.poly([[x - 54, 70], [x + 54, 70], [x + 42, 124], [x - 38, 124]], "#3a3a56", 12); p.stroke([[x - 30, 84], [x - 12, 106]], 8, "#9aa2c8"); } };
 /** steam puffing out (300 x 300), k frame */
 export const fxSteam = (p: Pen, k: number) => { for (let i = 0; i < 4; i++) { const u = ((k + i * 4) % 16) / 16, x = 60 + 200 * u, y = 200 - 120 * u - 20 * Math.sin(i * 2); p.g.globalAlpha = 1 - u; p.ell(x, y, 22 + 34 * u, 20 + 28 * u, "#ffffff", 8); p.g.globalAlpha = 1; } };
+/** the boat's long pole with its hook, and the thick tow rope hanging from it (500 x 700) */
+export const fxTow = (p: Pen) => {
+  const rope: P2[] = Array.from({ length: 22 }, (_, k) => { const t = k / 21; return [206 + 250 * t - 190 * Math.sin(Math.PI * t) * (1 - 0.3 * t), 116 + 556 * t + 40 * Math.sin(Math.PI * t)] as P2; });
+  p.stroke(rope, 34); p.stroke(rope, 20, "#f2d9a0"); for (let k = 1; k < 21; k++) { const [x, y] = rope[k]; p.stroke([[x - 7, y - 5], [x + 7, y + 5]], 5, "#b98f50"); }
+  p.stroke([[384, 580], [206, 96]], 26); p.stroke([[384, 580], [206, 96]], 13, "#c98a4a");
+  const h: P2[] = Array.from({ length: 14 }, (_, k) => { const t = 0.3 + (k / 13) * 3.9; return [172 + 40 * Math.cos(t), 84 - 40 * Math.sin(t)] as P2; }); p.stroke(h, 27); p.stroke(h, 14, "#b9c4d2");
+};
