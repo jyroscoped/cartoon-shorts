@@ -5,7 +5,7 @@ import * as THREE from "three";
 import { Batch, V, lam, boxGeo } from "../../engine/build";
 import { ctex, planksHD, rep } from "../../engine/paint";
 import { NOINK } from "../../engine/ink";
-import { W, SHOTS, A, B, U, N, LOW, EDGE, BOAT, DECK, TURN, OV, CUT4B, CUT4C, CUT7B, CUT7C, CUT12, ropeAt, RP, rigAt, PropPose, V3, smooth, clamp01 } from "./story";
+import { W, SHOTS, A, B, U, N, LOW, EDGE, BOAT, DECK, TURN, OV, CUT4B, CUT7B, CUT7C, CUT12, ropeAt, RP, rigAt, PropPose, V3, smooth, clamp01 } from "./story";
 
 const TAU = Math.PI * 2, UP = V(0, 1, 0);
 const col = (key: string, c: string, ds = false) => lam(key, () => ({ color: c, side: ds ? THREE.DoubleSide : THREE.FrontSide }));
@@ -59,8 +59,8 @@ const boatGeo = (b: Batch) => {
   hull(0.94, -0.3, 0.45, red); hull(1.0, 0.45, DECK - 0.12, white); hull(1.03, DECK - 0.12, DECK, deck); hull(1.012, 1.02, 1.16, blue);
   for (let k = 0; k < 9; k++) { const x = -5 + k * 1.25; bx(b, x - 0.03, DECK, 2.72, x + 0.03, DECK + 0.62, 2.78, white); bx(b, x - 0.03, DECK, -2.78, x + 0.03, DECK + 0.62, -2.72, white); }
   for (const z of [2.72, -2.78]) bx(b, -5.05, DECK + 0.6, z, 5.05, DECK + 0.67, z + 0.06, deck);
-  bx(b, -4.6, DECK, -1.9, 3.6, DECK + 2.0, 0.4, white); for (let k = 0; k < 6; k++) bx(b, -4.1 + k * 1.3, DECK + 0.8, 0.4, -3.3 + k * 1.3, DECK + 1.6, 0.43, glass); bx(b, -4.9, DECK + 2.0, -2.2, 3.9, DECK + 2.14, 0.75, red);
-  bx(b, 0.8, DECK + 2.14, -1.5, 3.0, DECK + 3.7, 0.1, white); bx(b, 1.0, DECK + 2.7, 0.1, 2.8, DECK + 3.3, 0.13, glass); bx(b, 0.6, DECK + 3.7, -1.7, 3.2, DECK + 3.82, 0.3, blue);
+  bx(b, -4.6, DECK, -1.9, 3.6, DECK + 2.0, 0.4, white); for (let k = 0; k < 6; k++) bx(b, -4.1 + k * 1.3, DECK + 0.8, 0.4, -3.3 + k * 1.3, DECK + 1.6, 0.48, glass); bx(b, -4.9, DECK + 2.0, -2.2, 3.9, DECK + 2.14, 0.75, red);
+  bx(b, 0.8, DECK + 2.14, -1.5, 3.0, DECK + 3.7, 0.1, white); bx(b, 1.0, DECK + 2.7, 0.1, 2.8, DECK + 3.3, 0.18, glass); bx(b, 0.6, DECK + 3.7, -1.7, 3.2, DECK + 3.82, 0.3, blue);
   b.add(new THREE.CylinderGeometry(0.5, 0.55, 3.6, 22).translate(-1.6, DECK + 3.8, -0.8), dark); b.add(new THREE.CylinderGeometry(0.56, 0.56, 0.6, 22).translate(-1.6, DECK + 4.7, -0.8), red); b.add(new THREE.CylinderGeometry(0.62, 0.55, 0.2, 22).translate(-1.6, DECK + 5.65, -0.8), br);
   for (const s of [-1, 1]) { b.add(new THREE.CylinderGeometry(1.7, 1.7, 0.75, 30, 1, false, 0, Math.PI).rotateX(Math.PI / 2).rotateZ(Math.PI / 2).rotateY(0).translate(-1.4, 1.0, s * 3.25), blue); bx(b, -3.1, 0.7, s * 3.25 - 0.38, 0.3, 1.02, s * 3.25 + 0.38, red); }
   b.add(new THREE.PlaneGeometry(3.2, 1.5).rotateX(-Math.PI / 2 + 0.12).translate(-3.4, DECK + 2.95, -0.7), lam("awn", () => ({ map: flagTex(), side: THREE.DoubleSide })));
@@ -117,7 +117,7 @@ export class Hero {
     const lv = dist < 10 ? 0 : dist < 44 ? 1 : 2;
     // ---- the rope: pulled tight in shot 4 ----
     const up = !(id === 2 || id === 3), slack = c === "stretch" && f < CUT4B ? 1 + 2.6 * (1 - smooth((f - W.stretched + 4) / 34)) + 0.05 * Math.sin((f - W.gorge) * 0.7) * Math.exp(-Math.max(0, f - W.gorge) / 10) : 1;
-    this.ropes.forEach((g, k) => { g.visible = up && !far && k === lv; g.scale.y = slack; }); this.guys.forEach((g, k) => (g.visible = up && !far && k === lv && !(c === "stretch" && f < CUT4B) && c !== "crowd" && !(c === "bottle" && f >= CUT7B && f < CUT7C) && !(c === "lower" && f >= W.lowered2 - 6)));
+    this.ropes.forEach((g, k) => { g.visible = up && !far && k === lv; g.scale.y = slack; }); this.guys.forEach((g, k) => (g.visible = up && !far && k === lv && c !== "stretch" && c !== "crowd" && !(c === "bottle" && f >= CUT7B && f < CUT7C) && !(c === "lower" && f >= W.lowered2 - 6)));
     // ---- the pole: across the view, through his hands, leaning with him ----
     const pole = !!rig && rig.pole; this.poles.forEach((g, k) => (g.visible = pole && k === (dist < 14 ? 0 : dist < 44 ? 1 : 2)));
     const vx = foot ? cam[0] - foot[0] : 0, vz = foot ? cam[2] - foot[2] : 1, vl = Math.hypot(vx, vz) || 1, R: V3 = [vz / vl, 0, -vx / vl], F: V3 = [vx / vl, 0, vz / vl];
@@ -139,7 +139,7 @@ export class Hero {
     this.barrow.visible = c === "barrow"; if (foot && this.barrow.visible) { this.barrow.position.set(...RP(rig!.s, 1.5, 0, 0.03)); this.barrow.rotation.set(0, Math.atan2(U[0], U[2]), 0.6 * rig!.roll, "YXZ"); }
     this.heap.visible = c === "heap";
     // ---- the boat ----
-    this.boat.visible = !far; this.boat.position.set(BOAT[0], BOAT[1] + 0.12 * Math.sin(t * 1.4), BOAT[2]); this.boat.rotation.set(0.012 * Math.sin(t * 1.1), 0, 0.014 * Math.sin(t * 1.3));
+    this.boat.visible = !far; const bp: V3 = c === "hook" ? RP(0.5, -30, 17, 0) : BOAT; this.boat.position.set(bp[0], BOAT[1] + 0.12 * Math.sin(t * 1.4), bp[2]); this.boat.rotation.set(0.012 * Math.sin(t * 1.1), 0, 0.014 * Math.sin(t * 1.3));
     // ---- the line to the boat, the bottle, the breakfast ----
     this.bottle.visible = this.basket.visible = this.line.visible = false;
     if (foot && c === "bottle" && f >= CUT7B) {

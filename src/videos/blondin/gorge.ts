@@ -203,7 +203,7 @@ export class Gorge {
   }
   tick(t: number, gold: boolean) {
     this.lowT.offset.set(0.004 * t, 0.05 * t); this.upT.offset.set(0, 0.12 * t); this.fallT.offset.set(0, 0.55 * t);
-    (this.lowM ??= lam("lowRivB", () => ({}))).emissive.set(gold ? "#123c4c" : "#000000"); this.fallM.color.set(gold ? "#ffe6cc" : "#d6eaf4");
+    (this.lowM ??= lam("lowRivB", () => ({}))).emissive.set(gold ? "#123c4c" : "#000000"); this.fallM.color.set(gold ? "#ffd9cc" : "#bcdcf0");
     for (const m of this.mist) { m.s.position.set(m.x + 1.5 * Math.sin(t * 0.4 + m.k), m.y + 2 * Math.sin(t * 0.5 + m.k * 1.7), m.z); m.s.material.opacity = 0.34 + 0.1 * Math.sin(t * 0.8 + m.k * 2.3); m.s.material.color.set(gold ? "#ffd9b8" : "#ffffff"); }
   }
 }

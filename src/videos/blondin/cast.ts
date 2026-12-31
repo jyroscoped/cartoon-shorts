@@ -40,7 +40,7 @@ const on = (out: Stage, cam: CamInfo, at: V3, roll: number, key: string, cw: num
 const toque = (out: Stage, cam: CamInfo, at: V3, roll: number, sit = false) => on(out, cam, at, roll, "toque", 400, 360, fxToque, 0, 1.87 - (sit ? 0.24 : 0), 0.52, 0.03);
 
 /** smoke from the stove's pipe, flames on its plate */
-const smoke = (out: Stage, f: number, o: V3) => { for (let k = 0; k < 6; k++) { const a = ((f * 0.028 + k / 6) % 1 + 1) % 1; dust(out, a * 40, 0, 40, IN(o, [-0.32 + 0.2 * a + 0.05 * Math.sin(k * 3), 0.95 + 1.5 * a, -0.5 * a]), 0.1 + 0.6 * a, "236,236,240"); } };
+const smoke = (out: Stage, f: number, o: V3) => { for (let k = 0; k < 6; k++) { const a = ((f * 0.028 + k / 6) % 1 + 1) % 1; dust(out, a * 40, 0, 40, IN(o, [-0.75 + 0.35 * a + 0.05 * Math.sin(k * 3), 0.95 + 1.6 * a, -1.0 - 0.4 * a]), 0.1 + 0.6 * a, "236,236,240"); } };
 /** the omelette in the pan or turning over in the air above it */
 const flip = (out: Stage, cam: CamInfo, at: V3, f: number, f0: number, hx: number, hy: number, n = 26) => {
   const u = clamp01((f - f0) / n), [x, y] = handXY(hx, hy);
@@ -48,7 +48,7 @@ const flip = (out: Stage, cam: CamInfo, at: V3, f: number, f0: number, hx: numbe
 };
 
 /** the two crowds: rows of people along a rim beside the rope's frame (left rim: s = -1) */
-const SPOTS: V3[] = Array.from({ length: 58 }, (_, k): V3 => { const row = k % 3, i = Math.floor(k / 3), z = (i - 9.5) * 1.25 + 0.5 * hh(k, 4); return [1.7 + row * 1.35 + 0.35 * hh(k, 5), 0, z + (Math.abs(z) < 1.6 ? 2.4 * (z < 0 ? -1 : 1) : 0)]; });
+const SPOTS: V3[] = Array.from({ length: 58 }, (_, k): V3 => { const row = k % 3, i = Math.floor(k / 3), z = (i - 9.5) * 1.25 + 0.5 * hh(k, 4); return [1.7 + row * 1.35 + 0.35 * hh(k, 5), 0, z + (Math.abs(z) < 2.8 ? 2.9 * (z < 0 ? -1 : 1) : 0)]; });
 const crowdAt = (out: Stage, cam: CamInfo, side: -1 | 1, t: number, mood: (k: number) => [Expr, boolean], n = 58) => {
   const o = side < 0 ? A : B;
   for (let k = 0; k < n; k++) { const s = SPOTS[k], [e, up] = mood(k), w = FOLK[(k * 5 + 3) % 12], at: V3 = [side * (60.6 + s[0]) , 0, o[2] + s[2]];
@@ -84,7 +84,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
       if (f < CUT2) {
         const u = smooth01((f - 112) / 60);
         if (f < 172) walker(out, cam, COAT, O([1.75 - 1.75 * u, 0, 0.6 - 0.6 * u]), -0.7, -0.6, 1.0, t, "smile"); else man(out, cam, COAT, O([0, 0, 0]), t, f >= W.came - 2 ? "laugh" : "grin", { look: -1, hands: [H(1, 56, 0.86, "bag", bag), H(-1, -52, f >= W.blondin - 2 ? -0.45 : 0.5)] }, [W.blondin, W.came]);
-        man(out, cam, FOLK[1], O([-0.62, 0, -2.6]), t, "smile", { look: -1 }); man(out, cam, FOLK[0], O([0.55, 0, -4.4]), t, "neutral", { look: -1 }); man(out, cam, FOLK[8], O([-0.75, 0, -6.4]), t, "grin", { look: -1 });
+        man(out, cam, FOLK[1], O([-0.95, 0, -1.9]), t, "smile", { look: -1 }); man(out, cam, FOLK[0], O([0.55, 0, -4.4]), t, "neutral", { look: -1 }); man(out, cam, FOLK[8], O([-0.75, 0, -6.4]), t, "grin", { look: -1 });
       } else for (let k = 0; k < 4; k++) gull([12 - k * 6 + 0.12 * (f - CUT2), 4 + k * 2.4 + Math.sin(t * 3 + k), 0 - k * 9], k, 2.2, false);
       break;
     }
@@ -207,8 +207,8 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
     }
     case "purse": {
       const tip = f >= W.tipped - 3, y = DECK + 0.12 * Math.sin(t * 1.4), eat = 0.5 + 0.5 * Math.sin(t * 9);
-      man(out, cam, FOLK[0], IN(BOAT, [1.9, y, 1.75]), t, tip ? "nervous" : "lick", { look: tip ? 1 : 0, hands: tip ? [H(-1, -44, 0.92, "pkt", pocket), H(1, 44, 0.92, "pkt", pocket)] : [H(-1, -30, 0.25, "pl1", plate(0)), H(1, 58 - 6 * eat, 0.12 - 0.3 * eat, "fk", fork, [66, 0.3])] }, [W.tipped]);
-      man(out, cam, FOLK[3], IN(BOAT, [3.02, y, 1.7]), t, tip ? "shock" : "smile", { look: tip ? -1 : 0, hands: tip ? undefined : [H(-1, -58 + 6 * eat, 0.1 - 0.3 * eat, "fk", fork, [-66, 0.3]), H(1, 32, 0.25, "pl2", plate(1))] }, [W.tipped]);
+      man(out, cam, FOLK[0], IN(BOAT, [1.9, y, 1.75]), t, tip ? "nervous" : "lick", { look: tip ? 1 : 0, hands: tip ? [H(-1, -44, 0.92, "pkt", pocket), H(1, 44, 0.92, "pkt", pocket)] : [H(-1, -30, 0.25, "pl1", plate(0, -30)), H(1, 58 - 6 * eat, 0.12 - 0.3 * eat, "fk", fork, [66, 0.3])] }, [W.tipped]);
+      man(out, cam, FOLK[3], IN(BOAT, [3.02, y, 1.7]), t, tip ? "shock" : "smile", { look: tip ? -1 : 0, hands: tip ? undefined : [H(-1, -58 + 6 * eat, 0.1 - 0.3 * eat, "fk", fork, [-66, 0.3]), H(1, 32, 0.25, "pl2", plate(1, 30))] }, [W.tipped]);
       if (tip) bang(out, f, W.tipped - 1, IN(BOAT, [2.48, DECK + 2.35, 1.8]), 0.42, true);
       break;
     }

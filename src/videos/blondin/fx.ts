@@ -61,8 +61,8 @@ export const fxIdea = (p: Pen, pop: number, step: number) => popIn(p, pop, 350, 
 /** the arms of a man carried on a back, over the carrier's shoulders, and his boots at the hips (620 x 760) */
 export const fxPiggy = (p: Pen, sleeve: string, tight: number) => {
   for (const s of [-1, 1]) {
-    p.stroke([[310 + s * 172, 150], [310 + s * 140, 236], [310 + s * (34 - 10 * tight), 306]], 25); p.stroke([[310 + s * 172, 150], [310 + s * 140, 236], [310 + s * (34 - 10 * tight), 306]], 14, sleeve); p.dot(310 + s * (34 - 10 * tight), 306, 16);
-    p.stroke([[310 + s * 140, 440], [310 + s * 218, 520], [310 + s * 190, 640]], 25); p.stroke([[310 + s * 140, 440], [310 + s * 218, 520], [310 + s * 190, 640]], 14, "#3a3444"); p.stroke([[310 + s * 184, 652], [310 + s * 140, 668]], 30, "#2b2328");
+    p.stroke([[310 + s * 172, 150], [310 + s * 140, 236], [310 + s * (34 - 10 * tight), 306]], 32); p.stroke([[310 + s * 172, 150], [310 + s * 140, 236], [310 + s * (34 - 10 * tight), 306]], 21, sleeve); p.dot(310 + s * (34 - 10 * tight), 306, 16);
+    p.stroke([[310 + s * 140, 440], [310 + s * 218, 520], [310 + s * 190, 640]], 32); p.stroke([[310 + s * 140, 440], [310 + s * 218, 520], [310 + s * 190, 640]], 21, sleeve); p.stroke([[310 + s * 184, 652], [310 + s * 140, 668]], 30, "#2b2328");
   }
 };
 /** a white blindfold tied round a head (600 x 260) */
@@ -108,7 +108,7 @@ export const broom = (rot: number): Held => (p, x, y, u) => turned(p, x, y - 5 *
   p.poly([[-3.4, 0], [3.4, 0], [3.4, -96], [-3.4, -96]], "#c08a54", 2.4); p.poly([[-9, -94], [9, -94], [25, -140], [-25, -140]], "#e8c468", 2.8); p.poly([[-10, -92], [10, -92], [11, -101], [-11, -101]], "#b8483c", 2.2);
   for (const d of [-13, -5, 4, 13]) p.stroke([[d * 0.55, -104], [d, -136]], 1.6, "#a87c30");
 });
-export const plate = (eaten: number): Held => (p, x, y, u) => turned(p, x, y - 4 * u, 0, u, () => { p.ell(0, 0, 38, 17, "#fffaf0", 2.8); p.ell(0, -1, 28, 11, "#efe6d2", 0); p.ell(0, -4, 24 - 6 * eaten, 11, "#ffcc3e", 2.6); p.ell(-5, -7, 9, 4, "#ffe58a", 0); });
+export const plate = (eaten: number, dx: number): Held => (p, x, y, u) => turned(p, x + dx * u, y - 4 * u, 0, u, () => { p.ell(0, 0, 38, 17, "#fffaf0", 2.8); p.ell(0, -1, 28, 11, "#efe6d2", 0); p.ell(0, -4, 24 - 6 * eaten, 11, "#ffcc3e", 2.6); p.ell(-5, -7, 9, 4, "#ffe58a", 0); });
 export const fork: Held = (p, x, y, u) => turned(p, x, y, -0.25, u * 1.35, () => { p.ell(0, -36, 9, 7, "#ffcc3e", 2); p.stroke([[0, 10], [0, -22]], 3.6, "#8d94a2"); for (const d of [-5, 0, 5]) p.stroke([[d, -34], [d, -22]], 2.4, "#8d94a2"); p.stroke([[-5, -22], [5, -22]], 2.6, "#8d94a2"); });
 /** an empty trouser pocket pulled out */
 export const pocket: Held = (p, x, y, u) => turned(p, x, y, 0, u, () => { p.poly([[-9, -6], [9, -6], [13, 14], [0, 21], [-12, 13]], "#fffaf0", 2.6); p.stroke([[-3, 0], [-4, 12]], 1.6, "#b8ac98"); });
