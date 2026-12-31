@@ -151,3 +151,52 @@ review_utc,name,video_id,visibility,published_local,age_h,views,stayed_pct,swipe
 2026-12-17T01:48Z,apollo,ahqwyIotLK8,public,2026-12-15 10:00,31.8,223,65.4,34.6,9,0,0,2.0,96,59,90,still watching at 0:30 91.9 pct
 2026-12-17T01:48Z,weigh,INZEq1LrNiw,public,2026-12-15 18:00,23.8,897,43.5,56.5,4,0,1,3.8,,28,39,engaged views 401; still watching at 0:30 36.8 pct
 2026-12-17T01:48Z,libertycut,vI757xpuJ0c,public,2026-12-16 10:00,7.8,941,43.7,56.3,22,0,0,3.0,,23,70.6,engaged views 405; avg viewed from the dashboard card; first hours
+2026-12-31T06:50Z,aurora,5tATDdEpYe4,public,2026-12-03 08:07,662.7,4,100.0,0.0,1,,0,0.0,,27,40.2,from the Advanced mode table
+2026-12-31T06:50Z,vasa,fNX2nLijkOQ,public,2026-12-03 09:18,661.5,8,100.0,0.0,0,,0,1.5,,1793,2759.5,from the Advanced mode table
+2026-12-31T06:50Z,pisa,bBMfRfOtFe8,public,2026-12-02 21:45,673.1,9,83.3,16.7,0,,0,0.0,,19,28.3,from the Advanced mode table
+2026-12-31T06:50Z,longitude,gZbNbSei8sI,public,2026-12-22,202.8,195,77.1,22.9,4,,1,1.6,,48,71.1,"from the Advanced mode table; publish hour unknown, age +-12 h"
+2026-12-31T06:50Z,eddystone,C3UFwPt1bDI,public,2026-12-25,130.8,903,76.3,23.7,23,,1,10.3,,65,95.1,"from the Advanced mode table; publish hour unknown, age +-12 h"
+2026-12-31T06:50Z,hatch,Y2KTtvHa4jc,public,2026-12-23,178.8,672,75.2,24.8,24,,1,5.5,,45,64.9,"from the Advanced mode table; publish hour unknown, age +-12 h"
+2026-12-31T06:50Z,pitch,LJ9tK_eZabg,public,2026-12-9,514.8,6,75.0,25.0,0,,0,0.1,,66,101.6,"from the Advanced mode table; publish hour unknown, age +-12 h"
+2026-12-31T06:50Z,mach,2kHGO8IciEs,public,2026-12-22,202.8,1266,71.7,28.3,55,,1,11.6,,50,74.8,"from the Advanced mode table; publish hour unknown, age +-12 h"
+2026-12-31T06:50Z,xray,97w9Z9csbWo,public,2026-12-26,106.8,1017,71.1,28.9,44,,0,7.0,,39,58.0,"from the Advanced mode table; publish hour unknown, age +-12 h"
+2026-12-31T06:50Z,chariot,ZeNBBp2Naeg,public,2026-12-14 10:00,396.8,999,71.1,28.9,46,,1,7.3,,41,63.9,from the Advanced mode table
+2026-12-31T06:50Z,frogs,lHGrMO3QIRU,public,2026-12-13 18:00,412.8,1296,70.4,29.6,65,,2,8.8,,37,54.2,from the Advanced mode table
+2026-12-31T06:50Z,monks,GaxxDBau6Hc,public,2026-12-08,538.8,1044,70.3,29.7,14,,0,7.2,,38,58.6,"from the Advanced mode table; publish hour unknown, age +-12 h"
+2026-12-31T06:50Z,niagara,SMrHfJ5Krpg,public,2026-12-20,250.8,529,69.4,30.6,8,,0,4.3,,45,66.6,"from the Advanced mode table; publish hour unknown, age +-12 h"
+2026-12-31T06:50Z,condenser,CsZ6i9SiZPc,public,2026-12-24,154.8,109,69.2,30.8,1,,0,0.9,,48,73.9,"from the Advanced mode table; publish hour unknown, age +-12 h"
+2026-12-31T06:50Z,shadow,eAH1kmDJ_5k,public,2026-12-12,442.8,1034,66.9,33.1,32,,0,6.9,,38,59.9,"from the Advanced mode table; publish hour unknown, age +-12 h"
+2026-12-31T06:50Z,sledge,HhZsETnszdY,public,2026-12-06 20:50,578.0,1033,66.8,33.2,23,,1,7.8,,44,66.6,from the Advanced mode table
+2026-12-31T06:50Z,kingfisher,50YyjrDfw_o,public,2026-12-13,418.8,352,66.8,33.2,14,,0,3.8,,62,97.4,"from the Advanced mode table; publish hour unknown, age +-12 h"
+2026-12-31T06:50Z,broughton,U8OkBH0jJqI,public,2026-12-07,562.8,986,66.2,33.8,24,,0,7.5,,44,65.9,"from the Advanced mode table; publish hour unknown, age +-12 h"
+2026-12-31T06:50Z,apollo,ahqwyIotLK8,public,2026-12-15 10:00,372.8,248,66.0,34.0,11,,0,2.2,,53,82.4,from the Advanced mode table
+2026-12-31T06:50Z,stethoscope,G7T_kdLCLfI,public,2026-12-24,154.8,507,65.8,34.2,13,,1,4.9,,54,78.7,"from the Advanced mode table; publish hour unknown, age +-12 h"
+2026-12-31T06:50Z,tudor,_zV8hL_1e28,public,2026-12-08 12:28,538.4,1041,65.8,34.2,41,,1,7.1,,41,62.8,from the Advanced mode table
+2026-12-31T06:50Z,franklin,KJFAjJ4aZps,public,2026-12-04 07:56,638.9,1231,65.6,34.4,31,,1,8.8,,45,66.4,from the Advanced mode table
+2026-12-31T06:50Z,wave,oKffddgf1ZQ,public,2026-12-05 18:28,604.4,1056,64.6,35.4,29,,0,10.4,,62,92.7,from the Advanced mode table
+2026-12-31T06:50Z,tinfoil,i_GJPKI_77A,public,2026-12-26,106.8,195,64.2,35.8,4,,0,1.1,,35,51.9,"from the Advanced mode table; publish hour unknown, age +-12 h"
+2026-12-31T06:50Z,rubber,WSWz87niRII,public,2026-12-23,178.8,536,63.6,36.4,15,,0,4.0,,49,75.7,"from the Advanced mode table; publish hour unknown, age +-12 h"
+2026-12-31T06:50Z,gimli,fSqfkH5KwgE,public,2026-12-02 21:38,673.2,1164,63.1,36.9,25,,0,6.3,,31,46.5,from the Advanced mode table
+2026-12-31T06:50Z,bigben,G3BcqwVfzxw,public,2026-12-02 21:40,673.2,1242,62.1,37.9,37,,1,9.0,,44,65.1,from the Advanced mode table
+2026-12-31T06:50Z,hovercraft,VfJmxjlJmUQ,public,2026-12-10,490.8,1093,61.7,38.3,26,,0,7.0,,44,68.3,"from the Advanced mode table; publish hour unknown, age +-12 h"
+2026-12-31T06:50Z,leviathan,QUPgiylpVDE,public,2026-12-18,298.8,344,60.9,39.1,12,,2,2.3,,39,62.5,"from the Advanced mode table; publish hour unknown, age +-12 h"
+2026-12-31T06:50Z,pendulum,p70sveXUeMw,public,2026-12-11,466.8,1144,60.5,39.5,48,,0,8.5,,48,69.8,"from the Advanced mode table; publish hour unknown, age +-12 h"
+2026-12-31T06:50Z,whale,cwRhTVjAJnA,public,2026-12-02 21:44,673.1,1165,60.0,40.0,22,,2,7.2,,39,56.9,from the Advanced mode table
+2026-12-31T06:50Z,olympic,XHNjy6Au_s4,public,2026-12-10,490.8,1225,59.9,40.1,27,,1,10.4,,56,82.6,"from the Advanced mode table; publish hour unknown, age +-12 h"
+2026-12-31T06:50Z,flop,dUYb8k-6Sk0,public,2026-12-19,274.8,1301,59.6,40.4,36,,2,12.6,,55,87.7,"from the Advanced mode table; publish hour unknown, age +-12 h"
+2026-12-31T06:50Z,magdeburg,T4_fyW1dBFg,public,2026-12-06 15:28,583.4,1057,59.6,40.4,20,,0,7.2,,41,59.7,from the Advanced mode table
+2026-12-31T06:50Z,bus,wyPs5Ev_PIg,public,2026-12-10,490.8,1064,59.3,40.7,33,,1,8.2,,49,75.3,"from the Advanced mode table; publish hour unknown, age +-12 h"
+2026-12-31T06:50Z,rotor,DFldYRYXKz0,public,2026-12-11,466.8,547,58.4,41.6,18,,1,3.9,,48,68.8,"from the Advanced mode table; publish hour unknown, age +-12 h"
+2026-12-31T06:50Z,niagaracut,3ygCVDHgZPE,public,2026-12-17,322.8,1061,58.1,41.9,16,,0,4.3,,24,62.0,"from the Advanced mode table; publish hour unknown, age +-12 h"
+2026-12-31T06:50Z,walkie,FPZo1ZhOsP0,public,2026-12-18,298.8,114,58.1,41.9,4,,0,1.0,,53,82.9,"from the Advanced mode table; publish hour unknown, age +-12 h"
+2026-12-31T06:50Z,concorde,XqC4CUvX1hY,public,2026-12-12,442.8,1055,57.9,42.1,41,,1,7.6,,49,75.3,"from the Advanced mode table; publish hour unknown, age +-12 h"
+2026-12-31T06:50Z,liberty,xPwFwy4xMPY,public,2026-12-14 18:00,388.8,1050,57.8,42.2,52,,0,10.5,,60,92.0,from the Advanced mode table
+2026-12-31T06:50Z,chicago,monY92kaOBE,public,2026-12-04 12:45,634.1,1263,57.0,43.0,52,,1,8.7,,46,67.8,from the Advanced mode table
+2026-12-31T06:50Z,dragons,VqzqJMdqi1Y,public,2026-12-03 08:07,662.7,11,55.6,44.4,1,,0,0.1,,36,54.8,from the Advanced mode table
+2026-12-31T06:50Z,trumpets,SipytSKuUWw,public,2026-12-07 07:58,566.9,389,54.0,46.0,6,,0,2.2,,38,56.5,from the Advanced mode table
+2026-12-31T06:50Z,honeymoon,TQygnyUDNxA,public,2026-12-05 12:50,610.0,1037,52.7,47.3,25,,1,6.2,,39,60.5,from the Advanced mode table
+2026-12-31T06:50Z,weigh,INZEq1LrNiw,public,2026-12-15 18:00,364.8,995,45.5,54.5,9,,1,4.4,,29,42.1,from the Advanced mode table
+2026-12-31T06:50Z,libertycut,vI757xpuJ0c,public,2026-12-16 10:00,348.8,1058,44.3,55.7,26,,0,3.4,,24,70.6,from the Advanced mode table
+2026-12-31T06:50Z,balloon,xRzUv8Q72HA,public,2026-12-02 21:45,673.1,7,42.9,57.1,1,,0,0.1,,71,103.1,from the Advanced mode table
+2026-12-31T06:50Z,goddard,SiVjnwo3080,public,2026-12-25,130.8,33,41.2,58.8,0,,0,0.2,,40,58.0,"from the Advanced mode table; publish hour unknown, age +-12 h"
+2026-12-31T06:50Z,microwave,Tyi1ITtuRM4,public,2026-12-03 08:07,662.7,8,40.0,60.0,0,,0,0.0,,85,130.9,from the Advanced mode table

@@ -20,14 +20,15 @@
     "mechanism": "cofferdam flow diversion; talus boulders buttressing the cliff",
     "danger_or_death": false,
     "animal_character": false,
-    "thumb_source": "frame",
-    "thumb_subject": "face",
-    "thumb_face_emotion": "surprise",
+    "thumb_source": "auto",
+    "thumb_subject": "scene",
+    "thumb_face_emotion": "none",
     "thumb_text": "none",
-    "thumb_palette": "blue sky, white falls, tan boulders, olive jacket, red switch box",
+    "thumb_palette": "bright-contrast",
     "variant": "v2",
     "hook_words": 8,
     "payoff_s": 37.14,
-    "first_frame_subject": "the Army engineer shocked beside his big switch, the American Falls pouring behind him"
+    "first_frame_subject": "the Army engineer shocked beside his big switch, the American Falls pouring behind him",
+    "opening_subject": "doer"
   }
 }

@@ -64,7 +64,7 @@ rules...), record the commit here, and set the status to `implemented`.
 ## Patterns
 | # | pattern | feature | status | evidence (review: data) |
 |---|---|---|---|---|
-| 1 | Opening on a big static thing loses more viewers at the swipe than opening on a doer | opening_subject | noted (tested only in TEST-MODE v3) | 2026-12-15b: v1 stayed median 60.0 % (11 static) vs 65.7 % (12 doer), p about 0.10; under the 10-point bar; labelled after seeing the results. 2026-12-16: weigh (opens on a diagram card) 43.5 %: static 59.9 % (12) vs doer 65.7 % (12), still under the bar |
+| 1 | Opening on a big static thing loses more viewers at the swipe than opening on a doer | opening_subject | noted (tested only in TEST-MODE v3) | 2026-12-15b: v1 stayed median 60.0 % (11 static) vs 65.7 % (12 doer), p about 0.10; under the 10-point bar; labelled after seeing the results. 2026-12-16: weigh (opens on a diagram card) 43.5 %: static 59.9 % (12) vs doer 65.7 % (12), still under the bar. 2026-12-30, mature only: 60.5 % (14) vs 65.6 % (15), still under the bar |
 | 2 | Famous subjects hold viewers longer but do not stop the swipe | subject known by name | noted | 2026-12-15b: v1 average viewed median 75 % (5 famous) vs 60.5 % (18); stayed 59.8 vs 63.8 % |
 
 ## Reviews
@@ -82,3 +82,4 @@ rules...), record the commit here, and set the status to `implemented`.
 | 2026-12-15 | 16 of 31 public (10 with data) | trumpets 53.8 % stayed (388 views) became mature: 10 mature with data, median 61.0 %. Title and ending splits differ by under 3 points. Nothing on the ladder. See `reviews/2026-12-15.md`. |
 | 2026-12-15b | all 24 feed-tested shorts read (not only mature) | TEST-MODE check: liberty (v2) 57.9 % stayed, 91 % viewed, 1,036 views against v1 medians 62.0 / 65 / 1,053. Two patterns noted; TEST-MODE revised to v3. See `reviews/2026-12-15b.md`. |
 | 2026-12-16 | check-up, not a full review | weigh 43.5 % and libertycut 43.7 % stayed: the two lowest so far, both open on a static picture. apollo 65.4 % stayed and 90 % viewed, but only 223 views. Nothing confirmed. See `reviews/2026-12-16.md`. |
+| 2026-12-30 | 43 of 49 public (36 with data) | Mature median 61.9 % stayed, 1,047 views; ceiling still ~1,300. Newer shorts get shown less (900+ views: 9 of 20 since 12-14, 16 of 20 before). 12 live thumbnails are not the ones we chose. Nothing confirmed. See `reviews/2026-12-30.md`. |

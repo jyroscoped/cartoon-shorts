@@ -20,14 +20,15 @@
     "mechanism": "cooling the steam in a separate cold box lets the cylinder stay hot, so each new puff of steam pushes instead of being wasted reheating cold metal",
     "danger_or_death": false,
     "animal_character": false,
-    "thumb_source": "frame",
+    "thumb_source": "auto",
     "thumb_subject": "face",
-    "thumb_face_emotion": "joy",
+    "thumb_face_emotion": "fear",
     "thumb_text": "none",
     "thumb_palette": "warm",
     "variant": "v1",
     "payoff_s": 37.7,
     "first_frame_subject": "the little model steam engine rocking and puffing in a warm-lit workshop",
-    "hook_words": 12
+    "hook_words": 12,
+    "opening_subject": "doer"
   }
 }

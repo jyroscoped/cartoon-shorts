@@ -20,14 +20,15 @@
     "mechanism": "rays pass through soft tissue but are stopped by bone",
     "danger_or_death": false,
     "animal_character": false,
-    "thumb_source": "frame",
+    "thumb_source": "auto",
     "thumb_subject": "face",
-    "thumb_face_emotion": "shock",
+    "thumb_face_emotion": "joy",
     "thumb_text": "none",
-    "thumb_palette": "cool",
+    "thumb_palette": "warm",
     "variant": "v1",
     "hook_words": 10,
     "payoff_s": 27.2,
-    "first_frame_subject": "Roentgen and Anna at the glowing tube, the plate of a hand with a ring popping up"
+    "first_frame_subject": "Roentgen and Anna at the glowing tube, the plate of a hand with a ring popping up",
+    "opening_subject": "doer"
   }
 }

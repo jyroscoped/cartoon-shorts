@@ -20,14 +20,15 @@
     "mechanism": "heating rubber with sulfur ties its long tangled molecule strings together with tiny sulfur bridges, so it springs back instead of melting or cracking",
     "danger_or_death": false,
     "animal_character": false,
-    "thumb_source": "frame",
-    "thumb_subject": "face",
+    "thumb_source": "auto",
+    "thumb_subject": "character",
     "thumb_face_emotion": "joy",
     "thumb_text": "none",
     "thumb_palette": "warm",
     "variant": "v1",
     "payoff_s": 32.7,
     "first_frame_subject": "the inventor by his iron stove in a lamplit kitchen",
-    "hook_words": 18
+    "hook_words": 18,
+    "opening_subject": "doer"
   }
 }

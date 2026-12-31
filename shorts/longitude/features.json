@@ -20,14 +20,15 @@
     "mechanism": "the Earth turns 15 degrees an hour, so a clock keeping home time gives longitude",
     "danger_or_death": false,
     "animal_character": false,
-    "thumb_source": "frame",
-    "thumb_subject": "face",
+    "thumb_source": "auto",
+    "thumb_subject": "character",
     "thumb_face_emotion": "joy",
     "thumb_text": "none",
     "thumb_palette": "warm",
     "variant": "v1",
     "hook_words": 2,
     "payoff_s": 30.3,
-    "first_frame_subject": "old Harrison and William in the lamplit workshop, the pocket watch popping up"
+    "first_frame_subject": "old Harrison and William in the lamplit workshop, the pocket watch popping up",
+    "opening_subject": "doer"
   }
 }

@@ -20,14 +20,15 @@
     "mechanism": "centre of mass under the bar",
     "danger_or_death": false,
     "animal_character": false,
-    "thumb_source": "frame",
-    "thumb_subject": "action",
-    "thumb_face_emotion": "calm",
+    "thumb_source": "auto",
+    "thumb_subject": "character",
+    "thumb_face_emotion": "joy",
     "thumb_text": "none",
-    "thumb_palette": "bright",
+    "thumb_palette": "bright-contrast",
     "variant": "v1",
     "hook_words": 13,
     "payoff_s": 41.3,
-    "first_frame_subject": "Fosbury arched backwards over the bar"
+    "first_frame_subject": "Fosbury arched backwards over the bar",
+    "opening_subject": "doer"
   }
 }
