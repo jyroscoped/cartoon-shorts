@@ -249,6 +249,7 @@ export const spark = (out: Stage, cam: CamInfo, f: number, f0: number, at: V3, s
   const u = (f - f0) / 14;
   if (u < 0 || u >= 1) return;
   const pop = q(Math.sin(Math.PI * u), 12);
+  if (pop < 0.1) return; // a tiny one is only an ink dot
   fxAt(out, `spk${pop}`, 200, 200, (p) => sparkle(p, 100, 100, 70 * pop + 2, "#fff3b0"), toCam(cam, at, 0.2), size);
 };
 /** someone standing (front view), with blinks across expression swaps */

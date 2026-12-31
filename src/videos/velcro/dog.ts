@@ -15,7 +15,7 @@ export const burr = (p: Pen, x: number, y: number, r: number, seed = 0, col = "#
   p.ell(x - r * 0.28, y - r * 0.3, r * 0.2, r * 0.16, "#d8c070", 0);
 };
 const limb = (p: Pen, pts: P2[], w: number, c: string) => { p.stroke(pts, w + 2 * OL * 0.85); p.stroke(pts, w, c); };
-const FRONT: [number, number, number][] = [[214, 640, 25], [262, 812, 27], [344, 858, 24], [392, 646, 23], [306, 612, 22], [352, 926, 24], [222, 906, 25], [300, 782, 20], [408, 738, 22], [196, 738, 21], [330, 600, 17], [250, 870, 19]];
+const FRONT: [number, number, number][] = [[214, 640, 25], [262, 812, 27], [344, 858, 24], [392, 646, 23], [306, 612, 22], [352, 926, 24], [222, 906, 25], [352, 806, 21], [408, 738, 22], [196, 738, 21], [330, 600, 17], [250, 870, 19]];
 const SIDE: [number, number, number][] = [[210, 770, 27], [300, 812, 25], [150, 822, 24], [372, 790, 25], [432, 640, 22], [258, 752, 20], [340, 752, 21], [118, 776, 20], [390, 860, 21], [200, 850, 22], [412, 720, 19], [180, 742, 18]];
 
 const eye = (p: Pen, x: number, y: number, e: DogOpts["expr"], s: number, lid: number) => {
@@ -28,8 +28,9 @@ const eye = (p: Pen, x: number, y: number, e: DogOpts["expr"], s: number, lid: n
 
 const front = (p: Pen, o: DogOpts) => {
   const w = o.wag ?? 0, t = o.tilt ?? 0, sc = o.scratch, muz = o.old ? "#f6f2ea" : CREAM;
+  if (sc === undefined) { // the scratching leg takes the tail's place
   limb(p, [[372, 925], [440, 905 - 14 * w], [486, 838 - 26 * w], [500 + 26 * w, 790 - 16 * w]], 26, COAT);
-  p.dot(500 + 26 * w, 790 - 16 * w, 15, CREAM);
+  p.dot(500 + 26 * w, 790 - 16 * w, 15, CREAM); }
   if (sc === undefined) p.ell(384, 926, 56, 47, COAT, OL); p.ell(216, 926, 56, 47, COAT, OL);
   p.poly([[236, 740], [364, 740], [398, 840], [392, 930], [350, 962], [250, 962], [208, 930], [202, 840]], COAT, OL);
   p.poly([[256, 750], [344, 750], [352, 840], [300, 902], [248, 840]], CREAM, 0); for (const [x, y] of [[270, 860], [300, 888], [330, 860]]) p.stroke([[x - 9, y - 12], [x, y], [x + 9, y - 12]], 5, "#dcc7a4");

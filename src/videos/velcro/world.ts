@@ -110,9 +110,9 @@ export class World {
           c = mix(c, c3, smoothstep(e.y, e.z, el));
           c = mix(c, c4, smoothstep(e.z, e.w, el));
           // stars: sparse hashed points, fading toward the horizon
-          vec2 g = floor(vec2(az * 520.0, el * 520.0));
-          float sv = h1(g);
-          c += stars * step(0.9975, sv) * smoothstep(0.06, 0.35, el) * (0.35 + 0.65 * h1(g + 7.0)) * vec3(0.85, 0.9, 1.0);
+          vec2 sg = vec2(az * cos(el), el) * 46.0, g = floor(sg);
+          float sv = fract(sin(dot(g, vec2(12.9898, 78.233))) * 43758.5453), s2 = fract(sv * 91.7 + 0.13), s3 = fract(sv * 417.3 + 0.41), sr = 0.035 + 0.05 * s2;
+          c += stars * step(0.55, fract(sv * 7.31)) * (1.0 - smoothstep(sr * 0.6, sr, length(sg - g - vec2(0.15 + 0.7 * s2, 0.15 + 0.7 * s3)))) * smoothstep(0.06, 0.35, el) * (0.4 + 0.6 * s3) * vec3(0.85, 0.9, 1.0);
           // aurora: rippling curtains of vertical rays, green at the base, red-magenta above
           if (aur > 0.0) {
             float wav = sin(az * 5.1 + at * 0.4) * 0.5 + sin(az * 9.3 - at * 0.25) * 0.3 + sin(az * 2.2 + 1.3) * 0.4;

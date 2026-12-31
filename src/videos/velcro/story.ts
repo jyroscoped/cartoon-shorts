@@ -144,7 +144,7 @@ const CAMS: Record<number, Key[]> = {
   // 1 hook: a dog covered in burrs, its owner staring at it; then nose to nose with the dog
   1: [{ f: 0, s: cam(0, M([0.25, 0.95, 3.1]), M([0.02, 0.98, 0]), 44, -0.03, 0.0035, 0.007) }, { f: CUT1, cut: true, s: cam(CUT1, M([-0.2, 0.62, 1.75]), M([0.02, 0.58, 0]), 42, 0.05, 0.004, 0.008) }],
   // 2 the two of them on the mountain path; the mountains
-  2: [{ f: 70, s: (f) => { const z = 0.03 * (f - 70); return dolly(M([1.1, 1.25, 5.2 + z]), M([-0.06, 1.08, z]), pushK(f, 70, 0.0026, 0.005), { fov: 46, roll: 0.03 }); } }, { f: CUT2, cut: true, s: cam(CUT2, [-13, 5.4, 34], [2, 9.5, -40], 54, -0.03, 0.003, 0.005) }],
+  2: [{ f: 70, s: (f) => { const z = 0.03 * (f - 70); return dolly(M([1.1, 1.25, 5.2 + z]), M([-0.06, 1.08, z]), pushK(f, 70, 0.0026, 0.005), { fov: 46, roll: 0.03 }); } }, { f: CUT2, cut: true, s: cam(CUT2, [-13, 5.4, 34], [2, 6.8, -40], 54, -0.03, 0.003, 0.005) }],
   // 3 home, the dog dancing round him; covered in burrs
   3: [{ f: 207, s: cam(207, H([-1.5, 1.4, 6.9]), H([0.3, 1.12, 0]), 47, 0.03, 0.003, 0.006) }, { f: CUT3, cut: true, s: cam(CUT3, H([0.5, 0.75, 2.7]), H([0.42, 0.52, 0]), 42, -0.05, 0.0035, 0.008) }],
   // 4 one burr and a pair of tweezers

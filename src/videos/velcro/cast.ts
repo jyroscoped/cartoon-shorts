@@ -14,7 +14,7 @@ const WEAV = (v: number) => who(710 + v, { jacket: ["#c86a3a", "#4f8a6a", "#b048
 const KINDW = who(716, { jacket: "#e0a83a", pants: "#4a5a72", boots: "#3a2a20", hat: "hair", hair: "#8a4a2a", dress: "#e0a83a", buttons: "#c8503c", skin: SKINS[3] }, "kindw");
 const FOLK: Who[] = Array.from({ length: 12 }, (_, v) => who(1500 + v, { jacket: ["#c8503c", "#3f74b8", "#5f9a5a", "#e0a83a", "#8a5a9a", "#d98a5a"][v % 6], pants: ["#4a4658", "#5a4a3a", "#4a5a72"][v % 3], boots: "#3a2a20", hat: v % 3 === 1 ? "cap" : "hair", cap: ["#3a4a6a", "#c0453a", "#6a5a3a", "#4f7a4a"][v % 4], hair: ["#3a2a20", "#b5652a", "#e0c06a", "#5a3b2a", "#8a8078"][v % 5], skin: SKINS[v % 4], ...(v % 4 === 2 ? { dress: ["#c25a7a", "#5a8fc2", "#d9a441"][v % 3] } : {}), ...(v % 5 === 3 ? { moustache: "#5a3a26" } : {}) } as Outfit, `vfolk${v}`));
 const TOT = who(730, { jacket: "#f0c23a", pants: "#4a7ab8", boots: "#f4f1ea", hat: "hair", hair: "#b5652a", fringe: 0.2, build: "kid", skin: SKINS[1] }, "tot");
-const ASTRO = who(740, { jacket: "#f4f6f8", pants: "#f4f6f8", boots: "#c8ced8", hat: "hair", hair: "#5a3b2a", buttons: HOOKC, belt: "#c8ced8", skin: SKINS[0], build: "stout" }, "astro");
+const ASTRO = who(740, { jacket: "#f4f6f8", pants: "#565c74", boots: "#c8ced8", hat: "hair", hair: "#5a3b2a", buttons: HOOKC, belt: "#c8ced8", skin: SKINS[0], build: "stout" }, "astro");
 
 type Hand = NonNullable<FrontOpts["hands"]>[number];
 const H = (side: -1 | 1, x: number, y: number, id?: string, draw?: Held, elbow?: [number, number]): Hand => ({ side, at: [q(x, 2), q(y, 60)], id, draw, elbow });
@@ -91,7 +91,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
     }
     case "laughs": {
       const ha = 0.05 * Math.abs(Math.sin(t * 15));
-      [[-0.95, -0.55, 0], [0.98, -0.6, 1], [0.05, -1.25, 2]].forEach(([x, z, v], k) => man(out, cam, WEAV(v), P([x, ha * (k % 2 ? 1 : 0.7), z]), t, "laugh", { look: x < 0 ? 1 : x > 0.5 ? -1 : 0, headTilt: 0.06 * Math.sin(t * 15 + k), hands: k === 0 ? [H(1, 62, 0.05), H(-1, -24, 0.45)] : k === 1 ? [H(-1, -24, 0.45), H(1, 24, 0.45)] : undefined }));
+      [[-0.95, -0.55, 0], [0.98, -0.6, 1], [0.62, -1.35, 2]].forEach(([x, z, v], k) => man(out, cam, WEAV(v), P([x, ha * (k % 2 ? 1 : 0.7), z]), t, "laugh", { look: x < 0 ? 1 : x > 0.5 ? -1 : 0, headTilt: 0.06 * Math.sin(t * 15 + k), hands: k === 0 ? [H(1, 62, 0.05), H(-1, -24, 0.45)] : k === 1 ? [H(-1, -24, 0.45), H(1, 24, 0.45)] : undefined }));
       man(out, cam, GEORGE, P([0.1, 0, 0.35]), t, f >= W.seriously ? "pained" : "nervous", { look: 0, hands: [H(1, 32, 0.24, "bi3", burrIn(16), [58, 0.35]), H(-1, -44, 0.5)] }, [W.seriously]);
       break;
     }
