@@ -39,6 +39,6 @@ Status: approved by score (FULL AUTO, auto mode) on 2026-12-30. Ready for BATCH 
 | # | name | title | composition | branch | status |
 |---|---|---|---|---|---|
 | 1 | blondin | Breakfast on a Tightrope | BlondinShort | short/blondin | done |
-| 2 | velcro | The Dog Behind Velcro | VelcroShort | short/velcro | building |
-| 3 | albatross | He Pedalled a Plane to France | AlbatrossShort | short/albatross | approved by score |
-| 4 | otis | Going Down? Not This Time | OtisShort | short/otis | approved by score |
+| 2 | velcro | The Dog Behind Velcro | VelcroShort | short/velcro | done |
+| 3 | albatross | He Pedalled a Plane to France | AlbatrossShort | short/albatross | building |
+| 4 | otis | Going Down? Not This Time | OtisShort | short/otis | todo |

@@ -8,9 +8,10 @@
   "lines": 25,
   "script_words": 244,
   "duration_s": 63.733,
-  "wps": null,
-  "verifier_r1": null,
-  "verifier_r2": null,
+  "wps": 3.88,
+  "verifier_r1": 5.5,
+  "verifier_r2": 6.1,
+  "hook_seconds": 3.6,
   "labels": {
     "hook_type": "surprising-claim",
     "title_style": "statement",
