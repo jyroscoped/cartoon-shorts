@@ -4,6 +4,7 @@
 import * as THREE from "three";
 import { Batch, V, lam, boxGeo } from "../../engine/build";
 import { ctex, planksHD, rep } from "../../engine/paint";
+import { NOINK } from "../../engine/ink";
 import { W, SHOTS, A, B, U, N, LOW, EDGE, BOAT, DECK, TURN, OV, CUT4B, CUT4C, CUT7B, CUT7C, CUT12, ropeAt, RP, rigAt, PropPose, V3, smooth, clamp01 } from "./story";
 
 const TAU = Math.PI * 2, UP = V(0, 1, 0);
@@ -22,8 +23,13 @@ const bx = (b: Batch, x0: number, y0: number, z0: number, x1: number, y1: number
 const build = (f: (b: Batch) => void, shadow = true) => { const b = new Batch(), g = new THREE.Group(); f(b); b.build(g, shadow); return g; };
 
 const hempTex = () => ctex("hemp", 128, 128, (g) => { g.fillStyle = "#e2c088"; g.fillRect(0, 0, 128, 128); g.lineWidth = 9; g.strokeStyle = "rgba(110,70,40,0.55)"; for (let k = -2; k < 5; k++) { g.beginPath(); g.moveTo(k * 32, 128); g.lineTo(k * 32 + 64, 0); g.stroke(); } });
-const hemp = (rx: number) => lam("hemp" + rx, () => { const t = hempTex().clone(); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, 1); t.needsUpdate = true; return { map: t, emissive: new THREE.Color("#5a4526"), emissiveIntensity: rx >= 40 ? 0.8 : 0.4 }; });
+const hemp = (rx: number, glow = 0.8) => lam("hemp" + rx, () => { const t = hempTex().clone(); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, 1); t.needsUpdate = true; return { map: t, emissive: new THREE.Color("#5a4526"), emissiveIntensity: glow }; });
 
+/** flames behind the stove's open door */
+const fireTex = () => ctex("stoveFire", 256, 192, (g) => {
+  g.fillStyle = "#5a1a10"; g.fillRect(0, 0, 256, 192);
+  for (const [c, k] of [["#e8481c", 1], ["#ff9a24", 0.7], ["#ffe36a", 0.4]] as const) for (let i = 0; i < 5; i++) { const x = 28 + i * 50, h = (150 - 34 * (i % 2) + 12 * (i % 3)) * k, w = 40 * (0.55 + 0.45 * k); g.fillStyle = c; g.beginPath(); g.moveTo(x - w, 192); g.quadraticCurveTo(x - w * 0.9, 192 - h * 0.5, x + 6, 192 - h); g.quadraticCurveTo(x + w * 0.9, 192 - h * 0.5, x + w, 192); g.fill(); }
+});
 /** the iron stove (feet at y = 0, its door toward +z), 0.8 m to the hot plate, a pipe at the back */
 export const stoveGeo = (b: Batch, m?: THREE.Matrix4) => {
   const d = col("stoveIron", "#4a4656"), l = col("stoveEdge", "#6b6678"), br = col("brassK", "#d9a441");
@@ -63,7 +69,7 @@ const boatGeo = (b: Batch) => {
 };
 
 /** a tapering set of the same line in three thicknesses: the thicker ones are for the far shots (else sub-pixel) */
-const RAD = [0.045, 0.11, 0.24];
+const RAD = [0.045, 0.1, 0.27], POLE = [0.034, 0.045, 0.1], TWIST = [900, 420, 200], GLOW = [0.4, 0.6, 2.2];
 
 export class Hero {
   group = new THREE.Group();
@@ -76,23 +82,23 @@ export class Hero {
     const back = (p: V3, s: number): V3 => [p[0] + U[0] * s, 0.7 - A[1], p[2] + U[2] * s];
     RAD.forEach((r, k) => {
       const rg = build((b) => {
-        b.add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 240, r, k ? 6 : 10, false), hemp(900));
+        b.add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 240, r, k ? 8 : 10, false), hemp(TWIST[k], GLOW[k]));
         for (const [p, s] of [[A, -11.2], [B, 11.2]] as const) rod(b, [p[0], 0, p[2]], back(p, s), r, hemp(60), undefined, 8);
-      }); rg.position.y = A[1]; this.ropes.push(rg); G.add(rg);
+      }); if (k === 2) rg.traverse((o) => o.layers.set(NOINK)); rg.position.y = A[1]; this.ropes.push(rg); G.add(rg);
       const gg = build((b) => {
         for (const s of [0.07, 0.14, 0.21, 0.79, 0.86, 0.93]) for (const q of [-1, 1]) {
           const p = ropeAt(s), e = s < 0.5 ? -1 : 1, z = (e < 0 ? A[2] : B[2]) + q * (14 + 90 * Math.min(s, 1 - s)); rod(b, p, [e * (EDGE + 0.3), -0.6, e < 0 && z < -96 ? -96 : z], r * 0.42, hemp(200), undefined, 6);
         }
       }, false); this.guys.push(gg); G.add(gg);
-      const L = 2.85, pg = build((b) => { b.add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([-1, -0.5, 0, 0.5, 1].map((u) => V(u * L, -0.3 * u * u, 0))), 24, r * 0.8, 10, false), plank("#b8683c")); for (const s of [-1, 1]) b.add(new THREE.SphereGeometry(r * 1.25, 12, 8).translate(s * L, -0.3, 0), col("poleTip", "#d8483c")); });
+      const L = 2.85, pg = build((b) => { b.add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([-1, -0.5, 0, 0.5, 1].map((u) => V(u * L, -0.3 * u * u, 0))), 24, POLE[k], 10, false), plank("#b8683c")); for (const s of [-1, 1]) b.add(new THREE.SphereGeometry(POLE[k] * 1.5, 12, 8).translate(s * L, -0.3, 0), col("poleTip", "#d8483c")); });
       this.poles.push(pg); G.add(pg);
     });
     this.stove = build((b) => stoveGeo(b)); this.barrow = build((b) => barrowGeo(b));
-    this.glowDoor = new THREE.Mesh(new THREE.PlaneGeometry(0.32, 0.22).translate(0, 0.47, 0.268), new THREE.MeshBasicMaterial({ color: new THREE.Color(2.6, 0.95, 0.22) })); this.stove.add(this.glowDoor);
+    this.glowDoor = new THREE.Mesh(new THREE.PlaneGeometry(0.34, 0.25).translate(-0.01, 0.47, 0.268), new THREE.MeshBasicMaterial({ map: fireTex(), color: new THREE.Color(2.6, 0.95, 0.22) })); this.stove.add(this.glowDoor);
     this.boat = build((b) => boatGeo(b)); G.add(this.stove, this.barrow, this.boat);
     this.heap = build((b) => { stoveGeo(b, new THREE.Matrix4().makeRotationY(0.2).setPosition(-1.15, 0, -1.7)); barrowGeo(b, new THREE.Matrix4().makeRotationY(0.9).setPosition(0.85, 0, -1.5)); rod(b, [-0.5, 0, -2.0], [0.25, 3.0, -2.3], 0.045, plank("#b8683c")); });
     this.heap.position.set(...OV); G.add(this.heap);
-    const lm = hemp(40); this.line = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 1, 8).translate(0, -0.5, 0), lm); G.add(this.line);
+    const lm = hemp(40); this.line = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 1, 8).translate(0, -0.5, 0), lm); this.line.layers.set(NOINK); G.add(this.line);
     this.bottle = build((b) => { const g = col("botG", "#3f7a52"); b.add(new THREE.CylinderGeometry(0.055, 0.055, 0.2, 14).translate(0, -0.33, 0), g); b.add(new THREE.CylinderGeometry(0.02, 0.055, 0.07, 14).translate(0, -0.2, 0), g); b.add(new THREE.CylinderGeometry(0.02, 0.02, 0.13, 12).translate(0, -0.1, 0), g); b.add(new THREE.CylinderGeometry(0.057, 0.057, 0.09, 14).translate(0, -0.34, 0), col("botL", "#f6ecd0")); b.add(new THREE.CylinderGeometry(0.024, 0.024, 0.05, 10).translate(0, -0.02, 0), col("botC", "#c89a5a")); });
     this.basket = build((b) => { b.add(new THREE.CylinderGeometry(0.3, 0.24, 0.05, 22).translate(0, -0.5, 0), col("panIron", "#3a3642")); b.add(new THREE.SphereGeometry(0.22, 20, 10).scale(1, 0.32, 0.8).translate(0, -0.46, 0), col("egg", "#ffd04a")); for (let k = 0; k < 3; k++) { const a = (k / 3) * TAU + 0.5; rod(b, [0.28 * Math.cos(a), -0.48, 0.28 * Math.sin(a)], [0, 0, 0], 0.012, hemp(4)); } });
     G.add(this.bottle, this.basket);
@@ -107,7 +113,7 @@ export class Hero {
 
   update(p: PropPose) {
     const { id, f, t, cam } = p, c = SHOTS[id - 1].crowd, rig = rigAt(id, f), far = id >= 18 && id <= 19 || id === 22;
-    const foot = rig ? ropeAt(rig.s) : null, dist = foot ? Math.hypot(cam[0] - foot[0], cam[1] - foot[1], cam[2] - foot[2]) : c === "stretch" ? (f >= CUT4B && f < CUT4C ? 99 : 30) : c === "view" || c === "arrive" ? 99 : c === "crowd" ? 9 : 60;
+    const foot = rig ? ropeAt(rig.s) : null, dist = foot ? Math.hypot(cam[0] - foot[0], cam[1] - foot[1], cam[2] - foot[2]) : c === "stretch" ? (f >= CUT4B ? 99 : 30) : c === "view" || c === "arrive" ? 99 : c === "crowd" ? 9 : 60;
     const lv = dist < 10 ? 0 : dist < 44 ? 1 : 2;
     // ---- the rope: pulled tight in shot 4 ----
     const up = !(id === 2 || id === 3), slack = c === "stretch" && f < CUT4B ? 1 + 2.6 * (1 - smooth((f - W.stretched + 4) / 34)) + 0.05 * Math.sin((f - W.gorge) * 0.7) * Math.exp(-Math.max(0, f - W.gorge) / 10) : 1;
@@ -117,7 +123,7 @@ export class Hero {
     const vx = foot ? cam[0] - foot[0] : 0, vz = foot ? cam[2] - foot[2] : 1, vl = Math.hypot(vx, vz) || 1, R: V3 = [vz / vl, 0, -vx / vl], F: V3 = [vx / vl, 0, vz / vl];
     if (pole && foot) {
       const s = Math.sin(rig!.roll), k = Math.cos(rig!.roll), h = 0.94, lag = -0.35 * rig!.roll;
-      const at: V3 = [foot[0] - R[0] * h * s + F[0] * 0.17, foot[1] + h * k, foot[2] - R[2] * h * s + F[2] * 0.17];
+      const at: V3 = [foot[0] - R[0] * h * s + F[0] * 0.3, foot[1] + h * k, foot[2] - R[2] * h * s + F[2] * 0.3];
       const q = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(V(...R), UP, V(...F))).multiply(new THREE.Quaternion().setFromAxisAngle(V(0, 0, 1), rig!.roll + lag));
       for (const g of this.poles) { g.position.set(...at); g.quaternion.copy(q); }
     }
@@ -126,9 +132,9 @@ export class Hero {
     this.stove.visible = (onBack || cook) && !!foot;
     if (foot && this.stove.visible) {
       if (onBack) { const s = Math.sin(rig!.roll), k = Math.cos(rig!.roll), h = 0.5; this.stove.scale.setScalar(1.3); this.stove.position.set(foot[0] - F[0] * 0.42 - R[0] * h * s, foot[1] + h * k, foot[2] - F[2] * 0.42 - R[2] * h * s); this.stove.rotation.set(0, Math.atan2(F[0], F[2]), rig!.roll, "YXZ"); }
-      else { const small = c === "lower" && f >= W.lowered2 - 6, o = RP(rig!.s, c === "lower" ? (small ? -3.4 : -1.15) : 0.92, 0, 0.02); this.stove.scale.setScalar(small ? 2.4 : 1); this.stove.position.set(...o); this.stove.rotation.set(0, Math.atan2(F[0], F[2]) - 0.35, 0.012 * Math.sin(t * 5), "YXZ"); }
+      else { const small = c === "lower" && f >= W.lowered2 - 6, o = RP(rig!.s, c === "lower" ? (small ? -3.4 : -1.15) : 0.85, 0, 0.02); this.stove.scale.setScalar(small ? 2.4 : 0.76); this.stove.position.set(...o); this.stove.rotation.set(0, Math.atan2(F[0], F[2]) - 0.35, 0.012 * Math.sin(t * 5), "YXZ"); }
     }
-    this.glowDoor.visible = c === "hook" || c === "lower" || (c === "stove" && f >= W.lit - 1); (this.glowDoor.material as THREE.MeshBasicMaterial).color.setRGB(2.4 + 0.5 * Math.sin(f * 0.9), 0.9 + 0.2 * Math.sin(f * 1.3), 0.2);
+    this.glowDoor.visible = c === "hook" || c === "lower" || (c === "stove" && f >= W.lit - 1); (this.glowDoor.material as THREE.MeshBasicMaterial).color.setScalar(1.55 + 0.25 * Math.sin(f * 0.9)); this.glowDoor.scale.x = Math.floor(f / 4) % 2 ? -1 : 1;
     // ---- the wheelbarrow on the rope ----
     this.barrow.visible = c === "barrow"; if (foot && this.barrow.visible) { this.barrow.position.set(...RP(rig!.s, 1.5, 0, 0.03)); this.barrow.rotation.set(0, Math.atan2(U[0], U[2]), 0.6 * rig!.roll, "YXZ"); }
     this.heap.visible = c === "heap";

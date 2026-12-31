@@ -40,7 +40,7 @@ const on = (out: Stage, cam: CamInfo, at: V3, roll: number, key: string, cw: num
 const toque = (out: Stage, cam: CamInfo, at: V3, roll: number, sit = false) => on(out, cam, at, roll, "toque", 400, 360, fxToque, 0, 1.87 - (sit ? 0.24 : 0), 0.52, 0.03);
 
 /** smoke from the stove's pipe, flames on its plate */
-const smoke = (out: Stage, f: number, o: V3) => { for (let k = 0; k < 6; k++) { const a = ((f * 0.028 + k / 6) % 1 + 1) % 1; dust(out, a * 40, 0, 40, IN(o, [-0.18 + 0.3 * a + 0.05 * Math.sin(k * 3), 1.24 + 1.5 * a, -0.5 * a]), 0.28 + 0.4 * a, "236,236,240"); } };
+const smoke = (out: Stage, f: number, o: V3) => { for (let k = 0; k < 6; k++) { const a = ((f * 0.028 + k / 6) % 1 + 1) % 1; dust(out, a * 40, 0, 40, IN(o, [-0.32 + 0.2 * a + 0.05 * Math.sin(k * 3), 0.95 + 1.5 * a, -0.5 * a]), 0.1 + 0.6 * a, "236,236,240"); } };
 /** the omelette in the pan or turning over in the air above it */
 const flip = (out: Stage, cam: CamInfo, at: V3, f: number, f0: number, hx: number, hy: number, n = 26) => {
   const u = clamp01((f - f0) / n), [x, y] = handXY(hx, hy);
@@ -65,7 +65,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
   const out: Stage = { places: [], fx: [] }, s = SHOTS[id - 1], f = F_(t), rig = rigAt(id, f), r = rig!;
   setLight(s.light, cam);
   const O = (d: V3) => IN(OV, d);
-  const gull = (at: V3, k: number, size: number, shock: boolean) => { const w = q(Math.sin(t * 13 + k * 2), 6); fxAt(out, `gull${w}${shock}`, 500, 400, (p) => fxGull(p, w, shock), at, size, size * 0.8); };
+  const gull = (at: V3, k: number, size: number, shock: boolean) => { const w = q(0.45 + 0.55 * Math.sin(t * 13 + k * 2), 6); fxAt(out, `gull${w}${shock}`, 500, 400, (p) => fxGull(p, w, shock), at, size, size * 0.8); };
   /** Harry on his back, his arms round the neck */
   const carried = (e: Expr, he: Expr, swaps: number[], hw: number[], tight = 0, look = 0) => {
     const p = rigPos(r), roll = q(r.roll, 200), h = onBody(cam, p, roll, 0.02, 0.6, -0.12);
@@ -76,7 +76,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
   switch (s.crowd) {
     case "hook": {
       const at = roper(out, cam, r, t, f < W.omelette ? "grin" : f < W.tightrope ? "laugh" : "grin", [H(-1, -44, 0.5), H(1, 44, -0.02, `pan${f >= 6 && f < 34}`, pan(-0.06, !(f >= 6 && f < 34)), [60, 0.3])], {}, [W.omelette]);
-      toque(out, cam, at, r.roll); if (f >= 6 && f < 34) flip(out, cam, at, f, 6, 44, -0.02, 28); const o = RP(r.s, 0.92, 0, 0); smoke(out, f, o);
+      toque(out, cam, at, r.roll); if (f >= 6 && f < 34) flip(out, cam, at, f, 6, 44, -0.02, 28); const o = RP(r.s, 0.85, 0, 0); smoke(out, f, o);
       if (f >= W.tightrope) { gull(IN(at, [-3.4 + 0.02 * f, -0.6, 1.5]), 1, 1.2, true); crowdAt(out, cam, -1, t, awed); }
       break;
     }
@@ -145,7 +145,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
     case "barrow": crowdAt(out, cam, -1, t, awed, 40); roper(out, cam, r, t, f >= W.wheelbarrow - 2 ? "grin" : "stern", [H(-1, -52, 0.62), H(1, 52, 0.62)], {}, [W.wheelbarrow]); break;
     case "stove": {
       if (f < CUT12) { crowdAt(out, cam, -1, t, awed, 40); roper(out, cam, r, t, f >= W.stove - 2 ? "pained" : "stern", undefined, {}, [W.stove], PACKED); break; }
-      const has = f >= W.made - 4, u0 = W.made + 2, fly = f >= u0 && f < u0 + 22, o = RP(r.s, 0.92, 0, 0);
+      const has = f >= W.made - 4, u0 = W.made + 2, fly = f >= u0 && f < u0 + 22, o = RP(r.s, 0.85, 0, 0);
       const at = roper(out, cam, r, t, f >= W.omelette2 - 2 ? "laugh" : has ? "smile" : f >= W.fire - 1 ? "grin" : "neutral", has ? [H(-1, -44, 0.5), H(1, 44, -0.02, `pan${fly}`, pan(-0.06, !fly), [60, 0.3])] : [H(-1, -44, 0.5), H(1, 40, 0.42)], {}, [W.fire, W.omelette2]);
       toque(out, cam, at, r.roll); if (fly) flip(out, cam, at, f, u0, 44, -0.02, 22);
       if (f >= W.lit) { smoke(out, f, o); const k = Math.floor(f / 3) % 4, g = pop(f, W.fire - 3); if (!has) for (const d of [-0.12, 0.1]) fxAt(out, `fl${k}`, 200, 260, (p) => fxFlame(p, k + (d > 0 ? 1 : 0)), toCam(cam, IN(o, [d, 0.78 + 0.2 * g, 0]), 0.1), 0.26 * g, 0.36 * g); }
@@ -207,9 +207,8 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
     }
     case "purse": {
       const tip = f >= W.tipped - 3, y = DECK + 0.12 * Math.sin(t * 1.4), eat = 0.5 + 0.5 * Math.sin(t * 9);
-      man(out, cam, FOLK[0], IN(BOAT, [1.9, y, 1.75]), t, tip ? "nervous" : "lick", { look: tip ? 1 : 0, hands: tip ? [H(-1, -44, 0.92, "pkt", pocket), H(1, 44, 0.92, "pkt", pocket)] : [H(-1, -30, 0.25, "pl1", plate(0)), H(1, 26 + 8 * eat, 0.1 - 0.35 * eat, "fk", fork, [62, 0.2])] }, [W.tipped]);
-      man(out, cam, FOLK[3], IN(BOAT, [3.02, y, 1.7]), t, tip ? "shock" : "smile", { look: tip ? -1 : 0, hands: tip ? undefined : [H(-1, -26 - 8 * eat, 0.05 - 0.3 * eat, "fk", fork, [-60, 0.2]), H(1, 32, 0.25, "pl2", plate(1))] }, [W.tipped]);
-      man(out, cam, FOLK[8], IN(BOAT, [4.1, y, 1.2]), t, "neutral", { look: -1 }); man(out, cam, FOLK[5], IN(BOAT, [0.8, y, 1.1]), t, "grin", { look: 1 });
+      man(out, cam, FOLK[0], IN(BOAT, [1.9, y, 1.75]), t, tip ? "nervous" : "lick", { look: tip ? 1 : 0, hands: tip ? [H(-1, -44, 0.92, "pkt", pocket), H(1, 44, 0.92, "pkt", pocket)] : [H(-1, -30, 0.25, "pl1", plate(0)), H(1, 58 - 6 * eat, 0.12 - 0.3 * eat, "fk", fork, [66, 0.3])] }, [W.tipped]);
+      man(out, cam, FOLK[3], IN(BOAT, [3.02, y, 1.7]), t, tip ? "shock" : "smile", { look: tip ? -1 : 0, hands: tip ? undefined : [H(-1, -58 + 6 * eat, 0.1 - 0.3 * eat, "fk", fork, [-66, 0.3]), H(1, 32, 0.25, "pl2", plate(1))] }, [W.tipped]);
       if (tip) bang(out, f, W.tipped - 1, IN(BOAT, [2.48, DECK + 2.35, 1.8]), 0.42, true);
       break;
     }

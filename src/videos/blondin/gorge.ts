@@ -37,7 +37,7 @@ const riverTex = (key: string, a: string, b: string, n: number) => ctex(key, 512
   for (let k = 0; k < 26; k++) { g.fillStyle = b; g.globalAlpha = 0.35; for (const ox of [-512, 0, 512]) for (const oy of [-512, 0, 512]) { const x = (k * 197) % 512, y = (k * 331) % 512; g.beginPath(); g.ellipse(x + ox, y + oy, 40 + (k % 5) * 12, 70 + (k % 7) * 14, 0, 0, TAU); g.fill(); } }
   g.globalAlpha = 1; g.lineCap = "round";
   for (let k = 0; k < n; k++) {
-    const x = r() * 512, y = r() * 512, w = 30 + r() * 60;
+    const x = r() * 512, y = r() * 512, w = 14 + r() * r() * 90;
     g.strokeStyle = r() < 0.6 ? "rgba(255,255,255,0.6)" : "rgba(16,60,84,0.35)"; g.lineWidth = 3 + r() * 3;
     g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + 8, y + w / 2, x, y + w); g.stroke();
   }
@@ -75,7 +75,7 @@ const boulder = (r: number, seed: number) => {
 
 /** the brink, left to right: the Horseshoe's arc, the island, the straight falls */
 export const BRINK: [number, number][] = [
-  ...Array.from({ length: 25 }, (_, k): [number, number] => { const u = k / 24; return [-60 + 74 * u, -100 - 60 * Math.sin(Math.PI * u) ** 0.75]; }),
+  ...Array.from({ length: 25 }, (_, k): [number, number] => { const u = k / 24; return [-60 + 74 * u, -100 - 24 * Math.sin(Math.PI * u) ** 0.75]; }),
   ...Array.from({ length: 9 }, (_, k): [number, number] => [26 + (34 * k) / 8, -94 + 1.4 * Math.sin(k * 2.1)]),
 ];
 
@@ -140,7 +140,7 @@ const aframe = (b: Batch, p: V3, dir: number) => {
 
 export class Gorge {
   private lowT: THREE.Texture; private upT: THREE.Texture; private fallT: THREE.Texture; private fallM: THREE.MeshBasicMaterial;
-  private mist: { s: THREE.Sprite; x: number; y: number; z: number; k: number }[] = [];
+  private lowM: THREE.MeshLambertMaterial | null = null; private mist: { s: THREE.Sprite; x: number; y: number; z: number; k: number }[] = [];
   constructor(root: THREE.Object3D, kit: Kit, rays: Ray[]) {
     const b = new Batch(), r = rng(1859);
     const grass = lam("rimGrass", () => ({ map: wrap(rep(grassHD(), 1, 1)), color: "#b2c48c" }));
@@ -149,7 +149,7 @@ export class Gorge {
     land(-500, -EDGE, -520, 320); land(EDGE, 500, -520, 320); land(-500, 500, -700, -420, 1);
     land(14, 26, -240, -96, 0.35);
     for (const [x0, x1] of [[-500, -EDGE], [EDGE, 500]]) box(b, I, x0, LOW, 319, x1, -0.02, 320, rockM(), 26);
-    cliff(b, [[-EDGE, 320], [-EDGE, -101]], -1); cliff(b, [[EDGE, -95], [EDGE, 320]], -1);
+    cliff(b, [[-EDGE, 320], [-EDGE, -112]], -1); cliff(b, [[EDGE, -108], [EDGE, 320]], -1);
     cliff(b, [[14, -101], [15.5, -95.5], [24, -94], [26, -95]], 1);
     // scree at the feet of the cliffs
     for (let k = 0; k < 150; k++) { const s = k % 2 ? 1 : -1, z = -96 + r() * 280, sz = 0.8 + r() * r() * 4; b.add(boulder(sz, k).translate(s * (EDGE - 6.5 - r() * 5), LOW + sz * 0.2, z), boulderM(k), I); }
@@ -174,7 +174,7 @@ export class Gorge {
     for (let k = 0; k < 46; k++) { const s = k % 2 ? 1 : -1, z = -96 + r() * 270; if (s > 0 ? z > 20 && z < 95 : z < -52) continue; prop(hb, kit, k % 3 ? "plant_bushLarge" : "plant_bushDetailed", s * (EDGE + 0.9 + r() * 1.3), 0, z, 0.7 + r() * 0.8, r() * TAU); }
     hb.build(root, true); setSight([]);
     // ---- water ----
-    this.lowT = wrap(riverTex("lowRiverB", "#3f8590", "#316f80", 120)); this.upT = wrap(riverTex("upRiverB", "#4aa0b2", "#3a8ca2", 110)); this.fallT = wrap(fallTex());
+    this.lowT = wrap(riverTex("lowRiverB", "#3f8590", "#316f80", 84)); this.upT = wrap(riverTex("upRiverB", "#4aa0b2", "#3a8ca2", 110)); this.fallT = wrap(fallTex());
     const low = new THREE.Mesh(worldUV(flat(-EDGE - 3, EDGE + 3, -170, 320, LOW), 0.045), lam("lowRivB", () => ({ map: this.lowT }))); root.add(low);
     const sh = new THREE.Shape([...BRINK.slice(0, 25), [14, -240], [26, -240], ...BRINK.slice(25), [60, -421], [-60, -421]].map(([x, z]) => new THREE.Vector2(x, -z)));
     root.add(new THREE.Mesh(worldUV(new THREE.ShapeGeometry(sh).rotateX(-Math.PI / 2).translate(0, TOP, 0), 0.05), lam("upRivB", () => ({ map: this.upT, side: THREE.DoubleSide }))));
@@ -183,8 +183,8 @@ export class Gorge {
     const curtain = (pts: [number, number][], foot: number) => {
       const ny = 12, pos: number[] = [], uv: number[] = [], idx: number[] = []; let s = 0;
       pts.forEach(([x, z], i) => {
-        const p = pts[Math.max(0, i - 1)], n = pts[Math.min(pts.length - 1, i + 1)], tx = n[0] - p[0], tz = n[1] - p[1], tl = Math.hypot(tx, tz) || 1; if (i) s += Math.hypot(x - p[0], z - p[1]);
-        for (let j = 0; j <= ny; j++) { const v = j / ny, o = 0.2 + 5 * Math.sqrt(v) * (1 - 0.35 * v); pos.push(x + (-tz / tl) * o, TOP + 0.12 + (foot - TOP) * v, z + (tx / tl) * o); uv.push(s / 11, -v * 1.9); }
+        const p = pts[Math.max(0, i - 1)], n = pts[Math.min(pts.length - 1, i + 1)]; void n; if (i) s += Math.hypot(x - p[0], z - p[1]);
+        for (let j = 0; j <= ny; j++) { const v = j / ny, o = 0.2 + 5 * Math.sqrt(v) * (1 - 0.35 * v); pos.push(x, TOP + 0.12 + (foot - TOP) * v, z + o); uv.push(s / 11, -v * 1.9); }
       });
       for (let i = 0; i + 1 < pts.length; i++) for (let j = 0; j < ny; j++) { const a = i * (ny + 1) + j, c = a + ny + 1; idx.push(a, a + 1, c, c, a + 1, c + 1); }
       const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();
@@ -193,7 +193,7 @@ export class Gorge {
     curtain(BRINK.slice(0, 25), LOW); curtain(BRINK.slice(25), LOW + 5);
     const pt = puffTex();
     for (let k = 0; k < 34; k++) {
-      const wide = k < 24, x = wide ? -56 + (k % 12) * 5.8 : 26 + (k - 24) * 3.6, z = wide ? -92 - 48 * Math.sin((Math.PI * (x + 60)) / 74) : -84, size = wide ? 26 + (k % 5) * 5 : 13 + (k % 3) * 3, y = LOW + size * 0.46 + (k % 4) * 2 + (k >= 12 && k < 24 ? 12 : 0);
+      const wide = k < 24, x = wide ? -56 + (k % 12) * 5.8 : 26 + (k - 24) * 3.6, z = wide ? -92 - 18 * Math.sin((Math.PI * (x + 60)) / 74) : -84, size = wide ? 26 + (k % 5) * 5 : 13 + (k % 3) * 3, y = LOW + size * 0.46 + (k % 4) * 2 + (k >= 12 && k < 24 ? 12 : 0);
       const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: pt, transparent: true, depthWrite: false, opacity: 0.6 })); s.layers.set(NOINK); s.renderOrder = 3; s.scale.setScalar(size);
       this.mist.push({ s, x, y, z, k }); root.add(s);
     }
@@ -203,7 +203,7 @@ export class Gorge {
   }
   tick(t: number, gold: boolean) {
     this.lowT.offset.set(0.004 * t, 0.05 * t); this.upT.offset.set(0, 0.12 * t); this.fallT.offset.set(0, 0.55 * t);
-    this.fallM.color.set(gold ? "#f6c79c" : "#d6eaf4");
+    (this.lowM ??= lam("lowRivB", () => ({}))).emissive.set(gold ? "#123c4c" : "#000000"); this.fallM.color.set(gold ? "#ffe6cc" : "#d6eaf4");
     for (const m of this.mist) { m.s.position.set(m.x + 1.5 * Math.sin(t * 0.4 + m.k), m.y + 2 * Math.sin(t * 0.5 + m.k * 1.7), m.z); m.s.material.opacity = 0.34 + 0.1 * Math.sin(t * 0.8 + m.k * 2.3); m.s.material.color.set(gold ? "#ffd9b8" : "#ffffff"); }
   }
 }
