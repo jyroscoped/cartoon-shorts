@@ -17,7 +17,7 @@ const paveM = () => lam("paveM", () => ({ map: rep(stoneHD("paveT", ["#d8ccb8", 
 
 // ---------------- the warehouse, cut open like a doll's house ----------------
 const buildHouse = (root: THREE.Object3D) => {
-  const b = new Batch(), open = new Batch() /* walls and roof that throw no shadow: the cut-open house stays sunlit */, m = at(HOUSE), bk = lam("whBrick", () => ({ map: rep(brick("wh", "#c8694a", "#b85a40", "#e0b090"), 1, 1) })), fl = plank("#c8935c"), paper = lam("whIn", () => ({ map: rep(planksHD(), 0.4, 0.4), color: "#f0cd98" }));
+  const b = new Batch(), open = new Batch() /* walls and roof that throw no shadow: the cut-open house stays sunlit */, m = at(HOUSE), bk = lam("whBrick", () => ({ map: rep(brick("wh", "#c8694a", "#b85a40", "#e0b090"), 1, 1) })), fl = plank("#c8935c"), paper = lam("whIn", () => ({ map: rep(brick("whIn", "#d3dee4", "#c4d2da", "#eaf0f2"), 1, 1) }));
   b.add(quad(V(-60, 0, 40), V(60, 0, 40), V(60, 0, -60), V(-60, 0, -60), 34, 28), cobM(), m);
   b.add(quad(V(-8.6, 0, -4), V(8.6, 0, -4), V(8.6, 12.4, -4), V(-8.6, 12.4, -4), 7, 5), paper, m); box(b, m, -9, 0, -4.4, 9, 12.4, -4.02, bk);
   for (const s of [-1, 1]) { const x = s * 8.8; open.add(boxGeo(V(x - 0.25, 0, -4.2), V(x + 0.25, 12.4, 1.4), 1.6, true), bk, m); }
@@ -130,7 +130,7 @@ const buildLift = (root: THREE.Object3D) => {
   for (let k = 0; k < 4; k++) box(b, m, -1.62 + k * 0.82, 0.12, -1.3, -0.86 + k * 0.82, 2.7, -1.2, wall); box(b, m, -1.7, 0, -1.4, 1.7, 2.8, -1.28, st); for (const s of [-1, 1]) for (let k = 0; k < 4; k++) box(b, m, s > 0 ? 1.62 : -1.72, 0.12, -1.2 + k * 1.2, s > 0 ? 1.72 : -1.62, 2.7, -0.08 + k * 1.2, wall);
   rod(b, [-1.6, 0.98, -1.1], [1.6, 0.98, -1.1], 0.045, br, m); for (const x of [-1.2, 0, 1.2]) rod(b, [x, 0.98, -1.2], [x, 0.98, -1.1], 0.03, br, m); for (const x of [-0.8, 0.8]) b.add(new THREE.CylinderGeometry(0.24, 0.24, 0.04, 24).translate(x, 2.74, 0), glow("liftL", "#fff0cc", 2.0), m);
   // a panel of round buttons, no numbers
-  box(b, m, 1.12, 1.15, -1.2, 1.5, 2.05, -1.16, st); for (let k = 0; k < 5; k++) for (const s of [-1, 1]) b.add(new THREE.CylinderGeometry(0.05, 0.05, 0.05, 18).rotateX(Math.PI / 2).translate(1.31 + s * 0.09, 1.28 + k * 0.16, -1.14), k === 3 && s > 0 ? glow("btnOn", "#ffcf5a", 1.7) : col("btn", "#fbf6ea"), m); b.build(root, false);
+  box(b, m, 0.16, 1.15, -1.2, 0.54, 2.05, -1.16, st); for (let k = 0; k < 5; k++) for (const s of [-1, 1]) b.add(new THREE.CylinderGeometry(0.066, 0.066, 0.05, 28).rotateX(Math.PI / 2).translate(0.35 + s * 0.09, 1.28 + k * 0.16, -1.14), k === 3 && s > 0 ? glow("btnOn", "#ffcf5a", 1.7) : col("btn", "#5fa3c4"), m); b.build(root, false);
 };
 
 const soft = (key: string, a: string, c: string, dots: string) => ctex("soft" + key, 512, 768, (g, r) => { const gr = g.createLinearGradient(0, 0, 0, 768); gr.addColorStop(0, a); gr.addColorStop(1, c); g.fillStyle = gr; g.fillRect(0, 0, 512, 768); for (let k = 0; k < 24; k++) { const x = r() * 512, y = r() * 768, q = 16 + r() * 44, rg = g.createRadialGradient(x, y, q * 0.7, x, y, q); rg.addColorStop(0, dots); rg.addColorStop(1, "rgba(255,255,255,0)"); g.fillStyle = rg; g.beginPath(); g.arc(x, y, q, 0, TAU); g.fill(); } });
