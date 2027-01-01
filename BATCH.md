@@ -57,3 +57,10 @@ Status: approved by score (FULL AUTO, auto mode) on 2026-12-30. Ready for BATCH 
 - albatross and otis: the frames look round 2 called broken were fixed afterwards, judged by eye and not scored again. Details in each `RESULT.md`.
 - Studio review: 12 public shorts show another thumbnail than the chosen one (flop, mach, niagara, niagaracut, walkie, longitude,
   hatch, rubber, condenser, stethoscope, tinfoil, xray). Nothing was changed.
+
+## Next run (FULL AUTO, COUNT 2, 2026-12-31): nothing planned
+- **Backlog cap:** eight finished shorts are private and the cap is 6, so COUNT 2 became 0. Two new shorts fit once at least
+  four of the eight are public.
+- The eight (benz, jumbo, jumbocut, lawnchair, blondin, velcro, albatross, otis) were uploaded PRIVATE on 2026-12-31, so the "Uploads:
+  none" line above is out of date. Links are in each `RESULT.md`.
+- Phase R: `analytics/reviews/2026-12-31.md`. Nothing confirmed, no rule changed.

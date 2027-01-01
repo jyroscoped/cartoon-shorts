@@ -108,3 +108,52 @@ review_date,period,name,video_id,thumb_source,thumb_impressions,thumb_ctr_pct,vi
 2026-12-30,2026-12-02..2026-12-29,balloon,xRzUv8Q72HA,auto,135,0.7,7,,,,,
 2026-12-30,2026-12-02..2026-12-29,goddard,SiVjnwo3080,frame,33,0.0,33,face,calm,none,warm,
 2026-12-30,2026-12-02..2026-12-29,microwave,Tyi1ITtuRM4,auto,26,0.0,8,,,,,
+2026-12-31,2026-12-03..2026-12-30,aurora,5tATDdEpYe4,auto,19,0.0,4,,,,,
+2026-12-31,2026-12-03..2026-12-30,vasa,fNX2nLijkOQ,auto,43,0.0,8,,,,,
+2026-12-31,2026-12-03..2026-12-30,pisa,bBMfRfOtFe8,auto,29,6.9,7,,,,,
+2026-12-31,2026-12-03..2026-12-30,longitude,gZbNbSei8sI,auto,27,0.0,195,character,joy,none,warm,live thumbnail is not the frame we chose
+2026-12-31,2026-12-03..2026-12-30,eddystone,C3UFwPt1bDI,frame,41,0.0,904,landmark,none,none,cool,
+2026-12-31,2026-12-03..2026-12-30,hatch,Y2KTtvHa4jc,auto,21,0.0,672,face,shock,none,cool,live thumbnail is not the frame we chose
+2026-12-31,2026-12-03..2026-12-30,pitch,LJ9tK_eZabg,frame,37,5.4,6,character,joy,none,warm,
+2026-12-31,2026-12-03..2026-12-30,mach,2kHGO8IciEs,auto,118,1.7,1267,character,anger,none,warm,live thumbnail is not the frame we chose
+2026-12-31,2026-12-03..2026-12-30,xray,97w9Z9csbWo,auto,51,2.0,1016,face,joy,none,warm,live thumbnail is not the frame we chose
+2026-12-31,2026-12-03..2026-12-30,chariot,ZeNBBp2Naeg,frame,94,2.1,999,character,shock,none,"blue sky, cream sail, black and orange",
+2026-12-31,2026-12-03..2026-12-30,frogs,lHGrMO3QIRU,frame,163,1.8,1296,face,shock,none,warm,
+2026-12-31,2026-12-03..2026-12-30,monks,GaxxDBau6Hc,frame,29,3.5,1044,face,shock,none,bright-contrast,
+2026-12-31,2026-12-03..2026-12-30,niagara,SMrHfJ5Krpg,auto,90,0.0,529,scene,none,none,bright-contrast,live thumbnail is not the frame we chose
+2026-12-31,2026-12-03..2026-12-30,condenser,CsZ6i9SiZPc,auto,19,5.3,109,face,fear,none,warm,live thumbnail is not the frame we chose
+2026-12-31,2026-12-03..2026-12-30,shadow,eAH1kmDJ_5k,frame,74,1.4,1034,character,shock,none,warm,
+2026-12-31,2026-12-03..2026-12-30,sledge,HhZsETnszdY,auto,171,2.3,1033,,,,,
+2026-12-31,2026-12-03..2026-12-30,kingfisher,50YyjrDfw_o,frame,25,4.0,352,face,shock,none,warm,
+2026-12-31,2026-12-03..2026-12-30,bigben,G3BcqwVfzxw,auto,310,3.6,890,,,,,
+2026-12-31,2026-12-03..2026-12-30,broughton,U8OkBH0jJqI,frame,26,3.9,986,lieutenant,laugh,none,"blue sky, green uniform, cobble yellow",
+2026-12-31,2026-12-03..2026-12-30,apollo,ahqwyIotLK8,frame,169,0.6,248,scene,joy,none,"navy Mission Control, white shirts, grey taped canister, green check",
+2026-12-31,2026-12-03..2026-12-30,stethoscope,G7T_kdLCLfI,auto,42,0.0,507,face,fear,none,warm,live thumbnail is not the frame we chose
+2026-12-31,2026-12-03..2026-12-30,tudor,_zV8hL_1e28,frame,66,1.5,1041,face,fear,none,bright-contrast,
+2026-12-31,2026-12-03..2026-12-30,franklin,KJFAjJ4aZps,auto,106,0.0,1231,,,,,
+2026-12-31,2026-12-03..2026-12-30,wave,oKffddgf1ZQ,auto,146,1.4,1056,,,,,
+2026-12-31,2026-12-03..2026-12-30,gimli,fSqfkH5KwgE,auto,63,0.0,969,,,,,
+2026-12-31,2026-12-03..2026-12-30,tinfoil,i_GJPKI_77A,auto,28,0.0,195,character,joy,none,warm,live thumbnail is not the frame we chose
+2026-12-31,2026-12-03..2026-12-30,rubber,WSWz87niRII,auto,121,0.8,536,character,joy,none,warm,live thumbnail is not the frame we chose
+2026-12-31,2026-12-03..2026-12-30,hovercraft,VfJmxjlJmUQ,frame,100,5.0,1093,face,joy,none,warm,
+2026-12-31,2026-12-03..2026-12-30,leviathan,QUPgiylpVDE,frame,24,0.0,344,face,shock,none,dark,
+2026-12-31,2026-12-03..2026-12-30,whale,cwRhTVjAJnA,auto,24,0.0,1082,,,,,
+2026-12-31,2026-12-03..2026-12-30,pendulum,p70sveXUeMw,frame,219,0.9,1144,character,shock,none,muted,
+2026-12-31,2026-12-03..2026-12-30,olympic,XHNjy6Au_s4,frame,157,3.8,1225,character,shock,none,bright-contrast,
+2026-12-31,2026-12-03..2026-12-30,flop,dUYb8k-6Sk0,auto,59,3.4,1301,character,joy,none,bright-contrast,live thumbnail is not the frame we chose
+2026-12-31,2026-12-03..2026-12-30,magdeburg,T4_fyW1dBFg,auto,77,0.0,1057,,,,,
+2026-12-31,2026-12-03..2026-12-30,bus,wyPs5Ev_PIg,frame,153,0.0,1064,character,joy,none,warm,
+2026-12-31,2026-12-03..2026-12-30,rotor,DFldYRYXKz0,frame,54,1.9,547,character,joy,none,warm,
+2026-12-31,2026-12-03..2026-12-30,niagaracut,3ygCVDHgZPE,auto,104,0.0,1061,character,joy,none,bright-contrast,live thumbnail is not the frame we chose
+2026-12-31,2026-12-03..2026-12-30,walkie,FPZo1ZhOsP0,auto,37,0.0,114,object,none,none,warm,live thumbnail is not the frame we chose
+2026-12-31,2026-12-03..2026-12-30,concorde,XqC4CUvX1hY,frame,49,0.0,1055,character,joy,none,cool,
+2026-12-31,2026-12-03..2026-12-30,liberty,xPwFwy4xMPY,frame,104,0.0,1050,landmark,confusion,none,"blue sky, teal statue, cream stone, red question mark",
+2026-12-31,2026-12-03..2026-12-30,chicago,monY92kaOBE,auto,65,1.5,1263,,,,,
+2026-12-31,2026-12-03..2026-12-30,dragons,VqzqJMdqi1Y,auto,43,0.0,11,,,,,
+2026-12-31,2026-12-03..2026-12-30,trumpets,SipytSKuUWw,frame,61,0.0,389,face,joy,none,bright-contrast,
+2026-12-31,2026-12-03..2026-12-30,honeymoon,TQygnyUDNxA,auto,105,4.8,1037,,,,,
+2026-12-31,2026-12-03..2026-12-30,weigh,INZEq1LrNiw,frame,64,1.6,995,face,joy,none,warm,
+2026-12-31,2026-12-03..2026-12-30,libertycut,vI757xpuJ0c,frame,70,1.4,1058,landmark,anger,none,"blue sky, teal statue, cream stone, red cross and '!'",
+2026-12-31,2026-12-03..2026-12-30,goddard,SiVjnwo3080,frame,36,0.0,33,face,calm,none,warm,
+2026-12-31,2026-12-03..2026-12-30,microwave,Tyi1ITtuRM4,auto,26,0.0,8,,,,,
+2026-12-31,2026-12-03..2026-12-30,balloon,xRzUv8Q72HA,auto,117,0.0,6,,,,,
