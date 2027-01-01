@@ -54,6 +54,6 @@ Kept out on purpose: the number of miners (50 or 55), the new depth, the settlem
 22. The lake filled up again. Only now, it was salty.
 23. And then, one after another, nine of the barges popped back up.
 24. Investigators never could prove whose fault it was.
-25. All the evidence had gone down the plughole.
+25. All the evidence had gone down the drain.
 
 Word count: 253 (est. 68.4 s at 3.7 w/s).
