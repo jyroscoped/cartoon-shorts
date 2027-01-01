@@ -32,7 +32,7 @@ The thermometer is not attached to the receiver (560); the men are small in the 
 
 ## Notes
 - How the pigeons finally went is left out on purpose (see SCRIPT.md).
-- Left in place (outside `out/`, FULL AUTO rule): `audio/pigeons/stem_*.wav`, `mix.wav`, `cues.md`, `voice/pigeons/`, and the scratch entry `src/videos/pigeons/preview.tsx` (not committed).
+- Left in place (outside `out/`, FULL AUTO rule): `audio/pigeons/stem_*.wav`, `mix.wav`, `cues.md`, `voice/pigeons/`.
 
 ## Upload
 - Uploaded PRIVATE on 2027-01-01: https://youtube.com/shorts/PRlEaLtYj-Q
