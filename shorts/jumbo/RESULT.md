@@ -35,6 +35,6 @@ At about frame 1230 the bundle of wires can still read as a cage, and the shadow
   `voice/*` and `scripts/__pycache__/*.pyc` are not from this run.
 
 ## Upload
-- NOT uploaded: YouTube answered `uploadLimitExceeded` on 2026-12-16 about 17:48 PT (nothing was sent). `python scripts/youtube_upload.py upload jumbo` sends it PRIVATE once the limit resets (not before 2026-12-17 17:48 PT).
+- Uploaded PRIVATE on 2026-12-31: https://youtube.com/shorts/IKDjR2qHIVk
 - Thumbnail NOT set: frame 800, file `out/jumbo/thumbnail.jpg`, set it in Studio after the upload: Content > Shorts > the short > Thumbnail > Upload file.
 - PUBLISH_AT: 2026-12-24 10:00 PT (planned)

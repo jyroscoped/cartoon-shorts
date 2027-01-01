@@ -29,7 +29,6 @@ From the verifier's list: the herd behind the lead elephant is mostly hidden in 
 they were before the fix.
 
 ## Publishing
-- NOT uploaded (upload limit): YouTube refused jumbo with `uploadLimitExceeded` on 2026-12-16 about 17:48 PT, so nothing is sent before
-  2026-12-17 17:48 PT.
+- Uploaded PRIVATE on 2026-12-31: https://youtube.com/shorts/C5WVlsE0_xA
 - Thumbnail NOT set (the video is not uploaded): use frame 1190, `out/jumbocut/thumbnail.jpg`.
 - PUBLISH_AT: 2026-12-27 10:00 PT (planned; at least 24 h after jumbo)

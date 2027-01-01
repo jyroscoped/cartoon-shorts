@@ -33,5 +33,5 @@ The night meadow is still rather bright; the tug-of-war pullers stand upright; d
 - Left in place (outside `out/`, FULL AUTO rule): `audio/velcro/stem_*.wav`, `mix.wav`, `__pycache__`, `voice/velcro/`.
 
 ## Upload
-- NOT uploaded: the YouTube token is expired or revoked (`invalid_grant`). First `python scripts/youtube_upload.py auth --no-browser`, then `python scripts/youtube_upload.py upload velcro` sends it PRIVATE.
+- Uploaded PRIVATE on 2026-12-31: https://youtube.com/shorts/ssUy4-XOkXE
 - thumbnail NOT set: frame 60, file `out/velcro/thumbnail.jpg`; after the upload run `python scripts/youtube_upload.py thumbnail velcro`.

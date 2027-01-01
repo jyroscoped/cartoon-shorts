@@ -35,5 +35,5 @@ the wagon; the helper stays upright while he swings; the sawmill shot (162-215) 
 - Left in place (outside `out/`, FULL AUTO rule): `audio/otis/stem_*.wav`, `mix.wav`, `cues.md`, `voice/otis/`.
 
 ## Upload
-- NOT uploaded: the YouTube token is expired or revoked (`invalid_grant`). First `python scripts/youtube_upload.py auth --no-browser`, then `python scripts/youtube_upload.py upload otis` sends it PRIVATE.
+- Uploaded PRIVATE on 2026-12-31: https://youtube.com/shorts/1ZxmbTighqY
 - thumbnail NOT set: frame 884, file `out/otis/thumbnail.jpg`; after the upload run `python scripts/youtube_upload.py thumbnail otis`.

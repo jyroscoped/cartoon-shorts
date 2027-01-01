@@ -35,5 +35,5 @@ the boat's cabin breaks into dashes.
 - Left in place (outside `out/`, FULL AUTO rule): `audio/blondin/stem_*.wav`, `mix.wav`, `__pycache__`, `voice/blondin/`.
 
 ## Upload
-- NOT uploaded: the YouTube token is expired or revoked (`invalid_grant`). First `python scripts/youtube_upload.py auth --no-browser`, then `python scripts/youtube_upload.py upload blondin` sends it PRIVATE, after benz, jumbo, jumbocut and lawnchair.
+- Uploaded PRIVATE on 2026-12-31: https://youtube.com/shorts/XWQyFsC7px8
 - Thumbnail NOT set: frame 26, file `out/blondin/thumbnail.jpg`, after the upload run `python scripts/youtube_upload.py thumbnail blondin`.

@@ -35,5 +35,5 @@ the shot from behind (1477-1539).
 - Left in place (outside `out/`, FULL AUTO rule): `audio/albatross/stem_*.wav`, `mix.wav`, `__pycache__`, `voice/albatross/`.
 
 ## Upload
-- NOT uploaded: the YouTube token is expired or revoked (`invalid_grant`). First `python scripts/youtube_upload.py auth --no-browser`, then `python scripts/youtube_upload.py upload albatross` sends it PRIVATE.
+- Uploaded PRIVATE on 2026-12-31: https://youtube.com/shorts/t2pz_h3Nqt0
 - thumbnail NOT set: frame 1648, file `out/albatross/thumbnail.jpg`; after the upload run `python scripts/youtube_upload.py thumbnail albatross`.

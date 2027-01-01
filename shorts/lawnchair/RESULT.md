@@ -37,6 +37,6 @@ The limp balloon in the shop is still hard to read; window ink is broken into da
 - Left in place (outside `out/`, FULL AUTO rule): `audio/lawnchair/stem_*.wav`, `mix.wav`, `_cache` and `__pycache__`.
 
 ## Upload
-- NOT uploaded: the channel hit YouTube's `uploadLimitExceeded` on 2026-12-16 about 17:48 PT, so no try was made. `python scripts/youtube_upload.py upload lawnchair` sends it PRIVATE, not before 2026-12-17 17:48 PT, after benz, jumbo and jumbocut.
+- Uploaded PRIVATE on 2026-12-31: https://youtube.com/shorts/vYZJenhgsHI
 - Thumbnail NOT set: frame 56, file `out/lawnchair/thumbnail.jpg`, set it in Studio after the upload: Content > Shorts > the short > Thumbnail > Upload file.
 - PUBLISH_AT: 2026-12-27 18:00 PT (planned)
