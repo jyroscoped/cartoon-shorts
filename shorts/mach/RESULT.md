@@ -34,3 +34,4 @@
 ## Upload
 - Update 2026-12-16 (replaces any "NOT uploaded" note above): uploaded PRIVATE, https://youtube.com/shorts/2kHGO8IciEs; custom thumbnail not set yet.
 - PUBLISH_AT: 2026-12-22 18:00 PT (planned)
+- Update 2026-12-31 (replaces any thumbnail note above): thumbnail set (API) about 17:30 PST; the public channel page shows our picture.

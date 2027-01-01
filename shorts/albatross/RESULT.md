@@ -37,3 +37,4 @@ the shot from behind (1477-1539).
 ## Upload
 - Uploaded PRIVATE on 2026-12-31: https://youtube.com/shorts/t2pz_h3Nqt0
 - thumbnail NOT set: frame 1648, file `out/albatross/thumbnail.jpg`; after the upload run `python scripts/youtube_upload.py thumbnail albatross`.
+- Update 2026-12-31 (replaces any thumbnail note above): thumbnail NOT set: frame 1648, file `out/albatross/thumbnail.jpg`; not sent on 2026-12-31, YouTube's thumbnail limit was reached. Later: `python scripts/youtube_upload.py thumbnail albatross`.

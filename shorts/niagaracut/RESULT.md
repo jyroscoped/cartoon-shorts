@@ -25,3 +25,4 @@
 - Uploaded: https://youtube.com/shorts/3ygCVDHgZPE (public since December 2026).
 - Thumbnail: chosen frame 10, file `out/niagaracut/thumbnail.jpg`; YouTube shows its own frame, not ours (2026-12-30).
 - PUBLISH_AT: 2026-12-17 14:00 PT (planned; the cut goes first this pair, its parent niagara 24 h later)
+- Update 2026-12-31 (replaces any thumbnail note above): thumbnail set (API) about 17:30 PST; the public channel page shows our picture.

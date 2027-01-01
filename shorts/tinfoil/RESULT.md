@@ -34,3 +34,4 @@ Pops (frame-diff spikes) in QA: 380 (the cylinder sparkle), 419 (the horn sparkl
 - thumbnail NOT set: frame 60, file `out/tinfoil/thumbnail.jpg`, set it in Studio: Content > Shorts > the short > Thumbnail > Upload file (after the upload).
 - Update 2026-12-16 (replaces any "NOT uploaded" note above): uploaded PRIVATE, https://youtube.com/shorts/i_GJPKI_77A; custom thumbnail not set yet.
 - PUBLISH_AT: 2026-12-21 10:00 PT (planned)
+- Update 2026-12-31 (replaces any thumbnail note above): thumbnail NOT set: frame 60, file `out/tinfoil/thumbnail.jpg`; YouTube refused it twice on 2026-12-31 (429 uploadRateLimitExceeded). Later: `python scripts/youtube_upload.py thumbnail tinfoil`.

@@ -23,3 +23,4 @@
 - Uploaded: https://youtube.com/shorts/SMrHfJ5Krpg (public since December 2026).
 - Thumbnail: chosen frame 10, file `out/niagara/thumbnail.jpg`; YouTube shows its own frame, not ours (2026-12-30).
 - PUBLISH_AT: 2026-12-20 12:00 PT (planned; 24 h after its cut niagaracut, which goes first this pair because liberty went first last pair)
+- Update 2026-12-31 (replaces any thumbnail note above): thumbnail set (API) about 17:30 PST; the public channel page shows our picture.

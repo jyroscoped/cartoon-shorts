@@ -29,3 +29,4 @@
 - Uploaded: https://youtube.com/shorts/FPZo1ZhOsP0 (public since December 2026).
 - Thumbnail: chosen frame 10, file `out/walkie/thumbnail.jpg`; YouTube shows its own frame, not ours (2026-12-30).
 - PUBLISH_AT: 2026-12-18 16:00 PT (planned)
+- Update 2026-12-31 (replaces any thumbnail note above): thumbnail set (API) about 17:30 PST; the public channel page shows our picture.

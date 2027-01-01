@@ -36,3 +36,4 @@ Dashed ink on window frames, shutters and the pharmacy counter (the weakest area
 - Uploaded PRIVATE on 2026-12-31: https://youtube.com/shorts/l1V-IAZ06G0
 - Thumbnail NOT set: frame 890, file `out/benz/thumbnail.jpg`, set it in Studio after the upload: Content > Shorts > the short > Thumbnail > Upload file.
 - PUBLISH_AT: 2026-12-26 18:00 PT (planned)
+- Update 2026-12-31 (replaces any thumbnail note above): thumbnail NOT set: frame 890, file `out/benz/thumbnail.jpg`; not sent on 2026-12-31, YouTube's thumbnail limit was reached. Later: `python scripts/youtube_upload.py thumbnail benz`.

@@ -37,3 +37,4 @@ the boat's cabin breaks into dashes.
 ## Upload
 - Uploaded PRIVATE on 2026-12-31: https://youtube.com/shorts/XWQyFsC7px8
 - Thumbnail NOT set: frame 26, file `out/blondin/thumbnail.jpg`, after the upload run `python scripts/youtube_upload.py thumbnail blondin`.
+- Update 2026-12-31 (replaces any thumbnail note above): thumbnail NOT set: frame 26, file `out/blondin/thumbnail.jpg`; not sent on 2026-12-31, YouTube's thumbnail limit was reached. Later: `python scripts/youtube_upload.py thumbnail blondin`.

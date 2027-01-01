@@ -37,3 +37,4 @@
 - thumbnail NOT set: frame 910, file `out/longitude/thumbnail.jpg`, set it in Studio: Content > Shorts > the short > Thumbnail > Upload file (after the upload).
 - Update 2026-12-16 (replaces any "NOT uploaded" note above): uploaded PRIVATE, https://youtube.com/shorts/gZbNbSei8sI; custom thumbnail not set yet.
 - PUBLISH_AT: 2026-12-22 10:00 PT (planned)
+- Update 2026-12-31 (replaces any thumbnail note above): thumbnail set (API) about 17:30 PST; the public channel page shows our picture.

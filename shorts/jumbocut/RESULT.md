@@ -32,3 +32,4 @@ they were before the fix.
 - Uploaded PRIVATE on 2026-12-31: https://youtube.com/shorts/C5WVlsE0_xA
 - Thumbnail NOT set (the video is not uploaded): use frame 1190, `out/jumbocut/thumbnail.jpg`.
 - PUBLISH_AT: 2026-12-27 10:00 PT (planned; at least 24 h after jumbo)
+- Update 2026-12-31 (replaces any thumbnail note above): thumbnail NOT set: frame 1190, file `out/jumbocut/thumbnail.jpg`; not sent on 2026-12-31, YouTube's thumbnail limit was reached. Later: `python scripts/youtube_upload.py thumbnail jumbocut`.

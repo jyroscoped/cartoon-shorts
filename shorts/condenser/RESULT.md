@@ -35,3 +35,4 @@ See the upload line in BATCH.md: the YouTube token was expired at build time; `p
 - Not deleted (outside `out/`, FULL AUTO rule): `audio/condenser/stem_*.wav`, `mix.wav` (ignored by git); untracked `audio/libertycut/`, `audio/pisa/`, `scripts/__pycache__/*.pyc`, `voice/` left alone.
 - Update 2026-12-16 (replaces any "NOT uploaded" note above): uploaded PRIVATE, https://youtube.com/shorts/CsZ6i9SiZPc; custom thumbnail not set yet.
 - PUBLISH_AT: 2026-12-24 18:00 PT (planned)
+- Update 2026-12-31 (replaces any thumbnail note above): thumbnail set (API) about 17:30 PST; the public channel page shows our picture.

@@ -33,3 +33,4 @@ Pops (frame-diff spikes) in QA: 98-101 (the plate card popping in after the flas
 - thumbnail NOT set: frame 820, file `out/xray/thumbnail.jpg`, set it in Studio: Content > Shorts > the short > Thumbnail > Upload file (after the upload).
 - Update 2026-12-16 (replaces any "NOT uploaded" note above): uploaded PRIVATE, https://youtube.com/shorts/97w9Z9csbWo; custom thumbnail not set yet.
 - PUBLISH_AT: 2026-12-21 18:00 PT (planned)
+- Update 2026-12-31 (replaces any thumbnail note above): thumbnail NOT set: frame 820, file `out/xray/thumbnail.jpg`; YouTube refused it on 2026-12-31 (429 uploadRateLimitExceeded). Later: `python scripts/youtube_upload.py thumbnail xray`.

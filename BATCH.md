@@ -46,21 +46,21 @@ Status: approved by score (FULL AUTO, auto mode) on 2026-12-30. Ready for BATCH 
 ## Run summary (2026-12-31)
 | Short | Length | Voice speed | Loudness | Look score (round 1, round 2) | QA | Upload | Thumbnail |
 |---|---|---|---|---|---|---|---|
-| blondin | 63.7 s | 3.88 w/s | -15.0 LUFS | 5.5, 6.1 | clean | waiting | NOT set: frame 26, `out/blondin/thumbnail.jpg` |
-| velcro | 66.5 s | 4.05 w/s | -15.0 LUFS | 6.6, 6.9 | clean | waiting | NOT set: frame 60, `out/velcro/thumbnail.jpg` |
-| albatross | 66.5 s | 3.90 w/s | -15.0 LUFS | 6.0, 6.6 | clean | waiting | NOT set: frame 1648, `out/albatross/thumbnail.jpg` |
-| otis | 64.0 s | 3.88 w/s | -15.0 LUFS | 6.4, 6.4 | clean | waiting | NOT set: frame 884, `out/otis/thumbnail.jpg` |
+| blondin | 63.7 s | 3.88 w/s | -15.0 LUFS | 5.5, 6.1 | clean | private, 2026-12-31 | NOT set: frame 26, `out/blondin/thumbnail.jpg` |
+| velcro | 66.5 s | 4.05 w/s | -15.0 LUFS | 6.6, 6.9 | clean | private, 2026-12-31 | NOT set: frame 60, `out/velcro/thumbnail.jpg` |
+| albatross | 66.5 s | 3.90 w/s | -15.0 LUFS | 6.0, 6.6 | clean | private, 2026-12-31 | NOT set: frame 1648, `out/albatross/thumbnail.jpg` |
+| otis | 64.0 s | 3.88 w/s | -15.0 LUFS | 6.4, 6.4 | clean | private, 2026-12-31 | NOT set: frame 884, `out/otis/thumbnail.jpg` |
 
-- Uploads: none, the YouTube token is expired or revoked. After `python scripts/youtube_upload.py auth --no-browser`, eight wait:
-  benz, jumbo, jumbocut, lawnchair, blondin, velcro, albatross, otis (the guard allows 10 in 24 h).
+- Uploads: all eight waiting shorts (benz, jumbo, jumbocut, lawnchair, blondin, velcro, albatross, otis) went up PRIVATE on 2026-12-31.
 - Backlog: eight finished shorts are not public, over the cap of 6. This batch was planned before that rule.
 - albatross and otis: the frames look round 2 called broken were fixed afterwards, judged by eye and not scored again. Details in each `RESULT.md`.
 - Studio review: 12 public shorts show another thumbnail than the chosen one (flop, mach, niagara, niagaracut, walkie, longitude,
-  hatch, rubber, condenser, stethoscope, tinfoil, xray). Nothing was changed.
+  hatch, rubber, condenser, stethoscope, tinfoil, xray). Ten were fixed on 2026-12-31 and show on the public channel page; tinfoil and xray were refused (429
+  `uploadRateLimitExceeded`, again an hour later). Still to set: tinfoil, xray and the eight private ones.
+- Duplicates: none. Studio's 57 shorts match the 57 `UPLOAD.json` records one to one.
 
 ## Next run (FULL AUTO, COUNT 2, 2026-12-31): nothing planned
 - **Backlog cap:** eight finished shorts are private and the cap is 6, so COUNT 2 became 0. Two new shorts fit once at least
   four of the eight are public.
-- The eight (benz, jumbo, jumbocut, lawnchair, blondin, velcro, albatross, otis) were uploaded PRIVATE on 2026-12-31, so the "Uploads:
-  none" line above is out of date. Links are in each `RESULT.md`.
+- The eight were uploaded PRIVATE on 2026-12-31. Links are in each `RESULT.md`.
 - Phase R: `analytics/reviews/2026-12-31.md`. Nothing confirmed, no rule changed.
