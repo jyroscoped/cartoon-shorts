@@ -95,7 +95,7 @@ export const rigAt = (id: number, f: number): { on: boolean; lean: number; sink:
     case "oops": case "calm": return { on: true, lean: 0, sink: 0 };
     case "drill": return { on: true, lean: f >= W.stuck ? 0.006 * Math.sin(f * 2.1) : 0, sink: 0 };
     case "lean": return { on: true, lean: 0.17 * smooth((f - 309) / 28), sink: 0.4 * smooth((f - 309) / 28) };
-    case "run": return f < CUT6 ? { on: true, lean: 0.17 + 0.002 * (f - 340), sink: 0.5 } : { on: true, lean: 0.24 + 0.34 * smooth((f - 374) / 46), sink: 0.5 + 33 * smooth((f - 378) / 48) ** 1.2 };
+    case "run": return f < CUT6 ? { on: true, lean: 0.17 + 0.002 * (f - 340), sink: 0.5 } : { on: true, lean: 0.22 + 0.2 * smooth((f - 374) / 50), sink: 0.5 + 34 * smooth((f - 376) / 56) ** 1.5 };
     default: return { on: false, lean: 0, sink: 40 };
   }
 };
@@ -154,7 +154,7 @@ const CAMS: Record<number, Key[]> = {
   // 5 it leans
   5: [{ f: 305, cut: true, s: cam(305, L([17, 2.4, 42]), L([0, 11, 0]), 54, -0.05, 0.0034, 0.006) }],
   // 6 run; down it goes
-  6: [{ f: 340, cut: true, s: cam(340, L([0.6, 1.7, SH + 7.4]), L([0, 2.1, SH]), 52, 0.05, 0.003, 0.006) }, { f: CUT6, cut: true, s: cam(CUT6, L([-11, 4, 50]), L([0, 8.5, 0]), 54, -0.04, 0.003, 0.006) }],
+  6: [{ f: 340, cut: true, s: cam(340, L([0.6, 1.7, SH + 7.4]), L([0, 2.1, SH]), 52, 0.05, 0.003, 0.006) }, { f: CUT6, cut: true, s: cam(CUT6, L([-7, 5, 52]), L([4.2, 8.5, 0]), 54, -0.04, 0.003, 0.006) }],
   // 7 not how it works
   7: [{ f: 434, cut: true, s: cam(434, L([0.35, 1.7, SH + 5.5]), L([0.08, 1.35, SH]), 46, 0.03, 0.003, 0.006) }],
   // 8 the salt mine; Gaddison
@@ -166,11 +166,11 @@ const CAMS: Record<number, Key[]> = {
   // 11 the lake turns
   11: [{ f: 783, s: cam(783, L([-22, 30, 62]), L([0, -2, 2]), 52, -0.05, 0.004, 0.007) }],
   // 12 second rig, barges, the parking lot
-  12: [{ f: 833, cut: true, s: cam(833, L([13, 17, 46]), L([1, -4, 4]), 52, 0.06, 0.0036, 0.007) }, { f: CUT12, cut: true, s: cam(CUT12, L([-19, 21, 41]), L([-1, -7, 4]), 54, -0.07, 0.0036, 0.007) }, { f: CUT12B, cut: true, s: cam(CUT12B, PK([-7.4, 9.2, 17.5]), PK([1.2, -1.2, 0]), 52, 0.06, 0.003, 0.007) }],
+  12: [{ f: 833, cut: true, s: cam(833, L([13, 17, 46]), L([1, -4, 4]), 52, 0.06, 0.0036, 0.007) }, { f: CUT12, cut: true, s: cam(CUT12, L([-19, 21, 41]), L([-1, -7, 4]), 54, -0.07, 0.0036, 0.007) }, { f: CUT12B, cut: true, s: cam(CUT12B, PK([11.5, 9.0, 18.5]), PK([3.4, -1.5, 0.2]), 54, -0.05, 0.003, 0.007) }],
   // 13 everyone is safe
   13: [{ f: 920, cut: true, s: cam(920, L([0.5, 2.3, SH + 10.6]), L([0, 1.9, SH]), 50, -0.03, 0.003, 0.006) }],
   // 14 the lake got out too
-  14: [{ f: 971, cut: true, s: cam(971, R([-1.6, 2.0, 79]), R([0.4, -1.5, 70]), 54, 0.04, 0.003, 0.006) }],
+  14: [{ f: 971, cut: true, s: cam(971, R([-1.3, 1.1, 77.6]), R([0.25, -1.0, 70]), 52, 0.04, 0.003, 0.006) }],
   // 15 a bathtub; its plug of salt
   15: [{ f: 1010, s: cam(1010, B([1.2, 3.6, 12]), B([0, 2.4, 0]), 50, -0.03, 0.003, 0.006) }, { f: CUT15, cut: true, s: cam(CUT15, B([-0.5, 2.0, 5.2]), B([0, 1.1, 0.6]), 46, 0.05, 0.0034, 0.008) }],
   // 16 the drill goes through; a large pizza
@@ -188,7 +188,7 @@ const CAMS: Record<number, Key[]> = {
   // 22 full again; salty
   22: [{ f: 1585, s: cam(1585, L([-12, 9, 88]), L([0, 2.5, 20]), 52, -0.03, 0.0032, 0.005) }, { f: CUT22, cut: true, s: cam(CUT22, L([-0.3, 1.6, SH + 4.3]), L([0.05, 1.45, SH]), 45, 0.04, 0.0034, 0.007) }],
   // 23 nine barges come back
-  23: [{ f: 1656, s: cam(1656, L([3, 12, 67]), L([0, -1.0, 18]), 54, 0.02, 0.0026, 0.005) }],
+  23: [{ f: 1656, s: cam(1656, L([2, 10.5, 57]), L([0, -1.2, 15]), 54, 0.02, 0.0026, 0.005) }],
   // 24 whose fault
   24: [{ f: 1745, cut: true, s: cam(1745, L([0.4, 1.75, SH + 6.9]), L([0.02, 1.4, SH]), 47, -0.03, 0.003, 0.006) }],
   // 25 down the drain
@@ -218,7 +218,7 @@ export const camAt = (id: number, f: number): Cam => {
 export type Dof = { f: number; dur?: number; cInf: number; focus?: (f: number) => V3 };
 export const DOF: Dof[] = [
   { f: 0, cInf: 7 }, { f: CUT1, cInf: 0 }, { f: 74, cInf: 10 }, { f: 98, cInf: 0 }, { f: CUT3, cInf: 5 }, { f: 180, cInf: 4 }, { f: CUT4, cInf: 9 }, { f: 305, cInf: 0 }, { f: 340, cInf: 5 }, { f: CUT6, cInf: 0 }, { f: 434, cInf: 11 },
-  { f: 486, cInf: 4 }, { f: CUT8, cInf: 11 }, { f: 600, cInf: 3 }, { f: CUT9, cInf: 9 }, { f: 680, cInf: 9 }, { f: CUT10, cInf: 4 }, { f: CUT10B, cInf: 6 }, { f: 787, cInf: 0 }, { f: 920, cInf: 6 }, { f: 971, cInf: 4 },
+  { f: 486, cInf: 4 }, { f: CUT8, cInf: 11 }, { f: 600, cInf: 3 }, { f: CUT9, cInf: 9 }, { f: 680, cInf: 9 }, { f: CUT10, cInf: 4, focus: (f) => M([0, 1.5, -1.2 + 0.1 * (f - CUT10)]) }, { f: CUT10B, cInf: 6 }, { f: 787, cInf: 0 }, { f: 920, cInf: 6 }, { f: 971, cInf: 4 },
   { f: 1014, cInf: 4 }, { f: CUT15, cInf: 7 }, { f: 1087, cInf: 2 }, { f: CUT16, cInf: 9 }, { f: 1162, cInf: 3 }, { f: 1354, cInf: 0 }, { f: CUT22, cInf: 11 }, { f: 1660, cInf: 0 }, { f: 1745, cInf: 9 }, { f: CUT25, cInf: 5 },
 ];
 export const dofAt = (f: number) => {

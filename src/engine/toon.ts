@@ -313,8 +313,8 @@ const faceFront = (p: Pen, cx: number, cy: number, W: number, expr: Expr, facing
     const x = fx + side * ex;
     const kind = eyeKind(F.eye[(facing ? side === facing : side > 0) ? 1 : 0], lid);
     eye(p, kind, x, ey, u, side, look, skin);
-    const [dI, dO] = F.brow, by = ey - (brim ? 17 : 20) * u;
-    if (kind === "shock" || kind === "shockHalf") p.arc(x, by - 6 * u, 9 * u, 3 * u, 200, 340, 4 * u);
+    const [dI, dO] = brim ? F.brow.map((v) => Math.max(v, -1)) : F.brow, by = ey - (brim ? 15 : 20) * u; // under a brim: never on the hat's edge
+    if (kind === "shock" || kind === "shockHalf") p.arc(x, by - (brim ? 1 : 6) * u, 9 * u, 3 * u, 200, 340, 4 * u);
     else if (!noBrows) taper(p, [x - side * 8.5 * u, by + dI * u], [x + side * 8.5 * u, by + dO * u], 5 * u, 2.5 * u);
   }
   const mx = cx + 8 * u * facing, my = cy + 20 * u;

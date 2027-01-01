@@ -26,11 +26,17 @@ export const fxWhat = (p: Pen, pop: number) => popIn(p, pop, 200, 200, () => {
 });
 /** a soft puff (300 x 300), u = age 0..1, tinted */
 export const fxPuff = (p: Pen, u: number, col = "255,255,255") => {
-  const r = 44 + 50 * u, a = 0.85 * (1 - u);
-  for (const [dx, dy, k] of [[-40, 10, 0.8], [30, -10, 1], [0, -40, 0.7]] as const) p.ell(150 + dx * (0.6 + 0.5 * u), 150 + dy * (0.6 + 0.5 * u), r * k, r * k * 0.85, `rgba(${col},${a})`, 0);
+  const k = (u < 0.2 ? 0.55 + 2.25 * u : 1 - ((u - 0.2) / 0.8) ** 1.6 * 0.94), sp = k * (0.8 + 0.25 * u), c = `rgb(${col})`, B = [[-44, 14, 40], [38, 8, 44], [0, -26, 50], [4, 22, 36]] as const;
+  for (const [x, y, r] of B) p.ell(150 + x * sp, 150 + y * sp, r * k + 4, r * k * 0.9 + 4, "#2b2233", 0);
+  for (const [x, y, r] of B) p.ell(150 + x * sp, 150 + y * sp, r * k, r * k * 0.9, c, 0);
 };
 /** the giant plug on its chain (600 x 900): ring at the top, black rubber below */
+/** the drain it sits in (600 x 500, flat) */
+export const fxDrain = (p: Pen) => { p.ell(300, 250, 284, 234, "#c8d2de", 14); p.ell(300, 250, 232, 190, "#17121c", 12); };
+export const fxPlugAt = (p: Pen, cut: number) => { const g = p.g, pts: P2[] = [[0, -20], [600, -20]]; for (let k = 0; k <= 20; k++) { const x = 600 - 30 * k, e = Math.max(0, 1 - ((x - 300) / 262) ** 2); pts.push([x, cut - 46 + 46 * Math.sqrt(e)]); } g.save(); p.clip(pts, () => fxPlug(p)); g.restore(); };
 export const fxPlug = (p: Pen) => { for (let k = 0; k < 7; k++) p.ell(300 + (k % 2 ? 5 : -5), 40 + k * 52, k % 2 ? 15 : 24, 34, k % 2 ? "#c8d2de" : "#e4eaf0", 9); p.ell(300, 420, 54, 54, null, 26); p.ell(300, 420, 54, 54, null, 10); p.poly([[70, 530], [530, 530], [480, 760], [120, 760]], "#4a4654", 14); p.ell(300, 760, 180, 44, "#3a3644", 14); p.ell(300, 530, 232, 66, "#6a6478", 14); p.ell(300, 522, 150, 36, "#857e94", 8); p.stroke([[120, 600], [150, 715]], 15, "#857e94"); };
+/** churned water round a hull (600 x 400, flat) */
+export const fxFoam = (p: Pen, k: number) => { for (const [g, c] of [[5, "#2b6a86"], [0, "#f2fbfd"]] as const) { for (let i = 0; i < 22; i++) { const a = (i / 22) * Math.PI * 2 + k * 0.1, r = 30 + 14 * ((i * 7 + k * 3) % 4) / 3; p.ell(300 + 242 * Math.cos(a), 200 + 138 * Math.sin(a), r + g, r * 0.9 + g, c, 0); } } p.ell(300, 200, 225, 120, "#f2fbfd", 0); };
 /** a large pizza (600 x 600) */
 export const fxPizza = (p: Pen) => { p.ell(300, 300, 284, 284, "#d99a4a", 14); p.ell(300, 300, 236, 236, "#ffd65a", 8); for (const [x, y] of [[210, 200], [370, 170], [420, 320], [300, 300], [190, 360], [320, 430], [250, 110], [455, 225]] as const) { p.ell(x, y, 38, 38, "#d8452f", 7); p.ell(x - 9, y - 9, 9, 9, "#f08a6a", 0); } for (let k = 0; k < 4; k++) { const a = (k * Math.PI) / 4 + 0.2; p.stroke([[300 - 230 * Math.cos(a), 300 - 230 * Math.sin(a)], [300 + 230 * Math.cos(a), 300 + 230 * Math.sin(a)]], 6, "#b5742e"); } for (const [x, y] of [[150, 270], [270, 380], [380, 250], [300, 210]] as const) p.ell(x, y, 16, 10, "#5f9a4a", 5); };
 /** a fish (400 x 240), dir +1 = facing right, w = tail wag -1..1 */
@@ -41,20 +47,20 @@ export const fxSplash = (p: Pen, u: number) => {
   const layer = (jets: readonly (readonly [number, number, number])[], fill: string, lw: number) => {
     const pts: P2[] = [[40, 474]];
     for (const [x, k, w] of jets) {
-      const top = 462 - 400 * k * h, lean = (x - 300) * (0.12 + 0.34 * u), at = (q: number, s: number): P2 => [x + lean * q * q + s * w * (1.15 - 0.95 * Math.pow(q, 0.7)), 458 + (top - 458) * q];
+      const top = 462 - 400 * k * h, lean = (x - 300) * (0.12 + 0.34 * u), at = (q: number, s: number): P2 => [x + lean * q * q + s * w * (1 - 0.68 * Math.pow(q, 0.8)), 458 + (top - 458) * q];
       for (let q = 0; q <= 6; q++) pts.push(at(q / 6, -1));
-      pts.push([x + lean * 1.02, top - w * 0.24]);
+      pts.push([x + lean * 1.02 - w * 0.2, top - w * 0.24], [x + lean * 1.03 + w * 0.2, top - w * 0.24]);
       for (let q = 6; q >= 0; q--) pts.push(at(q / 6, 1));
     }
     pts.push([560, 474]); p.poly(pts, fill, lw);
   };
-  layer([[150, 0.62, 58], [250, 0.86, 62], [352, 0.82, 62], [450, 0.58, 58]], "#9bd8ea", 5);
-  layer([[105, 0.34, 48], [200, 0.6, 54], [300, 1, 62], [396, 0.56, 54], [494, 0.32, 48]], "#f2fbfd", 6);
+  layer([[150, 0.62, 48], [250, 0.86, 50], [352, 0.82, 50], [450, 0.58, 48]], "#9bd8ea", 5);
+  layer([[105, 0.34, 45], [200, 0.6, 48], [300, 1, 50], [398, 0.56, 47], [494, 0.32, 46]], "#f2fbfd", 6);
   p.ell(300, 472, 268, 24, "#f2fbfd", 0);
   for (let k = 0; k < 8; k++) { const x = 300 + (k - 3.5) * (48 + 62 * u), y = 400 - 360 * h * (0.72 + 0.13 * (k % 3)), s = 9 + 4 * (k % 2); p.ell(x, Math.max(18, y), s, s * 1.35, "#d3f0f7", 4); }
 };
 /** two fat arrows chasing each other round a ring (800 x 800), turned by a */
-export const fxLoop = (p: Pen, a: number) => turned(p, 400, 400, a, 1, () => { for (const [s, c] of [[0, "#d8452f"], [Math.PI, "#f0c23a"]] as const) turned(p, 0, 0, s, 1, () => { const o: P2[] = [], n: P2[] = []; for (let k = 0; k <= 16; k++) { const b = -0.15 - (k / 16) * 2.15; o.push([360 * Math.cos(b), 360 * Math.sin(b)]); n.push([278 * Math.cos(b), 278 * Math.sin(b)]); } const e = -2.3, e2 = -2.75; p.poly([...o, [412 * Math.cos(e), 412 * Math.sin(e)], [319 * Math.cos(e2), 319 * Math.sin(e2)], [226 * Math.cos(e), 226 * Math.sin(e)], ...n.reverse()], c, 13); }); });
+export const fxLoop = (p: Pen, a: number) => turned(p, 400, 400, a, 0.92, () => { for (const [s, c] of [[0, "#d8452f"], [Math.PI, "#f0c23a"]] as const) turned(p, 0, 0, s, 1, () => { const o: P2[] = [], n: P2[] = []; for (let k = 0; k <= 16; k++) { const b = -0.15 - (k / 16) * 2.15; o.push([360 * Math.cos(b), 360 * Math.sin(b)]); n.push([278 * Math.cos(b), 278 * Math.sin(b)]); } const e = -2.3, e2 = -2.75; p.poly([...o, [412 * Math.cos(e), 412 * Math.sin(e)], [319 * Math.cos(e2), 319 * Math.sin(e2)], [226 * Math.cos(e), 226 * Math.sin(e)], ...n.reverse()], c, 13); }); });
 /** a flat sheet of evidence: a photo, a folder, a glove (300 x 300) */
 export const fxEvid = (p: Pen, k: number) => { if (k === 0) { p.poly([[40, 30], [250, 30], [250, 270], [40, 270]], "#fbf6ea", 10); p.poly([[64, 54], [226, 54], [226, 190], [64, 190]], "#8fcfe8", 7); p.poly([[120, 188], [150, 84], [180, 188]], "#f0c23a", 7); } else if (k === 1) { p.poly([[24, 70], [110, 70], [130, 96], [276, 96], [276, 250], [24, 250]], "#e0b26a", 10); p.poly([[50, 84], [244, 60], [256, 200], [60, 224]], "#fbf6ea", 7); p.poly([[24, 130], [276, 130], [276, 250], [24, 250]], "#f0c880", 10); } else { p.poly([[40, 40], [260, 40], [260, 260], [40, 260]], "#fbf6ea", 10); for (let q = 0; q < 5; q++) p.stroke([[70, 84 + q * 36], [q % 2 ? 190 : 230, 84 + q * 36]], 10, "#8a8ca4"); } };
 /** a rubber duck (400 x 360) */

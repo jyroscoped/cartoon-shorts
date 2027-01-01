@@ -266,6 +266,6 @@ export const dust = (out: Stage, f: number, f0: number, dur: number, at: V3, siz
   const u = (f - f0) / dur;
   if (u < 0 || u >= 1) return;
   const uu = q(u, 14);
-  fxAt(out, `dust${uu}${col}`, 300, 300, (p) => fxPuff(p, uu, col), [at[0], at[1] + 0.5 * u, at[2]], size * (0.6 + 0.8 * u), size * (0.6 + 0.8 * u), { soft: true });
+  fxAt(out, `dust${uu}${col}`, 300, 300, (p) => fxPuff(p, uu, col), [at[0], at[1] + 0.5 * u + 0.16 * size, at[2]], size * (0.6 + 0.6 * u));
 };
 export const who = (i: number, o: Outfit, okey: string): Who => ({ i, o, okey });
