@@ -34,4 +34,5 @@ The miners still run stiffly and face the camera; no spray as the plug comes out
 - Left in place (outside `out/`, FULL AUTO rule): `audio/peigneur/stem_*.wav`, `mix.wav`, `cues.md`, `voice/peigneur/`.
 
 ## Upload
-- Not uploaded yet.
+- Uploaded PRIVATE on 2027-01-01: https://youtube.com/shorts/QntINY4smsg
+- thumbnail NOT set yet: frame 22, file `out/peigneur/thumbnail.jpg`; `python scripts/youtube_upload.py thumbnail peigneur`.

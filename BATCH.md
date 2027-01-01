@@ -36,5 +36,5 @@ Status: approved by score (FULL AUTO, auto mode) on 2027-01-01. Ready for BATCH 
 ## Queue
 | # | name | title | composition | branch | status |
 |---|---|---|---|---|---|
-| 1 | peigneur | They Pulled the Plug on a Lake | PeigneurShort | short/peigneur | building |
-| 2 | pigeons | They Blamed the Pigeons | PigeonsShort | short/pigeons | todo |
+| 1 | peigneur | They Pulled the Plug on a Lake | PeigneurShort | short/peigneur | done |
+| 2 | pigeons | They Blamed the Pigeons | PigeonsShort | short/pigeons | building |
