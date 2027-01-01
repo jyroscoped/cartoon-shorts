@@ -64,3 +64,5 @@ Status: approved by score (FULL AUTO, auto mode) on 2026-12-30. Ready for BATCH 
   four of the eight are public.
 - The eight were uploaded PRIVATE on 2026-12-31. Links are in each `RESULT.md`.
 - Phase R: `analytics/reviews/2026-12-31.md`. Nothing confirmed, no rule changed.
+- Thumbnails: NOT set for the eight (and still wrong on tinfoil and xray). YouTube refused with 429 `uploadRateLimitExceeded` at 17:30
+  and again at 18:32 PST on 2026-12-31, after taking ten. Try again a day later, stop at the first refusal.
