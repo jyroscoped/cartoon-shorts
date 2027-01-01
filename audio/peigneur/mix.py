@@ -1,4 +1,4 @@
-# Final mix of "Going Down? Not This Time" (otis): the voice (gain only) + original C major rag
+# Final mix of "Down the Drain" (peigneur): the voice (gain only) + original F major waltz
 # (ducked under speech, per-section level automation relative to the voice) + synthesized SFX stem. Master gain to -15
 # LUFS integrated, own 4x-oversampled look-ahead limiter for <= -1 dBTP, exactly T.DUR s / 48 kHz / stereo / 24-bit.
 # Writes mix.wav + stem_voice/music/sfx.wav (at mix gain, pre-limiter), cues.md (every SFX event, music map,
@@ -27,8 +27,8 @@ DUCK_DB = -3.0                   # music dip while the voice speaks (key = words
 
 # music level per section, LU relative to the voice in that section (after ducking); "+3 dB music" standard
 # (user standard: bed -10; the science cards sit softer so the explanations stay clear)
-MUSIC_TARGET = {"hook": -10.0, "stairs": -10.0, "factory": -10.5, "spring": -10.5, "nobody": -10.5, "fair": -10.0, "high": -10.5, "cut": -10.5, "sad": -10.5,
-                "bow": -11.0, "teeth": -11.0, "store": -10.5, "city": -10.0, "ending": -10.5}
+MUSIC_TARGET = {"hook": -10.0, "calm": -10.0, "sink": -10.5, "mine": -10.5, "spin": -10.0, "safe": -10.5, "bath": -11.0, "salt": -11.0, "gone": -10.5,
+                "sea": -10.0, "full": -10.5, "pop": -10.5, "ending": -10.5}
 DIPS = []
 _s = lambda i: T.shot_t(i)
 REPORT = [(n, a, b) for (n, a, b) in __import__("music").SECTIONS]

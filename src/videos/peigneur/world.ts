@@ -1,4 +1,4 @@
-// The whole film as one three.js scene: sky, the sets (sets.ts), the moving things (hero.ts: hoists, cabins, the city),
+// The whole film as one three.js scene: sky, the sets (sets.ts), the moving things (hero.ts: water, rigs, barges, drums),
 // clouds and the cast.
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
@@ -41,11 +41,11 @@ const haloTex = () => ctex("sunHalo", 256, 256, (g) => {
 });
 /** per-shot sun override (camera-relative: az = degrees from the view direction toward screen right, el = elevation) */
 const SUN_SHOT: Record<number, { az?: number; el?: number }> = {
-  ...Object.fromEntries(Array.from({ length: 30 }, (_, k) => [k + 1, { az: k % 2 ? 126 : 130, el: 42 }])),
-  4: { az: 116, el: 18 }, 8: { az: 114, el: 18 }, 10: { az: 116, el: 20 }, 27: { az: 116, el: 17 }, 28: { az: 114, el: 18 }, 18: { az: 138, el: 34 }, 19: { az: 138, el: 34 }, 20: { az: 138, el: 34 },
+  ...Object.fromEntries(Array.from({ length: 25 }, (_, k) => [k + 1, { az: k % 2 ? 126 : 130, el: 42 }])),
+  19: { az: 122, el: 34 }, 20: { az: 122, el: 34 }, 14: { az: 128, el: 40 }, 22: { az: 116, el: 18 }, 15: { az: 136, el: 40 }, 16: { az: 138, el: 38 }, 17: { az: 138, el: 38 }, 18: { az: 138, el: 38 }, 21: { az: 128, el: 46 },
 };
 /** the rooms: a warm window key against a darker room */
-const ROOM_LIGHT: Partial<LightPreset> = { lit: [1.75, 1.4, 1.02], shade: [0.2, 0.17, 0.24], charTint: [1.02, 0.94, 0.86], sunCol: "#ffd9a0" };
+const ROOM_LIGHT: Partial<LightPreset> = { lit: [1.66, 1.4, 1.1], shade: [0.26, 0.23, 0.33], charTint: [1.02, 0.95, 0.88], sunCol: "#ffd9a0" };
 const SUN_WORLD: Record<number, [number, number, number]> = {};
 /** this short's light: a clear soft day with cool shade, and a honey (not orange) evening */
 const OVR: Partial<Record<LightName, Partial<LightPreset>>> = {

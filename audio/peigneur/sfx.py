@@ -1,6 +1,6 @@
-# Every sound effect + ambience bed of "Going Down? Not This Time" (otis) as a cue list timed to the
+# Every sound effect + ambience bed of "Down the Drain" (peigneur) as a cue list timed to the
 # picture (timeline.py), rendered into one stereo SFX stem with the shared rules of audio/sfx.py (events placed SFX_DB =
-# -6 dB under their naive level, beds not reduced). The ropes, axe, spring, ratchets, crowds, lifts and beds are synthesized here.
+# -6 dB under their naive level, beds not reduced). The plug, rig, whirlpool, drums, barges, falls and beds are synthesized here.
 
 import os
 import sys
@@ -484,9 +484,60 @@ def ding(r, f=1318.0):
     return am(a, np.concatenate([np.zeros(ns(0.22)), c]))
 
 
+def plop(r, f=260.0):
+    """a plug leaving its hole: a round pop, then a wet gulp"""
+    return am(cork(r) * 1.1, np.concatenate([np.zeros(ns(0.05)), gulps(r, 2)]), G.push_thump(r) * 0.5)
+
+
+def vortex(r, dur=1.5, lvl=1.0):
+    """water going round a hole: a swishing roar that turns, with a low gurgle"""
+    t = tt(dur)
+    y = bp(colored(len(t), r, 0.6), 200, 1900, 1) * (0.55 + 0.45 * np.sin(2 * np.pi * np.cumsum(1.2 + 1.3 * t / dur) / SR))
+    return fades(am(y * lvl, G.bubbles(dur, r, 26, 140, 600) * 0.7), 0.12, 0.25)
+
+
+def groan(r, dur=0.9):
+    """steel bending"""
+    return am(G.creak(dur, r, 55, 95, scale=1.5), fades(twang(r, 90, dur) * 0.4, 0.05, 0.2))
+
+
+def drumhit(r, f=150.0):
+    """an empty fuel drum bumping a wall"""
+    return modal(0.9, [(f, 1.0, 0.2), (f * 2.3, 0.7, 0.16), (f * 3.9, 0.45, 0.1), (f * 6.7, 0.2, 0.05)], r)
+
+
+def siren(r, dur=0.9):
+    """the mine alarm: a hand-cranked wail"""
+    t = tt(dur)
+    f = 420 + 330 * np.sin(np.pi * np.minimum(1, t / dur)) ** 0.8
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    return fades(lp(sum(np.sin(h * ph) / h for h in range(1, 8)), 2600, 1) * 0.6, 0.05, 0.2)
+
+
+def big_splash(r, dur=1.4):
+    return am(splash(r, dur, 4200), lp(r.standard_normal(ns(0.5)), 220, 2) * np.exp(-tt(0.5) / 0.12) * 1.6)
+
+
+def mine_bed(dur, r):
+    """a wide salt hall: low air, far drips"""
+    y = lp(colored(ns(dur), r, 1.0), 380, 2) * 0.35
+    k = 0.4
+    while k < dur - 0.3:
+        c = drip(r, r.uniform(900, 1500)) * r.uniform(0.05, 0.12); i = ns(k); y[i:i + len(c)] += c[: len(y) - i]; k += r.uniform(0.5, 1.2)
+    return st(y)
+
+
+def flood_bed(dur, r):
+    return mx(mine_bed(dur, r), falls_roar(dur, r, 0.5), lapping(dur, r, 0.6))
+
+
+def whirl_bed(dur, r):
+    return mx(falls_roar(dur, r, 0.7), st(vortex(r, dur, 0.8)[: ns(dur)]))
+
+
 def cues():
     C = []
-    R = rng(1854)
+    R = rng(1980)
     rr = lambda: rng(int(R.integers(1 << 30)))
     add = C.append
     fr = T.fr
@@ -494,8 +545,8 @@ def cues():
     S = lambda i: T.SHOTS[i]
 
     # ------------------------------------------------ beds (not reduced)
-    row = [(1, "house", room, -34), (4, "mill", field_bed, -30), (5, "work", room, -36), (8, "road", field_bed, -31), (9, "work2", room, -36), (10, "street", street_bed, -31), (11, "hall", hall_bed, -29),
-           (14, "hush", room, -36), (16, "hall2", hall_bed, -31), (18, "think", room, -38), (21, "hall3", hall_bed, -31), (22, "street2", street_bed, -31), (24, "shop", room, -36), (25, "street3", street_bed, -31), (27, "paris", field_bed, -31), (28, "wind", sky_bed, -32), (29, "lift", room, -34)]
+    row = [(1, "lake", windy_bed, -31), (3, "calm", park_bed, -31), (5, "rig", windy_bed, -30), (7, "shore", park_bed, -31), (8, "mine", mine_bed, -33), (9, "flood", flood_bed, -29), (11, "whirl", whirl_bed, -27),
+           (13, "shore2", park_bed, -31), (14, "mud", calm_bed, -34), (15, "bath", room, -36), (17, "salt", flood_bed, -31), (19, "gone", golden_bed, -33), (20, "canal", golden_bed, -31), (21, "falls", falls_roar, -26), (22, "full", golden_bed, -32), (23, "lake2", park_bed, -31)]
     for k, (i, name, gen, lvl) in enumerate(row):
         a = max(0, S(i)[0] - 4)
         b = S(row[k + 1][0])[0] + 4 if k + 1 < len(row) else T.TOTAL
@@ -511,97 +562,93 @@ def cues():
     for i in T.XFADE:
         ev(S(i)[0], "whoosh_xfade", f"crossfade into shot {i}", lambda r: G.whoosh(0.8, r, 0.32, 300, 1600, 0.9, 0.22, 0.1), -19, 0.15, 0.32)
 
-    # 1-3
-    ev(2, "creak", "a rope lift going up", lambda r: rope_creak(r, 0.6), -15, 0.15)
-    ev(26, "creak", "the rope complains", lambda r: rope_creak(r, 0.5), -12, 0.15)
-    for k in range(4):
-        ev(33 + 8 * k, "strand", "a strand lets go", lambda r: snap(r) * 0.7, -15 + k, 0.1)
-    ev(W["broke"] - 1, "snap", "the rope breaks", lambda r: am(snap(r), twang(r, 220, 0.4)), -6, 0.2)
-    ev(W["broke"] + 1, "fall", "down they go", lambda r: slide_down(r, 0.6, 1100, 200), -12, 0.15)
-    ev(90, "crash", "the bottom", lambda r: am(G.push_thump(r), crackle(r, 0.4, 90, 2600) * 0.6), -4, 0.2)
-    ev(W["boxes"] - 4, "ratchet", "boxes go up", lambda r: ratchet(r, 8, 0.1), -17, 0.1)
-    for k in range(5):
-        ev(W["took"] + 4 * k, "steps", "up the stairs", step, -17, 0.1)
-    ev(W["stairs"] + 4, "huff", "out of breath", huff, -17, 0.1)
-    # 4-7
-    ev(166, "saw", "the old sawmill", lambda r: rub(r, 0.9, 4), -18, 0.15)
-    ev(W["elisha"] - 2, "chime", "Elisha Otis", chime, -16, 0.3)
-    ev(W["bed"] - 2, "bed", "bed springs", lambda r: am(boing(r, 190, 0.5), boing(r, 240, 0.4) * 0.5), -12, 0.15)
-    ev(W["machines"] - 1, "thud", "a heavy machine", lambda r: am(G.push_thump(r), iron_clank(r, 240) * 0.5), -8, 0.15)
-    ev(W["upstairs"] - 1, "creak", "the platform groans", lambda r: rope_creak(r, 0.5), -13, 0.15)
-    ev(W["trust"] - 2, "creak", "that rope", lambda r: rope_creak(r, 0.6), -11, 0.15)
-    ev(W["rope2"], "strand", "a strand", lambda r: snap(r) * 0.6, -16, 0.1)
-    # 8-9
-    ev(W["wagon"] - 2, "clank", "the wagon", lambda r: iron_clank(r, 520), -16, 0.15)
-    ev(W["spring"] - 2, "boing", "a wagon spring", lambda r: boing(r, 170, 0.8), -9, 0.2)
-    ev(W["bolted"] - 2, "clack", "bolted on", lambda r: clack(r, 330), -9, 0.15)
+    # 1-3 the plug; the calm lake
+    ev(4, "chain", "a chain taking the strain", lambda r: ratchet(r, 7, 0.09), -15, 0.1)
+    ev(W["pulled"] - 5, "creak", "pull", lambda r: rope_creak(r, 0.35), -14, 0.15)
+    ev(W["plug"] - 1, "plop", "out comes the plug", plop, -4, 0.2)
+    ev(T.C1 - 2, "vortex", "the lake turns", lambda r: vortex(r, 1.2), -9, 0.2)
+    ev(W["accident"] - 1, "gulp", "oops", lambda r: gulps(r, 1), -10, 0.1)
     for k in range(3):
-        ev(W["bolted"] + 8 + 7 * k, "wrench", "the wrench", lambda r: ratchet(r, 3, 0.05), -14, 0.1)
-    ev(W["brilliant"] - 2, "ting", "brilliant", lambda r: ting(r, 2093, 0.5, 0.6), -14, 0.3)
-    # 10-12
-    ev(564, "steps", "people walk past", step, -18, 0.1)
-    ev(574, "steps", "people walk past", step, -19, 0.1)
-    ev(W["nobody"] - 1, "sag", "nobody", lambda r: slide_down(r, 0.5, 480, 210), -14, 0.2)
-    ev(W["so54"] - 2, "wide", "the great hall", lambda r: swell(r, 1.2, 300, 1000), -13, 0.35)
-    ev(W["fair"] - 2, "cheer", "the fair", lambda r: cheer(r, 1.0), -17, 0.3)
-    ev(W["show"] - 3, "tada", "ta-da", lambda r: am(coins(r, 3, 0.05) * 0.4, swell(r, 0.6, 600, 1500)), -13, 0.25)
-    # 13-16
-    ev(726, "ratchet", "going up", lambda r: ratchet(r, 9, 0.11), -14, 0.15)
-    ev(W["high"] - 4, "gust", "so high", gust, -14, 0.2, 0.3)
-    ev(W["crowd"] - 1, "gasp", "the crowd below", lambda r: gasp(0.6, r), -15, 0.3)
-    ev(W["cut"] - 2, "gasp", "cut the rope?", lambda r: gasp(0.7, r), -10, 0.3)
-    ev(W["upwent"] - 2, "lift_axe", "up goes the axe", lambda r: G.whoosh(0.5, r, 0.25, 400, 1800, 0.8, 0.15, 0.2), -13, 0.15, 0.25)
-    ev(W["snap"] - 6, "swing", "the axe comes down", lambda r: G.whoosh(0.3, r, 0.15, 700, 3400, 0.8, 0.08, 0.1), -10, 0.15, 0.15)
-    ev(W["snap"] - 1, "chop", "snap", lambda r: am(snap(r), G.push_thump(r) * 0.7, twang(r, 180, 0.6)), -3, 0.25)
-    ev(W["snap"] + 5, "whip", "the rope flies up", lambda r: G.whoosh(0.4, r, 0.12, 900, 4200, 0.8, 0.08, 0.2), -13, 0.2, 0.1)
-    ev(903, "clack", "the teeth catch", lambda r: clack(r, 260), -3, 0.25)
-    ev(908, "boing", "it bounces once", lambda r: boing(r, 120, 0.5), -13, 0.15)
-    ev(W["inches"], "cheer", "relief", lambda r: cheer(r, 1.0), -13, 0.3)
-    # 17-21
-    ev(W["stairs2"] - 2, "sag", "poor stairs", lambda r: slide_down(r, 0.7, 420, 160), -13, 0.2)
-    for k in range(2):
-        ev(W["everybody"] - 14 + 9 * k, "sweep", "the broom", lambda r: rub(r, 0.35, 3), -17, 0.1)
-    ev(W["spring2"] - 1, "boing", "the spring", lambda r: boing(r, 150, 0.6), -11, 0.2)
-    ev(W["rope4"] - 1, "draw", "the bow is drawn", lambda r: rope_creak(r, 0.6), -11, 0.15)
-    ev(W["string"] - 1, "ting", "the string", lambda r: twang(r, 520, 0.4), -14, 0.2)
-    ev(W["pulled"] - 2, "creak", "the rope pulls", lambda r: rope_creak(r, 0.5), -13, 0.15)
-    ev(W["bent"] - 1, "bend", "bent", lambda r: twang(r, 160, 0.6, True), -13, 0.15)
-    ev(W["out"] - 1, "ting", "clear", lambda r: ting(r, 2349, 0.4, 0.5), -17, 0.3)
-    ev(W["cut2"] + 2, "snip", "cut", lambda r: am(snap(r), G.clink(r, 2400, 0.05, 0.5)), -7, 0.2)
-    ev(W["sprang"] - 1, "sprang", "the spring opens", lambda r: boing(r, 200, 0.5), -8, 0.2)
-    ev(W["sprang"] + 5, "clack", "into the teeth", lambda r: clack(r, 280), -5, 0.2)
-    ev(W["both"], "clank", "both sides", lambda r: iron_clank(r, 380), -12, 0.2)
-    ev(W["brake"] - 2, "hat", "hat off", lambda r: G.whoosh(0.35, r, 0.12, 500, 2200, 0.8, 0.1, 0.1), -14, 0.15, 0.12)
-    ev(W["brake"] + 1, "cheer", "bravo", lambda r: cheer(r, 0.7), -17, 0.3)
-    # 22-25
-    ev(1354, "hoof", "a street", step, -18, 0.15)
-    ev(W["store"] - 1, "wide2", "the store", lambda r: swell(r, 0.9, 400, 1000), -15, 0.3)
-    ev(W["elevator2"] + 2, "ding", "a lift bell", ding, -12, 0.25)
-    ev(W["customers"] - 3, "hum", "up they go", lambda r: ratchet(r, 5, 0.1), -16, 0.1)
-    for k in range(5):
-        ev(1466 + 8 * k, "bell", "a floor", lambda r, k=k: ting(r, 1047 * 1.122 ** k, 0.25, 0.5), -15, 0.25)
+        ev(108 + 11 * k, "gull", "gulls", lambda r: gull(r, r.uniform(1200, 1700)), -21, 0.3)
+    ev(T.C3, "dive", "under water", lambda r: bubbles_diver(r, 1.1), -14, 0.15)
+    # 4-7 the rig
     for k in range(4):
-        ev(1510 + 7 * k, "steps", "the stairs do fine", step, -16, 0.1)
-    ev(W["need"] - 1, "sag", "no need", lambda r: slide_down(r, 0.4, 460, 260), -16, 0.2)
-    ev(W["look"] - 4, "ooh", "ooh", lambda r: gasp(0.6, r), -13, 0.3)
-    # 26-28
-    ev(1596, "rise", "the city grows", lambda r: fizz_up(r, 1.5, 120, 620), -10, 0.25)
+        ev(186 + 20 * k, "turn", "the drill turns", lambda r: ratchet(r, 6, 0.06), -18, 0.1)
+    ev(W["drill"] - 6, "grind", "slower", lambda r: groan(r, 0.45), -12, 0.15)
+    ev(W["stuck"] - 1, "clank", "stuck", lambda r: am(iron_clank(r, 240), G.push_thump(r) * 0.7), -5, 0.2)
+    ev(308, "groan", "the rig leans", lambda r: groan(r, 1.0), -7, 0.25)
+    for k in range(6):
+        ev(342 + 4 * k, "steps", "running along the jetty", lambda r: am(step(r), knock(r) * 0.3), -15, 0.1)
+    ev(T.C6, "groan", "going", lambda r: groan(r, 0.7), -9, 0.2)
+    ev(W["sank"] - 2, "sink", "the tower goes under", lambda r: big_splash(r, 1.6), -5, 0.3)
+    for k in range(3):
+        ev(W["sank"] + 14 + 9 * k, "glug", "glug", lambda r: gulps(r, 2), -13, 0.15)
+    ev(W["nothow"] - 2, "huh", "puzzled", lambda r: pop(r, 800), -16, 0.15)
+    # 8-10 the mine
+    ev(W["junius"] - 2, "chime", "Junius Gaddison", chime, -17, 0.35)
+    for f, lv in ((W["heard"] + 2, -11), (W["banging"] - 1, -8), (W["banging"] + 7, -10)):
+        ev(f, "bang", "banging far off", lambda r: drumhit(r, 120), lv, 0.5)
+    for k, f in enumerate((604, 611, 622, 636, 648, 660, 671)):
+        ev(f, "drum", "a drum bumps the wall", lambda r, k=k: am(drumhit(r, 130 + 17 * (k % 4)), splash(r, 0.4) * 0.4), -11 + (k % 2) * -3, 0.35)
+    ev(W["towards"] + 6, "gasp", "a fright", lambda r: gasp(0.45, r), -14, 0.2)
+    ev(W["raised"] - 2, "siren", "the alarm", lambda r: siren(r, 0.9), -11, 0.35)
+    for k in range(7):
+        ev(T.C10 + 4 * k, "wade", "running through water", lambda r: splash(r, 0.3, 2600), -15, 0.2)
+    ev(T.C10B, "gate", "the cage gate", lambda r: am(iron_clank(r, 330), ratchet(r, 3, 0.05)), -9, 0.25)
+    for k in range(8):
+        ev(W["held"] - 7 + 2.3 * k, "pop", "one more", lambda r, k=k: pop(r, 700 + 90 * k), -17, 0.15)
+    ev(W["eight"] + 2, "ding", "full", ding, -13, 0.25)
+    # 11-14 the whirlpool
+    ev(W["spin"] - 22, "vortex", "it begins to turn", lambda r: vortex(r, 1.5), -9, 0.2)
+    ev(W["swallowed"] - 1, "gulp", "swallowed", lambda r: am(gulps(r, 3), G.push_thump(r) * 0.5), -7, 0.2)
+    ev(W["second"] + 2, "groan", "a second rig", lambda r: groan(r, 0.7), -11, 0.2)
     for k in range(5):
-        ev(1606 + 8 * k, "thump", "another tower", lambda r: G.push_thump(r) * 0.6, -14, 0.15)
-    ev(W["tall"] - 1, "ting", "tall", lambda r: ting(r, 2637, 0.6, 0.6), -14, 0.35)
-    ev(1668, "ratchet", "lifts on the tower", lambda r: ratchet(r, 9, 0.12), -17, 0.2)
-    ev(W["eiffel"] - 2, "ding", "a bell", ding, -15, 0.3)
-    ev(W["empire"] - 4, "gust", "high wind", gust, -14, 0.2, 0.3)
-    # 29-30
-    ev(1772, "ding", "the lift", ding, -14, 0.2)
-    ev(W["nervous"] - 2, "gulp", "a gulp", lambda r: gulps(r, 1), -11, 0.1)
-    ev(W["elevator3"] - 2, "jolt", "a jolt", lambda r: am(G.push_thump(r) * 0.6, iron_clank(r, 200) * 0.3), -12, 0.15)
-    ev(W["relax"] - 1, "huff", "phew", lambda r: huff(r, 0.6), -14, 0.1)
-    ev(W["somebody"] - 3, "pop", "somebody is there", lambda r: pop(r, 900), -14, 0.15)
-    ev(W["cut3"] - 1, "snap", "cut", snap, -11, 0.15)
-    ev(W["rope7"] - 1, "gasp", "what?", lambda r: gasp(0.5, r), -9, 0.2)
-    ev(W["rope7"] - 1, "pop", "eyes pop", lambda r: pop(r, 1400), -13, 0.15)
-    ev(W["rope7"] + 14, "ting", "a last wink", lambda r: ting(r, 2093, 0.5, 0.6), -14, 0.35)
+        ev(W["elevenb"] + 4 * k, "barge", "barges go under", lambda r: am(splash(r, 0.5), knock(r) * 0.5), -11, 0.2)
+    ev(T.C12B + 4, "crumble", "the car park breaks off", lambda r: am(crackle(r, 0.6, 110, 1400), G.push_thump(r)), -7, 0.2)
+    ev(W["lot"] - 2, "toot", "a last car horn", lambda r: steam_toot(r, 0.35), -15, 0.2)
+    ev(W["person"] - 2, "cheer", "everyone is out", lambda r: cheer(r, 1.1), -12, 0.3)
+    ev(W["unluckily"], "squelch", "mud", squelch, -13, 0.1)
+    for k in range(3):
+        ev(984 + 8 * k, "flop", "a fish on the mud", lambda r: squelch(r, 0.16), -15, 0.1)
+    ev(W["lake2"] - 2, "sag", "where is it", lambda r: slide_down(r, 0.45, 520, 220), -14, 0.2)
+    # 15-16 the tub, the pizza
+    ev(W["bathtub"] - 2, "quack", "a rubber duck", lambda r: quack(r, 420, 2), -15, 0.15)
+    ev(1020, "bubbles", "bath water", lambda r: bubbles_diver(r, 1.2), -17, 0.15)
+    ev(W["plug2"] - 1, "clink", "the plug", lambda r: pop(r, 1300), -14, 0.2)
+    ev(W["salt2"] - 1, "ting", "salt", lambda r: ting(r, 2637, 0.5, 0.6), -14, 0.3)
+    for k in range(3):
+        ev(1088 + 8 * k, "turn", "the drill goes down", lambda r: ratchet(r, 5, 0.05), -15, 0.1)
+    ev(W["hole"] - 1, "crack", "through", lambda r: am(snap(r), crackle(r, 0.3, 120, 1600) * 0.6), -6, 0.2)
+    ev(W["pizza"] - 2, "tada", "a large pizza", lambda r: am(swell(r, 0.5, 600, 1500), ting(r, 2093, 0.4, 0.5) * 0.6), -13, 0.25)
+    # 17-18 salt and water
+    ev(W["fresh"] - 1, "trickle", "fresh water", lambda r: trickle(r, 1.4), -12, 0.15)
+    ev(W["dissolves"] - 1, "fizz", "salt dissolving", lambda r: sizzle(r, 1.1), -14, 0.15)
+    ev(W["more"] - 2, "pour", "more water", lambda r: am(splash(r, 1.0), trickle(r, 1.2)), -10, 0.2)
+    ev(W["bigger"] - 1, "crack", "bigger", lambda r: crackle(r, 0.5, 100, 1500), -9, 0.2)
+    ev(W["bigger2"] - 1, "crack", "bigger still", lambda r: am(crackle(r, 0.6, 130, 1400), G.push_thump(r) * 0.6), -8, 0.2)
+    ev(W["got2"], "turnarrow", "round it goes", lambda r: spin(r, 1.3, 4.0), -13, 0.15)
+    ev(W["ran2"] - 2, "pour", "more water", lambda r: big_splash(r, 0.9), -9, 0.2)
+    # 19-22 gone, the sea, the falls
+    ev(W["gone"] - 1, "glug", "the last of it", lambda r: gulps(r, 2), -11, 0.35)
+    for k in range(5):
+        ev(1402 + 10 * k, "chug", "the shrimp boat", lambda r: chug(r, 0.3, 7.0), -18, 0.15)
+    ev(W["backwards"] - 2, "zip", "backwards", lambda r: zip_up(r, 0.4), -15, 0.2)
+    ev(T.C20 + 1, "wave", "the sea comes in", lambda r: am(big_splash(r, 1.3), G.whoosh(1.0, r, 0.5, 200, 1800, 0.9, 0.3, 0.3)), -6, 0.3)
+    ev(W["fifteen"] - 8, "rise", "fifteen floors", lambda r: fizz_up(r, 0.6, 160, 760), -12, 0.25)
+    ev(W["high"] - 1, "ting", "high", lambda r: ting(r, 2349, 0.5, 0.6), -15, 0.35)
+    ev(T.C22 + 4, "sip", "a sip", lambda r: gulps(r, 1), -12, 0.1)
+    ev(W["salty"] - 2, "spit", "salty", lambda r: am(splash(r, 0.35, 5000), huff(r, 0.3)), -10, 0.1)
+    # 23 the barges: one pop each, on the frame it breaks the surface
+    for k, f in enumerate(T.POPS):
+        ev(f - 1, "barge_pop", f"barge {k + 1} is back", lambda r, k=k: am(cork(r) * 0.9, splash(r, 0.55)), -9 - (k % 3), 0.25)
+    # 24-25
+    ev(W["investigators"] + 4, "paper", "a clipboard", lambda r: papers(r, 0.5), -18, 0.1)
+    ev(W["fault"] - 1, "huh", "no idea", lambda r: pop(r, 700), -15, 0.15)
+    ev(W["evidence"] - 2, "paper", "papers", lambda r: papers(r, 0.5), -16, 0.1)
+    ev(W["gone2"] - 1, "drip", "drip", lambda r: drip(r, 900), -14, 0.2)
+    ev(T.C25 + 1, "vortex", "down the drain", lambda r: vortex(r, 1.1), -10, 0.2)
+    ev(W["drain"] + 12, "plop", "the last gulp", lambda r: gulps(r, 3), -7, 0.2)
+    ev(W["drain"] + 30, "ting", "a last wink", lambda r: ting(r, 2093, 0.5, 0.6), -15, 0.35)
     return C
 
 
