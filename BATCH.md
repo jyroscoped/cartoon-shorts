@@ -37,4 +37,16 @@ Status: approved by score (FULL AUTO, auto mode) on 2027-01-01. Ready for BATCH 
 | # | name | title | composition | branch | status |
 |---|---|---|---|---|---|
 | 1 | peigneur | They Pulled the Plug on a Lake | PeigneurShort | short/peigneur | done |
-| 2 | pigeons | They Blamed the Pigeons | PigeonsShort | short/pigeons | building |
+| 2 | pigeons | They Blamed the Pigeons | PigeonsShort | short/pigeons | done |
+
+## Run summary (2027-01-01)
+| Short | Length | Voice speed | Loudness | Look score (round 1, round 2) | QA | Upload | Thumbnail |
+|---|---|---|---|---|---|---|---|
+| peigneur | 63.8 s | 4.06 w/s | -15.0 LUFS | 5.4, 5.9 | clean | private, 2027-01-01 | NOT set: frame 22, `out/peigneur/thumbnail.jpg` |
+| pigeons | 68.0 s | 3.90 w/s | -15.0 LUFS | 7.1, 7.4 | clean | private, 2027-01-01 | NOT set: frame 882, `out/pigeons/thumbnail.jpg` |
+
+- Both: the frames look round 2 called broken were fixed afterwards, judged by eye and not scored again. Details in each `RESULT.md`.
+- Thumbnails were not tried: the limit of 2026-12-31 may still hold, and the ten older ones are scheduled for 19:07 PST on 2027-01-01.
+  After that: `python scripts/youtube_upload.py thumbnail peigneur`, then `pigeons`; stop at the first refusal.
+- Backlog: ten finished shorts are private, over the cap of 6. The next run builds nothing until at least five of them are public.
+- 10 uploads went out within 24 h (8 on 2026-12-31 about 17:16 PST, 2 on 2027-01-01): none before 17:20 PST on 2027-01-01.

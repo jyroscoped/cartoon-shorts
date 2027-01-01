@@ -35,4 +35,4 @@ The miners still run stiffly and face the camera; no spray as the plug comes out
 
 ## Upload
 - Uploaded PRIVATE on 2027-01-01: https://youtube.com/shorts/QntINY4smsg
-- thumbnail NOT set yet: frame 22, file `out/peigneur/thumbnail.jpg`; `python scripts/youtube_upload.py thumbnail peigneur`.
+- thumbnail NOT set: frame 22, file `out/peigneur/thumbnail.jpg`; not sent on 2027-01-01, YouTube refused thumbnails (429) on the evening of 2026-12-31 and the ten older ones go first at 19:07 PST. Later: `python scripts/youtube_upload.py thumbnail peigneur`.
