@@ -33,5 +33,5 @@ Status: approved by score (FULL AUTO, auto mode) on 2027-01-01. Ready for BATCH 
 ## Queue
 | # | name | title | composition | branch | status |
 |---|---|---|---|---|---|
-| 1 | catseye | The Cat That Lit Up the Road | CatseyeShort | short/catseye | building |
-| 2 | germain | She Solved Napoleon's Dancing Sand | GermainShort | short/germain | todo |
+| 1 | catseye | The Cat That Lit Up the Road | CatseyeShort | short/catseye | done |
+| 2 | germain | She Solved Napoleon's Dancing Sand | GermainShort | short/germain | building |
