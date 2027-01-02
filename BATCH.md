@@ -50,3 +50,9 @@ Status: approved by score (FULL AUTO, auto mode) on 2027-01-01. Ready for BATCH 
   After that: `python scripts/youtube_upload.py thumbnail peigneur`, then `pigeons`; stop at the first refusal.
 - Backlog: ten finished shorts are private, over the cap of 6. The next run builds nothing until at least five of them are public.
 - 10 uploads went out within 24 h (8 on 2026-12-31 about 17:16 PST, 2 on 2027-01-01): none before 17:20 PST on 2027-01-01.
+
+## Next run (FULL AUTO, COUNT 2, 2027-01-01 17:45 PST): nothing planned
+- **Backlog cap:** ten finished shorts are private and the cap is 6, so COUNT 2 became 0. The earlier override was for that run only.
+  Two new shorts fit once at least six of the ten are public (one fits at five).
+- Uploads: nothing was waiting. Thumbnails: left to the two scheduled tasks at 19:07 and 20:07 PST.
+- Phase R: `analytics/reviews/2027-01-01.md`. Nothing confirmed, no rule changed.
