@@ -36,4 +36,4 @@ The thermometer is not attached to the receiver (560); the men are small in the 
 
 ## Upload
 - Uploaded PRIVATE on 2027-01-01: https://youtube.com/shorts/PRlEaLtYj-Q
-- thumbnail NOT set: frame 882, file `out/pigeons/thumbnail.jpg`; not sent on 2027-01-01, YouTube refused thumbnails (429) on the evening of 2026-12-31 and the ten older ones go first at 19:07 PST. Later: `python scripts/youtube_upload.py thumbnail pigeons`.
+- thumbnail NOT set: frame 882, file `out/pigeons/thumbnail.jpg`; not sent on 2027-01-01, YouTube refused peigneur just before it (429 uploadRateLimitExceeded). Later: `python scripts/youtube_upload.py thumbnail pigeons`.
