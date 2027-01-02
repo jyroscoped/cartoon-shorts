@@ -99,7 +99,7 @@ export const carAt = (id: number, f: number): { on: boolean; x: number; z: numbe
 };
 /** where the corner ball is: throw, left wall, right wall, catch (yard coordinates) */
 export const ballAt = (f: number): V3 => {
-  const P0: [number, number, number][] = [[W.throwb - 2, -0.95, 2.5], [W.bounces - 2, -0.95, -1.45], [W.twice, 0.95, -1.45], [W.back, 0.95, 2.5]];
+  const P0: [number, number, number][] = [[W.throwb - 2, -0.95, 2.5], [W.bounces - 2, -0.95, -1.02], [W.twice, 0.95, -1.02], [W.back, 0.95, 2.5]];
   let k = 0; while (k < 2 && f >= P0[k + 1][0]) k++;
   const a = P0[k], b = P0[k + 1], u = clamp01((f - a[0]) / (b[0] - a[0]));
   return [a[1] + (b[1] - a[1]) * u, 1.0 + 0.12 * Math.sin(Math.PI * u), a[2] + (b[2] - a[2]) * u];
@@ -157,9 +157,9 @@ const cz = (id: number, f: number) => carAt(id, f).z;
 /** cut keys: [frame, camera] */
 const CAMS: Record<number, Key[]> = {
   // 1 the stare; then the road lights up
-  1: [{ f: 0, s: cam(0, H([0.95, 1.75, CZ + 2.0]), H([FX, 1.72, CZ]), 40, 0.03, 0.0044, 0.008) }, { f: CUT1, cut: true, s: cam(CUT1, H([0.9, 1.5, -11]), H([-0.35, 0.9, 6]), 50, -0.05, 0.0036, 0.008) }],
+  1: [{ f: 0, s: cam(0, H([0.95, 1.75, CZ + 2.0]), H([FX, 1.72, CZ]), 40, 0.03, 0.0044, 0.008) }, { f: CUT1, cut: true, s: cam(CUT1, H([0.55, 1.55, -11]), H([-0.1, 0.9, 6]), 50, -0.05, 0.0036, 0.008) }],
   // 2 the hill, the man, the drop
-  2: [{ f: 68, cut: true, s: cam(68, H([8.6, 4.6, 14]), H([1.6, 1.3, -8]), 48, 0.03, 0.003, 0.006) }, { f: CUT2, cut: true, s: (f) => cam(CUT2, H([0.8, 2.9, cz(2, f) + 4.9]), H([1.3, 1.5, cz(2, f)]), 42, -0.04, 0.003, 0.007)(f) }, { f: CUT2B, cut: true, s: (f) => cam(CUT2B, H([10.5, 4.4, cz(2, f) + 7.5]), H([2.0, -0.5, cz(2, f) + 1.0]), 50, 0.06, 0.003, 0.006)(f) }],
+  2: [{ f: 68, cut: true, s: cam(68, H([8.6, 4.6, 14]), H([1.6, 1.3, -8]), 48, 0.03, 0.003, 0.006) }, { f: CUT2, cut: true, s: (f) => cam(CUT2, H([0.8, 2.9, cz(2, f) + 4.9]), H([1.3, 1.5, cz(2, f)]), 42, -0.04, 0.003, 0.007)(f) }, { f: CUT2B, cut: true, s: (f) => cam(CUT2B, H([-2.9, 4.0, cz(2, f) + 6.4]), H([2.5, 0.6, cz(2, f) - 0.6]), 50, 0.05, 0.003, 0.006)(f) }],
   // 3 the shining rails
   3: [{ f: 236, cut: true, s: (f) => cam(236, H([1.0, 3.3, cz(3, f) - 6.6]), H([1.3, 0.9, cz(3, f) + 5]), 50, -0.03, 0.0026, 0.005)(f) }, { f: CUT3, cut: true, s: (f) => cam(CUT3, H([2.0, 2.8, cz(3, f) + 4.7]), H([1.3, 1.5, cz(3, f)]), 42, 0.06, 0.0034, 0.007)(f) }],
   // 4 away they go
@@ -172,13 +172,13 @@ const CAMS: Record<number, Key[]> = {
   7: [{ f: 544, cut: true, s: cam(544, H([2.3, 1.75, CZ - 3.3]), H([FX, 1.72, CZ]), 42, -0.04, 0.0034, 0.007) }, { f: CUT7, cut: true, s: cam(CUT7, H([9.4, 2.1, CZ + 2.3]), H([2.9, 0.85, CZ - 1.75]), 48, 0.05, 0.0036, 0.008) }],
   // 8-9 the workshop
   8: [{ f: 613, s: cam(613, S([0.05, 1.9, 4.9]), S([0.0, 1.5, -0.6]), 46, 0.03, 0.0036, 0.008) }],
-  9: [{ f: 665, cut: true, s: cam(665, S([0.25, 2.0, 4.5]), S([0, 1.42, 0.3]), 42, -0.04, 0.0026, 0.005) }],
+  9: [{ f: 665, cut: true, s: cam(665, S([0.3, 2.05, 4.9]), S([0, 1.5, 0]), 45, -0.04, 0.0026, 0.005) }],
   // 10 a secret hole
   10: [{ f: 745, cut: true, s: cam(745, H([0.2, 1.9, SZ + 7.6]), H([0.1, 1.2, SZ]), 46, 0.04, 0.0034, 0.007) }],
   // 11 the road stares back
   11: [{ f: 813, cut: true, s: (f) => cam(813, H([0.0, 2.8, cz(11, f) + 4.9]), H([0.4, 1.45, cz(11, f)]), 42, -0.06, 0.003, 0.006)(f) }, { f: CUT11, cut: true, s: cam(CUT11, H([0.2, 1.7, SZ - 4.4]), H([0, 0.5, SZ]), 42, 0.03, 0.0066, 0.012) }],
   // 12 twins
-  12: [{ f: 880, cut: true, s: cam(880, M([0.15, 1.5, 6.6]), M([0, 1.0, 0]), 44, -0.03, 0.004, 0.008) }],
+  12: [{ f: 880, cut: true, s: cam(880, M([0.15, 1.5, 6.7]), M([0.02, 1.0, 0]), 48, -0.03, 0.004, 0.008) }],
   // 13 filth
   13: [{ f: 917, s: cam(917, M([-0.6, 1.9, 8.0]), M([0, 1.25, 0]), 46, 0.05, 0.003, 0.006) }, { f: CUT13, cut: true, s: cam(CUT13, M([0.3, 1.0, 4.4]), M([0, 0.85, 0]), 42, -0.04, 0.0044, 0.009) }],
   // 14 an eyelid

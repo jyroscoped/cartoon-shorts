@@ -6,9 +6,9 @@ import { W, SHOTS, V3, HILL, SHOP, MAC, PLAY, STREET, FACT, LIV, STAGE, HOUSE, C
 import { Stage, CamInfo, who, setLight, man, bang, spark, dust, walker, fxAt, IN, F_, q, hh, easeO, lidAt, off } from "./castlib";
 export type { Stage, CamInfo };
 
-const PERCY = who(900, { jacket: "#4a7a5a", pants: "#5a4a3a", boots: "#3a2a20", hat: "cap", cap: "#8a6a4a", moustache: "#6a4a34", buttons: "#f0d8a0", skin: SKINS[1] } as Outfit, "percy");
-const CREW = [0, 1, 2].map((k) => who(910 + k, { jacket: ["#3f74b8", "#d8452f", "#e0a83a"][k], pants: "#4a4658", boots: "#2b2730", hat: "cap", cap: ["#2e3a5a", "#5a4a3a", "#4a4658"][k], ...(k === 1 ? { beard: "#3a2a20" } : k === 2 ? { moustache: "#a8683c" } : {}), skin: SKINS[(k + 1) % 4] } as Outfit, "crew" + k));
-const BOY = who(920, { ...KID, hat: "hair", hair: "#a8683c", jacket: "#3f74b8", skin: SKINS[0] } as Outfit, "boy");
+const PERCY = who(900, { jacket: "#4a7a5a", pants: "#5a4a3a", boots: "#3a2a20", hat: "cap", cap: "#8a6a4a", noBrows: true, moustache: "#6a4a34", buttons: "#f0d8a0", skin: SKINS[1] } as Outfit, "percy");
+const CREW = [0, 1, 2].map((k) => who(910 + k, { jacket: ["#3f74b8", "#d8452f", "#e0a83a"][k], pants: "#4a4658", boots: "#2b2730", hat: "cap", cap: ["#2e3a5a", "#5a4a3a", "#4a4658"][k], noBrows: true, ...(k === 1 ? { beard: "#3a2a20" } : k === 2 ? { moustache: "#a8683c" } : {}), skin: SKINS[(k + 1) % 4] } as Outfit, "crew" + k));
+const BOY = who(920, { ...KID, noBrows: true, hat: "hair", hair: "#a8683c", jacket: "#3f74b8", skin: SKINS[0] } as Outfit, "boy");
 const TOWN = [who(930, { jacket: "#8a5a9a", pants: "#4a4658", boots: "#2b2730", hat: "brim", hatCol: "#4a3a4a", skin: SKINS[0] } as Outfit, "t0"), who(931, { jacket: "#d98a3a", pants: "#4a5a72", boots: "#3a2a20", hat: "hair", hair: "#3a2a20", skin: SKINS[3] } as Outfit, "t1"), who(932, { jacket: "#33456e", pants: "#2e3a5a", boots: "#2b2730", hat: "hardhat", hatCol: "#3a3f4a", moustache: "#c8c4bc", buttons: "#f0c648", skin: SKINS[1] } as Outfit, "t2")];
 const DODD = who(940, { jacket: "#d8452f", pants: "#3f74b8", boots: "#2b2730", hat: "hair", hair: "#3a2e2a", fringe: 0.2, buttons: "#f0c648", skin: SKINS[0] } as Outfit, "comic");
 
@@ -30,7 +30,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
   const cat = (p: V3, hg: number, o: { back?: boolean; dark?: boolean; glow?: number; look?: number; face?: CatFace } = {}) => {
     const w = q(Math.sin(t * 2.6), 4), lid = !o.dark && !o.back && !o.glow && (o.face ?? "calm") === "calm" && lidAt(t, 77) > 0.6, face: CatFace = lid ? "blink" : o.face ?? "calm", gl = q(o.glow ?? 0, 4);
     fxAt(out, `cat${w}|${face}|${!!o.back}|${!!o.dark}|${gl}|${o.look ?? 0}`, 840, 1000, (g) => { g.g.save(); g.g.scale(2, 2); fxCat(g, { ...o, face, glow: gl, w }); g.g.restore(); }, [p[0], p[1] + 0.46 * hg, p[2]], 0.84 * hg, hg);
-    if (gl > 0.1 && !o.back) for (const sd of [-1, 1]) fxAt(out, "eyeglow", 256, 256, (g) => fxGlow(g, "236,255,130"), off(cam, [p[0], p[1], p[2]], sd * 0.104 * hg, 0.652 * hg, 0.06), 0.5 * hg * gl, undefined, { soft: true });
+    if (gl > 0.1 && !o.back) for (const sd of [-1, 1]) fxAt(out, "eyeglow", 256, 256, (g) => fxGlow(g, "236,255,130"), off(cam, [p[0], p[1], p[2]], sd * 0.104 * hg, 0.652 * hg, -0.14), 0.5 * hg * gl, undefined, { soft: true });
   };
   const fence = h([FX, FY - 0.02, CZ]);
   const mist = (x: number, y: number, z: number, n: number, dz: number, w = 7) => { for (let j = 0; j < n; j++) fxAt(out, "mist", 600, 260, fxMist, h([x + 3.4 * (hh(j, 3) - 0.5) + 0.5 * Math.sin(t * 0.5 + j), y + 0.5 * hh(j, 5), z + j * dz]), w, w * 0.42, { soft: true }); };
@@ -50,7 +50,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
     case "hope": drive(f >= W.hope - 3 ? "pained" : "nervous", { look: Math.sin(f * 0.16) > 0 ? 1 : -1 }, [W.hope]); mist(1, 1.0, k.z - 9, 3, 2.5, 6); break;
     case "eyes": { const g = smooth((f - W.two + 4) / 6); if (f < CUT6) { back(); cat(fence, 1.25, { dark: true, glow: g }); if (g > 0.05) for (const sd of [-1, 1]) fxAt(out, "eyeglow", 256, 256, (c) => fxGlow(c, "236,255,130"), h([FX - sd * 0.13, FY + 0.81, CZ - 0.1]), 1.7 * g, undefined, { soft: true }); } else cat(fence, 1.0, { dark: true, glow: 1 }); break; }
     case "cat": {
-      if (f < CUT7) { const c = f >= W.cat2 - 2; cat(fence, 1.0, { dark: !c, glow: c ? 0.5 : 1, face: "calm" }); if (c) spark(out, cam, f, W.cat2, h([FX - 0.1, 2.35, CZ + 0.3]), 0.4); break; }
+      if (f < CUT7) { const c = f >= W.cat2 - 2; cat(fence, 1.0, { dark: !c, glow: c ? 0.5 : 1, face: "calm" }); if (c) spark(out, cam, f, W.cat2, h([FX - 0.36, 2.06, CZ + 0.3]), 0.4); break; }
       cat(fence, 1.0, { back: true }); drive(f >= W.drop2 - 2 ? "shock" : "relief", { look: 1, hands: f >= W.drop2 - 2 ? [H(-1, -34, -0.5), H(1, 34, -0.5)] : wheel }, [W.drop2]); if (f >= W.drop2 - 2) bang(out, f, W.drop2 - 2, seat(0.1, 2.35, -0.3), 0.45); break;
     }
     case "shop": {
@@ -64,14 +64,14 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
       if (!a && !pl) for (let j = 0; j < 3; j++) dust(out, f, 748 + j * 9, 16, h([0.2, 0.15, SZ + 0.9]), 0.7); if (pl) spark(out, cam, f, W.planted, h([-0.75, 0.75, SZ + 1.7]), 0.4); cat(h([1.05, 0, SZ - 0.9]), 0.85, { look: -1, glow: 0.5, face: pl ? "smug" : "calm" }); break;
     }
     case "test": if (f < CUT11) drive("smile"); else mist(0, 0.7, SZ + 5, 3, 5, 7); break;
-    case "twins": { const g = 0.5 + 0.5 * smooth((f - W.shone + 3) / 6); cat(M([-0.66, 0, 0.1]), 1.45, { glow: g, face: "calm" }); spark(out, cam, f, W.cat3, M([0.02, 1.75, 0.6]), 0.5); break; }
+    case "twins": { const g = 0.5 + 0.5 * smooth((f - W.shone + 3) / 6); cat(M([-0.66, 0, 0.1]), 1.4, { glow: g, face: "calm" }); spark(out, cam, f, W.cat3, M([0.02, 1.75, 0.6]), 0.5); break; }
     case "mud": { mudFly(M([0, 0.2, 0.4]), W.filthy - 8, 16, 0.4); if (f >= CUT13) mudFly(M([0, 1.2, 1.2]), CUT13 - 2, 7, 0.3); if (f < CUT13 && f >= W.filthy) man(out, cam, PERCY, M([1.15, 0, -3.6]), t, "shock", { look: -1, hands: shrug }, [], 1.4); break; }
     case "lid": { const e = f >= W.eyelid - 3; man(out, cam, PERCY, M([0.62, 0, -1.75]), t, e ? "grin" : "smile", { look: e ? 0 : -1, hands: [H(-1, -70, -0.55 + 0.2 * (e ? 1 : 0), undefined, undefined, [-62, 0]), hip(1)] }, [W.eyelid], 1.4); cat(M([-0.85, 0, -1.5]), 1.75, { face: f >= W.eyelid - 1 && f < W.eyelid + 9 ? "blink" : "calm" }); break; }
     case "tyre": mudFly(M([0.3, 0.5, 1.0]), W.squeezes, 12, 0.3); spark(out, cam, f, W.glass, M([0.8, 1.35, 1.5]), 0.7); spark(out, cam, f, W.glass - 5, M([-0.85, 1.2, 1.5]), 0.5); break;
     case "mirror": { const b = f >= W.throws + 5; man(out, cam, PERCY, P([-0.98, 0, 1.55]), t, b ? "stern" : "smile", { look: b ? 1 : 0, hands: [H(1, 20, -0.1, "tor", torchH(-1.2), [52, 0.3]), hip(-1)] }, [W.throws + 5], 1.4); man(out, cam, TOWN[1], P([1.1, 0, 1.45]), t, b ? "pained" : "neutral", { look: b ? 0 : -1, hands: b ? [H(-1, -30, -0.5), H(1, 30, -0.5)] : hips }, [W.throws + 5], 1.4); if (b) spark(out, cam, f, W.throws + 5, P([1.1, 1.7, 1.7]), 0.6); break; }
     case "corner": {
       const b = ballAt(f), got = f >= W.back - 3, go = f >= W.throwb - 2, hx = (b[0] > 0 ? -1 : 1) as -1 | 1; man(out, cam, BOY, P([0, 0, 2.75]), t, got ? "laugh" : go ? "smile" : "grin", { look: go ? hx : 0, hands: got || f > W.straight ? [H(-1, -84, -0.1, undefined, undefined, [-60, 0.2]), H(1, 34, 0.4)] : [H(1, 84, go ? -0.25 : 0.1, undefined, undefined, [60, 0.1]), H(-1, -34, 0.4)] }, [W.back], 1.4);
-      for (const w of [W.bounces, W.twice]) { const sd = w === W.twice ? 1 : -1; spark(out, cam, f, w - 1, P([sd * 1.0, 1.15, -1.5]), 0.7); } break;
+      for (const w of [W.bounces, W.twice]) { const sd = w === W.twice ? 1 : -1; spark(out, cam, f, w - 1, P([sd * 1.0, 0.75, -1.1]), 0.7); } break;
     }
     case "bead": { const u = q(smooth((f - 1333) / 20), 30), v = q(smooth((f - W.light + 1) / 15), 30), j = Math.floor(f / 3) % 2; fxAt(out, `bead${u}|${v}|${j}`, 1350, 930, (g) => { g.g.save(); g.g.scale(1.5, 1.5); fxBead(g, u, v, j); g.g.restore(); }, M([0.02, 1.95, 0]), 2.5, 1.72); break; }
     case "home": drive(f >= W.home - 2 ? "grin" : "smile", { look: 0, hands: f >= W.car - 2 ? cheer(0) : wheel }, [W.home]); break;

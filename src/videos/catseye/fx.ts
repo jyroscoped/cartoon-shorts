@@ -37,7 +37,7 @@ const curve = (a: P2[]): P2[] => { const o: P2[] = []; for (let i = 0; i < a.len
 export type CatFace = "calm" | "smug" | "sad" | "blink" | "shock";
 export const fxCat = (p: Pen, o: { back?: boolean; dark?: boolean; glow?: number; look?: number; face?: CatFace; w?: number }) => {
   const { back = false, dark = false, glow = 0, look = 0, face = "calm", w = 0 } = o, D = "#17172b", c = (x: string) => (dark ? D : x), fur = c("#e8903f"), st = c("#b9602a"), cream = c("#fbe6c4"), pink = c("#e88a86");
-  const tail: P2[] = curve(back ? [[214, 436], [300, 456], [372, 430], [392, 350], [366 + 20 * w, 290], [384 + 22 * w, 236]] : [[300, 440], [372, 430], [392, 350], [366 + 20 * w, 290], [384 + 22 * w, 236]]);
+  const tail: P2[] = curve(back ? [[214, 436], [300, 456], [352, 430], [370, 350], [344 + 16 * w, 290], [360 + 18 * w, 236]] : [[300, 440], [352, 430], [370, 350], [344 + 16 * w, 290], [360 + 18 * w, 236]]);
   const drawTail = () => { p.stroke(tail, 50); p.stroke(tail, 32, fur); const e = tail[tail.length - 1]; p.ell(e[0], e[1], 15, 15, dark ? D : cream, 0); };
   if (!back) drawTail();
   p.poly([...curve([[132, 470], [102, 400], [114, 300], [150, 236]]), ...curve([[270, 236], [306, 300], [318, 400], [288, 470]])], fur, 13);
