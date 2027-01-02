@@ -41,3 +41,4 @@ The limp balloon in the shop is still hard to read; window ink is broken into da
 - Thumbnail NOT set: frame 56, file `out/lawnchair/thumbnail.jpg`, set it in Studio after the upload: Content > Shorts > the short > Thumbnail > Upload file.
 - PUBLISH_AT: 2026-12-27 18:00 PT (planned)
 - Update 2026-12-31 (replaces any thumbnail note above): thumbnail NOT set: frame 56, file `out/lawnchair/thumbnail.jpg`; not sent on 2026-12-31, YouTube's thumbnail limit was reached. Later: `python scripts/youtube_upload.py thumbnail lawnchair`.
+- Update 2027-01-01 (replaces any thumbnail note above): thumbnail set (API); accepted by YouTube, picture not checked (the short is still private).

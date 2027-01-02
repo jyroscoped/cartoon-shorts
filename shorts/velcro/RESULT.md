@@ -36,3 +36,4 @@ The night meadow is still rather bright; the tug-of-war pullers stand upright; d
 - Uploaded PRIVATE on 2026-12-31: https://youtube.com/shorts/ssUy4-XOkXE
 - thumbnail NOT set: frame 60, file `out/velcro/thumbnail.jpg`; after the upload run `python scripts/youtube_upload.py thumbnail velcro`.
 - Update 2026-12-31 (replaces any thumbnail note above): thumbnail NOT set: frame 60, file `out/velcro/thumbnail.jpg`; not sent on 2026-12-31, YouTube's thumbnail limit was reached. Later: `python scripts/youtube_upload.py thumbnail velcro`.
+- Update 2027-01-01 (replaces any thumbnail note above): thumbnail set (API); accepted by YouTube, picture not checked (the short is still private).

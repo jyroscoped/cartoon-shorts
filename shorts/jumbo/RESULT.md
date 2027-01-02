@@ -39,3 +39,4 @@ At about frame 1230 the bundle of wires can still read as a cage, and the shadow
 - Thumbnail NOT set: frame 800, file `out/jumbo/thumbnail.jpg`, set it in Studio after the upload: Content > Shorts > the short > Thumbnail > Upload file.
 - PUBLISH_AT: 2026-12-24 10:00 PT (planned)
 - Update 2026-12-31 (replaces any thumbnail note above): thumbnail NOT set: frame 800, file `out/jumbo/thumbnail.jpg`; not sent on 2026-12-31, YouTube's thumbnail limit was reached. Later: `python scripts/youtube_upload.py thumbnail jumbo`.
+- Update 2027-01-01 (replaces any thumbnail note above): thumbnail set (API); accepted by YouTube, picture not checked (the short is still private).

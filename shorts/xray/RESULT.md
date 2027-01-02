@@ -34,3 +34,4 @@ Pops (frame-diff spikes) in QA: 98-101 (the plate card popping in after the flas
 - Update 2026-12-16 (replaces any "NOT uploaded" note above): uploaded PRIVATE, https://youtube.com/shorts/97w9Z9csbWo; custom thumbnail not set yet.
 - PUBLISH_AT: 2026-12-21 18:00 PT (planned)
 - Update 2026-12-31 (replaces any thumbnail note above): thumbnail NOT set: frame 820, file `out/xray/thumbnail.jpg`; YouTube refused it on 2026-12-31 (429 uploadRateLimitExceeded). Later: `python scripts/youtube_upload.py thumbnail xray`.
+- Update 2027-01-01 (replaces any thumbnail note above): thumbnail set (API); public picture checked, it matches `out/xray/thumbnail.jpg` (grey difference 0.7, limit 12).
