@@ -39,4 +39,4 @@ The round 2 faults above.
 
 ## Upload
 - Uploaded PRIVATE on 2027-01-01: https://youtube.com/shorts/YziKtS7H5_A
-- thumbnail NOT set yet: frame 20, file `out/catseye/thumbnail.jpg`; to be sent after the 20:07 PST scheduled job
+- thumbnail NOT set: frame 20, file `out/catseye/thumbnail.jpg`; not sent on 2027-01-01, YouTube had refused peigneur's minutes before (429 uploadRateLimitExceeded). Later: `python scripts/youtube_upload.py thumbnail catseye`.

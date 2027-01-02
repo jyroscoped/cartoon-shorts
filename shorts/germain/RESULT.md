@@ -40,4 +40,4 @@ The sand at the giant plate (1515) is still coarse; the men cast no shadow in th
 
 ## Upload
 - Uploaded PRIVATE on 2027-01-01: https://youtube.com/shorts/1VgZfALqDlw
-- thumbnail NOT set yet: frame 86, file `out/germain/thumbnail.jpg`; to be sent after the 20:07 PST scheduled job
+- thumbnail NOT set: frame 86, file `out/germain/thumbnail.jpg`; not sent on 2027-01-01, YouTube had refused peigneur's minutes before (429 uploadRateLimitExceeded). Later: `python scripts/youtube_upload.py thumbnail germain`.
