@@ -30,15 +30,17 @@ export const fxPuff = (p: Pen, u: number, col = "255,255,255") => {
   for (const [x, y, r] of B) p.ell(150 + x * sp, 150 + y * sp, r * k + 4, r * k * 0.9 + 4, "#2b2233", 0);
   for (const [x, y, r] of B) p.ell(150 + x * sp, 150 + y * sp, r * k, r * k * 0.9, c, 0);
 };
+/** a smooth line through points */
+const curve = (a: P2[]): P2[] => { const o: P2[] = []; for (let i = 0; i < a.length - 1; i++) { const p0 = a[Math.max(0, i - 1)], p1 = a[i], p2 = a[i + 1], p3 = a[Math.min(a.length - 1, i + 2)]; for (let k = 0; k < 8; k++) { const t = k / 8, f = (j: 0 | 1) => 0.5 * (2 * p1[j] + (p2[j] - p0[j]) * t + (2 * p0[j] - 5 * p1[j] + 4 * p2[j] - p3[j]) * t * t + (3 * p1[j] - p0[j] - 3 * p2[j] + p3[j]) * t * t * t); o.push([f(0), f(1)]); } } o.push(a[a.length - 1]); return o; };
 /** the cat (420 x 500, paws on y = 480). back: seen from behind; dark: only a shape and two lit eyes; glow 0..1: shining eyes;
  *  look: where it looks; face: calm, smug, sad, blink; w: tail swing -1..1 */
 export type CatFace = "calm" | "smug" | "sad" | "blink" | "shock";
 export const fxCat = (p: Pen, o: { back?: boolean; dark?: boolean; glow?: number; look?: number; face?: CatFace; w?: number }) => {
   const { back = false, dark = false, glow = 0, look = 0, face = "calm", w = 0 } = o, D = "#17172b", c = (x: string) => (dark ? D : x), fur = c("#e8903f"), st = c("#b9602a"), cream = c("#fbe6c4"), pink = c("#e88a86");
-  const tail: P2[] = back ? [[210, 400], [236, 330], [214, 250], [238 + 30 * w, 170], [206 + 46 * w, 96], [226 + 54 * w, 40]] : [[300, 440], [372, 430], [392, 350], [366 + 20 * w, 290], [388 + 26 * w, 236]];
+  const tail: P2[] = curve(back ? [[214, 436], [300, 456], [372, 430], [392, 350], [366 + 20 * w, 290], [384 + 22 * w, 236]] : [[300, 440], [372, 430], [392, 350], [366 + 20 * w, 290], [384 + 22 * w, 236]]);
   const drawTail = () => { p.stroke(tail, 50); p.stroke(tail, 32, fur); const e = tail[tail.length - 1]; p.ell(e[0], e[1], 15, 15, dark ? D : cream, 0); };
   if (!back) drawTail();
-  p.poly([[132, 470], [104, 400], [116, 300], [150, 236], [270, 236], [304, 300], [316, 400], [288, 470]], fur, 13);
+  p.poly([...curve([[132, 470], [102, 400], [114, 300], [150, 236]]), ...curve([[270, 236], [306, 300], [318, 400], [288, 470]])], fur, 13);
   p.ell(210, 300, 84, 70, fur, 0); if (!back && !dark) p.ell(210, 352, 50, 82, cream, 0);
   if (!dark) for (const s of [-1, 1]) for (const y of [320, 356, 392]) p.stroke([[210 + s * 98, y], [210 + s * 66, y + 8]], 13, st);
   for (const s of [-1, 1]) p.ell(210 + s * 44, 466, 38, 20, back ? fur : cream, 9);
@@ -87,7 +89,7 @@ export const fxHa = (p: Pen, k: number) => { for (const a of [-60, -25, 10]) { c
 /** a light bulb of an idea (240 x 320) */
 export const fxBulb = (p: Pen) => { p.ell(120, 120, 92, 96, "#ffe27a", 13); p.poly([[84, 200], [156, 200], [150, 262], [90, 262]], "#c8d2de", 11); for (const y of [222, 242]) p.stroke([[90, y], [150, y]], 7); p.stroke([[96, 124], [110, 160], [120, 118], [130, 160], [144, 124]], 9, "#e8792e"); p.ell(88, 82, 18, 24, "rgba(255,255,255,0.8)", 0); };
 /** a soft glow (256 x 256): cat green or lamp yellow */
-export const fxGlow = (p: Pen, rgb: string) => { const g = p.g.createRadialGradient(128, 128, 4, 128, 128, 126); g.addColorStop(0, `rgba(${rgb},0.85)`); g.addColorStop(0.35, `rgba(${rgb},0.35)`); g.addColorStop(1, `rgba(${rgb},0)`); p.g.fillStyle = g; p.g.fillRect(0, 0, 256, 256); };
+export const fxGlow = (p: Pen, rgb: string) => { const g = p.g.createRadialGradient(128, 128, 4, 128, 128, 126); g.addColorStop(0, `rgba(${rgb},0.55)`); g.addColorStop(0.35, `rgba(${rgb},0.22)`); g.addColorStop(1, `rgba(${rgb},0)`); p.g.fillStyle = g; p.g.fillRect(0, 0, 256, 256); };
 /** a patch of mist (600 x 260) */
 export const fxMist = (p: Pen) => { for (const [x, y, r] of [[150, 150, 120], [300, 130, 150], [450, 150, 120]]) { const g = p.g.createRadialGradient(x, y, 4, x, y, r); g.addColorStop(0, "rgba(150,168,214,0.34)"); g.addColorStop(1, "rgba(150,168,214,0)"); p.g.fillStyle = g; p.g.fillRect(0, 0, 600, 260); } };
 

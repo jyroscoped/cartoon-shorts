@@ -42,7 +42,7 @@ const haloTex = () => ctex("sunHalo", 256, 256, (g) => {
 /** per-shot sun override (camera-relative: az = degrees from the view direction toward screen right, el = elevation) */
 const SUN_SHOT: Record<number, { az?: number; el?: number }> = {
   ...Object.fromEntries(Array.from({ length: 29 }, (_, k) => [k + 1, { az: k % 2 ? 126 : 130, el: 42 }])),
-  4: { az: -124, el: 36 }, 17: { az: 120, el: 48 }, 23: { az: -122, el: 38 }, 25: { az: 124, el: 22 },
+  4: { az: -124, el: 36 }, ...Object.fromEntries([8, 9, 22, 24, 29].map((k) => [k, { az: 168, el: 30 }])), 20: { az: -160, el: 34 }, 17: { az: 120, el: 48 }, 23: { az: -122, el: 38 }, 25: { az: 124, el: 22 },
 };
 /** the rooms: a warm window key against a darker room */
 const ROOM_LIGHT: Partial<LightPreset> = { lit: [1.66, 1.4, 1.1], shade: [0.26, 0.23, 0.33], charTint: [1.02, 0.95, 0.88], sunCol: "#ffd9a0" };
@@ -51,7 +51,7 @@ const SUN_WORLD: Record<number, [number, number, number]> = {};
 const OVR: Partial<Record<LightName, Partial<LightPreset>>> = {
   day: { lit: [1.62, 1.48, 1.24], shade: [0.22, 0.24, 0.36], charTint: [1.0, 0.95, 0.91], sunCol: "#ffedcc", fog: "#c0d6ec" },
   golden: { lit: [1.56, 1.1, 0.64], shade: [0.34, 0.29, 0.32], charTint: [1.0, 0.89, 0.76], sunCol: "#ffcd8c", fog: "#fbc690", sunDisc: "#ffdc9c" },
-  night: { lit: [0.9, 0.98, 1.34], shade: [0.2, 0.25, 0.46], charTint: [0.9, 0.92, 1.05], fog: "#3d5084" },
+  night: { lit: [0.62, 0.74, 1.12], shade: [0.16, 0.2, 0.4], charTint: [0.9, 0.92, 1.05], fog: "#3d5084" },
   lamp: { lit: [1.55, 0.95, 0.62], shade: [0.2, 0.13, 0.17], charTint: [1.06, 0.84, 0.74], hemiI: 0.3 },
 };
 const SKY: Partial<Record<LightName, { c: string[]; e: number[] }>> = {
