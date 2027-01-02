@@ -9,3 +9,8 @@ _ROOT = os.path.dirname(os.path.dirname(_HERE))
 sys.path.insert(0, os.path.join(_ROOT, "scripts"))
 from storyparse import timeline as _timeline  # noqa: E402
 globals().update(_timeline(os.path.join(_ROOT, "src", "videos", os.path.basename(_HERE), "story.ts")))
+# the extra camera cuts inside shots: C1, C2, C2B, C3 ... from story.ts
+import re as _re  # noqa: E402
+_src = open(os.path.join(_ROOT, "src", "videos", os.path.basename(_HERE), "story.ts"), encoding="utf-8").read()
+for _n, _v in _re.findall(r"\bCUT(\d+B?) = (\d+)", _src):
+    globals()["C" + _n] = int(_v)

@@ -1,4 +1,4 @@
-# Every sound effect + ambience bed of "They Blamed the Pigeons" (pigeons) as a cue list timed to the
+# Every sound effect + ambience bed of "The Cat That Lit Up the Road" (pigeons) as a cue list timed to the
 # picture (timeline.py), rendered into one stereo SFX stem with the shared rules of audio/sfx.py (events placed SFX_DB =
 # -6 dB under their naive level, beds not reduced). The hiss, coos, wings, trap, telephone, oven and beds are synthesized here.
 
@@ -614,9 +614,43 @@ def night_bed(dur, r):
     return st(np.asarray(G.crickets(dur, r, 3), float)) if np.ndim(G.crickets(0.5, r, 1)) == 1 else G.crickets(dur, r, 3)
 
 
+def meow(r, f0=520.0, dur=0.55, sad=False):
+    """a small cat: harmonics on a rising-falling pitch, the mouth opening and closing (i - a - u)"""
+    n = ns(dur)
+    u = np.linspace(0, 1, n)
+    bend = (0.9 + 0.45 * np.sin(np.pi * np.clip(u * 1.25, 0, 1)) - 0.25 * u) if not sad else (1.25 - 0.45 * u + 0.05 * np.sin(2 * np.pi * 6 * u * dur))
+    ph = 2 * np.pi * np.cumsum(f0 * bend) / SR
+    f1 = 500 + 650 * np.sin(np.pi * u) ** 1.5
+    f2 = 2300 - 1100 * u
+    x = np.zeros(n)
+    for k in range(1, 13):
+        fk = k * f0 * bend
+        a = np.exp(-((fk - f1) / 320) ** 2) + 0.55 * np.exp(-((fk - f2) / 480) ** 2) + 0.05
+        x += a / k ** 0.35 * np.sin(k * ph)
+    env = np.minimum(1, u / 0.12) * np.minimum(1, (1 - u) / 0.35)
+    return x * env * 0.25
+
+
+def purr(r, dur=1.0):
+    n = ns(dur)
+    t = np.arange(n) / SR
+    x = lp(r.normal(size=n), 420, 2) * (0.5 + 0.5 * np.sin(2 * np.pi * 25 * t)) ** 2
+    u = t / dur
+    return x * np.minimum(1, u / 0.15) * np.minimum(1, (1 - u) / 0.25)
+
+
+def beam(r, f=1400.0, dur=0.35, up=True):
+    """a ray of light: a soft glassy slide"""
+    n = ns(dur)
+    u = np.linspace(0, 1, n)
+    f_ = f * 2 ** ((u if up else 1 - u) * 0.8)
+    x = np.sin(2 * np.pi * np.cumsum(f_) / SR) + 0.3 * np.sin(4 * np.pi * np.cumsum(f_) / SR)
+    return x * np.sin(np.pi * u) ** 0.8 * 0.3
+
+
 def cues():
     C = []
-    R = rng(1964)
+    R = rng(1934)
     rr = lambda: rng(int(R.integers(1 << 30)))
     add = C.append
     fr = T.fr
@@ -624,9 +658,9 @@ def cues():
     S = lambda i: T.SHOTS[i]
 
     # ------------------------------------------------ beds (not reduced)
-    row = [(1, "room", room, -36), (2, "hill", park_bed, -31), (4, "lab", room, -35), (5, "hill2", park_bed, -31), (7, "night", night_bed, -35), (8, "lab2", room, -35), (9, "inside", horn_bed, -33),
-           (11, "hill3", park_bed, -31), (14, "lab3", room, -35), (15, "hill4", park_bed, -31), (16, "night2", night_bed, -35), (17, "space", space_bed, -33), (18, "kitchen", room, -35), (19, "space2", space_bed, -33),
-           (20, "night3", night_bed, -35), (22, "office", room, -35), (23, "stage", hall_bed, -33), (25, "living", room, -35), (26, "birth", space_bed, -33), (27, "hill5", park_bed, -31)]
+    row = [(1, "night", night_bed, -33), (4, "crew", park_bed, -31), (5, "night2", night_bed, -33), (8, "shop", room, -35), (10, "night3", night_bed, -33), (13, "road", park_bed, -31), (16, "yard", park_bed, -31),
+           (18, "night4", night_bed, -34), (20, "street", street_bed, -32), (21, "war", night_bed, -34), (22, "factory", room, -33), (23, "house", park_bed, -31), (24, "living", room, -35), (25, "evening", golden_bed, -32),
+           (26, "stage", hall_bed, -33), (27, "night5", night_bed, -33), (29, "shop2", room, -35)]
     for k, (i, name, gen, lvl) in enumerate(row):
         a = max(0, S(i)[0] - 4)
         b = S(row[k + 1][0])[0] + 4 if k + 1 < len(row) else T.TOTAL
@@ -641,102 +675,113 @@ def cues():
         ev(f, "whoosh_cut", "camera cut accent", lambda r: G.whoosh(0.45, r, 0.07, 400, 2400, 0.8, 0.13, 0.2), -20, 0.1, 0.07)
     for i in T.XFADE:
         ev(S(i)[0], "whoosh_xfade", f"crossfade into shot {i}", lambda r: G.whoosh(0.8, r, 0.32, 300, 1600, 0.9, 0.22, 0.1), -19, 0.15, 0.32)
-    his = lambda k, d, lv=-8: ev(W[k] - 2, "hiss", "the hiss", lambda r: hiss(r, d), lv, 0.1)
-    coos = lambda f, lv=-12, f0=330.0, n=3: ev(f, "coo", "a pigeon coos", lambda r: coo(r, f0 * r.uniform(0.95, 1.06), n), lv, 0.2)
+    car = lambda f, d, lv=-15: ev(f, "motor", "Percy's car", lambda r: motor(r, d), lv, 0.1)
+    mew = lambda f, lv=-9, f0=520.0, sad=False, d=0.5: ev(f, "meow", "the cat", lambda r: meow(r, f0, d, sad), lv, 0.25)
 
-    # 1 the line-up; the Big Bang
-    coos(3, -13)
-    ev(W["blamed"] - 2, "gasp", "blamed", lambda r: am(pop(r, 1300), coo(r, 460, 1)), -8, 0.2)
-    ev(T.C1, "boom", "the Big Bang", boom, -3, 0.35)
-    ev(T.C1 + 4, "sparks", "galaxies fly out", lambda r: chime(r, (1568, 2093, 2637, 3136), 0.06), -17, 0.4)
-    # 2-3 the horn
-    ev(80, "servo", "the horn turns", lambda r: servo(r, 1.0), -14, 0.2)
-    ev(W["penzias"], "chime", "Arno Penzias", lambda r: pop(r, 1000), -14, 0.1)
-    ev(W["wilson"], "chime", "Robert Wilson", lambda r: pop(r, 1250), -14, 0.1)
-    ev(W["giant"] - 1, "hum", "giant metal", lambda r: am(iron_clank(r, 210), boom(r, 0.8) * 0.5), -9, 0.3)
-    ev(W["ear"], "waves", "listening", lambda r: chime(r, (1319, 1760), 0.12), -16, 0.35)
-    ev(242, "servo", "tilts up", lambda r: servo(r, 0.9), -14, 0.2)
+    # 1 the stare, the road lights up
+    ev(W["cat"] - 3, "stare", "two eyes light", lambda r: am(chime(r, (1760, 2637), 0.05), pop(r, 900)), -9, 0.35)
+    for k in range(9):
+        ev(T.C1 + 1 + 1.7 * k, "stud", "stud after stud", lambda r, k=k: ting(r, 1319 * 2 ** ([0, 3, 7, 10, 12, 15, 19, 22, 24][k] / 12), 0.35), -12 - 0.4 * k, 0.4)
+    # 2-3 the drive, the drop, the rails
+    car(72, 1.7); car(T.C2, 2.2, -16); car(T.C2B, 1.7, -15)
+    ev(W["percy"], "toot", "toot", lambda r: steam_toot(r, 0.25), -14, 0.2)
+    ev(W["foggy"], "fog", "fog", lambda r: gust(r, 0.9), -15, 0.3)
+    ev(W["drop"] - 2, "drop", "a very steep drop", lambda r: slide_down(r, 0.7, 900, 220), -12, 0.35)
     for k in range(3):
-        ev(W["satellites"] - 6 + 7 * k, "beep", "the satellite", lambda r: ting(r, 1760, 0.12), -15, 0.4)
-    ev(W["space"] - 1, "spark", "space", lambda r: chime(r), -14, 0.4)
-    # 4-8 the hiss everywhere
-    ev(318, "switch", "switch on", lambda r: clack(r, 380), -12, 0.05)
-    his("hiss", 0.5, -5)
-    ev(353, "servo", "turning to New York", lambda r: servo(r, 0.9), -12, 0.2)
-    ev(W["wasnt"], "huh", "no", lambda r: pop(r, 620), -13, 0.1)
-    ev(426, "servo", "up to the sky", lambda r: servo(r, 0.8), -13, 0.2)
-    his("hiss2", 0.75, -6)
-    ev(500, "servo", "round and round", lambda r: servo(r, 1.0), -12, 0.2)
+        ev(W["drop"] + 12 + 5 * k, "pebble", "pebbles fall", lambda r, k=k: knock(r), -18 - 2 * k, 0.5)
+    car(238, 2.4, -17)
+    ev(W["rails"] - 1, "rails", "iron rails", lambda r: am(ting(r, 1047, 0.6), ting(r, 1568, 0.6)), -12, 0.35)
+    ev(W["shine"] - 1, "shine", "they shine", lambda r: chime(r, (1568, 2093, 2637), 0.06), -11, 0.4)
+    # 4-5 the rails go
+    ev(W["takes"] - 2, "clank", "up they come", lambda r: am(iron_clank(r, 240), G.rattle(0.4, r, 30.0) * 0.5), -6, 0.25)
     for k in range(4):
-        ev(540 + 10 * k, "cold", "colder", lambda r, k=k: ting(r, 2600 - 260 * k, 0.25), -17, 0.3)
-    ev(W["cooled"], "vapour", "cold vapour", lambda r: huff(r, 0.9), -15, 0.2)
-    ev(W["zero"] - 1, "freeze", "almost nothing", lambda r: chime(r, (3136, 2637, 2093), 0.05), -14, 0.35)
-    his("hiss3", 0.45, -4)
-    # 9-10 inside
+        ev(360 + 14 * k, "step", "four boots", step, -14, 0.15)
+    ev(W["away"] - 1, "clank", "away", lambda r: iron_clank(r, 320), -12, 0.25)
+    car(418, 1.4, -14)
+    ev(W["hope"] - 2, "gulp", "hope", lambda r: gulps(r, 1), -10, 0.1)
+    # 6-7 eyes; the cat; the drop
+    car(460, 1.2, -18)
+    ev(W["two"] - 3, "eyes", "two lights", lambda r: am(chime(r, (1175, 1760), 0.03), boom(r, 0.6) * 0.5), -7, 0.4)
+    ev(W["stared"] - 1, "stare", "stared back", lambda r: ting(r, 1760, 0.7), -12, 0.4)
+    mew(W["cat2"] - 1, -6)
+    ev(W["drop2"] - 4, "brakes", "brakes", lambda r: am(twang(r, 1400, 0.35), rub(r, 0.3, 14)), -9, 0.25)
+    ev(W["drop2"] + 1, "gasp", "the drop", lambda r: gasp(0.45, r), -10, 0.2)
+    # 8-9 the workshop
     for k in range(4):
-        ev(616 + 8 * k, "steps", "on the metal floor", lambda r: am(knock(r), ting(r, 300, 0.1) * 0.4), -14, 0.5)
-    coos(T.C9 + 3, -14, 300)
-    ev(W["suspects"] - 3, "gasp", "two suspects", lambda r: am(pop(r, 1400), iron_clank(r, 300) * 0.5), -8, 0.3)
-    coos(W["pigeons2"], -12)
-    coos(W["moved"], -12, 370)
-    for k in range(8):
-        ev(T.C10 + 2 + 2 * k, "splat", "and another one", splat, -10 - (k % 3), 0.25)
-    ev(W["redecorated"], "splat2", "on his head", splat, -5, 0.15)
-    # 11-12 caught, away, back
-    ev(W["caught"] - 2, "trap", "the trap shuts", lambda r: am(iron_clank(r, 480), rattle_(r)), -5, 0.2)
-    coos(W["caught"] + 8, -13, 420, 2)
-    ev(T.C11, "motor", "the mail van", lambda r: motor(r, 1.6), -12, 0.1)
-    ev(W["thirty"], "toot", "toot", lambda r: steam_toot(r, 0.35), -13, 0.2)
-    ev(856, "wings", "flying home", lambda r: wings(r, 0.75), -8, 0.15)
-    ev(W["back"] - 1, "land", "landed", lambda r: am(pop(r, 700), pop(r, 900)), -7, 0.1)
-    coos(W["back"] + 5, -11, 350, 1)
-    # 13-14 out again, scrubbing
-    ev(W["out"] - 2, "wings", "out again", lambda r: wings(r, 1.0, 13), -8, 0.15)
+        ev(622 + 6 * k, "hammer", "hammering", lambda r: G.hammer_hit(r, 0.5), -12, 0.2)
+    ev(W["built"] - 3, "idea", "an idea", ding, -12, 0.25)
+    ev(W["eyes"] - 2, "eyes", "eyes", lambda r: am(pop(r, 900), pop(r, 1250)), -8, 0.15)
+    ev(W["beads"] - 4, "bead", "glass beads", lambda r: am(ting(r, 2093, 0.4), ting(r, 2349, 0.4)), -9, 0.3)
+    ev(W["mirror"] - 1, "mirror", "a mirror behind", lambda r: am(clack(r, 600), chime(r, (1976, 2637), 0.05)), -9, 0.3)
+    ev(W["rubber"] - 1, "rubber", "the rubber drops on", lambda r: am(boing(r, 170, 0.5), pop(r, 500)), -7, 0.15)
+    # 10-12 the road
+    for k in range(2):
+        ev(752 + 17 * k, "pick", "the pick", lambda r: am(G.hammer_hit(r, 0.8), G.rattle(0.25, r, 40.0) * 0.4), -8, 0.3)
+    ev(W["asking"], "shh", "nobody saw", lambda r: huff(r, 0.35), -17, 0.2)
+    ev(W["planted"] - 2, "plant", "planted", lambda r: am(squelch(r, 0.25), knock(r)), -6, 0.2)
+    car(814, 1.1, -13)
+    ev(W["road2"] - 3, "blaze", "the road stares back", lambda r: am(chime(r, (1175, 1760, 2349), 0.03), boom(r, 0.9) * 0.6), -6, 0.45)
+    ev(W["shone"] - 1, "shone", "it shone", lambda r: chime(r), -13, 0.35)
+    mew(W["cat3"] + 4, -9, 560)
+    # 13-15 mud and the eyelid
+    ev(926, "roll", "the wheel", lambda r: wheel(r, 0.9), -13, 0.1)
+    for k in range(4):
+        ev(W["filthy"] - 5 + 4 * k, "mud", "mud", splat, -7 - k, 0.2)
+    ev(W["blind"] - 2, "blind", "blind", lambda r: slide_down(r, 0.45, 420, 180), -11, 0.2)
+    for w in ("gave", "eyelid"):
+        ev(W[w] + 2, "blink", "blink", lambda r: am(squelch(r, 0.18), pop(r, 700)), -9, 0.1)
+    ev(1060, "roll", "the tyre comes", lambda r: wheel(r, 1.1), -10, 0.1)
+    ev(W["squeezes"] - 6, "squeeze", "squeezed", lambda r: rub(r, 0.5, 9), -8, 0.1)
+    ev(W["wipes"] - 14, "boing", "up again", lambda r: boing(r, 150, 0.6), -8, 0.15)
+    ev(W["wipes"] - 1, "wipe", "wiped", lambda r: zip_up(r, 0.3), -11, 0.25)
+    ev(W["glass"] - 1, "clean", "clean", lambda r: chime(r, (2093, 2637, 3136), 0.05), -11, 0.4)
+    # 16 the mirror
+    ev(1160, "beam", "the light goes", lambda r: beam(r, 900, 0.35), -12, 0.3)
+    ev(W["throws"] - 1, "beam", "and is thrown away", lambda r: am(ting(r, 1568, 0.3), beam(r, 1300, 0.35, False)), -10, 0.3)
+    ev(W["throws"] + 6, "ow", "in the eyes", lambda r: pop(r, 480), -12, 0.1)
+    # 17 the corner
+    ev(W["throwb"] - 2, "throw", "thrown", lambda r: G.whoosh(0.4, r, 0.12, 400, 1500, 0.8, 0.15, 0.2), -11, 0.2, 0.12)
+    for k, w in enumerate(("bounces", "twice")):
+        ev(W[w] - 1, "bounce", "bounce", lambda r, k=k: am(boing(r, 190 + 60 * k, 0.3), knock(r)), -5, 0.25)
+    ev(W["back"] - 2, "catch", "caught", lambda r: am(clack(r, 420), pop(r, 1100)), -8, 0.15)
+    # 18-19 the bead, home
+    ev(1334, "beam", "light goes in", lambda r: beam(r, 1000, 0.6), -11, 0.35)
+    ev(W["light"] - 1, "beam", "and turns round", lambda r: am(ting(r, 2093, 0.4), beam(r, 1700, 0.5, False)), -9, 0.35)
+    ev(W["home"] - 2, "home", "home", lambda r: chime(r, (1568, 1976, 2349), 0.05), -10, 0.4)
+    car(1386, 1.2, -18)
+    # 20-22 nobody, the war, everybody
     for k in range(6):
-        ev(T.C13 + 2 + 10 * k, "scrub", "scrubbing", lambda r: scrub(r, 0.3), -9, 0.3)
-    ev(W["scrubbing"] - 4, "squeak", "squeaky clean", lambda r: zip_up(r, 0.3), -14, 0.3)
-    ev(W["on"] - 1, "switch", "on", lambda r: clack(r, 340), -7, 0.05)
-    his("hiss4", 0.5, -3)
-    # 15-16 ruled out
-    for k in range(4):
-        ev(1034 + 3 * k, "badge", "a suspect", lambda r, k=k: pop(r, 900 + 130 * k), -14, 0.1)
-        ev(1054 + 8 * k, "cross", "crossed out", lambda r: am(rub(r, 0.16, 9), knock(r)), -9, 0.1)
+        ev(1432 + 7.5 * k, "step", "walking past", step, -13, 0.15)
+    ev(W["bought"] - 1, "no", "none sold", lambda r: am(pop(r, 420), groan(r, 0.4) * 0.3), -11, 0.1)
+    ev(W["war"] - 3, "siren", "the siren", lambda r: siren(r, 1.5), -10, 0.4)
     for k in range(7):
-        ev(1113 + 3 * k, "stars", "the sky fills", lambda r, k=k: ting(r, 1568 * 2 ** ((k * 3 % 12) / 12), 0.35), -17, 0.5)
-    # 17-19 the oven
-    ev(W["hot"] - 2, "fwoomp", "the oven lights", fwoomp, -5, 0.3)
-    ev(W["oven"] - 1, "ding", "ding", ding, -12, 0.25)
-    ev(1212, "sizzle", "baking", lambda r: sizzle(r, 0.7), -18, 0.1)
-    ev(W["off"] - 2, "switch", "off", lambda r: clack(r, 300), -7, 0.05)
-    ev(W["warm"] - 2, "ahh", "warm", lambda r: huff(r, 0.5), -15, 0.15)
-    for k in range(6):
-        ev(1296 + 12 * k, "tick", "metal cooling", lambda r, k=k: ting(r, 900 - 70 * k, 0.15), -15, 0.4)
-    ev(W["cold"] - 2, "brr", "cold", lambda r: am(ting(r, 2637, 0.3), ting(r, 2794, 0.3)), -12, 0.35)
-    # 20-21 everywhere
-    his("hiss5", 1.1, -9)
-    for k in range(6):
-        ev(1418 + 11 * k, "arrow", "warmth from all sides", lambda r: G.whoosh(0.5, r, 0.2, 300, 1500, 0.9, 0.15, 0.2), -15, 0.25, 0.2)
-    ev(W["oven3"] - 2, "fwoomp", "it was all oven", fwoomp, -8, 0.3)
-    # 22 Princeton
+        ev(W["lamp"] - 12 + 5.3 * k, "lampoff", "a lamp goes out", lambda r, k=k: am(clack(r, 330 - 22 * k), ting(r, 500 - 30 * k, 0.08) * 0.4), -8, 0.35)
+    for k in range(9):
+        ev(1574 + 7 * k, "press", "the presses", lambda r: press_pat(r), -13, 0.15)
+    ev(W["forty"] - 2, "cheer", "forty thousand", lambda r: cheer(r, 0.9), -13, 0.2)
+    ev(W["forty"], "toot", "toot", lambda r: steam_toot(r, 0.5), -12, 0.2)
+    # 23-24 rich
+    ev(1634, "motor", "the Rolls-Royce", lambda r: motor(r, 0.9), -17, 0.1)
+    ev(W["rolls"] - 1, "gleam", "gleam", lambda r: chime(r, (1568, 2093, 2637), 0.05), -12, 0.35)
+    for k in range(3):
+        ev(T.C23 - 2 + 8 * k, "fling", "flung", lambda r: G.whoosh(0.5, r, 0.16, 300, 1500, 0.8, 0.15, 0.2), -11, 0.2, 0.16)
+        ev(T.C23 + 13 + 8 * k, "thump", "a carpet lands", lambda r: am(boom(r, 0.4), gust(r, 0.25) * 0.4), -8, 0.2)
     for k in range(4):
-        ev(1566 + 17 * k, "chalk", "chalk", lambda r: am(knock(r), rub(r, 0.14, 12) * 0.5), -17, 0.15)
-    ev(T.C22 + 1, "ring", "the telephone", lambda r: ring(r, 0.32), -7, 0.2)
-    ev(W["rang"] - 3, "ring", "again", lambda r: ring(r, 0.28), -7, 0.2)
-    # 23-24
-    ev(W["won"] - 2, "cheer", "cheers", lambda r: cheer(r, 1.3), -12, 0.35)
-    ev(W["won"] + 2, "applause", "applause", lambda r: G.applause(1.2, r, 30), -14, 0.3)
-    ev(W["prize"], "medal", "the medals", lambda r: chime(r, (1568, 2093), 0.08), -14, 0.35)
-    ev(W["trap"], "spark", "the trap under glass", lambda r: chime(r), -15, 0.4)
-    coos(W["smithsonian"] - 2, -12, 430, 2)
-    # 25-26 television
-    ev(1808, "snow", "television snow", lambda r: hiss(r, 1.6, 0.7), -14, 0.05)
-    his("same", 1.0, -8)
-    ev(1909, "gasp", "what?", lambda r: gasp(0.4, r), -12, 0.15)
-    ev(T.C26, "boom", "the birth of the universe", boom, -3, 0.35)
-    ev(W["birth"], "sparks", "galaxies", lambda r: chime(r, (1568, 2093, 2637, 3136), 0.06), -15, 0.4)
-    # 27 not guilty
-    coos(W["never"] - 6, -14, 320, 1)
-    coos(W["pigeons4"] + 14, -7, 340, 3)
+        ev(W["four"] - 9 + 5 * k, "tv", "another television", lambda r, k=k: am(clack(r, 420 + 60 * k), static(r, 0.25) * 0.6), -10, 0.1)
+    # 25 the cat
+    mew(W["nothing"] - 4, -7, 430, True, 0.75)
+    # 26-28 the comedian
+    ev(W["dodd"] - 2, "laugh", "the house laughs", lambda r: laugh(1.3, r, 14), -13, 0.4)
+    ev(1802, "drum", "ta-dum", lambda r: am(drumhit(r, 170)), -12, 0.25)
+    ev(W["lucky"] - 1, "lucky", "lucky", lambda r: chime(r, (1319, 1760), 0.06), -14, 0.35)
+    ev(W["facing"], "purr", "purring", lambda r: purr(r, 0.8), -14, 0.05)
+    ev(W["other"] - 2, "turn", "the other way", lambda r: am(pop(r, 700), G.whoosh(0.3, r, 0.1, 400, 1800, 0.8, 0.1, 0.1) * 0.5), -8, 0.15)
+    ev(W["round"] + 1, "huh", "hm?", lambda r: pop(r, 480), -12, 0.1)
+    # 29 the sharpener
+    for k in range(5):
+        ev(1960 + 15 * k, "crank", "the crank", lambda r: ratchet(r, 4, 0.06), -11 if k else -13, 0.1)
+    ev(W["sharpener"] - 2, "ding", "ta-da", lambda r: am(ding(r), chime(r, (2093, 2637), 0.06) * 0.5), -9, 0.3)
+    mew(2018, -6, 560, False, 0.45)
     return C
 
 

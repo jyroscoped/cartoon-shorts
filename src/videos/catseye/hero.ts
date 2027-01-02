@@ -118,7 +118,7 @@ export class Hero {
   }
   update(p: PropPose) {
     const { id, f, t } = p, c = SHOTS[id - 1].crowd, k = carAt(id, f), on = (...q: string[]) => q.includes(c);
-    this.car.visible = k.on; this.beams.visible = k.lamps && !on("facing", "other") && !(on("eyes") && f >= CUT6) && !(on("cat") && f < CUT7) && !(on("test") && f >= CUT11); this.car.position.set(HILL[0] + k.x, 0.012 * Math.sin(f * 0.9), k.z); this.car.rotation.y = k.yaw; this.lamps.emissive.setRGB(1.6, 1.4, 0.9);
+    this.car.visible = k.on && !(on("eyes") && f >= CUT6) && !(on("cat") && f < CUT7); this.beams.visible = k.lamps && !on("facing", "other") && !(on("eyes") && f >= CUT6) && !(on("cat") && f < CUT7) && !(on("test") && f >= CUT11); this.car.position.set(HILL[0] + k.x, 0.012 * Math.sin(f * 0.9), k.z); this.car.rotation.y = k.yaw; this.lamps.emissive.setRGB(1.6, 1.4, 0.9);
     this.rails.visible = on("rails", "drive"); this.grooves.visible = on("crew", "hope", "eyes", "cat"); const sh = on("rails") ? 0.35 + 0.65 * smooth((f - W.rails + 8) / 14) : on("drive") ? 0.5 : 0;
     this.shine.forEach((m, j) => { m.visible = sh > 0; m.position.z = k.z + 11; if (j % 2) (m.material as THREE.MeshBasicMaterial).opacity = 0.8 * sh; else (m.material as THREE.MeshBasicMaterial).color.setRGB(0.7 + 1.0 * sh, 0.7 + 0.85 * sh, 0.65 + 0.4 * sh); });
     this.crewRail.visible = on("crew"); this.crewRail.position.set(0.3 + 0.012 * (f - 355), 0.84 + 0.03 * Math.abs(Math.sin(f * 0.32)), 5.35);
@@ -140,6 +140,6 @@ export class Hero {
     this.tvs.forEach((g, j) => { g.visible = on("tvs"); g.scale.setScalar(on("tvs") ? Math.max(0.01, 0.9 * smooth((f - (W.four - 10 + 5 * j)) / 7)) : 1); });
     this.belt.forEach((s, j) => s.set(on("factory"), off3(FACT, -3.6 + ((j * 1.15 + 0.035 * (f - 1560)) % 8.05), 1.0, 0.75), 0.62, 0, 0, 0)); this.pile.forEach((s, j) => s.set(on("stall") && j < 6, off3(STREET, [-0.95, -0.32, 0.32, 0.95, -0.8, 0.8, 0, 0, 0][j], j < 4 ? 1.06 : 1.33, 0.8), 0.42, 0));
     this.bowl.visible = on("nothing"); this.bowl.position.set(FX - 0.52, FY + 0.02, CZ - 0.36); this.bowl.scale.setScalar(0.85);
-    this.search.forEach((m, j) => { const u = smooth((f - W.war - 4 * j) / 12); m.visible = on("war") && u > 0.02; m.position.set(...off3(STREET, [-16, 13, 3][j], 0, -60)); m.rotation.z = [-0.25, 0.3, 0.02][j] + 0.14 * Math.sin(t * 1.1 + j * 2); m.scale.setScalar(Math.max(0.01, u)); });
+    this.search.forEach((m, j) => { const u = smooth((f - W.war - 4 * j) / 12); m.visible = on("war") && u > 0.02; m.position.set(...off3(STREET, [-16, 13, 3][j], 0, -60)); m.rotation.z = [-0.25, 0.3, 0.02][j] + 0.14 * Math.sin(t * 1.1 + j * 2); (m.material as THREE.MeshBasicMaterial).opacity = 0.16 * u; });
   }
 }

@@ -1,4 +1,4 @@
-# Final mix of "They Blamed the Pigeons" (pigeons): the voice (gain only) + original D minor detective swing
+# Final mix of "The Cat That Lit Up the Road" (catseye): the voice (gain only) + original E minor cat walk
 # (ducked under speech, per-section level automation relative to the voice) + synthesized SFX stem. Master gain to -15
 # LUFS integrated, own 4x-oversampled look-ahead limiter for <= -1 dBTP, exactly T.DUR s / 48 kHz / stereo / 24-bit.
 # Writes mix.wav + stem_voice/music/sfx.wav (at mix gain, pre-limiter), cues.md (every SFX event, music map,
@@ -27,8 +27,8 @@ DUCK_DB = -3.0                   # music dip while the voice speaks (key = words
 
 # music level per section, LU relative to the voice in that section (after ducking); "+3 dB music" standard
 # (user standard: bed -10; the science cards sit softer so the explanations stay clear)
-MUSIC_TARGET = {"hook": -10.0, "horn": -10.0, "hiss": -10.5, "rule": -10.5, "inside": -10.5, "pigeons": -10.0, "scrub": -10.5, "earth": -10.0, "oven": -11.0, "cool": -11.0, "every": -10.5,
-                "phone": -10.5, "prize": -10.0, "tv": -11.0, "birth": -10.0, "ending": -10.5}
+MUSIC_TARGET = {"hook": -10.0, "road": -10.0, "rails": -10.5, "eyes": -10.5, "shop": -10.0, "test": -10.5, "mud": -10.5, "mirror": -11.0, "ball": -11.0, "bead": -11.0, "stall": -10.5,
+                "war": -10.5, "boom": -10.0, "rich": -10.0, "nothing": -11.0, "joke": -10.5, "ending": -10.0}
 DIPS = []
 _s = lambda i: T.shot_t(i)
 REPORT = [(n, a, b) for (n, a, b) in __import__("music").SECTIONS]
@@ -326,7 +326,7 @@ def write_cues(C, b, st_, rows, eb, v_ref, G):
         f = lambda x: "-" if x <= -98 else f"{x:.1f}"
         w(f"| {r[0]} | {r[1]:.2f}-{r[2]:.2f} | {f(r[3])} | {f(r[4])} | {f(r[5])} | {f(r[6])} | {r[7]:.1f} | {r[9]:.1f} | {r[8]:.1f} |")
     w("")
-    w("## Music map (original strolling rag, C major, 2/4, 112 bpm)")
+    w("## Music map (original cat walk, E minor to G major, 4/4, 116 bpm)")
     w("Music target per section, LU under the voice (after a -3 dB speech duck keyed from words.json): " +
       ", ".join(f"{k} {v:+.1f}" for k, v in MUSIC_TARGET.items()) + ". Applied section gains (dB): " +
       ", ".join(f"{k} {v:+.1f}" for k, v in st_["sec_gains"].items()) + ".")
