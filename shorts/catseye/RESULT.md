@@ -39,3 +39,4 @@ The round 2 faults above.
 
 ## Upload
 - Uploaded PRIVATE on 2027-01-01: https://youtube.com/shorts/YziKtS7H5_A
+- thumbnail NOT set yet: frame 20, file `out/catseye/thumbnail.jpg`; to be sent after the 20:07 PST scheduled job

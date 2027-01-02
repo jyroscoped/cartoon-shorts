@@ -34,4 +34,13 @@ Status: approved by score (FULL AUTO, auto mode) on 2027-01-01. Ready for BATCH 
 | # | name | title | composition | branch | status |
 |---|---|---|---|---|---|
 | 1 | catseye | The Cat That Lit Up the Road | CatseyeShort | short/catseye | done |
-| 2 | germain | She Solved Napoleon's Dancing Sand | GermainShort | short/germain | building |
+| 2 | germain | She Solved Napoleon's Dancing Sand | GermainShort | short/germain | done |
+
+## Run summary (2027-01-01, second batch)
+| Short | Length | Voice speed | Loudness | Look score (round 1, round 2) | QA | Upload | Thumbnail |
+|---|---|---|---|---|---|---|---|
+| catseye | 68.4 s | 3.83 w/s | -15.0 LUFS | 4.9, 5.8 | clean | private, 2027-01-01 | NOT set yet: frame 20, `out/catseye/thumbnail.jpg` |
+| germain | 68.0 s | 3.92 w/s | -15.0 LUFS | 5.7, 6.0 | clean | private, 2027-01-01 | NOT set yet: frame 86, `out/germain/thumbnail.jpg` |
+
+- catseye: the faults that look round 2 found were left in (listed in its `RESULT.md`). germain: most were fixed afterwards, judged by eye and not scored again.
+- Backlog: twelve finished shorts are private, over the cap of 6. The next run builds nothing until at least seven of them are public.

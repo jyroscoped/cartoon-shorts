@@ -512,6 +512,16 @@ const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, lig
     p.shadedFill(brim, shade(col, 0.9), mul(col, SH_FELT), light, 0.6 * W, 0.4);
     p.poly(brim, null, ow);
     p.stroke(R([[cx - 0.6 * W, yb - 0.25 * HH], [cx - 0.3 * W, yb - 0.04 * HH], [cx + f * 0.3 * W, yb + 0.06 * HH], [cx + 0.3 * W, yb - 0.04 * HH], [cx + 0.6 * W, yb - 0.25 * HH]]), 2.5 * u, o.plume ?? "#e6b23a");
+  } else if (o.hat === "bicorne") {
+    // the two-cornered hat worn across: a wide black crescent, a tricolour cockade
+    const col = o.hatCol ?? "#2b2730", yb = crown + 0.3 * HH, w = side ? 0.5 : 0.8, pts: P2[] = [];
+    for (let i = 0; i <= 24; i++) { const a = -1 + i / 12; pts.push([cx + a * w * W, yb + 0.04 * HH - 0.66 * HH * Math.sqrt(Math.max(0, 1 - Math.abs(a) ** 1.7))]); }
+    for (let i = 24; i >= 0; i--) { const a = -1 + i / 12; pts.push([cx + a * w * W, yb + 0.04 * HH - 0.16 * HH * a * a]); }
+    const body = R(pts);
+    p.shadedFill(body, col, mul(col, SH_FELT), light, 0.6 * W, 0.4);
+    p.poly(body, null, ow);
+    const [kx, ky] = R([[cx + 0.3 * W, yb - 0.3 * HH]])[0];
+    p.ell(kx, ky, 11 * u, 11 * u, "#3f74b8", 1.8 * u); p.ell(kx, ky, 7.4 * u, 7.4 * u, "#fbf6ea", 0); p.ell(kx, ky, 3.8 * u, 3.8 * u, "#d8452f", 0);
   } else if (o.hat === "pouf") {
     // towering powdered hair with a ribbon
     const col = o.hair ?? "#f1ede4", top = crown - 0.55 * HH;
