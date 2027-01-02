@@ -14,5 +14,9 @@
     "road safety",
     "yorkshire"
   ],
-  "categoryId": "27"
+  "categoryId": "27",
+  "thumbnail": {
+    "frame": 20,
+    "why": "one big orange cat staring straight at the viewer with glowing eyes on a dark night: one face, strong contrast"
+  }
 }
