@@ -79,8 +79,8 @@ export const shell = (root: THREE.Object3D, b: Batch, o: V3, key: string, paperC
   win.position.set(...o); root.add(win);
   for (const [x0, x1, y0, y1] of [[1.0, 1.08, 1.44, 3.26], [2.42, 2.5, 1.44, 3.26], [1.0, 2.5, 3.2, 3.3], [0.95, 2.55, 1.4, 1.5], [1.72, 1.78, 1.5, 3.2], [1.07, 2.43, 2.34, 2.39]] as const) box(b, m, x0, y0, Z0, x1, y1, Z0 + 0.1, trim);
   // a hanging lamp and two wall lamps
-  b.add(new THREE.CylinderGeometry(0.015, 0.015, 0.8, 6).translate(-0.9, H - 0.05, -1.2), iron(), m);
-  b.add(new THREE.SphereGeometry(0.2, 16, 12).translate(-0.9, H - 0.55, -1.2), glow("roomLamp" + key, "#ffd9a0", 2.2), m);
+
+
   ROOM_GLOWS.push(glowPlane(root, [o[0] - 0.9, o[1] + H - 0.55, o[2] - 1.1], 1.8, 1.8, false, 0.55));
   for (const lx of [-3.8, 3.8]) b.add(new THREE.SphereGeometry(0.13, 14, 10).translate(lx, 2.35, -1.0), glow("roomLamp" + key, "#ffd9a0", 2.2), m);
   ROOM_GLOWS.push(glowPlane(root, [o[0] - 0.9, o[1] + 0.012, o[2] - 1.0], 3.6, 3.2, true, 0.25));

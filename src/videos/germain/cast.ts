@@ -97,11 +97,11 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
     }
     case "list": {
       const l = f >= W.list - 12, v = q(smooth((f - W.it + 4) / 6), 6), k = pop(f, W.list - 12, 10); man(out, cam, MAYOR, P([-0.5, 0, 110]), t, f >= W.list ? "grin" : "smile", { look: 0, hands: l ? [H(1, 70, -0.55, undefined, undefined, [62, 0]), hip(-1)] : hips }, [W.list], 1.4);
-      if (l) fxAt(out, `list${v}`, 720, 1800, (g) => { g.g.save(); g.g.scale(2, 2); fxList(g, v); g.g.restore(); }, P([0.34, 1.95 - 0.95 * k, 110.25]), 0.76, 1.9 * k); if (f >= CUT25) { man(out, cam, SOPHIE, P([1.0, 0, 109.6]), t, f >= W.it - 3 ? "grin" : "nervous", { look: f >= W.it - 3 ? 0 : -1, hands: f >= W.it - 3 ? cheer(0) : [H(-1, -14, 0), H(1, 14, 0)] }, [W.it], 1.4); spark(out, cam, f, W.it, P([0.72, 1.25, 110.5]), 0.36); } break;
+      if (l) fxAt(out, `list${v}`, 720, 1800, (g) => { g.g.save(); g.g.scale(2, 2); fxList(g, v); g.g.restore(); }, P([0.34, 1.95 - 0.95 * k, 110.25]), 0.76, 1.9 * k); if (f >= CUT25) { man(out, cam, SOPHIE, P([1.02, 0, 109.9]), t, f >= W.it - 3 ? "grin" : "smile", { look: f >= W.it - 3 ? 0 : -1, hands: f >= W.it - 3 ? cheer(0) : [H(-1, -14, 0), H(1, 14, 0)] }, [W.it], 1.4); spark(out, cam, f, W.it, P([0.72, 1.25, 110.5]), 0.36); } break;
     }
     case "tries": { const n = f < W.three - 2 ? 0 : 1; man(out, cam, SOPHIE, S([0, 0.34, -0.35]), t, n ? "grin" : "smile", { look: 0, hands: hips }, [W.three], 1.4); [0, 1, 2].forEach((j) => { const f0 = W.needed - 2 + j * 6; if (f >= f0) sheet(S([-0.46 + 0.46 * j, 1.34, 0.95]), 0.42, f0 + 3, [1, 2, 0][j], j === 2, f0); }); break; }
     case "years": {
-      const L = 0.02 + 0.98 * smooth((f - W.needed - 46) / 66), y = f >= W.years3; man(out, cam, L > 0.5 ? MAYOR2 : MAYOR, P([-0.42, 0, 110]), t, y ? "pained" : f >= W.hundred ? "nervous" : "smile", { look: y ? 1 : 0, hands: y ? [H(1, 62, -0.1, "letter", letterH, [60, 0.25]), hip(-1)] : hips }, [W.hundred, W.years3], 1.4); beard(P([-0.42, 1.5, 110.1]), L, 1.0);
+      const L = 0.02 + 0.98 * smooth((f - W.needed - 46) / 66), y = f >= W.years3; man(out, cam, L > 0.5 ? MAYOR2 : MAYOR, P([-0.42, 0, 110]), t, y ? "relief" : f >= W.hundred ? "nervous" : "smile", { look: y ? 1 : 0, hands: y ? [H(1, 62, -0.1, "letter", letterH, [60, 0.25]), hip(-1)] : hips }, [W.hundred, W.years3], 1.4); beard(P([-0.42, 1.5, 110.1]), L, 1.0);
       man(out, cam, SOPHIE, P([0.55, 0, 110]), t, y ? "smile_closed" : "stern", { look: y ? 0 : -1, hands: y ? fold : [H(-1, 22, 0.28, undefined, undefined, [-50, 0.4]), H(1, 40, 0.05 + 0.08 * q(Math.abs(Math.sin(t * 7)), 4), undefined, undefined, [60, 0.35])] }, [W.years3], 1.4); if (y) conf(P([0.1, 2.0, 109.3]), W.years3 + 6, 22, 2.2); break;
     }
   }
